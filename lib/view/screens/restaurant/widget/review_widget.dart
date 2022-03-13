@@ -1,10 +1,10 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/review_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/rating_bar.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,7 +21,7 @@ class ReviewWidget extends StatelessWidget {
 
         ClipOval(
           child: CustomImage(
-            image: '${Get.find<SplashController>().configModel.baseUrls.productImageUrl}/${review.foodImage ?? ''}',
+            image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${review.itemImage ?? ''}',
             height: 60, width: 60, fit: BoxFit.cover,
           ),
         ),
@@ -30,7 +30,7 @@ class ReviewWidget extends StatelessWidget {
         Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Text(
-            review.foodName, maxLines: 1, overflow: TextOverflow.ellipsis,
+            review.itemName, maxLines: 1, overflow: TextOverflow.ellipsis,
             style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
           ),
 

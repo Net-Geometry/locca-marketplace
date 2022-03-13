@@ -1,16 +1,16 @@
-import 'package:efood_multivendor/controller/order_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/screens/order/order_details_screen.dart';
-import 'package:efood_multivendor/view/screens/order/widget/order_shimmer.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
+import 'package:sixam_mart/view/screens/order/widget/order_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -92,8 +92,8 @@ class OrderView extends StatelessWidget {
                               ClipRRect(
                                 borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                                 child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel.baseUrls.restaurantImageUrl}'
-                                      '/${orderList[index].restaurant.logo}',
+                                  image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}'
+                                      '/${orderList[index].store.logo}',
                                   height: 60, width: 60, fit: BoxFit.cover,
                                 ),
                               ),

@@ -1,10 +1,10 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/order_details_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -23,14 +23,14 @@ class OrderProductWidget extends StatelessWidget {
     String _variationText = '';
     if(orderDetails.variation.length > 0) {
       List<String> _variationTypes = orderDetails.variation[0].type.split('-');
-      if(_variationTypes.length == orderDetails.foodDetails.choiceOptions.length) {
+      if(_variationTypes.length == orderDetails.itemDetails.choiceOptions.length) {
         int _index = 0;
-        orderDetails.foodDetails.choiceOptions.forEach((choice) {
+        orderDetails.itemDetails.choiceOptions.forEach((choice) {
           _variationText = _variationText + '${(_index == 0) ? '' : ',  '}${choice.title} - ${_variationTypes[_index]}';
           _index = _index + 1;
         });
       }else {
-        _variationText = orderDetails.foodDetails.variations[0].type;
+        _variationText = orderDetails.itemDetails.variations[0].type;
       }
     }
     
@@ -41,8 +41,8 @@ class OrderProductWidget extends StatelessWidget {
           child: CustomImage(
             height: 50, width: 50, fit: BoxFit.cover,
             image: '${orderDetails.itemCampaignId != null ? Get.find<SplashController>().configModel.baseUrls.campaignImageUrl
-                : Get.find<SplashController>().configModel.baseUrls.productImageUrl}/'
-                '${orderDetails.foodDetails.image}',
+                : Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/'
+                '${orderDetails.itemDetails.image}',
           ),
         ),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
@@ -50,7 +50,7 @@ class OrderProductWidget extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(
-                orderDetails.foodDetails.name,
+                orderDetails.itemDetails.name,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               )),
@@ -66,14 +66,16 @@ class OrderProductWidget extends StatelessWidget {
                 PriceConverter.convertPrice(orderDetails.price),
                 style: robotoMedium,
               )),
-              Get.find<SplashController>().configModel.toggleVegNonVeg ? Container(
+              (Get.find<SplashController>().configModel.moduleConfig.module.unit
+              || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
                 padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                   color: Theme.of(context).primaryColor,
                 ),
                 child: Text(
-                  orderDetails.foodDetails.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                  Get.find<SplashController>().configModel.toggleVegNonVeg ? orderDetails.itemDetails.veg == 0
+                      ? 'non_veg'.tr : 'veg'.tr : '${orderDetails.itemDetails.unit} ${orderDetails.itemDetails.unitType}',
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                 ),
               ) : SizedBox(),
@@ -95,7 +97,7 @@ class OrderProductWidget extends StatelessWidget {
         ]),
       ) : SizedBox(),
 
-      orderDetails.foodDetails.variations.length > 0 ? Padding(
+      orderDetails.itemDetails.variations.length > 0 ? Padding(
         padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
         child: Row(children: [
           SizedBox(width: 60),

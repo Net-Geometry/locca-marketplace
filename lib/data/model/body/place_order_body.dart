@@ -1,4 +1,6 @@
-import 'package:efood_multivendor/data/model/response/product_model.dart';
+import 'dart:convert';
+
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:flutter/material.dart';
 
 class PlaceOrderBody {
@@ -10,7 +12,7 @@ class PlaceOrderBody {
   String _paymentMethod;
   String _orderNote;
   String _couponCode;
-  int _restaurantId;
+  int _storeId;
   double _distance;
   String _scheduleAt;
   double _discountAmount;
@@ -30,7 +32,7 @@ class PlaceOrderBody {
         @required double orderAmount,
         @required String orderType,
         @required String paymentMethod,
-        @required int restaurantId,
+        @required int storeId,
         @required double distance,
         @required String scheduleAt,
         @required double discountAmount,
@@ -51,7 +53,7 @@ class PlaceOrderBody {
     this._paymentMethod = paymentMethod;
     this._orderNote = orderNote;
     this._couponCode = couponCode;
-    this._restaurantId = restaurantId;
+    this._storeId = storeId;
     this._distance = distance;
     this._scheduleAt = scheduleAt;
     this._discountAmount = discountAmount;
@@ -72,7 +74,7 @@ class PlaceOrderBody {
   String get paymentMethod => _paymentMethod;
   String get orderNote => _orderNote;
   String get couponCode => _couponCode;
-  int get restaurantId => _restaurantId;
+  int get storeId => _storeId;
   double get distance => _distance;
   String get scheduleAt => _scheduleAt;
   double get discountAmount => _discountAmount;
@@ -97,7 +99,7 @@ class PlaceOrderBody {
     _paymentMethod = json['payment_method'];
     _orderNote = json['order_note'];
     _couponCode = json['coupon_code'];
-    _restaurantId = json['restaurant_id'];
+    _storeId = json['store_id'];
     _distance = json['distance'];
     _scheduleAt = json['schedule_at'];
     _discountAmount = json['discount_amount'].toDouble();
@@ -110,23 +112,23 @@ class PlaceOrderBody {
     _addressType = json['address_type'];
   }
 
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+  Map<String, String> toJson() {
+    final Map<String, String> data = new Map<String, dynamic>();
     if (this._cart != null) {
-      data['cart'] = this._cart.map((v) => v.toJson()).toList();
+      data['cart'] = jsonEncode(this._cart.map((v) => v.toJson()).toList());
     }
-    data['coupon_discount_amount'] = this._couponDiscountAmount;
+    data['coupon_discount_amount'] = this._couponDiscountAmount.toString();
     data['coupon_discount_title'] = this._couponDiscountTitle;
-    data['order_amount'] = this._orderAmount;
+    data['order_amount'] = this._orderAmount.toString();
     data['order_type'] = this._orderType;
     data['payment_method'] = this._paymentMethod;
     data['order_note'] = this._orderNote;
     data['coupon_code'] = this._couponCode;
-    data['restaurant_id'] = this._restaurantId;
-    data['distance'] = this._distance;
+    data['store_id'] = this._storeId.toString();
+    data['distance'] = this._distance.toString();
     data['schedule_at'] = this._scheduleAt;
-    data['discount_amount'] = this._discountAmount;
-    data['tax_amount'] = this._taxAmount;
+    data['discount_amount'] = this._discountAmount.toString();
+    data['tax_amount'] = this._taxAmount.toString();
     data['address'] = this._address;
     data['latitude'] = this._latitude;
     data['longitude'] = this._longitude;
@@ -138,7 +140,7 @@ class PlaceOrderBody {
 }
 
 class Cart {
-  int _foodId;
+  int _itemId;
   int _itemCampaignId;
   String _price;
   String _variant;
@@ -149,7 +151,7 @@ class Cart {
   List<int> _addOnQtys;
 
   Cart(
-      int foodId,
+      int itemId,
       int itemCampaignId,
         String price,
         String variant,
@@ -158,7 +160,7 @@ class Cart {
         List<int> addOnIds,
         List<AddOns> addOns,
         List<int> addOnQtys) {
-    this._foodId = foodId;
+    this._itemId = itemId;
     this._itemCampaignId = itemCampaignId;
     this._price = price;
     this._variant = variant;
@@ -169,7 +171,7 @@ class Cart {
     this._addOnQtys = addOnQtys;
   }
 
-  int get foodId => _foodId;
+  int get itemId => _itemId;
   int get itemCampaignId => _itemCampaignId;
   String get price => _price;
   String get variant => _variant;
@@ -180,7 +182,7 @@ class Cart {
   List<int> get addOnQtys => _addOnQtys;
 
   Cart.fromJson(Map<String, dynamic> json) {
-    _foodId = json['food_id'];
+    _itemId = json['item_id'];
     _itemCampaignId = json['item_campaign_id'];
     _price = json['price'];
     _variant = json['variant'];
@@ -203,7 +205,7 @@ class Cart {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['food_id'] = this._foodId;
+    data['item_id'] = this._itemId;
     data['item_campaign_id'] = this._itemCampaignId;
     data['price'] = this._price;
     data['variant'] = this._variant;

@@ -1,8 +1,8 @@
-import 'package:efood_multivendor/controller/localization_controller.dart';
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,12 +24,12 @@ class VegFilterWidget extends StatelessWidget {
       ),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: Get.find<ProductController>().productTypeList.length,
+        itemCount: Get.find<ItemController>().productTypeList.length,
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         itemBuilder: (context, index) {
           return InkWell(
-            onTap: () => onSelected(Get.find<ProductController>().productTypeList[index]),
+            onTap: () => onSelected(Get.find<ItemController>().productTypeList[index]),
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
               alignment: Alignment.center,
@@ -37,21 +37,21 @@ class VegFilterWidget extends StatelessWidget {
                 borderRadius: BorderRadius.horizontal(
                   left: Radius.circular(
                     _ltr ? index == 0 ? Dimensions.RADIUS_SMALL : 0
-                        : index == Get.find<ProductController>().productTypeList.length-1
+                        : index == Get.find<ItemController>().productTypeList.length-1
                         ? Dimensions.RADIUS_SMALL : 0,
                   ),
                   right: Radius.circular(
-                    _ltr ? index == Get.find<ProductController>().productTypeList.length-1
+                    _ltr ? index == Get.find<ItemController>().productTypeList.length-1
                         ? Dimensions.RADIUS_SMALL : 0 : index == 0
                         ? Dimensions.RADIUS_SMALL : 0,
                   ),
                 ),
-                color: Get.find<ProductController>().productTypeList[index] == type ? Theme.of(context).primaryColor
+                color: Get.find<ItemController>().productTypeList[index] == type ? Theme.of(context).primaryColor
                     : Theme.of(context).cardColor,
               ),
               child: Text(
-                Get.find<ProductController>().productTypeList[index].tr,
-                style: Get.find<ProductController>().productTypeList[index] == type
+                Get.find<ItemController>().productTypeList[index].tr,
+                style: Get.find<ItemController>().productTypeList[index] == type
                     ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)
                     : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),

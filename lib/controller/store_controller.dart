@@ -1,27 +1,27 @@
-import 'package:efood_multivendor/controller/category_controller.dart';
-import 'package:efood_multivendor/controller/coupon_controller.dart';
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/controller/order_controller.dart';
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/response/category_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/data/model/response/review_model.dart';
-import 'package:efood_multivendor/data/repository/restaurant_repo.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
+import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/category_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/data/repository/store_repo.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-class RestaurantController extends GetxController implements GetxService {
-  final RestaurantRepo restaurantRepo;
-  RestaurantController({@required this.restaurantRepo});
+class StoreController extends GetxController implements GetxService {
+  final StoreRepo restaurantRepo;
+  StoreController({@required this.restaurantRepo});
 
-  List<Restaurant> _restaurantList;
-  List<Restaurant> _popularRestaurantList;
-  List<Restaurant> _latestRestaurantList;
-  Restaurant _restaurant;
-  List<Product> _restaurantProducts;
+  List<Store> _restaurantList;
+  List<Store> _popularRestaurantList;
+  List<Store> _latestRestaurantList;
+  Store _restaurant;
+  List<Item> _restaurantProducts;
   int _categoryIndex = 0;
   List<CategoryModel> _categoryList;
   bool _isLoading = false;
@@ -36,11 +36,11 @@ class RestaurantController extends GetxController implements GetxService {
   int _foodOffset = 1;
   String _type = 'all';
 
-  List<Restaurant> get restaurantList => _restaurantList;
-  List<Restaurant> get popularRestaurantList => _popularRestaurantList;
-  List<Restaurant> get latestRestaurantList => _latestRestaurantList;
-  Restaurant get restaurant => _restaurant;
-  List<Product> get restaurantProducts => _restaurantProducts;
+  List<Store> get restaurantList => _restaurantList;
+  List<Store> get popularRestaurantList => _popularRestaurantList;
+  List<Store> get latestRestaurantList => _latestRestaurantList;
+  Store get restaurant => _restaurant;
+  List<Item> get restaurantProducts => _restaurantProducts;
   int get categoryIndex => _categoryIndex;
   List<CategoryModel> get categoryList => _categoryList;
   bool get isLoading => _isLoading;
@@ -68,13 +68,13 @@ class RestaurantController extends GetxController implements GetxService {
     }
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
-      Response response = await restaurantRepo.getRestaurantList(offset, _restaurantType);
+      Response response = await restaurantRepo.getStoreList(offset, _restaurantType);
       if (response.statusCode == 200) {
         if (offset == '1') {
           _restaurantList = [];
         }
-        _restaurantList.addAll(RestaurantModel.fromJson(response.body).restaurants);
-        _pageSize = RestaurantModel.fromJson(response.body).totalSize;
+        _restaurantList.addAll(StoreModel.fromJson(response.body).stores);
+        _pageSize = StoreModel.fromJson(response.body).totalSize;
         _isLoading = false;
         update();
       } else {
@@ -102,10 +102,10 @@ class RestaurantController extends GetxController implements GetxService {
       update();
     }
     if(_popularRestaurantList == null || reload) {
-      Response response = await restaurantRepo.getPopularRestaurantList(type);
+      Response response = await restaurantRepo.getPopularStoreList(type);
       if (response.statusCode == 200) {
         _popularRestaurantList = [];
-        response.body.forEach((restaurant) => _popularRestaurantList.add(Restaurant.fromJson(restaurant)));
+        response.body.forEach((restaurant) => _popularRestaurantList.add(Store.fromJson(restaurant)));
       } else {
         ApiChecker.checkApi(response);
       }
@@ -122,10 +122,10 @@ class RestaurantController extends GetxController implements GetxService {
       update();
     }
     if(_latestRestaurantList == null || reload) {
-      Response response = await restaurantRepo.getLatestRestaurantList(type);
+      Response response = await restaurantRepo.getLatestStoreList(type);
       if (response.statusCode == 200) {
         _latestRestaurantList = [];
-        response.body.forEach((restaurant) => _latestRestaurantList.add(Restaurant.fromJson(restaurant)));
+        response.body.forEach((restaurant) => _latestRestaurantList.add(Store.fromJson(restaurant)));
       } else {
         ApiChecker.checkApi(response);
       }
@@ -149,22 +149,22 @@ class RestaurantController extends GetxController implements GetxService {
     if(_restaurant == null || _restaurant.id != restaurantID || Get.find<OrderController>().distance == null) {
       Get.find<CouponController>().removeCouponData(false);
       Get.find<OrderController>().clearPrevData();
-      Get.find<RestaurantController>().getRestaurantDetails(Restaurant(id: restaurantID));
+      Get.find<StoreController>().getRestaurantDetails(Store(id: restaurantID));
     }else {
       Get.find<OrderController>().initializeTimeSlot(_restaurant);
     }
   }
 
-  Future<Restaurant> getRestaurantDetails(Restaurant restaurant) async {
+  Future<Store> getRestaurantDetails(Store restaurant) async {
     _categoryIndex = 0;
     if(restaurant.name != null) {
       _restaurant = restaurant;
     }else {
       _isLoading = true;
       _restaurant = null;
-      Response response = await restaurantRepo.getRestaurantDetails(restaurant.id.toString());
+      Response response = await restaurantRepo.getStoreDetails(restaurant.id.toString());
       if (response.statusCode == 200) {
-        _restaurant = Restaurant.fromJson(response.body);
+        _restaurant = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_restaurant);
         Get.find<OrderController>().getDistanceInMeter(
           LatLng(
@@ -199,7 +199,7 @@ class RestaurantController extends GetxController implements GetxService {
     }
     if (!_foodOffsetList.contains(offset)) {
       _foodOffsetList.add(offset);
-      Response response = await restaurantRepo.getRestaurantProductList(
+      Response response = await restaurantRepo.getStoreItemList(
         restaurantID, offset,
         (_restaurant != null && _restaurant.categoryIds.length > 0 && _categoryIndex != 0)
             ? _categoryList[_categoryIndex].id : 0, type,
@@ -208,8 +208,8 @@ class RestaurantController extends GetxController implements GetxService {
         if (offset == 1) {
           _restaurantProducts = [];
         }
-        _restaurantProducts.addAll(ProductModel.fromJson(response.body).products);
-        _foodPageSize = ProductModel.fromJson(response.body).totalSize;
+        _restaurantProducts.addAll(ItemModel.fromJson(response.body).products);
+        _foodPageSize = ItemModel.fromJson(response.body).totalSize;
         _foodPaginate = false;
         update();
       } else {
@@ -240,13 +240,13 @@ class RestaurantController extends GetxController implements GetxService {
   void setCategoryIndex(int index) {
     _categoryIndex = index;
     _restaurantProducts = null;
-    getRestaurantProductList(_restaurant.id, 1, Get.find<RestaurantController>().type, false);
+    getRestaurantProductList(_restaurant.id, 1, Get.find<StoreController>().type, false);
     update();
   }
 
   Future<void> getRestaurantReviewList(String restaurantID) async {
     _restaurantReviewList = null;
-    Response response = await restaurantRepo.getRestaurantReviewList(restaurantID);
+    Response response = await restaurantRepo.getStoreReviewList(restaurantID);
     if (response.statusCode == 200) {
       _restaurantReviewList = [];
       response.body.forEach((review) => _restaurantReviewList.add(ReviewModel.fromJson(review)));
@@ -257,6 +257,9 @@ class RestaurantController extends GetxController implements GetxService {
   }
 
   bool isRestaurantClosed(bool today, bool active, List<Schedules> schedules) {
+    if(active) {
+      return true;
+    }
     DateTime _date = DateTime.now();
     if(!today) {
       _date = _date.add(Duration(days: 1));
@@ -270,7 +273,7 @@ class RestaurantController extends GetxController implements GetxService {
         return false;
       }
     }
-    return !active;
+    return true;
   }
 
   bool isRestaurantOpenNow(bool active, List<Schedules> schedules) {

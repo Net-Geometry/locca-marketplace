@@ -1,10 +1,10 @@
-import 'package:efood_multivendor/controller/search_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/screens/search/widget/custom_check_box.dart';
+import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -96,14 +96,16 @@ class FilterWidget extends StatelessWidget {
                 onClick: () => searchController.toggleNonVeg(),
               ) : SizedBox(),
               CustomCheckBox(
-                title: isRestaurant ? 'currently_opened_restaurants'.tr : 'currently_available_foods'.tr,
+                title: isRestaurant ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                    ? 'currently_opened_restaurants'.tr : 'currently_opened_stores'.tr : 'currently_available_items'.tr,
                 value: searchController.isAvailableFoods,
                 onClick: () {
                   searchController.toggleAvailableFoods();
                 },
               ),
               CustomCheckBox(
-                title: isRestaurant ? 'discounted_restaurants'.tr : 'discounted_foods'.tr,
+                title: isRestaurant ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                    ? 'discounted_restaurants'.tr : 'discounted_stores'.tr : 'discounted_items'.tr,
                 value: searchController.isDiscountedFoods,
                 onClick: () {
                   searchController.toggleDiscountedFoods();

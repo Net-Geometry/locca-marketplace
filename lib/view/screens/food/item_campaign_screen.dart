@@ -1,7 +1,7 @@
-import 'package:efood_multivendor/controller/campaign_controller.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/product_view.dart';
+import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/product_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 class BannerRepo {

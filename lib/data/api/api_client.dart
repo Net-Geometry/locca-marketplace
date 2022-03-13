@@ -4,9 +4,9 @@ import 'dart:typed_data';
 import 'package:get/get_connect/http/src/request/request.dart';
 import 'package:http_parser/http_parser.dart';
 
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/error_response.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/error_response.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -18,7 +18,7 @@ import 'package:http/http.dart' as Http;
 class ApiClient extends GetxService {
   final String appBaseUrl;
   final SharedPreferences sharedPreferences;
-  static final String noInternetMessage = 'Connection to API server failed due to internet connection';
+  static final String noInternetMessage = 'connection_to_api_server_failed'.tr;
   final int timeoutInSeconds = 30;
 
   String token;
@@ -33,14 +33,15 @@ class ApiClient extends GetxService {
     }catch(e) {}
     updateHeader(
       token, _addressModel == null ? null : _addressModel.zoneId.toString(),
-      sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), null,
     );
   }
 
-  void updateHeader(String token, String zoneID, String languageCode) {
+  void updateHeader(String token, String zoneID, String languageCode, int storeCategory) {
     _mainHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.ZONE_ID: zoneID,
+      AppConstants.STORE_CATEGORY_ID: storeCategory.toString(),
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };

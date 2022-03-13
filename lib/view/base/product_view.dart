@@ -1,17 +1,18 @@
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/base/product_shimmer.dart';
-import 'package:efood_multivendor/view/base/product_widget.dart';
-import 'package:efood_multivendor/view/base/veg_filter_widget.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/base/product_shimmer.dart';
+import 'package:sixam_mart/view/base/product_widget.dart';
+import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductView extends StatelessWidget {
-  final List<Product> products;
-  final List<Restaurant> restaurants;
+  final List<Item> products;
+  final List<Store> restaurants;
   final bool isRestaurant;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
@@ -65,7 +66,8 @@ class ProductView extends StatelessWidget {
           );
         },
       ) : NoDataScreen(
-        text: noDataText != null ? noDataText : isRestaurant ? 'no_restaurant_available'.tr : 'no_food_available'.tr,
+        text: noDataText != null ? noDataText : isRestaurant ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+            ? 'no_restaurant_available'.tr : 'no_store_available'.tr : 'no_item_available'.tr,
       ) : GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(

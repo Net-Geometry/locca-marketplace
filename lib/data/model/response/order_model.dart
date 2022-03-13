@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 
 class PaginatedOrderModel {
   int totalSize;
@@ -63,11 +63,12 @@ class OrderModel {
   String refundRequested;
   String refunded;
   int scheduled;
-  double restaurantDiscountAmount;
+  double storeDiscountAmount;
   String failed;
   int detailsCount;
+  String orderAttachment;
   DeliveryMan deliveryMan;
-  Restaurant restaurant;
+  Store store;
   AddressModel deliveryAddress;
 
   OrderModel(
@@ -99,12 +100,13 @@ class OrderModel {
         this.refundRequested,
         this.refunded,
         this.scheduled,
-        this.restaurantDiscountAmount,
+        this.storeDiscountAmount,
         this.failed,
         this.detailsCount,
         this.deliveryMan,
         this.deliveryAddress,
-        this.restaurant
+        this.store,
+        this.orderAttachment,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -136,14 +138,15 @@ class OrderModel {
     refundRequested = json['refund_requested'];
     refunded = json['refunded'];
     scheduled = json['scheduled'];
-    restaurantDiscountAmount = json['restaurant_discount_amount'].toDouble();
+    storeDiscountAmount = json['store_discount_amount'].toDouble();
     failed = json['failed'];
     detailsCount = json['details_count'];
+    orderAttachment = json['order_attachment'];
     deliveryMan = json['delivery_man'] != null
         ? new DeliveryMan.fromJson(json['delivery_man'])
         : null;
-    restaurant = json['restaurant'] != null
-        ? new Restaurant.fromJson(json['restaurant'])
+    store = json['store'] != null
+        ? new Store.fromJson(json['store'])
         : null;
     deliveryAddress = json['delivery_address'] != null
         ? new AddressModel.fromJson(json['delivery_address'])
@@ -180,14 +183,15 @@ class OrderModel {
     data['refund_requested'] = this.refundRequested;
     data['refunded'] = this.refunded;
     data['scheduled'] = this.scheduled;
-    data['restaurant_discount_amount'] = this.restaurantDiscountAmount;
+    data['store_discount_amount'] = this.storeDiscountAmount;
     data['failed'] = this.failed;
+    data['order_attachment'] = this.orderAttachment;
     data['details_count'] = this.detailsCount;
     if (this.deliveryMan != null) {
       data['delivery_man'] = this.deliveryMan.toJson();
     }
-    if (this.restaurant != null) {
-      data['restaurant'] = this.restaurant.toJson();
+    if (this.store != null) {
+      data['store'] = this.store.toJson();
     }
     if (this.deliveryAddress != null) {
       data['delivery_address'] = this.deliveryAddress.toJson();

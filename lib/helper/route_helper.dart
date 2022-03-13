@@ -1,52 +1,54 @@
 import 'dart:convert';
 
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/body/social_log_in_body.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/basic_campaign_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/util/html_type.dart';
-import 'package:efood_multivendor/view/base/not_found.dart';
-import 'package:efood_multivendor/view/screens/address/add_address_screen.dart';
-import 'package:efood_multivendor/view/screens/address/address_screen.dart';
-import 'package:efood_multivendor/view/screens/auth/sign_in_screen.dart';
-import 'package:efood_multivendor/view/screens/auth/sign_up_screen.dart';
-import 'package:efood_multivendor/view/screens/cart/cart_screen.dart';
-import 'package:efood_multivendor/view/screens/category/category_product_screen.dart';
-import 'package:efood_multivendor/view/screens/category/category_screen.dart';
-import 'package:efood_multivendor/view/screens/checkout/checkout_screen.dart';
-import 'package:efood_multivendor/view/screens/checkout/order_successful_screen.dart';
-import 'package:efood_multivendor/view/screens/checkout/payment_screen.dart';
-import 'package:efood_multivendor/view/screens/coupon/coupon_screen.dart';
-import 'package:efood_multivendor/view/screens/dashboard/dashboard_screen.dart';
-import 'package:efood_multivendor/view/screens/food/item_campaign_screen.dart';
-import 'package:efood_multivendor/view/screens/food/popular_food_screen.dart';
-import 'package:efood_multivendor/view/screens/forget/forget_pass_screen.dart';
-import 'package:efood_multivendor/view/screens/forget/new_pass_screen.dart';
-import 'package:efood_multivendor/view/screens/forget/verification_screen.dart';
-import 'package:efood_multivendor/view/screens/html/html_viewer_screen.dart';
-import 'package:efood_multivendor/view/screens/interest/interest_screen.dart';
-import 'package:efood_multivendor/view/screens/language/language_screen.dart';
-import 'package:efood_multivendor/view/screens/location/access_location_screen.dart';
-import 'package:efood_multivendor/view/screens/location/map_screen.dart';
-import 'package:efood_multivendor/view/screens/location/pick_map_screen.dart';
-import 'package:efood_multivendor/view/screens/notification/notification_screen.dart';
-import 'package:efood_multivendor/view/screens/onboard/onboarding_screen.dart';
-import 'package:efood_multivendor/view/screens/order/order_details_screen.dart';
-import 'package:efood_multivendor/view/screens/order/order_tracking_screen.dart';
-import 'package:efood_multivendor/view/screens/profile/profile_screen.dart';
-import 'package:efood_multivendor/view/screens/profile/update_profile_screen.dart';
-import 'package:efood_multivendor/view/screens/restaurant/all_restaurant_screen.dart';
-import 'package:efood_multivendor/view/screens/restaurant/campaign_screen.dart';
-import 'package:efood_multivendor/view/screens/restaurant/restaurant_screen.dart';
-import 'package:efood_multivendor/view/screens/restaurant/review_screen.dart';
-import 'package:efood_multivendor/view/screens/search/search_screen.dart';
-import 'package:efood_multivendor/view/screens/splash/splash_screen.dart';
-import 'package:efood_multivendor/view/screens/support/support_screen.dart';
-import 'package:efood_multivendor/view/screens/update/update_screen.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/html_type.dart';
+import 'package:sixam_mart/view/base/image_viewer_screen.dart';
+import 'package:sixam_mart/view/base/not_found.dart';
+import 'package:sixam_mart/view/screens/address/add_address_screen.dart';
+import 'package:sixam_mart/view/screens/address/address_screen.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
+import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
+import 'package:sixam_mart/view/screens/category/category_product_screen.dart';
+import 'package:sixam_mart/view/screens/category/category_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
+import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
+import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
+import 'package:sixam_mart/view/screens/food/item_campaign_screen.dart';
+import 'package:sixam_mart/view/screens/food/popular_food_screen.dart';
+import 'package:sixam_mart/view/screens/forget/forget_pass_screen.dart';
+import 'package:sixam_mart/view/screens/forget/new_pass_screen.dart';
+import 'package:sixam_mart/view/screens/forget/verification_screen.dart';
+import 'package:sixam_mart/view/screens/html/html_viewer_screen.dart';
+import 'package:sixam_mart/view/screens/interest/interest_screen.dart';
+import 'package:sixam_mart/view/screens/language/language_screen.dart';
+import 'package:sixam_mart/view/screens/location/access_location_screen.dart';
+import 'package:sixam_mart/view/screens/location/map_screen.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
+import 'package:sixam_mart/view/screens/notification/notification_screen.dart';
+import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
+import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
+import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
+import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
+import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
+import 'package:sixam_mart/view/screens/restaurant/all_restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/restaurant/campaign_screen.dart';
+import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/restaurant/review_screen.dart';
+import 'package:sixam_mart/view/screens/search/search_screen.dart';
+import 'package:sixam_mart/view/screens/splash/splash_screen.dart';
+import 'package:sixam_mart/view/screens/support/support_screen.dart';
+import 'package:sixam_mart/view/screens/update/update_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -91,6 +93,7 @@ class RouteHelper {
   static const String editAddress = '/edit-address';
   static const String restaurantReview = '/restaurant-review';
   static const String allRestaurants = '/restaurants';
+  static String productImages = '/product-images';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -156,6 +159,10 @@ class RouteHelper {
   }
   static String getRestaurantReviewRoute(int restaurantID) => '$restaurantReview?id=$restaurantID';
   static String getAllRestaurantRoute(String page) => '$allRestaurants?page=$page';
+  static String getProductImagesRoute(Item product) {
+    String _data = base64Url.encode(utf8.encode(jsonEncode(product.toJson())));
+    return '$productImages?product=$_data';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -204,7 +211,7 @@ class RouteHelper {
     )),
     GetPage(name: search, page: () => getRoute(SearchScreen())),
     GetPage(name: restaurant, page: () {
-      return getRoute(Get.arguments != null ? Get.arguments : RestaurantScreen(restaurant: Restaurant(id: int.parse(Get.parameters['id']))));
+      return getRoute(Get.arguments != null ? Get.arguments : RestaurantScreen(restaurant: Store(id: int.parse(Get.parameters['id']))));
     }),
     GetPage(name: orderDetails, page: () {
       return getRoute(Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null));
@@ -260,6 +267,9 @@ class RouteHelper {
     GetPage(name: rateReview, page: () => getRoute(Get.arguments != null ? Get.arguments : NotFound())),
     GetPage(name: restaurantReview, page: () => getRoute(ReviewScreen(restaurantID: Get.parameters['id']))),
     GetPage(name: allRestaurants, page: () => getRoute(AllRestaurantScreen(isPopular: Get.parameters['page'] == 'popular'))),
+    GetPage(name: productImages, page: () => getRoute(ImageViewerScreen(
+      product: Item.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['product'].replaceAll(' ', '+'))))),
+    ))),
   ];
 
   static getRoute(Widget navigateTo) {
@@ -271,7 +281,7 @@ class RouteHelper {
     }
     return AppConstants.APP_VERSION < _minimumVersion ? UpdateScreen(isUpdate: true)
         : Get.find<SplashController>().configModel.maintenanceMode ? UpdateScreen(isUpdate: false)
-        : Get.find<LocationController>().getUserAddress() != null ? navigateTo
-        : AccessLocationScreen(fromSignUp: false, fromHome: false, route: Get.currentRoute);
+        : Get.find<LocationController>().getUserAddress() == null
+        ? AccessLocationScreen(fromSignUp: false, fromHome: false, route: Get.currentRoute) : navigateTo;
   }
 }

@@ -1,15 +1,15 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/coupon_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -108,7 +108,7 @@ class CouponScreen extends StatelessWidget {
                               SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                               Flexible(child: Text(
                                 couponController.couponList[index].couponType.tr + '${couponController.couponList[index].couponType
-                                    == 'restaurant_wise' ? ' (${couponController.couponList[index].data})' : ''}',
+                                    == 'store_wise' ? ' (${couponController.couponList[index].data})' : ''}',
                                 style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               )),

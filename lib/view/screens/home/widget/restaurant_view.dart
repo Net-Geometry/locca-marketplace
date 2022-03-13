@@ -1,7 +1,7 @@
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/product_view.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/product_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,21 +11,21 @@ class RestaurantView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.find<RestaurantController>().setOffset(1);
+    Get.find<StoreController>().setOffset(1);
     scrollController?.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<RestaurantController>().restaurantList != null
-          && !Get.find<RestaurantController>().isLoading) {
-        int pageSize = (Get.find<RestaurantController>().popularPageSize / 10).ceil();
-        if (Get.find<RestaurantController>().offset < pageSize) {
-          Get.find<RestaurantController>().setOffset(Get.find<RestaurantController>().offset+1);
+          && Get.find<StoreController>().restaurantList != null
+          && !Get.find<StoreController>().isLoading) {
+        int pageSize = (Get.find<StoreController>().popularPageSize / 10).ceil();
+        if (Get.find<StoreController>().offset < pageSize) {
+          Get.find<StoreController>().setOffset(Get.find<StoreController>().offset+1);
           print('end of the page');
-          Get.find<RestaurantController>().showBottomLoader();
-          Get.find<RestaurantController>().getRestaurantList(Get.find<RestaurantController>().offset.toString(), false);
+          Get.find<StoreController>().showBottomLoader();
+          Get.find<StoreController>().getRestaurantList(Get.find<StoreController>().offset.toString(), false);
         }
       }
     });
-    return GetBuilder<RestaurantController>(builder: (restController) {
+    return GetBuilder<StoreController>(builder: (restController) {
       return Column(children: [
         ProductView(
           isRestaurant: true, products: null, restaurants: restController.restaurantList,

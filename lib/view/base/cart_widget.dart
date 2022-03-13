@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/util/styles.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

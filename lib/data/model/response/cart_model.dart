@@ -1,5 +1,5 @@
 
-import 'package:efood_multivendor/data/model/response/product_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 
 class CartModel {
   double _price;
@@ -10,7 +10,7 @@ class CartModel {
   List<AddOn> _addOnIds;
   List<AddOns> _addOns;
   bool _isCampaign;
-  Product _product;
+  Item _item;
 
   CartModel(
         double price,
@@ -21,7 +21,7 @@ class CartModel {
         List<AddOn> addOnIds,
         List<AddOns> addOns,
         bool isCampaign,
-        Product product) {
+        Item item) {
     this._price = price;
     this._discountedPrice = discountedPrice;
     this._variation = variation;
@@ -30,7 +30,7 @@ class CartModel {
     this._addOnIds = addOnIds;
     this._addOns = addOns;
     this._isCampaign = isCampaign;
-    this._product = product;
+    this._item = item;
   }
 
   double get price => _price;
@@ -44,7 +44,7 @@ class CartModel {
   List<AddOn> get addOnIds => _addOnIds;
   List<AddOns> get addOns => _addOns;
   bool get isCampaign => _isCampaign;
-  Product get product => _product;
+  Item get item => _item;
 
   CartModel.fromJson(Map<String, dynamic> json) {
     _price = json['price'].toDouble();
@@ -70,8 +70,8 @@ class CartModel {
       });
     }
     _isCampaign = json['is_campaign'];
-    if (json['product'] != null) {
-      _product = Product.fromJson(json['product']);
+    if (json['item'] != null) {
+      _item = Item.fromJson(json['item']);
     }
   }
 
@@ -91,7 +91,7 @@ class CartModel {
       data['add_ons'] = this._addOns.map((v) => v.toJson()).toList();
     }
     data['is_campaign'] = this._isCampaign;
-    data['product'] = this._product.toJson();
+    data['item'] = this._item.toJson();
     return data;
   }
 }

@@ -2,12 +2,12 @@ importScripts("https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js");
 importScripts("https://www.gstatic.com/firebasejs/8.10.0/firebase-messaging.js");
 
 firebase.initializeApp({
-  apiKey: "AIzaSyCeaw_gVN0iQwFHyuF8pQ6PbVDmSVQw8AY",
-  authDomain: "stackfood-bd3ee.firebaseapp.com",
-  projectId: "stackfood-bd3ee",
-  storageBucket: "stackfood-bd3ee.appspot.com",
-  messagingSenderId: "1049699819506",
-  appId: "1:1049699819506:web:a4b5e3bedc729aab89956b",
+  apiKey: "AIzaSyDFN-73p8zKVZbA0i5DtO215XzAb-xuGSE",
+  authDomain: "ammart-8885e.firebaseapp.com",
+  projectId: "ammart-8885e",
+  storageBucket: "ammart-8885e.appspot.com",
+  messagingSenderId: "1000163153346",
+  appId: "1:1000163153346:web:4f702a4b5adbd5c906b25b",
   databaseURL: "...",
 });
 

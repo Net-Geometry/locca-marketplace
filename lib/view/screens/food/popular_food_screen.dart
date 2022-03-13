@@ -1,7 +1,7 @@
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/product_view.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/product_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,16 +12,16 @@ class PopularFoodScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if(isPopular) {
-      Get.find<ProductController>().getPopularProductList(true, Get.find<ProductController>().popularType, false);
+      Get.find<ItemController>().getPopularProductList(true, Get.find<ItemController>().popularType, false);
     }else {
-      Get.find<ProductController>().getReviewedProductList(true, Get.find<ProductController>().reviewType, false);
+      Get.find<ItemController>().getReviewedProductList(true, Get.find<ItemController>().reviewType, false);
     }
 
     return Scaffold(
-      appBar: CustomAppBar(title: isPopular ? 'popular_foods_nearby'.tr : 'best_reviewed_food'.tr, showCart: true),
+      appBar: CustomAppBar(title: isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, showCart: true),
       body: Scrollbar(child: SingleChildScrollView(child: Center(child: SizedBox(
         width: Dimensions.WEB_MAX_WIDTH,
-        child: GetBuilder<ProductController>(builder: (productController) {
+        child: GetBuilder<ItemController>(builder: (productController) {
           return ProductView(
             isRestaurant: false, restaurants: null, type: isPopular ? productController.popularType : productController.reviewType,
             products: isPopular ? productController.popularProductList : productController.reviewedProductList,

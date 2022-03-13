@@ -1,18 +1,18 @@
 import 'dart:async';
 import 'dart:io';
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/localization_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/theme_controller.dart';
-import 'package:efood_multivendor/controller/wishlist_controller.dart';
-import 'package:efood_multivendor/helper/notification_helper.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/theme/dark_theme.dart';
-import 'package:efood_multivendor/theme/light_theme.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/util/messages.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/helper/notification_helper.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/theme/dark_theme.dart';
+import 'package:sixam_mart/theme/light_theme.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/messages.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/gestures.dart';
@@ -90,7 +90,7 @@ class MyApp extends StatelessWidget {
             scrollBehavior: MaterialScrollBehavior().copyWith(
               dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
             ),
-            theme: themeController.darkTheme ? dark : light,
+            theme: themeController.darkTheme ? dark(color: themeController.darkColor) : light(color: themeController.lightColor),
             locale: localizeController.locale,
             translations: Messages(languages: languages),
             fallbackLocale: Locale(AppConstants.languages[0].languageCode, AppConstants.languages[0].countryCode),

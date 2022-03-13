@@ -1,10 +1,11 @@
 import 'dart:convert';
 
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/language_model.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -39,7 +40,7 @@ class LocalizationController extends GetxController implements GetxService {
     }catch(e) {}
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
-      locale.languageCode,
+      locale.languageCode, Get.find<SplashController>().storeCategoryID,
     );
     saveLanguage(_locale);
     HomeScreen.loadData(true);

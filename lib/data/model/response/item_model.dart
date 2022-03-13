@@ -1,11 +1,11 @@
-class ProductModel {
+class ItemModel {
   int _totalSize;
   String _limit;
   String _offset;
-  List<Product> _products;
+  List<Item> _products;
 
-  ProductModel(
-      {int totalSize, String limit, String offset, List<Product> products}) {
+  ItemModel(
+      {int totalSize, String limit, String offset, List<Item> products}) {
     this._totalSize = totalSize;
     this._limit = limit;
     this._offset = offset;
@@ -15,16 +15,16 @@ class ProductModel {
   int get totalSize => _totalSize;
   String get limit => _limit;
   String get offset => _offset;
-  List<Product> get products => _products;
+  List<Item> get products => _products;
 
-  ProductModel.fromJson(Map<String, dynamic> json) {
+  ItemModel.fromJson(Map<String, dynamic> json) {
     _totalSize = json['total_size'];
     _limit = json['limit'].toString();
     _offset = json['offset'].toString();
     if (json['products'] != null) {
       _products = [];
       json['products'].forEach((v) {
-        _products.add(new Product.fromJson(v));
+        _products.add(new Item.fromJson(v));
       });
     }
   }
@@ -41,7 +41,7 @@ class ProductModel {
   }
 }
 
-class Product {
+class Item {
   int id;
   String name;
   String description;
@@ -57,15 +57,18 @@ class Product {
   String discountType;
   String availableTimeStarts;
   String availableTimeEnds;
-  int restaurantId;
-  String restaurantName;
-  double restaurantDiscount;
+  int storeId;
+  String storeName;
+  double storeDiscount;
   bool scheduleOrder;
   double avgRating;
   int ratingCount;
   int veg;
+  double unit;
+  String unitType;
+  int totalStock;
 
-  Product(
+  Item(
       {this.id,
         this.name,
         this.description,
@@ -81,16 +84,19 @@ class Product {
         this.discountType,
         this.availableTimeStarts,
         this.availableTimeEnds,
-        this.restaurantId,
-        this.restaurantName,
-        this.restaurantDiscount,
+        this.storeId,
+        this.storeName,
+        this.storeDiscount,
         this.scheduleOrder,
         this.avgRating,
         this.ratingCount,
         this.veg,
+        this.unit,
+        this.unitType,
+        this.totalStock,
       });
 
-  Product.fromJson(Map<String, dynamic> json) {
+  Item.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     description = json['description'];
@@ -126,13 +132,16 @@ class Product {
     discountType = json['discount_type'];
     availableTimeStarts = json['available_time_starts'];
     availableTimeEnds = json['available_time_ends'];
-    restaurantId = json['restaurant_id'];
-    restaurantName = json['restaurant_name'];
-    restaurantDiscount = json['restaurant_discount'].toDouble();
+    storeId = json['store_id'];
+    storeName = json['store_name'];
+    storeDiscount = json['store_discount'].toDouble();
     scheduleOrder = json['schedule_order'];
     avgRating = json['avg_rating'].toDouble();
     ratingCount = json['rating_count'];
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
+    totalStock = json['total_stock'];
+    unit = json['unit'].toDouble();
+    unitType = json['unit_type'];
   }
 
   Map<String, dynamic> toJson() {
@@ -161,13 +170,16 @@ class Product {
     data['discount_type'] = this.discountType;
     data['available_time_starts'] = this.availableTimeStarts;
     data['available_time_ends'] = this.availableTimeEnds;
-    data['restaurant_id'] = this.restaurantId;
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_discount'] = this.restaurantDiscount;
+    data['store_id'] = this.storeId;
+    data['store_name'] = this.storeName;
+    data['store_discount'] = this.storeDiscount;
     data['schedule_order'] = this.scheduleOrder;
     data['avg_rating'] = this.avgRating;
     data['rating_count'] = this.ratingCount;
     data['veg'] = this.veg;
+    data['total_stock'] = this.totalStock;
+    data['unit'] = this.unit;
+    data['unit_type'] = this.unitType;
     return data;
   }
 }
@@ -191,18 +203,24 @@ class CategoryIds {
 class Variation {
   String type;
   double price;
+  int stock;
+  String image;
 
-  Variation({this.type, this.price});
+  Variation({this.type, this.price, this.stock, this.image});
 
   Variation.fromJson(Map<String, dynamic> json) {
     type = json['type'];
     price = json['price'].toDouble();
+    stock = int.parse(json['stock'].toString());
+    image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['type'] = this.type;
     data['price'] = this.price;
+    data['stock'] = this.stock;
+    data['image'] = this.image;
     return data;
   }
 }

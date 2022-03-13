@@ -1,14 +1,14 @@
-import 'package:efood_multivendor/data/model/response/product_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 
 class OrderDetailsModel {
   int id;
-  int foodId;
+  int itemId;
   int orderId;
   double price;
-  Product foodDetails;
+  Item itemDetails;
   List<Variation> variation;
   List<AddOn> addOns;
-  double discountOnFood;
+  double discountOnItem;
   String discountType;
   int quantity;
   double taxAmount;
@@ -20,13 +20,13 @@ class OrderDetailsModel {
 
   OrderDetailsModel(
       {this.id,
-        this.foodId,
+        this.itemId,
         this.orderId,
         this.price,
-        this.foodDetails,
+        this.itemDetails,
         this.variation,
         this.addOns,
-        this.discountOnFood,
+        this.discountOnItem,
         this.discountType,
         this.quantity,
         this.taxAmount,
@@ -38,11 +38,11 @@ class OrderDetailsModel {
 
   OrderDetailsModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    foodId = json['food_id'];
+    itemId = json['item_id'];
     orderId = json['order_id'];
     price = json['price'].toDouble();
-    foodDetails = json['food_details'] != null
-        ? new Product.fromJson(json['food_details'])
+    itemDetails = json['item_details'] != null
+        ? new Item.fromJson(json['item_details'])
         : null;
     if (json['variation'] != null) {
       variation = [];
@@ -56,7 +56,7 @@ class OrderDetailsModel {
         addOns.add(new AddOn.fromJson(v));
       });
     }
-    discountOnFood = json['discount_on_food'].toDouble();
+    discountOnItem = json['discount_on_item'].toDouble();
     discountType = json['discount_type'];
     quantity = json['quantity'];
     taxAmount = json['tax_amount'].toDouble();
@@ -70,11 +70,11 @@ class OrderDetailsModel {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['food_id'] = this.foodId;
+    data['item_id'] = this.itemId;
     data['order_id'] = this.orderId;
     data['price'] = this.price;
-    if (this.foodDetails != null) {
-      data['food_details'] = this.foodDetails.toJson();
+    if (this.itemDetails != null) {
+      data['item_details'] = this.itemDetails.toJson();
     }
     if (this.variation != null) {
       data['variation'] = this.variation.map((v) => v.toJson()).toList();
@@ -82,7 +82,7 @@ class OrderDetailsModel {
     if (this.addOns != null) {
       data['add_ons'] = this.addOns.map((v) => v.toJson()).toList();
     }
-    data['discount_on_food'] = this.discountOnFood;
+    data['discount_on_item'] = this.discountOnItem;
     data['discount_type'] = this.discountType;
     data['quantity'] = this.quantity;
     data['tax_amount'] = this.taxAmount;

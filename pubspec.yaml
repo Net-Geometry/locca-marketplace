@@ -1,5 +1,5 @@
-name: efood_multivendor
-description: A new Flutter application.
+name: sixam_mart
+description: A multi-vendor multiple e-commerce app.
 publish_to: 'none' #
 version: 1.0.0+1
 
@@ -41,6 +41,7 @@ dependencies:
 #  google_sign_in: ^5.2.1
 #  flutter_facebook_auth: ^3.5.7
   fwfh_text_style: ^2.7.2
+  photo_view: ^0.13.0
 
 dev_dependencies:
   flutter_test:

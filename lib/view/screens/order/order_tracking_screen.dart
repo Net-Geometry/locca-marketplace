@@ -2,17 +2,18 @@ import 'dart:collection';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/controller/order_controller.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/screens/order/widget/track_details_view.dart';
-import 'package:efood_multivendor/view/screens/order/widget/tracking_stepper_widget.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/screens/order/widget/track_details_view.dart';
+import 'package:sixam_mart/view/screens/order/widget/tracking_stepper_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
@@ -86,7 +87,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
               _controller = controller;
               _isLoading = false;
               setMarker(
-                _track.restaurant, _track.deliveryMan ?? DeliveryMan(location: ''),
+                _track.store, _track.deliveryMan ?? DeliveryMan(location: ''),
                 _track.orderType == 'take_away' ? Get.find<LocationController>().position.latitude == 0 ? _track.deliveryAddress : AddressModel(
                   latitude: Get.find<LocationController>().position.latitude.toString(),
                   longitude: Get.find<LocationController>().position.longitude.toString(),
@@ -114,7 +115,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     );
   }
 
-  void setMarker(Restaurant restaurant, DeliveryMan deliveryMan, AddressModel addressModel, bool takeAway) async {
+  void setMarker(Store restaurant, DeliveryMan deliveryMan, AddressModel addressModel, bool takeAway) async {
     try {
       Uint8List restaurantImageData = await convertAssetToUnit8List(Images.restaurant_marker, width: 100);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.delivery_man_marker, width: 100);
@@ -167,7 +168,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         markerId: MarkerId('restaurant'),
         position: LatLng(double.parse(restaurant.latitude), double.parse(restaurant.longitude)),
         infoWindow: InfoWindow(
-          title: 'restaurant'.tr,
+          title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText ? 'restaurant'.tr : 'store'.tr,
           snippet: restaurant.address,
         ),
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),

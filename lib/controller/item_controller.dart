@@ -1,20 +1,21 @@
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/body/review_body.dart';
-import 'package:efood_multivendor/data/model/response/cart_model.dart';
-import 'package:efood_multivendor/data/model/response/order_details_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/response_model.dart';
-import 'package:efood_multivendor/data/repository/product_repo.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/review_body.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
-class ProductController extends GetxController implements GetxService {
-  final ProductRepo productRepo;
-  ProductController({@required this.productRepo});
+class ItemController extends GetxController implements GetxService {
+  final ItemRepo productRepo;
+  ItemController({@required this.productRepo});
 
   // Latest products
-  List<Product> _popularProductList;
-  List<Product> _reviewedProductList;
+  List<Item> _popularProductList;
+  List<Item> _reviewedProductList;
   bool _isLoading = false;
   List<int> _variationIndex;
   int _quantity = 1;
@@ -23,9 +24,10 @@ class ProductController extends GetxController implements GetxService {
   String _popularType = 'all';
   String _reviewedType = 'all';
   static List<String> _productTypeList = ['all', 'veg', 'non_veg'];
+  int _imageIndex = 0;
 
-  List<Product> get popularProductList => _popularProductList;
-  List<Product> get reviewedProductList => _reviewedProductList;
+  List<Item> get popularProductList => _popularProductList;
+  List<Item> get reviewedProductList => _reviewedProductList;
   bool get isLoading => _isLoading;
   List<int> get variationIndex => _variationIndex;
   int get quantity => _quantity;
@@ -34,6 +36,7 @@ class ProductController extends GetxController implements GetxService {
   String get popularType => _popularType;
   String get reviewType => _reviewedType;
   List<String> get productTypeList => _productTypeList;
+  int get imageIndex => _imageIndex;
 
   Future<void> getPopularProductList(bool reload, String type, bool notify) async {
     _popularType = type;
@@ -44,10 +47,10 @@ class ProductController extends GetxController implements GetxService {
       update();
     }
     if(_popularProductList == null || reload) {
-      Response response = await productRepo.getPopularProductList(type);
+      Response response = await productRepo.getPopularItemList(type);
       if (response.statusCode == 200) {
         _popularProductList = [];
-        _popularProductList.addAll(ProductModel.fromJson(response.body).products);
+        _popularProductList.addAll(ItemModel.fromJson(response.body).products);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -65,10 +68,10 @@ class ProductController extends GetxController implements GetxService {
       update();
     }
     if(_reviewedProductList == null || reload) {
-      Response response = await productRepo.getReviewedProductList(type);
+      Response response = await productRepo.getReviewedItemList(type);
       if (response.statusCode == 200) {
         _reviewedProductList = [];
-        _reviewedProductList.addAll(ProductModel.fromJson(response.body).products);
+        _reviewedProductList.addAll(ItemModel.fromJson(response.body).products);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -82,7 +85,7 @@ class ProductController extends GetxController implements GetxService {
     update();
   }
 
-  void initData(Product product, CartModel cart) {
+  void initData(Item product, CartModel cart) {
     _variationIndex = [];
     _addOnQtyList = [];
     _addOnActiveList = [];
@@ -132,9 +135,13 @@ class ProductController extends GetxController implements GetxService {
     update();
   }
 
-  void setQuantity(bool isIncrement) {
+  void setQuantity(bool isIncrement, int stock) {
     if (isIncrement) {
-      _quantity = _quantity + 1;
+      if(_quantity >= stock) {
+        showCustomSnackBar('out_of_stock'.tr);
+      }else {
+        _quantity = _quantity + 1;
+      }
     } else {
       _quantity = _quantity - 1;
     }
@@ -143,6 +150,7 @@ class ProductController extends GetxController implements GetxService {
 
   void setCartVariationIndex(int index, int i) {
     _variationIndex[index] = i;
+    _quantity = 1;
     update();
   }
 
@@ -224,6 +232,13 @@ class ProductController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return responseModel;
+  }
+
+  void setImageIndex(int index, bool notify) {
+    _imageIndex = index;
+    if(notify) {
+      update();
+    }
   }
 
 }

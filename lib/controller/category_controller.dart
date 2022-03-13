@@ -1,8 +1,8 @@
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/response/category_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/data/repository/category_repo.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/category_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/repository/category_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -12,10 +12,10 @@ class CategoryController extends GetxController implements GetxService {
 
   List<CategoryModel> _categoryList;
   List<CategoryModel> _subCategoryList;
-  List<Product> _categoryProductList;
-  List<Restaurant> _categoryRestList;
-  List<Product> _searchProductList = [];
-  List<Restaurant> _searchRestList = [];
+  List<Item> _categoryProductList;
+  List<Store> _categoryRestList;
+  List<Item> _searchProductList = [];
+  List<Store> _searchRestList = [];
   List<bool> _interestSelectedList;
   bool _isLoading = false;
   int _pageSize;
@@ -31,10 +31,10 @@ class CategoryController extends GetxController implements GetxService {
 
   List<CategoryModel> get categoryList => _categoryList;
   List<CategoryModel> get subCategoryList => _subCategoryList;
-  List<Product> get categoryProductList => _categoryProductList;
-  List<Restaurant> get categoryRestList => _categoryRestList;
-  List<Product> get searchProductList => _searchProductList;
-  List<Restaurant> get searchRestList => _searchRestList;
+  List<Item> get categoryProductList => _categoryProductList;
+  List<Store> get categoryRestList => _categoryRestList;
+  List<Item> get searchProductList => _searchProductList;
+  List<Store> get searchRestList => _searchRestList;
   List<bool> get interestSelectedList => _interestSelectedList;
   bool get isLoading => _isLoading;
   int get pageSize => _pageSize;
@@ -104,8 +104,8 @@ class CategoryController extends GetxController implements GetxService {
       if (offset == 1) {
         _categoryProductList = [];
       }
-      _categoryProductList.addAll(ProductModel.fromJson(response.body).products);
-      _pageSize = ProductModel.fromJson(response.body).totalSize;
+      _categoryProductList.addAll(ItemModel.fromJson(response.body).products);
+      _pageSize = ItemModel.fromJson(response.body).totalSize;
       _isLoading = false;
     } else {
       ApiChecker.checkApi(response);
@@ -125,13 +125,13 @@ class CategoryController extends GetxController implements GetxService {
       }
       _categoryRestList = null;
     }
-    Response response = await categoryRepo.getCategoryRestaurantList(categoryID, offset, type);
+    Response response = await categoryRepo.getCategoryStoreList(categoryID, offset, type);
     if (response.statusCode == 200) {
       if (offset == 1) {
         _categoryRestList = [];
       }
-      _categoryRestList.addAll(RestaurantModel.fromJson(response.body).restaurants);
-      _restPageSize = ProductModel.fromJson(response.body).totalSize;
+      _categoryRestList.addAll(StoreModel.fromJson(response.body).stores);
+      _restPageSize = ItemModel.fromJson(response.body).totalSize;
       _isLoading = false;
     } else {
       ApiChecker.checkApi(response);
@@ -164,11 +164,11 @@ class CategoryController extends GetxController implements GetxService {
           if (_isRestaurant) {
             _restResultText = query;
             _searchRestList = [];
-            _searchRestList.addAll(RestaurantModel.fromJson(response.body).restaurants);
+            _searchRestList.addAll(StoreModel.fromJson(response.body).stores);
           } else {
             _prodResultText = query;
             _searchProductList = [];
-            _searchProductList.addAll(ProductModel.fromJson(response.body).products);
+            _searchProductList.addAll(ItemModel.fromJson(response.body).products);
           }
         }
       } else {

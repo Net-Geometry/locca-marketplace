@@ -1,10 +1,11 @@
 import 'dart:async';
 
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/data/model/body/signup_body.dart';
-import 'package:efood_multivendor/data/model/body/social_log_in_body.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/body/signup_body.dart';
+import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
@@ -98,7 +99,10 @@ class AuthRepo {
   // for  user token
   Future<bool> saveUserToken(String token) async {
     apiClient.token = token;
-    apiClient.updateHeader(token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE));
+    apiClient.updateHeader(
+      token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
+      Get.find<SplashController>().storeCategoryID,
+    );
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }
 
@@ -119,7 +123,7 @@ class AuthRepo {
     sharedPreferences.setStringList(AppConstants.CART_LIST, []);
     sharedPreferences.remove(AppConstants.USER_ADDRESS);
     apiClient.token = null;
-    apiClient.updateHeader(null, null, null);
+    apiClient.updateHeader(null, null, null, null);
     return true;
   }
 

@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/data/model/response/onboarding_model.dart';
-import 'package:efood_multivendor/util/images.dart';
+import 'package:sixam_mart/data/model/response/onboarding_model.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:get/get.dart';
 
 class OnBoardingRepo {

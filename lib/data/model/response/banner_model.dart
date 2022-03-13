@@ -1,6 +1,6 @@
-import 'package:efood_multivendor/data/model/response/basic_campaign_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 
 class BannerModel {
   List<BasicCampaignModel> campaigns;
@@ -40,19 +40,19 @@ class Banner {
   String title;
   String type;
   String image;
-  Restaurant restaurant;
-  Product food;
+  Store store;
+  Item item;
 
   Banner(
-      {this.id, this.title, this.type, this.image, this.restaurant, this.food});
+      {this.id, this.title, this.type, this.image, this.store, this.item});
 
   Banner.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     type = json['type'];
     image = json['image'];
-    restaurant = json['restaurant'] != null ? Restaurant.fromJson(json['restaurant']) : null;
-    food = json['food'] != null ? Product.fromJson(json['food']) : null;
+    store = json['store'] != null ? Store.fromJson(json['store']) : null;
+    item = json['item'] != null ? Item.fromJson(json['item']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -61,11 +61,11 @@ class Banner {
     data['title'] = this.title;
     data['type'] = this.type;
     data['image'] = this.image;
-    if (this.restaurant != null) {
-      data['restaurant'] = this.restaurant.toJson();
+    if (this.store != null) {
+      data['store'] = this.store.toJson();
     }
-    if (this.food != null) {
-      data['food'] = this.food.toJson();
+    if (this.item != null) {
+      data['item'] = this.item.toJson();
     }
     return data;
   }

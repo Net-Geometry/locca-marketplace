@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/data/model/response/cart_model.dart';
-import 'package:efood_multivendor/data/repository/cart_repo.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -69,7 +69,7 @@ class CartController extends GetxController implements GetxService {
 
   bool isExistInCart(CartModel cartModel, bool isUpdate, int cartIndex) {
     for(int index=0; index<_cartList.length; index++) {
-      if(_cartList[index].product.id == cartModel.product.id && (_cartList[index].variation.length > 0 ? _cartList[index].variation[0].type
+      if(_cartList[index].item.id == cartModel.item.id && (_cartList[index].variation.length > 0 ? _cartList[index].variation[0].type
           == cartModel.variation[0].type : true)) {
         if((isUpdate && index == cartIndex)) {
           return false;
@@ -83,7 +83,7 @@ class CartController extends GetxController implements GetxService {
 
   bool existAnotherRestaurantProduct(int restaurantID) {
     for(CartModel cartModel in _cartList) {
-      if(cartModel.product.restaurantId != restaurantID) {
+      if(cartModel.item.storeId != restaurantID) {
         return true;
       }
     }

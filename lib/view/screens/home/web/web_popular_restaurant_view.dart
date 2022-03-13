@@ -1,38 +1,39 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/theme_controller.dart';
-import 'package:efood_multivendor/controller/wishlist_controller.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/discount_tag.dart';
-import 'package:efood_multivendor/view/base/not_available_widget.dart';
-import 'package:efood_multivendor/view/base/rating_bar.dart';
-import 'package:efood_multivendor/view/base/title_widget.dart';
-import 'package:efood_multivendor/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/not_available_widget.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
+import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class WebPopularRestaurantView extends StatelessWidget {
-  final RestaurantController restController;
+  final StoreController restController;
   final bool isPopular;
   WebPopularRestaurantView({@required this.restController, @required this.isPopular});
 
   @override
   Widget build(BuildContext context) {
-    List<Restaurant> _restaurantList = isPopular ? restController.popularRestaurantList : restController.latestRestaurantList;
+    List<Store> _restaurantList = isPopular ? restController.popularRestaurantList : restController.latestRestaurantList;
 
     return Column(
       children: [
         Padding(
           padding: EdgeInsets.fromLTRB(10, 15, 10, 10),
-          child: TitleWidget(title: isPopular ? 'popular_restaurants'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
+          child: TitleWidget(title: isPopular ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+              ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
         ),
 
         _restaurantList != null ? GridView.builder(
@@ -90,7 +91,7 @@ class WebPopularRestaurantView extends StatelessWidget {
                     ClipRRect(
                       borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
                       child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel.baseUrls.restaurantCoverPhotoUrl}'
+                        image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}'
                             '/${_restaurantList[index].coverPhoto}',
                         height: 120, width: 300, fit: BoxFit.cover,
                       ),
@@ -167,7 +168,7 @@ class WebPopularRestaurantView extends StatelessWidget {
 }
 
 class PopularRestaurantShimmer extends StatelessWidget {
-  final RestaurantController restController;
+  final StoreController restController;
   PopularRestaurantShimmer({@required this.restController});
 
   @override

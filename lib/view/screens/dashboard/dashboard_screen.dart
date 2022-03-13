@@ -1,14 +1,14 @@
 import 'dart:async';
 
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/cart_widget.dart';
-import 'package:efood_multivendor/view/screens/cart/cart_screen.dart';
-import 'package:efood_multivendor/view/screens/dashboard/widget/bottom_nav_item.dart';
-import 'package:efood_multivendor/view/screens/favourite/favourite_screen.dart';
-import 'package:efood_multivendor/view/screens/home/home_screen.dart';
-import 'package:efood_multivendor/view/screens/menu/menu_screen.dart';
-import 'package:efood_multivendor/view/screens/order/order_screen.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/cart_widget.dart';
+import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
+import 'package:sixam_mart/view/screens/dashboard/widget/bottom_nav_item.dart';
+import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/view/screens/menu/menu_screen.dart';
+import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

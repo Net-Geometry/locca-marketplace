@@ -1,15 +1,16 @@
-import 'package:efood_multivendor/controller/category_controller.dart';
-import 'package:efood_multivendor/controller/localization_controller.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/cart_widget.dart';
-import 'package:efood_multivendor/view/base/product_view.dart';
-import 'package:efood_multivendor/view/base/veg_filter_widget.dart';
-import 'package:efood_multivendor/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_widget.dart';
+import 'package:sixam_mart/view/base/product_view.dart';
+import 'package:sixam_mart/view/base/veg_filter_widget.dart';
+import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -71,8 +72,8 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CategoryController>(builder: (catController) {
-      List<Product> _products;
-      List<Restaurant> _restaurants;
+      List<Item> _products;
+      List<Store> _restaurants;
       if(catController.categoryProductList != null && catController.searchProductList != null) {
         _products = [];
         if (catController.isSearching) {
@@ -210,8 +211,9 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
                   unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                   tabs: [
-                    Tab(text: 'food'.tr),
-                    Tab(text: 'restaurants'.tr),
+                    Tab(text: 'item'.tr),
+                    Tab(text: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                        ? 'restaurants'.tr : 'stores'.tr),
                   ],
                 ),
               )),
@@ -272,13 +274,15 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
                     SingleChildScrollView(
                       controller: scrollController,
                       child: ProductView(
-                        isRestaurant: false, products: _products, restaurants: null, noDataText: 'no_category_food_found'.tr,
+                        isRestaurant: false, products: _products, restaurants: null, noDataText: 'no_category_item_found'.tr,
                       ),
                     ),
                     SingleChildScrollView(
                       controller: restaurantScrollController,
                       child: ProductView(
-                        isRestaurant: true, products: null, restaurants: _restaurants, noDataText: 'no_category_restaurant_found'.tr,
+                        isRestaurant: true, products: null, restaurants: _restaurants,
+                        noDataText: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                            ? 'no_category_restaurant_found'.tr : 'no_category_store_found'.tr,
                       ),
                     ),
                   ],

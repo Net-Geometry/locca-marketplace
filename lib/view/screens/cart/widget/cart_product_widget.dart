@@ -1,15 +1,15 @@
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/cart_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/product_bottom_sheet.dart';
-import 'package:efood_multivendor/view/base/quantity_button.dart';
-import 'package:efood_multivendor/view/base/rating_bar.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/quantity_button.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -30,7 +30,7 @@ class CartProductWidget extends StatelessWidget {
       _ids.add(addOn.id);
       _qtys.add(addOn.quantity);
     });
-    cart.product.addOns.forEach((addOn) {
+    cart.item.addOns.forEach((addOn) {
       if (_ids.contains(addOn.id)) {
         _addOnText = _addOnText + '${(_index == 0) ? '' : ',  '}${addOn.name} (${_qtys[_index]})';
         _index = _index + 1;
@@ -40,14 +40,14 @@ class CartProductWidget extends StatelessWidget {
     String _variationText = '';
     if(cart.variation.length > 0) {
       List<String> _variationTypes = cart.variation[0].type.split('-');
-      if(_variationTypes.length == cart.product.choiceOptions.length) {
+      if(_variationTypes.length == cart.item.choiceOptions.length) {
         int _index = 0;
-        cart.product.choiceOptions.forEach((choice) {
+        cart.item.choiceOptions.forEach((choice) {
           _variationText = _variationText + '${(_index == 0) ? '' : ',  '}${choice.title} - ${_variationTypes[_index]}';
           _index = _index + 1;
         });
       }else {
-        _variationText = cart.product.variations[0].type;
+        _variationText = cart.item.variations[0].type;
       }
     }
 
@@ -59,9 +59,9 @@ class CartProductWidget extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             backgroundColor: Colors.transparent,
-            builder: (con) => ProductBottomSheet(product: cart.product, cartIndex: cartIndex, cart: cart),
+            builder: (con) => ProductBottomSheet(product: cart.item, cartIndex: cartIndex, cart: cart),
           ) : showDialog(context: context, builder: (con) => Dialog(
-            child: ProductBottomSheet(product: cart.product, cartIndex: cartIndex, cart: cart),
+            child: ProductBottomSheet(product: cart.item, cartIndex: cartIndex, cart: cart),
           ));
         },
         child: Container(
@@ -93,7 +93,7 @@ class CartProductWidget extends StatelessWidget {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel.baseUrls.productImageUrl}/${cart.product.image}',
+                              image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${cart.item.image}',
                               height: 65, width: 70, fit: BoxFit.cover,
                             ),
                           ),
@@ -114,12 +114,12 @@ class CartProductWidget extends StatelessWidget {
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                           Text(
-                            cart.product.name,
+                            cart.item.name,
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                             maxLines: 2, overflow: TextOverflow.ellipsis,
                           ),
                           SizedBox(height: 2),
-                          RatingBar(rating: cart.product.avgRating, size: 12, ratingCount: cart.product.ratingCount),
+                          RatingBar(rating: cart.item.avgRating, size: 12, ratingCount: cart.item.ratingCount),
                           SizedBox(height: 5),
                           Text(
                             PriceConverter.convertPrice(cart.discountedPrice+cart.discountAmount),
@@ -129,14 +129,16 @@ class CartProductWidget extends StatelessWidget {
                       ),
 
                       Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Get.find<SplashController>().configModel.toggleVegNonVeg ? Container(
+                        (Get.find<SplashController>().configModel.moduleConfig.module.unit
+                        || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
                           padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             color: Theme.of(context).primaryColor,
                           ),
                           child: Text(
-                            cart.product.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                            Get.find<SplashController>().configModel.toggleVegNonVeg ? cart.item.veg == 0
+                                ? 'non_veg'.tr : 'veg'.tr : '${cart.item.unit} ${cart.item.unitType}',
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                           ),
                         ) : SizedBox(),
@@ -184,7 +186,7 @@ class CartProductWidget extends StatelessWidget {
                       ]),
                     ) : SizedBox(),
 
-                    cart.product.variations.length > 0 ? Padding(
+                    cart.item.variations.length > 0 ? Padding(
                       padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                       child: Row(children: [
                         SizedBox(width: 80),

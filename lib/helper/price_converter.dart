@@ -1,4 +1,4 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:get/get.dart';
 
 class PriceConverter {
@@ -39,4 +39,5 @@ class PriceConverter {
   static String percentageCalculation(String price, String discount, String discountType) {
     return '$discount${discountType == 'percent' ? '%' : Get.find<SplashController>().configModel.currencySymbol} OFF';
   }
+
 }

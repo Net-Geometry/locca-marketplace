@@ -1,31 +1,31 @@
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/theme_controller.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/discount_tag.dart';
-import 'package:efood_multivendor/view/base/not_available_widget.dart';
-import 'package:efood_multivendor/view/base/product_bottom_sheet.dart';
-import 'package:efood_multivendor/view/base/rating_bar.dart';
-import 'package:efood_multivendor/view/base/title_widget.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/not_available_widget.dart';
+import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
+import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class PopularFoodView extends StatelessWidget {
   final bool isPopular;
-  final ProductController productController;
+  final ItemController productController;
   PopularFoodView({@required this.productController, @required this.isPopular});
 
   @override
   Widget build(BuildContext context) {
-    List<Product> _foodList = isPopular ? productController.popularProductList : productController.reviewedProductList;
+    List<Item> _foodList = isPopular ? productController.popularProductList : productController.reviewedProductList;
     ScrollController _scrollController = ScrollController();
 
     return Column(
@@ -33,7 +33,7 @@ class PopularFoodView extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(10, 15, 10, 10),
           child: TitleWidget(
-            title: isPopular ? 'popular_foods_nearby'.tr : 'best_reviewed_food'.tr,
+            title: isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr,
             onTap: () => Get.toNamed(RouteHelper.getPopularFoodRoute(isPopular)),
           ),
         ),
@@ -89,7 +89,7 @@ class PopularFoodView extends StatelessWidget {
                         ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel.baseUrls.productImageUrl}'
+                            image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
                                 '/${_foodList[index].image}',
                             height: 80, width: 70, fit: BoxFit.cover,
                           ),
@@ -113,7 +113,7 @@ class PopularFoodView extends StatelessWidget {
                             SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                             Text(
-                              _foodList[index].restaurantName,
+                              _foodList[index].storeName,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                               maxLines: 1, overflow: TextOverflow.ellipsis,
                             ),

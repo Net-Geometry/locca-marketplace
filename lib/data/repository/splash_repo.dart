@@ -1,5 +1,8 @@
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'dart:convert';
+
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -48,6 +51,21 @@ class SplashRepo {
 
   bool showIntro() {
     return sharedPreferences.getBool(AppConstants.INTRO);
+  }
+
+  Future<void> setStoreCategory(int storeCategoryID) async {
+    AddressModel _addressModel;
+    try {
+      _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
+    }catch(e) {}
+    apiClient.updateHeader(
+      sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), storeCategoryID,
+    );
+  }
+
+  Future<Response> getStoreCategories() async {
+    return await apiClient.getData(AppConstants.STORE_CATEGORIES_URI);
   }
 
 }

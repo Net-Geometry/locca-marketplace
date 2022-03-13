@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/screens/order/widget/custom_stepper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/screens/order/widget/custom_stepper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -39,10 +39,10 @@ class TrackingStepperWidget extends StatelessWidget {
           title: 'order_confirmed'.tr, isActive: _status > 0, haveLeftBar: true, haveRightBar: true, rightActive: _status > 1,
         ),
         CustomStepper(
-          title: 'preparing_food'.tr, isActive: _status > 1, haveLeftBar: true, haveRightBar: true, rightActive: _status > 2,
+          title: 'preparing_item'.tr, isActive: _status > 1, haveLeftBar: true, haveRightBar: true, rightActive: _status > 2,
         ),
         CustomStepper(
-          title: takeAway ? 'ready_for_handover'.tr : 'food_on_the_way'.tr, isActive: _status > 2, haveLeftBar: true, haveRightBar: true, rightActive: _status > 3,
+          title: takeAway ? 'ready_for_handover'.tr : 'delivery_on_the_way'.tr, isActive: _status > 2, haveLeftBar: true, haveRightBar: true, rightActive: _status > 3,
         ),
         CustomStepper(
           title: 'delivered'.tr, isActive: _status > 3, haveLeftBar: true, haveRightBar: false, rightActive: _status > 4,

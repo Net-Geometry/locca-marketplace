@@ -1,35 +1,37 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/coupon_controller.dart';
-import 'package:efood_multivendor/controller/localization_controller.dart';
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/controller/order_controller.dart';
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/user_controller.dart';
-import 'package:efood_multivendor/data/model/body/place_order_body.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/cart_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/custom_text_field.dart';
-import 'package:efood_multivendor/view/base/not_logged_in_screen.dart';
-import 'package:efood_multivendor/view/screens/address/widget/address_widget.dart';
-import 'package:efood_multivendor/view/screens/cart/widget/delivery_option_button.dart';
-import 'package:efood_multivendor/view/screens/checkout/widget/payment_button.dart';
-import 'package:efood_multivendor/view/screens/checkout/widget/slot_widget.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/base/image_picker_widget.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
+import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/slot_widget.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
 
@@ -66,7 +68,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       _isDigitalPaymentActive = Get.find<SplashController>().configModel.digitalPayment;
       _cartList = [];
       widget.fromCart ? _cartList.addAll(Get.find<CartController>().cartList) : _cartList.addAll(widget.cartList);
-      Get.find<RestaurantController>().initCheckoutData(_cartList[0].product.restaurantId);
+      Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
     }
   }
 
@@ -97,7 +99,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           }
         }
 
-        return GetBuilder<RestaurantController>(builder: (restController) {
+        return GetBuilder<StoreController>(builder: (restController) {
           bool _todayClosed = false;
           bool _tomorrowClosed = false;
           if(restController.restaurant != null) {
@@ -132,7 +134,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _cartList.forEach((cartModel) {
                   List<AddOns> _addOnList = [];
                   cartModel.addOnIds.forEach((addOnId) {
-                    for (AddOns addOns in cartModel.product.addOns) {
+                    for (AddOns addOns in cartModel.item.addOns) {
                       if (addOns.id == addOnId.id) {
                         _addOnList.add(addOns);
                         break;
@@ -146,10 +148,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _price = _price + (cartModel.price * cartModel.quantity);
                   double _dis = (restController.restaurant.discount != null
                       && DateConverter.isAvailable(restController.restaurant.discount.startTime, restController.restaurant.discount.endTime))
-                      ? restController.restaurant.discount.discount : cartModel.product.discount;
+                      ? restController.restaurant.discount.discount : cartModel.item.discount;
                   String _disType = (restController.restaurant.discount != null
                       && DateConverter.isAvailable(restController.restaurant.discount.startTime, restController.restaurant.discount.endTime))
-                      ? 'percent' : cartModel.product.discountType;
+                      ? 'percent' : cartModel.item.discountType;
                   _discount = _discount + ((cartModel.price - PriceConverter.convertWithDiscount(cartModel.price, _dis, _disType)) * cartModel.quantity);
                 });
                 if (restController.restaurant != null && restController.restaurant.discount != null) {
@@ -247,7 +249,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             height: 50,
                             child: ((orderController.selectedDateSlot == 0 && _todayClosed)
                                 || (orderController.selectedDateSlot == 1 && _tomorrowClosed))
-                                ? Center(child: Text('restaurant_is_closed'.tr)) : orderController.timeSlots != null
+                                ? Center(child: Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                                ? 'restaurant_is_closed'.tr : 'store_is_closed')) : orderController.timeSlots != null
                                 ? orderController.timeSlots.length > 0 ? ListView.builder(
                               scrollDirection: Axis.horizontal,
                               shrinkWrap: true,
@@ -345,7 +348,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         _isCashOnDeliveryActive ? PaymentButton(
                           icon: Images.cash_on_delivery,
                           title: 'cash_on_delivery'.tr,
-                          subtitle: 'pay_your_payment_after_getting_food'.tr,
+                          subtitle: 'pay_your_payment_after_getting_item'.tr,
                           index: 0,
                         ) : SizedBox(),
                         _isDigitalPaymentActive ? PaymentButton(
@@ -365,6 +368,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           capitalization: TextCapitalization.sentences,
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                        Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('prescription'.tr, style: robotoMedium),
+                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          ImagePickerWidget(
+                            image: '', pickedFile: orderController.orderAttachment,
+                            onTap: () => orderController.pickImage(),
+                          ),
+                        ]) : SizedBox(),
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('subtotal'.tr, style: robotoMedium),
@@ -440,10 +452,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         _scheduleEndDate = DateTime(_date.year, _date.month, _date.day, _endTime.hour, _endTime.minute+1);
                         for (CartModel cart in _cartList) {
                           if (!DateConverter.isAvailable(
-                            cart.product.availableTimeStarts, cart.product.availableTimeEnds,
+                            cart.item.availableTimeStarts, cart.item.availableTimeEnds,
                             time: restController.restaurant.scheduleOrder ? _scheduleStartDate : null,
                           ) && !DateConverter.isAvailable(
-                            cart.product.availableTimeStarts, cart.product.availableTimeEnds,
+                            cart.item.availableTimeStarts, cart.item.availableTimeEnds,
                             time: restController.restaurant.scheduleOrder ? _scheduleEndDate : null,
                           )) {
                             _isAvailable = false;
@@ -456,12 +468,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       }else if(_orderAmount < restController.restaurant.minimumOrder) {
                         showCustomSnackBar('${'minimum_order_amount_is'.tr} ${restController.restaurant.minimumOrder}');
                       }else if((orderController.selectedDateSlot == 0 && _todayClosed) || (orderController.selectedDateSlot == 1 && _tomorrowClosed)) {
-                        showCustomSnackBar('restaurant_is_closed'.tr);
+                        showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                            ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
                       }else if (orderController.timeSlots == null || orderController.timeSlots.length == 0) {
                         if(restController.restaurant.scheduleOrder) {
                           showCustomSnackBar('select_a_time'.tr);
                         }else {
-                          showCustomSnackBar('restaurant_is_closed'.tr);
+                          showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                              ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
                         }
                       }else if (!_isAvailable) {
                         showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
@@ -479,7 +493,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             _addOnQtyList.add(addOn.quantity);
                           });
                           carts.add(Cart(
-                            cart.isCampaign ? null : cart.product.id, cart.isCampaign ? cart.product.id : null,
+                            cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
                             cart.discountedPrice.toString(), '', cart.variation,
                             cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
                           ));
@@ -496,7 +510,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               : 'digital_payment' : 'digital_payment',
                           couponCode: (Get.find<CouponController>().discount > 0 || (Get.find<CouponController>().coupon != null
                               && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon.code : null,
-                          restaurantId: _cartList[0].product.restaurantId,
+                          storeId: _cartList[0].item.storeId,
                           address: _address.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
                           contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
                               '${Get.find<UserController>().userInfoModel.lName}',
@@ -522,6 +536,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<CartController>().clearCartList();
       }
       Get.find<OrderController>().stopLoader();
+      HomeScreen.loadData(true);
       if(_isCashOnDeliveryActive && Get.find<OrderController>().paymentMethodIndex == 0) {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success'));
       }else {

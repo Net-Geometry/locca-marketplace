@@ -1,20 +1,20 @@
-import 'package:efood_multivendor/data/model/response/language_model.dart';
-import 'package:efood_multivendor/util/images.dart';
+import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
-  static const String APP_NAME = 'StackFood';
-  static const double APP_VERSION = 5.3;
+  static const String APP_NAME = '6amMart';
+  static const double APP_VERSION = 1.0;
 
-  static const String BASE_URL = 'https://stackfood-admin.6amtech.com';
+  static const String BASE_URL = 'http://develop.6amtech.net/6ammart';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
-  static const String RESTAURANT_PRODUCT_URI = '/api/v1/products/latest';
-  static const String POPULAR_PRODUCT_URI = '/api/v1/products/popular';
-  static const String REVIEWED_PRODUCT_URI = '/api/v1/products/most-reviewed';
-  static const String SEARCH_PRODUCT_URI = '/api/v1/products/details/';
+  static const String STORE_ITEM_URI = '/api/v1/items/latest';
+  static const String POPULAR_ITEM_URI = '/api/v1/items/popular';
+  static const String REVIEWED_ITEM_URI = '/api/v1/items/most-reviewed';
+  static const String SEARCH_ITEM_URI = '/api/v1/items/details/';
   static const String SUB_CATEGORY_URI = '/api/v1/categories/childes/';
-  static const String CATEGORY_PRODUCT_URI = '/api/v1/categories/products/';
-  static const String CATEGORY_RESTAURANT_URI = '/api/v1/categories/restaurants/';
+  static const String CATEGORY_ITEM_URI = '/api/v1/categories/items/';
+  static const String CATEGORY_STORE_URI = '/api/v1/categories/stores/';
   static const String CONFIG_URI = '/api/v1/config';
   static const String TRACK_URI = '/api/v1/customer/order/track?order_id=';
   static const String MESSAGE_URI = '/api/v1/customer/message/get';
@@ -34,7 +34,7 @@ class AppConstants {
   static const String REMOVE_ADDRESS_URI = '/api/v1/customer/address/delete?address_id=';
   static const String ADD_ADDRESS_URI = '/api/v1/customer/address/add';
   static const String UPDATE_ADDRESS_URI = '/api/v1/customer/address/update/';
-  static const String SET_MENU_URI = '/api/v1/products/set-menu';
+  static const String SET_MENU_URI = '/api/v1/items/set-menu';
   static const String CUSTOMER_INFO_URI = '/api/v1/customer/info';
   static const String COUPON_URI = '/api/v1/coupon/list';
   static const String COUPON_APPLY_URI = '/api/v1/coupon/apply?code=';
@@ -49,20 +49,20 @@ class AppConstants {
   static const String NOTIFICATION_URI = '/api/v1/customer/notifications';
   static const String UPDATE_PROFILE_URI = '/api/v1/customer/update-profile';
   static const String SEARCH_URI = '/api/v1/';
-  static const String REVIEW_URI = '/api/v1/products/reviews/submit';
-  static const String PRODUCT_DETAILS_URI = '/api/v1/products/details/';
+  static const String REVIEW_URI = '/api/v1/items/reviews/submit';
+  static const String ITEM_DETAILS_URI = '/api/v1/items/details/';
   static const String LAST_LOCATION_URI = '/api/v1/delivery-man/last-location?order_id=';
   static const String DELIVER_MAN_REVIEW_URI = '/api/v1/delivery-man/reviews/submit';
-  static const String RESTAURANT_URI = '/api/v1/restaurants/get-restaurants';
-  static const String POPULAR_RESTAURANT_URI = '/api/v1/restaurants/popular';
-  static const String LATEST_RESTAURANT_URI = '/api/v1/restaurants/latest';
-  static const String RESTAURANT_DETAILS_URI = '/api/v1/restaurants/details/';
+  static const String STORE_URI = '/api/v1/stores/get-stores';
+  static const String POPULAR_STORE_URI = '/api/v1/stores/popular';
+  static const String LATEST_STORE_URI = '/api/v1/stores/latest';
+  static const String STORE_DETAILS_URI = '/api/v1/stores/details/';
   static const String BASIC_CAMPAIGN_URI = '/api/v1/campaigns/basic';
   static const String ITEM_CAMPAIGN_URI = '/api/v1/campaigns/item';
   static const String BASIC_CAMPAIGN_DETAILS_URI = '/api/v1/campaigns/basic-campaign-details?basic_campaign_id=';
   static const String INTEREST_URI = '/api/v1/customer/update-interest';
-  static const String SUGGESTED_FOOD_URI = '/api/v1/customer/suggested-foods';
-  static const String RESTAURANT_REVIEW_URI = '/api/v1/restaurants/reviews';
+  static const String SUGGESTED_ITEM_URI = '/api/v1/customer/suggested-items';
+  static const String STORE_REVIEW_URI = '/api/v1/stores/reviews';
   static const String DISTANCE_MATRIX_URI = '/api/v1/config/distance-api';
   static const String SEARCH_LOCATION_URI = '/api/v1/config/place-api-autocomplete';
   static const String PLACE_DETAILS_URI = '/api/v1/config/place-api-details';
@@ -70,23 +70,26 @@ class AppConstants {
   static const String SOCIAL_LOGIN_URL = '/api/v1/auth/social-login';
   static const String SOCIAL_REGISTER_URL = '/api/v1/auth/social-register';
   static const String UPDATE_ZONE_URL = '/api/v1/customer/update-zone';
+  static const String STORE_CATEGORIES_URI = '/api/v1/categories/store-category';
 
   // Shared Key
-  static const String THEME = 'theme';
-  static const String TOKEN = 'multivendor_token';
-  static const String COUNTRY_CODE = 'country_code';
-  static const String LANGUAGE_CODE = 'language_code';
-  static const String CART_LIST = 'cart_list';
-  static const String USER_PASSWORD = 'user_password';
-  static const String USER_ADDRESS = 'user_address';
-  static const String USER_NUMBER = 'user_number';
-  static const String USER_COUNTRY_CODE = 'user_country_code';
-  static const String NOTIFICATION = 'notification';
-  static const String SEARCH_HISTORY = 'search_history';
-  static const String INTRO = 'intro';
-  static const String NOTIFICATION_COUNT = 'notification_count';
+  static const String THEME = '6ammart_theme';
+  static const String TOKEN = '6ammart_token';
+  static const String COUNTRY_CODE = '6ammart_country_code';
+  static const String LANGUAGE_CODE = '6ammart_language_code';
+  static const String CART_LIST = '6ammart_cart_list';
+  static const String USER_PASSWORD = '6ammart_user_password';
+  static const String USER_ADDRESS = '6ammart_user_address';
+  static const String USER_NUMBER = '6ammart_user_number';
+  static const String USER_COUNTRY_CODE = '6ammart_user_country_code';
+  static const String NOTIFICATION = '6ammart_notification';
+  static const String SEARCH_HISTORY = '6ammart_search_history';
+  static const String INTRO = '6ammart_intro';
+  static const String NOTIFICATION_COUNT = '6ammart_notification_count';
+
   static const String TOPIC = 'all_zone_customer';
   static const String ZONE_ID = 'zoneId';
+  static const String STORE_CATEGORY_ID = 'storeCategoryId';
   static const String LOCALIZATION_KEY = 'X-localization';
 
   static List<LanguageModel> languages = [

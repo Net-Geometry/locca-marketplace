@@ -1,7 +1,7 @@
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/data/model/response/prediction_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/data/model/response/prediction_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';

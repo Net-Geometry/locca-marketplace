@@ -1,18 +1,19 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/response_model.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_loader.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/screens/address/widget/address_widget.dart';
-import 'package:efood_multivendor/view/screens/location/widget/permission_dialog.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_loader.dart';
+import 'package:sixam_mart/view/base/custom_navigation_drawer.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
+import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -40,54 +41,54 @@ class AccessLocationScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'set_location'.tr, isBackButtonExist: fromHome),
-      body: SafeArea(child: Padding(
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        child: GetBuilder<LocationController>(builder: (locationController) {
-          return _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+      body: CustomNavigationDrawer(child: SafeArea(child: Padding(
+          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          child: GetBuilder<LocationController>(builder: (locationController) {
+            return _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-            locationController.addressList != null ? locationController.addressList.length > 0 ? Expanded(
-              child: ListView.builder(
-                physics: BouncingScrollPhysics(),
-                itemCount: locationController.addressList.length,
-                itemBuilder: (context, index) {
-                  return Center(child: SizedBox(width: 700, child: AddressWidget(
-                    address: locationController.addressList[index],
-                    fromAddress: false,
-                    onTap: () {
-                      Get.dialog(CustomLoader(), barrierDismissible: false);
-                      AddressModel _address = locationController.addressList[index];
-                      locationController.saveAddressAndNavigate(_address, fromSignUp, route, route != null);
-                    },
-                  )));
-                },
-              ),
-            ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-            BottomButton(locationController: locationController, fromSignUp: fromSignUp, route: route),
-
-          ]) : Center(child: SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
-            child: Center(child: SizedBox(width: 700, child: Column(children: [
-              Image.asset(Images.delivery_location, height: 220),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              Text(
-                'find_restaurants_and_foods'.tr.toUpperCase(), textAlign: TextAlign.center,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-              ),
-              Padding(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-                child: Text(
-                  'by_allowing_location_access'.tr, textAlign: TextAlign.center,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+              locationController.addressList != null ? locationController.addressList.length > 0 ? Expanded(
+                child: ListView.builder(
+                  physics: BouncingScrollPhysics(),
+                  itemCount: locationController.addressList.length,
+                  itemBuilder: (context, index) {
+                    return Center(child: SizedBox(width: 700, child: AddressWidget(
+                      address: locationController.addressList[index],
+                      fromAddress: false,
+                      onTap: () {
+                        Get.dialog(CustomLoader(), barrierDismissible: false);
+                        AddressModel _address = locationController.addressList[index];
+                        locationController.saveAddressAndNavigate(_address, fromSignUp, route, route != null);
+                      },
+                    )));
+                  },
                 ),
-              ),
+              ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
               BottomButton(locationController: locationController, fromSignUp: fromSignUp, route: route),
-            ]))),
-          ));
-        }),
-      )),
+
+            ]) : Center(child: SingleChildScrollView(
+              physics: BouncingScrollPhysics(),
+              child: Center(child: SizedBox(width: 700, child: Column(children: [
+                Image.asset(Images.delivery_location, height: 220),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                Text(
+                  'find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                ),
+                Padding(
+                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  child: Text(
+                    'by_allowing_location_access'.tr, textAlign: TextAlign.center,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                  ),
+                ),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                BottomButton(locationController: locationController, fromSignUp: fromSignUp, route: route),
+              ]))),
+            ));
+          }),
+        ))),
     );
   }
 }
@@ -105,6 +106,9 @@ class BottomButton extends StatelessWidget {
       CustomButton(
         buttonText: 'user_current_location'.tr,
         onPressed: () async {
+          // String _color = '0xFFAA6843';
+          // String _color1 = '0xFFc7794c';
+          // Get.find<ThemeController>().changeTheme(Color(int.parse(_color)), Color(int.parse(_color1)));
           _checkPermission(() async {
             Get.dialog(CustomLoader(), barrierDismissible: false);
             AddressModel _address = await Get.find<LocationController>().getCurrentLocation(true);

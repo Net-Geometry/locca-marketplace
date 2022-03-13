@@ -1,27 +1,27 @@
-import 'package:efood_multivendor/controller/category_controller.dart';
-import 'package:efood_multivendor/controller/localization_controller.dart';
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/category_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/cart_widget.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/product_view.dart';
-import 'package:efood_multivendor/view/base/web_menu_bar.dart';
-import 'package:efood_multivendor/view/screens/restaurant/widget/restaurant_description_view.dart';
+import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/category_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_widget.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/product_view.dart';
+import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/restaurant/widget/restaurant_description_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RestaurantScreen extends StatefulWidget {
-  final Restaurant restaurant;
+  final Store restaurant;
   RestaurantScreen({@required this.restaurant});
 
   @override
@@ -36,22 +36,22 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
   void initState() {
     super.initState();
 
-    Get.find<RestaurantController>().getRestaurantDetails(Restaurant(id: widget.restaurant.id));
+    Get.find<StoreController>().getRestaurantDetails(Store(id: widget.restaurant.id));
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
-    Get.find<RestaurantController>().getRestaurantProductList(widget.restaurant.id, 1, 'all', false);
+    Get.find<StoreController>().getRestaurantProductList(widget.restaurant.id, 1, 'all', false);
     scrollController?.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<RestaurantController>().restaurantProducts != null
-          && !Get.find<RestaurantController>().foodPaginate) {
-        int pageSize = (Get.find<RestaurantController>().foodPageSize / 10).ceil();
-        if (Get.find<RestaurantController>().foodOffset < pageSize) {
-          Get.find<RestaurantController>().setFoodOffset(Get.find<RestaurantController>().foodOffset+1);
+          && Get.find<StoreController>().restaurantProducts != null
+          && !Get.find<StoreController>().foodPaginate) {
+        int pageSize = (Get.find<StoreController>().foodPageSize / 10).ceil();
+        if (Get.find<StoreController>().foodOffset < pageSize) {
+          Get.find<StoreController>().setFoodOffset(Get.find<StoreController>().foodOffset+1);
           print('end of the page');
-          Get.find<RestaurantController>().showFoodBottomLoader();
-          Get.find<RestaurantController>().getRestaurantProductList(
-            widget.restaurant.id, Get.find<RestaurantController>().foodOffset, Get.find<RestaurantController>().type, false,
+          Get.find<StoreController>().showFoodBottomLoader();
+          Get.find<StoreController>().getRestaurantProductList(
+            widget.restaurant.id, Get.find<StoreController>().foodOffset, Get.find<StoreController>().type, false,
           );
         }
       }
@@ -70,9 +70,9 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       backgroundColor: Theme.of(context).cardColor,
-      body: GetBuilder<RestaurantController>(builder: (restController) {
+      body: GetBuilder<StoreController>(builder: (restController) {
         return GetBuilder<CategoryController>(builder: (categoryController) {
-          Restaurant _restaurant;
+          Store _restaurant;
           if(restController.restaurant != null && restController.restaurant.name != null && categoryController.categoryList != null) {
             _restaurant = restController.restaurant;
           }
@@ -97,7 +97,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                           child: CustomImage(
                             fit: BoxFit.cover, placeholder: Images.restaurant_cover, height: 220,
-                            image: '${Get.find<SplashController>().configModel.baseUrls.restaurantCoverPhotoUrl}/${_restaurant.coverPhoto}',
+                            image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_restaurant.coverPhoto}',
                           ),
                         ),
                       ),
@@ -124,7 +124,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                 flexibleSpace: FlexibleSpaceBar(
                   background: CustomImage(
                     fit: BoxFit.cover, placeholder: Images.restaurant_cover,
-                    image: '${Get.find<SplashController>().configModel.baseUrls.restaurantCoverPhotoUrl}/${_restaurant.coverPhoto}',
+                    image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_restaurant.coverPhoto}',
                   ),
                 ),
                 actions: [IconButton(
@@ -287,6 +287,6 @@ class SliverDelegate extends SliverPersistentHeaderDelegate {
 
 class CategoryProduct {
   CategoryModel category;
-  List<Product> products;
+  List<Item> products;
   CategoryProduct(this.category, this.products);
 }

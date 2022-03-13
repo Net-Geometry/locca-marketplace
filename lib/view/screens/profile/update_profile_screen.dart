@@ -1,20 +1,18 @@
-import 'dart:io';
-
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/user_controller.dart';
-import 'package:efood_multivendor/data/model/response/response_model.dart';
-import 'package:efood_multivendor/data/model/response/userinfo_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/my_text_field.dart';
-import 'package:efood_multivendor/view/base/not_logged_in_screen.dart';
-import 'package:efood_multivendor/view/base/web_menu_bar.dart';
-import 'package:efood_multivendor/view/screens/profile/widget/profile_bg_widget.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/model/response/userinfo_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/image_picker_widget.dart';
+import 'package:sixam_mart/view/base/my_text_field.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/profile/widget/profile_bg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -60,36 +58,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
         return _isLoggedIn ? userController.userInfoModel != null ? ProfileBgWidget(
           backButton: true,
-          circularImage: Center(child: Stack(children: [
-            ClipOval(child: userController.pickedFile != null ? GetPlatform.isWeb ? Image.network(
-              userController.pickedFile.path, width: 100, height: 100, fit: BoxFit.cover,
-            ) : Image.file(
-              File(userController.pickedFile.path), width: 100, height: 100, fit: BoxFit.cover,
-            ) : CustomImage(
-              image: '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${userController.userInfoModel.image}',
-              height: 100, width: 100, fit: BoxFit.cover,
-            )),
-            Positioned(
-              bottom: 0, right: 0, top: 0, left: 0,
-              child: InkWell(
-                onTap: () => userController.pickImage(),
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Colors.black.withOpacity(0.3), shape: BoxShape.circle,
-                    border: Border.all(width: 1, color: Theme.of(context).primaryColor),
-                  ),
-                  child: Container(
-                    margin: EdgeInsets.all(25),
-                    decoration: BoxDecoration(
-                      border: Border.all(width: 2, color: Colors.white),
-                      shape: BoxShape.circle,
-                    ),
-                    child: Icon(Icons.camera_alt, color: Colors.white),
-                  ),
-                ),
-              ),
-            ),
-          ])),
+          circularImage: ImagePickerWidget(
+            image: '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${userController.userInfoModel.image}',
+            pickedFile: userController.pickedFile, onTap: () => userController.pickImage(),
+          ),
           mainWidget: Column(children: [
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(

@@ -1,14 +1,14 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/location_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/screens/menu/menu_screen.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/menu/menu_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -17,7 +17,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     bool _showJoin = (Get.find<SplashController>().configModel.toggleDmRegistration
-        || Get.find<SplashController>().configModel.toggleRestaurantRegistration) && ResponsiveHelper.isDesktop(context);
+        || Get.find<SplashController>().configModel.toggleStoreRegistration) && ResponsiveHelper.isDesktop(context);
     List<PopupMenuEntry> _entryList = [];
     if(Get.find<SplashController>().configModel.toggleDmRegistration) {
       _entryList.add(PopupMenuItem(child: Text('join_as_a_delivery_man'.tr), onTap: () async {
@@ -26,8 +26,9 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
         }
       }));
     }
-    if(Get.find<SplashController>().configModel.toggleRestaurantRegistration) {
-      _entryList.add(PopupMenuItem(child: Text('join_as_a_restaurant'.tr), onTap: () async {
+    if(Get.find<SplashController>().configModel.toggleStoreRegistration) {
+      _entryList.add(PopupMenuItem(child: Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+          ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr), onTap: () async {
         if(await canLaunch('${AppConstants.BASE_URL}/restaurant/apply')) {
           launch('${AppConstants.BASE_URL}/restaurant/apply');
         }

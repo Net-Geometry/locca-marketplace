@@ -1,7 +1,7 @@
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/response/basic_campaign_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/repository/campaign_repo.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -11,11 +11,11 @@ class CampaignController extends GetxController implements GetxService {
 
   List<BasicCampaignModel> _basicCampaignList;
   BasicCampaignModel _campaign;
-  List<Product> _itemCampaignList;
+  List<Item> _itemCampaignList;
 
   List<BasicCampaignModel> get basicCampaignList => _basicCampaignList;
   BasicCampaignModel get campaign => _campaign;
-  List<Product> get itemCampaignList => _itemCampaignList;
+  List<Item> get itemCampaignList => _itemCampaignList;
 
   Future<void> getBasicCampaignList(bool reload) async {
     if(_basicCampaignList == null || reload) {
@@ -46,7 +46,7 @@ class CampaignController extends GetxController implements GetxService {
       Response response = await campaignRepo.getItemCampaignList();
       if (response.statusCode == 200) {
         _itemCampaignList = [];
-        response.body.forEach((campaign) => _itemCampaignList.add(Product.fromJson(campaign)));
+        response.body.forEach((campaign) => _itemCampaignList.add(Item.fromJson(campaign)));
       } else {
         ApiChecker.checkApi(response);
       }

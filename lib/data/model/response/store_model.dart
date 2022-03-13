@@ -1,19 +1,19 @@
-class RestaurantModel {
+class StoreModel {
   int totalSize;
   String limit;
   String offset;
-  List<Restaurant> restaurants;
+  List<Store> stores;
 
-  RestaurantModel({this.totalSize, this.limit, this.offset, this.restaurants});
+  StoreModel({this.totalSize, this.limit, this.offset, this.stores});
 
-  RestaurantModel.fromJson(Map<String, dynamic> json) {
+  StoreModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
     limit = json['limit'].toString();
     offset = json['offset'].toString();
-    if (json['restaurants'] != null) {
-      restaurants = [];
-      json['restaurants'].forEach((v) {
-        restaurants.add(new Restaurant.fromJson(v));
+    if (json['stores'] != null) {
+      stores = [];
+      json['stores'].forEach((v) {
+        stores.add(new Store.fromJson(v));
       });
     }
   }
@@ -23,14 +23,14 @@ class RestaurantModel {
     data['total_size'] = this.totalSize;
     data['limit'] = this.limit;
     data['offset'] = this.offset;
-    if (this.restaurants != null) {
-      data['restaurants'] = this.restaurants.map((v) => v.toJson()).toList();
+    if (this.stores != null) {
+      data['stores'] = this.stores.map((v) => v.toJson()).toList();
     }
     return data;
   }
 }
 
-class Restaurant {
+class Store {
   int id;
   String name;
   String phone;
@@ -61,7 +61,7 @@ class Restaurant {
   Discount discount;
   List<Schedules> schedules;
 
-  Restaurant(
+  Store(
       {this.id,
         this.name,
         this.phone,
@@ -93,7 +93,7 @@ class Restaurant {
         this.schedules,
       });
 
-  Restaurant.fromJson(Map<String, dynamic> json) {
+  Store.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     phone = json['phone'];
@@ -179,7 +179,7 @@ class Discount {
   double maxDiscount;
   double discount;
   String discountType;
-  int restaurantId;
+  int storeId;
   String createdAt;
   String updatedAt;
 
@@ -193,7 +193,7 @@ class Discount {
         this.maxDiscount,
         this.discount,
         this.discountType,
-        this.restaurantId,
+        this.storeId,
         this.createdAt,
         this.updatedAt});
 
@@ -207,7 +207,7 @@ class Discount {
     maxDiscount = json['max_discount'].toDouble();
     discount = json['discount'].toDouble();
     discountType = json['discount_type'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }
@@ -223,7 +223,7 @@ class Discount {
     data['max_discount'] = this.maxDiscount;
     data['discount'] = this.discount;
     data['discount_type'] = this.discountType;
-    data['restaurant_id'] = this.restaurantId;
+    data['store_id'] = this.storeId;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
     return data;
@@ -232,21 +232,21 @@ class Discount {
 
 class Schedules {
   int id;
-  int restaurantId;
+  int storeId;
   int day;
   String openingTime;
   String closingTime;
 
   Schedules(
       {this.id,
-        this.restaurantId,
+        this.storeId,
         this.day,
         this.openingTime,
         this.closingTime});
 
   Schedules.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    restaurantId = json['restaurant_id'];
+    storeId = json['store_id'];
     day = json['day'];
     openingTime = json['opening_time'].substring(0, 5);
     closingTime = json['closing_time'].substring(0, 5);
@@ -255,7 +255,7 @@ class Schedules {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['restaurant_id'] = this.restaurantId;
+    data['store_id'] = this.storeId;
     data['day'] = this.day;
     data['opening_time'] = this.openingTime;
     data['closing_time'] = this.closingTime;

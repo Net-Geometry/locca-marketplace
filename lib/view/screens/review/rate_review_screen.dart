@@ -1,11 +1,11 @@
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/data/model/response/order_details_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/screens/review/widget/deliver_man_review_widget.dart';
-import 'package:efood_multivendor/view/screens/review/widget/product_review_widget.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/screens/review/widget/deliver_man_review_widget.dart';
+import 'package:sixam_mart/view/screens/review/widget/product_review_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -25,7 +25,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
   void initState() {
     super.initState();
     _tabController = TabController(length: widget.deliveryMan == null ? 1 : 2, initialIndex: 0, vsync: this);
-    Get.find<ProductController>().initRatingData(widget.orderDetailsList);
+    Get.find<ItemController>().initRatingData(widget.orderDetailsList);
   }
   @override
   Widget build(BuildContext context) {

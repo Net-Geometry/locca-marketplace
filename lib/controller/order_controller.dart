@@ -1,16 +1,17 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/body/place_order_body.dart';
-import 'package:efood_multivendor/data/model/response/distance_model.dart';
-import 'package:efood_multivendor/data/model/response/order_details_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/data/model/response/response_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/data/model/response/timeslote_model.dart';
-import 'package:efood_multivendor/data/repository/order_repo.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
+import 'package:sixam_mart/data/model/response/distance_model.dart';
+import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/timeslote_model.dart';
+import 'package:sixam_mart/data/repository/order_repo.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -43,6 +44,7 @@ class OrderController extends GetxController implements GetxService {
   List<int> _historyOffsetList = [];
   int _historyOffset = 1;
   int _addressIndex = -1;
+  XFile _orderAttachment;
 
   List<OrderModel> get runningOrderList => _runningOrderList;
   List<OrderModel> get historyOrderList => _historyOrderList;
@@ -65,6 +67,7 @@ class OrderController extends GetxController implements GetxService {
   int get historyPageSize => _historyPageSize;
   int get historyOffset => _historyOffset;
   int get addressIndex => _addressIndex;
+  XFile get orderAttachment => _orderAttachment;
 
   Future<void> getRunningOrders(int offset) async {
     if(offset == 1) {
@@ -194,12 +197,13 @@ class OrderController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     print(placeOrderBody.toJson());
-    Response response = await orderRepo.placeOrder(placeOrderBody);
+    Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body['message'];
       String orderID = response.body['order_id'].toString();
       callback(true, message, orderID);
+      _orderAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
     } else {
       callback(false, response.statusText, '-1');
@@ -218,6 +222,7 @@ class OrderController extends GetxController implements GetxService {
     _selectedDateSlot = 0;
     _selectedTimeSlot = 0;
     _distance = null;
+    _orderAttachment = null;
   }
 
   void setAddressIndex(int index) {
@@ -256,7 +261,7 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> initializeTimeSlot(Restaurant restaurant) async {
+  Future<void> initializeTimeSlot(Store restaurant) async {
     _timeSlots = [];
     _allTimeSlots = [];
     int _minutes = 0;
@@ -369,6 +374,11 @@ class OrderController extends GetxController implements GetxService {
     }
     update();
     return _distance;
+  }
+
+  void pickImage() async {
+    _orderAttachment = await ImagePicker().pickImage(source: ImageSource.gallery);
+    update();
   }
 
 }

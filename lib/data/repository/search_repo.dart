@@ -1,5 +1,5 @@
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -14,7 +14,7 @@ class SearchRepo {
   }
 
   Future<Response> getSuggestedFoods() async {
-    return await apiClient.getData(AppConstants.SUGGESTED_FOOD_URI);
+    return await apiClient.getData(AppConstants.SUGGESTED_ITEM_URI);
   }
 
   Future<bool> saveSearchHistory(List<String> searchHistories) async {

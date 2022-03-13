@@ -1,20 +1,20 @@
-import 'package:efood_multivendor/controller/banner_controller.dart';
-import 'package:efood_multivendor/controller/campaign_controller.dart';
-import 'package:efood_multivendor/controller/category_controller.dart';
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/config_model.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/screens/home/web/web_banner_view.dart';
-import 'package:efood_multivendor/view/screens/home/web/web_popular_food_view.dart';
-import 'package:efood_multivendor/view/screens/home/web/web_category_view.dart';
-import 'package:efood_multivendor/view/screens/home/web/web_campaign_view.dart';
-import 'package:efood_multivendor/view/screens/home/web/web_popular_restaurant_view.dart';
-import 'package:efood_multivendor/view/screens/home/widget/restaurant_view.dart';
+import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/home/web/web_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_popular_food_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_category_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_campaign_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_popular_restaurant_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/restaurant_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/home/widget/store_category_widget.dart';
 
 class WebHomeScreen extends StatelessWidget {
   final ScrollController scrollController;
@@ -23,21 +23,19 @@ class WebHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Get.find<BannerController>().setCurrentIndex(0, false);
-    ConfigModel _configModel = Get.find<SplashController>().configModel;
 
-    return CustomScrollView(
-      controller: scrollController,
-      physics: AlwaysScrollableScrollPhysics(),
-      slivers: [
+    return GetBuilder<SplashController>(builder: (splashController) {
+      return SingleChildScrollView(
+        controller: scrollController,
+        physics: AlwaysScrollableScrollPhysics(),
+        child: splashController.storeCategoryID != null ? Column(children: [
 
-        SliverToBoxAdapter(child: GetBuilder<BannerController>(builder: (bannerController) {
-          return bannerController.bannerImageList == null ? WebBannerView(bannerController: bannerController)
-              : bannerController.bannerImageList.length == 0 ? SizedBox() : WebBannerView(bannerController: bannerController);
-        })),
+          GetBuilder<BannerController>(builder: (bannerController) {
+            return bannerController.bannerImageList == null ? WebBannerView(bannerController: bannerController)
+                : bannerController.bannerImageList.length == 0 ? SizedBox() : WebBannerView(bannerController: bannerController);
+          }),
 
-
-        SliverToBoxAdapter(
-          child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             GetBuilder<CategoryController>(builder: (categoryController) {
               return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)
@@ -48,36 +46,40 @@ class WebHomeScreen extends StatelessWidget {
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                _configModel.popularRestaurant == 1 ? GetBuilder<RestaurantController>(builder: (restController) {
+                GetBuilder<StoreController>(builder: (restController) {
                   return restController.popularRestaurantList == null ? WebPopularRestaurantView(restController: restController, isPopular: true)
                       : restController.popularRestaurantList.length == 0 ? SizedBox() : WebPopularRestaurantView(restController: restController, isPopular: true);
-                }) : SizedBox(),
+                }),
 
                 GetBuilder<CampaignController>(builder: (campaignController) {
                   return campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
                       : campaignController.itemCampaignList.length == 0 ? SizedBox() : WebCampaignView(campaignController: campaignController);
                 }),
 
-                _configModel.popularFood == 1 ? GetBuilder<ProductController>(builder: (productController) {
+                GetBuilder<ItemController>(builder: (productController) {
                   return productController.popularProductList == null ? WebPopularFoodView(productController: productController, isPopular: true)
                       : productController.popularProductList.length == 0 ? SizedBox() : WebPopularFoodView(productController: productController, isPopular: true);
-                }) : SizedBox(),
+                }),
 
-                _configModel.newRestaurant == 1 ? GetBuilder<RestaurantController>(builder: (restController) {
+                GetBuilder<StoreController>(builder: (restController) {
                   return restController.latestRestaurantList == null ? WebPopularRestaurantView(restController: restController, isPopular: false)
                       : restController.latestRestaurantList.length == 0 ? SizedBox() : WebPopularRestaurantView(restController: restController, isPopular: false);
-                }) : SizedBox(),
+                }),
 
-                _configModel.mostReviewedFoods == 1 ? GetBuilder<ProductController>(builder: (productController) {
+                GetBuilder<ItemController>(builder: (productController) {
                   return productController.reviewedProductList == null ? WebPopularFoodView(productController: productController, isPopular: false)
                       : productController.reviewedProductList.length == 0 ? SizedBox() : WebPopularFoodView(productController: productController, isPopular: false);
-                }) : SizedBox(),
+                }),
 
                 Padding(
                   padding: EdgeInsets.fromLTRB(10, 20, 0, 5),
-                  child: GetBuilder<RestaurantController>(builder: (restaurantController) {
+                  child: GetBuilder<StoreController>(builder: (restaurantController) {
                     return Row(children: [
-                      Expanded(child: Text('all_restaurants'.tr, style: robotoMedium.copyWith(fontSize: 24))),
+                      Expanded(child: Text(
+                        Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                            ? 'all_restaurants'.tr : 'all_stores'.tr,
+                        style: robotoMedium.copyWith(fontSize: 24),
+                      )),
                       restaurantController.restaurantList != null ? PopupMenuButton(
                         itemBuilder: (context) {
                           return [
@@ -111,9 +113,11 @@ class WebHomeScreen extends StatelessWidget {
             ),
 
           ]))),
-        ),
-      ],
-    );
+        ]) : Center(child: SizedBox(width: 500, child: Dialog(
+          child: SingleChildScrollView(child: StoreCategoryWidget(splashController: splashController)),
+        ))),
+      );
+    });
   }
 }
 

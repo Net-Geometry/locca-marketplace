@@ -1,14 +1,14 @@
-import 'package:efood_multivendor/controller/banner_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/basic_campaign_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/product_bottom_sheet.dart';
-import 'package:efood_multivendor/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -106,16 +106,16 @@ class WebBannerView extends StatelessWidget {
   }
 
   void _onTap(int index, BuildContext context) {
-    if(bannerController.bannerDataList[index] is Product) {
-      Product _product = bannerController.bannerDataList[index];
+    if(bannerController.bannerDataList[index] is Item) {
+      Item _product = bannerController.bannerDataList[index];
       ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
         context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
         builder: (con) => ProductBottomSheet(product: _product),
       ) : showDialog(context: context, builder: (con) => Dialog(
           child: ProductBottomSheet(product: _product)),
       );
-    }else if(bannerController.bannerDataList[index] is Restaurant) {
-      Restaurant _restaurant = bannerController.bannerDataList[index];
+    }else if(bannerController.bannerDataList[index] is Store) {
+      Store _restaurant = bannerController.bannerDataList[index];
       Get.toNamed(
         RouteHelper.getRestaurantRoute(_restaurant.id),
         arguments: RestaurantScreen(restaurant: _restaurant),

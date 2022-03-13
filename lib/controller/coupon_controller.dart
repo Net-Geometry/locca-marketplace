@@ -1,8 +1,8 @@
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/response/coupon_model.dart';
-import 'package:efood_multivendor/data/repository/coupon_repo.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/coupon_model.dart';
+import 'package:sixam_mart/data/repository/coupon_repo.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

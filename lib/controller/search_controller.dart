@@ -1,8 +1,8 @@
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/data/repository/search_repo.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/repository/search_repo.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -10,11 +10,11 @@ class SearchController extends GetxController implements GetxService {
   final SearchRepo searchRepo;
   SearchController({@required this.searchRepo});
 
-  List<Product> _searchProductList;
-  List<Product> _allProductList;
-  List<Product> _suggestedFoodList;
-  List<Restaurant> _searchRestList;
-  List<Restaurant> _allRestList;
+  List<Item> _searchProductList;
+  List<Item> _allProductList;
+  List<Item> _suggestedFoodList;
+  List<Store> _searchRestList;
+  List<Store> _allRestList;
   String _searchText = '';
   String _restResultText = '';
   String _prodResultText = '';
@@ -31,10 +31,10 @@ class SearchController extends GetxController implements GetxService {
   bool _veg = false;
   bool _nonVeg = false;
 
-  List<Product> get searchProductList => _searchProductList;
-  List<Product> get allProductList => _allProductList;
-  List<Product> get suggestedFoodList => _suggestedFoodList;
-  List<Restaurant> get searchRestList => _searchRestList;
+  List<Item> get searchProductList => _searchProductList;
+  List<Item> get allProductList => _allProductList;
+  List<Item> get suggestedFoodList => _suggestedFoodList;
+  List<Store> get searchRestList => _searchRestList;
   String get searchText => _searchText;
   double get lowerValue => _lowerValue;
   double get upperValue => _upperValue;
@@ -178,7 +178,7 @@ class SearchController extends GetxController implements GetxService {
     Response response = await searchRepo.getSuggestedFoods();
     if(response.statusCode == 200) {
       _suggestedFoodList = [];
-      response.body.forEach((suggestedFood) => _suggestedFoodList.add(Product.fromJson(suggestedFood)));
+      response.body.forEach((suggestedFood) => _suggestedFoodList.add(Item.fromJson(suggestedFood)));
     }else {
       ApiChecker.checkApi(response);
     }
@@ -218,14 +218,14 @@ class SearchController extends GetxController implements GetxService {
             _restResultText = query;
             _searchRestList = [];
             _allRestList = [];
-            _searchRestList.addAll(RestaurantModel.fromJson(response.body).restaurants);
-            _allRestList.addAll(RestaurantModel.fromJson(response.body).restaurants);
+            _searchRestList.addAll(StoreModel.fromJson(response.body).stores);
+            _allRestList.addAll(StoreModel.fromJson(response.body).stores);
           } else {
             _prodResultText = query;
             _searchProductList = [];
             _allProductList = [];
-            _searchProductList.addAll(ProductModel.fromJson(response.body).products);
-            _allProductList.addAll(ProductModel.fromJson(response.body).products);
+            _searchProductList.addAll(ItemModel.fromJson(response.body).products);
+            _allProductList.addAll(ItemModel.fromJson(response.body).products);
           }
         }
       } else {

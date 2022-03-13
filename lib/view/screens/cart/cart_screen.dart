@@ -1,17 +1,17 @@
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/coupon_controller.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/screens/cart/widget/cart_product_widget.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/screens/cart/widget/cart_product_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -33,7 +33,7 @@ class CartScreen extends StatelessWidget {
 
             List<AddOns> _addOnList = [];
             cartModel.addOnIds.forEach((addOnId) {
-              for(AddOns addOns in cartModel.product.addOns) {
+              for(AddOns addOns in cartModel.item.addOns) {
                 if(addOns.id == addOnId.id) {
                   _addOnList.add(addOns);
                   break;
@@ -42,7 +42,7 @@ class CartScreen extends StatelessWidget {
             });
             _addOnsList.add(_addOnList);
 
-            _availableList.add(DateConverter.isAvailable(cartModel.product.availableTimeStarts, cartModel.product.availableTimeEnds));
+            _availableList.add(DateConverter.isAvailable(cartModel.item.availableTimeStarts, cartModel.item.availableTimeEnds));
 
             for(int index=0; index<_addOnList.length; index++) {
               _addOns = _addOns + (_addOnList[index].price * cartModel.addOnIds[index].quantity);
@@ -108,7 +108,7 @@ class CartScreen extends StatelessWidget {
                 width: Dimensions.WEB_MAX_WIDTH,
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
-                  if(!cartController.cartList.first.product.scheduleOrder && _availableList.contains(false)) {
+                  if(!cartController.cartList.first.item.scheduleOrder && _availableList.contains(false)) {
                     showCustomSnackBar('one_or_more_product_unavailable'.tr);
                   } else {
                     Get.find<CouponController>().removeCouponData(false);

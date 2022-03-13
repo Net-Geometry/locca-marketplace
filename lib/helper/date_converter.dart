@@ -1,4 +1,4 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 
@@ -56,15 +56,15 @@ class DateConverter {
     return DateFormat('HH:mm').parse(time);
   }
 
-  static bool isAvailable(String start, String end, {DateTime time, bool isoTime = false}) {
+  static bool isAvailable(String start, String end, {DateTime time}) {
     DateTime _currentTime;
     if(time != null) {
       _currentTime = time;
     }else {
       _currentTime = Get.find<SplashController>().currentTime;
     }
-    DateTime _start = start != null ? isoTime ? isoStringToLocalDate(start) : DateFormat('HH:mm').parse(start) : DateTime(_currentTime.year);
-    DateTime _end = end != null ? isoTime ? isoStringToLocalDate(end) : DateFormat('HH:mm').parse(end) : DateTime(_currentTime.year, _currentTime.month, _currentTime.day, 23, 59);
+    DateTime _start = start != null ? DateFormat('HH:mm').parse(start) : DateTime(_currentTime.year);
+    DateTime _end = end != null ? DateFormat('HH:mm').parse(end) : DateTime(_currentTime.year, _currentTime.month, _currentTime.day, 23, 59, 59);
     DateTime _startTime = DateTime(_currentTime.year, _currentTime.month, _currentTime.day, _start.hour, _start.minute, _start.second);
     DateTime _endTime = DateTime(_currentTime.year, _currentTime.month, _currentTime.day, _end.hour, _end.minute, _end.second);
     if(_endTime.isBefore(_startTime)) {
@@ -79,6 +79,34 @@ class DateConverter {
 
   static String _timeFormatter() {
     return Get.find<SplashController>().configModel.timeformat == '24' ? 'HH:mm' : 'hh:mm a';
+  }
+
+  static String convertFromMinute(int minMinute, int maxMinute) {
+    int _firstValue = minMinute;
+    int _secondValue = maxMinute;
+    String _type = 'min';
+    if(minMinute >= 525600) {
+      _firstValue = (minMinute / 525600).floor();
+      _secondValue = (maxMinute / 525600).floor();
+      _type = 'year';
+    }else if(minMinute >= 43200) {
+      _firstValue = (minMinute / 43200).floor();
+      _secondValue = (maxMinute / 43200).floor();
+      _type = 'month';
+    }else if(minMinute >= 10080) {
+      _firstValue = (minMinute / 10080).floor();
+      _secondValue = (maxMinute / 10080).floor();
+      _type = 'week';
+    }else if(minMinute >= 1440) {
+      _firstValue = (minMinute / 1440).floor();
+      _secondValue = (maxMinute / 1440).floor();
+      _type = 'day';
+    }else if(minMinute >= 60) {
+      _firstValue = (minMinute / 60).floor();
+      _secondValue = (maxMinute / 60).floor();
+      _type = 'hour';
+    }
+    return '$_firstValue-$_secondValue ${_type.tr}';
   }
 
 }

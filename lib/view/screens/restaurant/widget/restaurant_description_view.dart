@@ -1,26 +1,26 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/wishlist_controller.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class RestaurantDescriptionView extends StatelessWidget {
-  final Restaurant restaurant;
+  final Store restaurant;
   RestaurantDescriptionView({@required this.restaurant});
 
   @override
   Widget build(BuildContext context) {
-    bool _isAvailable = Get.find<RestaurantController>().isRestaurantOpenNow(restaurant.active, restaurant.schedules);
+    bool _isAvailable = Get.find<StoreController>().isRestaurantOpenNow(restaurant.active, restaurant.schedules);
     Color _textColor = ResponsiveHelper.isDesktop(context) ? Colors.white : null;
     return Column(children: [
       Row(children: [
@@ -29,7 +29,7 @@ class RestaurantDescriptionView extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           child: Stack(children: [
             CustomImage(
-              image: '${Get.find<SplashController>().configModel.baseUrls.restaurantImageUrl}/${restaurant.logo}',
+              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${restaurant.logo}',
               height: ResponsiveHelper.isDesktop(context) ? 80 : 60, width: ResponsiveHelper.isDesktop(context) ? 100 : 70, fit: BoxFit.cover,
             ),
             _isAvailable ? SizedBox() : Positioned(
@@ -134,7 +134,7 @@ class RestaurantDescriptionView extends StatelessWidget {
             Icon(Icons.timer, color: Theme.of(context).primaryColor, size: 20),
             SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
             Text(
-              '${restaurant.deliveryTime} ${'min'.tr}',
+              restaurant.deliveryTime,
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor),
             ),
           ]),

@@ -1,9 +1,10 @@
-import 'package:efood_multivendor/controller/restaurant_controller.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/no_data_screen.dart';
-import 'package:efood_multivendor/view/screens/restaurant/widget/review_widget.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/screens/restaurant/widget/review_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -21,14 +22,15 @@ class _ReviewScreenState extends State<ReviewScreen> {
   void initState() {
     super.initState();
 
-    Get.find<RestaurantController>().getRestaurantReviewList(widget.restaurantID);
+    Get.find<StoreController>().getRestaurantReviewList(widget.restaurantID);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'restaurant_reviews'.tr),
-      body: GetBuilder<RestaurantController>(builder: (restController) {
+      appBar: CustomAppBar(title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+          ? 'restaurant_reviews'.tr : 'store_reviews'.tr),
+      body: GetBuilder<StoreController>(builder: (restController) {
         return restController.restaurantReviewList != null ? restController.restaurantReviewList.length > 0 ? RefreshIndicator(
           onRefresh: () async {
             await restController.getRestaurantReviewList(widget.restaurantID);

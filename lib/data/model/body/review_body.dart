@@ -29,7 +29,7 @@ class ReviewBody {
   List<String> get fileUpload => _fileUpload;
 
   ReviewBody.fromJson(Map<String, dynamic> json) {
-    _productId = json['food_id'];
+    _productId = json['item_id'];
     _deliveryManId = json['delivery_man_id'];
     _comment = json['comment'];
     _orderId = json['order_id'];
@@ -39,7 +39,7 @@ class ReviewBody {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['food_id'] = this._productId;
+    data['item_id'] = this._productId;
     data['delivery_man_id'] = this._deliveryManId;
     data['comment'] = this._comment;
     data['order_id'] = this._orderId;

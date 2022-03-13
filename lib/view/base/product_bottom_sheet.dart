@@ -1,30 +1,30 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/cart_controller.dart';
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/controller/wishlist_controller.dart';
-import 'package:efood_multivendor/data/model/response/cart_model.dart';
-import 'package:efood_multivendor/data/model/response/product_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/confirmation_dialog.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/discount_tag.dart';
-import 'package:efood_multivendor/view/base/quantity_button.dart';
-import 'package:efood_multivendor/view/base/rating_bar.dart';
-import 'package:efood_multivendor/view/screens/checkout/checkout_screen.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/quantity_button.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
+import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductBottomSheet extends StatefulWidget {
-  final Product product;
+  final Item product;
   final bool isCampaign;
   final CartModel cart;
   final int cartIndex;
@@ -41,7 +41,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
   void initState() {
     super.initState();
 
-    Get.find<ProductController>().initData(widget.product, widget.cart);
+    Get.find<ItemController>().initData(widget.product, widget.cart);
   }
 
   @override
@@ -55,7 +55,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
         borderRadius: ResponsiveHelper.isMobile(context) ? BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
             : BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
       ),
-      child: GetBuilder<ProductController>(builder: (productController) {
+      child: GetBuilder<ItemController>(builder: (productController) {
         double _startingPrice;
         double _endingPrice;
         if (widget.product.choiceOptions.length != 0) {
@@ -87,16 +87,18 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
 
         double price = widget.product.price;
         Variation _variation;
+        int _stock = widget.product.totalStock;
         for (Variation variation in widget.product.variations) {
           if (variation.type == variationType) {
             price = variation.price;
             _variation = variation;
+            _stock = variation.stock;
             break;
           }
         }
 
-        double _discount = (widget.isCampaign || widget.product.restaurantDiscount == 0) ? widget.product.discount : widget.product.restaurantDiscount;
-        String _discountType = (widget.isCampaign || widget.product.restaurantDiscount == 0) ? widget.product.discountType : 'percent';
+        double _discount = (widget.isCampaign || widget.product.storeDiscount == 0) ? widget.product.discount : widget.product.storeDiscount;
+        String _discountType = (widget.isCampaign || widget.product.storeDiscount == 0) ? widget.product.discountType : 'percent';
         double priceWithDiscount = PriceConverter.convertWithDiscount(price, _discount, _discountType);
         double priceWithQuantity = priceWithDiscount * productController.quantity;
         double addonsCost = 0;
@@ -142,7 +144,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                       child: CustomImage(
                         image: '${widget.isCampaign ? Get.find<SplashController>().configModel.baseUrls.campaignImageUrl
-                            : Get.find<SplashController>().configModel.baseUrls.productImageUrl}/${widget.product.image}',
+                            : Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${widget.product.image}',
                         width: ResponsiveHelper.isMobile(context) ? 100 : 140,
                         height: ResponsiveHelper.isMobile(context) ? 100 : 140,
                         fit: BoxFit.cover,
@@ -163,13 +165,13 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                           if(widget.inRestaurantPage) {
                             Get.back();
                           }else {
-                            Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.restaurantId));
+                            Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.storeId));
                           }
                         },
                         child: Padding(
                           padding: EdgeInsets.fromLTRB(0, 5, 5, 5),
                           child: Text(
-                            widget.product.restaurantName,
+                            widget.product.storeName,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                           ),
                         ),
@@ -190,14 +192,16 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                   ),
 
                   Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Get.find<SplashController>().configModel.toggleVegNonVeg ? Container(
+                    (Get.find<SplashController>().configModel.moduleConfig.module.unit
+                     || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
                       padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                         color: Theme.of(context).primaryColor,
                       ),
                       child: Text(
-                        widget.product.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                        Get.find<SplashController>().configModel.toggleVegNonVeg ? widget.product.veg == 0
+                            ? 'non_veg'.tr : 'veg'.tr : '${widget.product.unit} ${widget.product.unitType}',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                       ),
                     ) : SizedBox(),
@@ -295,14 +299,14 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                     QuantityButton(
                       onTap: () {
                         if (productController.quantity > 1) {
-                          productController.setQuantity(false);
+                          productController.setQuantity(false, _stock);
                         }
                       },
                       isIncrement: false,
                     ),
                     Text(productController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     QuantityButton(
-                      onTap: () => productController.setQuantity(true),
+                      onTap: () => productController.setQuantity(true, _stock),
                       isIncrement: true,
                     ),
                   ]),
@@ -439,7 +443,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                       if(widget.inRestaurantPage) {
                         Get.back();
                       }else {
-                        Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.restaurantId));
+                        Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.storeId));
                       }
                     },
                     child: Image.asset(Images.house, color: Theme.of(context).primaryColor, height: 30, width: 30),
@@ -449,19 +453,22 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                     width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
                     /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
                         ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
-                    buttonText: widget.isCampaign ? 'order_now'.tr : widget.cart != null ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                    onPressed: () {
+                    buttonText: (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0)
+                        ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr : widget.cart != null
+                        ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                    onPressed: (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0) ? null : () {
                       Get.back();
                       if(widget.isCampaign) {
                         Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
                           fromCart: false, cartList: [_cartModel],
                         ));
                       }else {
-                        if (Get.find<CartController>().existAnotherRestaurantProduct(_cartModel.product.restaurantId)) {
+                        if (Get.find<CartController>().existAnotherRestaurantProduct(_cartModel.item.storeId)) {
                           Get.dialog(ConfirmationDialog(
                             icon: Images.warning,
                             title: 'are_you_sure_to_reset'.tr,
-                            description: 'if_you_continue'.tr,
+                            description: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                                ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
                             onYesPressed: () {
                               Get.back();
                               Get.find<CartController>().removeAllAndAddToCart(_cartModel);

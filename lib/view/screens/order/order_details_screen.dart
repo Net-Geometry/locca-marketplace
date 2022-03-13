@@ -1,22 +1,22 @@
 import 'dart:async';
 
-import 'package:efood_multivendor/controller/order_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/model/response/order_details_model.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/helper/date_converter.dart';
-import 'package:efood_multivendor/helper/price_converter.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/images.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/confirmation_dialog.dart';
-import 'package:efood_multivendor/view/base/custom_app_bar.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/screens/order/widget/order_product_widget.dart';
-import 'package:efood_multivendor/view/screens/review/rate_review_screen.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/order/widget/order_product_widget.dart';
+import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -92,7 +92,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               _deliveryCharge = _order.deliveryCharge;
             }
             _couponDiscount = _order.couponDiscountAmount;
-            _discount = _order.restaurantDiscountAmount;
+            _discount = _order.storeDiscountAmount;
             _tax = _order.totalTaxAmount;
             for(OrderDetailsModel orderDetails in orderController.orderDetails) {
               for(AddOn addOn in orderDetails.addOns) {
@@ -208,21 +208,36 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                 ]) : SizedBox(),
 
-                Text('restaurant_details'.tr, style: robotoRegular),
+                (Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment && _order.orderAttachment != null
+                && _order.orderAttachment.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('prescription'.tr, style: robotoRegular),
+                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  Center(child: ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    child: CustomImage(
+                      image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}',
+                      width: 200,
+                    ),
+                  )),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                ]) : SizedBox(),
+
+                Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                    ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
                 SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                 Row(children: [
                   ClipOval(child: CustomImage(
-                    image: '${Get.find<SplashController>().configModel.baseUrls.restaurantImageUrl}/${_order.restaurant.logo}',
+                    image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${_order.store.logo}',
                     height: 35, width: 35, fit: BoxFit.cover,
                   )),
                   SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(
-                      _order.restaurant.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                      _order.store.name, maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
                     Text(
-                      _order.restaurant.address, maxLines: 1, overflow: TextOverflow.ellipsis,
+                      _order.store.address, maxLines: 1, overflow: TextOverflow.ellipsis,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
                   ])),
@@ -230,8 +245,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   || _order.orderStatus == 'confirmed' || _order.orderStatus == 'processing' || _order.orderStatus == 'handover'
                   || _order.orderStatus == 'picked_up')) ? TextButton.icon(
                     onPressed: () async {
-                      String url ='https://www.google.com/maps/dir/?api=1&destination=${_order.restaurant.latitude}'
-                          ',${_order.restaurant.longitude}&mode=d';
+                      String url ='https://www.google.com/maps/dir/?api=1&destination=${_order.store.latitude}'
+                          ',${_order.store.longitude}&mode=d';
                       if (await canLaunch(url)) {
                         await launch(url);
                       }else {
@@ -368,9 +383,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     List<OrderDetailsModel> _orderDetailsList = [];
                     List<int> _orderDetailsIdList = [];
                     orderController.orderDetails.forEach((orderDetail) {
-                      if(!_orderDetailsIdList.contains(orderDetail.foodDetails.id)) {
+                      if(!_orderDetailsIdList.contains(orderDetail.itemDetails.id)) {
                         _orderDetailsList.add(orderDetail);
-                        _orderDetailsIdList.add(orderDetail.foodDetails.id);
+                        _orderDetailsIdList.add(orderDetail.itemDetails.id);
                       }
                     });
                     Get.toNamed(RouteHelper.getReviewRoute(), arguments: RateReviewScreen(

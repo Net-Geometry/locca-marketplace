@@ -1,11 +1,11 @@
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/data/api/api_checker.dart';
-import 'package:efood_multivendor/data/model/body/signup_body.dart';
-import 'package:efood_multivendor/data/model/body/social_log_in_body.dart';
-import 'package:efood_multivendor/data/model/response/response_model.dart';
-import 'package:efood_multivendor/data/repository/auth_repo.dart';
-import 'package:efood_multivendor/helper/route_helper.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/signup_body.dart';
+import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/repository/auth_repo.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -244,6 +244,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   bool clearSharedData() {
+    Get.find<SplashController>().setStoreCategory(null, '');
     return authRepo.clearSharedData();
   }
 

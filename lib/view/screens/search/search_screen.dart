@@ -1,17 +1,17 @@
-import 'package:efood_multivendor/controller/auth_controller.dart';
-import 'package:efood_multivendor/controller/search_controller.dart';
-import 'package:efood_multivendor/controller/splash_controller.dart';
-import 'package:efood_multivendor/helper/responsive_helper.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_image.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/product_bottom_sheet.dart';
-import 'package:efood_multivendor/view/base/web_menu_bar.dart';
-import 'package:efood_multivendor/view/screens/search/widget/filter_widget.dart';
-import 'package:efood_multivendor/view/screens/search/widget/search_field.dart';
-import 'package:efood_multivendor/view/screens/search/widget/search_result_widget.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/search/widget/filter_widget.dart';
+import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
+import 'package:sixam_mart/view/screens/search/widget/search_result_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -58,7 +58,8 @@ class _SearchScreenState extends State<SearchScreen> {
                 SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                 Expanded(child: SearchField(
                   controller: _searchController,
-                  hint: 'search_food_or_restaurant'.tr,
+                  hint: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                      ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
                   suffixIcon: !searchController.isSearchMode ? Icons.filter_list : Icons.search,
                   iconPressed: () => _actionSearch(searchController, false),
                   onSubmit: (text) => _actionSearch(searchController, true),
@@ -155,7 +156,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                               child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel.baseUrls.productImageUrl}'
+                                image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
                                     '/${searchController.suggestedFoodList[index].image}',
                                 width: 45, height: 45, fit: BoxFit.cover,
                               ),
@@ -186,7 +187,8 @@ class _SearchScreenState extends State<SearchScreen> {
       if(_searchController.text.trim().isNotEmpty) {
         searchController.searchData(_searchController.text.trim());
       }else {
-        showCustomSnackBar('search_food_or_restaurant'.tr);
+        showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+            ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr);
       }
     }else {
       List<double> _prices = [];

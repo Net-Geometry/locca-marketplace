@@ -1,4 +1,4 @@
-package com.sixamtech.stack_food
+package com.sixamtech.sixam_mart
 
 import io.flutter.embedding.android.FlutterActivity
 

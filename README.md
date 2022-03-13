@@ -1,4 +1,4 @@
-# efood_multivendor
+# sixam_mart
 
 A new Flutter application.
 

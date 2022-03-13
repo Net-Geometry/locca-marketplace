@@ -1,7 +1,8 @@
-import 'package:efood_multivendor/controller/search_controller.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/screens/search/widget/item_view.dart';
+import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/search/widget/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -69,8 +70,9 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
           unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
           labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
           tabs: [
-            Tab(text: 'food'.tr),
-            Tab(text: 'restaurants'.tr),
+            Tab(text: 'item'.tr),
+            Tab(text: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                ? 'restaurants'.tr : 'stores'.tr),
           ],
         ),
       )),

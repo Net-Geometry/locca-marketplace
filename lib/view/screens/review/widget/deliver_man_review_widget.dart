@@ -1,12 +1,12 @@
-import 'package:efood_multivendor/controller/product_controller.dart';
-import 'package:efood_multivendor/data/model/body/review_body.dart';
-import 'package:efood_multivendor/data/model/response/order_model.dart';
-import 'package:efood_multivendor/util/dimensions.dart';
-import 'package:efood_multivendor/util/styles.dart';
-import 'package:efood_multivendor/view/base/custom_button.dart';
-import 'package:efood_multivendor/view/base/custom_snackbar.dart';
-import 'package:efood_multivendor/view/base/my_text_field.dart';
-import 'package:efood_multivendor/view/screens/review/widget/delivery_man_widget.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/data/model/body/review_body.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/my_text_field.dart';
+import 'package:sixam_mart/view/screens/review/widget/delivery_man_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -24,7 +24,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ProductController>(builder: (productController) {
+    return GetBuilder<ItemController>(builder: (productController) {
       return Scrollbar(child: SingleChildScrollView(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         physics: BouncingScrollPhysics(),

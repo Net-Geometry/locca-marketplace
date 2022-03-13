@@ -1,4 +1,4 @@
-import 'package:efood_multivendor/data/model/response/restaurant_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 
 class BasicCampaignModel {
   int id;
@@ -9,7 +9,7 @@ class BasicCampaignModel {
   String availableDateEnds;
   String startTime;
   String endTime;
-  List<Restaurant> restaurants;
+  List<Store> store;
 
   BasicCampaignModel(
       {this.id,
@@ -20,7 +20,7 @@ class BasicCampaignModel {
         this.availableDateEnds,
         this.startTime,
         this.endTime,
-        this.restaurants});
+        this.store});
 
   BasicCampaignModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -31,10 +31,10 @@ class BasicCampaignModel {
     availableDateEnds = json['available_date_ends'];
     startTime = json['start_time'];
     endTime = json['end_time'];
-    if (json['restaurants'] != null) {
-      restaurants = [];
-      json['restaurants'].forEach((v) {
-        restaurants.add(new Restaurant.fromJson(v));
+    if (json['stores'] != null) {
+      store = [];
+      json['stores'].forEach((v) {
+        store.add(new Store.fromJson(v));
       });
     }
   }
@@ -49,8 +49,8 @@ class BasicCampaignModel {
     data['available_date_ends'] = this.availableDateEnds;
     data['start_time'] = this.startTime;
     data['end_time'] = this.endTime;
-    if (this.restaurants != null) {
-      data['restaurants'] = this.restaurants.map((v) => v.toJson()).toList();
+    if (this.store != null) {
+      data['stores'] = this.store.map((v) => v.toJson()).toList();
     }
     return data;
   }

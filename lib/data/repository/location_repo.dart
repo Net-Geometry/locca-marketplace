@@ -1,8 +1,8 @@
-import 'package:efood_multivendor/data/api/api_client.dart';
-import 'package:efood_multivendor/data/model/response/address_model.dart';
-import 'package:efood_multivendor/util/app_constants.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
-import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,7 +34,7 @@ class LocationRepo {
   Future<bool> saveUserAddress(String address, int zoneID) async {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), zoneID.toString(),
-      sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), Get.find<SplashController>().storeCategoryID,
     );
     return await sharedPreferences.setString(AppConstants.USER_ADDRESS, address);
   }
