@@ -6,7 +6,6 @@ import 'package:flutter/material.dart';
 class PlaceOrderBody {
   List<Cart> _cart;
   double _couponDiscountAmount;
-  String _couponDiscountTitle;
   double _orderAmount;
   String _orderType;
   String _paymentMethod;
@@ -27,7 +26,6 @@ class PlaceOrderBody {
   PlaceOrderBody(
       {@required List<Cart> cart,
         @required double couponDiscountAmount,
-        @required String couponDiscountTitle,
         @required String couponCode,
         @required double orderAmount,
         @required String orderType,
@@ -47,7 +45,6 @@ class PlaceOrderBody {
       }) {
     this._cart = cart;
     this._couponDiscountAmount = couponDiscountAmount;
-    this._couponDiscountTitle = couponDiscountTitle;
     this._orderAmount = orderAmount;
     this._orderType = orderType;
     this._paymentMethod = paymentMethod;
@@ -68,7 +65,6 @@ class PlaceOrderBody {
 
   List<Cart> get cart => _cart;
   double get couponDiscountAmount => _couponDiscountAmount;
-  String get couponDiscountTitle => _couponDiscountTitle;
   double get orderAmount => _orderAmount;
   String get orderType => _orderType;
   String get paymentMethod => _paymentMethod;
@@ -93,7 +89,6 @@ class PlaceOrderBody {
       });
     }
     _couponDiscountAmount = json['coupon_discount_amount'];
-    _couponDiscountTitle = json['coupon_discount_title'];
     _orderAmount = json['order_amount'];
     _orderType = json['order_type'];
     _paymentMethod = json['payment_method'];
@@ -113,20 +108,25 @@ class PlaceOrderBody {
   }
 
   Map<String, String> toJson() {
-    final Map<String, String> data = new Map<String, dynamic>();
+    final Map<String, String> data = new Map<String, String>();
     if (this._cart != null) {
       data['cart'] = jsonEncode(this._cart.map((v) => v.toJson()).toList());
     }
     data['coupon_discount_amount'] = this._couponDiscountAmount.toString();
-    data['coupon_discount_title'] = this._couponDiscountTitle;
     data['order_amount'] = this._orderAmount.toString();
     data['order_type'] = this._orderType;
     data['payment_method'] = this._paymentMethod;
-    data['order_note'] = this._orderNote;
-    data['coupon_code'] = this._couponCode;
+    if(this._orderNote != null && this._orderNote.isNotEmpty) {
+      data['order_note'] = this._orderNote;
+    }
+    if(this._couponCode != null) {
+      data['coupon_code'] = this._couponCode;
+    }
     data['store_id'] = this._storeId.toString();
     data['distance'] = this._distance.toString();
-    data['schedule_at'] = this._scheduleAt;
+    if(this._scheduleAt != null) {
+      data['schedule_at'] = this._scheduleAt;
+    }
     data['discount_amount'] = this._discountAmount.toString();
     data['tax_amount'] = this._taxAmount.toString();
     data['address'] = this._address;

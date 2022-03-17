@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/screens/review/widget/deliver_man_review_widget.dart';
-import 'package:sixam_mart/view/screens/review/widget/product_review_widget.dart';
+import 'package:sixam_mart/view/screens/review/widget/item_review_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -58,10 +58,10 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
         Expanded(child: TabBarView(
           controller: _tabController,
           children: widget.deliveryMan != null ? [
-            ProductReviewWidget(orderDetailsList: widget.orderDetailsList),
+            ItemReviewWidget(orderDetailsList: widget.orderDetailsList),
             DeliveryManReviewWidget(deliveryMan: widget.deliveryMan, orderID: widget.orderDetailsList[0].orderId.toString()),
           ] : [
-            ProductReviewWidget(orderDetailsList: widget.orderDetailsList),
+            ItemReviewWidget(orderDetailsList: widget.orderDetailsList),
           ],
         )),
 

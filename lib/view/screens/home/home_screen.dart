@@ -11,38 +11,43 @@ import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/widget/popular_food_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/popular_restaurant_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/restaurant_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/store_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/home/widget/store_category_widget.dart';
+import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
 
 class HomeScreen extends StatefulWidget {
 
   static Future<void> loadData(bool reload) async {
-    if(Get.find<SplashController>().storeCategoryID != null) {
+    if(Get.find<SplashController>().moduleID != null) {
       Get.find<BannerController>().getBannerList(reload);
       Get.find<CategoryController>().getCategoryList(reload);
-      Get.find<StoreController>().getPopularRestaurantList(reload, 'all', false);
+      Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
       Get.find<CampaignController>().getItemCampaignList(reload);
-      Get.find<ItemController>().getPopularProductList(reload, 'all', false);
-      Get.find<StoreController>().getLatestRestaurantList(reload, 'all', false);
-      Get.find<ItemController>().getReviewedProductList(reload, 'all', false);
-      Get.find<StoreController>().getRestaurantList('1', reload);
+      Get.find<ItemController>().getPopularItemList(reload, 'all', false);
+      Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
+      Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
+      Get.find<StoreController>().getStoreList('1', reload);
       if(Get.find<AuthController>().isLoggedIn()) {
         Get.find<UserController>().getUserInfo();
         Get.find<NotificationController>().getNotificationList(reload);
       }
-    }else {
-      Get.find<SplashController>().getStoreCategoryList();
-      Get.find<BannerController>().getMainBanner();
+    }
+    Get.find<SplashController>().getModules();
+    if(Get.find<SplashController>().moduleID == null && Get.find<SplashController>().configModel.module == null) {
+      Get.find<BannerController>().getFeaturedBanner();
+      if(Get.find<AuthController>().isLoggedIn()) {
+        Get.find<LocationController>().getAddressList();
+      }
     }
   }
 
@@ -62,34 +67,36 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
-      backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : Theme.of(context).backgroundColor,
-      body: SafeArea(
-        child: RefreshIndicator(
-          onRefresh: () async {
-            if(Get.find<SplashController>().storeCategoryID != null) {
-              await Get.find<BannerController>().getBannerList(true);
-              await Get.find<CategoryController>().getCategoryList(true);
-              await Get.find<StoreController>().getPopularRestaurantList(true, 'all', false);
-              await Get.find<CampaignController>().getItemCampaignList(true);
-              await Get.find<ItemController>().getPopularProductList(true, 'all', false);
-              await Get.find<StoreController>().getLatestRestaurantList(true, 'all', false);
-              await Get.find<ItemController>().getReviewedProductList(true, 'all', false);
-              await Get.find<StoreController>().getRestaurantList('1', true);
-              if(Get.find<AuthController>().isLoggedIn()) {
-                await Get.find<UserController>().getUserInfo();
-                await Get.find<NotificationController>().getNotificationList(true);
+    return GetBuilder<SplashController>(builder: (splashController) {
+      bool _showMobileModule = !GetPlatform.isWeb && splashController.moduleID == null && splashController.configModel.module == null;
+      return Scaffold(
+        appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.moduleID == null
+            ? Theme.of(context).backgroundColor : null,
+        body: SafeArea(
+          child: RefreshIndicator(
+            onRefresh: () async {
+              if(Get.find<SplashController>().moduleID != null) {
+                await Get.find<BannerController>().getBannerList(true);
+                await Get.find<CategoryController>().getCategoryList(true);
+                await Get.find<StoreController>().getPopularStoreList(true, 'all', false);
+                await Get.find<CampaignController>().getItemCampaignList(true);
+                await Get.find<ItemController>().getPopularItemList(true, 'all', false);
+                await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
+                await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
+                await Get.find<StoreController>().getStoreList('1', true);
+                if(Get.find<AuthController>().isLoggedIn()) {
+                  await Get.find<UserController>().getUserInfo();
+                  await Get.find<NotificationController>().getNotificationList(true);
+                }
+              }else {
+                await Get.find<SplashController>().getModules();
+                await Get.find<BannerController>().getFeaturedBanner();
               }
-            }else {
-              await Get.find<SplashController>().getStoreCategoryList();
-              await Get.find<BannerController>().getMainBanner();
-            }
-          },
-          child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
-            scrollController: _scrollController,
-          ) : GetBuilder<SplashController>(builder: (splashController) {
-            return CustomScrollView(
+            },
+            child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
+              scrollController: _scrollController,
+            ) : CustomScrollView(
               controller: _scrollController,
               physics: AlwaysScrollableScrollPhysics(),
               slivers: [
@@ -101,6 +108,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: Center(child: Container(
                     width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).backgroundColor,
                     child: Row(children: [
+                      (splashController.moduleID != null && splashController.configModel.module == null) ? InkWell(
+                        onTap: () => Get.find<SplashController>().setModule(null, null),
+                        child: Image.asset(Images.module_icon, height: 22, width: 22),
+                      ) : SizedBox(),
+                      SizedBox(width: (splashController.moduleID != null && splashController.configModel.module
+                          == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                       Expanded(child: InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
                         child: Padding(
@@ -156,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 ),
 
                 // Search Button
-                splashController.storeCategoryID != null ? SliverPersistentHeader(
+                !_showMobileModule ? SliverPersistentHeader(
                   pinned: true,
                   delegate: SliverDelegate(child: Center(child: Container(
                     height: 50, width: Dimensions.WEB_MAX_WIDTH,
@@ -190,14 +203,15 @@ class _HomeScreenState extends State<HomeScreen> {
                 SliverToBoxAdapter(
                   child: Center(child: SizedBox(
                     width: Dimensions.WEB_MAX_WIDTH,
-                    child: splashController.storeCategoryID != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    child: !_showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       GetBuilder<BannerController>(builder: (bannerController) {
                         return bannerController.bannerImageList == null ? BannerView(
                           bannerController: bannerController, bannerList: bannerController.bannerImageList,
-                        )
-                            : bannerController.bannerImageList.length == 0 ? SizedBox() : BannerView(
+                          bannerDataList: bannerController.bannerDataList,
+                        ) : bannerController.bannerImageList.length == 0 ? SizedBox() : BannerView(
                           bannerController: bannerController, bannerList: bannerController.bannerImageList,
+                          bannerDataList: bannerController.bannerDataList,
                         );
                       }),
 
@@ -206,9 +220,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             : categoryController.categoryList.length == 0 ? SizedBox() : CategoryView(categoryController: categoryController);
                       }),
 
-                      GetBuilder<StoreController>(builder: (restController) {
-                        return restController.popularRestaurantList == null ? PopularRestaurantView(restController: restController, isPopular: true)
-                            : restController.popularRestaurantList.length == 0 ? SizedBox() : PopularRestaurantView(restController: restController, isPopular: true);
+                      GetBuilder<StoreController>(builder: (storeController) {
+                        return storeController.popularStoreList == null ? PopularStoreView(storeController: storeController, isPopular: true)
+                            : storeController.popularStoreList.length == 0 ? SizedBox() : PopularStoreView(storeController: storeController, isPopular: true);
                       }),
 
                       GetBuilder<CampaignController>(builder: (campaignController) {
@@ -216,43 +230,43 @@ class _HomeScreenState extends State<HomeScreen> {
                             : campaignController.itemCampaignList.length == 0 ? SizedBox() : ItemCampaignView(campaignController: campaignController);
                       }),
 
-                      GetBuilder<ItemController>(builder: (productController) {
-                        return productController.popularProductList == null ? PopularFoodView(productController: productController, isPopular: true)
-                            : productController.popularProductList.length == 0 ? SizedBox() : PopularFoodView(productController: productController, isPopular: true);
+                      GetBuilder<ItemController>(builder: (itemController) {
+                        return itemController.popularItemList == null ? PopularItemView(itemController: itemController, isPopular: true)
+                            : itemController.popularItemList.length == 0 ? SizedBox() : PopularItemView(itemController: itemController, isPopular: true);
                       }),
 
-                      GetBuilder<StoreController>(builder: (restController) {
-                        return restController.latestRestaurantList == null ? PopularRestaurantView(restController: restController, isPopular: false)
-                            : restController.latestRestaurantList.length == 0 ? SizedBox() : PopularRestaurantView(restController: restController, isPopular: false);
+                      GetBuilder<StoreController>(builder: (storeController) {
+                        return storeController.latestStoreList == null ? PopularStoreView(storeController: storeController, isPopular: false)
+                            : storeController.latestStoreList.length == 0 ? SizedBox() : PopularStoreView(storeController: storeController, isPopular: false);
                       }),
 
-                      GetBuilder<ItemController>(builder: (productController) {
-                        return productController.reviewedProductList == null ? PopularFoodView(productController: productController, isPopular: false)
-                            : productController.reviewedProductList.length == 0 ? SizedBox() : PopularFoodView(productController: productController, isPopular: false);
+                      GetBuilder<ItemController>(builder: (itemController) {
+                        return itemController.reviewedItemList == null ? PopularItemView(itemController: itemController, isPopular: false)
+                            : itemController.reviewedItemList.length == 0 ? SizedBox() : PopularItemView(itemController: itemController, isPopular: false);
                       }),
 
                       Padding(
                         padding: EdgeInsets.fromLTRB(10, 15, 0, 5),
-                        child: GetBuilder<StoreController>(builder: (restaurantController) {
+                        child: GetBuilder<StoreController>(builder: (storeController) {
                           return Row(children: [
                             Expanded(child: Text(
                               Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                                   ? 'all_restaurants'.tr : 'all_stores'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                             )),
-                            restaurantController.restaurantList != null ? PopupMenuButton(
+                            storeController.storeList != null ? PopupMenuButton(
                               itemBuilder: (context) {
                                 return [
                                   PopupMenuItem(value: 'all', child: Text('all'.tr), textStyle: robotoMedium.copyWith(
-                                    color: restaurantController.restaurantType == 'all'
+                                    color: storeController.storeType == 'all'
                                         ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
                                   )),
                                   PopupMenuItem(value: 'take_away', child: Text('take_away'.tr), textStyle: robotoMedium.copyWith(
-                                    color: restaurantController.restaurantType == 'take_away'
+                                    color: storeController.storeType == 'take_away'
                                         ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
                                   )),
                                   PopupMenuItem(value: 'delivery', child: Text('delivery'.tr), textStyle: robotoMedium.copyWith(
-                                    color: restaurantController.restaurantType == 'delivery'
+                                    color: storeController.storeType == 'delivery'
                                         ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
                                   )),
                                 ];
@@ -262,22 +276,22 @@ class _HomeScreenState extends State<HomeScreen> {
                                 padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                                 child: Icon(Icons.filter_list),
                               ),
-                              onSelected: (value) => restaurantController.setRestaurantType(value),
+                              onSelected: (value) => storeController.setStoreType(value),
                             ) : SizedBox(),
                           ]);
                         }),
                       ),
-                      RestaurantView(scrollController: _scrollController),
+                      StoreView(scrollController: _scrollController),
 
-                    ]) : StoreCategoryWidget(splashController: splashController),
+                    ]) : ModuleView(splashController: splashController),
                   )),
                 ),
               ],
-            );
-          }),
+            ),
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
 

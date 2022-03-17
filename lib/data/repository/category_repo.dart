@@ -15,7 +15,7 @@ class CategoryRepo {
     return await apiClient.getData('${AppConstants.SUB_CATEGORY_URI}$parentID');
   }
 
-  Future<Response> getCategoryProductList(String categoryID, int offset, String type) async {
+  Future<Response> getCategoryItemList(String categoryID, int offset, String type) async {
     return await apiClient.getData('${AppConstants.CATEGORY_ITEM_URI}$categoryID?limit=10&offset=$offset&type=$type');
   }
 

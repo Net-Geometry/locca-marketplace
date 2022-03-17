@@ -33,11 +33,11 @@ class CouponController extends GetxController implements GetxService {
     }
   }
 
-  Future<double> applyCoupon(String coupon, double order, double deliveryCharge, int restaurantID) async {
+  Future<double> applyCoupon(String coupon, double order, double deliveryCharge, int storeID) async {
     _isLoading = true;
     _discount = 0;
     update();
-    Response response = await couponRepo.applyCoupon(coupon, restaurantID);
+    Response response = await couponRepo.applyCoupon(coupon, storeID);
     if (response.statusCode == 200) {
       _coupon = CouponModel.fromJson(response.body);
       if(_coupon.couponType == 'free_delivery') {

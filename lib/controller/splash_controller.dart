@@ -1,10 +1,14 @@
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashRepo splashRepo;
@@ -13,18 +17,16 @@ class SplashController extends GetxController implements GetxService {
   ConfigModel _configModel;
   bool _firstTimeConnectionCheck = true;
   bool _hasConnection = true;
-  int _storeCategoryID;
-  String _storeType;
-  List<CategoryModel> _storeCategoryList;
+  int _moduleID;
+  List<ModuleModel> _moduleList;
   Map<String, dynamic> _data = Map();
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
   bool get hasConnection => _hasConnection;
-  int get storeCategoryID => _storeCategoryID;
-  String get storeType => _storeType;
-  List<CategoryModel> get storeCategoryList => _storeCategoryList;
+  int get moduleID => _moduleID;
+  List<ModuleModel> get moduleList => _moduleList;
 
   Future<bool> getConfigData() async {
     _hasConnection = true;
@@ -33,6 +35,9 @@ class SplashController extends GetxController implements GetxService {
     if(response.statusCode == 200) {
       _data = response.body;
       _configModel = ConfigModel.fromJson(response.body);
+      if(_configModel.module != null) {
+        setModule(_configModel.module.id, _configModel.module.moduleType);
+      }
       _isSuccess = true;
     }else {
       ApiChecker.checkApi(response);
@@ -45,8 +50,11 @@ class SplashController extends GetxController implements GetxService {
     return _isSuccess;
   }
 
-  Future<bool> initSharedData() {
-    return splashRepo.initSharedData();
+  Future<void> initSharedData() async {
+    if(!GetPlatform.isWeb) {
+      await splashRepo.setModuleID(null);
+    }
+    _moduleID = await splashRepo.initSharedData();
   }
 
   bool showIntro() {
@@ -61,28 +69,53 @@ class SplashController extends GetxController implements GetxService {
     _firstTimeConnectionCheck = isChecked;
   }
 
-  Future<void> setStoreCategory(int storeCategoryID, String storeType) async {
-    _storeCategoryID = storeCategoryID;
-    _storeType = storeType;
-    _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][storeType]);
+  Future<void> setModule(int moduleID, String moduleType) async {
+    _moduleID = moduleID;
+    splashRepo.setModuleID(moduleID);
+    if(moduleType != null && moduleType.isNotEmpty) {
+      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][moduleType]);
+    }
     update();
   }
 
-  Future<void> getStoreCategoryList() async {
-    // Response response = await splashRepo.getStoreCategories();
-    // if (response.statusCode == 200) {
-    //   _storeCategoryList = [];
-    //   response.body.forEach((storeCategory) => _storeCategoryList.add(CategoryModel.fromJson(storeCategory)));
-    // } else {
-    //   ApiChecker.checkApi(response);
-    // }
-    //response.body.forEach((storeCategory) => _storeCategoryList.add(CategoryModel.fromJson(storeCategory)));
-    _storeCategoryList = [];
-    _storeCategoryList.add(CategoryModel(id: 1, name: 'Grocery', storesCount: 1, image: 'abc', storesType: 'grocery'));
-    _storeCategoryList.add(CategoryModel(id: 1, name: 'Food', storesCount: 1, image: 'abc', storesType: 'food'));
-    _storeCategoryList.add(CategoryModel(id: 1, name: 'Ecommerce', storesCount: 1, image: 'abc', storesType: 'ecommerce'));
-    _storeCategoryList.add(CategoryModel(id: 1, name: 'Pharmacy', storesCount: 1, image: 'abc', storesType: 'pharmacy'));
+  Future<void> getModules() async {
+    Response response = await splashRepo.getModules();
+    if (response.statusCode == 200) {
+      _moduleList = [];
+      response.body.forEach((storeCategory) => _moduleList.add(ModuleModel.fromJson(storeCategory)));
+    } else {
+      ApiChecker.checkApi(response);
+    }
     update();
+  }
+
+  void switchModule(int index, bool fromPhone) async {
+    if(_moduleID == null || _moduleID != _moduleList[index].id) {
+      bool _clearData = (Get.find<CartController>().cartList.length > 0
+          && Get.find<CartController>().cartList[0].item.moduleId != _moduleList[index].id);
+      bool _switch = _moduleID != null && _moduleID != _moduleList[index].id;
+      if(_clearData || (_switch && !fromPhone)) {
+        Get.dialog(ConfirmationDialog(
+          icon: Images.warning, title: _clearData ? 'are_you_sure_to_reset'.tr : null,
+          description: 'if_you_continue_without_another_store'.tr,
+          onYesPressed: () async {
+            Get.back();
+            Get.find<CartController>().clearCartList();
+            await Get.find<SplashController>().setModule(
+              _moduleList[index].id,
+              _moduleList[index].moduleType,
+            );
+            HomeScreen.loadData(true);
+          },
+        ));
+      }else {
+        await Get.find<SplashController>().setModule(
+          _moduleList[index].id,
+          _moduleList[index].moduleType,
+        );
+        HomeScreen.loadData(true);
+      }
+    }
   }
 
 }

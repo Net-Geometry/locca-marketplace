@@ -4,11 +4,11 @@ import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ProductShimmer extends StatelessWidget {
+class ItemShimmer extends StatelessWidget {
   final bool isEnabled;
-  final bool isRestaurant;
+  final bool isStore;
   final bool hasDivider;
-  ProductShimmer({@required this.isEnabled, @required this.hasDivider, this.isRestaurant = false});
+  ItemShimmer({@required this.isEnabled, @required this.hasDivider, this.isStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -50,10 +50,10 @@ class ProductShimmer extends StatelessWidget {
                       height: _desktop ? 15 : 10, width: double.maxFinite, color: Colors.grey[300],
                       margin: EdgeInsets.only(right: Dimensions.PADDING_SIZE_LARGE),
                     ),
-                    SizedBox(height: isRestaurant ? Dimensions.PADDING_SIZE_SMALL : 0),
+                    SizedBox(height: isStore ? Dimensions.PADDING_SIZE_SMALL : 0),
 
-                    !isRestaurant ? RatingBar(rating: 0, size: _desktop ? 15 : 12, ratingCount: 0) : SizedBox(),
-                    isRestaurant ? RatingBar(
+                    !isStore ? RatingBar(rating: 0, size: _desktop ? 15 : 12, ratingCount: 0) : SizedBox(),
+                    isStore ? RatingBar(
                       rating: 0, size: _desktop ? 15 : 12,
                       ratingCount: 0,
                     ) : Row(children: [
@@ -65,8 +65,8 @@ class ProductShimmer extends StatelessWidget {
                   ]),
                 ),
 
-                Column(mainAxisAlignment: isRestaurant ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
-                  !isRestaurant ? Padding(
+                Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
+                  !isStore ? Padding(
                     padding: EdgeInsets.symmetric(vertical: _desktop ? Dimensions.PADDING_SIZE_SMALL : 0),
                     child: Icon(Icons.add, size: _desktop ? 30 : 25),
                   ) : SizedBox(),

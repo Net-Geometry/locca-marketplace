@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -11,8 +10,8 @@ class ThemeController extends GetxController implements GetxService {
   }
 
   bool _darkTheme = false;
-  Color _darkColor = Color(0xFF54b46b);
-  Color _lightColor = Color(0xFF2A9849);
+  Color _lightColor;
+  Color _darkColor;
 
   bool get darkTheme => _darkTheme;
   Color get darkColor => _darkColor;

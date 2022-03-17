@@ -31,15 +31,15 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
       GetBuilder<SearchController>(builder: (searchController) {
         bool _isNull = true;
         int _length = 0;
-        if(searchController.isRestaurant) {
-          _isNull = searchController.searchRestList == null;
+        if(searchController.isStore) {
+          _isNull = searchController.searchStoreList == null;
           if(!_isNull) {
-            _length = searchController.searchRestList.length;
+            _length = searchController.searchStoreList.length;
           }
         }else {
-          _isNull = searchController.searchProductList == null;
+          _isNull = searchController.searchItemList == null;
           if(!_isNull) {
-            _length = searchController.searchProductList.length;
+            _length = searchController.searchItemList.length;
           }
         }
         return _isNull ? SizedBox() : Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
@@ -80,7 +80,7 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
       Expanded(child: NotificationListener(
         onNotification: (scrollNotification) {
           if (scrollNotification is ScrollEndNotification) {
-            Get.find<SearchController>().setRestaurant(_tabController.index == 1);
+            Get.find<SearchController>().setStore(_tabController.index == 1);
             Get.find<SearchController>().searchData(widget.searchText);
           }
           return false;
@@ -88,8 +88,8 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
         child: TabBarView(
           controller: _tabController,
           children: [
-            ItemView(isRestaurant: false),
-            ItemView(isRestaurant: true),
+            ItemView(isItem: false),
+            ItemView(isItem: true),
           ],
         ),
       )),

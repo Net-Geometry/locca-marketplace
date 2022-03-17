@@ -5,8 +5,8 @@ import 'package:get/get.dart';
 
 class NotAvailableWidget extends StatelessWidget {
   final double fontSize;
-  final bool isRestaurant;
-  NotAvailableWidget({this.fontSize = 8, this.isRestaurant = false});
+  final bool isStore;
+  NotAvailableWidget({this.fontSize = 8, this.isStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -16,7 +16,7 @@ class NotAvailableWidget extends StatelessWidget {
         alignment: Alignment.center,
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.black.withOpacity(0.6)),
         child: Text(
-          isRestaurant ? 'closed_now'.tr : 'not_available_now_break'.tr, textAlign: TextAlign.center,
+          isStore ? 'closed_now'.tr : 'not_available_now_break'.tr, textAlign: TextAlign.center,
           style: robotoRegular.copyWith(color: Colors.white, fontSize: fontSize),
         ),
       ),

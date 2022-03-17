@@ -96,7 +96,7 @@ class TrackDetailsView extends StatelessWidget {
 
         Align(alignment: Alignment.centerLeft, child: Text(
           _takeAway ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-              ? 'restaurant'.tr : 'store'.tr : 'delivery_man'.tr,
+              ? 'store'.tr : 'store'.tr : 'delivery_man'.tr,
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
         )),
         SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),

@@ -14,66 +14,66 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class StoreController extends GetxController implements GetxService {
-  final StoreRepo restaurantRepo;
-  StoreController({@required this.restaurantRepo});
+  final StoreRepo storeRepo;
+  StoreController({@required this.storeRepo});
 
-  List<Store> _restaurantList;
-  List<Store> _popularRestaurantList;
-  List<Store> _latestRestaurantList;
-  Store _restaurant;
-  List<Item> _restaurantProducts;
+  List<Store> _storeList;
+  List<Store> _popularStoreList;
+  List<Store> _latestStoreList;
+  Store _store;
+  List<Item> _storeItemList;
   int _categoryIndex = 0;
   List<CategoryModel> _categoryList;
   bool _isLoading = false;
   int _pageSize;
   List<String> _offsetList = [];
   int _offset = 1;
-  String _restaurantType = 'all';
-  List<ReviewModel> _restaurantReviewList;
-  bool _foodPaginate = false;
-  int _foodPageSize;
-  List<int> _foodOffsetList = [];
-  int _foodOffset = 1;
+  String _storeType = 'all';
+  List<ReviewModel> _storeReviewList;
+  bool _itemPaginate = false;
+  int _itemPageSize;
+  List<int> _itemOffsetList = [];
+  int _itemOffset = 1;
   String _type = 'all';
 
-  List<Store> get restaurantList => _restaurantList;
-  List<Store> get popularRestaurantList => _popularRestaurantList;
-  List<Store> get latestRestaurantList => _latestRestaurantList;
-  Store get restaurant => _restaurant;
-  List<Item> get restaurantProducts => _restaurantProducts;
+  List<Store> get storeList => _storeList;
+  List<Store> get popularStoreList => _popularStoreList;
+  List<Store> get latestStoreList => _latestStoreList;
+  Store get store => _store;
+  List<Item> get storeProducts => _storeItemList;
   int get categoryIndex => _categoryIndex;
   List<CategoryModel> get categoryList => _categoryList;
   bool get isLoading => _isLoading;
   int get popularPageSize => _pageSize;
   int get offset => _offset;
-  String get restaurantType => _restaurantType;
-  List<ReviewModel> get restaurantReviewList => _restaurantReviewList;
-  bool get foodPaginate => _foodPaginate;
-  int get foodPageSize => _foodPageSize;
-  int get foodOffset => _foodOffset;
+  String get storeType => _storeType;
+  List<ReviewModel> get storeReviewList => _storeReviewList;
+  bool get itemPaginate => _itemPaginate;
+  int get itemPageSize => _itemPageSize;
+  int get itemOffset => _itemOffset;
   String get type => _type;
 
   void setOffset(int offset) {
     _offset = offset;
   }
 
-  Future<void> getRestaurantList(String offset, bool reload) async {
+  Future<void> getStoreList(String offset, bool reload) async {
     if(offset == '1' || reload) {
       _offsetList = [];
       _offset = 1;
       if(reload) {
-        _restaurantList = null;
+        _storeList = null;
       }
       update();
     }
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
-      Response response = await restaurantRepo.getStoreList(offset, _restaurantType);
+      Response response = await storeRepo.getStoreList(offset, _storeType);
       if (response.statusCode == 200) {
         if (offset == '1') {
-          _restaurantList = [];
+          _storeList = [];
         }
-        _restaurantList.addAll(StoreModel.fromJson(response.body).stores);
+        _storeList.addAll(StoreModel.fromJson(response.body).stores);
         _pageSize = StoreModel.fromJson(response.body).totalSize;
         _isLoading = false;
         update();
@@ -88,24 +88,24 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
-  void setRestaurantType(String type) {
-    _restaurantType = type;
-    getRestaurantList('1', true);
+  void setStoreType(String type) {
+    _storeType = type;
+    getStoreList('1', true);
   }
 
-  Future<void> getPopularRestaurantList(bool reload, String type, bool notify) async {
+  Future<void> getPopularStoreList(bool reload, String type, bool notify) async {
     _type = type;
     if(reload){
-      _popularRestaurantList = null;
+      _popularStoreList = null;
     }
     if(notify) {
       update();
     }
-    if(_popularRestaurantList == null || reload) {
-      Response response = await restaurantRepo.getPopularStoreList(type);
+    if(_popularStoreList == null || reload) {
+      Response response = await storeRepo.getPopularStoreList(type);
       if (response.statusCode == 200) {
-        _popularRestaurantList = [];
-        response.body.forEach((restaurant) => _popularRestaurantList.add(Store.fromJson(restaurant)));
+        _popularStoreList = [];
+        response.body.forEach((store) => _popularStoreList.add(Store.fromJson(store)));
       } else {
         ApiChecker.checkApi(response);
       }
@@ -113,19 +113,19 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getLatestRestaurantList(bool reload, String type, bool notify) async {
+  Future<void> getLatestStoreList(bool reload, String type, bool notify) async {
     _type = type;
     if(reload){
-      _latestRestaurantList = null;
+      _latestStoreList = null;
     }
     if(notify) {
       update();
     }
-    if(_latestRestaurantList == null || reload) {
-      Response response = await restaurantRepo.getLatestStoreList(type);
+    if(_latestStoreList == null || reload) {
+      Response response = await storeRepo.getLatestStoreList(type);
       if (response.statusCode == 200) {
-        _latestRestaurantList = [];
-        response.body.forEach((restaurant) => _latestRestaurantList.add(Store.fromJson(restaurant)));
+        _latestStoreList = [];
+        response.body.forEach((store) => _latestStoreList.add(Store.fromJson(store)));
       } else {
         ApiChecker.checkApi(response);
       }
@@ -134,102 +134,102 @@ class StoreController extends GetxController implements GetxService {
   }
 
   void setCategoryList() {
-    if(Get.find<CategoryController>().categoryList != null && _restaurant != null) {
+    if(Get.find<CategoryController>().categoryList != null && _store != null) {
       _categoryList = [];
       _categoryList.add(CategoryModel(id: 0, name: 'all'.tr));
       Get.find<CategoryController>().categoryList.forEach((category) {
-        if(_restaurant.categoryIds.contains(category.id)) {
+        if(_store.categoryIds.contains(category.id)) {
           _categoryList.add(category);
         }
       });
     }
   }
 
-  void initCheckoutData(int restaurantID) {
-    if(_restaurant == null || _restaurant.id != restaurantID || Get.find<OrderController>().distance == null) {
+  void initCheckoutData(int storeID) {
+    if(_store == null || _store.id != storeID || Get.find<OrderController>().distance == null) {
       Get.find<CouponController>().removeCouponData(false);
       Get.find<OrderController>().clearPrevData();
-      Get.find<StoreController>().getRestaurantDetails(Store(id: restaurantID));
+      Get.find<StoreController>().getStoreDetails(Store(id: storeID));
     }else {
-      Get.find<OrderController>().initializeTimeSlot(_restaurant);
+      Get.find<OrderController>().initializeTimeSlot(_store);
     }
   }
 
-  Future<Store> getRestaurantDetails(Store restaurant) async {
+  Future<Store> getStoreDetails(Store store) async {
     _categoryIndex = 0;
-    if(restaurant.name != null) {
-      _restaurant = restaurant;
+    if(store.name != null) {
+      _store = store;
     }else {
       _isLoading = true;
-      _restaurant = null;
-      Response response = await restaurantRepo.getStoreDetails(restaurant.id.toString());
+      _store = null;
+      Response response = await storeRepo.getStoreDetails(store.id.toString());
       if (response.statusCode == 200) {
-        _restaurant = Store.fromJson(response.body);
-        Get.find<OrderController>().initializeTimeSlot(_restaurant);
+        _store = Store.fromJson(response.body);
+        Get.find<OrderController>().initializeTimeSlot(_store);
         Get.find<OrderController>().getDistanceInMeter(
           LatLng(
             double.parse(Get.find<LocationController>().getUserAddress().latitude),
             double.parse(Get.find<LocationController>().getUserAddress().longitude),
           ),
-          LatLng(double.parse(_restaurant.latitude), double.parse(_restaurant.longitude)),
+          LatLng(double.parse(_store.latitude), double.parse(_store.longitude)),
         );
       } else {
         ApiChecker.checkApi(response);
       }
       Get.find<OrderController>().setOrderType(
-        _restaurant != null ? _restaurant.delivery ? 'delivery' : 'take_away' : 'delivery', notify: false,
+        _store != null ? _store.delivery ? 'delivery' : 'take_away' : 'delivery', notify: false,
       );
 
       _isLoading = false;
       update();
     }
-    return _restaurant;
+    return _store;
   }
 
-  Future<void> getRestaurantProductList(int restaurantID, int offset, String type, bool notify) async {
-    _foodOffset = offset;
-    if(offset == 1 || _restaurantProducts == null) {
+  Future<void> getStoreItemList(int storeID, int offset, String type, bool notify) async {
+    _itemOffset = offset;
+    if(offset == 1 || _storeItemList == null) {
       _type = type;
-      _foodOffsetList = [];
-      _restaurantProducts = null;
-      _foodOffset = 1;
+      _itemOffsetList = [];
+      _storeItemList = null;
+      _itemOffset = 1;
       if(notify) {
         update();
       }
     }
-    if (!_foodOffsetList.contains(offset)) {
-      _foodOffsetList.add(offset);
-      Response response = await restaurantRepo.getStoreItemList(
-        restaurantID, offset,
-        (_restaurant != null && _restaurant.categoryIds.length > 0 && _categoryIndex != 0)
+    if (!_itemOffsetList.contains(offset)) {
+      _itemOffsetList.add(offset);
+      Response response = await storeRepo.getStoreItemList(
+        storeID, offset,
+        (_store != null && _store.categoryIds.length > 0 && _categoryIndex != 0)
             ? _categoryList[_categoryIndex].id : 0, type,
       );
       if (response.statusCode == 200) {
         if (offset == 1) {
-          _restaurantProducts = [];
+          _storeItemList = [];
         }
-        _restaurantProducts.addAll(ItemModel.fromJson(response.body).products);
-        _foodPageSize = ItemModel.fromJson(response.body).totalSize;
-        _foodPaginate = false;
+        _storeItemList.addAll(ItemModel.fromJson(response.body).products);
+        _itemPageSize = ItemModel.fromJson(response.body).totalSize;
+        _itemPaginate = false;
         update();
       } else {
         ApiChecker.checkApi(response);
       }
     } else {
-      if(_foodPaginate) {
-        _foodPaginate = false;
+      if(_itemPaginate) {
+        _itemPaginate = false;
         update();
       }
     }
   }
 
-  void showFoodBottomLoader() {
-    _foodPaginate = true;
+  void showItemBottomLoader() {
+    _itemPaginate = true;
     update();
   }
 
-  void setFoodOffset(int offset) {
-    _foodOffset = offset;
+  void setItemOffset(int offset) {
+    _itemOffset = offset;
   }
 
   void showBottomLoader() {
@@ -239,25 +239,25 @@ class StoreController extends GetxController implements GetxService {
 
   void setCategoryIndex(int index) {
     _categoryIndex = index;
-    _restaurantProducts = null;
-    getRestaurantProductList(_restaurant.id, 1, Get.find<StoreController>().type, false);
+    _storeItemList = null;
+    getStoreItemList(_store.id, 1, Get.find<StoreController>().type, false);
     update();
   }
 
-  Future<void> getRestaurantReviewList(String restaurantID) async {
-    _restaurantReviewList = null;
-    Response response = await restaurantRepo.getStoreReviewList(restaurantID);
+  Future<void> getStoreReviewList(String storeID) async {
+    _storeReviewList = null;
+    Response response = await storeRepo.getStoreReviewList(storeID);
     if (response.statusCode == 200) {
-      _restaurantReviewList = [];
-      response.body.forEach((review) => _restaurantReviewList.add(ReviewModel.fromJson(review)));
+      _storeReviewList = [];
+      response.body.forEach((review) => _storeReviewList.add(ReviewModel.fromJson(review)));
     } else {
       ApiChecker.checkApi(response);
     }
     update();
   }
 
-  bool isRestaurantClosed(bool today, bool active, List<Schedules> schedules) {
-    if(active) {
+  bool isStoreClosed(bool today, bool active, List<Schedules> schedules) {
+    if(!active) {
       return true;
     }
     DateTime _date = DateTime.now();
@@ -276,8 +276,8 @@ class StoreController extends GetxController implements GetxService {
     return true;
   }
 
-  bool isRestaurantOpenNow(bool active, List<Schedules> schedules) {
-    if(isRestaurantClosed(true, active, schedules)) {
+  bool isStoreOpenNow(bool active, List<Schedules> schedules) {
+    if(isStoreClosed(true, active, schedules)) {
       return false;
     }
     int _weekday = DateTime.now().weekday;

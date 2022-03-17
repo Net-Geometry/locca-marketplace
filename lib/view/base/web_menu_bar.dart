@@ -29,8 +29,8 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
     if(Get.find<SplashController>().configModel.toggleStoreRegistration) {
       _entryList.add(PopupMenuItem(child: Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
           ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr), onTap: () async {
-        if(await canLaunch('${AppConstants.BASE_URL}/restaurant/apply')) {
-          launch('${AppConstants.BASE_URL}/restaurant/apply');
+        if(await canLaunch('${AppConstants.BASE_URL}/store/apply')) {
+          launch('${AppConstants.BASE_URL}/store/apply');
         }
       }));
     }
@@ -43,7 +43,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
         InkWell(
           onTap: () => Get.toNamed(RouteHelper.getInitialRoute()),
-          child: Image.asset(Images.logo, height: 50, width: 50),
+          child: Image.asset(Images.logo, width: 100),
         ),
 
         Get.find<LocationController>().getUserAddress() != null ? Expanded(child: InkWell(

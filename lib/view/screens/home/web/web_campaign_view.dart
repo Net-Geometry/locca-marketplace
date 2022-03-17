@@ -70,10 +70,10 @@ class WebCampaignView extends StatelessWidget {
             return InkWell(
               onTap: () {
                 ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                  ProductBottomSheet(product: campaignController.itemCampaignList[index], isCampaign: true),
+                  ProductBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true),
                   backgroundColor: Colors.transparent, isScrollControlled: true,
                 ) : Get.dialog(
-                  Dialog(child: ProductBottomSheet(product: campaignController.itemCampaignList[index], isCampaign: true)),
+                  Dialog(child: ProductBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
                 );
               },
               child: Container(
@@ -148,15 +148,15 @@ class WebCampaignView extends StatelessWidget {
               ),
             );
           },
-        ) : WebPopularFoodShimmer(campaignController: campaignController),
+        ) : WebPopularItemShimmer(campaignController: campaignController),
       ],
     );
   }
 }
 
-class WebPopularFoodShimmer extends StatelessWidget {
+class WebPopularItemShimmer extends StatelessWidget {
   final CampaignController campaignController;
-  WebPopularFoodShimmer({@required this.campaignController});
+  WebPopularItemShimmer({@required this.campaignController});
 
   @override
   Widget build(BuildContext context) {

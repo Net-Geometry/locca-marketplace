@@ -14,21 +14,21 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/product_view.dart';
+import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/restaurant/widget/restaurant_description_view.dart';
+import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class RestaurantScreen extends StatefulWidget {
-  final Store restaurant;
-  RestaurantScreen({@required this.restaurant});
+class StoreScreen extends StatefulWidget {
+  final Store store;
+  StoreScreen({@required this.store});
 
   @override
-  State<RestaurantScreen> createState() => _RestaurantScreenState();
+  State<StoreScreen> createState() => _StoreScreenState();
 }
 
-class _RestaurantScreenState extends State<RestaurantScreen> {
+class _StoreScreenState extends State<StoreScreen> {
   final ScrollController scrollController = ScrollController();
   final bool _ltr = Get.find<LocalizationController>().isLtr;
 
@@ -36,22 +36,22 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
   void initState() {
     super.initState();
 
-    Get.find<StoreController>().getRestaurantDetails(Store(id: widget.restaurant.id));
+    Get.find<StoreController>().getStoreDetails(Store(id: widget.store.id));
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
-    Get.find<StoreController>().getRestaurantProductList(widget.restaurant.id, 1, 'all', false);
+    Get.find<StoreController>().getStoreItemList(widget.store.id, 1, 'all', false);
     scrollController?.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<StoreController>().restaurantProducts != null
-          && !Get.find<StoreController>().foodPaginate) {
-        int pageSize = (Get.find<StoreController>().foodPageSize / 10).ceil();
-        if (Get.find<StoreController>().foodOffset < pageSize) {
-          Get.find<StoreController>().setFoodOffset(Get.find<StoreController>().foodOffset+1);
+          && Get.find<StoreController>().storeProducts != null
+          && !Get.find<StoreController>().itemPaginate) {
+        int pageSize = (Get.find<StoreController>().itemPageSize / 10).ceil();
+        if (Get.find<StoreController>().itemOffset < pageSize) {
+          Get.find<StoreController>().setItemOffset(Get.find<StoreController>().itemOffset+1);
           print('end of the page');
-          Get.find<StoreController>().showFoodBottomLoader();
-          Get.find<StoreController>().getRestaurantProductList(
-            widget.restaurant.id, Get.find<StoreController>().foodOffset, Get.find<StoreController>().type, false,
+          Get.find<StoreController>().showItemBottomLoader();
+          Get.find<StoreController>().getStoreItemList(
+            widget.store.id, Get.find<StoreController>().itemOffset, Get.find<StoreController>().type, false,
           );
         }
       }
@@ -70,15 +70,15 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       backgroundColor: Theme.of(context).cardColor,
-      body: GetBuilder<StoreController>(builder: (restController) {
+      body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CategoryController>(builder: (categoryController) {
-          Store _restaurant;
-          if(restController.restaurant != null && restController.restaurant.name != null && categoryController.categoryList != null) {
-            _restaurant = restController.restaurant;
+          Store _store;
+          if(storeController.store != null && storeController.store.name != null && categoryController.categoryList != null) {
+            _store = storeController.store;
           }
-          restController.setCategoryList();
+          storeController.setCategoryList();
 
-          return (restController.restaurant != null && restController.restaurant.name != null && categoryController.categoryList != null) ? CustomScrollView(
+          return (storeController.store != null && storeController.store.name != null && categoryController.categoryList != null) ? CustomScrollView(
             physics: AlwaysScrollableScrollPhysics(),
             controller: scrollController,
             slivers: [
@@ -96,14 +96,14 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                           child: CustomImage(
-                            fit: BoxFit.cover, placeholder: Images.restaurant_cover, height: 220,
-                            image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_restaurant.coverPhoto}',
+                            fit: BoxFit.cover, height: 220,
+                            image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_store.coverPhoto}',
                           ),
                         ),
                       ),
                       SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
 
-                      Expanded(child: RestaurantDescriptionView(restaurant: _restaurant)),
+                      Expanded(child: StoreDescriptionView(store: _store)),
 
                     ]),
                   ))),
@@ -123,8 +123,8 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                 ),
                 flexibleSpace: FlexibleSpaceBar(
                   background: CustomImage(
-                    fit: BoxFit.cover, placeholder: Images.restaurant_cover,
-                    image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_restaurant.coverPhoto}',
+                    fit: BoxFit.cover,
+                    image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_store.coverPhoto}',
                   ),
                 ),
                 actions: [IconButton(
@@ -133,7 +133,7 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                     height: 50, width: 50,
                     decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
                     alignment: Alignment.center,
-                    child: CartWidget(color: Theme.of(context).cardColor, size: 15, fromRestaurant: true),
+                    child: CartWidget(color: Theme.of(context).cardColor, size: 15, fromStore: true),
                   ),
                 )],
               ),
@@ -143,37 +143,37 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
-                  ResponsiveHelper.isDesktop(context) ? SizedBox() : RestaurantDescriptionView(restaurant: _restaurant),
-                  _restaurant.discount != null ? Container(
+                  ResponsiveHelper.isDesktop(context) ? SizedBox() : StoreDescriptionView(store: _store),
+                  _store.discount != null ? Container(
                     width: context.width,
                     margin: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
                     decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).primaryColor),
                     padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
-                        _restaurant.discount.discountType == 'percent' ? '${_restaurant.discount.discount}% OFF'
-                            : '${PriceConverter.convertPrice(_restaurant.discount.discount)} OFF',
+                        _store.discount.discountType == 'percent' ? '${_store.discount.discount}% OFF'
+                            : '${PriceConverter.convertPrice(_store.discount.discount)} OFF',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
                       ),
                       Text(
-                        _restaurant.discount.discountType == 'percent'
-                            ? '${'enjoy'.tr} ${_restaurant.discount.discount}% ${'off_on_all_categories'.tr}'
-                            : '${'enjoy'.tr} ${PriceConverter.convertPrice(_restaurant.discount.discount)}'
+                        _store.discount.discountType == 'percent'
+                            ? '${'enjoy'.tr} ${_store.discount.discount}% ${'off_on_all_categories'.tr}'
+                            : '${'enjoy'.tr} ${PriceConverter.convertPrice(_store.discount.discount)}'
                             ' ${'off_on_all_categories'.tr}',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
                       ),
-                      SizedBox(height: (_restaurant.discount.minPurchase != 0 || _restaurant.discount.maxDiscount != 0) ? 5 : 0),
-                      _restaurant.discount.minPurchase != 0 ? Text(
-                        '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(_restaurant.discount.minPurchase)} ]',
+                      SizedBox(height: (_store.discount.minPurchase != 0 || _store.discount.maxDiscount != 0) ? 5 : 0),
+                      _store.discount.minPurchase != 0 ? Text(
+                        '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(_store.discount.minPurchase)} ]',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
                       ) : SizedBox(),
-                      _restaurant.discount.maxDiscount != 0 ? Text(
-                        '[ ${'maximum_discount'.tr}: ${PriceConverter.convertPrice(_restaurant.discount.maxDiscount)} ]',
+                      _store.discount.maxDiscount != 0 ? Text(
+                        '[ ${'maximum_discount'.tr}: ${PriceConverter.convertPrice(_store.discount.maxDiscount)} ]',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
                       ) : SizedBox(),
                       Text(
-                        '[ ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(_restaurant.discount.startTime)} '
-                            '- ${DateConverter.convertTimeToTime(_restaurant.discount.endTime)} ]',
+                        '[ ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(_store.discount.startTime)} '
+                            '- ${DateConverter.convertTimeToTime(_store.discount.endTime)} ]',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
                       ),
                     ]),
@@ -181,33 +181,33 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                 ]),
               ))),
 
-              (restController.categoryList.length > 0) ? SliverPersistentHeader(
+              (storeController.categoryList.length > 0) ? SliverPersistentHeader(
                 pinned: true,
                 delegate: SliverDelegate(child: Center(child: Container(
                   height: 50, width: Dimensions.WEB_MAX_WIDTH, color: Theme.of(context).cardColor,
                   padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
-                    itemCount: restController.categoryList.length,
+                    itemCount: storeController.categoryList.length,
                     padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
                     physics: BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return InkWell(
-                        onTap: () => restController.setCategoryIndex(index),
+                        onTap: () => storeController.setCategoryIndex(index),
                         child: Container(
                           padding: EdgeInsets.only(
                             left: index == 0 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
-                            right: index == restController.categoryList.length-1 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
+                            right: index == storeController.categoryList.length-1 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
                             top: Dimensions.PADDING_SIZE_SMALL,
                           ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.horizontal(
                               left: Radius.circular(
-                                _ltr ? index == 0 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == restController.categoryList.length-1
+                                _ltr ? index == 0 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == storeController.categoryList.length-1
                                     ? Dimensions.RADIUS_EXTRA_LARGE : 0,
                               ),
                               right: Radius.circular(
-                                _ltr ? index == restController.categoryList.length-1 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == 0
+                                _ltr ? index == storeController.categoryList.length-1 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == 0
                                     ? Dimensions.RADIUS_EXTRA_LARGE : 0,
                               ),
                             ),
@@ -215,12 +215,12 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                           ),
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                             Text(
-                              restController.categoryList[index].name,
-                              style: index == restController.categoryIndex
+                              storeController.categoryList[index].name,
+                              style: index == storeController.categoryIndex
                                   ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
                                   : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                             ),
-                            index == restController.categoryIndex ? Container(
+                            index == storeController.categoryIndex ? Container(
                               height: 5, width: 5,
                               decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
                             ) : SizedBox(height: 5, width: 5),
@@ -238,18 +238,18 @@ class _RestaurantScreenState extends State<RestaurantScreen> {
                   color: Theme.of(context).cardColor,
                 ),
                 child: Column(children: [
-                  ProductView(
-                    isRestaurant: false, restaurants: null,
-                    products: restController.categoryList.length > 0 ? restController.restaurantProducts : null,
-                    inRestaurantPage: true, type: restController.type, onVegFilterTap: (String type) {
-                      restController.getRestaurantProductList(restController.restaurant.id, 1, type, true);
+                  ItemsView(
+                    isStore: false, stores: null,
+                    items: storeController.categoryList.length > 0 ? storeController.storeProducts : null,
+                    inStorePage: true, type: storeController.type, onVegFilterTap: (String type) {
+                      storeController.getStoreItemList(storeController.store.id, 1, type, true);
                     },
                     padding: EdgeInsets.symmetric(
                       horizontal: Dimensions.PADDING_SIZE_SMALL,
                       vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
                     ),
                   ),
-                  restController.foodPaginate ? Center(child: Padding(
+                  storeController.itemPaginate ? Center(child: Padding(
                     padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                     child: CircularProgressIndicator(),
                   )) : SizedBox(),

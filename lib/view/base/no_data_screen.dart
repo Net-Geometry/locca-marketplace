@@ -16,8 +16,8 @@ class NoDataScreen extends StatelessWidget {
       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
 
         Image.asset(
-          isCart ? Images.empty_cart : Images.empty_box,
-          width: MediaQuery.of(context).size.height*0.22, height: MediaQuery.of(context).size.height*0.22,
+          isCart ? Images.empty_cart : Images.no_data_found,
+          width: MediaQuery.of(context).size.height*0.15, height: MediaQuery.of(context).size.height*0.15,
         ),
         SizedBox(height: MediaQuery.of(context).size.height*0.03),
 

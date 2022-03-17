@@ -46,6 +46,7 @@ class Item {
   String name;
   String description;
   String image;
+  List<String> images;
   int categoryId;
   List<CategoryIds> categoryIds;
   List<Variation> variations;
@@ -64,7 +65,7 @@ class Item {
   double avgRating;
   int ratingCount;
   int veg;
-  double unit;
+  int moduleId;
   String unitType;
   int totalStock;
 
@@ -73,6 +74,7 @@ class Item {
         this.name,
         this.description,
         this.image,
+        this.images,
         this.categoryId,
         this.categoryIds,
         this.variations,
@@ -91,7 +93,7 @@ class Item {
         this.avgRating,
         this.ratingCount,
         this.veg,
-        this.unit,
+        this.moduleId,
         this.unitType,
         this.totalStock,
       });
@@ -101,6 +103,7 @@ class Item {
     name = json['name'];
     description = json['description'];
     image = json['image'];
+    images = json['images'] != null ? json['images'].cast<String>() : [];
     categoryId = json['category_id'];
     if (json['category_ids'] != null) {
       categoryIds = [];
@@ -138,9 +141,9 @@ class Item {
     scheduleOrder = json['schedule_order'];
     avgRating = json['avg_rating'].toDouble();
     ratingCount = json['rating_count'];
+    moduleId = json['module_id'];
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
     totalStock = json['total_stock'];
-    unit = json['unit'].toDouble();
     unitType = json['unit_type'];
   }
 
@@ -150,6 +153,7 @@ class Item {
     data['name'] = this.name;
     data['description'] = this.description;
     data['image'] = this.image;
+    data['images'] = this.images;
     data['category_id'] = this.categoryId;
     if (this.categoryIds != null) {
       data['category_ids'] = this.categoryIds.map((v) => v.toJson()).toList();
@@ -177,8 +181,8 @@ class Item {
     data['avg_rating'] = this.avgRating;
     data['rating_count'] = this.ratingCount;
     data['veg'] = this.veg;
+    data['module_id'] = this.moduleId;
     data['total_stock'] = this.totalStock;
-    data['unit'] = this.unit;
     data['unit_type'] = this.unitType;
     return data;
   }
@@ -204,15 +208,13 @@ class Variation {
   String type;
   double price;
   int stock;
-  String image;
 
-  Variation({this.type, this.price, this.stock, this.image});
+  Variation({this.type, this.price, this.stock});
 
   Variation.fromJson(Map<String, dynamic> json) {
     type = json['type'];
     price = json['price'].toDouble();
     stock = int.parse(json['stock'].toString());
-    image = json['image'];
   }
 
   Map<String, dynamic> toJson() {
@@ -220,7 +222,6 @@ class Variation {
     data['type'] = this.type;
     data['price'] = this.price;
     data['stock'] = this.stock;
-    data['image'] = this.image;
     return data;
   }
 }

@@ -8,7 +8,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
-import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -110,15 +110,15 @@ class WebBannerView extends StatelessWidget {
       Item _product = bannerController.bannerDataList[index];
       ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
         context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-        builder: (con) => ProductBottomSheet(product: _product),
+        builder: (con) => ProductBottomSheet(item: _product),
       ) : showDialog(context: context, builder: (con) => Dialog(
-          child: ProductBottomSheet(product: _product)),
+          child: ProductBottomSheet(item: _product)),
       );
     }else if(bannerController.bannerDataList[index] is Store) {
-      Store _restaurant = bannerController.bannerDataList[index];
+      Store _store = bannerController.bannerDataList[index];
       Get.toNamed(
-        RouteHelper.getRestaurantRoute(_restaurant.id),
-        arguments: RestaurantScreen(restaurant: _restaurant),
+        RouteHelper.getStoreRoute(_store.id),
+        arguments: StoreScreen(store: _store),
       );
     }else if(bannerController.bannerDataList[index] is BasicCampaignModel) {
       BasicCampaignModel _campaign = bannerController.bannerDataList[index];

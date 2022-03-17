@@ -9,28 +9,28 @@ import 'package:get/get.dart';
 
 class WishListController extends GetxController implements GetxService {
   final WishListRepo wishListRepo;
-  final ItemRepo productRepo;
-  WishListController({@required this.wishListRepo, @required this.productRepo});
+  final ItemRepo itemRepo;
+  WishListController({@required this.wishListRepo, @required this.itemRepo});
 
-  List<Item> _wishProductList;
-  List<Store> _wishRestList;
-  List<int> _wishProductIdList = [];
-  List<int> _wishRestIdList = [];
+  List<Item> _wishItemList;
+  List<Store> _wishStoreList;
+  List<int> _wishItemIdList = [];
+  List<int> _wishStoreIdList = [];
 
-  List<Item> get wishProductList => _wishProductList;
-  List<Store> get wishRestList => _wishRestList;
-  List<int> get wishProductIdList => _wishProductIdList;
-  List<int> get wishRestIdList => _wishRestIdList;
+  List<Item> get wishItemList => _wishItemList;
+  List<Store> get wishStoreList => _wishStoreList;
+  List<int> get wishItemIdList => _wishItemIdList;
+  List<int> get wishStoreIdList => _wishStoreIdList;
 
-  void addToWishList(Item product, Store restaurant, bool isRestaurant) async {
-    Response response = await wishListRepo.addWishList(isRestaurant ? restaurant.id : product.id, isRestaurant);
+  void addToWishList(Item product, Store store, bool isStore) async {
+    Response response = await wishListRepo.addWishList(isStore ? store.id : product.id, isStore);
     if (response.statusCode == 200) {
-      if(isRestaurant) {
-        _wishRestIdList.add(restaurant.id);
-        _wishRestList.add(restaurant);
+      if(isStore) {
+        _wishStoreIdList.add(store.id);
+        _wishStoreList.add(store);
       }else {
-        _wishProductList.add(product);
-        _wishProductIdList.add(product.id);
+        _wishItemList.add(product);
+        _wishItemIdList.add(product.id);
       }
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
@@ -39,18 +39,18 @@ class WishListController extends GetxController implements GetxService {
     update();
   }
 
-  void removeFromWishList(int id, bool isRestaurant) async {
-    Response response = await wishListRepo.removeWishList(id, isRestaurant);
+  void removeFromWishList(int id, bool isStore) async {
+    Response response = await wishListRepo.removeWishList(id, isStore);
     if (response.statusCode == 200) {
       int _idIndex = -1;
-      if(isRestaurant) {
-        _idIndex = _wishRestIdList.indexOf(id);
-        _wishRestIdList.removeAt(_idIndex);
-        _wishRestList.removeAt(_idIndex);
+      if(isStore) {
+        _idIndex = _wishStoreIdList.indexOf(id);
+        _wishStoreIdList.removeAt(_idIndex);
+        _wishStoreList.removeAt(_idIndex);
       }else {
-        _idIndex = _wishProductIdList.indexOf(id);
-        _wishProductIdList.removeAt(_idIndex);
-        _wishProductList.removeAt(_idIndex);
+        _idIndex = _wishItemIdList.indexOf(id);
+        _wishItemIdList.removeAt(_idIndex);
+        _wishItemList.removeAt(_idIndex);
       }
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
@@ -60,21 +60,21 @@ class WishListController extends GetxController implements GetxService {
   }
 
   Future<void> getWishList() async {
-    _wishProductList = [];
-    _wishRestList = [];
-    _wishRestIdList = [];
+    _wishItemList = [];
+    _wishStoreList = [];
+    _wishStoreIdList = [];
     Response response = await wishListRepo.getWishList();
     if (response.statusCode == 200) {
       update();
-      response.body['food'].forEach((food) async {
-        Item _product = Item.fromJson(food);
-        _wishProductList.add(_product);
-        _wishProductIdList.add(_product.id);
+      response.body['item'].forEach((item) async {
+        Item _item = Item.fromJson(item);
+        _wishItemList.add(_item);
+        _wishItemIdList.add(_item.id);
       });
-      response.body['restaurant'].forEach((restaurant) async {
-        Store _restaurant = Store.fromJson(restaurant);
-        _wishRestList.add(_restaurant);
-        _wishRestIdList.add(_restaurant.id);
+      response.body['store'].forEach((store) async {
+        Store _store = Store.fromJson(store);
+        _wishStoreList.add(_store);
+        _wishStoreIdList.add(_store.id);
       });
     } else {
       ApiChecker.checkApi(response);
@@ -83,7 +83,7 @@ class WishListController extends GetxController implements GetxService {
   }
 
   void removeWishes() {
-    _wishProductIdList = [];
-    _wishRestIdList = [];
+    _wishItemIdList = [];
+    _wishStoreIdList = [];
   }
 }

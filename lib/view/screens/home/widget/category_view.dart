@@ -40,7 +40,7 @@ class CategoryView extends StatelessWidget {
                     return Padding(
                       padding: EdgeInsets.symmetric(horizontal: 1),
                       child: InkWell(
-                        onTap: () => Get.toNamed(RouteHelper.getCategoryProductRoute(
+                        onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                           categoryController.categoryList[index].id, categoryController.categoryList[index].name,
                         )),
                         child: SizedBox(

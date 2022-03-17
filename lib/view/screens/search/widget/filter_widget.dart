@@ -10,8 +10,8 @@ import 'package:get/get.dart';
 
 class FilterWidget extends StatelessWidget {
   final double maxValue;
-  final bool isRestaurant;
-  FilterWidget({@required this.maxValue, @required this.isRestaurant});
+  final bool isStore;
+  FilterWidget({@required this.maxValue, @required this.isStore});
 
   @override
   Widget build(BuildContext context) {
@@ -96,24 +96,24 @@ class FilterWidget extends StatelessWidget {
                 onClick: () => searchController.toggleNonVeg(),
               ) : SizedBox(),
               CustomCheckBox(
-                title: isRestaurant ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                title: isStore ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                     ? 'currently_opened_restaurants'.tr : 'currently_opened_stores'.tr : 'currently_available_items'.tr,
-                value: searchController.isAvailableFoods,
+                value: searchController.isAvailableItems,
                 onClick: () {
-                  searchController.toggleAvailableFoods();
+                  searchController.toggleAvailableItems();
                 },
               ),
               CustomCheckBox(
-                title: isRestaurant ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                title: isStore ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                     ? 'discounted_restaurants'.tr : 'discounted_stores'.tr : 'discounted_items'.tr,
-                value: searchController.isDiscountedFoods,
+                value: searchController.isDiscountedItems,
                 onClick: () {
-                  searchController.toggleDiscountedFoods();
+                  searchController.toggleDiscountedItems();
                 },
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-              isRestaurant ? SizedBox() : Column(children: [
+              isStore ? SizedBox() : Column(children: [
                 Text('price'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 RangeSlider(
                   values: RangeValues(searchController.lowerValue, searchController.upperValue),
@@ -155,10 +155,10 @@ class FilterWidget extends StatelessWidget {
               CustomButton(
                 buttonText: 'apply_filters'.tr,
                 onPressed: () {
-                  if(isRestaurant) {
-                    searchController.sortRestSearchList();
+                  if(isStore) {
+                    searchController.sortStoreSearchList();
                   }else {
-                    searchController.sortFoodSearchList();
+                    searchController.sortItemSearchList();
                   }
                   Get.back();
                 },

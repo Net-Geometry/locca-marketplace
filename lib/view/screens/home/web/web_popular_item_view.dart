@@ -17,14 +17,14 @@ import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
-class WebPopularFoodView extends StatelessWidget {
+class WebPopularItemView extends StatelessWidget {
   final bool isPopular;
-  final ItemController productController;
-  WebPopularFoodView({@required this.productController, @required this.isPopular});
+  final ItemController itemController;
+  WebPopularItemView({@required this.itemController, @required this.isPopular});
 
   @override
   Widget build(BuildContext context) {
-    List<Item> _foodList = isPopular ? productController.popularProductList : productController.reviewedProductList;
+    List<Item> _itemList = isPopular ? itemController.popularItemList : itemController.reviewedItemList;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -36,7 +36,7 @@ class WebPopularFoodView extends StatelessWidget {
           child: Text(isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, style: robotoMedium.copyWith(fontSize: 24)),
         ),
 
-        _foodList != null ? GridView.builder(
+        _itemList != null ? GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, childAspectRatio: (1/0.35),
             crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
@@ -44,25 +44,25 @@ class WebPopularFoodView extends StatelessWidget {
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-          itemCount: _foodList.length > 5 ? 6 : _foodList.length,
+          itemCount: _itemList.length > 5 ? 6 : _itemList.length,
           itemBuilder: (context, index){
             double _startingPrice;
-            if (_foodList[index].choiceOptions.length != 0) {
+            if (_itemList[index].choiceOptions.length != 0) {
               List<double> _priceList = [];
-              _foodList[index].variations.forEach((variation) => _priceList.add(variation.price));
+              _itemList[index].variations.forEach((variation) => _priceList.add(variation.price));
               _priceList.sort((a, b) => a.compareTo(b));
               _startingPrice = _priceList[0];
             } else {
-              _startingPrice = _foodList[index].price;
+              _startingPrice = _itemList[index].price;
             }
             bool _isAvailable = DateConverter.isAvailable(
-              _foodList[index].availableTimeStarts,
-              _foodList[index].availableTimeEnds,
+              _itemList[index].availableTimeStarts,
+              _itemList[index].availableTimeEnds,
             );
 
             if(index == 5) {
               return InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getPopularFoodRoute(isPopular)),
+                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular)),
                 child: Container(
                   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   decoration: BoxDecoration(
@@ -75,7 +75,7 @@ class WebPopularFoodView extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    '+${_foodList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
+                    '+${_itemList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
                     style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
                   ),
                 ),
@@ -85,10 +85,10 @@ class WebPopularFoodView extends StatelessWidget {
             return InkWell(
               onTap: () {
                 ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                  ProductBottomSheet(product: _foodList[index], isCampaign: false),
+                  ProductBottomSheet(item: _itemList[index], isCampaign: false),
                   backgroundColor: Colors.transparent, isScrollControlled: true,
                 ) : Get.dialog(
-                  Dialog(child: ProductBottomSheet(product: _foodList[index], isCampaign: false)),
+                  Dialog(child: ProductBottomSheet(item: _itemList[index], isCampaign: false)),
                 );
               },
               child: Container(
@@ -108,13 +108,13 @@ class WebPopularFoodView extends StatelessWidget {
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
-                            '/${_foodList[index].image}',
+                            '/${_itemList[index].image}',
                         height: 90, width: 90, fit: BoxFit.cover,
                       ),
                     ),
                     DiscountTag(
-                      discount: _foodList[index].discount,
-                      discountType: _foodList[index].discountType,
+                      discount: _itemList[index].discount,
+                      discountType: _itemList[index].discountType,
                     ),
                     _isAvailable ? SizedBox() : NotAvailableWidget(),
                   ]),
@@ -124,33 +124,33 @@ class WebPopularFoodView extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text(
-                          _foodList[index].name,
+                          _itemList[index].name,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                         Text(
-                          _foodList[index].storeName,
+                          _itemList[index].storeName,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
 
                         RatingBar(
-                          rating: _foodList[index].avgRating, size: 15,
-                          ratingCount: _foodList[index].ratingCount,
+                          rating: _itemList[index].avgRating, size: 15,
+                          ratingCount: _itemList[index].ratingCount,
                         ),
 
                         Row(
                           children: [
                             Text(
                               PriceConverter.convertPrice(
-                                _foodList[index].price, discount: _foodList[index].discount, discountType: _foodList[index].discountType,
+                                _itemList[index].price, discount: _itemList[index].discount, discountType: _itemList[index].discountType,
                               ),
                               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                             ),
-                            SizedBox(width: _foodList[index].discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
-                            _foodList[index].discount > 0 ? Expanded(child: Text(
+                            SizedBox(width: _itemList[index].discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                            _itemList[index].discount > 0 ? Expanded(child: Text(
                               PriceConverter.convertPrice(_startingPrice),
                               style: robotoRegular.copyWith(
                                 fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
@@ -168,7 +168,7 @@ class WebPopularFoodView extends StatelessWidget {
               ),
             );
           },
-        ) : WebCampaignShimmer(enabled: _foodList == null),
+        ) : WebCampaignShimmer(enabled: _itemList == null),
       ],
     );
   }

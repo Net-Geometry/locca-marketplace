@@ -12,10 +12,10 @@ class CategoryController extends GetxController implements GetxService {
 
   List<CategoryModel> _categoryList;
   List<CategoryModel> _subCategoryList;
-  List<Item> _categoryProductList;
-  List<Store> _categoryRestList;
-  List<Item> _searchProductList = [];
-  List<Store> _searchRestList = [];
+  List<Item> _categoryItemList;
+  List<Store> _categoryStoreList;
+  List<Item> _searchItemList = [];
+  List<Store> _searchStoreList = [];
   List<bool> _interestSelectedList;
   bool _isLoading = false;
   int _pageSize;
@@ -23,18 +23,18 @@ class CategoryController extends GetxController implements GetxService {
   bool _isSearching = false;
   int _subCategoryIndex = 0;
   String _type = 'all';
-  bool _isRestaurant = false;
+  bool _isStore = false;
   String _searchText = '';
-  String _restResultText = '';
-  String _prodResultText = '';
+  String _storeResultText = '';
+  String _itemResultText = '';
   int _offset = 1;
 
   List<CategoryModel> get categoryList => _categoryList;
   List<CategoryModel> get subCategoryList => _subCategoryList;
-  List<Item> get categoryProductList => _categoryProductList;
-  List<Store> get categoryRestList => _categoryRestList;
-  List<Item> get searchProductList => _searchProductList;
-  List<Store> get searchRestList => _searchRestList;
+  List<Item> get categoryItemList => _categoryItemList;
+  List<Store> get categoryStoreList => _categoryStoreList;
+  List<Item> get searchItemList => _searchItemList;
+  List<Store> get searchStoreList => _searchStoreList;
   List<bool> get interestSelectedList => _interestSelectedList;
   bool get isLoading => _isLoading;
   int get pageSize => _pageSize;
@@ -42,12 +42,13 @@ class CategoryController extends GetxController implements GetxService {
   bool get isSearching => _isSearching;
   int get subCategoryIndex => _subCategoryIndex;
   String get type => _type;
-  bool get isRestaurant => _isRestaurant;
+  bool get isStore => _isStore;
   String get searchText => _searchText;
   int get offset => _offset;
 
   Future<void> getCategoryList(bool reload) async {
     if(_categoryList == null || reload) {
+      _categoryList = null;
       Response response = await categoryRepo.getCategoryList();
       if (response.statusCode == 200) {
         _categoryList = [];
@@ -66,13 +67,13 @@ class CategoryController extends GetxController implements GetxService {
   void getSubCategoryList(String categoryID) async {
     _subCategoryIndex = 0;
     _subCategoryList = null;
-    _categoryProductList = null;
+    _categoryItemList = null;
     Response response = await categoryRepo.getSubCategoryList(categoryID);
     if (response.statusCode == 200) {
       _subCategoryList= [];
       _subCategoryList.add(CategoryModel(id: int.parse(categoryID), name: 'all'.tr));
       response.body.forEach((category) => _subCategoryList.add(CategoryModel.fromJson(category)));
-      getCategoryProductList(categoryID, 1, 'all', false);
+      getCategoryItemList(categoryID, 1, 'all', false);
     } else {
       ApiChecker.checkApi(response);
     }
@@ -80,14 +81,14 @@ class CategoryController extends GetxController implements GetxService {
 
   void setSubCategoryIndex(int index, String categoryID) {
     _subCategoryIndex = index;
-    if(_isRestaurant) {
-      getCategoryRestaurantList(_subCategoryIndex == 0 ? categoryID : _subCategoryList[index].id.toString(), 1, _type, true);
+    if(_isStore) {
+      getCategoryStoreList(_subCategoryIndex == 0 ? categoryID : _subCategoryList[index].id.toString(), 1, _type, true);
     }else {
-      getCategoryProductList(_subCategoryIndex == 0 ? categoryID : _subCategoryList[index].id.toString(), 1, _type, true);
+      getCategoryItemList(_subCategoryIndex == 0 ? categoryID : _subCategoryList[index].id.toString(), 1, _type, true);
     }
   }
 
-  void getCategoryProductList(String categoryID, int offset, String type, bool notify) async {
+  void getCategoryItemList(String categoryID, int offset, String type, bool notify) async {
     _offset = offset;
     if(offset == 1) {
       if(_type == type) {
@@ -97,14 +98,14 @@ class CategoryController extends GetxController implements GetxService {
       if(notify) {
         update();
       }
-      _categoryProductList = null;
+      _categoryItemList = null;
     }
-    Response response = await categoryRepo.getCategoryProductList(categoryID, offset, type);
+    Response response = await categoryRepo.getCategoryItemList(categoryID, offset, type);
     if (response.statusCode == 200) {
       if (offset == 1) {
-        _categoryProductList = [];
+        _categoryItemList = [];
       }
-      _categoryProductList.addAll(ItemModel.fromJson(response.body).products);
+      _categoryItemList.addAll(ItemModel.fromJson(response.body).products);
       _pageSize = ItemModel.fromJson(response.body).totalSize;
       _isLoading = false;
     } else {
@@ -113,7 +114,7 @@ class CategoryController extends GetxController implements GetxService {
     update();
   }
 
-  void getCategoryRestaurantList(String categoryID, int offset, String type, bool notify) async {
+  void getCategoryStoreList(String categoryID, int offset, String type, bool notify) async {
     _offset = offset;
     if(offset == 1) {
       if(_type == type) {
@@ -123,14 +124,14 @@ class CategoryController extends GetxController implements GetxService {
       if(notify) {
         update();
       }
-      _categoryRestList = null;
+      _categoryStoreList = null;
     }
     Response response = await categoryRepo.getCategoryStoreList(categoryID, offset, type);
     if (response.statusCode == 200) {
       if (offset == 1) {
-        _categoryRestList = [];
+        _categoryStoreList = [];
       }
-      _categoryRestList.addAll(StoreModel.fromJson(response.body).stores);
+      _categoryStoreList.addAll(StoreModel.fromJson(response.body).stores);
       _restPageSize = ItemModel.fromJson(response.body).totalSize;
       _isLoading = false;
     } else {
@@ -140,35 +141,35 @@ class CategoryController extends GetxController implements GetxService {
   }
 
   void searchData(String query, String categoryID, String type) async {
-    print('-------${(_isRestaurant && query.isNotEmpty && query != _restResultText) || (!_isRestaurant && query.isNotEmpty && query != _prodResultText)}');
-    if((_isRestaurant && query.isNotEmpty && query != _restResultText) || (!_isRestaurant && query.isNotEmpty && query != _prodResultText)) {
+    print('-------${(_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)}');
+    if((_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)) {
       _searchText = query;
       _type = type;
-      if (_isRestaurant) {
-        _searchRestList = null;
+      if (_isStore) {
+        _searchStoreList = null;
       } else {
-        _searchProductList = null;
+        _searchItemList = null;
       }
       _isSearching = true;
       update();
 
-      Response response = await categoryRepo.getSearchData(query, categoryID, _isRestaurant, type);
+      Response response = await categoryRepo.getSearchData(query, categoryID, _isStore, type);
       if (response.statusCode == 200) {
         if (query.isEmpty) {
-          if (_isRestaurant) {
-            _searchRestList = [];
+          if (_isStore) {
+            _searchStoreList = [];
           } else {
-            _searchProductList = [];
+            _searchItemList = [];
           }
         } else {
-          if (_isRestaurant) {
-            _restResultText = query;
-            _searchRestList = [];
-            _searchRestList.addAll(StoreModel.fromJson(response.body).stores);
+          if (_isStore) {
+            _storeResultText = query;
+            _searchStoreList = [];
+            _searchStoreList.addAll(StoreModel.fromJson(response.body).stores);
           } else {
-            _prodResultText = query;
-            _searchProductList = [];
-            _searchProductList.addAll(ItemModel.fromJson(response.body).products);
+            _itemResultText = query;
+            _searchItemList = [];
+            _searchItemList.addAll(ItemModel.fromJson(response.body).products);
           }
         }
       } else {
@@ -180,9 +181,9 @@ class CategoryController extends GetxController implements GetxService {
 
   void toggleSearch() {
     _isSearching = !_isSearching;
-    _searchProductList = [];
-    if(_categoryProductList != null) {
-      _searchProductList.addAll(_categoryProductList);
+    _searchItemList = [];
+    if(_categoryItemList != null) {
+      _searchItemList.addAll(_categoryItemList);
     }
     update();
   }
@@ -214,7 +215,7 @@ class CategoryController extends GetxController implements GetxService {
   }
 
   void setRestaurant(bool isRestaurant) {
-    _isRestaurant = isRestaurant;
+    _isStore = isRestaurant;
     update();
   }
 

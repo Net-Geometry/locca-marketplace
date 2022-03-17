@@ -9,13 +9,23 @@ import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OnBoardingScreen extends StatelessWidget {
+class OnBoardingScreen extends StatefulWidget {
+  @override
+  State<OnBoardingScreen> createState() => _OnBoardingScreenState();
+}
+
+class _OnBoardingScreenState extends State<OnBoardingScreen> {
   final PageController _pageController = PageController();
 
   @override
-  Widget build(BuildContext context) {
-    Get.find<OnBoardingController>().getOnBoardingList();
+  void initState() {
+    super.initState();
 
+    Get.find<OnBoardingController>().getOnBoardingList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       body: GetBuilder<OnBoardingController>(

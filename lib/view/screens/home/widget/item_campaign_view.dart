@@ -51,10 +51,10 @@ class ItemCampaignView extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                      ProductBottomSheet(product: campaignController.itemCampaignList[index], isCampaign: true),
+                      ProductBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true),
                       backgroundColor: Colors.transparent, isScrollControlled: true,
                     ) : Get.dialog(
-                      Dialog(child: ProductBottomSheet(product: campaignController.itemCampaignList[index], isCampaign: true)),
+                      Dialog(child: ProductBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
                     );
                   },
                   child: Container(

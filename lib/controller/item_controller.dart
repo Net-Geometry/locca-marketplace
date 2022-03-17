@@ -10,12 +10,12 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class ItemController extends GetxController implements GetxService {
-  final ItemRepo productRepo;
-  ItemController({@required this.productRepo});
+  final ItemRepo itemRepo;
+  ItemController({@required this.itemRepo});
 
   // Latest products
-  List<Item> _popularProductList;
-  List<Item> _reviewedProductList;
+  List<Item> _popularItemList;
+  List<Item> _reviewedItemList;
   bool _isLoading = false;
   List<int> _variationIndex;
   int _quantity = 1;
@@ -23,11 +23,11 @@ class ItemController extends GetxController implements GetxService {
   List<int> _addOnQtyList = [];
   String _popularType = 'all';
   String _reviewedType = 'all';
-  static List<String> _productTypeList = ['all', 'veg', 'non_veg'];
+  static List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   int _imageIndex = 0;
 
-  List<Item> get popularProductList => _popularProductList;
-  List<Item> get reviewedProductList => _reviewedProductList;
+  List<Item> get popularItemList => _popularItemList;
+  List<Item> get reviewedItemList => _reviewedItemList;
   bool get isLoading => _isLoading;
   List<int> get variationIndex => _variationIndex;
   int get quantity => _quantity;
@@ -35,22 +35,22 @@ class ItemController extends GetxController implements GetxService {
   List<int> get addOnQtyList => _addOnQtyList;
   String get popularType => _popularType;
   String get reviewType => _reviewedType;
-  List<String> get productTypeList => _productTypeList;
+  List<String> get itemTypeList => _itemTypeList;
   int get imageIndex => _imageIndex;
 
-  Future<void> getPopularProductList(bool reload, String type, bool notify) async {
+  Future<void> getPopularItemList(bool reload, String type, bool notify) async {
     _popularType = type;
     if(reload) {
-      _popularProductList = null;
+      _popularItemList = null;
     }
     if(notify) {
       update();
     }
-    if(_popularProductList == null || reload) {
-      Response response = await productRepo.getPopularItemList(type);
+    if(_popularItemList == null || reload) {
+      Response response = await itemRepo.getPopularItemList(type);
       if (response.statusCode == 200) {
-        _popularProductList = [];
-        _popularProductList.addAll(ItemModel.fromJson(response.body).products);
+        _popularItemList = [];
+        _popularItemList.addAll(ItemModel.fromJson(response.body).products);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -59,19 +59,19 @@ class ItemController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getReviewedProductList(bool reload, String type, bool notify) async {
+  Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
     _reviewedType = type;
     if(reload) {
-      _reviewedProductList = null;
+      _reviewedItemList = null;
     }
     if(notify) {
       update();
     }
-    if(_reviewedProductList == null || reload) {
-      Response response = await productRepo.getReviewedItemList(type);
+    if(_reviewedItemList == null || reload) {
+      Response response = await itemRepo.getReviewedItemList(type);
       if (response.statusCode == 200) {
-        _reviewedProductList = [];
-        _reviewedProductList.addAll(ItemModel.fromJson(response.body).products);
+        _reviewedItemList = [];
+        _reviewedItemList.addAll(ItemModel.fromJson(response.body).products);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -203,7 +203,7 @@ class ItemController extends GetxController implements GetxService {
     _loadingList[index] = true;
     update();
 
-    Response response = await productRepo.submitReview(reviewBody);
+    Response response = await itemRepo.submitReview(reviewBody);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       _submitList[index] = true;
@@ -220,7 +220,7 @@ class ItemController extends GetxController implements GetxService {
   Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
     _isLoading = true;
     update();
-    Response response = await productRepo.submitDeliveryManReview(reviewBody);
+    Response response = await itemRepo.submitDeliveryManReview(reviewBody);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
       _deliveryManRating = 0;

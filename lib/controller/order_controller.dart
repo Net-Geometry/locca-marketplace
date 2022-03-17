@@ -99,7 +99,6 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getHistoryOrders(int offset) async {
-    print('-----$offset');
     if(offset == 1) {
       _historyOffsetList = [];
       _historyOrderList = null;
@@ -261,19 +260,19 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> initializeTimeSlot(Store restaurant) async {
+  Future<void> initializeTimeSlot(Store store) async {
     _timeSlots = [];
     _allTimeSlots = [];
     int _minutes = 0;
     DateTime _now = DateTime.now();
-    for(int index=0; index<restaurant.schedules.length; index++) {
+    for(int index=0; index<store.schedules.length; index++) {
       DateTime _openTime = DateTime(
-        _now.year, _now.month, _now.day, DateConverter.convertStringTimeToDate(restaurant.schedules[index].openingTime).hour,
-        DateConverter.convertStringTimeToDate(restaurant.schedules[index].openingTime).minute,
+        _now.year, _now.month, _now.day, DateConverter.convertStringTimeToDate(store.schedules[index].openingTime).hour,
+        DateConverter.convertStringTimeToDate(store.schedules[index].openingTime).minute,
       );
       DateTime _closeTime = DateTime(
-        _now.year, _now.month, _now.day, DateConverter.convertStringTimeToDate(restaurant.schedules[index].closingTime).hour,
-        DateConverter.convertStringTimeToDate(restaurant.schedules[index].closingTime).minute,
+        _now.year, _now.month, _now.day, DateConverter.convertStringTimeToDate(store.schedules[index].closingTime).hour,
+        DateConverter.convertStringTimeToDate(store.schedules[index].closingTime).minute,
       );
       if(_closeTime.difference(_openTime).isNegative) {
         _minutes = _openTime.difference(_closeTime).inMinutes;
@@ -289,19 +288,19 @@ class OrderController extends GetxController implements GetxService {
             if(_end.isAfter(_closeTime)) {
               _end = _closeTime;
             }
-            _timeSlots.add(TimeSlotModel(day: restaurant.schedules[index].day, startTime: _start, endTime: _end));
-            _allTimeSlots.add(TimeSlotModel(day: restaurant.schedules[index].day, startTime: _start, endTime: _end));
+            _timeSlots.add(TimeSlotModel(day: store.schedules[index].day, startTime: _start, endTime: _end));
+            _allTimeSlots.add(TimeSlotModel(day: store.schedules[index].day, startTime: _start, endTime: _end));
             _time = _time.add(Duration(minutes: Get.find<SplashController>().configModel.scheduleOrderSlotDuration));
           }else {
             break;
           }
         }
       }else {
-        _timeSlots.add(TimeSlotModel(day: restaurant.schedules[index].day, startTime: _openTime, endTime: _closeTime));
-        _allTimeSlots.add(TimeSlotModel(day: restaurant.schedules[index].day, startTime: _openTime, endTime: _closeTime));
+        _timeSlots.add(TimeSlotModel(day: store.schedules[index].day, startTime: _openTime, endTime: _closeTime));
+        _allTimeSlots.add(TimeSlotModel(day: store.schedules[index].day, startTime: _openTime, endTime: _closeTime));
       }
     }
-    validateSlot(_allTimeSlots, 0, notify: false);
+    validateSlot(_allTimeSlots, 0, store.orderPlaceToScheduleInterval, notify: false);
   }
 
   void updateTimeSlot(int index) {
@@ -309,16 +308,20 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void updateDateSlot(int index) {
+  void updateDateSlot(int index, int interval) {
     _selectedDateSlot = index;
     if(_allTimeSlots != null) {
-      validateSlot(_allTimeSlots, index);
+      validateSlot(_allTimeSlots, index, interval);
     }
     update();
   }
 
-  void validateSlot(List<TimeSlotModel> slots, int dateIndex, {bool notify = true}) {
+  void validateSlot(List<TimeSlotModel> slots, int dateIndex, int interval, {bool notify = true}) {
     _timeSlots = [];
+    DateTime _now = DateTime.now();
+    if(Get.find<SplashController>().configModel.moduleConfig.module.orderPlaceToScheduleInterval) {
+      _now = _now.add(Duration(minutes: interval));
+    }
     int _day = 0;
     if(dateIndex == 0) {
       _day = DateTime.now().weekday;
@@ -329,7 +332,7 @@ class OrderController extends GetxController implements GetxService {
       _day = 0;
     }
     slots.forEach((slot) {
-      if (_day == slot.day && (dateIndex == 0 ? slot.endTime.isAfter(DateTime.now()) : true)) {
+      if (_day == slot.day && (dateIndex == 0 ? slot.endTime.isAfter(_now) : true)) {
         _timeSlots.add(slot);
       }
     });

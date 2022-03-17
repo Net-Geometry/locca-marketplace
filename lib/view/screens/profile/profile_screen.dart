@@ -15,14 +15,25 @@ import 'package:sixam_mart/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ProfileScreen extends StatelessWidget {
+class ProfileScreen extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  State<ProfileScreen> createState() => _ProfileScreenState();
+}
+
+class _ProfileScreenState extends State<ProfileScreen> {
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+
+  @override
+  void initState() {
+    super.initState();
+
     if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       backgroundColor: Theme.of(context).cardColor,

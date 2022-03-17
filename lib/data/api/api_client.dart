@@ -31,17 +31,21 @@ class ApiClient extends GetxService {
     try {
       _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
     }catch(e) {}
+    int _moduleID;
+    if(GetPlatform.isWeb && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
+      _moduleID = sharedPreferences.getInt(AppConstants.MODULE_ID);
+    }
     updateHeader(
       token, _addressModel == null ? null : _addressModel.zoneId.toString(),
-      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), null,
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), _moduleID,
     );
   }
 
-  void updateHeader(String token, String zoneID, String languageCode, int storeCategory) {
+  void updateHeader(String token, String zoneID, String languageCode, int moduleID) {
     _mainHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.ZONE_ID: zoneID,
-      AppConstants.STORE_CATEGORY_ID: storeCategory.toString(),
+      AppConstants.MODULE_ID: moduleID.toString(),
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };

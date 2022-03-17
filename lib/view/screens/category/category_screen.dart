@@ -10,7 +10,12 @@ import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryScreen extends StatelessWidget {
+class CategoryScreen extends StatefulWidget {
+  @override
+  State<CategoryScreen> createState() => _CategoryScreenState();
+}
+
+class _CategoryScreenState extends State<CategoryScreen> {
   @override
   Widget build(BuildContext context) {
     Get.find<CategoryController>().getCategoryList(false);
@@ -33,7 +38,7 @@ class CategoryScreen extends StatelessWidget {
             itemCount: catController.categoryList.length,
             itemBuilder: (context, index) {
               return InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getCategoryProductRoute(
+                onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                   catController.categoryList[index].id, catController.categoryList[index].name,
                 )),
                 child: Container(

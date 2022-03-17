@@ -74,8 +74,8 @@ class OrderProductWidget extends StatelessWidget {
                   color: Theme.of(context).primaryColor,
                 ),
                 child: Text(
-                  Get.find<SplashController>().configModel.toggleVegNonVeg ? orderDetails.itemDetails.veg == 0
-                      ? 'non_veg'.tr : 'veg'.tr : '${orderDetails.itemDetails.unit} ${orderDetails.itemDetails.unitType}',
+                  Get.find<SplashController>().configModel.moduleConfig.module.unit ? orderDetails.itemDetails.unitType
+                      : orderDetails.itemDetails.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                 ),
               ) : SizedBox(),

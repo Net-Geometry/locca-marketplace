@@ -14,14 +14,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 
-class CouponScreen extends StatelessWidget {
+class CouponScreen extends StatefulWidget {
   @override
-  Widget build(BuildContext context) {
-    final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  State<CouponScreen> createState() => _CouponScreenState();
+}
+
+class _CouponScreenState extends State<CouponScreen> {
+  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+
+  @override
+  void initState() {
+    super.initState();
+
     if(_isLoggedIn) {
       Get.find<CouponController>().getCouponList();
     }
+  }
 
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'coupon'.tr),
       body: _isLoggedIn ? GetBuilder<CouponController>(builder: (couponController) {

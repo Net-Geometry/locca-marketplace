@@ -8,24 +8,20 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 
 class ImageViewerScreen extends StatelessWidget {
-  final Item product;
-  ImageViewerScreen({@required this.product});
+  final Item item;
+  ImageViewerScreen({@required this.item});
 
   @override
   Widget build(BuildContext context) {
     Get.find<ItemController>().setImageIndex(0, false);
     List<String> _imageList = [];
-    _imageList.add(product.image);
-    product.variations.forEach((variation) {
-      if(variation.image != null && variation.image.isNotEmpty) {
-        _imageList.add(variation.image);
-      }
-    });
+    _imageList.add(item.image);
+    _imageList.addAll(item.images);
     final PageController _pageController = PageController();
 
     return Scaffold(
       appBar: CustomAppBar(title: 'product_images'.tr),
-      body: GetBuilder<ItemController>(builder: (productController) {
+      body: GetBuilder<ItemController>(builder: (itemController) {
         return Column(children: [
 
           Expanded(child: Stack(children: [
@@ -45,10 +41,10 @@ class ImageViewerScreen extends StatelessWidget {
               loadingBuilder: (context, event) => Center(child: Container(width: 20.0, height: 20.0, child: CircularProgressIndicator(
                 value: event == null ? 0 : event.cumulativeBytesLoaded / event.expectedTotalBytes,
               ))),
-              onPageChanged: (int index) => productController.setImageIndex(index, true),
+              onPageChanged: (int index) => itemController.setImageIndex(index, true),
             ),
 
-            productController.imageIndex != 0 ? Positioned(
+            itemController.imageIndex != 0 ? Positioned(
               left: 5, top: 0, bottom: 0,
               child: Container(
                 alignment: Alignment.center,
@@ -58,9 +54,9 @@ class ImageViewerScreen extends StatelessWidget {
                 ),
                 child: InkWell(
                   onTap: () {
-                    if(productController.imageIndex > 0) {
+                    if(itemController.imageIndex > 0) {
                       _pageController.animateToPage(
-                        productController.imageIndex-1,
+                        itemController.imageIndex-1,
                         duration: Duration(milliseconds: 500),
                         curve: Curves.easeInOut,
                       );
@@ -71,7 +67,7 @@ class ImageViewerScreen extends StatelessWidget {
               ),
             ) : SizedBox(),
 
-            productController.imageIndex != _imageList.length-1 ? Positioned(
+            itemController.imageIndex != _imageList.length-1 ? Positioned(
               right: 5, top: 0, bottom: 0,
               child: Container(
                 alignment: Alignment.center,
@@ -81,9 +77,9 @@ class ImageViewerScreen extends StatelessWidget {
                 ),
                 child: InkWell(
                   onTap: () {
-                    if(productController.imageIndex < _imageList.length) {
+                    if(itemController.imageIndex < _imageList.length) {
                       _pageController.animateToPage(
-                        productController.imageIndex+1,
+                        itemController.imageIndex+1,
                         duration: Duration(milliseconds: 500),
                         curve: Curves.easeInOut,
                       );

@@ -12,7 +12,13 @@ import 'package:sixam_mart/view/screens/notification/widget/notification_dialog.
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class NotificationScreen extends StatelessWidget {
+class NotificationScreen extends StatefulWidget {
+
+  @override
+  State<NotificationScreen> createState() => _NotificationScreenState();
+}
+
+class _NotificationScreenState extends State<NotificationScreen> {
 
   void _loadData() async {
     Get.find<NotificationController>().clearNotification();
@@ -25,9 +31,14 @@ class NotificationScreen extends StatelessWidget {
   }
 
   @override
-  Widget build(BuildContext context) {
-    _loadData();
+  void initState() {
+    super.initState();
 
+    _loadData();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'notification'.tr),
       body: Get.find<AuthController>().isLoggedIn() ? GetBuilder<NotificationController>(builder: (notificationController) {

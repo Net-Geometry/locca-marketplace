@@ -21,6 +21,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/location/widget/module_dialog.dart';
 
 class LocationController extends GetxController implements GetxService {
   final LocationRepo locationRepo;
@@ -261,13 +262,13 @@ class LocationController extends GetxController implements GetxService {
     update();
   }
 
-  void saveAddressAndNavigate(AddressModel address, bool fromSignUp, String route, bool canRoute) {
+  void saveAddressAndNavigate(AddressModel address, bool fromSignUp, String route, bool canRoute, bool isDesktop) {
     if(Get.find<CartController>().cartList.length > 0) {
       Get.dialog(ConfirmationDialog(
         icon: Images.warning, title: 'are_you_sure_to_reset'.tr, description: 'if_you_change_location'.tr,
         onYesPressed: () {
           Get.back();
-          _setZoneData(address, fromSignUp, route, canRoute);
+          _setZoneData(address, fromSignUp, route, canRoute, isDesktop);
         },
         onNoPressed: () {
           Get.back();
@@ -275,16 +276,16 @@ class LocationController extends GetxController implements GetxService {
         },
       ));
     }else {
-      _setZoneData(address, fromSignUp, route, canRoute);
+      _setZoneData(address, fromSignUp, route, canRoute, isDesktop);
     }
   }
 
-  void _setZoneData(AddressModel address, bool fromSignUp, String route, bool canRoute) {
+  void _setZoneData(AddressModel address, bool fromSignUp, String route, bool canRoute, bool isDesktop) {
     Get.find<LocationController>().getZone(address.latitude, address.longitude, false).then((response) async {
       if (response.isSuccess) {
         Get.find<CartController>().clearCartList();
         address.zoneId = int.parse(response.message);
-        autoNavigate(address, fromSignUp, route, canRoute);
+        autoNavigate(address, fromSignUp, route, canRoute, isDesktop);
       } else {
         Get.back();
         showCustomSnackBar(response.message);
@@ -292,7 +293,20 @@ class LocationController extends GetxController implements GetxService {
     });
   }
 
-  void autoNavigate(AddressModel address, bool fromSignUp, String route, bool canRoute) async {
+  void autoNavigate(AddressModel address, bool fromSignUp, String route, bool canRoute, bool isDesktop) async {
+    if (isDesktop && Get.find<SplashController>().configModel.module == null) {
+      if (Get.isDialogOpen) {
+        Get.back();
+      }
+      Get.dialog(ModuleDialog(callback: () {
+        saveData(address, fromSignUp, route, canRoute, isDesktop);
+      }), barrierDismissible: false, barrierColor: Colors.black.withOpacity(0.7));
+    } else {
+      saveData(address, fromSignUp, route, canRoute, isDesktop);
+    }
+  }
+
+  void saveData(AddressModel address, bool fromSignUp, String route, bool canRoute, bool isDesktop) async {
     if(!GetPlatform.isWeb) {
       if (Get.find<LocationController>().getUserAddress() != null && Get.find<LocationController>().getUserAddress().zoneId != address.zoneId) {
         FirebaseMessaging.instance.unsubscribeFromTopic('zone_${Get.find<LocationController>().getUserAddress().zoneId}_customer');
@@ -306,7 +320,7 @@ class LocationController extends GetxController implements GetxService {
       await Get.find<WishListController>().getWishList();
       Get.find<AuthController>().updateZone();
     }
-    HomeScreen.loadData(false);
+    HomeScreen.loadData(true);
     Get.find<OrderController>().clearPrevData();
     if(fromSignUp) {
       Get.offAllNamed(RouteHelper.getInterestRoute());

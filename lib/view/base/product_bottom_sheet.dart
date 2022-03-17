@@ -24,12 +24,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductBottomSheet extends StatefulWidget {
-  final Item product;
+  final Item item;
   final bool isCampaign;
   final CartModel cart;
   final int cartIndex;
-  final bool inRestaurantPage;
-  ProductBottomSheet({@required this.product, this.isCampaign = false, this.cart, this.cartIndex, this.inRestaurantPage = false});
+  final bool inStorePage;
+  ProductBottomSheet({@required this.item, this.isCampaign = false, this.cart, this.cartIndex, this.inStorePage = false});
 
   @override
   State<ProductBottomSheet> createState() => _ProductBottomSheetState();
@@ -41,7 +41,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
   void initState() {
     super.initState();
 
-    Get.find<ItemController>().initData(widget.product, widget.cart);
+    Get.find<ItemController>().initData(widget.item, widget.cart);
   }
 
   @override
@@ -55,24 +55,24 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
         borderRadius: ResponsiveHelper.isMobile(context) ? BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
             : BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
       ),
-      child: GetBuilder<ItemController>(builder: (productController) {
+      child: GetBuilder<ItemController>(builder: (itemController) {
         double _startingPrice;
         double _endingPrice;
-        if (widget.product.choiceOptions.length != 0) {
+        if (widget.item.choiceOptions.length != 0) {
           List<double> _priceList = [];
-          widget.product.variations.forEach((variation) => _priceList.add(variation.price));
+          widget.item.variations.forEach((variation) => _priceList.add(variation.price));
           _priceList.sort((a, b) => a.compareTo(b));
           _startingPrice = _priceList[0];
           if (_priceList[0] < _priceList[_priceList.length - 1]) {
             _endingPrice = _priceList[_priceList.length - 1];
           }
         } else {
-          _startingPrice = widget.product.price;
+          _startingPrice = widget.item.price;
         }
 
         List<String> _variationList = [];
-        for (int index = 0; index < widget.product.choiceOptions.length; index++) {
-          _variationList.add(widget.product.choiceOptions[index].options[productController.variationIndex[index]].replaceAll(' ', ''));
+        for (int index = 0; index < widget.item.choiceOptions.length; index++) {
+          _variationList.add(widget.item.choiceOptions[index].options[itemController.variationIndex[index]].replaceAll(' ', ''));
         }
         String variationType = '';
         bool isFirst = true;
@@ -85,10 +85,10 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
           }
         });
 
-        double price = widget.product.price;
+        double price = widget.item.price;
         Variation _variation;
-        int _stock = widget.product.totalStock;
-        for (Variation variation in widget.product.variations) {
+        int _stock = widget.item.totalStock;
+        for (Variation variation in widget.item.variations) {
           if (variation.type == variationType) {
             price = variation.price;
             _variation = variation;
@@ -97,28 +97,28 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
           }
         }
 
-        double _discount = (widget.isCampaign || widget.product.storeDiscount == 0) ? widget.product.discount : widget.product.storeDiscount;
-        String _discountType = (widget.isCampaign || widget.product.storeDiscount == 0) ? widget.product.discountType : 'percent';
+        double _discount = (widget.isCampaign || widget.item.storeDiscount == 0) ? widget.item.discount : widget.item.storeDiscount;
+        String _discountType = (widget.isCampaign || widget.item.storeDiscount == 0) ? widget.item.discountType : 'percent';
         double priceWithDiscount = PriceConverter.convertWithDiscount(price, _discount, _discountType);
-        double priceWithQuantity = priceWithDiscount * productController.quantity;
+        double priceWithQuantity = priceWithDiscount * itemController.quantity;
         double addonsCost = 0;
         List<AddOn> _addOnIdList = [];
         List<AddOns> _addOnsList = [];
-        for (int index = 0; index < widget.product.addOns.length; index++) {
-          if (productController.addOnActiveList[index]) {
-            addonsCost = addonsCost + (widget.product.addOns[index].price * productController.addOnQtyList[index]);
-            _addOnIdList.add(AddOn(id: widget.product.addOns[index].id, quantity: productController.addOnQtyList[index]));
-            _addOnsList.add(widget.product.addOns[index]);
+        for (int index = 0; index < widget.item.addOns.length; index++) {
+          if (itemController.addOnActiveList[index]) {
+            addonsCost = addonsCost + (widget.item.addOns[index].price * itemController.addOnQtyList[index]);
+            _addOnIdList.add(AddOn(id: widget.item.addOns[index].id, quantity: itemController.addOnQtyList[index]));
+            _addOnsList.add(widget.item.addOns[index]);
           }
         }
         double priceWithAddons = priceWithQuantity + addonsCost;
         // bool _isRestAvailable = DateConverter.isAvailable(widget.product.restaurantOpeningTime, widget.product.restaurantClosingTime);
-        bool _isAvailable = DateConverter.isAvailable(widget.product.availableTimeStarts, widget.product.availableTimeEnds);
+        bool _isAvailable = DateConverter.isAvailable(widget.item.availableTimeStarts, widget.item.availableTimeEnds);
 
         CartModel _cartModel = CartModel(
           price, priceWithDiscount, _variation != null ? [_variation] : [],
           (price - PriceConverter.convertWithDiscount(price, _discount, _discountType)),
-          productController.quantity, _addOnIdList, _addOnsList, widget.isCampaign, widget.product,
+          itemController.quantity, _addOnIdList, _addOnsList, widget.isCampaign, widget.item,
         );
         //bool isExistInCart = Get.find<CartController>().isExistInCart(_cartModel, fromCart, cartIndex);
 
@@ -139,44 +139,51 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                 //Product
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Stack(children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      child: CustomImage(
-                        image: '${widget.isCampaign ? Get.find<SplashController>().configModel.baseUrls.campaignImageUrl
-                            : Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${widget.product.image}',
-                        width: ResponsiveHelper.isMobile(context) ? 100 : 140,
-                        height: ResponsiveHelper.isMobile(context) ? 100 : 140,
-                        fit: BoxFit.cover,
+                  InkWell(
+                    onTap: widget.isCampaign ? null : () {
+                      if(!widget.isCampaign) {
+                        Get.toNamed(RouteHelper.getItemImagesRoute(widget.item));
+                      }
+                    },
+                    child: Stack(children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        child: CustomImage(
+                          image: '${widget.isCampaign ? Get.find<SplashController>().configModel.baseUrls.campaignImageUrl
+                              : Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${widget.item.image}',
+                          width: ResponsiveHelper.isMobile(context) ? 100 : 140,
+                          height: ResponsiveHelper.isMobile(context) ? 100 : 140,
+                          fit: BoxFit.cover,
+                        ),
                       ),
-                    ),
-                    DiscountTag(discount: _discount, discountType: _discountType, fromTop: 20),
-                  ]),
+                      DiscountTag(discount: _discount, discountType: _discountType, fromTop: 20),
+                    ]),
+                  ),
                   SizedBox(width: 10),
 
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(
-                        widget.product.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                        widget.item.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                         maxLines: 2, overflow: TextOverflow.ellipsis,
                       ),
                       InkWell(
                         onTap: () {
-                          if(widget.inRestaurantPage) {
+                          if(widget.inStorePage) {
                             Get.back();
                           }else {
-                            Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.storeId));
+                            Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId));
                           }
                         },
                         child: Padding(
                           padding: EdgeInsets.fromLTRB(0, 5, 5, 5),
                           child: Text(
-                            widget.product.storeName,
+                            widget.item.storeName,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                           ),
                         ),
                       ),
-                      RatingBar(rating: widget.product.avgRating, size: 15, ratingCount: widget.product.ratingCount),
+                      RatingBar(rating: widget.item.avgRating, size: 15, ratingCount: widget.item.ratingCount),
                       Text(
                         '${PriceConverter.convertPrice(_startingPrice, discount: _discount, discountType: _discountType)}'
                             '${_endingPrice != null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: _discount,
@@ -200,8 +207,8 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                         color: Theme.of(context).primaryColor,
                       ),
                       child: Text(
-                        Get.find<SplashController>().configModel.toggleVegNonVeg ? widget.product.veg == 0
-                            ? 'non_veg'.tr : 'veg'.tr : '${widget.product.unit} ${widget.product.unitType}',
+                        Get.find<SplashController>().configModel.moduleConfig.module.unit ? widget.item.unitType
+                            : widget.item.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                       ),
                     ) : SizedBox(),
@@ -210,15 +217,15 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                       return InkWell(
                         onTap: () {
                           if(Get.find<AuthController>().isLoggedIn()) {
-                            wishList.wishProductIdList.contains(widget.product.id) ? wishList.removeFromWishList(widget.product.id, false)
-                                : wishList.addToWishList(widget.product, null, false);
+                            wishList.wishItemIdList.contains(widget.item.id) ? wishList.removeFromWishList(widget.item.id, false)
+                                : wishList.addToWishList(widget.item, null, false);
                           }else {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }
                         },
                         child: Icon(
-                          wishList.wishProductIdList.contains(widget.product.id) ? Icons.favorite : Icons.favorite_border,
-                          color: wishList.wishProductIdList.contains(widget.product.id) ? Theme.of(context).primaryColor
+                          wishList.wishItemIdList.contains(widget.item.id) ? Icons.favorite : Icons.favorite_border,
+                          color: wishList.wishItemIdList.contains(widget.item.id) ? Theme.of(context).primaryColor
                               : Theme.of(context).disabledColor,
                         ),
                       );
@@ -229,12 +236,12 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
 
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                (widget.product.description != null && widget.product.description.isNotEmpty) ? Column(
+                (widget.item.description != null && widget.item.description.isNotEmpty) ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('description'.tr, style: robotoMedium),
                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    Text(widget.product.description, style: robotoRegular),
+                    Text(widget.item.description, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                   ],
                 ) : SizedBox(),
@@ -242,11 +249,11 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                 // Variation
                 ListView.builder(
                   shrinkWrap: true,
-                  itemCount: widget.product.choiceOptions.length,
+                  itemCount: widget.item.choiceOptions.length,
                   physics: NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(widget.product.choiceOptions[index].title, style: robotoMedium),
+                      Text(widget.item.choiceOptions[index].title, style: robotoMedium),
                       SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                       GridView.builder(
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -257,39 +264,39 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                         ),
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
-                        itemCount: widget.product.choiceOptions[index].options.length,
+                        itemCount: widget.item.choiceOptions[index].options.length,
                         itemBuilder: (context, i) {
                           return InkWell(
                             onTap: () {
-                              productController.setCartVariationIndex(index, i);
+                              itemController.setCartVariationIndex(index, i);
                             },
                             child: Container(
                               alignment: Alignment.center,
                               padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                               decoration: BoxDecoration(
                                 color:
-                                productController.variationIndex[index] != i ? Theme.of(context).backgroundColor : Theme.of(context).primaryColor,
+                                itemController.variationIndex[index] != i ? Theme.of(context).backgroundColor : Theme.of(context).primaryColor,
                                 borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                                 border:
-                                productController.variationIndex[index] != i ? Border.all(color: Theme.of(context).disabledColor, width: 2) : null,
+                                itemController.variationIndex[index] != i ? Border.all(color: Theme.of(context).disabledColor, width: 2) : null,
                               ),
                               child: Text(
-                                widget.product.choiceOptions[index].options[i].trim(),
+                                widget.item.choiceOptions[index].options[i].trim(),
                                 maxLines: 1,
                                 overflow: TextOverflow.ellipsis,
                                 style: robotoRegular.copyWith(
-                                  color: productController.variationIndex[index] != i ? Colors.black : Colors.white,
+                                  color: itemController.variationIndex[index] != i ? Colors.black : Colors.white,
                                 ),
                               ),
                             ),
                           );
                         },
                       ),
-                      SizedBox(height: index != widget.product.choiceOptions.length - 1 ? Dimensions.PADDING_SIZE_LARGE : 0),
+                      SizedBox(height: index != widget.item.choiceOptions.length - 1 ? Dimensions.PADDING_SIZE_LARGE : 0),
                     ]);
                   },
                 ),
-                SizedBox(height: widget.product.choiceOptions.length > 0 ? Dimensions.PADDING_SIZE_LARGE : 0),
+                SizedBox(height: widget.item.choiceOptions.length > 0 ? Dimensions.PADDING_SIZE_LARGE : 0),
 
                 // Quantity
                 Row(children: [
@@ -298,15 +305,15 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                   Row(children: [
                     QuantityButton(
                       onTap: () {
-                        if (productController.quantity > 1) {
-                          productController.setQuantity(false, _stock);
+                        if (itemController.quantity > 1) {
+                          itemController.setQuantity(false, _stock);
                         }
                       },
                       isIncrement: false,
                     ),
-                    Text(productController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    Text(itemController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     QuantityButton(
-                      onTap: () => productController.setQuantity(true, _stock),
+                      onTap: () => itemController.setQuantity(true, _stock),
                       isIncrement: true,
                     ),
                   ]),
@@ -314,7 +321,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 // Addons
-                widget.product.addOns.length > 0 ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                widget.item.addOns.length > 0 ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('addons'.tr, style: robotoMedium),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   GridView.builder(
@@ -324,70 +331,70 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                     ),
                     shrinkWrap: true,
                     physics: NeverScrollableScrollPhysics(),
-                    itemCount: widget.product.addOns.length,
+                    itemCount: widget.item.addOns.length,
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
-                          if (!productController.addOnActiveList[index]) {
-                            productController.addAddOn(true, index);
-                          } else if (productController.addOnQtyList[index] == 1) {
-                            productController.addAddOn(false, index);
+                          if (!itemController.addOnActiveList[index]) {
+                            itemController.addAddOn(true, index);
+                          } else if (itemController.addOnQtyList[index] == 1) {
+                            itemController.addAddOn(false, index);
                           }
                         },
                         child: Container(
                           alignment: Alignment.center,
-                          margin: EdgeInsets.only(bottom: productController.addOnActiveList[index] ? 2 : 20),
+                          margin: EdgeInsets.only(bottom: itemController.addOnActiveList[index] ? 2 : 20),
                           decoration: BoxDecoration(
-                            color: productController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).backgroundColor,
+                            color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).backgroundColor,
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                            border: productController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
-                            boxShadow: productController.addOnActiveList[index]
+                            border: itemController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
+                            boxShadow: itemController.addOnActiveList[index]
                                 ? [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)] : null,
                           ),
                           child: Column(children: [
                             Expanded(
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Text(widget.product.addOns[index].name,
+                                Text(widget.item.addOns[index].name,
                                   maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                                   style: robotoMedium.copyWith(
-                                    color: productController.addOnActiveList[index] ? Colors.white : Colors.black,
+                                    color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
                                     fontSize: Dimensions.fontSizeSmall,
                                   ),
                                 ),
                                 SizedBox(height: 5),
                                 Text(
-                                  widget.product.addOns[index].price > 0 ? PriceConverter.convertPrice(widget.product.addOns[index].price) : 'free'.tr,
+                                  widget.item.addOns[index].price > 0 ? PriceConverter.convertPrice(widget.item.addOns[index].price) : 'free'.tr,
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                   style: robotoRegular.copyWith(
-                                    color: productController.addOnActiveList[index] ? Colors.white : Colors.black,
+                                    color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
                                     fontSize: Dimensions.fontSizeExtraSmall,
                                   ),
                                 ),
                               ]),
                             ),
-                            productController.addOnActiveList[index] ? Container(
+                            itemController.addOnActiveList[index] ? Container(
                               height: 25,
                               decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).cardColor),
                               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                                 Expanded(
                                   child: InkWell(
                                     onTap: () {
-                                      if (productController.addOnQtyList[index] > 1) {
-                                        productController.setAddOnQuantity(false, index);
+                                      if (itemController.addOnQtyList[index] > 1) {
+                                        itemController.setAddOnQuantity(false, index);
                                       } else {
-                                        productController.addAddOn(false, index);
+                                        itemController.addAddOn(false, index);
                                       }
                                     },
                                     child: Center(child: Icon(Icons.remove, size: 15)),
                                   ),
                                 ),
                                 Text(
-                                  productController.addOnQtyList[index].toString(),
+                                  itemController.addOnQtyList[index].toString(),
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                 ),
                                 Expanded(
                                   child: InkWell(
-                                    onTap: () => productController.setAddOnQuantity(true, index),
+                                    onTap: () => itemController.setAddOnQuantity(true, index),
                                     child: Center(child: Icon(Icons.add, size: 15)),
                                   ),
                                 ),
@@ -424,14 +431,14 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                       color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                     )),
                     Text(
-                      '${'available_will_be'.tr} ${DateConverter.convertTimeToTime(widget.product.availableTimeStarts)} '
-                          '- ${DateConverter.convertTimeToTime(widget.product.availableTimeEnds)}',
+                      '${'available_will_be'.tr} ${DateConverter.convertTimeToTime(widget.item.availableTimeStarts)} '
+                          '- ${DateConverter.convertTimeToTime(widget.item.availableTimeEnds)}',
                       style: robotoRegular,
                     ),
                   ]),
                 ),
 
-                (!widget.product.scheduleOrder && !_isAvailable) ? SizedBox() : Row(children: [
+                (!widget.item.scheduleOrder && !_isAvailable) ? SizedBox() : Row(children: [
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       minimumSize: Size(50, 50),
@@ -440,10 +447,10 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                     ),
                     ),
                     onPressed: () {
-                      if(widget.inRestaurantPage) {
+                      if(widget.inStorePage) {
                         Get.back();
                       }else {
-                        Get.offNamed(RouteHelper.getRestaurantRoute(widget.product.storeId));
+                        Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId));
                       }
                     },
                     child: Image.asset(Images.house, color: Theme.of(context).primaryColor, height: 30, width: 30),
@@ -463,7 +470,7 @@ class _ProductBottomSheetState extends State<ProductBottomSheet> {
                           fromCart: false, cartList: [_cartModel],
                         ));
                       }else {
-                        if (Get.find<CartController>().existAnotherRestaurantProduct(_cartModel.item.storeId)) {
+                        if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId)) {
                           Get.dialog(ConfirmationDialog(
                             icon: Images.warning,
                             title: 'are_you_sure_to_reset'.tr,

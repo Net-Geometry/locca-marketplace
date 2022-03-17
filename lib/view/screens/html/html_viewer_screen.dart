@@ -10,21 +10,31 @@ import 'package:universal_html/html.dart' as html;
 import 'package:universal_ui/universal_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class HtmlViewerScreen extends StatelessWidget {
+class HtmlViewerScreen extends StatefulWidget {
   final HtmlType htmlType;
   HtmlViewerScreen({@required this.htmlType});
 
   @override
-  Widget build(BuildContext context) {
-    String _data = htmlType == HtmlType.TERMS_AND_CONDITION ? Get.find<SplashController>().configModel.termsAndConditions
-        : htmlType == HtmlType.ABOUT_US ? Get.find<SplashController>().configModel.aboutUs
-        : htmlType == HtmlType.PRIVACY_POLICY ? Get.find<SplashController>().configModel.privacyPolicy : null;
+  State<HtmlViewerScreen> createState() => _HtmlViewerScreenState();
+}
+
+class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
+  String _data;
+  String _viewID;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _data = widget.htmlType == HtmlType.TERMS_AND_CONDITION ? Get.find<SplashController>().configModel.termsAndConditions
+        : widget.htmlType == HtmlType.ABOUT_US ? Get.find<SplashController>().configModel.aboutUs
+        : widget.htmlType == HtmlType.PRIVACY_POLICY ? Get.find<SplashController>().configModel.privacyPolicy : null;
 
     if(_data != null && _data.isNotEmpty) {
       _data = _data.replaceAll('href=', 'target="_blank" href=');
     }
 
-    String _viewID = htmlType.toString();
+    _viewID = widget.htmlType.toString();
     if(GetPlatform.isWeb) {
       try{
         ui.platformViewRegistry.registerViewFactory(_viewID, (int viewId) {
@@ -39,9 +49,13 @@ class HtmlViewerScreen extends StatelessWidget {
         });
       }catch(e) {}
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
-          : htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : htmlType == HtmlType.PRIVACY_POLICY
+      appBar: CustomAppBar(title: widget.htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
+          : widget.htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : widget.htmlType == HtmlType.PRIVACY_POLICY
           ? 'privacy_policy'.tr : 'no_data_found'.tr),
       body: Center(
         child: Container(
@@ -52,20 +66,20 @@ class HtmlViewerScreen extends StatelessWidget {
             children: [
               Container(
                 height: 50, alignment: Alignment.center,
-                child: SelectableText(htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
-                    : htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : htmlType == HtmlType.PRIVACY_POLICY
+                child: SelectableText(widget.htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
+                    : widget.htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : widget.htmlType == HtmlType.PRIVACY_POLICY
                     ? 'privacy_policy'.tr : 'no_data_found'.tr,
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black),
                 ),
               ),
-              Expanded(child: IgnorePointer(child: HtmlElementView(viewType: _viewID, key: Key(htmlType.toString())))),
+              Expanded(child: IgnorePointer(child: HtmlElementView(viewType: _viewID, key: Key(widget.htmlType.toString())))),
             ],
           ) : SingleChildScrollView(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             physics: BouncingScrollPhysics(),
             child: HtmlWidget(
               _data ?? '',
-              key: Key(htmlType.toString()),
+              key: Key(widget.htmlType.toString()),
               onTapUrl: (String url) {
                 return launch(url);
               },

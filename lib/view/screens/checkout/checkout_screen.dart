@@ -10,6 +10,7 @@ import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -74,6 +75,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Module _module = Get.find<SplashController>().configModel.moduleConfig.module;
+
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
@@ -99,22 +102,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           }
         }
 
-        return GetBuilder<StoreController>(builder: (restController) {
+        return GetBuilder<StoreController>(builder: (storeController) {
           bool _todayClosed = false;
           bool _tomorrowClosed = false;
-          if(restController.restaurant != null) {
-            _todayClosed = restController.isRestaurantClosed(true, restController.restaurant.active, restController.restaurant.schedules);
-            _tomorrowClosed = restController.isRestaurantClosed(false, restController.restaurant.active, restController.restaurant.schedules);
-            _taxPercent = restController.restaurant.tax;
+          if(storeController.store != null) {
+            _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);
+            _tomorrowClosed = storeController.isStoreClosed(false, storeController.store.active, storeController.store.schedules);
+            _taxPercent = storeController.store.tax;
           }
           return GetBuilder<CouponController>(builder: (couponController) {
             return GetBuilder<OrderController>(builder: (orderController) {
               double _deliveryCharge = -1;
               double _charge = -1;
-              if(restController.restaurant != null && restController.restaurant.selfDeliverySystem == 1) {
-                _deliveryCharge = restController.restaurant.deliveryCharge;
-                _charge = restController.restaurant.deliveryCharge;
-              }else if(restController.restaurant != null && orderController.distance != null && orderController.distance != -1) {
+              if(storeController.store != null && storeController.store.selfDeliverySystem == 1) {
+                _deliveryCharge = storeController.store.deliveryCharge;
+                _charge = storeController.store.deliveryCharge;
+              }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
                 _deliveryCharge = orderController.distance * Get.find<SplashController>().configModel.perKmShippingCharge;
                 _charge = orderController.distance * Get.find<SplashController>().configModel.perKmShippingCharge;
                 if(_deliveryCharge < Get.find<SplashController>().configModel.minimumShippingCharge) {
@@ -130,7 +133,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               double _addOns = 0;
               double _subTotal = 0;
               double _orderAmount = 0;
-              if(restController.restaurant != null) {
+              if(storeController.store != null) {
                 _cartList.forEach((cartModel) {
                   List<AddOns> _addOnList = [];
                   cartModel.addOnIds.forEach((addOnId) {
@@ -146,26 +149,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     _addOns = _addOns + (_addOnList[index].price * cartModel.addOnIds[index].quantity);
                   }
                   _price = _price + (cartModel.price * cartModel.quantity);
-                  double _dis = (restController.restaurant.discount != null
-                      && DateConverter.isAvailable(restController.restaurant.discount.startTime, restController.restaurant.discount.endTime))
-                      ? restController.restaurant.discount.discount : cartModel.item.discount;
-                  String _disType = (restController.restaurant.discount != null
-                      && DateConverter.isAvailable(restController.restaurant.discount.startTime, restController.restaurant.discount.endTime))
+                  double _dis = (storeController.store.discount != null
+                      && DateConverter.isAvailable(storeController.store.discount.startTime, storeController.store.discount.endTime))
+                      ? storeController.store.discount.discount : cartModel.item.discount;
+                  String _disType = (storeController.store.discount != null
+                      && DateConverter.isAvailable(storeController.store.discount.startTime, storeController.store.discount.endTime))
                       ? 'percent' : cartModel.item.discountType;
                   _discount = _discount + ((cartModel.price - PriceConverter.convertWithDiscount(cartModel.price, _dis, _disType)) * cartModel.quantity);
                 });
-                if (restController.restaurant != null && restController.restaurant.discount != null) {
-                  if (restController.restaurant.discount.maxDiscount != 0 && restController.restaurant.discount.maxDiscount < _discount) {
-                    _discount = restController.restaurant.discount.maxDiscount;
+                if (storeController.store != null && storeController.store.discount != null) {
+                  if (storeController.store.discount.maxDiscount != 0 && storeController.store.discount.maxDiscount < _discount) {
+                    _discount = storeController.store.discount.maxDiscount;
                   }
-                  if (restController.restaurant.discount.minPurchase != 0 && restController.restaurant.discount.minPurchase > (_price + _addOns)) {
+                  if (storeController.store.discount.minPurchase != 0 && storeController.store.discount.minPurchase > (_price + _addOns)) {
                     _discount = 0;
                   }
                 }
                 _subTotal = _price + _addOns;
                 _orderAmount = (_price - _discount) + _addOns - _couponDiscount;
 
-                if (orderController.orderType == 'take_away' || restController.restaurant.freeDelivery
+                if (orderController.orderType == 'take_away' || storeController.store.freeDelivery
                     || (Get.find<SplashController>().configModel.freeDeliveryOver != null && _orderAmount
                         >= Get.find<SplashController>().configModel.freeDeliveryOver) || couponController.freeDelivery) {
                   _deliveryCharge = 0;
@@ -187,10 +190,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
                         // Order type
                         Text('delivery_option'.tr, style: robotoMedium),
-                        restController.restaurant.delivery ? DeliveryOptionButton(
-                          value: 'delivery', title: 'home_delivery'.tr, charge: _charge, isFree: restController.restaurant.freeDelivery,
+                        storeController.store.delivery ? DeliveryOptionButton(
+                          value: 'delivery', title: 'home_delivery'.tr, charge: _charge, isFree: storeController.store.freeDelivery,
                         ) : SizedBox(),
-                        restController.restaurant.takeAway ? DeliveryOptionButton(
+                        storeController.store.takeAway ? DeliveryOptionButton(
                           value: 'take_away', title: 'take_away'.tr, charge: _deliveryCharge, isFree: true,
                         ) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
@@ -209,13 +212,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             items: _addressList,
                             itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
                             onChanged: (int index) {
-                              if(restController.restaurant.selfDeliverySystem == 0) {
+                              if(storeController.store.selfDeliverySystem == 0) {
                                 orderController.getDistanceInMeter(
                                   LatLng(
                                     double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
                                     double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
                                   ),
-                                  LatLng(double.parse(restController.restaurant.latitude), double.parse(restController.restaurant.longitude)),
+                                  LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
                                 );
                               }
                               orderController.setAddressIndex(index);
@@ -225,7 +228,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : SizedBox(),
 
                         // Time Slot
-                        restController.restaurant.scheduleOrder ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        storeController.store.scheduleOrder ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('preference_time'.tr, style: robotoMedium),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                           SizedBox(
@@ -239,7 +242,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 return SlotWidget(
                                   title: index == 0 ? 'today'.tr : 'tomorrow'.tr,
                                   isSelected: orderController.selectedDateSlot == index,
-                                  onTap: () => orderController.updateDateSlot(index),
+                                  onTap: () => orderController.updateDateSlot(index, storeController.store.orderPlaceToScheduleInterval),
                                 );
                               },
                             ),
@@ -248,10 +251,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           SizedBox(
                             height: 50,
                             child: ((orderController.selectedDateSlot == 0 && _todayClosed)
-                                || (orderController.selectedDateSlot == 1 && _tomorrowClosed))
-                                ? Center(child: Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                                ? 'restaurant_is_closed'.tr : 'store_is_closed')) : orderController.timeSlots != null
-                                ? orderController.timeSlots.length > 0 ? ListView.builder(
+                            || (orderController.selectedDateSlot == 1 && _tomorrowClosed))
+                            ? Center(child: Text(_module.showRestaurantText
+                            ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr)) : orderController.timeSlots != null
+                            ? orderController.timeSlots.length > 0 ? ListView.builder(
                               scrollDirection: Axis.horizontal,
                               shrinkWrap: true,
                               physics: BouncingScrollPhysics(),
@@ -259,7 +262,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               itemBuilder: (context, index) {
                                 return SlotWidget(
                                   title: (index == 0 && orderController.selectedDateSlot == 0
-                                      && restController.isRestaurantOpenNow(restController.restaurant.active, restController.restaurant.schedules))
+                                      && storeController.isStoreOpenNow(storeController.store.active, storeController.store.schedules)
+                                      && (_module.orderPlaceToScheduleInterval ? storeController.store.orderPlaceToScheduleInterval == 0 : true))
                                       ? 'now'.tr : '${DateConverter.dateToTimeOnly(orderController.timeSlots[index].startTime)} '
                                       '- ${DateConverter.dateToTimeOnly(orderController.timeSlots[index].endTime)}',
                                   isSelected: orderController.selectedTimeSlot == index,
@@ -305,7 +309,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   if(couponController.discount < 1 && !couponController.freeDelivery) {
                                     if(_couponCode.isNotEmpty && !couponController.isLoading) {
                                       couponController.applyCoupon(_couponCode, (_price-_discount)+_addOns, _deliveryCharge,
-                                          restController.restaurant.id).then((discount) {
+                                          storeController.store.id).then((discount) {
                                         if (discount > 0) {
                                           showCustomSnackBar(
                                             '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
@@ -453,25 +457,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         for (CartModel cart in _cartList) {
                           if (!DateConverter.isAvailable(
                             cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-                            time: restController.restaurant.scheduleOrder ? _scheduleStartDate : null,
+                            time: storeController.store.scheduleOrder ? _scheduleStartDate : null,
                           ) && !DateConverter.isAvailable(
                             cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-                            time: restController.restaurant.scheduleOrder ? _scheduleEndDate : null,
+                            time: storeController.store.scheduleOrder ? _scheduleEndDate : null,
                           )) {
                             _isAvailable = false;
                             break;
                           }
                         }
                       }
+                      print('--------$_todayClosed/$_tomorrowClosed/${orderController.timeSlots.length}');
                       if(!_isCashOnDeliveryActive && !_isDigitalPaymentActive) {
                         showCustomSnackBar('no_payment_method_is_enabled'.tr);
-                      }else if(_orderAmount < restController.restaurant.minimumOrder) {
-                        showCustomSnackBar('${'minimum_order_amount_is'.tr} ${restController.restaurant.minimumOrder}');
+                      }else if(_orderAmount < storeController.store.minimumOrder) {
+                        showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store.minimumOrder}');
                       }else if((orderController.selectedDateSlot == 0 && _todayClosed) || (orderController.selectedDateSlot == 1 && _tomorrowClosed)) {
                         showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                             ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
                       }else if (orderController.timeSlots == null || orderController.timeSlots.length == 0) {
-                        if(restController.restaurant.scheduleOrder) {
+                        if(storeController.store.scheduleOrder) {
                           showCustomSnackBar('select_a_time'.tr);
                         }else {
                           showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
@@ -502,8 +507,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             : locationController.addressList[orderController.addressIndex];
                         orderController.placeOrder(PlaceOrderBody(
                           cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
-                          couponDiscountTitle: Get.find<CouponController>().discount > 0 ? Get.find<CouponController>().coupon.title : null,
-                          scheduleAt: !restController.restaurant.scheduleOrder ? null : (orderController.selectedDateSlot == 0
+                          scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
                               && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(_scheduleEndDate),
                           orderAmount: _total, orderNote: _noteController.text, orderType: orderController.orderType,
                           paymentMethod: _isCashOnDeliveryActive ? orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'

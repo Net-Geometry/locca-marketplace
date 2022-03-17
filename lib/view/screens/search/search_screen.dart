@@ -30,7 +30,7 @@ class _SearchScreenState extends State<SearchScreen> {
 
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     if(_isLoggedIn) {
-      Get.find<SearchController>().getSuggestedFoods();
+      Get.find<SearchController>().getSuggestedItems();
     }
     Get.find<SearchController>().getHistoryList();
   }
@@ -124,26 +124,26 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                  (_isLoggedIn && searchController.suggestedFoodList != null) ? Text(
+                  (_isLoggedIn && searchController.suggestedItemList != null) ? Text(
                     'suggestions'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                   ) : SizedBox(),
                   SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                  (_isLoggedIn && searchController.suggestedFoodList != null) ? searchController.suggestedFoodList.length > 0 ?  GridView.builder(
+                  (_isLoggedIn && searchController.suggestedItemList != null) ? searchController.suggestedItemList.length > 0 ?  GridView.builder(
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 4, childAspectRatio: (1/ 0.4),
                       mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL, crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                     ),
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: searchController.suggestedFoodList.length,
+                    itemCount: searchController.suggestedItemList.length,
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () {
                           ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                            ProductBottomSheet(product: searchController.suggestedFoodList[index]),
+                            ProductBottomSheet(item: searchController.suggestedItemList[index]),
                             backgroundColor: Colors.transparent, isScrollControlled: true,
                           ) : Get.dialog(
-                            Dialog(child: ProductBottomSheet(product: searchController.suggestedFoodList[index])),
+                            Dialog(child: ProductBottomSheet(item: searchController.suggestedItemList[index])),
                           );
                         },
                         child: Container(
@@ -157,13 +157,13 @@ class _SearchScreenState extends State<SearchScreen> {
                               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                               child: CustomImage(
                                 image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
-                                    '/${searchController.suggestedFoodList[index].image}',
+                                    '/${searchController.suggestedItemList[index].image}',
                                 width: 45, height: 45, fit: BoxFit.cover,
                               ),
                             ),
                             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                             Text(
-                              searchController.suggestedFoodList[index].name,
+                              searchController.suggestedItemList[index].name,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                               maxLines: 2, overflow: TextOverflow.ellipsis,
                             ),
@@ -192,12 +192,12 @@ class _SearchScreenState extends State<SearchScreen> {
       }
     }else {
       List<double> _prices = [];
-      if(!searchController.isRestaurant) {
-        searchController.allProductList.forEach((product) => _prices.add(product.price));
+      if(!searchController.isStore) {
+        searchController.allItemList.forEach((product) => _prices.add(product.price));
         _prices.sort();
       }
       double _maxValue = _prices.length > 0 ? _prices[_prices.length-1] : 1000;
-      Get.dialog(FilterWidget(maxValue: _maxValue, isRestaurant: searchController.isRestaurant));
+      Get.dialog(FilterWidget(maxValue: _maxValue, isStore: searchController.isStore));
     }
   }
 }

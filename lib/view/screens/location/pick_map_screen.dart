@@ -46,6 +46,9 @@ class _PickMapScreenState extends State<PickMapScreen> {
       double.parse(Get.find<SplashController>().configModel.defaultLocation.lat ?? '0'),
       double.parse(Get.find<SplashController>().configModel.defaultLocation.lng ?? '0'),
     );
+    if(Get.find<SplashController>().configModel.module == null && Get.find<SplashController>().moduleList == null) {
+      Get.find<SplashController>().getModules();
+    }
   }
 
   @override
@@ -144,7 +147,9 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         longitude: locationController.pickPosition.longitude.toString(),
                         addressType: 'others', address: locationController.pickAddress,
                       );
-                      locationController.saveAddressAndNavigate(_address, widget.fromSignUp, widget.route, widget.canRoute);
+                      locationController.saveAddressAndNavigate(
+                        _address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+                      );
                     }
                   }else {
                     showCustomSnackBar('pick_an_address'.tr);

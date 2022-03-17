@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
@@ -43,7 +44,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
   bool isCollapsed = true;
   AnimationController _animationController;
   Animation<double> widthAnimation;
-  int currentSelectedIndex = 0;
+  int currentSelectedIndex = -1;
 
   @override
   void initState() {
@@ -53,9 +54,9 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
     _animationController.forward();
     widthAnimation = Tween<double>(begin: maxWidth, end: minWidth)
         .animate(_animationController);
-    // if(Get.find<SplashController>().storeCategoryList == null) {
-    //   Get.find<SplashController>().getStoreCategoryList();
-    // }
+    if(Get.find<SplashController>().moduleList == null && !mounted ? ResponsiveHelper.isDesktop(context) : true) {
+      Get.find<SplashController>().getModules();
+    }
   }
 
   @override
@@ -63,7 +64,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
     return GetBuilder<SplashController>(builder: (splashController) {
       return Stack(children: [
         child,
-        splashController.storeCategoryList != null ? Positioned(
+        splashController.moduleList != null ? Positioned(
           top: 100, right: 0,
           child: AnimatedBuilder(
             animation: _animationController,
@@ -90,12 +91,14 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
       },
       child: Material(
         elevation: 80.0,
+        color: Colors.transparent,
         child: Container(
           width: widthAnimation.value,
           decoration: BoxDecoration(
             color: backgroundColor == null ? Theme.of(context).primaryColor : backgroundColor,
             borderRadius: BorderRadius.horizontal(left: Radius.circular(Dimensions.RADIUS_DEFAULT)),
           ),
+          padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -108,15 +111,15 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
                   return CollapsingListTile(
                     onTap: () {},
                     isSelected: currentSelectedIndex == counter,
-                    title: splashController.storeCategoryList[counter].name,
-                    icon: splashController.storeCategoryList[counter].image,
+                    title: splashController.moduleList[counter].moduleName,
+                    icon: splashController.moduleList[counter].thumbnail,
                     animationController: _animationController,
                     selectedColor: selectedColor,
                     defaultTextStyle: defaultTextStyle,
                     selectedTextStyle: selectedTextStyle,
                   );
                 },
-                itemCount: splashController.storeCategoryList.length,
+                itemCount: splashController.moduleList.length,
               ),
               // InkWell(
               //   onTap: () {
@@ -197,10 +200,13 @@ class _CollapsingListTileState extends State<CollapsingListTile> {
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
         child: Row(
           children: <Widget>[
-            CustomImage(
-              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${widget.icon}',
-              // color: widget.isSelected ? widget.selectedColor : Colors.white30,
-              width: 25, height: 25,
+            ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              child: CustomImage(
+                image: '${Get.find<SplashController>().configModel.baseUrls.moduleImageUrl}/${widget.icon}',
+                // color: widget.isSelected ? widget.selectedColor : Colors.white30,
+                width: 25, height: 25,
+              ),
             ),
             SizedBox(width: sizedBoxAnimation.value),
             (widthAnimation.value >= 190)

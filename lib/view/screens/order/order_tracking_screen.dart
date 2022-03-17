@@ -66,8 +66,8 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             if(_track.deliveryAddress != null) {
               _controller.showMarkerInfoWindow(MarkerId('destination'));
             }
-            if(_track.restaurant != null) {
-              _controller.showMarkerInfoWindow(MarkerId('restaurant'));
+            if(_track.store != null) {
+              _controller.showMarkerInfoWindow(MarkerId('store'));
             }
             if(_track.deliveryMan != null) {
               _controller.showMarkerInfoWindow(MarkerId('delivery_boy'));
@@ -115,7 +115,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
     );
   }
 
-  void setMarker(Store restaurant, DeliveryMan deliveryMan, AddressModel addressModel, bool takeAway) async {
+  void setMarker(Store store, DeliveryMan deliveryMan, AddressModel addressModel, bool takeAway) async {
     try {
       Uint8List restaurantImageData = await convertAssetToUnit8List(Images.restaurant_marker, width: 100);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.delivery_man_marker, width: 100);
@@ -128,15 +128,15 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
       LatLngBounds bounds;
       double _rotation = 0;
       if(_controller != null) {
-        if (double.parse(addressModel.latitude) < double.parse(restaurant.latitude)) {
+        if (double.parse(addressModel.latitude) < double.parse(store.latitude)) {
           bounds = LatLngBounds(
             southwest: LatLng(double.parse(addressModel.latitude), double.parse(addressModel.longitude)),
-            northeast: LatLng(double.parse(restaurant.latitude), double.parse(restaurant.longitude)),
+            northeast: LatLng(double.parse(store.latitude), double.parse(store.longitude)),
           );
           _rotation = 0;
         }else {
           bounds = LatLngBounds(
-            southwest: LatLng(double.parse(restaurant.latitude), double.parse(restaurant.longitude)),
+            southwest: LatLng(double.parse(store.latitude), double.parse(store.longitude)),
             northeast: LatLng(double.parse(addressModel.latitude), double.parse(addressModel.longitude)),
           );
           _rotation = 180;
@@ -164,12 +164,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(destinationImageData),
       )) : SizedBox();
 
-      restaurant != null ? _markers.add(Marker(
-        markerId: MarkerId('restaurant'),
-        position: LatLng(double.parse(restaurant.latitude), double.parse(restaurant.longitude)),
+      store != null ? _markers.add(Marker(
+        markerId: MarkerId('store'),
+        position: LatLng(double.parse(store.latitude), double.parse(store.longitude)),
         infoWindow: InfoWindow(
-          title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText ? 'restaurant'.tr : 'store'.tr,
-          snippet: restaurant.address,
+          title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText ? 'store'.tr : 'store'.tr,
+          snippet: store.address,
         ),
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),
       )) : SizedBox();

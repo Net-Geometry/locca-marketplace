@@ -77,10 +77,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => UserController(userRepo: Get.find()));
   Get.lazyPut(() => BannerController(bannerRepo: Get.find()));
   Get.lazyPut(() => CategoryController(categoryRepo: Get.find()));
-  Get.lazyPut(() => ItemController(productRepo: Get.find()));
+  Get.lazyPut(() => ItemController(itemRepo: Get.find()));
   Get.lazyPut(() => CartController(cartRepo: Get.find()));
-  Get.lazyPut(() => StoreController(restaurantRepo: Get.find()));
-  Get.lazyPut(() => WishListController(wishListRepo: Get.find(), productRepo: Get.find()));
+  Get.lazyPut(() => StoreController(storeRepo: Get.find()));
+  Get.lazyPut(() => WishListController(wishListRepo: Get.find(), itemRepo: Get.find()));
   Get.lazyPut(() => SearchController(searchRepo: Get.find()));
   Get.lazyPut(() => CouponController(couponRepo: Get.find()));
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));

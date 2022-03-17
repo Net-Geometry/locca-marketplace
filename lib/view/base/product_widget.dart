@@ -16,20 +16,20 @@ import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
-import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProductWidget extends StatelessWidget {
-  final Item product;
-  final Store restaurant;
-  final bool isRestaurant;
+  final Item item;
+  final Store store;
+  final bool isStore;
   final int index;
   final int length;
-  final bool inRestaurant;
+  final bool inStore;
   final bool isCampaign;
-  ProductWidget({@required this.product, @required this.isRestaurant, @required this.restaurant, @required this.index,
-   @required this.length, this.inRestaurant = false, this.isCampaign = false});
+  ProductWidget({@required this.item, @required this.isStore, @required this.store, @required this.index,
+   @required this.length, this.inStore = false, this.isCampaign = false});
 
   @override
   Widget build(BuildContext context) {
@@ -38,28 +38,28 @@ class ProductWidget extends StatelessWidget {
     double _discount;
     String _discountType;
     bool _isAvailable;
-    if(isRestaurant) {
-      _discount = restaurant.discount != null ? restaurant.discount.discount : 0;
-      _discountType = restaurant.discount != null ? restaurant.discount.discountType : 'percent';
-      // bool _isClosedToday = Get.find<RestaurantController>().isRestaurantClosed(true, restaurant.active, restaurant.offDay);
-      // _isAvailable = DateConverter.isAvailable(restaurant.openingTime, restaurant.closeingTime) && restaurant.active && !_isClosedToday;
-      _isAvailable = restaurant.open == 1;
+    if(isStore) {
+      _discount = store.discount != null ? store.discount.discount : 0;
+      _discountType = store.discount != null ? store.discount.discountType : 'percent';
+      // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
+      // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
+      _isAvailable = store.open == 1;
     }else {
-      _discount = (product.storeDiscount == 0 || isCampaign) ? product.discount : product.storeDiscount;
-      _discountType = (product.storeDiscount == 0 || isCampaign) ? product.discountType : 'percent';
-      _isAvailable = DateConverter.isAvailable(product.availableTimeStarts, product.availableTimeEnds);
+      _discount = (item.storeDiscount == 0 || isCampaign) ? item.discount : item.storeDiscount;
+      _discountType = (item.storeDiscount == 0 || isCampaign) ? item.discountType : 'percent';
+      _isAvailable = DateConverter.isAvailable(item.availableTimeStarts, item.availableTimeEnds);
     }
 
     return InkWell(
       onTap: () {
-        if(isRestaurant) {
-          Get.toNamed(RouteHelper.getRestaurantRoute(restaurant.id), arguments: RestaurantScreen(restaurant: restaurant));
+        if(isStore) {
+          Get.toNamed(RouteHelper.getStoreRoute(store.id), arguments: StoreScreen(store: store));
         }else {
           ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-            ProductBottomSheet(product: product, inRestaurantPage: inRestaurant, isCampaign: isCampaign),
+            ProductBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
             backgroundColor: Colors.transparent, isScrollControlled: true,
           ) : Get.dialog(
-            Dialog(child: ProductBottomSheet(product: product, inRestaurantPage: inRestaurant, isCampaign: isCampaign)),
+            Dialog(child: ProductBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
           );
         }
       },
@@ -82,17 +82,17 @@ class ProductWidget extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                   child: CustomImage(
-                    image: '${isCampaign ? _baseUrls.campaignImageUrl : isRestaurant ? _baseUrls.storeImageUrl
+                    image: '${isCampaign ? _baseUrls.campaignImageUrl : isStore ? _baseUrls.storeImageUrl
                         : _baseUrls.itemImageUrl}'
-                        '/${isRestaurant ? restaurant.logo : product.image}',
+                        '/${isStore ? store.logo : item.image}',
                     height: _desktop ? 120 : 65, width: _desktop ? 120 : 80, fit: BoxFit.cover,
                   ),
                 ),
                 DiscountTag(
                   discount: _discount, discountType: _discountType,
-                  freeDelivery: isRestaurant ? restaurant.freeDelivery : false,
+                  freeDelivery: isStore ? store.freeDelivery : false,
                 ),
-                _isAvailable ? SizedBox() : NotAvailableWidget(isRestaurant: isRestaurant),
+                _isAvailable ? SizedBox() : NotAvailableWidget(isStore: isStore),
               ]),
               SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
@@ -100,41 +100,41 @@ class ProductWidget extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                   Text(
-                    isRestaurant ? restaurant.name : product.name,
+                    isStore ? store.name : item.name,
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                     maxLines: _desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: isRestaurant ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  SizedBox(height: isStore ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
                   Text(
-                    isRestaurant ? restaurant.address : product.storeName ?? '',
+                    isStore ? store.address : item.storeName ?? '',
                     style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeExtraSmall,
                       color: Theme.of(context).disabledColor,
                     ),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: (_desktop || isRestaurant) ? 5 : 0),
+                  SizedBox(height: (_desktop || isStore) ? 5 : 0),
 
-                  !isRestaurant ? RatingBar(
-                    rating: isRestaurant ? restaurant.avgRating : product.avgRating, size: _desktop ? 15 : 12,
-                    ratingCount: isRestaurant ? restaurant.ratingCount : product.ratingCount,
+                  !isStore ? RatingBar(
+                    rating: isStore ? store.avgRating : item.avgRating, size: _desktop ? 15 : 12,
+                    ratingCount: isStore ? store.ratingCount : item.ratingCount,
                   ) : SizedBox(),
-                  SizedBox(height: (!isRestaurant && _desktop) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  SizedBox(height: (!isStore && _desktop) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
-                  isRestaurant ? RatingBar(
-                    rating: isRestaurant ? restaurant.avgRating : product.avgRating, size: _desktop ? 15 : 12,
-                    ratingCount: isRestaurant ? restaurant.ratingCount : product.ratingCount,
+                  isStore ? RatingBar(
+                    rating: isStore ? store.avgRating : item.avgRating, size: _desktop ? 15 : 12,
+                    ratingCount: isStore ? store.ratingCount : item.ratingCount,
                   ) : Row(children: [
 
                     Text(
-                      PriceConverter.convertPrice(product.price, discount: _discount, discountType: _discountType),
+                      PriceConverter.convertPrice(item.price, discount: _discount, discountType: _discountType),
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
                     SizedBox(width: _discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
                     _discount > 0 ? Text(
-                      PriceConverter.convertPrice(product.price),
+                      PriceConverter.convertPrice(item.price),
                       style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall,
                         color: Theme.of(context).disabledColor,
@@ -147,21 +147,21 @@ class ProductWidget extends StatelessWidget {
                 ]),
               ),
 
-              Column(mainAxisAlignment: isRestaurant ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
+              Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
 
-                !isRestaurant ? Padding(
+                !isStore ? Padding(
                   padding: EdgeInsets.symmetric(vertical: _desktop ? Dimensions.PADDING_SIZE_SMALL : 0),
                   child: Icon(Icons.add, size: _desktop ? 30 : 25),
                 ) : SizedBox(),
 
                 GetBuilder<WishListController>(builder: (wishController) {
-                  bool _isWished = isRestaurant ? wishController.wishRestIdList.contains(restaurant.id)
-                      : wishController.wishProductIdList.contains(product.id);
+                  bool _isWished = isStore ? wishController.wishStoreIdList.contains(store.id)
+                      : wishController.wishItemIdList.contains(item.id);
                   return InkWell(
                     onTap: () {
                       if(Get.find<AuthController>().isLoggedIn()) {
-                        _isWished ? wishController.removeFromWishList(isRestaurant ? restaurant.id : product.id, isRestaurant)
-                            : wishController.addToWishList(product, restaurant, isRestaurant);
+                        _isWished ? wishController.removeFromWishList(isStore ? store.id : item.id, isStore)
+                            : wishController.addToWishList(item, store, isStore);
                       }else {
                         showCustomSnackBar('you_are_not_logged_in'.tr);
                       }

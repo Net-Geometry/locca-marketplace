@@ -10,14 +10,14 @@ class SearchController extends GetxController implements GetxService {
   final SearchRepo searchRepo;
   SearchController({@required this.searchRepo});
 
-  List<Item> _searchProductList;
-  List<Item> _allProductList;
-  List<Item> _suggestedFoodList;
-  List<Store> _searchRestList;
-  List<Store> _allRestList;
+  List<Item> _searchItemList;
+  List<Item> _allItemList;
+  List<Item> _suggestedItemList;
+  List<Store> _searchStoreList;
+  List<Store> _allStoreList;
   String _searchText = '';
-  String _restResultText = '';
-  String _prodResultText = '';
+  String _storeResultText = '';
+  String _itemResultText = '';
   double _lowerValue = 0;
   double _upperValue = 0;
   List<String> _historyList = [];
@@ -25,16 +25,16 @@ class SearchController extends GetxController implements GetxService {
   List<String> _sortList = ['ascending'.tr, 'descending'.tr];
   int _sortIndex = -1;
   int _rating = -1;
-  bool _isRestaurant = false;
-  bool _isAvailableFoods = false;
-  bool _isDiscountedFoods = false;
+  bool _isStore = false;
+  bool _isAvailableItems = false;
+  bool _isDiscountedItems = false;
   bool _veg = false;
   bool _nonVeg = false;
 
-  List<Item> get searchProductList => _searchProductList;
-  List<Item> get allProductList => _allProductList;
-  List<Item> get suggestedFoodList => _suggestedFoodList;
-  List<Store> get searchRestList => _searchRestList;
+  List<Item> get searchItemList => _searchItemList;
+  List<Item> get allItemList => _allItemList;
+  List<Item> get suggestedItemList => _suggestedItemList;
+  List<Store> get searchStoreList => _searchStoreList;
   String get searchText => _searchText;
   double get lowerValue => _lowerValue;
   double get upperValue => _upperValue;
@@ -43,9 +43,9 @@ class SearchController extends GetxController implements GetxService {
   List<String> get sortList => _sortList;
   int get sortIndex => _sortIndex;
   int get rating => _rating;
-  bool get isRestaurant => _isRestaurant;
-  bool get isAvailableFoods => _isAvailableFoods;
-  bool get isDiscountedFoods => _isDiscountedFoods;
+  bool get isStore => _isStore;
+  bool get isAvailableItems => _isAvailableItems;
+  bool get isDiscountedItems => _isDiscountedItems;
   bool get veg => _veg;
   bool get nonVeg => _nonVeg;
 
@@ -59,18 +59,18 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void toggleAvailableFoods() {
-    _isAvailableFoods = !_isAvailableFoods;
+  void toggleAvailableItems() {
+    _isAvailableItems = !_isAvailableItems;
     update();
   }
 
-  void toggleDiscountedFoods() {
-    _isDiscountedFoods = !_isDiscountedFoods;
+  void toggleDiscountedItems() {
+    _isDiscountedItems = !_isDiscountedItems;
     update();
   }
 
-  void setRestaurant(bool isRestaurant) {
-    _isRestaurant = isRestaurant;
+  void setStore(bool isStore) {
+    _isStore = isStore;
     update();
   }
 
@@ -78,15 +78,15 @@ class SearchController extends GetxController implements GetxService {
     _isSearchMode = isSearchMode;
     if(isSearchMode) {
       _searchText = '';
-      _prodResultText = '';
-      _restResultText = '';
-      _allRestList = null;
-      _allProductList = null;
-      _searchProductList = null;
-      _searchRestList = null;
+      _itemResultText = '';
+      _storeResultText = '';
+      _allStoreList = null;
+      _allItemList = null;
+      _searchItemList = null;
+      _searchStoreList = null;
       _sortIndex = -1;
-      _isDiscountedFoods = false;
-      _isAvailableFoods = false;
+      _isDiscountedItems = false;
+      _isAvailableItems = false;
       _veg = false;
       _nonVeg = false;
       _rating = -1;
@@ -102,68 +102,68 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void sortFoodSearchList() {
-    _searchProductList= [];
-    _searchProductList.addAll(_allProductList);
+  void sortItemSearchList() {
+    _searchItemList= [];
+    _searchItemList.addAll(_allItemList);
     if(_upperValue > 0) {
-      _searchProductList.removeWhere((product) => (product.price) <= _lowerValue || (product.price) > _upperValue);
+      _searchItemList.removeWhere((product) => (product.price) <= _lowerValue || (product.price) > _upperValue);
     }
     if(_rating != -1) {
-      _searchProductList.removeWhere((product) => product.avgRating < _rating);
+      _searchItemList.removeWhere((product) => product.avgRating < _rating);
     }
     if(!_veg && _nonVeg) {
-      _searchProductList.removeWhere((product) => product.veg == 1);
+      _searchItemList.removeWhere((product) => product.veg == 1);
     }
     if(!_nonVeg && _veg) {
-      _searchProductList.removeWhere((product) => product.veg == 0);
+      _searchItemList.removeWhere((product) => product.veg == 0);
     }
-    if(_isAvailableFoods || _isDiscountedFoods) {
-      if(_isAvailableFoods) {
-        _searchProductList.removeWhere((product) => !DateConverter.isAvailable(product.availableTimeStarts, product.availableTimeEnds));
+    if(_isAvailableItems || _isDiscountedItems) {
+      if(_isAvailableItems) {
+        _searchItemList.removeWhere((product) => !DateConverter.isAvailable(product.availableTimeStarts, product.availableTimeEnds));
       }
-      if(_isDiscountedFoods) {
-        _searchProductList.removeWhere((product) => product.discount == 0);
+      if(_isDiscountedItems) {
+        _searchItemList.removeWhere((product) => product.discount == 0);
       }
     }
     if(_sortIndex != -1) {
       if(_sortIndex == 0) {
-        _searchProductList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        _searchItemList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       }else {
-        _searchProductList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-        Iterable iterable = _searchProductList.reversed;
-        _searchProductList = iterable.toList();
+        _searchItemList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        Iterable iterable = _searchItemList.reversed;
+        _searchItemList = iterable.toList();
       }
     }
     update();
   }
 
-  void sortRestSearchList() {
-    _searchRestList = [];
-    _searchRestList.addAll(_allRestList);
+  void sortStoreSearchList() {
+    _searchStoreList = [];
+    _searchStoreList.addAll(_allStoreList);
     if(_rating != -1) {
-      _searchRestList.removeWhere((restaurant) => restaurant.avgRating < _rating);
+      _searchStoreList.removeWhere((store) => store.avgRating < _rating);
     }
     if(!_veg && _nonVeg) {
-      _searchRestList.removeWhere((product) => product.nonVeg == 0);
+      _searchStoreList.removeWhere((product) => product.nonVeg == 0);
     }
     if(!_nonVeg && _veg) {
-      _searchRestList.removeWhere((product) => product.veg == 0);
+      _searchStoreList.removeWhere((product) => product.veg == 0);
     }
-    if(_isAvailableFoods || _isDiscountedFoods) {
-      if(_isAvailableFoods) {
-        _searchRestList.removeWhere((restaurant) => restaurant.open == 0);
+    if(_isAvailableItems || _isDiscountedItems) {
+      if(_isAvailableItems) {
+        _searchStoreList.removeWhere((store) => store.open == 0);
       }
-      if(_isDiscountedFoods) {
-        _searchRestList.removeWhere((restaurant) => restaurant.discount == null);
+      if(_isDiscountedItems) {
+        _searchStoreList.removeWhere((store) => store.discount == null);
       }
     }
     if(_sortIndex != -1) {
       if(_sortIndex == 0) {
-        _searchRestList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        _searchStoreList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
       }else {
-        _searchRestList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
-        Iterable iterable = _searchRestList.reversed;
-        _searchRestList = iterable.toList();
+        _searchStoreList.sort((a, b) => a.name.toLowerCase().compareTo(b.name.toLowerCase()));
+        Iterable iterable = _searchStoreList.reversed;
+        _searchStoreList = iterable.toList();
       }
     }
     update();
@@ -174,11 +174,11 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void getSuggestedFoods() async {
-    Response response = await searchRepo.getSuggestedFoods();
+  void getSuggestedItems() async {
+    Response response = await searchRepo.getSuggestedItems();
     if(response.statusCode == 200) {
-      _suggestedFoodList = [];
-      response.body.forEach((suggestedFood) => _suggestedFoodList.add(Item.fromJson(suggestedFood)));
+      _suggestedItemList = [];
+      response.body.forEach((suggestedItem) => _suggestedItemList.add(Item.fromJson(suggestedItem)));
     }else {
       ApiChecker.checkApi(response);
     }
@@ -186,17 +186,17 @@ class SearchController extends GetxController implements GetxService {
   }
 
   void searchData(String query) async {
-    if((_isRestaurant && query.isNotEmpty && query != _restResultText) || (!_isRestaurant && query.isNotEmpty && query != _prodResultText)) {
+    if((_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)) {
       _searchText = query;
       _rating = -1;
       _upperValue = 0;
       _lowerValue = 0;
-      if (_isRestaurant) {
-        _searchRestList = null;
-        _allRestList = null;
+      if (_isStore) {
+        _searchStoreList = null;
+        _allStoreList = null;
       } else {
-        _searchProductList = null;
-        _allProductList = null;
+        _searchItemList = null;
+        _allItemList = null;
       }
       if (!_historyList.contains(query)) {
         _historyList.insert(0, query);
@@ -205,27 +205,27 @@ class SearchController extends GetxController implements GetxService {
       _isSearchMode = false;
       update();
 
-      Response response = await searchRepo.getSearchData(query, _isRestaurant);
+      Response response = await searchRepo.getSearchData(query, _isStore);
       if (response.statusCode == 200) {
         if (query.isEmpty) {
-          if (_isRestaurant) {
-            _searchRestList = [];
+          if (_isStore) {
+            _searchStoreList = [];
           } else {
-            _searchProductList = [];
+            _searchItemList = [];
           }
         } else {
-          if (_isRestaurant) {
-            _restResultText = query;
-            _searchRestList = [];
-            _allRestList = [];
-            _searchRestList.addAll(StoreModel.fromJson(response.body).stores);
-            _allRestList.addAll(StoreModel.fromJson(response.body).stores);
+          if (_isStore) {
+            _storeResultText = query;
+            _searchStoreList = [];
+            _allStoreList = [];
+            _searchStoreList.addAll(StoreModel.fromJson(response.body).stores);
+            _allStoreList.addAll(StoreModel.fromJson(response.body).stores);
           } else {
-            _prodResultText = query;
-            _searchProductList = [];
-            _allProductList = [];
-            _searchProductList.addAll(ItemModel.fromJson(response.body).products);
-            _allProductList.addAll(ItemModel.fromJson(response.body).products);
+            _itemResultText = query;
+            _searchItemList = [];
+            _allItemList = [];
+            _searchItemList.addAll(ItemModel.fromJson(response.body).products);
+            _allItemList.addAll(ItemModel.fromJson(response.body).products);
           }
         }
       } else {
@@ -267,8 +267,8 @@ class SearchController extends GetxController implements GetxService {
     _rating = -1;
     _upperValue = 0;
     _lowerValue = 0;
-    _isAvailableFoods = false;
-    _isDiscountedFoods = false;
+    _isAvailableItems = false;
+    _isDiscountedItems = false;
     _veg = false;
     _nonVeg = false;
     _sortIndex = -1;

@@ -9,11 +9,11 @@ class SearchRepo {
   final SharedPreferences sharedPreferences;
   SearchRepo({@required this.apiClient, @required this.sharedPreferences});
 
-  Future<Response> getSearchData(String query, bool isRestaurant) async {
-    return await apiClient.getData('${AppConstants.SEARCH_URI}${isRestaurant ? 'restaurants' : 'products'}/search?name=$query&offset=1&limit=50');
+  Future<Response> getSearchData(String query, bool isStore) async {
+    return await apiClient.getData('${AppConstants.SEARCH_URI}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
   }
 
-  Future<Response> getSuggestedFoods() async {
+  Future<Response> getSuggestedItems() async {
     return await apiClient.getData(AppConstants.SUGGESTED_ITEM_URI);
   }
 

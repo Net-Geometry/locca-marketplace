@@ -5,7 +5,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.0;
 
-  static const String BASE_URL = 'http://develop.6amtech.net/6ammart';
+  static const String BASE_URL = 'https://develop.6amtech.net/6ammart';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -70,7 +70,7 @@ class AppConstants {
   static const String SOCIAL_LOGIN_URL = '/api/v1/auth/social-login';
   static const String SOCIAL_REGISTER_URL = '/api/v1/auth/social-register';
   static const String UPDATE_ZONE_URL = '/api/v1/customer/update-zone';
-  static const String STORE_CATEGORIES_URI = '/api/v1/categories/store-category';
+  static const String MODULES_URI = '/api/v1/module';
 
   // Shared Key
   static const String THEME = '6ammart_theme';
@@ -89,7 +89,7 @@ class AppConstants {
 
   static const String TOPIC = 'all_zone_customer';
   static const String ZONE_ID = 'zoneId';
-  static const String STORE_CATEGORY_ID = 'storeCategoryId';
+  static const String MODULE_ID = 'moduleId';
   static const String LOCALIZATION_KEY = 'X-localization';
 
   static List<LanguageModel> languages = [

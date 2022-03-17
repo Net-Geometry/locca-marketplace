@@ -9,7 +9,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
-import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -17,7 +17,8 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 class BannerView extends StatelessWidget {
   final BannerController bannerController;
   final List<String> bannerList;
-  BannerView({@required this.bannerController, @required this.bannerList});
+  final List<dynamic> bannerDataList;
+  BannerView({@required this.bannerController, @required this.bannerList, @required this.bannerDataList});
 
   @override
   Widget build(BuildContext context) {
@@ -42,26 +43,26 @@ class BannerView extends StatelessWidget {
               ),
               itemCount: bannerList.length == 0 ? 1 : bannerList.length,
               itemBuilder: (context, index, _) {
-                String _baseUrl = bannerList[index] is BasicCampaignModel ? Get.find<SplashController>()
+                String _baseUrl = bannerDataList[index] is BasicCampaignModel ? Get.find<SplashController>()
                     .configModel.baseUrls.campaignImageUrl : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
                 return InkWell(
                   onTap: () {
-                    if(bannerList[index] is Item) {
-                      Item _product = bannerController.bannerDataList[index];
+                    if(bannerDataList[index] is Item) {
+                      Item _product = bannerDataList[index];
                       ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
                         context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                        builder: (con) => ProductBottomSheet(product: _product),
+                        builder: (con) => ProductBottomSheet(item: _product),
                       ) : showDialog(context: context, builder: (con) => Dialog(
-                          child: ProductBottomSheet(product: _product)),
+                          child: ProductBottomSheet(item: _product)),
                       );
-                    }else if(bannerController.bannerDataList[index] is Store) {
-                      Store _restaurant = bannerController.bannerDataList[index];
+                    }else if(bannerDataList[index] is Store) {
+                      Store _store = bannerDataList[index];
                       Get.toNamed(
-                        RouteHelper.getRestaurantRoute(_restaurant.id),
-                        arguments: RestaurantScreen(restaurant: _restaurant),
+                        RouteHelper.getStoreRoute(_store.id),
+                        arguments: StoreScreen(store: _store),
                       );
-                    }else if(bannerController.bannerDataList[index] is BasicCampaignModel) {
-                      BasicCampaignModel _campaign = bannerController.bannerDataList[index];
+                    }else if(bannerDataList[index] is BasicCampaignModel) {
+                      BasicCampaignModel _campaign = bannerDataList[index];
                       Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
                     }
                   },
@@ -78,8 +79,7 @@ class BannerView extends StatelessWidget {
                           image: '$_baseUrl/${bannerList[index]}',
                           fit: BoxFit.cover,
                         );
-                      },
-                      ),
+                      }),
                     ),
                   ),
                 );
@@ -104,7 +104,7 @@ class BannerView extends StatelessWidget {
         ],
       ) : Shimmer(
         duration: Duration(seconds: 2),
-        enabled: bannerController.bannerImageList == null,
+        enabled: bannerList == null,
         child: Container(margin: EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           color: Colors.grey[300],

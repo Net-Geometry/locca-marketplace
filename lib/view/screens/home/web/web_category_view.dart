@@ -19,7 +19,7 @@ class WebCategoryView extends StatelessWidget {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.vertical(bottom: Radius.circular(Dimensions.RADIUS_SMALL)),
-        boxShadow: [BoxShadow(color: Colors.grey[200], blurRadius: 5, spreadRadius: 1)]
+        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], blurRadius: 5, spreadRadius: 1)]
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -66,7 +66,7 @@ class WebCategoryView extends StatelessWidget {
             }
 
             return InkWell(
-              onTap: () => Get.toNamed(RouteHelper.getCategoryProductRoute(
+              onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                 categoryController.categoryList[index].id, categoryController.categoryList[index].name,
               )),
               child: Container(

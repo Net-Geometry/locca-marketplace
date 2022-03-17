@@ -244,7 +244,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   bool clearSharedData() {
-    Get.find<SplashController>().setStoreCategory(null, '');
+    Get.find<SplashController>().setModule(null, '');
     return authRepo.clearSharedData();
   }
 

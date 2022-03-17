@@ -10,7 +10,7 @@ extension CatExtension on ModuleType {
   String get type {
     switch (this) {
       case ModuleType.food:
-        return 'food';
+        return 'item';
       case ModuleType.ecommerce:
         return 'ecommerce';
       case ModuleType.grocery:

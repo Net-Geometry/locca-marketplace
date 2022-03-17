@@ -67,9 +67,9 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
                 return Column(children: [
 
-                  Image.asset(Images.logo, width: 100),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                  Image.asset(Images.logo_name, width: 100),
+                  Image.asset(Images.logo, width: 200),
+                  // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
                   Text('sign_up'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),

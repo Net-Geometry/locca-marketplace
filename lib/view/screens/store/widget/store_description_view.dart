@@ -14,13 +14,13 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class RestaurantDescriptionView extends StatelessWidget {
-  final Store restaurant;
-  RestaurantDescriptionView({@required this.restaurant});
+class StoreDescriptionView extends StatelessWidget {
+  final Store store;
+  StoreDescriptionView({@required this.store});
 
   @override
   Widget build(BuildContext context) {
-    bool _isAvailable = Get.find<StoreController>().isRestaurantOpenNow(restaurant.active, restaurant.schedules);
+    bool _isAvailable = Get.find<StoreController>().isStoreOpenNow(store.active, store.schedules);
     Color _textColor = ResponsiveHelper.isDesktop(context) ? Colors.white : null;
     return Column(children: [
       Row(children: [
@@ -29,7 +29,7 @@ class RestaurantDescriptionView extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           child: Stack(children: [
             CustomImage(
-              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${restaurant.logo}',
+              image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${store.logo}',
               height: ResponsiveHelper.isDesktop(context) ? 80 : 60, width: ResponsiveHelper.isDesktop(context) ? 100 : 70, fit: BoxFit.cover,
             ),
             _isAvailable ? SizedBox() : Positioned(
@@ -52,12 +52,12 @@ class RestaurantDescriptionView extends StatelessWidget {
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(
-            restaurant.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: _textColor),
+            store.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: _textColor),
             maxLines: 1, overflow: TextOverflow.ellipsis,
           ),
           SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Text(
-            restaurant.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+            store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
           ),
           SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
@@ -67,19 +67,19 @@ class RestaurantDescriptionView extends StatelessWidget {
             )),
             SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
             Text(
-              PriceConverter.convertPrice(restaurant.minimumOrder),
+              PriceConverter.convertPrice(store.minimumOrder),
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
             ),
           ]),
         ])),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
         GetBuilder<WishListController>(builder: (wishController) {
-          bool _isWished = wishController.wishRestIdList.contains(restaurant.id);
+          bool _isWished = wishController.wishStoreIdList.contains(store.id);
           return InkWell(
             onTap: () {
               if(Get.find<AuthController>().isLoggedIn()) {
-                _isWished ? wishController.removeFromWishList(restaurant.id, true)
-                    : wishController.addToWishList(null, restaurant, true);
+                _isWished ? wishController.removeFromWishList(store.id, true)
+                    : wishController.addToWishList(null, store, true);
               }else {
                 showCustomSnackBar('you_are_not_logged_in'.tr);
               }
@@ -97,19 +97,19 @@ class RestaurantDescriptionView extends StatelessWidget {
       Row(children: [
         Expanded(child: SizedBox()),
         InkWell(
-          onTap: () => Get.toNamed(RouteHelper.getRestaurantReviewRoute(restaurant.id)),
+          onTap: () => Get.toNamed(RouteHelper.getStoreReviewRoute(store.id)),
           child: Column(children: [
             Row(children: [
               Icon(Icons.star, color: Theme.of(context).primaryColor, size: 20),
               SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
               Text(
-                restaurant.avgRating.toStringAsFixed(1),
+                store.avgRating.toStringAsFixed(1),
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor),
               ),
             ]),
             SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
             Text(
-              '${restaurant.ratingCount} ${'ratings'.tr}',
+              '${store.ratingCount} ${'ratings'.tr}',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor),
             ),
           ]),
@@ -118,9 +118,9 @@ class RestaurantDescriptionView extends StatelessWidget {
         InkWell(
           onTap: () => Get.toNamed(RouteHelper.getMapRoute(
             AddressModel(
-              id: restaurant.id, address: restaurant.address, latitude: restaurant.latitude,
-              longitude: restaurant.longitude, contactPersonNumber: '', contactPersonName: '', addressType: '',
-            ), 'restaurant',
+              id: store.id, address: store.address, latitude: store.latitude,
+              longitude: store.longitude, contactPersonNumber: '', contactPersonName: '', addressType: '',
+            ), 'store',
           )),
           child: Column(children: [
             Icon(Icons.location_on, color: Theme.of(context).primaryColor, size: 20),
@@ -134,15 +134,15 @@ class RestaurantDescriptionView extends StatelessWidget {
             Icon(Icons.timer, color: Theme.of(context).primaryColor, size: 20),
             SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
             Text(
-              restaurant.deliveryTime,
+              store.deliveryTime,
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor),
             ),
           ]),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Text('delivery_time'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor)),
         ]),
-        (restaurant.delivery && restaurant.freeDelivery) ? Expanded(child: SizedBox()) : SizedBox(),
-        (restaurant.delivery && restaurant.freeDelivery) ? Column(children: [
+        (store.delivery && store.freeDelivery) ? Expanded(child: SizedBox()) : SizedBox(),
+        (store.delivery && store.freeDelivery) ? Column(children: [
           Icon(Icons.money_off, color: Theme.of(context).primaryColor, size: 20),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Text('free_delivery'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: _textColor)),

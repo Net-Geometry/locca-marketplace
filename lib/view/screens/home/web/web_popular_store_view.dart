@@ -14,19 +14,19 @@ import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
-import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
-class WebPopularRestaurantView extends StatelessWidget {
-  final StoreController restController;
+class WebPopularStoreView extends StatelessWidget {
+  final StoreController storeController;
   final bool isPopular;
-  WebPopularRestaurantView({@required this.restController, @required this.isPopular});
+  WebPopularStoreView({@required this.storeController, @required this.isPopular});
 
   @override
   Widget build(BuildContext context) {
-    List<Store> _restaurantList = isPopular ? restController.popularRestaurantList : restController.latestRestaurantList;
+    List<Store> _storeList = isPopular ? storeController.popularStoreList : storeController.latestStoreList;
 
     return Column(
       children: [
@@ -36,7 +36,7 @@ class WebPopularRestaurantView extends StatelessWidget {
               ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
         ),
 
-        _restaurantList != null ? GridView.builder(
+        _storeList != null ? GridView.builder(
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, childAspectRatio: (1/0.7),
             crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
@@ -44,11 +44,11 @@ class WebPopularRestaurantView extends StatelessWidget {
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-          itemCount: _restaurantList.length > 5 ? 6 : _restaurantList.length,
+          itemCount: _storeList.length > 5 ? 6 : _storeList.length,
           itemBuilder: (context, index){
             if(index == 5) {
               return InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getAllRestaurantRoute(isPopular ? 'popular' : 'latest')),
+                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
                 child: Container(
                   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   decoration: BoxDecoration(
@@ -61,7 +61,7 @@ class WebPopularRestaurantView extends StatelessWidget {
                   ),
                   alignment: Alignment.center,
                   child: Text(
-                    '+${_restaurantList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
+                    '+${_storeList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
                     style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
                   ),
                 ),
@@ -71,12 +71,12 @@ class WebPopularRestaurantView extends StatelessWidget {
             return InkWell(
               onTap: () {
                 Get.toNamed(
-                  RouteHelper.getRestaurantRoute(_restaurantList[index].id),
-                  arguments: RestaurantScreen(restaurant: _restaurantList[index]),
+                  RouteHelper.getStoreRoute(_storeList[index].id),
+                  arguments: StoreScreen(store: _storeList[index]),
                 );
               },
               child: Container(
-                width: 300,
+                width: 500,
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -92,25 +92,25 @@ class WebPopularRestaurantView extends StatelessWidget {
                       borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}'
-                            '/${_restaurantList[index].coverPhoto}',
-                        height: 120, width: 300, fit: BoxFit.cover,
+                            '/${_storeList[index].coverPhoto}',
+                        height: 120, width: 500, fit: BoxFit.cover,
                       ),
                     ),
                     DiscountTag(
-                      discount: _restaurantList[index].discount != null
-                          ? _restaurantList[index].discount.discount : 0,
-                      discountType: 'percent', freeDelivery: _restaurantList[index].freeDelivery,
+                      discount: _storeList[index].discount != null
+                          ? _storeList[index].discount.discount : 0,
+                      discountType: 'percent', freeDelivery: _storeList[index].freeDelivery,
                     ),
-                    _restaurantList[index].open == 1 ? SizedBox() : NotAvailableWidget(isRestaurant: true),
+                    _storeList[index].open == 1 ? SizedBox() : NotAvailableWidget(isStore: true),
                     Positioned(
                       top: Dimensions.PADDING_SIZE_EXTRA_SMALL, right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
                       child: GetBuilder<WishListController>(builder: (wishController) {
-                        bool _isWished = wishController.wishRestIdList.contains(_restaurantList[index].id);
+                        bool _isWished = wishController.wishStoreIdList.contains(_storeList[index].id);
                         return InkWell(
                           onTap: () {
                             if(Get.find<AuthController>().isLoggedIn()) {
-                              _isWished ? wishController.removeFromWishList(_restaurantList[index].id, true)
-                                  : wishController.addToWishList(null, _restaurantList[index], true);
+                              _isWished ? wishController.removeFromWishList(_storeList[index].id, true)
+                                  : wishController.addToWishList(null, _storeList[index], true);
                             }else {
                               showCustomSnackBar('you_are_not_logged_in'.tr);
                             }
@@ -135,22 +135,22 @@ class WebPopularRestaurantView extends StatelessWidget {
                       padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text(
-                          _restaurantList[index].name,
+                          _storeList[index].name,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                         Text(
-                          _restaurantList[index].address,
+                          _storeList[index].address,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                         RatingBar(
-                          rating: _restaurantList[index].avgRating,
-                          ratingCount: _restaurantList[index].ratingCount,
+                          rating: _storeList[index].avgRating,
+                          ratingCount: _storeList[index].ratingCount,
                           size: 15,
                         ),
                       ]),
@@ -161,15 +161,15 @@ class WebPopularRestaurantView extends StatelessWidget {
               ),
             );
           },
-        ) : PopularRestaurantShimmer(restController: restController),
+        ) : PopularStoreShimmer(storeController: storeController),
       ],
     );
   }
 }
 
-class PopularRestaurantShimmer extends StatelessWidget {
-  final StoreController restController;
-  PopularRestaurantShimmer({@required this.restController});
+class PopularStoreShimmer extends StatelessWidget {
+  final StoreController storeController;
+  PopularStoreShimmer({@required this.storeController});
 
   @override
   Widget build(BuildContext context) {
@@ -184,7 +184,7 @@ class PopularRestaurantShimmer extends StatelessWidget {
       itemCount: 6,
       itemBuilder: (context, index){
         return Container(
-          width: 300,
+          width: 500,
           decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -195,7 +195,7 @@ class PopularRestaurantShimmer extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Container(
-                height: 120, width: 300,
+                height: 120, width: 500,
                 decoration: BoxDecoration(
                     borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
                     color: Colors.grey[300]

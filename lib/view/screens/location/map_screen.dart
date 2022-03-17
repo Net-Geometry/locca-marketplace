@@ -12,8 +12,8 @@ import 'dart:ui';
 
 class MapScreen extends StatefulWidget {
   final AddressModel address;
-  final bool fromRestaurant;
-  MapScreen({@required this.address, this.fromRestaurant = false});
+  final bool fromStore;
+  MapScreen({@required this.address, this.fromStore = false});
 
   @override
   _MapScreenState createState() => _MapScreenState();
@@ -64,7 +64,7 @@ class _MapScreenState extends State<MapScreen> {
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Colors.grey[300], spreadRadius: 3, blurRadius: 10)],
                   ),
-                  child: widget.fromRestaurant ? Text(
+                  child: widget.fromStore ? Text(
                     widget.address.address, style: robotoMedium,
                   ) : Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -112,7 +112,7 @@ class _MapScreenState extends State<MapScreen> {
 
   void _setMarker() async {
     Uint8List destinationImageData = await convertAssetToUnit8List(
-      widget.fromRestaurant ? Images.restaurant_marker : Images.location_marker, width: 120,
+      widget.fromStore ? Images.restaurant_marker : Images.location_marker, width: 120,
     );
 
     _markers = Set.of([]);

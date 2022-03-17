@@ -42,7 +42,7 @@ class CategoryPopUp extends StatelessWidget {
                     return Padding(
                       padding: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
                       child: InkWell(
-                        onTap: () => Get.toNamed(RouteHelper.getCategoryProductRoute(
+                        onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                           categoryController.categoryList[index].id, categoryController.categoryList[index].name,
                         )),
                         child: SizedBox(

@@ -6,8 +6,8 @@ import 'package:get/get.dart';
 class CartWidget extends StatelessWidget {
   final Color color;
   final double size;
-  final bool fromRestaurant;
-  CartWidget({@required this.color, @required this.size, this.fromRestaurant = false});
+  final bool fromStore;
+  CartWidget({@required this.color, @required this.size, this.fromStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -22,14 +22,14 @@ class CartWidget extends StatelessWidget {
           child: Container(
             height: size < 20 ? 10 : size/2, width: size < 20 ? 10 : size/2, alignment: Alignment.center,
             decoration: BoxDecoration(
-              shape: BoxShape.circle, color: fromRestaurant ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
-              border: Border.all(width: size < 20 ? 0.7 : 1, color: fromRestaurant ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
+              shape: BoxShape.circle, color: fromStore ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
+              border: Border.all(width: size < 20 ? 0.7 : 1, color: fromStore ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
             ),
             child: Text(
               cartController.cartList.length.toString(),
               style: robotoRegular.copyWith(
                 fontSize: size < 20 ? size/3 : size/3.8,
-                color: fromRestaurant ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                color: fromStore ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
               ),
             ),
           ),

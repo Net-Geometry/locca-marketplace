@@ -17,15 +17,15 @@ import 'package:sixam_mart/view/screens/address/address_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
-import 'package:sixam_mart/view/screens/category/category_product_screen.dart';
+import 'package:sixam_mart/view/screens/category/category_item_screen.dart';
 import 'package:sixam_mart/view/screens/category/category_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
-import 'package:sixam_mart/view/screens/food/item_campaign_screen.dart';
-import 'package:sixam_mart/view/screens/food/popular_food_screen.dart';
+import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
+import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
 import 'package:sixam_mart/view/screens/forget/forget_pass_screen.dart';
 import 'package:sixam_mart/view/screens/forget/new_pass_screen.dart';
 import 'package:sixam_mart/view/screens/forget/verification_screen.dart';
@@ -41,10 +41,10 @@ import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
 import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
-import 'package:sixam_mart/view/screens/restaurant/all_restaurant_screen.dart';
-import 'package:sixam_mart/view/screens/restaurant/campaign_screen.dart';
-import 'package:sixam_mart/view/screens/restaurant/restaurant_screen.dart';
-import 'package:sixam_mart/view/screens/restaurant/review_screen.dart';
+import 'package:sixam_mart/view/screens/store/all_store_screen.dart';
+import 'package:sixam_mart/view/screens/store/campaign_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
+import 'package:sixam_mart/view/screens/store/review_screen.dart';
 import 'package:sixam_mart/view/screens/search/search_screen.dart';
 import 'package:sixam_mart/view/screens/splash/splash_screen.dart';
 import 'package:sixam_mart/view/screens/support/support_screen.dart';
@@ -67,7 +67,7 @@ class RouteHelper {
   static const String forgotPassword = '/forgot-password';
   static const String resetPassword = '/reset-password';
   static const String search = '/search';
-  static const String restaurant = '/restaurant';
+  static const String store = '/store';
   static const String orderDetails = '/order-details';
   static const String profile = '/profile';
   static const String updateProfile = '/update-profile';
@@ -82,8 +82,8 @@ class RouteHelper {
   static const String basicCampaign = '/basic-campaign';
   static const String html = '/html';
   static const String categories = '/categories';
-  static const String categoryProduct = '/category-product';
-  static const String popularFoods = '/popular-foods';
+  static const String categoryItem = '/category-item';
+  static const String popularItems = '/popular-items';
   static const String itemCampaign = '/item-campaign';
   static const String support = '/help-and-support';
   static const String rateReview = '/rate-and-review';
@@ -91,9 +91,9 @@ class RouteHelper {
   static const String cart = '/cart';
   static const String addAddress = '/add-address';
   static const String editAddress = '/edit-address';
-  static const String restaurantReview = '/restaurant-review';
-  static const String allRestaurants = '/restaurants';
-  static String productImages = '/product-images';
+  static const String storeReview = '/store-review';
+  static const String allStores = '/stores';
+  static String itemImages = '/item-images';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -117,7 +117,7 @@ class RouteHelper {
   }
   static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute() => '$search';
-  static String getRestaurantRoute(int id) => '$restaurant?id=$id';
+  static String getStoreRoute(int id) => '$store?id=$id';
   static String getOrderDetailsRoute(int orderID) {
     return '$orderDetails?id=$orderID';
   }
@@ -141,12 +141,12 @@ class RouteHelper {
   }
   static String getHtmlRoute(String page) => '$html?page=$page';
   static String getCategoryRoute() => '$categories';
-  static String getCategoryProductRoute(int id, String name) {
+  static String getCategoryItemRoute(int id, String name) {
     List<int> _encoded = utf8.encode(name);
     String _data = base64Encode(_encoded);
-    return '$categoryProduct?id=$id&name=$_data';
+    return '$categoryItem?id=$id&name=$_data';
   }
-  static String getPopularFoodRoute(bool isPopular) => '$popularFoods?page=${isPopular ? 'popular' : 'reviewed'}';
+  static String getPopularItemRoute(bool isPopular) => '$popularItems?page=${isPopular ? 'popular' : 'reviewed'}';
   static String getItemCampaignRoute() => '$itemCampaign';
   static String getSupportRoute() => '$support';
   static String getReviewRoute() => '$rateReview';
@@ -157,11 +157,11 @@ class RouteHelper {
     String _data = base64Url.encode(utf8.encode(jsonEncode(address.toJson())));
     return '$editAddress?data=$_data';
   }
-  static String getRestaurantReviewRoute(int restaurantID) => '$restaurantReview?id=$restaurantID';
-  static String getAllRestaurantRoute(String page) => '$allRestaurants?page=$page';
-  static String getProductImagesRoute(Item product) {
-    String _data = base64Url.encode(utf8.encode(jsonEncode(product.toJson())));
-    return '$productImages?product=$_data';
+  static String getStoreReviewRoute(int storeID) => '$storeReview?id=$storeID';
+  static String getAllStoreRoute(String page) => '$allStores?page=$page';
+  static String getItemImagesRoute(Item item) {
+    String _data = base64Url.encode(utf8.encode(jsonEncode(item.toJson())));
+    return '$itemImages?item=$_data';
   }
 
   static List<GetPage> routes = [
@@ -210,8 +210,8 @@ class RouteHelper {
       resetToken: Get.parameters['token'], number: Get.parameters['phone'], fromPasswordChange: Get.parameters['page'] == 'password-change',
     )),
     GetPage(name: search, page: () => getRoute(SearchScreen())),
-    GetPage(name: restaurant, page: () {
-      return getRoute(Get.arguments != null ? Get.arguments : RestaurantScreen(restaurant: Store(id: int.parse(Get.parameters['id']))));
+    GetPage(name: store, page: () {
+      return getRoute(Get.arguments != null ? Get.arguments : StoreScreen(store: Store(id: int.parse(Get.parameters['id']))));
     }),
     GetPage(name: orderDetails, page: () {
       return getRoute(Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null));
@@ -223,7 +223,7 @@ class RouteHelper {
     GetPage(name: map, page: () {
       List<int> _decode = base64Decode(Get.parameters['address'].replaceAll(' ', '+'));
       AddressModel _data = AddressModel.fromJson(jsonDecode(utf8.decode(_decode)));
-      return getRoute(MapScreen(fromRestaurant: Get.parameters['page'] == 'restaurant', address: _data));
+      return getRoute(MapScreen(fromStore: Get.parameters['page'] == 'store', address: _data));
     }),
     GetPage(name: address, page: () => getRoute(AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(
@@ -249,12 +249,12 @@ class RouteHelper {
           : Get.parameters['page'] == 'privacy-policy' ? HtmlType.PRIVACY_POLICY : HtmlType.ABOUT_US,
     )),
     GetPage(name: categories, page: () => getRoute(CategoryScreen())),
-    GetPage(name: categoryProduct, page: () {
+    GetPage(name: categoryItem, page: () {
       List<int> _decode = base64Decode(Get.parameters['name'].replaceAll(' ', '+'));
       String _data = utf8.decode(_decode);
-      return getRoute(CategoryProductScreen(categoryID: Get.parameters['id'], categoryName: _data));
+      return getRoute(CategoryItemScreen(categoryID: Get.parameters['id'], categoryName: _data));
     }),
-    GetPage(name: popularFoods, page: () => getRoute(PopularFoodScreen(isPopular: Get.parameters['page'] == 'popular'))),
+    GetPage(name: popularItems, page: () => getRoute(PopularItemScreen(isPopular: Get.parameters['page'] == 'popular'))),
     GetPage(name: itemCampaign, page: () => getRoute(ItemCampaignScreen())),
     GetPage(name: support, page: () => getRoute(SupportScreen())),
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),
@@ -265,10 +265,10 @@ class RouteHelper {
       address: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['data'].replaceAll(' ', '+'))))),
     ))),
     GetPage(name: rateReview, page: () => getRoute(Get.arguments != null ? Get.arguments : NotFound())),
-    GetPage(name: restaurantReview, page: () => getRoute(ReviewScreen(restaurantID: Get.parameters['id']))),
-    GetPage(name: allRestaurants, page: () => getRoute(AllRestaurantScreen(isPopular: Get.parameters['page'] == 'popular'))),
-    GetPage(name: productImages, page: () => getRoute(ImageViewerScreen(
-      product: Item.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['product'].replaceAll(' ', '+'))))),
+    GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['id']))),
+    GetPage(name: allStores, page: () => getRoute(AllStoreScreen(isPopular: Get.parameters['page'] == 'popular'))),
+    GetPage(name: itemImages, page: () => getRoute(ImageViewerScreen(
+      item: Item.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['item'].replaceAll(' ', '+'))))),
     ))),
   ];
 

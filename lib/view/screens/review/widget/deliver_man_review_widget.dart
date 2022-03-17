@@ -24,7 +24,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ItemController>(builder: (productController) {
+    return GetBuilder<ItemController>(builder: (itemController) {
       return Scrollbar(child: SingleChildScrollView(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         physics: BouncingScrollPhysics(),
@@ -58,13 +58,13 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                   itemBuilder: (context, i) {
                     return InkWell(
                       child: Icon(
-                        productController.deliveryManRating < (i + 1) ? Icons.star_border : Icons.star,
+                        itemController.deliveryManRating < (i + 1) ? Icons.star_border : Icons.star,
                         size: 25,
-                        color: productController.deliveryManRating < (i + 1) ? Theme.of(context).disabledColor
+                        color: itemController.deliveryManRating < (i + 1) ? Theme.of(context).disabledColor
                             : Theme.of(context).primaryColor,
                       ),
                       onTap: () {
-                        productController.setDeliveryManRating(i + 1);
+                        itemController.setDeliveryManRating(i + 1);
                       },
                     );
                   },
@@ -91,10 +91,10 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
                 child: Column(
                   children: [
-                    !productController.isLoading ? CustomButton(
+                    !itemController.isLoading ? CustomButton(
                       buttonText: 'submit'.tr,
                       onPressed: () {
-                        if (productController.deliveryManRating == 0) {
+                        if (itemController.deliveryManRating == 0) {
                           showCustomSnackBar('give_a_rating'.tr);
                         } else if (_controller.text.isEmpty) {
                           showCustomSnackBar('write_a_review');
@@ -105,11 +105,11 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                           }
                           ReviewBody reviewBody = ReviewBody(
                             deliveryManId: widget.deliveryMan.id.toString(),
-                            rating: productController.deliveryManRating.toString(),
+                            rating: itemController.deliveryManRating.toString(),
                             comment: _controller.text,
                             orderId: widget.orderID,
                           );
-                          productController.submitDeliveryManReview(reviewBody).then((value) {
+                          itemController.submitDeliveryManReview(reviewBody).then((value) {
                             if (value.isSuccess) {
                               showCustomSnackBar(value.message, isError: false);
                               _controller.text = '';

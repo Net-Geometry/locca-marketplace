@@ -11,27 +11,39 @@ import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.da
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OrderSuccessfulScreen extends StatelessWidget {
+class OrderSuccessfulScreen extends StatefulWidget {
   final String orderID;
   final int status;
   OrderSuccessfulScreen({@required this.orderID, @required this.status});
 
   @override
-  Widget build(BuildContext context) {
-    if(status == 0) {
+  State<OrderSuccessfulScreen> createState() => _OrderSuccessfulScreenState();
+}
+
+class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(widget.status == 0) {
       Future.delayed(Duration(seconds: 1), () {
-        Get.dialog(PaymentFailedDialog(orderID: orderID), barrierDismissible: false);
+        Get.dialog(PaymentFailedDialog(orderID: widget.orderID), barrierDismissible: false);
       });
     }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       body: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-        Image.asset(status == 1 ? Images.checked : Images.warning, width: 100, height: 100),
+        Image.asset(widget.status == 1 ? Images.checked : Images.warning, width: 100, height: 100),
         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
         Text(
-          status == 1 ? 'you_placed_the_order_successfully'.tr : 'your_order_is_failed_to_place'.tr,
+          widget.status == 1 ? 'you_placed_the_order_successfully'.tr : 'your_order_is_failed_to_place'.tr,
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
         ),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -39,7 +51,7 @@ class OrderSuccessfulScreen extends StatelessWidget {
         Padding(
           padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
           child: Text(
-            status == 1 ? 'your_order_is_placed_successfully'.tr : 'your_order_is_failed_to_place_because'.tr,
+            widget.status == 1 ? 'your_order_is_placed_successfully'.tr : 'your_order_is_failed_to_place_because'.tr,
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
             textAlign: TextAlign.center,
           ),

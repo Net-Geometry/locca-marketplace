@@ -7,19 +7,30 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/product_view.dart';
+import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CampaignScreen extends StatelessWidget {
+class CampaignScreen extends StatefulWidget {
   final BasicCampaignModel campaign;
   CampaignScreen({@required this.campaign});
 
   @override
-  Widget build(BuildContext context) {
-    Get.find<CampaignController>().getBasicCampaignDetails(campaign.id);
+  State<CampaignScreen> createState() => _CampaignScreenState();
+}
 
+class _CampaignScreenState extends State<CampaignScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<CampaignController>().getBasicCampaignDetails(widget.campaign.id);
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
       backgroundColor: Theme.of(context).cardColor,
@@ -35,8 +46,8 @@ class CampaignScreen extends StatelessWidget {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                   child: CustomImage(
-                    fit: BoxFit.cover, height: 220, width: 1150, placeholder: Images.restaurant_cover,
-                    image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}/${campaign.image}',
+                    fit: BoxFit.cover, height: 220, width: 1150,
+                    image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}/${widget.campaign.image}',
                   ),
                 ),
               ),
@@ -49,12 +60,12 @@ class CampaignScreen extends StatelessWidget {
               leading: IconButton(icon: Icon(Icons.chevron_left, color: Colors.white), onPressed: () => Get.back()),
               flexibleSpace: FlexibleSpaceBar(
                 title: Text(
-                  campaign.title,
+                  widget.campaign.title,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white),
                 ),
                 background: CustomImage(
-                  fit: BoxFit.cover, placeholder: Images.restaurant_cover,
-                  image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}/${campaign.image}',
+                  fit: BoxFit.cover,
+                  image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}/${widget.campaign.image}',
                 ),
               ),
             ),
@@ -122,9 +133,9 @@ class CampaignScreen extends StatelessWidget {
                   ],
                 ) : SizedBox(),
 
-                ProductView(
-                  isRestaurant: true, products: null,
-                  restaurants: campaignController.campaign != null ? campaignController.campaign.store : null,
+                ItemsView(
+                  isStore: true, items: null,
+                  stores: campaignController.campaign != null ? campaignController.campaign.store : null,
                 ),
 
               ]),

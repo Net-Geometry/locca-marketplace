@@ -81,9 +81,9 @@ class CartController extends GetxController implements GetxService {
     return false;
   }
 
-  bool existAnotherRestaurantProduct(int restaurantID) {
+  bool existAnotherStoreItem(int storeID) {
     for(CartModel cartModel in _cartList) {
-      if(cartModel.item.storeId != restaurantID) {
+      if(cartModel.item.storeId != storeID) {
         return true;
       }
     }

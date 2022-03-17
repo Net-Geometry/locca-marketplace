@@ -11,13 +11,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pointer_interceptor/pointer_interceptor.dart';
 
-class MenuScreen extends StatelessWidget {
+class MenuScreen extends StatefulWidget {
+  @override
+  State<MenuScreen> createState() => _MenuScreenState();
+}
+
+class _MenuScreenState extends State<MenuScreen> {
+  List<MenuModel> _menuList;
+  double _ratio;
+
   @override
   Widget build(BuildContext context) {
+    _ratio = ResponsiveHelper.isDesktop(context) ? 1.1 : ResponsiveHelper.isTab(context) ? 1.1 : 1.2;
     bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    double _ratio = ResponsiveHelper.isDesktop(context) ? 1.1 : ResponsiveHelper.isTab(context) ? 1.1 : 1.2;
-
-    final List<MenuModel> _menuList = [
+    _menuList = [
       MenuModel(icon: '', title: 'profile'.tr, route: RouteHelper.getProfileRoute()),
       MenuModel(icon: Images.location, title: 'my_address'.tr, route: RouteHelper.getAddressRoute()),
       MenuModel(icon: Images.language, title: 'language'.tr, route: RouteHelper.getLanguageRoute('menu')),
@@ -37,7 +44,7 @@ class MenuScreen extends StatelessWidget {
       _menuList.add(MenuModel(
         icon: Images.restaurant_join, title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
           ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr,
-        route: '${AppConstants.BASE_URL}/restaurant/apply',
+        route: '${AppConstants.BASE_URL}/store/apply',
       ));
     }
     _menuList.add(MenuModel(icon: Images.log_out, title: _isLoggedIn ? 'logout'.tr : 'sign_in'.tr, route: ''));

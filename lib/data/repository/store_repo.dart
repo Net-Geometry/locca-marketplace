@@ -19,8 +19,8 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.LATEST_STORE_URI}?type=$type');
   }
 
-  Future<Response> getStoreDetails(String restaurantID) async {
-    return await apiClient.getData('${AppConstants.STORE_DETAILS_URI}$restaurantID');
+  Future<Response> getStoreDetails(String storeID) async {
+    return await apiClient.getData('${AppConstants.STORE_DETAILS_URI}$storeID');
   }
 
   Future<Response> getStoreItemList(int storeID, int offset, int categoryID, String type) async {

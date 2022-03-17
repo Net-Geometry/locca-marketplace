@@ -1,6 +1,5 @@
 class Images {
   static const String logo = 'assets/image/logo.png';
-  static const String logo_name = 'assets/image/logo_name.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
   static const String arabic = 'assets/image/arabic.png';
   static const String call = 'assets/image/call.png';
@@ -43,11 +42,12 @@ class Images {
   static const String tracking = 'assets/image/tracking.png';
   static const String my_location_marker = 'assets/image/my_location_marker.png';
   static const String user_marker = 'assets/image/user_marker.png';
-  static const String restaurant_cover = 'assets/image/restaurant_cover.png';
   static const String maintenance = 'assets/image/maintenance.png';
   static const String no_internet = 'assets/image/no_internet.png';
   static const String google = 'assets/image/google.png';
   static const String facebook = 'assets/image/facebook.png';
   static const String restaurant_join = 'assets/image/restaurant_join.png';
   static const String delivery_man_join = 'assets/image/delivery_man_join.png';
+  static const String module_icon = 'assets/image/module_icon.png';
+  static const String no_data_found = 'assets/image/no_data_found.png';
 }

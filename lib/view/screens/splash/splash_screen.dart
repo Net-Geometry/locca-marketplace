@@ -8,7 +8,6 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/no_internet_screen.dart';
 import 'package:flutter/material.dart';
@@ -114,9 +113,7 @@ class _SplashScreenState extends State<SplashScreen> {
           child: splashController.hasConnection ? Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Image.asset(Images.logo, width: 150),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              Image.asset(Images.logo_name, width: 150),
+              Image.asset(Images.logo, width: 200),
               /*SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25)),*/
             ],

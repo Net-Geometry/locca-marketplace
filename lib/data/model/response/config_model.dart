@@ -1,3 +1,5 @@
+import 'package:sixam_mart/data/model/response/module_model.dart';
+
 class ConfigModel {
   String businessName;
   String logo;
@@ -36,6 +38,7 @@ class ConfigModel {
   bool toggleStoreRegistration;
   int scheduleOrderSlotDuration;
   int digitAfterDecimalPoint;
+  ModuleModel module;
   ModuleConfig moduleConfig;
 
   ConfigModel(
@@ -76,6 +79,7 @@ class ConfigModel {
         this.toggleStoreRegistration,
         this.scheduleOrderSlotDuration,
         this.digitAfterDecimalPoint,
+        this.module,
         this.moduleConfig});
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -125,6 +129,9 @@ class ConfigModel {
     toggleStoreRegistration = json['toggle_store_registration'];
     scheduleOrderSlotDuration = json['schedule_order_slot_duration'] == 0 ? 30 : json['schedule_order_slot_duration'];
     digitAfterDecimalPoint = json['digit_after_decimal_point'];
+    module = json['module'] != null
+        ? new ModuleModel.fromJson(json['module'])
+        : null;
     moduleConfig = json['module_config'] != null
         ? new ModuleConfig.fromJson(json['module_config'])
         : null;
@@ -175,6 +182,9 @@ class ConfigModel {
     data['toggle_store_registration'] = this.toggleStoreRegistration;
     data['schedule_order_slot_duration'] = this.scheduleOrderSlotDuration;
     data['digit_after_decimal_point'] = this.digitAfterDecimalPoint;
+    if (this.module != null) {
+      data['module'] = this.module.toJson();
+    }
     if (this.moduleConfig != null) {
       data['module_config'] = this.moduleConfig.toJson();
     }

@@ -15,7 +15,8 @@ class VegFilterWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool _ltr = Get.find<LocalizationController>().isLtr;
 
-    return Get.find<SplashController>().configModel.toggleVegNonVeg ? Align(alignment: Alignment.center, child: Container(
+    return (Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg
+    && Get.find<SplashController>().configModel.toggleVegNonVeg) ? Align(alignment: Alignment.center, child: Container(
       height: 30,
       margin: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
       decoration: BoxDecoration(
@@ -24,12 +25,12 @@ class VegFilterWidget extends StatelessWidget {
       ),
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
-        itemCount: Get.find<ItemController>().productTypeList.length,
+        itemCount: Get.find<ItemController>().itemTypeList.length,
         physics: NeverScrollableScrollPhysics(),
         shrinkWrap: true,
         itemBuilder: (context, index) {
           return InkWell(
-            onTap: () => onSelected(Get.find<ItemController>().productTypeList[index]),
+            onTap: () => onSelected(Get.find<ItemController>().itemTypeList[index]),
             child: Container(
               padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
               alignment: Alignment.center,
@@ -37,21 +38,21 @@ class VegFilterWidget extends StatelessWidget {
                 borderRadius: BorderRadius.horizontal(
                   left: Radius.circular(
                     _ltr ? index == 0 ? Dimensions.RADIUS_SMALL : 0
-                        : index == Get.find<ItemController>().productTypeList.length-1
+                        : index == Get.find<ItemController>().itemTypeList.length-1
                         ? Dimensions.RADIUS_SMALL : 0,
                   ),
                   right: Radius.circular(
-                    _ltr ? index == Get.find<ItemController>().productTypeList.length-1
+                    _ltr ? index == Get.find<ItemController>().itemTypeList.length-1
                         ? Dimensions.RADIUS_SMALL : 0 : index == 0
                         ? Dimensions.RADIUS_SMALL : 0,
                   ),
                 ),
-                color: Get.find<ItemController>().productTypeList[index] == type ? Theme.of(context).primaryColor
+                color: Get.find<ItemController>().itemTypeList[index] == type ? Theme.of(context).primaryColor
                     : Theme.of(context).cardColor,
               ),
               child: Text(
-                Get.find<ItemController>().productTypeList[index].tr,
-                style: Get.find<ItemController>().productTypeList[index] == type
+                Get.find<ItemController>().itemTypeList[index].tr,
+                style: Get.find<ItemController>().itemTypeList[index] == type
                     ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)
                     : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),

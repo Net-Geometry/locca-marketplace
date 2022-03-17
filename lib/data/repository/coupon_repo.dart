@@ -11,7 +11,7 @@ class CouponRepo {
     return await apiClient.getData(AppConstants.COUPON_URI);
   }
 
-  Future<Response> applyCoupon(String couponCode, int restaurantID) async {
-    return await apiClient.getData('${AppConstants.COUPON_APPLY_URI}$couponCode&store_id=$restaurantID');
+  Future<Response> applyCoupon(String couponCode, int storeID) async {
+    return await apiClient.getData('${AppConstants.COUPON_APPLY_URI}$couponCode&store_id=$storeID');
   }
 }

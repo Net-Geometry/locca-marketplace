@@ -51,8 +51,8 @@ class _FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProv
         Expanded(child: TabBarView(
           controller: _tabController,
           children: [
-            FavItemView(isRestaurant: false),
-            FavItemView(isRestaurant: true),
+            FavItemView(isStore: false),
+            FavItemView(isStore: true),
           ],
         )),
 

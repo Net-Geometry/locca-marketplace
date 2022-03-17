@@ -8,7 +8,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class SupportScreen extends StatelessWidget {
+class SupportScreen extends StatefulWidget {
+  @override
+  State<SupportScreen> createState() => _SupportScreenState();
+}
+
+class _SupportScreenState extends State<SupportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -22,9 +27,8 @@ class SupportScreen extends StatelessWidget {
           Image.asset(Images.support_image, height: 120),
           SizedBox(height: 30),
 
-          Image.asset(Images.logo, width: 100),
+          Image.asset(Images.logo, width: 200),
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-          Image.asset(Images.logo_name, width: 100),
           /*Text(AppConstants.APP_NAME, style: robotoBold.copyWith(
             fontSize: 20, color: Theme.of(context).primaryColor,
           )),*/

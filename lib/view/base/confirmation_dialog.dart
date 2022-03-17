@@ -51,7 +51,7 @@ class ConfirmationDialog extends StatelessWidget {
                 Expanded(child: TextButton(
                   onPressed: () => isLogOut ? onYesPressed() : onNoPressed != null ? onNoPressed() : Get.back(),
                   style: TextButton.styleFrom(
-                    backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: Size(Dimensions.WEB_MAX_WIDTH, 40), padding: EdgeInsets.zero,
+                    backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: Size(Dimensions.WEB_MAX_WIDTH, 50), padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
                   ),
                   child: Text(
@@ -64,7 +64,7 @@ class ConfirmationDialog extends StatelessWidget {
                 Expanded(child: CustomButton(
                   buttonText: isLogOut ? 'no'.tr : 'yes'.tr,
                   onPressed: () => isLogOut ? Get.back() : onYesPressed(),
-                  radius: Dimensions.RADIUS_SMALL, height: 40,
+                  radius: Dimensions.RADIUS_SMALL, height: 50,
                 )),
               ]) : Center(child: CircularProgressIndicator());
             }),

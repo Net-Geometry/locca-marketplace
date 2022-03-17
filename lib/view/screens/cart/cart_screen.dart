@@ -15,14 +15,19 @@ import 'package:sixam_mart/view/screens/cart/widget/cart_product_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CartScreen extends StatelessWidget {
+class CartScreen extends StatefulWidget {
   final fromNav;
   CartScreen({@required this.fromNav});
 
   @override
+  State<CartScreen> createState() => _CartScreenState();
+}
+
+class _CartScreenState extends State<CartScreen> {
+  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'my_cart'.tr, isBackButtonExist: (ResponsiveHelper.isDesktop(context) || !fromNav)),
+      appBar: CustomAppBar(title: 'my_cart'.tr, isBackButtonExist: (ResponsiveHelper.isDesktop(context) || !widget.fromNav)),
       body: GetBuilder<CartController>(
         builder: (cartController) {
           List<List<AddOns>> _addOnsList = [];

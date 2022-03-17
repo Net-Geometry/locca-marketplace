@@ -13,11 +13,10 @@ class SplashRepo {
   SplashRepo({@required this.sharedPreferences, @required this.apiClient});
 
   Future<Response> getConfigData() async {
-    Response _response = await apiClient.getData(AppConstants.CONFIG_URI);
-    return _response;
+    return await apiClient.getData(AppConstants.CONFIG_URI);
   }
 
-  Future<bool> initSharedData() {
+  Future<int> initSharedData() async {
     if(!sharedPreferences.containsKey(AppConstants.THEME)) {
       sharedPreferences.setBool(AppConstants.THEME, false);
     }
@@ -42,7 +41,11 @@ class SplashRepo {
     if(!sharedPreferences.containsKey(AppConstants.NOTIFICATION_COUNT)) {
       sharedPreferences.setInt(AppConstants.NOTIFICATION_COUNT, 0);
     }
-    return Future.value(true);
+    int _moduleID;
+    if(sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
+      _moduleID = sharedPreferences.getInt(AppConstants.MODULE_ID);
+    }
+    return _moduleID;
   }
 
   void disableIntro() {
@@ -64,8 +67,32 @@ class SplashRepo {
     );
   }
 
-  Future<Response> getStoreCategories() async {
-    return await apiClient.getData(AppConstants.STORE_CATEGORIES_URI);
+  Future<Response> getModules() async {
+    return await apiClient.getData(AppConstants.MODULES_URI);
+  }
+
+  Future<void> setModuleID(int moduleID) async {
+    AddressModel _addressModel;
+    try {
+      _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
+    }catch(e) {}
+    apiClient.updateHeader(
+      sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), moduleID,
+    );
+    if(moduleID != null) {
+      await sharedPreferences.setInt(AppConstants.MODULE_ID, moduleID);
+    }else {
+      await sharedPreferences.remove(AppConstants.MODULE_ID);
+    }
+  }
+
+  int getModuleID() {
+    int _moduleID;
+    if(sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
+      _moduleID = sharedPreferences.getInt(AppConstants.MODULE_ID);
+    }
+    return _moduleID;
   }
 
 }

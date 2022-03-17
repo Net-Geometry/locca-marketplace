@@ -59,9 +59,9 @@ class CartProductWidget extends StatelessWidget {
             context: context,
             isScrollControlled: true,
             backgroundColor: Colors.transparent,
-            builder: (con) => ProductBottomSheet(product: cart.item, cartIndex: cartIndex, cart: cart),
+            builder: (con) => ProductBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
           ) : showDialog(context: context, builder: (con) => Dialog(
-            child: ProductBottomSheet(product: cart.item, cartIndex: cartIndex, cart: cart),
+            child: ProductBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
           ));
         },
         child: Container(
@@ -137,8 +137,8 @@ class CartProductWidget extends StatelessWidget {
                             color: Theme.of(context).primaryColor,
                           ),
                           child: Text(
-                            Get.find<SplashController>().configModel.toggleVegNonVeg ? cart.item.veg == 0
-                                ? 'non_veg'.tr : 'veg'.tr : '${cart.item.unit} ${cart.item.unitType}',
+                            Get.find<SplashController>().configModel.moduleConfig.module.unit ? cart.item.unitType
+                                : cart.item.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                           ),
                         ) : SizedBox(),

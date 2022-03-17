@@ -34,7 +34,7 @@ class LocationRepo {
   Future<bool> saveUserAddress(String address, int zoneID) async {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), zoneID.toString(),
-      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), Get.find<SplashController>().storeCategoryID,
+      sharedPreferences.getString(AppConstants.LANGUAGE_CODE), Get.find<SplashController>().moduleID,
     );
     return await sharedPreferences.setString(AppConstants.USER_ADDRESS, address);
   }

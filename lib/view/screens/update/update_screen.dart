@@ -8,10 +8,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class UpdateScreen extends StatelessWidget {
+class UpdateScreen extends StatefulWidget {
   final bool isUpdate;
   UpdateScreen({@required this.isUpdate});
 
+  @override
+  State<UpdateScreen> createState() => _UpdateScreenState();
+}
+
+class _UpdateScreenState extends State<UpdateScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,27 +26,27 @@ class UpdateScreen extends StatelessWidget {
           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
             Image.asset(
-              isUpdate ? Images.update : Images.maintenance,
+              widget.isUpdate ? Images.update : Images.maintenance,
               width: MediaQuery.of(context).size.height*0.4,
               height: MediaQuery.of(context).size.height*0.4,
             ),
             SizedBox(height: MediaQuery.of(context).size.height*0.01),
 
             Text(
-              isUpdate ? 'update'.tr : 'we_are_under_maintenance'.tr,
+              widget.isUpdate ? 'update'.tr : 'we_are_under_maintenance'.tr,
               style: robotoBold.copyWith(fontSize: MediaQuery.of(context).size.height*0.023, color: Theme.of(context).primaryColor),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: MediaQuery.of(context).size.height*0.01),
 
             Text(
-              isUpdate ? 'your_app_is_deprecated'.tr : 'we_will_be_right_back'.tr,
+              widget.isUpdate ? 'your_app_is_deprecated'.tr : 'we_will_be_right_back'.tr,
               style: robotoRegular.copyWith(fontSize: MediaQuery.of(context).size.height*0.0175, color: Theme.of(context).disabledColor),
               textAlign: TextAlign.center,
             ),
-            SizedBox(height: isUpdate ? MediaQuery.of(context).size.height*0.04 : 0),
+            SizedBox(height: widget.isUpdate ? MediaQuery.of(context).size.height*0.04 : 0),
 
-            isUpdate ? CustomButton(buttonText: 'update_now'.tr, onPressed: () async {
+            widget.isUpdate ? CustomButton(buttonText: 'update_now'.tr, onPressed: () async {
               String _appUrl = 'https://google.com';
               if(GetPlatform.isAndroid) {
                 _appUrl = Get.find<SplashController>().configModel.appUrlAndroid;

@@ -8,24 +8,24 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
-import 'package:sixam_mart/view/base/product_view.dart';
+import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CategoryProductScreen extends StatefulWidget {
+class CategoryItemScreen extends StatefulWidget {
   final String categoryID;
   final String categoryName;
-  CategoryProductScreen({@required this.categoryID, @required this.categoryName});
+  CategoryItemScreen({@required this.categoryID, @required this.categoryName});
 
   @override
-  _CategoryProductScreenState createState() => _CategoryProductScreenState();
+  _CategoryItemScreenState createState() => _CategoryItemScreenState();
 }
 
-class _CategoryProductScreenState extends State<CategoryProductScreen> with TickerProviderStateMixin {
+class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProviderStateMixin {
   final ScrollController scrollController = ScrollController();
-  final ScrollController restaurantScrollController = ScrollController();
+  final ScrollController storeScrollController = ScrollController();
   final bool _ltr = Get.find<LocalizationController>().isLtr;
   TabController _tabController;
 
@@ -37,13 +37,13 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
     Get.find<CategoryController>().getSubCategoryList(widget.categoryID);
     scrollController?.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<CategoryController>().categoryProductList != null
+          && Get.find<CategoryController>().categoryItemList != null
           && !Get.find<CategoryController>().isLoading) {
         int pageSize = (Get.find<CategoryController>().pageSize / 10).ceil();
         if (Get.find<CategoryController>().offset < pageSize) {
           print('end of the page');
           Get.find<CategoryController>().showBottomLoader();
-          Get.find<CategoryController>().getCategoryProductList(
+          Get.find<CategoryController>().getCategoryItemList(
             Get.find<CategoryController>().subCategoryIndex == 0 ? widget.categoryID
                 : Get.find<CategoryController>().subCategoryList[Get.find<CategoryController>().subCategoryIndex].id.toString(),
             Get.find<CategoryController>().offset+1, Get.find<CategoryController>().type, false,
@@ -51,15 +51,15 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
         }
       }
     });
-    restaurantScrollController?.addListener(() {
+    storeScrollController?.addListener(() {
       if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<CategoryController>().categoryRestList != null
+          && Get.find<CategoryController>().categoryStoreList != null
           && !Get.find<CategoryController>().isLoading) {
         int pageSize = (Get.find<CategoryController>().restPageSize / 10).ceil();
         if (Get.find<CategoryController>().offset < pageSize) {
           print('end of the page');
           Get.find<CategoryController>().showBottomLoader();
-          Get.find<CategoryController>().getCategoryRestaurantList(
+          Get.find<CategoryController>().getCategoryStoreList(
             Get.find<CategoryController>().subCategoryIndex == 0 ? widget.categoryID
                 : Get.find<CategoryController>().subCategoryList[Get.find<CategoryController>().subCategoryIndex].id,
             Get.find<CategoryController>().offset+1, Get.find<CategoryController>().type, false,
@@ -72,22 +72,22 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CategoryController>(builder: (catController) {
-      List<Item> _products;
-      List<Store> _restaurants;
-      if(catController.categoryProductList != null && catController.searchProductList != null) {
-        _products = [];
+      List<Item> _item;
+      List<Store> _stores;
+      if(catController.categoryItemList != null && catController.searchItemList != null) {
+        _item = [];
         if (catController.isSearching) {
-          _products.addAll(catController.searchProductList);
+          _item.addAll(catController.searchItemList);
         } else {
-          _products.addAll(catController.categoryProductList);
+          _item.addAll(catController.categoryItemList);
         }
       }
-      if(catController.categoryRestList != null && catController.searchRestList != null) {
-        _restaurants = [];
+      if(catController.categoryStoreList != null && catController.searchStoreList != null) {
+        _stores = [];
         if (catController.isSearching) {
-          _restaurants.addAll(catController.searchRestList);
+          _stores.addAll(catController.searchStoreList);
         } else {
-          _restaurants.addAll(catController.categoryRestList);
+          _stores.addAll(catController.categoryStoreList);
         }
       }
 
@@ -225,13 +225,13 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
                         : catController.subCategoryList[catController.subCategoryIndex].id.toString(), '1', type,
                   );
                 }else {
-                  if(catController.isRestaurant) {
-                    catController.getCategoryRestaurantList(
+                  if(catController.isStore) {
+                    catController.getCategoryStoreList(
                       catController.subCategoryIndex == 0 ? widget.categoryID
                           : catController.subCategoryList[catController.subCategoryIndex].id.toString(), 1, type, true,
                     );
                   }else {
-                    catController.getCategoryProductList(
+                    catController.getCategoryItemList(
                       catController.subCategoryIndex == 0 ? widget.categoryID
                           : catController.subCategoryList[catController.subCategoryIndex].id.toString(), 1, type, true,
                     );
@@ -242,7 +242,7 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
               Expanded(child: NotificationListener(
                 onNotification: (scrollNotification) {
                   if (scrollNotification is ScrollEndNotification) {
-                    if((_tabController.index == 1 && !catController.isRestaurant) || _tabController.index == 0 && catController.isRestaurant) {
+                    if((_tabController.index == 1 && !catController.isStore) || _tabController.index == 0 && catController.isStore) {
                       catController.setRestaurant(_tabController.index == 1);
                       if(catController.isSearching) {
                         catController.searchData(
@@ -251,13 +251,13 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
                         );
                       }else {
                         if(_tabController.index == 1) {
-                          catController.getCategoryRestaurantList(
+                          catController.getCategoryStoreList(
                             catController.subCategoryIndex == 0 ? widget.categoryID
                                 : catController.subCategoryList[catController.subCategoryIndex].id,
                             1, catController.type, false,
                           );
                         }else {
-                          catController.getCategoryProductList(
+                          catController.getCategoryItemList(
                             catController.subCategoryIndex == 0 ? widget.categoryID
                                 : catController.subCategoryList[catController.subCategoryIndex].id,
                             1, catController.type, false,
@@ -273,14 +273,14 @@ class _CategoryProductScreenState extends State<CategoryProductScreen> with Tick
                   children: [
                     SingleChildScrollView(
                       controller: scrollController,
-                      child: ProductView(
-                        isRestaurant: false, products: _products, restaurants: null, noDataText: 'no_category_item_found'.tr,
+                      child: ItemsView(
+                        isStore: false, items: _item, stores: null, noDataText: 'no_category_item_found'.tr,
                       ),
                     ),
                     SingleChildScrollView(
-                      controller: restaurantScrollController,
-                      child: ProductView(
-                        isRestaurant: true, products: null, restaurants: _restaurants,
+                      controller: storeScrollController,
+                      child: ItemsView(
+                        isStore: true, items: null, stores: _stores,
                         noDataText: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                             ? 'no_category_restaurant_found'.tr : 'no_category_store_found'.tr,
                       ),
