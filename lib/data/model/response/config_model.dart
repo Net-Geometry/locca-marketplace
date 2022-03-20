@@ -38,6 +38,8 @@ class ConfigModel {
   bool toggleStoreRegistration;
   int scheduleOrderSlotDuration;
   int digitAfterDecimalPoint;
+  double parcelPerKmShippingCharge;
+  double parcelMinimumShippingCharge;
   ModuleModel module;
   ModuleConfig moduleConfig;
 
@@ -80,7 +82,10 @@ class ConfigModel {
         this.scheduleOrderSlotDuration,
         this.digitAfterDecimalPoint,
         this.module,
-        this.moduleConfig});
+        this.moduleConfig,
+        this.parcelPerKmShippingCharge,
+        this.parcelMinimumShippingCharge
+      });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
     businessName = json['business_name'];
@@ -135,6 +140,8 @@ class ConfigModel {
     moduleConfig = json['module_config'] != null
         ? new ModuleConfig.fromJson(json['module_config'])
         : null;
+    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'].toDouble();
+    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -188,6 +195,8 @@ class ConfigModel {
     if (this.moduleConfig != null) {
       data['module_config'] = this.moduleConfig.toJson();
     }
+    data['parcel_per_km_shipping_charge'] = this.parcelPerKmShippingCharge;
+    data['parcel_minimum_shipping_charge'] = this.parcelMinimumShippingCharge;
     return data;
   }
 }
@@ -207,6 +216,7 @@ class BaseUrls {
   String campaignImageUrl;
   String moduleImageUrl;
   String orderAttachmentUrl;
+  String parcelCategoryImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -223,6 +233,7 @@ class BaseUrls {
         this.campaignImageUrl,
         this.moduleImageUrl,
         this.orderAttachmentUrl,
+        this.parcelCategoryImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -240,6 +251,7 @@ class BaseUrls {
     campaignImageUrl = json['campaign_image_url'];
     moduleImageUrl = json['module_image_url'];
     orderAttachmentUrl = json['order_attachment_url'];
+    parcelCategoryImageUrl = json['parcel_category_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -258,6 +270,7 @@ class BaseUrls {
     data['campaign_image_url'] = this.campaignImageUrl;
     data['module_image_url'] = this.moduleImageUrl;
     data['order_attachment_url'] = this.orderAttachmentUrl;
+    data['parcel_category_image_url'] = this.parcelCategoryImageUrl;
     return data;
   }
 }
@@ -330,6 +343,7 @@ class Module {
   bool unit;
   bool orderAttachment;
   bool showRestaurantText;
+  bool isParcel;
 
   Module(
       {this.orderStatus,
@@ -340,6 +354,7 @@ class Module {
         this.unit,
         this.orderAttachment,
         this.showRestaurantText,
+        this.isParcel,
       });
 
   Module.fromJson(Map<String, dynamic> json) {
@@ -353,6 +368,7 @@ class Module {
     unit = json['unit'];
     orderAttachment = json['order_attachment'];
     showRestaurantText = json['show_restaurant_text'];
+    isParcel = json['is_parcel'];
   }
 
   Map<String, dynamic> toJson() {
@@ -368,6 +384,7 @@ class Module {
     data['unit'] = this.unit;
     data['order_attachment'] = this.orderAttachment;
     data['show_restaurant_text'] = this.showRestaurantText;
+    data['is_parcel'] = this.isParcel;
     return data;
   }
 }

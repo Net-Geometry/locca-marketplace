@@ -166,7 +166,7 @@ class StoreController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store);
-        Get.find<OrderController>().getDistanceInMeter(
+        Get.find<OrderController>().getDistanceInKM(
           LatLng(
             double.parse(Get.find<LocationController>().getUserAddress().latitude),
             double.parse(Get.find<LocationController>().getUserAddress().longitude),

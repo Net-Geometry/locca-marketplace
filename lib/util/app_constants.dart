@@ -5,7 +5,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.0;
 
-  static const String BASE_URL = 'https://develop.6amtech.net/6ammart';
+  static const String BASE_URL = 'https://6ammart.6amtech.net';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -71,6 +71,7 @@ class AppConstants {
   static const String SOCIAL_REGISTER_URL = '/api/v1/auth/social-register';
   static const String UPDATE_ZONE_URL = '/api/v1/customer/update-zone';
   static const String MODULES_URI = '/api/v1/module';
+  static const String PARCEL_CATEGORY_URI = '/api/v1/parcel-category';
 
   // Shared Key
   static const String THEME = '6ammart_theme';

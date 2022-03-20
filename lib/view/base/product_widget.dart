@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
-import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -56,10 +56,10 @@ class ProductWidget extends StatelessWidget {
           Get.toNamed(RouteHelper.getStoreRoute(store.id), arguments: StoreScreen(store: store));
         }else {
           ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-            ProductBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
+            ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
             backgroundColor: Colors.transparent, isScrollControlled: true,
           ) : Get.dialog(
-            Dialog(child: ProductBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
+            Dialog(child: ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
           );
         }
       },

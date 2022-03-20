@@ -43,10 +43,7 @@ class ModuleDialog extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return InkWell(
                     onTap: () {
-                      Get.find<SplashController>().setModule(
-                        splashController.moduleList[index].id,
-                        splashController.moduleList[index].moduleType,
-                      );
+                      Get.find<SplashController>().setModule(splashController.moduleList[index]);
                       callback();
                     },
                     child: Container(

@@ -101,7 +101,7 @@ class AuthRepo {
     apiClient.token = token;
     apiClient.updateHeader(
       token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
-      Get.find<SplashController>().moduleID,
+      Get.find<SplashController>().module != null ? Get.find<SplashController>().module.id : null,
     );
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
   }

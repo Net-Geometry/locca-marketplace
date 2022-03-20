@@ -3,6 +3,7 @@ class AddressModel {
   String addressType;
   String contactPersonNumber;
   String address;
+  String additionalAddress;
   String latitude;
   String longitude;
   int zoneId;
@@ -14,6 +15,7 @@ class AddressModel {
       this.addressType,
       this.contactPersonNumber,
       this.address,
+      this.additionalAddress,
       this.latitude,
       this.longitude,
       this.zoneId,
@@ -25,6 +27,7 @@ class AddressModel {
     addressType = json['address_type'];
     contactPersonNumber = json['contact_person_number'];
     address = json['address'];
+    additionalAddress = json['additional_address'];
     latitude = json['latitude'];
     longitude = json['longitude'];
     zoneId = json['zone_id'];
@@ -38,6 +41,7 @@ class AddressModel {
     data['address_type'] = this.addressType;
     data['contact_person_number'] = this.contactPersonNumber;
     data['address'] = this.address;
+    data['additional_address'] = this.additionalAddress;
     data['latitude'] = this.latitude;
     data['longitude'] = this.longitude;
     data['zone_id'] = this.zoneId;

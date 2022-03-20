@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -24,11 +25,12 @@ import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
+import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 
 class HomeScreen extends StatefulWidget {
 
   static Future<void> loadData(bool reload) async {
-    if(Get.find<SplashController>().moduleID != null) {
+    if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel.moduleConfig.module.isParcel) {
       Get.find<BannerController>().getBannerList(reload);
       Get.find<CategoryController>().getCategoryList(reload);
       Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
@@ -43,11 +45,14 @@ class HomeScreen extends StatefulWidget {
       }
     }
     Get.find<SplashController>().getModules();
-    if(Get.find<SplashController>().moduleID == null && Get.find<SplashController>().configModel.module == null) {
+    if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null) {
       Get.find<BannerController>().getFeaturedBanner();
       if(Get.find<AuthController>().isLoggedIn()) {
         Get.find<LocationController>().getAddressList();
       }
+    }
+    if(Get.find<SplashController>().module != null && Get.find<SplashController>().configModel.moduleConfig.module.isParcel) {
+      Get.find<ParcelController>().getParcelCategoryList();
     }
   }
 
@@ -68,15 +73,17 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SplashController>(builder: (splashController) {
-      bool _showMobileModule = !GetPlatform.isWeb && splashController.moduleID == null && splashController.configModel.module == null;
+      bool _showMobileModule = !GetPlatform.isWeb && splashController.module == null && splashController.configModel.module == null;
+      bool _isParcel = splashController.module != null && splashController.configModel.moduleConfig.module.isParcel;
+
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
-        backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.moduleID == null
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
             ? Theme.of(context).backgroundColor : null,
-        body: SafeArea(
+        body: _isParcel ? ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
-              if(Get.find<SplashController>().moduleID != null) {
+              if(Get.find<SplashController>().module != null) {
                 await Get.find<BannerController>().getBannerList(true);
                 await Get.find<CategoryController>().getCategoryList(true);
                 await Get.find<StoreController>().getPopularStoreList(true, 'all', false);
@@ -108,11 +115,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   title: Center(child: Container(
                     width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).backgroundColor,
                     child: Row(children: [
-                      (splashController.moduleID != null && splashController.configModel.module == null) ? InkWell(
-                        onTap: () => Get.find<SplashController>().setModule(null, null),
+                      (splashController.module != null && splashController.configModel.module == null) ? InkWell(
+                        onTap: () => Get.find<SplashController>().setModule(null),
                         child: Image.asset(Images.module_icon, height: 22, width: 22),
                       ) : SizedBox(),
-                      SizedBox(width: (splashController.moduleID != null && splashController.configModel.module
+                      SizedBox(width: (splashController.module != null && splashController.configModel.module
                           == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                       Expanded(child: InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),

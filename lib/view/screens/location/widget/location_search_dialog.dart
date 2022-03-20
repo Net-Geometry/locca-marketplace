@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -9,7 +10,8 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class LocationSearchDialog extends StatelessWidget {
   final GoogleMapController mapController;
-  LocationSearchDialog({@required this.mapController});
+  final bool isPickedUp;
+  LocationSearchDialog({@required this.mapController, this.isPickedUp});
 
   @override
   Widget build(BuildContext context) {
@@ -60,7 +62,11 @@ class LocationSearchDialog extends StatelessWidget {
             );
           },
           onSuggestionSelected: (PredictionModel suggestion) {
-            Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
+            if(isPickedUp == null) {
+              Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
+            }else {
+              Get.find<ParcelController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isPickedUp);
+            }
             Get.back();
           },
         )),

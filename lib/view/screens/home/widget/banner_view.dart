@@ -8,7 +8,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,9 +51,9 @@ class BannerView extends StatelessWidget {
                       Item _product = bannerDataList[index];
                       ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
                         context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                        builder: (con) => ProductBottomSheet(item: _product),
+                        builder: (con) => ItemBottomSheet(item: _product),
                       ) : showDialog(context: context, builder: (con) => Dialog(
-                          child: ProductBottomSheet(item: _product)),
+                          child: ItemBottomSheet(item: _product)),
                       );
                     }else if(bannerDataList[index] is Store) {
                       Store _store = bannerDataList[index];

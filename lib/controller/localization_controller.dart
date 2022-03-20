@@ -40,7 +40,7 @@ class LocalizationController extends GetxController implements GetxService {
     }catch(e) {}
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
-      locale.languageCode, Get.find<SplashController>().moduleID,
+      locale.languageCode, Get.find<SplashController>().module != null ? Get.find<SplashController>().module.id : null,
     );
     saveLanguage(_locale);
     HomeScreen.loadData(true);

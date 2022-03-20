@@ -4,16 +4,15 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
 import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/location/widget/serach_location_widget.dart';
 
 class PickMapScreen extends StatefulWidget {
   final bool fromSignUp;
@@ -21,9 +20,10 @@ class PickMapScreen extends StatefulWidget {
   final bool canRoute;
   final String route;
   final GoogleMapController googleMapController;
+  final Function(AddressModel address) onPicked;
   PickMapScreen({
     @required this.fromSignUp, @required this.fromAddAddress, @required this.canRoute,
-    @required this.route, this.googleMapController,
+    @required this.route, this.googleMapController, this.onPicked,
   });
 
   @override
@@ -93,26 +93,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
 
             Positioned(
               top: Dimensions.PADDING_SIZE_LARGE, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
-              child: InkWell(
-                onTap: () => Get.dialog(LocationSearchDialog(mapController: _mapController)),
-                child: Container(
-                  height: 50,
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                  decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
-                  child: Row(children: [
-                    Icon(Icons.location_on, size: 25, color: Theme.of(context).primaryColor),
-                    SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    Expanded(
-                      child: Text(
-                        locationController.pickAddress,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge), maxLines: 1, overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                    Icon(Icons.search, size: 25, color: Theme.of(context).textTheme.bodyText1.color),
-                  ]),
-                ),
-              ),
+              child: SearchLocationWidget(mapController: _mapController, pickedAddress: locationController.pickAddress, isEnabled: null),
             ),
 
             Positioned(
@@ -133,7 +114,17 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : 'service_not_available_in_this_area'.tr,
                 onPressed: (locationController.buttonDisabled || locationController.loading) ? null : () {
                   if(locationController.pickPosition.latitude != 0 && locationController.pickAddress.isNotEmpty) {
-                    if(widget.fromAddAddress) {
+                    if(widget.onPicked != null) {
+                      AddressModel _address = AddressModel(
+                        latitude: locationController.pickPosition.latitude.toString(),
+                        longitude: locationController.pickPosition.longitude.toString(),
+                        addressType: 'others', address: locationController.pickAddress,
+                        contactPersonName: locationController.getUserAddress().contactPersonName,
+                        contactPersonNumber: locationController.getUserAddress().contactPersonNumber,
+                      );
+                      widget.onPicked(_address);
+                      Get.back();
+                    }else if(widget.fromAddAddress) {
                       if(widget.googleMapController != null) {
                         widget.googleMapController.moveCamera(CameraUpdate.newCameraPosition(CameraPosition(target: LatLng(
                           locationController.pickPosition.latitude, locationController.pickPosition.longitude,

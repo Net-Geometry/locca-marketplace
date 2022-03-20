@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/search/widget/filter_widget.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
@@ -140,10 +140,10 @@ class _SearchScreenState extends State<SearchScreen> {
                       return InkWell(
                         onTap: () {
                           ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                            ProductBottomSheet(item: searchController.suggestedItemList[index]),
+                            ItemBottomSheet(item: searchController.suggestedItemList[index]),
                             backgroundColor: Colors.transparent, isScrollControlled: true,
                           ) : Get.dialog(
-                            Dialog(child: ProductBottomSheet(item: searchController.suggestedItemList[index])),
+                            Dialog(child: ItemBottomSheet(item: searchController.suggestedItemList[index])),
                           );
                         },
                         child: Container(

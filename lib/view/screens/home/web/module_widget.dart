@@ -39,8 +39,8 @@ class ModuleWidget extends StatelessWidget {
                   onTap: () => splashController.switchModule(index, false),
                   child: CircleAvatar(
                     radius: 25,
-                    backgroundColor: Theme.of(context).primaryColor.withAlpha((splashController.moduleID != null
-                        && splashController.moduleList[index].id == splashController.moduleID) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
+                    backgroundColor: Theme.of(context).primaryColor.withAlpha((splashController.module != null
+                        && splashController.moduleList[index].id == splashController.module.id) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                       child: CustomImage(

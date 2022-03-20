@@ -213,7 +213,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
                             onChanged: (int index) {
                               if(storeController.store.selfDeliverySystem == 0) {
-                                orderController.getDistanceInMeter(
+                                orderController.getDistanceInKM(
                                   LatLng(
                                     double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
                                     double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
@@ -353,13 +353,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           icon: Images.cash_on_delivery,
                           title: 'cash_on_delivery'.tr,
                           subtitle: 'pay_your_payment_after_getting_item'.tr,
-                          index: 0,
+                          isSelected: orderController.paymentMethodIndex == 0,
+                          onTap: () => orderController.setPaymentMethod(0),
                         ) : SizedBox(),
                         _isDigitalPaymentActive ? PaymentButton(
                           icon: Images.digital_payment,
                           title: 'digital_payment'.tr,
                           subtitle: 'faster_and_safe_way'.tr,
-                          index: _isCashOnDeliveryActive ? 1 : 0,
+                          isSelected: _isCashOnDeliveryActive ? orderController.paymentMethodIndex == 1 : orderController.paymentMethodIndex == 0,
+                          onTap: () => orderController.setPaymentMethod(_isCashOnDeliveryActive ? 1 : 0),
                         ) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -467,7 +469,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           }
                         }
                       }
-                      print('--------$_todayClosed/$_tomorrowClosed/${orderController.timeSlots.length}');
                       if(!_isCashOnDeliveryActive && !_isDigitalPaymentActive) {
                         showCustomSnackBar('no_payment_method_is_enabled'.tr);
                       }else if(_orderAmount < storeController.store.minimumOrder) {
@@ -519,7 +520,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
                               '${Get.find<UserController>().userInfoModel.lName}',
                           contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
-                          discountAmount: _discount, taxAmount: _tax,
+                          discountAmount: _discount, taxAmount: _tax, receiverDetails: null, parcelCategoryId: null, chargePayer: null,
                         ), _callback);
                       }
                     }) : Center(child: CircularProgressIndicator()),

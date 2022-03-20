@@ -23,19 +23,19 @@ import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ProductBottomSheet extends StatefulWidget {
+class ItemBottomSheet extends StatefulWidget {
   final Item item;
   final bool isCampaign;
   final CartModel cart;
   final int cartIndex;
   final bool inStorePage;
-  ProductBottomSheet({@required this.item, this.isCampaign = false, this.cart, this.cartIndex, this.inStorePage = false});
+  ItemBottomSheet({@required this.item, this.isCampaign = false, this.cart, this.cartIndex, this.inStorePage = false});
 
   @override
-  State<ProductBottomSheet> createState() => _ProductBottomSheetState();
+  State<ItemBottomSheet> createState() => _ItemBottomSheetState();
 }
 
-class _ProductBottomSheetState extends State<ProductBottomSheet> {
+class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
   @override
   void initState() {

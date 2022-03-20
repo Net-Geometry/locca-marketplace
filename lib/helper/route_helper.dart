@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/html_type.dart';
@@ -39,6 +40,9 @@ import 'package:sixam_mart/view/screens/notification/notification_screen.dart';
 import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
+import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
+import 'package:sixam_mart/view/screens/parcel/parcel_location_screen.dart';
+import 'package:sixam_mart/view/screens/parcel/parcel_request_screen.dart';
 import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
 import 'package:sixam_mart/view/screens/store/all_store_screen.dart';
@@ -94,6 +98,9 @@ class RouteHelper {
   static const String storeReview = '/store-review';
   static const String allStores = '/stores';
   static String itemImages = '/item-images';
+  static String parcelCategory = '/parcel-category';
+  static String parcelLocation = '/parcel-location';
+  static String parcelRequest = '/parcel-request';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -163,6 +170,17 @@ class RouteHelper {
     String _data = base64Url.encode(utf8.encode(jsonEncode(item.toJson())));
     return '$itemImages?item=$_data';
   }
+  static String getParcelCategoryRoute() => '$parcelCategory';
+  static String getParcelLocationRoute(ParcelCategoryModel category) {
+    String _data = base64Url.encode(utf8.encode(jsonEncode(category.toJson())));
+    return '$parcelLocation?data=$_data';
+  }
+  static String getParcelRequestRoute(ParcelCategoryModel category, AddressModel pickupAddress, AddressModel destinationAddress) {
+    String _category = base64Url.encode(utf8.encode(jsonEncode(category.toJson())));
+    String _pickedUpAddress = base64Url.encode(utf8.encode(jsonEncode(pickupAddress.toJson())));
+    String _destinationAddress = base64Url.encode(utf8.encode(jsonEncode(destinationAddress.toJson())));
+    return '$parcelRequest?category=$_category&picked=$_pickedUpAddress&destination=$_destinationAddress';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -187,8 +205,8 @@ class RouteHelper {
     GetPage(name: pickMap, page: () {
       PickMapScreen _pickMapScreen = Get.arguments;
       bool _fromAddress = Get.parameters['page'] == 'add-address';
-      return (_fromAddress && _pickMapScreen == null) ? NotFound() : _pickMapScreen != null ? _pickMapScreen
-          : PickMapScreen(
+      return ((Get.parameters['page'] == 'parcel' && _pickMapScreen == null) || (_fromAddress && _pickMapScreen == null))
+          ? NotFound() : _pickMapScreen != null ? _pickMapScreen : PickMapScreen(
         fromSignUp: Get.parameters['page'] == signUp, fromAddAddress: _fromAddress, route: Get.parameters['page'],
         canRoute: Get.parameters['route'] == 'true',
       );
@@ -269,6 +287,15 @@ class RouteHelper {
     GetPage(name: allStores, page: () => getRoute(AllStoreScreen(isPopular: Get.parameters['page'] == 'popular'))),
     GetPage(name: itemImages, page: () => getRoute(ImageViewerScreen(
       item: Item.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['item'].replaceAll(' ', '+'))))),
+    ))),
+    GetPage(name: parcelCategory, page: () => getRoute(ParcelCategoryScreen())),
+    GetPage(name: parcelLocation, page: () => getRoute(ParcelLocationScreen(
+      category: ParcelCategoryModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['data'].replaceAll(' ', '+'))))),
+    ))),
+    GetPage(name: parcelRequest, page: () => getRoute(ParcelRequestScreen(
+      parcelCategory: ParcelCategoryModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['category'].replaceAll(' ', '+'))))),
+      pickedUpAddress: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['picked'].replaceAll(' ', '+'))))),
+      destinationAddress: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['destination'].replaceAll(' ', '+'))))),
     ))),
   ];
 

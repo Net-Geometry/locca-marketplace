@@ -192,7 +192,7 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<void> placeOrder(PlaceOrderBody placeOrderBody, Function callback) async {
+  Future<void> placeOrder(PlaceOrderBody placeOrderBody, Function(bool isSuccess, String message, String orderID) callback) async {
     _isLoading = true;
     update();
     print(placeOrderBody.toJson());
@@ -359,7 +359,7 @@ class OrderController extends GetxController implements GetxService {
     return _isSuccess;
   }
 
-  Future<double> getDistanceInMeter(LatLng originLatLng, LatLng destinationLatLng) async {
+  Future<double> getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng) async {
     _distance = -1;
     Response response = await orderRepo.getDistanceInMeter(originLatLng, destinationLatLng);
     try {

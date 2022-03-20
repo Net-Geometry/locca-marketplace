@@ -17,7 +17,7 @@ class SplashController extends GetxController implements GetxService {
   ConfigModel _configModel;
   bool _firstTimeConnectionCheck = true;
   bool _hasConnection = true;
-  int _moduleID;
+  ModuleModel _module;
   List<ModuleModel> _moduleList;
   Map<String, dynamic> _data = Map();
 
@@ -25,7 +25,7 @@ class SplashController extends GetxController implements GetxService {
   DateTime get currentTime => DateTime.now();
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
   bool get hasConnection => _hasConnection;
-  int get moduleID => _moduleID;
+  ModuleModel get module => _module;
   List<ModuleModel> get moduleList => _moduleList;
 
   Future<bool> getConfigData() async {
@@ -36,7 +36,7 @@ class SplashController extends GetxController implements GetxService {
       _data = response.body;
       _configModel = ConfigModel.fromJson(response.body);
       if(_configModel.module != null) {
-        setModule(_configModel.module.id, _configModel.module.moduleType);
+        setModule(_configModel.module);
       }
       _isSuccess = true;
     }else {
@@ -52,9 +52,9 @@ class SplashController extends GetxController implements GetxService {
 
   Future<void> initSharedData() async {
     if(!GetPlatform.isWeb) {
-      await splashRepo.setModuleID(null);
+      await splashRepo.setModule(null);
     }
-    _moduleID = await splashRepo.initSharedData();
+    _module = await splashRepo.initSharedData();
   }
 
   bool showIntro() {
@@ -69,11 +69,11 @@ class SplashController extends GetxController implements GetxService {
     _firstTimeConnectionCheck = isChecked;
   }
 
-  Future<void> setModule(int moduleID, String moduleType) async {
-    _moduleID = moduleID;
-    splashRepo.setModuleID(moduleID);
-    if(moduleType != null && moduleType.isNotEmpty) {
-      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][moduleType]);
+  Future<void> setModule(ModuleModel module) async {
+    _module = module;
+    splashRepo.setModule(module);
+    if(module != null) {
+      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
     }
     update();
   }
@@ -90,10 +90,10 @@ class SplashController extends GetxController implements GetxService {
   }
 
   void switchModule(int index, bool fromPhone) async {
-    if(_moduleID == null || _moduleID != _moduleList[index].id) {
+    if(_module == null || _module.id != _moduleList[index].id) {
       bool _clearData = (Get.find<CartController>().cartList.length > 0
           && Get.find<CartController>().cartList[0].item.moduleId != _moduleList[index].id);
-      bool _switch = _moduleID != null && _moduleID != _moduleList[index].id;
+      bool _switch = _module != null && _module.id != _moduleList[index].id;
       if(_clearData || (_switch && !fromPhone)) {
         Get.dialog(ConfirmationDialog(
           icon: Images.warning, title: _clearData ? 'are_you_sure_to_reset'.tr : null,
@@ -101,18 +101,12 @@ class SplashController extends GetxController implements GetxService {
           onYesPressed: () async {
             Get.back();
             Get.find<CartController>().clearCartList();
-            await Get.find<SplashController>().setModule(
-              _moduleList[index].id,
-              _moduleList[index].moduleType,
-            );
+            await Get.find<SplashController>().setModule(_moduleList[index]);
             HomeScreen.loadData(true);
           },
         ));
       }else {
-        await Get.find<SplashController>().setModule(
-          _moduleList[index].id,
-          _moduleList[index].moduleType,
-        );
+        await Get.find<SplashController>().setModule(_moduleList[index]);
         HomeScreen.loadData(true);
       }
     }

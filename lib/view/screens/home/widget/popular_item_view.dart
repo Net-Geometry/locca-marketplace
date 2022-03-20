@@ -11,7 +11,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
-import 'package:sixam_mart/view/base/product_bottom_sheet.dart';
+import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:flutter/material.dart';
@@ -66,10 +66,10 @@ class PopularItemView extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                      ProductBottomSheet(item: _itemList[index], isCampaign: false),
+                      ItemBottomSheet(item: _itemList[index], isCampaign: false),
                       backgroundColor: Colors.transparent, isScrollControlled: true,
                     ) : Get.dialog(
-                      Dialog(child: ProductBottomSheet(item: _itemList[index])),
+                      Dialog(child: ItemBottomSheet(item: _itemList[index])),
                     );
                   },
                   child: Container(

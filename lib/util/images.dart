@@ -50,4 +50,5 @@ class Images {
   static const String delivery_man_join = 'assets/image/delivery_man_join.png';
   static const String module_icon = 'assets/image/module_icon.png';
   static const String no_data_found = 'assets/image/no_data_found.png';
+  static const String parcel = 'assets/image/parcel.png';
 }

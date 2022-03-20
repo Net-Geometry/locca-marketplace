@@ -8,17 +8,17 @@ class PaymentButton extends StatelessWidget {
   final String icon;
   final String title;
   final String subtitle;
-  final int index;
-  PaymentButton({@required this.index, @required this.icon, @required this.title, @required this.subtitle});
+  final bool isSelected;
+  final Function onTap;
+  PaymentButton({@required this.isSelected, @required this.icon, @required this.title, @required this.subtitle, @required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(builder: (orderController) {
-      bool _selected = orderController.paymentMethodIndex == index;
       return Padding(
         padding: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
         child: InkWell(
-          onTap: () => orderController.setPaymentMethod(index),
+          onTap: onTap,
           child: Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
@@ -28,7 +28,7 @@ class PaymentButton extends StatelessWidget {
             child: ListTile(
               leading: Image.asset(
                 icon, width: 40, height: 40,
-                color: _selected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
               ),
               title: Text(
                 title,
@@ -39,7 +39,7 @@ class PaymentButton extends StatelessWidget {
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                 maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
-              trailing: _selected ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor) : null,
+              trailing: isSelected ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor) : null,
             ),
           ),
         ),
