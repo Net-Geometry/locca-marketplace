@@ -71,8 +71,8 @@ class WebPopularStoreView extends StatelessWidget {
             return InkWell(
               onTap: () {
                 Get.toNamed(
-                  RouteHelper.getStoreRoute(_storeList[index].id),
-                  arguments: StoreScreen(store: _storeList[index]),
+                  RouteHelper.getStoreRoute(_storeList[index].id, 'store'),
+                  arguments: StoreScreen(store: _storeList[index], fromModule: false),
                 );
               },
               child: Container(

@@ -87,7 +87,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
         double price = widget.item.price;
         Variation _variation;
-        int _stock = widget.item.totalStock;
+        int _stock = widget.item.stock;
         for (Variation variation in widget.item.variations) {
           if (variation.type == variationType) {
             price = variation.price;
@@ -172,7 +172,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                           if(widget.inStorePage) {
                             Get.back();
                           }else {
-                            Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId));
+                            Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId, 'item'));
                           }
                         },
                         child: Padding(
@@ -450,7 +450,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                       if(widget.inStorePage) {
                         Get.back();
                       }else {
-                        Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId));
+                        Get.offNamed(RouteHelper.getStoreRoute(widget.item.storeId, 'item'));
                       }
                     },
                     child: Image.asset(Images.house, color: Theme.of(context).primaryColor, height: 30, width: 30),

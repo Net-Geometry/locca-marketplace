@@ -5,7 +5,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/item_shimmer.dart';
-import 'package:sixam_mart/view/base/product_widget.dart';
+import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -21,10 +21,11 @@ class ItemsView extends StatelessWidget {
   final bool isCampaign;
   final bool inStorePage;
   final String type;
+  final bool isFeatured;
   final Function(String type) onVegFilterTap;
   ItemsView({@required this.stores, @required this.items, @required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap});
+    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +60,7 @@ class ItemsView extends StatelessWidget {
         itemCount: _length,
         padding: padding,
         itemBuilder: (context, index) {
-          return ProductWidget(
+          return ItemWidget(
             isStore: isStore, item: isStore ? null : items[index],
             store: isStore ? stores[index] : null, index: index, length: _length, isCampaign: isCampaign,
             inStore: inStorePage,

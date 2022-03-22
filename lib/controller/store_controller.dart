@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
 class StoreController extends GetxController implements GetxService {
   final StoreRepo storeRepo;
@@ -139,7 +140,7 @@ class StoreController extends GetxController implements GetxService {
     Response response = await storeRepo.getFeaturedStoreList();
     if (response.statusCode == 200) {
       _featuredStoreList = [];
-      response.body.forEach((store) => _featuredStoreList.add(Store.fromJson(store)));
+      response.body['stores'].forEach((store) => _featuredStoreList.add(Store.fromJson(store)));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -162,13 +163,13 @@ class StoreController extends GetxController implements GetxService {
     if(_store == null || _store.id != storeID || Get.find<OrderController>().distance == null) {
       Get.find<CouponController>().removeCouponData(false);
       Get.find<OrderController>().clearPrevData();
-      Get.find<StoreController>().getStoreDetails(Store(id: storeID));
+      Get.find<StoreController>().getStoreDetails(Store(id: storeID), false);
     }else {
       Get.find<OrderController>().initializeTimeSlot(_store);
     }
   }
 
-  Future<Store> getStoreDetails(Store store) async {
+  Future<Store> getStoreDetails(Store store, bool fromModule) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
@@ -186,6 +187,9 @@ class StoreController extends GetxController implements GetxService {
           ),
           LatLng(double.parse(_store.latitude), double.parse(_store.longitude)),
         );
+        if(fromModule) {
+          HomeScreen.loadData(true);
+        }
       } else {
         ApiChecker.checkApi(response);
       }

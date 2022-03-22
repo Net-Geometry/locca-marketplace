@@ -58,6 +58,7 @@ class Store {
   List<int> categoryIds;
   int veg;
   int nonVeg;
+  int moduleId;
   int orderPlaceToScheduleInterval;
   Discount discount;
   List<Schedules> schedules;
@@ -90,6 +91,7 @@ class Store {
         this.categoryIds,
         this.veg,
         this.nonVeg,
+        this.moduleId,
         this.orderPlaceToScheduleInterval,
         this.discount,
         this.schedules,
@@ -122,6 +124,7 @@ class Store {
     deliveryTime = json['delivery_time'];
     veg = json['veg'];
     nonVeg = json['non_veg'];
+    moduleId = json['module_id'];
     orderPlaceToScheduleInterval = json['order_place_to_schedule_interval'];
     categoryIds = json['category_ids'] != null ? json['category_ids'].cast<int>() : [];
     discount = json['discount'] != null ? new Discount.fromJson(json['discount']) : null;
@@ -160,6 +163,7 @@ class Store {
     data['active'] = this.active;
     data['veg'] = this.veg;
     data['non_veg'] = this.nonVeg;
+    data['module_id'] = this.moduleId;
     data['order_place_to_schedule_interval'] = this.orderPlaceToScheduleInterval;
     data['delivery_time'] = this.deliveryTime;
     data['category_ids'] = this.categoryIds;

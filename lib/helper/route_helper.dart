@@ -124,7 +124,7 @@ class RouteHelper {
   }
   static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute() => '$search';
-  static String getStoreRoute(int id) => '$store?id=$id';
+  static String getStoreRoute(int id, String page) => '$store?id=$id&page=$page';
   static String getOrderDetailsRoute(int orderID) {
     return '$orderDetails?id=$orderID';
   }
@@ -231,7 +231,10 @@ class RouteHelper {
     )),
     GetPage(name: search, page: () => getRoute(SearchScreen())),
     GetPage(name: store, page: () {
-      return getRoute(Get.arguments != null ? Get.arguments : StoreScreen(store: Store(id: int.parse(Get.parameters['id']))));
+      return getRoute(Get.arguments != null ? Get.arguments : StoreScreen(
+        store: Store(id: int.parse(Get.parameters['id'])),
+        fromModule: Get.parameters['page'] == 'module',
+      ));
     }),
     GetPage(name: orderDetails, page: () {
       return getRoute(Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null));

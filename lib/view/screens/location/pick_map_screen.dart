@@ -70,13 +70,14 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : _initialPosition,
                 zoom: 17,
               ),
-              scrollGesturesEnabled: false,
+              myLocationButtonEnabled: false,
               onMapCreated: (GoogleMapController mapController) {
                 _mapController = mapController;
                 if(!widget.fromAddAddress) {
                   Get.find<LocationController>().getCurrentLocation(false, mapController: mapController);
                 }
               },
+              scrollGesturesEnabled: !Get.isDialogOpen,
               zoomControlsEnabled: false,
               onCameraMove: (CameraPosition cameraPosition) {
                 _cameraPosition = cameraPosition;

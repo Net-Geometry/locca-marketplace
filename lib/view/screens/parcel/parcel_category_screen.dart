@@ -48,7 +48,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
               parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.15 : 0.20)),
+                  childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.17 : 0.20)),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
                 itemCount: parcelController.parcelCategoryList.length,
@@ -67,14 +67,13 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 
                         Container(
                           height: 50, width: 50, alignment: Alignment.center,
-                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                           decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.2), shape: BoxShape.circle),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
                                   '/${parcelController.parcelCategoryList[index].image}',
-                              height: 40, width: 40,
+                              height: 25, width: 25,
                             ),
                           ),
                         ),
@@ -82,9 +81,10 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                           Text(parcelController.parcelCategoryList[index].name, style: robotoMedium),
+                          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                           Text(
-                            parcelController.parcelCategoryList[index].description, maxLines: 1, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                            parcelController.parcelCategoryList[index].description, maxLines: 2, overflow: TextOverflow.ellipsis,
+                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                           ),
                         ])),
                         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),

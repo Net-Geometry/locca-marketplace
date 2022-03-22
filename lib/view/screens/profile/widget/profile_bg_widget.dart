@@ -16,6 +16,11 @@ class ProfileBgWidget extends StatelessWidget {
 
       Stack(clipBehavior: Clip.none, children: [
 
+        Container(
+          width: Dimensions.WEB_MAX_WIDTH, height: 260,
+          color: Theme.of(context).primaryColor,
+        ),
+
         SizedBox(
           width: context.width, height: 260,
           child: Center(child: Image.asset(Images.profile_bg, height: 260, width: Dimensions.WEB_MAX_WIDTH, fit: BoxFit.fill)),

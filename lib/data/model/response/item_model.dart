@@ -67,7 +67,7 @@ class Item {
   int veg;
   int moduleId;
   String unitType;
-  int totalStock;
+  int stock;
 
   Item(
       {this.id,
@@ -95,7 +95,7 @@ class Item {
         this.veg,
         this.moduleId,
         this.unitType,
-        this.totalStock,
+        this.stock,
       });
 
   Item.fromJson(Map<String, dynamic> json) {
@@ -143,7 +143,7 @@ class Item {
     ratingCount = json['rating_count'];
     moduleId = json['module_id'];
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
-    totalStock = json['total_stock'];
+    stock = json['stock'];
     unitType = json['unit_type'];
   }
 
@@ -182,7 +182,7 @@ class Item {
     data['rating_count'] = this.ratingCount;
     data['veg'] = this.veg;
     data['module_id'] = this.moduleId;
-    data['total_stock'] = this.totalStock;
+    data['stock'] = this.stock;
     data['unit_type'] = this.unitType;
     return data;
   }

@@ -27,6 +27,8 @@ class WebHomeScreen extends StatelessWidget {
     return GetBuilder<SplashController>(builder: (splashController) {
       return Stack(clipBehavior: Clip.none, children: [
 
+        SizedBox(height: context.height),
+
         SingleChildScrollView(
           controller: scrollController,
           physics: AlwaysScrollableScrollPhysics(),

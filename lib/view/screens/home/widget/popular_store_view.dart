@@ -3,6 +3,7 @@ import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -55,9 +56,17 @@ class PopularStoreView extends StatelessWidget {
                 padding: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
                 child: InkWell(
                   onTap: () {
+                    if(isFeatured && Get.find<SplashController>().moduleList != null) {
+                      for(ModuleModel module in Get.find<SplashController>().moduleList) {
+                        if(module.id == _storeList[index].moduleId) {
+                          Get.find<SplashController>().setModule(module);
+                          break;
+                        }
+                      }
+                    }
                     Get.toNamed(
-                      RouteHelper.getStoreRoute(_storeList[index].id),
-                      arguments: StoreScreen(store: _storeList[index]),
+                      RouteHelper.getStoreRoute(_storeList[index].id, isFeatured ? 'module' : 'store'),
+                      arguments: StoreScreen(store: _storeList[index], fromModule: isFeatured),
                     );
                   },
                   child: Container(

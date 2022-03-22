@@ -25,7 +25,7 @@ class BannerView extends StatelessWidget {
 
     return Container(
       width: MediaQuery.of(context).size.width,
-      height: GetPlatform.isDesktop ? 500 : MediaQuery.of(context).size.width * 0.4,
+      height: GetPlatform.isDesktop ? 500 : MediaQuery.of(context).size.width * 0.45,
       padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_DEFAULT),
       child: bannerList != null ? Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -58,8 +58,8 @@ class BannerView extends StatelessWidget {
                     }else if(bannerDataList[index] is Store) {
                       Store _store = bannerDataList[index];
                       Get.toNamed(
-                        RouteHelper.getStoreRoute(_store.id),
-                        arguments: StoreScreen(store: _store),
+                        RouteHelper.getStoreRoute(_store.id, 'banner'),
+                        arguments: StoreScreen(store: _store, fromModule: false),
                       );
                     }else if(bannerDataList[index] is BasicCampaignModel) {
                       BasicCampaignModel _campaign = bannerDataList[index];

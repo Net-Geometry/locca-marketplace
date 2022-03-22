@@ -91,13 +91,20 @@ class OrderView extends StatelessWidget {
                             Row(children: [
 
                               Stack(children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                  child: CustomImage(
-                                    image: _isParcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
-                                        '/${orderList[index].parcelCategory.image}' : '${Get.find<SplashController>().configModel.baseUrls
-                                        .storeImageUrl}/${orderList[index].store.logo}',
-                                    height: 60, width: 60, fit: BoxFit.cover,
+                                Container(
+                                  height: 60, width: 60,
+                                  decoration: _isParcel ? BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    color: Theme.of(context).primaryColor.withOpacity(0.2),
+                                  ) : null,
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    child: CustomImage(
+                                      image: _isParcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
+                                          '/${orderList[index].parcelCategory.image}' : '${Get.find<SplashController>().configModel.baseUrls
+                                          .storeImageUrl}/${orderList[index].store.logo}',
+                                      height: _isParcel ? 45 : 60, width: _isParcel ? 45 : 60, fit: _isParcel ? null : BoxFit.cover,
+                                    ),
                                   ),
                                 ),
                                 _isParcel ? Positioned(left: 0, top: 10, child: Container(

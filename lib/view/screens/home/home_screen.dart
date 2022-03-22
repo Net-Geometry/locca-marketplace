@@ -98,8 +98,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   await Get.find<NotificationController>().getNotificationList(true);
                 }
               }else {
-                await Get.find<SplashController>().getModules();
                 await Get.find<BannerController>().getFeaturedBanner();
+                await Get.find<SplashController>().getModules();
+                if(Get.find<AuthController>().isLoggedIn()) {
+                  await Get.find<LocationController>().getAddressList();
+                }
+                await Get.find<StoreController>().getFeaturedStoreList();
               }
             },
             child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(

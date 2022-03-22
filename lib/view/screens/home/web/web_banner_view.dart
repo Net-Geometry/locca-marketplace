@@ -117,8 +117,8 @@ class WebBannerView extends StatelessWidget {
     }else if(bannerController.bannerDataList[index] is Store) {
       Store _store = bannerController.bannerDataList[index];
       Get.toNamed(
-        RouteHelper.getStoreRoute(_store.id),
-        arguments: StoreScreen(store: _store),
+        RouteHelper.getStoreRoute(_store.id, 'banner'),
+        arguments: StoreScreen(store: _store, fromModule: false),
       );
     }else if(bannerController.bannerDataList[index] is BasicCampaignModel) {
       BasicCampaignModel _campaign = bannerController.bannerDataList[index];

@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
@@ -31,13 +32,16 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
   Widget build(BuildContext context) {
     return Container(
       width: 550,
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
       decoration: BoxDecoration(
         color: Theme.of(context).backgroundColor,
         borderRadius: ResponsiveHelper.isDesktop(context) ? BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
             : BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+        Center(child: Text('receiver_details'.tr, style: robotoMedium)),
+        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         Container(
           decoration: BoxDecoration(
@@ -54,7 +58,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
             capitalization: TextCapitalization.words,
           ),
         ),
-        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         MyTextField(
           hintText: 'receiver_phone_number'.tr,

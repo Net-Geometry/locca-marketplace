@@ -20,7 +20,7 @@ import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ProductWidget extends StatelessWidget {
+class ItemWidget extends StatelessWidget {
   final Item item;
   final Store store;
   final bool isStore;
@@ -28,8 +28,9 @@ class ProductWidget extends StatelessWidget {
   final int length;
   final bool inStore;
   final bool isCampaign;
-  ProductWidget({@required this.item, @required this.isStore, @required this.store, @required this.index,
-   @required this.length, this.inStore = false, this.isCampaign = false});
+  final bool isFeatured;
+  ItemWidget({@required this.item, @required this.isStore, @required this.store, @required this.index,
+   @required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false});
 
   @override
   Widget build(BuildContext context) {
@@ -53,7 +54,10 @@ class ProductWidget extends StatelessWidget {
     return InkWell(
       onTap: () {
         if(isStore) {
-          Get.toNamed(RouteHelper.getStoreRoute(store.id), arguments: StoreScreen(store: store));
+          Get.toNamed(
+            RouteHelper.getStoreRoute(store.id, isFeatured ? 'module' : 'item'),
+            arguments: StoreScreen(store: store, fromModule: isFeatured),
+          );
         }else {
           ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
             ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),

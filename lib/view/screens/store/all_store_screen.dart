@@ -55,7 +55,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
           width: Dimensions.WEB_MAX_WIDTH,
           child: GetBuilder<StoreController>(builder: (storeController) {
             return ItemsView(
-              isStore: true, items: null,
+              isStore: true, items: null, isFeatured: widget.isFeatured,
               noDataText: widget.isFeatured ? 'no_store_available'.tr : Get.find<SplashController>().configModel.moduleConfig
                   .module.showRestaurantText ? 'no_restaurant_available'.tr : 'no_store_available'.tr,
               stores: widget.isFeatured ? storeController.featuredStoreList : widget.isPopular ? storeController.popularStoreList

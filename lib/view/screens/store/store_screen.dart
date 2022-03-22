@@ -21,7 +21,8 @@ import 'package:get/get.dart';
 
 class StoreScreen extends StatefulWidget {
   final Store store;
-  StoreScreen({@required this.store});
+  final bool fromModule;
+  StoreScreen({@required this.store, @required this.fromModule});
 
   @override
   State<StoreScreen> createState() => _StoreScreenState();
@@ -35,7 +36,7 @@ class _StoreScreenState extends State<StoreScreen> {
   void initState() {
     super.initState();
 
-    Get.find<StoreController>().getStoreDetails(Store(id: widget.store.id));
+    Get.find<StoreController>().getStoreDetails(Store(id: widget.store.id), widget.fromModule);
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
