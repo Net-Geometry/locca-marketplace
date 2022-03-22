@@ -128,7 +128,9 @@ class PlaceOrderBody {
     if (this._cart != null) {
       data['cart'] = jsonEncode(this._cart.map((v) => v.toJson()).toList());
     }
-    data['coupon_discount_amount'] = this._couponDiscountAmount.toString();
+    if(this._couponDiscountAmount != null) {
+      data['coupon_discount_amount'] = this._couponDiscountAmount.toString();
+    }
     data['order_amount'] = this._orderAmount.toString();
     data['order_type'] = this._orderType;
     data['payment_method'] = this._paymentMethod;
@@ -138,7 +140,9 @@ class PlaceOrderBody {
     if(this._couponCode != null) {
       data['coupon_code'] = this._couponCode;
     }
-    data['store_id'] = this._storeId.toString();
+    if(this._storeId != null) {
+      data['store_id'] = this._storeId.toString();
+    }
     data['distance'] = this._distance.toString();
     if(this._scheduleAt != null) {
       data['schedule_at'] = this._scheduleAt;

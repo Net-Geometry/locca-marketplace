@@ -59,6 +59,8 @@ class WebPopularItemView extends StatelessWidget {
               _itemList[index].availableTimeStarts,
               _itemList[index].availableTimeEnds,
             );
+            double _discount = _itemList[index].storeDiscount == 0 ? _itemList[index].discount : _itemList[index].storeDiscount;
+            String _discountType = _itemList[index].storeDiscount == 0 ? _itemList[index].discountType : 'percent';
 
             if(index == 5) {
               return InkWell(
@@ -113,8 +115,8 @@ class WebPopularItemView extends StatelessWidget {
                       ),
                     ),
                     DiscountTag(
-                      discount: _itemList[index].discount,
-                      discountType: _itemList[index].discountType,
+                      discount: _discount,
+                      discountType: _discountType,
                     ),
                     _isAvailable ? SizedBox() : NotAvailableWidget(),
                   ]),

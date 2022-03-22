@@ -3,16 +3,19 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
+import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
 
 class ModuleView extends StatelessWidget {
   final SplashController splashController;
@@ -62,7 +65,7 @@ class ModuleView extends StatelessWidget {
 
                 Center(child: Text(
                   splashController.moduleList[index].moduleName,
-                  textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis,
+                  textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                 )),
 
@@ -77,7 +80,7 @@ class ModuleView extends StatelessWidget {
 
       Padding(
         padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-        child: Text('deliver_to'.tr, style: robotoMedium),
+        child: TitleWidget(title: 'deliver_to'.tr),
       ),
       SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
       GetBuilder<LocationController>(builder: (locationController) {
@@ -127,6 +130,14 @@ class ModuleView extends StatelessWidget {
             },
           ),
         ) : AddressShimmer(isEnabled: Get.find<AuthController>().isLoggedIn() && locationController.addressList == null);
+      }),
+
+      GetBuilder<StoreController>(builder: (storeController) {
+        return storeController.featuredStoreList == null ? PopularStoreView(
+          storeController: storeController, isPopular: false, isFeatured: true,
+        ) : storeController.featuredStoreList.length == 0 ? SizedBox() : PopularStoreView(
+          storeController: storeController, isPopular: false, isFeatured: true,
+        );
       }),
 
     ]);

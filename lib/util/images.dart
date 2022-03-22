@@ -51,4 +51,6 @@ class Images {
   static const String module_icon = 'assets/image/module_icon.png';
   static const String no_data_found = 'assets/image/no_data_found.png';
   static const String parcel = 'assets/image/parcel.png';
+  static const String distance = 'assets/image/distance.png';
+  static const String delivery = 'assets/image/delivery.png';
 }

@@ -19,6 +19,10 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.LATEST_STORE_URI}?type=$type');
   }
 
+  Future<Response> getFeaturedStoreList() async {
+    return await apiClient.getData('${AppConstants.STORE_URI}/all?featured=1&offset=1&limit=50');
+  }
+
   Future<Response> getStoreDetails(String storeID) async {
     return await apiClient.getData('${AppConstants.STORE_DETAILS_URI}$storeID');
   }

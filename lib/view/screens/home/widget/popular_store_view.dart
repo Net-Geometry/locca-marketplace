@@ -22,11 +22,13 @@ import 'package:get/get.dart';
 class PopularStoreView extends StatelessWidget {
   final StoreController storeController;
   final bool isPopular;
-  PopularStoreView({@required this.storeController, @required this.isPopular});
+  final bool isFeatured;
+  PopularStoreView({@required this.storeController, @required this.isPopular, @required this.isFeatured});
 
   @override
   Widget build(BuildContext context) {
-    List<Store> _storeList = isPopular ? storeController.popularStoreList : storeController.latestStoreList;
+    List<Store> _storeList = isFeatured ? storeController.featuredStoreList : isPopular ? storeController.popularStoreList
+        : storeController.latestStoreList;
     ScrollController _scrollController = ScrollController();
 
     return Column(
@@ -34,9 +36,9 @@ class PopularStoreView extends StatelessWidget {
         Padding(
           padding: EdgeInsets.fromLTRB(10, isPopular ? 2 : 15, 10, 10),
           child: TitleWidget(
-            title: isPopular ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+            title: isFeatured ? 'featured_stores'.tr : isPopular ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                 ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}',
-            onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
+            onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isFeatured ? 'featured' : isPopular ? 'popular' : 'latest')),
           ),
         ),
 

@@ -30,12 +30,12 @@ class SearchLocationWidget extends StatelessWidget {
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           border: isEnabled != null ? Border.all(
-            color: isEnabled ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 1,
+            color: isEnabled ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: isEnabled ? 2 : 1,
           ) : null,
         ),
         child: Row(children: [
           Icon(
-            (isPickedUp != null && isPickedUp) ? Icons.my_location : Icons.location_on, size: 25,
+            Icons.location_on, size: 25,
             color: (isEnabled == null || isEnabled) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
           ),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),

@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
   @override
@@ -20,79 +21,88 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'parcel'.tr),
+      appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(
+        title: 'parcel'.tr, leadingIcon: Images.module_icon,
+        onBackPressed: () => Get.find<SplashController>().setModule(null),
+      ),
       body: GetBuilder<ParcelController>(builder: (parcelController) {
-        return SingleChildScrollView(
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        return Stack(clipBehavior: Clip.none, children: [
 
-            Center(child: Image.asset(Images.parcel, height: 200)),
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          SingleChildScrollView(
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Center(child: Text('instant_same_day_delivery'.tr, style: robotoMedium)),
-            Center(child: Text(
-              'send_things_to_your_destination_instantly_and_safely'.tr,
-              style: robotoRegular, textAlign: TextAlign.center,
-            )),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              Center(child: Image.asset(Images.parcel, height: 200)),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-            Text('what_are_you_sending'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              Center(child: Text('instant_same_day_delivery'.tr, style: robotoMedium)),
+              Center(child: Text(
+                'send_things_to_your_destination_instantly_and_safely'.tr,
+                style: robotoRegular, textAlign: TextAlign.center,
+              )),
+              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-            parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                childAspectRatio: (1/0.15),
-                crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-              ),
-              itemCount: parcelController.parcelCategoryList.length,
-              shrinkWrap: true,
-              physics: NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList[index])),
-                  child: Container(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                    ),
-                    child: Row(children: [
+              Text('what_are_you_sending'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                      Container(
-                        height: 50, width: 50, alignment: Alignment.center,
-                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.2), shape: BoxShape.circle),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
-                                '/${parcelController.parcelCategoryList[index].image}',
-                            height: 40, width: 40,
+              parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                  childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.15 : 0.20)),
+                  crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                ),
+                itemCount: parcelController.parcelCategoryList.length,
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return InkWell(
+                    onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList[index])),
+                    child: Container(
+                      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      ),
+                      child: Row(children: [
+
+                        Container(
+                          height: 50, width: 50, alignment: Alignment.center,
+                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.2), shape: BoxShape.circle),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
+                                  '/${parcelController.parcelCategoryList[index].image}',
+                              height: 40, width: 40,
+                            ),
                           ),
                         ),
-                      ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(parcelController.parcelCategoryList[index].name, style: robotoMedium),
-                        Text(
-                          parcelController.parcelCategoryList[index].description, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                        ),
-                      ])),
-                      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text(parcelController.parcelCategoryList[index].name, style: robotoMedium),
+                          Text(
+                            parcelController.parcelCategoryList[index].description, maxLines: 1, overflow: TextOverflow.ellipsis,
+                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                          ),
+                        ])),
+                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                      Icon(Icons.keyboard_arrow_right),
+                        Icon(Icons.keyboard_arrow_right),
 
-                    ]),
-                  ),
-                );
-              },
-            ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                      ]),
+                    ),
+                  );
+                },
+              ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
 
-          ]),
-        );
+            ]))),
+          ),
+
+          ResponsiveHelper.isDesktop(context) ? Positioned(top: 150, right: 0, child: ModuleWidget()) : SizedBox(),
+
+        ]);
       }),
     );
   }
@@ -107,7 +117,7 @@ class ParcelShimmer extends StatelessWidget {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-        childAspectRatio: (1/0.15),
+        childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.15 : 0.20)),
         crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
       ),
       itemCount: 10,

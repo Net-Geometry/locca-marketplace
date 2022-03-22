@@ -22,7 +22,7 @@ class _InterestScreenState extends State<InterestScreen> {
   void initState() {
     super.initState();
 
-    Get.find<CategoryController>().getCategoryList(true);
+    Get.find<CategoryController>().getCategoryList(true, allCategory: true);
   }
 
   @override

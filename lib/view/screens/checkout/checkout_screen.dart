@@ -543,17 +543,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().stopLoader();
       HomeScreen.loadData(true);
       if(_isCashOnDeliveryActive && Get.find<OrderController>().paymentMethodIndex == 0) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success'));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success', false));
       }else {
        if(GetPlatform.isWeb) {
          Get.back();
          String hostname = html.window.location.hostname;
          String protocol = html.window.location.protocol;
          String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-             .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+             .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID'
+             '&type=${Get.find<OrderController>().orderType}&status=';
          html.window.open(selectedUrl,"_self");
        } else{
-         Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id));
+         Get.offNamed(RouteHelper.getPaymentRoute(
+           orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType,
+         ));
        }
       }
       Get.find<OrderController>().clearPrevData();

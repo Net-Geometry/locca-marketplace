@@ -70,6 +70,7 @@ class OrderView extends StatelessWidget {
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
+                      bool _isParcel = orderList[index].orderType == 'parcel';
 
                       return InkWell(
                         onTap: () {
@@ -89,20 +90,36 @@ class OrderView extends StatelessWidget {
 
                             Row(children: [
 
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}'
-                                      '/${orderList[index].store.logo}',
-                                  height: 60, width: 60, fit: BoxFit.cover,
+                              Stack(children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                  child: CustomImage(
+                                    image: _isParcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
+                                        '/${orderList[index].parcelCategory.image}' : '${Get.find<SplashController>().configModel.baseUrls
+                                        .storeImageUrl}/${orderList[index].store.logo}',
+                                    height: 60, width: 60, fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
+                                _isParcel ? Positioned(left: 0, top: 10, child: Container(
+                                  padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.horizontal(right: Radius.circular(Dimensions.RADIUS_SMALL)),
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                  child: Text('parcel'.tr, style: robotoMedium.copyWith(
+                                    fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white,
+                                  )),
+                                )) : SizedBox(),
+                              ]),
                               SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                               Expanded(
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                   Row(children: [
-                                    Text('${'order_id'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                    Text(
+                                      '${_isParcel ? 'delivery_id'.tr : 'order_id'.tr}:',
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                    ),
                                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                                     Text('#${orderList[index].id}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                                   ]),
@@ -138,7 +155,7 @@ class OrderView extends StatelessWidget {
                                     child: Row(children: [
                                       Image.asset(Images.tracking, height: 15, width: 15, color: Theme.of(context).primaryColor),
                                       SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                                      Text('track_order'.tr, style: robotoMedium.copyWith(
+                                      Text(_isParcel ? 'track_delivery'.tr : 'track_order'.tr, style: robotoMedium.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
                                       )),
                                     ]),

@@ -138,8 +138,10 @@ class RouteHelper {
     return '$map?address=$_data&page=$page';
   }
   static String getAddressRoute() => '$address';
-  static String getOrderSuccessRoute(String orderID, String status) => '$orderSuccess?id=$orderID&status=$status';
-  static String getPaymentRoute(String id, int user) => '$payment?id=$id&user=$user';
+  static String getOrderSuccessRoute(String orderID, String status, bool parcel) {
+    return '$orderSuccess?id=$orderID&type=${parcel ? 'parcel' : 'delivery'}&status=$status';
+  }
+  static String getPaymentRoute(String id, int user, String type) => '$payment?id=$id&user=$user&type=$type';
   static String getCheckoutRoute(String page) => '$checkout?page=$page';
   static String getOrderTrackingRoute(int id) => '$orderTracking?id=$id';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -245,10 +247,11 @@ class RouteHelper {
     }),
     GetPage(name: address, page: () => getRoute(AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(
-      orderID: Get.parameters['id'], status: Get.parameters['status'].contains('success') ? 1 : 0,
+      orderID: Get.parameters['id'], success: Get.parameters['status'].contains('success'),
+      parcel: Get.parameters['type'] == 'parcel',
     ))),
     GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
-        id: int.parse(Get.parameters['id']), userId: int.parse(Get.parameters['user'],
+        id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user'],
     ))))),
     GetPage(name: checkout, page: () {
       CheckoutScreen _checkoutScreen = Get.arguments;
@@ -284,7 +287,9 @@ class RouteHelper {
     ))),
     GetPage(name: rateReview, page: () => getRoute(Get.arguments != null ? Get.arguments : NotFound())),
     GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['id']))),
-    GetPage(name: allStores, page: () => getRoute(AllStoreScreen(isPopular: Get.parameters['page'] == 'popular'))),
+    GetPage(name: allStores, page: () => getRoute(AllStoreScreen(
+      isPopular: Get.parameters['page'] == 'popular', isFeatured: Get.parameters['page'] == 'featured',
+    ))),
     GetPage(name: itemImages, page: () => getRoute(ImageViewerScreen(
       item: Item.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['item'].replaceAll(' ', '+'))))),
     ))),

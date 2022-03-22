@@ -20,6 +20,8 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:universal_html/html.dart' as html;
 
 class ParcelRequestScreen extends StatefulWidget {
@@ -66,9 +68,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
           Expanded(child: SingleChildScrollView(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Row(children: [
+              CardWidget(child: Row(children: [
 
                 Container(
                   height: 50, width: 50, alignment: Alignment.center,
@@ -86,67 +88,50 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(widget.parcelCategory.name, style: robotoMedium),
+                  Text(widget.parcelCategory.name, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
                   Text(
                     widget.parcelCategory.description, maxLines: 1, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                   ),
                 ])),
 
-              ]),
+              ])),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+              CardWidget(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                DetailsWidget(title: 'sender_details'.tr, address: widget.pickedUpAddress),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                DetailsWidget(title: 'receiver_details'.tr, address: widget.destinationAddress),
+              ])),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+              CardWidget(child: Row(children: [
+                Expanded(child: Row(children: [
+                  Image.asset(Images.distance, height: 30, width: 30),
+                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('distance'.tr, style: robotoRegular),
+                    Text(
+                      parcelController.distance == -1 ? 'calculating'.tr : '${parcelController.distance.toStringAsFixed(2)} ${'km'.tr}',
+                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                    ),
+                  ]),
+                ])),
+                Expanded(child: Row(children: [
+                  Image.asset(Images.delivery, height: 30, width: 30),
+                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('delivery_fee'.tr, style: robotoRegular),
+                    Text(
+                      parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(_charge),
+                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                    ),
+                  ]),
+                ]))
+              ])),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-              Text('sender_details'.tr, style: robotoMedium),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-              Text(
-                widget.pickedUpAddress.contactPersonName,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-              ),
-              Text(
-                widget.pickedUpAddress.address, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-              ),
-              Text(
-                widget.pickedUpAddress.contactPersonNumber, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-              ),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-              Text('receiver_details'.tr, style: robotoMedium),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-              Text(
-                widget.destinationAddress.contactPersonName,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-              ),
-              Text(
-                widget.destinationAddress.address, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-              ),
-              Text(
-                widget.destinationAddress.contactPersonNumber, maxLines: 1, overflow: TextOverflow.ellipsis,
-                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-              ),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-              Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                Column(children: [
-                  Text('distance'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                  Text(
-                    parcelController.distance == -1 ? 'calculating'.tr : parcelController.distance.toStringAsFixed(2),
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  ),
-                ]),
-                Column(children: [
-                  Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                  Text(
-                    parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(_charge),
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  ),
-                ]),
-              ]),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
-
-              Text('payer'.tr, style: robotoMedium),
+              Text('charge_pay_by'.tr, style: robotoMedium),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
               Row(children: [
                 Expanded(child: InkWell(
@@ -174,6 +159,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   ]),
                 )) : SizedBox(),
               ]),
+              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               Get.find<SplashController>().configModel.cashOnDelivery ? PaymentButton(
                 icon: Images.cash_on_delivery,
@@ -190,7 +176,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 onTap: () => parcelController.setPaymentIndex(1, true),
               ) : SizedBox(),
 
-            ]),
+            ]))),
           )),
 
           !parcelController.isLoading ? CustomButton(
@@ -224,17 +210,17 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
       if(Get.find<ParcelController>().paymentIndex == 0) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success'));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success', true));
       }else {
         if(GetPlatform.isWeb) {
           Get.back();
           String hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+              .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&type=parcel&status=';
           html.window.open(selectedUrl,"_self");
         } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id));
+          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id, 'parcel'));
         }
       }
     }else {

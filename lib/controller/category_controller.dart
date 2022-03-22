@@ -46,10 +46,10 @@ class CategoryController extends GetxController implements GetxService {
   String get searchText => _searchText;
   int get offset => _offset;
 
-  Future<void> getCategoryList(bool reload) async {
+  Future<void> getCategoryList(bool reload, {bool allCategory = false}) async {
     if(_categoryList == null || reload) {
       _categoryList = null;
-      Response response = await categoryRepo.getCategoryList();
+      Response response = await categoryRepo.getCategoryList(allCategory);
       if (response.statusCode == 200) {
         _categoryList = [];
         _interestSelectedList = [];

@@ -118,7 +118,7 @@ class WebHomeScreen extends StatelessWidget {
           ]),
         ),
 
-        Positioned(top: 150, right: 0, child: ModuleWidget()),
+        Positioned(right: 0, top: 0, bottom: 0, child: Center(child: ModuleWidget())),
 
       ]);
     });

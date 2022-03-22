@@ -70,6 +70,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : _initialPosition,
                 zoom: 17,
               ),
+              scrollGesturesEnabled: false,
               onMapCreated: (GoogleMapController mapController) {
                 _mapController = mapController;
                 if(!widget.fromAddAddress) {

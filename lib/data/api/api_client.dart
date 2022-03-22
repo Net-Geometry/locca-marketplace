@@ -6,6 +6,7 @@ import 'package:http_parser/http_parser.dart';
 
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/error_response.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -33,7 +34,9 @@ class ApiClient extends GetxService {
     }catch(e) {}
     int _moduleID;
     if(GetPlatform.isWeb && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
-      _moduleID = sharedPreferences.getInt(AppConstants.MODULE_ID);
+      try {
+        _moduleID = ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.MODULE_ID))).id;
+      }catch(e) {}
     }
     updateHeader(
       token, _addressModel == null ? null : _addressModel.zoneId.toString(),
@@ -45,7 +48,7 @@ class ApiClient extends GetxService {
     _mainHeaders = {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.ZONE_ID: zoneID,
-      AppConstants.MODULE_ID: moduleID.toString(),
+      AppConstants.MODULE_ID: moduleID != null ? moduleID.toString() : '',
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };

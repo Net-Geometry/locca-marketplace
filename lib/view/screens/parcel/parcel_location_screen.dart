@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -36,6 +37,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
     if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
+    if (Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
+      Get.find<UserController>().getUserInfo();
+    }
   }
 
   @override
@@ -47,7 +51,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
 
           Expanded(child: SingleChildScrollView(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               SearchLocationWidget(
                 mapController: null,
@@ -68,7 +72,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
               CustomButton(
-                buttonText: 'set_from_map'.tr, height: 40,
+                buttonText: 'set_from_map'.tr,
                 onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
                   fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {
                   if(parcelController.isPickedUp) {
@@ -105,7 +109,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                 ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())) : SizedBox();
               }),
 
-            ]),
+            ]))),
           )),
 
           CustomButton(
@@ -118,7 +122,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                 showCustomSnackBar('select_destination_address'.tr);
               }else {
                 if(GetPlatform.isWeb) {
-                  Get.dialog(ReceiverDetailsBottomSheet(category: widget.category));
+                  Get.dialog(Dialog(
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                    insetPadding: EdgeInsets.all(30),
+                    clipBehavior: Clip.antiAliasWithSaveLayer,
+                    child: ReceiverDetailsBottomSheet(category: widget.category),
+                  ));
                 }else {
                   Get.bottomSheet(ReceiverDetailsBottomSheet(category: widget.category));
                 }

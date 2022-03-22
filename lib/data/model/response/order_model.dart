@@ -1,4 +1,5 @@
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 
 class PaginatedOrderModel {
@@ -67,9 +68,12 @@ class OrderModel {
   String failed;
   int detailsCount;
   String orderAttachment;
+  String chargePayer;
   DeliveryMan deliveryMan;
   Store store;
   AddressModel deliveryAddress;
+  AddressModel receiverDetails;
+  ParcelCategoryModel parcelCategory;
 
   OrderModel(
       {this.id,
@@ -103,8 +107,11 @@ class OrderModel {
         this.storeDiscountAmount,
         this.failed,
         this.detailsCount,
+        this.chargePayer,
         this.deliveryMan,
         this.deliveryAddress,
+        this.receiverDetails,
+        this.parcelCategory,
         this.store,
         this.orderAttachment,
       });
@@ -142,15 +149,12 @@ class OrderModel {
     failed = json['failed'];
     detailsCount = json['details_count'];
     orderAttachment = json['order_attachment'];
-    deliveryMan = json['delivery_man'] != null
-        ? new DeliveryMan.fromJson(json['delivery_man'])
-        : null;
-    store = json['store'] != null
-        ? new Store.fromJson(json['store'])
-        : null;
-    deliveryAddress = json['delivery_address'] != null
-        ? new AddressModel.fromJson(json['delivery_address'])
-        : null;
+    chargePayer = json['charge_payer'];
+    deliveryMan = json['delivery_man'] != null ? new DeliveryMan.fromJson(json['delivery_man']) : null;
+    store = json['store'] != null ? new Store.fromJson(json['store']) : null;
+    deliveryAddress = json['delivery_address'] != null ? new AddressModel.fromJson(json['delivery_address']) : null;
+    receiverDetails = json['receiver_details'] != null ? new AddressModel.fromJson(json['receiver_details']) : null;
+    parcelCategory = json['parcel_category'] != null ? new ParcelCategoryModel.fromJson(json['parcel_category']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -186,6 +190,7 @@ class OrderModel {
     data['store_discount_amount'] = this.storeDiscountAmount;
     data['failed'] = this.failed;
     data['order_attachment'] = this.orderAttachment;
+    data['charge_payer'] = this.chargePayer;
     data['details_count'] = this.detailsCount;
     if (this.deliveryMan != null) {
       data['delivery_man'] = this.deliveryMan.toJson();
@@ -195,6 +200,12 @@ class OrderModel {
     }
     if (this.deliveryAddress != null) {
       data['delivery_address'] = this.deliveryAddress.toJson();
+    }
+    if (this.receiverDetails != null) {
+      data['receiver_details'] = this.receiverDetails.toJson();
+    }
+    if (this.parcelCategory != null) {
+      data['parcel_category'] = this.parcelCategory.toJson();
     }
     return data;
   }

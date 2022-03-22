@@ -149,13 +149,18 @@ class OrderController extends GetxController implements GetxService {
     _isLoading = true;
     _showCancelled = false;
 
-    Response response = await orderRepo.getOrderDetails(orderID);
-    _isLoading = false;
-    if (response.statusCode == 200) {
+    if(_trackModel == null || _trackModel.orderType != 'parcel') {
+      Response response = await orderRepo.getOrderDetails(orderID);
+      _isLoading = false;
+      if (response.statusCode == 200) {
+        _orderDetails = [];
+        response.body.forEach((orderDetail) => _orderDetails.add(OrderDetailsModel.fromJson(orderDetail)));
+      } else {
+        ApiChecker.checkApi(response);
+      }
+    }else {
+      _isLoading = false;
       _orderDetails = [];
-      response.body.forEach((orderDetail) => _orderDetails.add(OrderDetailsModel.fromJson(orderDetail)));
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
     return _orderDetails;

@@ -7,7 +7,9 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
+import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/repository/parcel_repo.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class ParcelController extends GetxController implements GetxService {
   final ParcelRepo parcelRepo;
@@ -67,10 +69,16 @@ class ParcelController extends GetxController implements GetxService {
           contactPersonName: Get.find<LocationController>().getUserAddress().contactPersonName,
           contactPersonNumber: Get.find<LocationController>().getUserAddress().contactPersonNumber,
         );
-        if(isPickedUp) {
-          setPickupAddress(_address, true);
-        }else {
-          setDestinationAddress(_address);
+        ResponseModel _response = await Get.find<LocationController>().getZone(_address.latitude, _address.longitude, false);
+        if (_response.isSuccess) {
+          _address.zoneId = int.parse(_response.message);
+          if(isPickedUp) {
+            setPickupAddress(_address, true);
+          }else {
+            setDestinationAddress(_address);
+          }
+        } else {
+          showCustomSnackBar(_response.message);
         }
       }
     }
@@ -87,7 +95,7 @@ class ParcelController extends GetxController implements GetxService {
     _distance = -1;
     _distance = await Get.find<OrderController>().getDistanceInKM(
       LatLng(double.parse(pickedUpAddress.latitude), double.parse(pickedUpAddress.longitude)),
-      LatLng(double.parse(pickedUpAddress.latitude), double.parse(pickedUpAddress.longitude)),
+      LatLng(double.parse(destinationAddress.latitude), double.parse(destinationAddress.longitude)),
     );
     update();
   }

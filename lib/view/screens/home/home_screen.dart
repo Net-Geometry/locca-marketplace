@@ -47,6 +47,7 @@ class HomeScreen extends StatefulWidget {
     Get.find<SplashController>().getModules();
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null) {
       Get.find<BannerController>().getFeaturedBanner();
+      Get.find<StoreController>().getFeaturedStoreList();
       if(Get.find<AuthController>().isLoggedIn()) {
         Get.find<LocationController>().getAddressList();
       }
@@ -228,8 +229,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       }),
 
                       GetBuilder<StoreController>(builder: (storeController) {
-                        return storeController.popularStoreList == null ? PopularStoreView(storeController: storeController, isPopular: true)
-                            : storeController.popularStoreList.length == 0 ? SizedBox() : PopularStoreView(storeController: storeController, isPopular: true);
+                        return storeController.popularStoreList == null ? PopularStoreView(
+                          storeController: storeController, isPopular: true, isFeatured: false,
+                        ) : storeController.popularStoreList.length == 0 ? SizedBox() : PopularStoreView(
+                          storeController: storeController, isPopular: true, isFeatured: false,
+                        );
                       }),
 
                       GetBuilder<CampaignController>(builder: (campaignController) {
@@ -243,8 +247,11 @@ class _HomeScreenState extends State<HomeScreen> {
                       }),
 
                       GetBuilder<StoreController>(builder: (storeController) {
-                        return storeController.latestStoreList == null ? PopularStoreView(storeController: storeController, isPopular: false)
-                            : storeController.latestStoreList.length == 0 ? SizedBox() : PopularStoreView(storeController: storeController, isPopular: false);
+                        return storeController.latestStoreList == null ? PopularStoreView(
+                          storeController: storeController, isPopular: false, isFeatured: false,
+                        ) : storeController.latestStoreList.length == 0 ? SizedBox() : PopularStoreView(
+                          storeController: storeController, isPopular: false, isFeatured: false,
+                        );
                       }),
 
                       GetBuilder<ItemController>(builder: (itemController) {

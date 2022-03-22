@@ -1,5 +1,6 @@
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -113,7 +114,9 @@ class _CartScreenState extends State<CartScreen> {
                 width: Dimensions.WEB_MAX_WIDTH,
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
-                  if(!cartController.cartList.first.item.scheduleOrder && _availableList.contains(false)) {
+                  if(Get.find<SplashController>().module == null) {
+                    showCustomSnackBar('choose_a_store_category_first'.tr);
+                  }else if(!cartController.cartList.first.item.scheduleOrder && _availableList.contains(false)) {
                     showCustomSnackBar('one_or_more_product_unavailable'.tr);
                   } else {
                     Get.find<CouponController>().removeCouponData(false);

@@ -11,7 +11,8 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool isBackButtonExist;
   final Function onBackPressed;
   final bool showCart;
-  CustomAppBar({@required this.title, this.isBackButtonExist = true, this.onBackPressed, this.showCart = false});
+  final String leadingIcon;
+  CustomAppBar({@required this.title, this.isBackButtonExist = true, this.onBackPressed, this.showCart = false, this.leadingIcon});
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +20,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       title: Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyText1.color)),
       centerTitle: true,
       leading: isBackButtonExist ? IconButton(
-        icon: Icon(Icons.arrow_back_ios),
+        icon: leadingIcon != null ? Image.asset(leadingIcon, height: 22, width: 22) : Icon(Icons.arrow_back_ios),
         color: Theme.of(context).textTheme.bodyText1.color,
         onPressed: () => onBackPressed != null ? onBackPressed() : Navigator.pop(context),
       ) : SizedBox(),

@@ -16,6 +16,8 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_product_widget.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
@@ -87,10 +89,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double _tax = 0;
           double _addOns = 0;
           OrderModel _order = orderController.trackModel;
+          bool _parcel = false;
           if(orderController.orderDetails != null) {
-            if(_order.orderType == 'delivery') {
-              _deliveryCharge = _order.deliveryCharge;
-            }
+            _parcel = _order.orderType == 'parcel';
+            _deliveryCharge = _order.deliveryCharge;
             _couponDiscount = _order.couponDiscountAmount;
             _discount = _order.storeDiscountAmount;
             _tax = _order.totalTaxAmount;
@@ -112,7 +114,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Row(children: [
-                  Text('${'order_id'.tr}:', style: robotoRegular),
+                  Text('${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Text(_order.id.toString(), style: robotoMedium),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
@@ -159,10 +161,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 Padding(
                   padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   child: Row(children: [
-                    Text('${'item'.tr}:', style: robotoRegular),
+                    Text('${_parcel ? 'charge_pay_by'.tr : 'item'.tr}:', style: robotoRegular),
                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     Text(
-                      orderController.orderDetails.length.toString(),
+                      _parcel ? _order.chargePayer.tr : orderController.orderDetails.length.toString(),
                       style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
                     ),
                     Expanded(child: SizedBox()),
@@ -181,14 +183,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 Divider(height: Dimensions.PADDING_SIZE_LARGE),
                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-                ListView.builder(
+                _parcel ? CardWidget(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                  DetailsWidget(title: 'sender_details'.tr, address: _order.deliveryAddress),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  DetailsWidget(title: 'receiver_details'.tr, address: _order.receiverDetails),
+                ])) : ListView.builder(
                   shrinkWrap: true,
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: orderController.orderDetails.length,
+                  padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return OrderProductWidget(order: _order, orderDetails: orderController.orderDetails[index]);
                   },
                 ),
+                SizedBox(height: _parcel ? Dimensions.PADDING_SIZE_LARGE : 0),
 
                 (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('additional_note'.tr, style: robotoRegular),
@@ -222,88 +230,95 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                 ]) : SizedBox(),
 
-                Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                    ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                Row(children: [
-                  ClipOval(child: CustomImage(
-                    image: '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${_order.store.logo}',
-                    height: 35, width: 35, fit: BoxFit.cover,
-                  )),
-                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(
-                      _order.store.name, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                    ),
-                    Text(
-                      _order.store.address, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                    ),
-                  ])),
-                  (_order.orderType == 'take_away' && (_order.orderStatus == 'pending' || _order.orderStatus == 'accepted'
-                  || _order.orderStatus == 'confirmed' || _order.orderStatus == 'processing' || _order.orderStatus == 'handover'
-                  || _order.orderStatus == 'picked_up')) ? TextButton.icon(
-                    onPressed: () async {
-                      String url ='https://www.google.com/maps/dir/?api=1&destination=${_order.store.latitude}'
-                          ',${_order.store.longitude}&mode=d';
-                      if (await canLaunch(url)) {
-                        await launch(url);
-                      }else {
-                        showCustomSnackBar('unable_to_launch_google_map'.tr);
-                      }
-                    },
-                    icon: Icon(Icons.directions), label: Text('direction'.tr),
-                  ) : SizedBox(),
-                ]),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                CardWidget(showCard: _parcel, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                      ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  Row(children: [
+                    ClipOval(child: CustomImage(
+                      image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${_order.parcelCategory.image}'
+                          : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${_order.store.logo}',
+                      height: 35, width: 35, fit: BoxFit.cover,
+                    )),
+                    SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(
+                        _parcel ? _order.parcelCategory.name : _order.store.name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      ),
+                      Text(
+                        _parcel ? _order.parcelCategory.description : _order.store.address, maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                      ),
+                    ])),
+                    (!_parcel && _order.orderType == 'take_away' && (_order.orderStatus == 'pending' || _order.orderStatus == 'accepted'
+                        || _order.orderStatus == 'confirmed' || _order.orderStatus == 'processing' || _order.orderStatus == 'handover'
+                        || _order.orderStatus == 'picked_up')) ? TextButton.icon(
+                      onPressed: () async {
+                        if(!_parcel) {
+                          String url ='https://www.google.com/maps/dir/?api=1&destination=${_order.store.latitude}'
+                              ',${_order.store.longitude}&mode=d';
+                          if (await canLaunch(url)) {
+                            await launch(url);
+                          }else {
+                            showCustomSnackBar('unable_to_launch_google_map'.tr);
+                          }
+                        }
+                      },
+                      icon: Icon(Icons.directions), label: Text('direction'.tr),
+                    ) : SizedBox(),
+                  ])
+                ])),
+                SizedBox(height: _parcel ? 0 : Dimensions.PADDING_SIZE_LARGE),
 
                 // Total
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('item_price'.tr, style: robotoRegular),
-                  Text(PriceConverter.convertPrice(_itemsPrice), style: robotoRegular),
-                ]),
-                SizedBox(height: 10),
+                _parcel ? SizedBox() : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('item_price'.tr, style: robotoRegular),
+                    Text(PriceConverter.convertPrice(_itemsPrice), style: robotoRegular),
+                  ]),
+                  SizedBox(height: 10),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('addons'.tr, style: robotoRegular),
-                  Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
-                ]),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('addons'.tr, style: robotoRegular),
+                    Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
+                  ]),
 
-                Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
+                  Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('subtotal'.tr, style: robotoMedium),
-                  Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
-                ]),
-                SizedBox(height: 10),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('subtotal'.tr, style: robotoMedium),
+                    Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                  ]),
+                  SizedBox(height: 10),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('discount'.tr, style: robotoRegular),
-                  Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
-                ]),
-                SizedBox(height: 10),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('discount'.tr, style: robotoRegular),
+                    Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
+                  ]),
+                  SizedBox(height: 10),
 
-                _couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('coupon_discount'.tr, style: robotoRegular),
-                  Text(
-                    '(-) ${PriceConverter.convertPrice(_couponDiscount)}',
-                    style: robotoRegular,
-                  ),
-                ]) : SizedBox(),
-                SizedBox(height: _couponDiscount > 0 ? 10 : 0),
+                  _couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('coupon_discount'.tr, style: robotoRegular),
+                    Text(
+                      '(-) ${PriceConverter.convertPrice(_couponDiscount)}',
+                      style: robotoRegular,
+                    ),
+                  ]) : SizedBox(),
+                  SizedBox(height: _couponDiscount > 0 ? 10 : 0),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('vat_tax'.tr, style: robotoRegular),
-                  Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
-                ]),
-                SizedBox(height: 10),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('vat_tax'.tr, style: robotoRegular),
+                    Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
+                  ]),
+                  SizedBox(height: 10),
 
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('delivery_fee'.tr, style: robotoRegular),
-                  _deliveryCharge > 0 ? Text(
-                    '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular,
-                  ) : Text('free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Text('delivery_fee'.tr, style: robotoRegular),
+                    _deliveryCharge > 0 ? Text(
+                      '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular,
+                    ) : Text('free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                  ]),
                 ]),
 
                 Padding(
@@ -331,7 +346,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   (_order.orderStatus == 'pending' || _order.orderStatus == 'accepted' || _order.orderStatus == 'confirmed'
                   || _order.orderStatus == 'processing' || _order.orderStatus == 'handover'|| _order.orderStatus == 'picked_up') ? Expanded(
                     child: CustomButton(
-                      buttonText: 'track_order'.tr,
+                      buttonText: _parcel ? 'track_delivery'.tr : 'track_order'.tr,
                       margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                       onPressed: () {
                         Get.toNamed(RouteHelper.getOrderTrackingRoute(_order.id));
@@ -351,7 +366,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           },
                         ));
                       },
-                      child: Text('cancel_order'.tr, style: robotoBold.copyWith(
+                      child: Text(_parcel ? 'cancel_delivery'.tr : 'cancel_order'.tr, style: robotoBold.copyWith(
                         color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeLarge,
                       )),
                     ),

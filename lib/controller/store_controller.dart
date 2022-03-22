@@ -20,6 +20,7 @@ class StoreController extends GetxController implements GetxService {
   List<Store> _storeList;
   List<Store> _popularStoreList;
   List<Store> _latestStoreList;
+  List<Store> _featuredStoreList;
   Store _store;
   List<Item> _storeItemList;
   int _categoryIndex = 0;
@@ -39,6 +40,7 @@ class StoreController extends GetxController implements GetxService {
   List<Store> get storeList => _storeList;
   List<Store> get popularStoreList => _popularStoreList;
   List<Store> get latestStoreList => _latestStoreList;
+  List<Store> get featuredStoreList => _featuredStoreList;
   Store get store => _store;
   List<Item> get storeProducts => _storeItemList;
   int get categoryIndex => _categoryIndex;
@@ -131,6 +133,17 @@ class StoreController extends GetxController implements GetxService {
       }
       update();
     }
+  }
+
+  Future<void> getFeaturedStoreList() async {
+    Response response = await storeRepo.getFeaturedStoreList();
+    if (response.statusCode == 200) {
+      _featuredStoreList = [];
+      response.body.forEach((store) => _featuredStoreList.add(Store.fromJson(store)));
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   void setCategoryList() {

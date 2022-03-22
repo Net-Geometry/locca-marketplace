@@ -168,8 +168,8 @@ class Location {
   Location({this.lat, this.lng});
 
   Location.fromJson(Map<String, dynamic> json) {
-    lat = json['lat'];
-    lng = json['lng'];
+    lat = json['lat'].toDouble();
+    lng = json['lng'].toDouble();
   }
 
   Map<String, dynamic> toJson() {

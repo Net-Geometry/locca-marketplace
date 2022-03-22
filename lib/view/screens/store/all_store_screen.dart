@@ -9,7 +9,8 @@ import 'package:get/get.dart';
 
 class AllStoreScreen extends StatefulWidget {
   final bool isPopular;
-  AllStoreScreen({@required this.isPopular});
+  final bool isFeatured;
+  AllStoreScreen({@required this.isPopular, @required this.isFeatured});
 
   @override
   State<AllStoreScreen> createState() => _AllStoreScreenState();
@@ -21,7 +22,9 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
   void initState() {
     super.initState();
 
-    if(widget.isPopular) {
+    if(widget.isFeatured) {
+      Get.find<StoreController>().getFeaturedStoreList();
+    }else if(widget.isPopular) {
       Get.find<StoreController>().getPopularStoreList(false, 'all', false);
     }else {
       Get.find<StoreController>().getLatestStoreList(false, 'all', false);
@@ -31,11 +34,14 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: widget.isPopular ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+      appBar: CustomAppBar(title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
+          ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
           ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
       body: RefreshIndicator(
         onRefresh: () async {
-          if(widget.isPopular) {
+          if(widget.isFeatured) {
+            await Get.find<StoreController>().getFeaturedStoreList();
+          }else if(widget.isPopular) {
             await Get.find<StoreController>().getPopularStoreList(
               true, Get.find<StoreController>().type, false,
             );
@@ -50,10 +56,11 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
           child: GetBuilder<StoreController>(builder: (storeController) {
             return ItemsView(
               isStore: true, items: null,
-              noDataText: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                  ? 'no_restaurant_available'.tr : 'no_store_available'.tr,
-              stores: widget.isPopular ? storeController.popularStoreList : storeController.latestStoreList,
-              type: storeController.type, onVegFilterTap: (String type) {
+              noDataText: widget.isFeatured ? 'no_store_available'.tr : Get.find<SplashController>().configModel.moduleConfig
+                  .module.showRestaurantText ? 'no_restaurant_available'.tr : 'no_store_available'.tr,
+              stores: widget.isFeatured ? storeController.featuredStoreList : widget.isPopular ? storeController.popularStoreList
+                  : storeController.latestStoreList,
+              type: widget.isFeatured ? null : storeController.type, onVegFilterTap: (String type) {
                 if(widget.isPopular) {
                   Get.find<StoreController>().getPopularStoreList(true, type, true);
                 }else {

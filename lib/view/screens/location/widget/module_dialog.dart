@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pointer_interceptor/pointer_interceptor.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -15,7 +16,7 @@ class ModuleDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
       insetPadding: EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
-      child: Container(
+      child: PointerInterceptor(child: SingleChildScrollView(child: Container(
         width: 700,
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
         color: Theme.of(context).primaryColor.withAlpha(20),
@@ -23,7 +24,7 @@ class ModuleDialog extends StatelessWidget {
 
           Padding(
             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-            child: Text('select_the_type_of_items_for_your_order'.tr, style: robotoMedium.copyWith(fontSize: 24)),
+            child: Text('select_the_type_of_stores_for_your_order'.tr, style: robotoMedium.copyWith(fontSize: 24)),
           ),
 
           GetBuilder<SplashController>(builder: (splashController) {
@@ -74,7 +75,7 @@ class ModuleDialog extends StatelessWidget {
           }),
 
         ]),
-      ),
+      ))),
     );
   }
 }
