@@ -111,14 +111,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
             _addOnsList.add(widget.item.addOns[index]);
           }
         }
-        double priceWithAddons = priceWithQuantity + addonsCost;
+        double priceWithAddons = priceWithQuantity + (Get.find<SplashController>().configModel.moduleConfig.module.addOn ? addonsCost : 0);
         // bool _isRestAvailable = DateConverter.isAvailable(widget.product.restaurantOpeningTime, widget.product.restaurantClosingTime);
         bool _isAvailable = DateConverter.isAvailable(widget.item.availableTimeStarts, widget.item.availableTimeEnds);
 
         CartModel _cartModel = CartModel(
           price, priceWithDiscount, _variation != null ? [_variation] : [],
           (price - PriceConverter.convertWithDiscount(price, _discount, _discountType)),
-          itemController.quantity, _addOnIdList, _addOnsList, widget.isCampaign, widget.item,
+          itemController.quantity, _addOnIdList, _addOnsList, widget.isCampaign, _stock, widget.item,
         );
         //bool isExistInCart = Get.find<CartController>().isExistInCart(_cartModel, fromCart, cartIndex);
 
@@ -321,93 +321,96 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 // Addons
-                widget.item.addOns.length > 0 ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('addons'.tr, style: robotoMedium),
-                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 4,
-                      crossAxisSpacing: 20, mainAxisSpacing: 10, childAspectRatio: (1 / 1.1),
-                    ),
-                    shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
-                    itemCount: widget.item.addOns.length,
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () {
-                          if (!itemController.addOnActiveList[index]) {
-                            itemController.addAddOn(true, index);
-                          } else if (itemController.addOnQtyList[index] == 1) {
-                            itemController.addAddOn(false, index);
-                          }
-                        },
-                        child: Container(
-                          alignment: Alignment.center,
-                          margin: EdgeInsets.only(bottom: itemController.addOnActiveList[index] ? 2 : 20),
-                          decoration: BoxDecoration(
-                            color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).backgroundColor,
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                            border: itemController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
-                            boxShadow: itemController.addOnActiveList[index]
-                                ? [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)] : null,
-                          ),
-                          child: Column(children: [
-                            Expanded(
-                              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Text(widget.item.addOns[index].name,
-                                  maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-                                  style: robotoMedium.copyWith(
-                                    color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
-                                    fontSize: Dimensions.fontSizeSmall,
-                                  ),
-                                ),
-                                SizedBox(height: 5),
-                                Text(
-                                  widget.item.addOns[index].price > 0 ? PriceConverter.convertPrice(widget.item.addOns[index].price) : 'free'.tr,
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
-                                  style: robotoRegular.copyWith(
-                                    color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
-                                    fontSize: Dimensions.fontSizeExtraSmall,
-                                  ),
-                                ),
-                              ]),
+                (Get.find<SplashController>().configModel.moduleConfig.module.addOn && widget.item.addOns.length > 0) ? Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('addons'.tr, style: robotoMedium),
+                    SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    GridView.builder(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 4,
+                        crossAxisSpacing: 20, mainAxisSpacing: 10, childAspectRatio: (1 / 1.1),
+                      ),
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      itemCount: widget.item.addOns.length,
+                      itemBuilder: (context, index) {
+                        return InkWell(
+                          onTap: () {
+                            if (!itemController.addOnActiveList[index]) {
+                              itemController.addAddOn(true, index);
+                            } else if (itemController.addOnQtyList[index] == 1) {
+                              itemController.addAddOn(false, index);
+                            }
+                          },
+                          child: Container(
+                            alignment: Alignment.center,
+                            margin: EdgeInsets.only(bottom: itemController.addOnActiveList[index] ? 2 : 20),
+                            decoration: BoxDecoration(
+                              color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).backgroundColor,
+                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              border: itemController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
+                              boxShadow: itemController.addOnActiveList[index]
+                                  ? [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)] : null,
                             ),
-                            itemController.addOnActiveList[index] ? Container(
-                              height: 25,
-                              decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).cardColor),
-                              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () {
-                                      if (itemController.addOnQtyList[index] > 1) {
-                                        itemController.setAddOnQuantity(false, index);
-                                      } else {
-                                        itemController.addAddOn(false, index);
-                                      }
-                                    },
-                                    child: Center(child: Icon(Icons.remove, size: 15)),
+                            child: Column(children: [
+                              Expanded(
+                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  Text(widget.item.addOns[index].name,
+                                    maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                                    style: robotoMedium.copyWith(
+                                      color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
+                                      fontSize: Dimensions.fontSizeSmall,
+                                    ),
                                   ),
-                                ),
-                                Text(
-                                  itemController.addOnQtyList[index].toString(),
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                ),
-                                Expanded(
-                                  child: InkWell(
-                                    onTap: () => itemController.setAddOnQuantity(true, index),
-                                    child: Center(child: Icon(Icons.add, size: 15)),
+                                  SizedBox(height: 5),
+                                  Text(
+                                    widget.item.addOns[index].price > 0 ? PriceConverter.convertPrice(widget.item.addOns[index].price) : 'free'.tr,
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                    style: robotoRegular.copyWith(
+                                      color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
+                                      fontSize: Dimensions.fontSizeExtraSmall,
+                                    ),
                                   ),
-                                ),
-                              ]),
-                            )
-                                : SizedBox(),
-                          ]),
-                        ),
-                      );
-                    },
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                ]) : SizedBox(),
+                                ]),
+                              ),
+                              itemController.addOnActiveList[index] ? Container(
+                                height: 25,
+                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).cardColor),
+                                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () {
+                                        if (itemController.addOnQtyList[index] > 1) {
+                                          itemController.setAddOnQuantity(false, index);
+                                        } else {
+                                          itemController.addAddOn(false, index);
+                                        }
+                                      },
+                                      child: Center(child: Icon(Icons.remove, size: 15)),
+                                    ),
+                                  ),
+                                  Text(
+                                    itemController.addOnQtyList[index].toString(),
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                  ),
+                                  Expanded(
+                                    child: InkWell(
+                                      onTap: () => itemController.setAddOnQuantity(true, index),
+                                      child: Center(child: Icon(Icons.add, size: 15)),
+                                    ),
+                                  ),
+                                ]),
+                              )
+                                  : SizedBox(),
+                            ]),
+                          ),
+                        );
+                      },
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  ],
+                ) : SizedBox(),
 
                 Row(children: [
                   Text('${'total_amount'.tr}:', style: robotoMedium),

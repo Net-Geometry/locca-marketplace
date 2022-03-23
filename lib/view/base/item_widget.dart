@@ -44,7 +44,7 @@ class ItemWidget extends StatelessWidget {
       _discountType = store.discount != null ? store.discount.discountType : 'percent';
       // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
       // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
-      _isAvailable = store.open == 1;
+      _isAvailable = store.open == 1 && store.active;
     }else {
       _discount = (item.storeDiscount == 0 || isCampaign) ? item.discount : item.storeDiscount;
       _discountType = (item.storeDiscount == 0 || isCampaign) ? item.discountType : 'percent';

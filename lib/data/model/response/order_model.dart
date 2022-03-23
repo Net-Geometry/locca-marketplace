@@ -69,6 +69,7 @@ class OrderModel {
   int detailsCount;
   String orderAttachment;
   String chargePayer;
+  String moduleType;
   DeliveryMan deliveryMan;
   Store store;
   AddressModel deliveryAddress;
@@ -108,6 +109,7 @@ class OrderModel {
         this.failed,
         this.detailsCount,
         this.chargePayer,
+        this.moduleType,
         this.deliveryMan,
         this.deliveryAddress,
         this.receiverDetails,
@@ -150,6 +152,7 @@ class OrderModel {
     detailsCount = json['details_count'];
     orderAttachment = json['order_attachment'];
     chargePayer = json['charge_payer'];
+    moduleType = json['module_type'];
     deliveryMan = json['delivery_man'] != null ? new DeliveryMan.fromJson(json['delivery_man']) : null;
     store = json['store'] != null ? new Store.fromJson(json['store']) : null;
     deliveryAddress = json['delivery_address'] != null ? new AddressModel.fromJson(json['delivery_address']) : null;
@@ -191,6 +194,7 @@ class OrderModel {
     data['failed'] = this.failed;
     data['order_attachment'] = this.orderAttachment;
     data['charge_payer'] = this.chargePayer;
+    data['module_type'] = this.moduleType;
     data['details_count'] = this.detailsCount;
     if (this.deliveryMan != null) {
       data['delivery_man'] = this.deliveryMan.toJson();

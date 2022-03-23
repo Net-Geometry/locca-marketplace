@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -30,9 +31,11 @@ class NotificationHelper {
     FirebaseMessaging.onMessage.listen((RemoteMessage message) {
       print("onMessage: ${message.notification.title}/${message.notification.body}/${message.notification.titleLocKey}");
       NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
-      Get.find<OrderController>().getRunningOrders(1);
-      Get.find<OrderController>().getHistoryOrders(1);
-      Get.find<NotificationController>().getNotificationList(true);
+      if(Get.find<AuthController>().isLoggedIn()) {
+        Get.find<OrderController>().getRunningOrders(1);
+        Get.find<OrderController>().getHistoryOrders(1);
+        Get.find<NotificationController>().getNotificationList(true);
+      }
     });
     FirebaseMessaging.onMessageOpenedApp.listen((RemoteMessage message) {
       print("onOpenApp: ${message.notification.title}/${message.notification.body}/${message.notification.titleLocKey}");

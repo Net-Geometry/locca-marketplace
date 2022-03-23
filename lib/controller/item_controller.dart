@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -137,7 +138,7 @@ class ItemController extends GetxController implements GetxService {
 
   void setQuantity(bool isIncrement, int stock) {
     if (isIncrement) {
-      if(_quantity >= stock) {
+      if(Get.find<SplashController>().configModel.moduleConfig.module.stock && _quantity >= stock) {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
         _quantity = _quantity + 1;

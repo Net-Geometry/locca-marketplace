@@ -92,7 +92,7 @@ class OrderView extends StatelessWidget {
 
                               Stack(children: [
                                 Container(
-                                  height: 60, width: 60,
+                                  height: 60, width: 60, alignment: Alignment.center,
                                   decoration: _isParcel ? BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                                     color: Theme.of(context).primaryColor.withOpacity(0.2),
@@ -101,9 +101,9 @@ class OrderView extends StatelessWidget {
                                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                                     child: CustomImage(
                                       image: _isParcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
-                                          '/${orderList[index].parcelCategory.image}' : '${Get.find<SplashController>().configModel.baseUrls
-                                          .storeImageUrl}/${orderList[index].store.logo}',
-                                      height: _isParcel ? 45 : 60, width: _isParcel ? 45 : 60, fit: _isParcel ? null : BoxFit.cover,
+                                          '/${orderList[index].parcelCategory != null ? orderList[index].parcelCategory.image : ''}'
+                                          : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${orderList[index].store.logo}',
+                                      height: _isParcel ? 35 : 60, width: _isParcel ? 35 : 60, fit: _isParcel ? null : BoxFit.cover,
                                     ),
                                   ),
                                 ),

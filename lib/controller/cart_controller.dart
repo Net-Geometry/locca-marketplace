@@ -1,7 +1,9 @@
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class CartController extends GetxController implements GetxService {
   final CartRepo cartRepo;
@@ -33,11 +35,15 @@ class CartController extends GetxController implements GetxService {
     update();
   }
 
-  void setQuantity(bool isIncrement, CartModel cart) {
+  void setQuantity(bool isIncrement, CartModel cart, int stock) {
     int index = _cartList.indexOf(cart);
     if (isIncrement) {
-      _cartList[index].quantity = _cartList[index].quantity + 1;
-      _amount = _amount + _cartList[index].discountedPrice;
+      if(Get.find<SplashController>().configModel.moduleConfig.module.stock && cartList[index].quantity >= stock) {
+        showCustomSnackBar('out_of_stock'.tr);
+      }else {
+        _cartList[index].quantity = _cartList[index].quantity + 1;
+        _amount = _amount + _cartList[index].discountedPrice;
+      }
     } else {
       _cartList[index].quantity = _cartList[index].quantity - 1;
       _amount = _amount - _cartList[index].discountedPrice;

@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
-import 'package:sixam_mart/view/screens/cart/widget/cart_product_widget.dart';
+import 'package:sixam_mart/view/screens/cart/widget/cart_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -75,7 +75,7 @@ class _CartScreenState extends State<CartScreen> {
                             shrinkWrap: true,
                             itemCount: cartController.cartList.length,
                             itemBuilder: (context, index) {
-                              return CartProductWidget(cart: cartController.cartList[index], cartIndex: index, addOns: _addOnsList[index], isAvailable: _availableList[index]);
+                              return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: _addOnsList[index], isAvailable: _availableList[index]);
                             },
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -85,22 +85,28 @@ class _CartScreenState extends State<CartScreen> {
                             Text('item_price'.tr, style: robotoRegular),
                             Text(PriceConverter.convertPrice(_itemPrice), style: robotoRegular),
                           ]),
-                          SizedBox(height: 10),
+                          SizedBox(height: Get.find<SplashController>().configModel.moduleConfig.module.addOn ? 10 : 0),
 
-                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('addons'.tr, style: robotoRegular),
-                            Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
-                          ]),
+                          Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('addons'.tr, style: robotoRegular),
+                              Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
+                            ],
+                          ) : SizedBox(),
 
-                          Padding(
+                          Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Padding(
                             padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
                             child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-                          ),
+                          ) : SizedBox(),
 
-                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('subtotal'.tr, style: robotoMedium),
-                            Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
-                          ]),
+                          Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('subtotal'.tr, style: robotoMedium),
+                              Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                            ],
+                          ) : SizedBox(),
 
 
                         ]),

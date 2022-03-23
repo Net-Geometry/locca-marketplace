@@ -96,7 +96,7 @@ class PopularStoreView extends StatelessWidget {
                               ? _storeList[index].discount.discount : 0,
                           discountType: 'percent', freeDelivery: _storeList[index].freeDelivery,
                         ),
-                        _storeList[index].open == 1 ? SizedBox() : NotAvailableWidget(isStore: true),
+                        (_storeList[index].open == 1 && _storeList[index].active) ? SizedBox() : NotAvailableWidget(isStore: true),
                         Positioned(
                           top: Dimensions.PADDING_SIZE_EXTRA_SMALL, right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
                           child: GetBuilder<WishListController>(builder: (wishController) {

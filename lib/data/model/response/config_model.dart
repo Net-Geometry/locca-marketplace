@@ -335,7 +335,6 @@ class ModuleConfig {
 }
 
 class Module {
-  OrderStatus orderStatus;
   bool orderPlaceToScheduleInterval;
   bool addOn;
   bool stock;
@@ -346,7 +345,7 @@ class Module {
   bool isParcel;
 
   Module(
-      {this.orderStatus,
+      {
         this.orderPlaceToScheduleInterval,
         this.addOn,
         this.stock,
@@ -358,9 +357,6 @@ class Module {
       });
 
   Module.fromJson(Map<String, dynamic> json) {
-    orderStatus = json['order_status'] != null
-        ? new OrderStatus.fromJson(json['order_status'])
-        : null;
     orderPlaceToScheduleInterval = json['order_place_to_schedule_interval'];
     addOn = json['add_on'];
     stock = json['stock'];
@@ -373,9 +369,6 @@ class Module {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    if (this.orderStatus != null) {
-      data['order_status'] = this.orderStatus.toJson();
-    }
     data['order_place_to_schedule_interval'] =
         this.orderPlaceToScheduleInterval;
     data['add_on'] = this.addOn;

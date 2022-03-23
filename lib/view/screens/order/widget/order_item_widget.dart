@@ -8,10 +8,10 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class OrderProductWidget extends StatelessWidget {
+class OrderItemWidget extends StatelessWidget {
   final OrderModel order;
   final OrderDetailsModel orderDetails;
-  OrderProductWidget({@required this.order, @required this.orderDetails});
+  OrderItemWidget({@required this.order, @required this.orderDetails});
   
   @override
   Widget build(BuildContext context) {
@@ -66,15 +66,15 @@ class OrderProductWidget extends StatelessWidget {
                 PriceConverter.convertPrice(orderDetails.price),
                 style: robotoMedium,
               )),
-              (Get.find<SplashController>().configModel.moduleConfig.module.unit
-              || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
+              ((Get.find<SplashController>().configModel.moduleConfig.module.unit && orderDetails.itemDetails.unitType != null)
+              || (Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg && Get.find<SplashController>().configModel.toggleVegNonVeg)) ? Container(
                 padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                   color: Theme.of(context).primaryColor,
                 ),
                 child: Text(
-                  Get.find<SplashController>().configModel.moduleConfig.module.unit ? orderDetails.itemDetails.unitType
+                  Get.find<SplashController>().configModel.moduleConfig.module.unit ? orderDetails.itemDetails.unitType ?? ''
                       : orderDetails.itemDetails.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                 ),
@@ -85,7 +85,7 @@ class OrderProductWidget extends StatelessWidget {
         ),
       ]),
 
-      _addOnText.isNotEmpty ? Padding(
+      (Get.find<SplashController>().configModel.moduleConfig.module.addOn && _addOnText.isNotEmpty) ? Padding(
         padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
         child: Row(children: [
           SizedBox(width: 60),

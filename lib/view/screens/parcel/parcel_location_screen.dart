@@ -94,17 +94,21 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                   shrinkWrap: true,
                   itemCount: locationController.addressList.length,
                   itemBuilder: (context, index) {
-                    return Center(child: SizedBox(width: 700, child: AddressWidget(
-                      address: locationController.addressList[index],
-                      fromAddress: false,
-                      onTap: () {
-                        if(parcelController.isPickedUp) {
-                          parcelController.setPickupAddress(locationController.addressList[index], true);
-                        }else {
-                          parcelController.setDestinationAddress(locationController.addressList[index]);
-                        }
-                      },
-                    )));
+                    if(locationController.addressList[index].zoneId == locationController.getUserAddress().zoneId) {
+                      return Center(child: SizedBox(width: 700, child: AddressWidget(
+                        address: locationController.addressList[index],
+                        fromAddress: false,
+                        onTap: () {
+                          if(parcelController.isPickedUp) {
+                            parcelController.setPickupAddress(locationController.addressList[index], true);
+                          }else {
+                            parcelController.setDestinationAddress(locationController.addressList[index]);
+                          }
+                        },
+                      )));
+                    }else {
+                      return SizedBox();
+                    }
                   },
                 ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())) : SizedBox();
               }),

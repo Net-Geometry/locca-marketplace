@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
@@ -15,7 +16,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/screens/order/widget/order_product_widget.dart';
+import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
@@ -193,45 +194,54 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   itemCount: orderController.orderDetails.length,
                   padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
-                    return OrderProductWidget(order: _order, orderDetails: orderController.orderDetails[index]);
+                    return OrderItemWidget(order: _order, orderDetails: orderController.orderDetails[index]);
                   },
                 ),
                 SizedBox(height: _parcel ? Dimensions.PADDING_SIZE_LARGE : 0),
 
-                (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('additional_note'.tr, style: robotoRegular),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                  Container(
-                    width: Dimensions.WEB_MAX_WIDTH,
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      border: Border.all(width: 1, color: Theme.of(context).disabledColor),
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  (Get.find<SplashController>().getModule(_order.moduleType).orderAttachment && _order.orderAttachment != null
+                  && _order.orderAttachment.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('prescription'.tr, style: robotoRegular),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    InkWell(
+                      onTap: () => openDialog(context, '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}'),
+                      child: Center(child: ClipRRect(
+                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        child: CustomImage(
+                          image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}',
+                          width: 100, height: 100,
+                        ),
+                      )),
                     ),
-                    child: Text(
-                      _order.orderNote,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                    ),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                ]) : SizedBox(),
+                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  ]) : SizedBox(),
+                  SizedBox(width: (Get.find<SplashController>().getModule(_order.moduleType).orderAttachment
+                      && _order.orderAttachment != null && _order.orderAttachment.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
 
-                (Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment && _order.orderAttachment != null
-                && _order.orderAttachment.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('prescription'.tr, style: robotoRegular),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                  Center(child: ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                    child: CustomImage(
-                      image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}',
-                      width: 200,
-                    ),
-                  )),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                ]) : SizedBox(),
+                  (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('additional_note'.tr, style: robotoRegular),
+                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      Container(
+                        width: Dimensions.WEB_MAX_WIDTH,
+                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          border: Border.all(width: 1, color: Theme.of(context).disabledColor),
+                        ),
+                        child: Text(
+                          _order.orderNote,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                        ),
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    ]),
+                  ) : SizedBox(),
+                ]),
 
                 CardWidget(showCard: _parcel, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                  Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModule(_order.moduleType).showRestaurantText
                       ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Row(children: [
@@ -279,18 +289,26 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]),
                   SizedBox(height: 10),
 
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('addons'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
-                  ]),
+                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('addons'.tr, style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
+                    ],
+                  ) : SizedBox(),
 
-                  Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
+                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Divider(
+                    thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
+                  ) : SizedBox(),
 
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('subtotal'.tr, style: robotoMedium),
-                    Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
-                  ]),
-                  SizedBox(height: 10),
+                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('subtotal'.tr, style: robotoMedium),
+                      Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                    ],
+                  ) : SizedBox(),
+                  SizedBox(height: Get.find<SplashController>().getModule(_order.moduleType).addOn ? 10 : 0),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('discount'.tr, style: robotoRegular),
@@ -439,4 +457,32 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       ),
     );
   }
+
+  void openDialog(BuildContext context, String imageUrl) => showDialog(
+    context: context,
+    builder: (BuildContext context) {
+      return Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_LARGE)),
+        child: Stack(children: [
+
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.RADIUS_LARGE),
+            child: PhotoView(
+              tightMode: true,
+              imageProvider: NetworkImage(imageUrl),
+              heroAttributes: PhotoViewHeroAttributes(tag: imageUrl),
+            ),
+          ),
+
+          Positioned(top: 0, right: 0, child: IconButton(
+            splashRadius: 5,
+            onPressed: () => Get.back(),
+            icon: Icon(Icons.cancel, color: Colors.red),
+          )),
+
+        ]),
+      );
+    },
+  );
+
 }

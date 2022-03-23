@@ -28,10 +28,10 @@ class ModuleView extends StatelessWidget {
       GetBuilder<BannerController>(builder: (bannerController) {
         return bannerController.featuredBannerList == null ? BannerView(
           bannerController: bannerController, bannerList: bannerController.featuredBannerList,
-          bannerDataList: bannerController.featuredBannerDataList,
+          bannerDataList: bannerController.featuredBannerDataList, isFeatured: true,
         ) : bannerController.featuredBannerList.length == 0 ? SizedBox() : BannerView(
           bannerController: bannerController, bannerList: bannerController.featuredBannerList,
-          bannerDataList: bannerController.featuredBannerDataList,
+          bannerDataList: bannerController.featuredBannerDataList, isFeatured: true,
         );
       }),
 

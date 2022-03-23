@@ -3,6 +3,7 @@ import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -18,7 +19,8 @@ class BannerView extends StatelessWidget {
   final BannerController bannerController;
   final List<String> bannerList;
   final List<dynamic> bannerDataList;
-  BannerView({@required this.bannerController, @required this.bannerList, @required this.bannerDataList});
+  final bool isFeatured;
+  BannerView({@required this.bannerController, @required this.bannerList, @required this.bannerDataList, this.isFeatured = false});
 
   @override
   Widget build(BuildContext context) {
@@ -57,9 +59,17 @@ class BannerView extends StatelessWidget {
                       );
                     }else if(bannerDataList[index] is Store) {
                       Store _store = bannerDataList[index];
+                      if(isFeatured && Get.find<SplashController>().moduleList != null) {
+                        for(ModuleModel module in Get.find<SplashController>().moduleList) {
+                          if(module.id == _store.moduleId) {
+                            Get.find<SplashController>().setModule(module);
+                            break;
+                          }
+                        }
+                      }
                       Get.toNamed(
-                        RouteHelper.getStoreRoute(_store.id, 'banner'),
-                        arguments: StoreScreen(store: _store, fromModule: false),
+                        RouteHelper.getStoreRoute(_store.id, isFeatured ? 'module' : 'banner'),
+                        arguments: StoreScreen(store: _store, fromModule: isFeatured),
                       );
                     }else if(bannerDataList[index] is BasicCampaignModel) {
                       BasicCampaignModel _campaign = bannerDataList[index];

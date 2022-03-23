@@ -1,4 +1,3 @@
-
 import 'package:sixam_mart/data/model/response/item_model.dart';
 
 class CartModel {
@@ -10,6 +9,7 @@ class CartModel {
   List<AddOn> _addOnIds;
   List<AddOns> _addOns;
   bool _isCampaign;
+  int _stock;
   Item _item;
 
   CartModel(
@@ -21,6 +21,7 @@ class CartModel {
         List<AddOn> addOnIds,
         List<AddOns> addOns,
         bool isCampaign,
+        int stock,
         Item item) {
     this._price = price;
     this._discountedPrice = discountedPrice;
@@ -30,6 +31,7 @@ class CartModel {
     this._addOnIds = addOnIds;
     this._addOns = addOns;
     this._isCampaign = isCampaign;
+    this._stock = stock;
     this._item = item;
   }
 
@@ -44,6 +46,7 @@ class CartModel {
   List<AddOn> get addOnIds => _addOnIds;
   List<AddOns> get addOns => _addOns;
   bool get isCampaign => _isCampaign;
+  int get stock => _stock;
   Item get item => _item;
 
   CartModel.fromJson(Map<String, dynamic> json) {
@@ -57,6 +60,7 @@ class CartModel {
     }
     _discountAmount = json['discount_amount'].toDouble();
     _quantity = json['quantity'];
+    _stock = json['stock'];
     if (json['add_on_ids'] != null) {
       _addOnIds = [];
       json['add_on_ids'].forEach((v) {
@@ -91,6 +95,7 @@ class CartModel {
       data['add_ons'] = this._addOns.map((v) => v.toJson()).toList();
     }
     data['is_campaign'] = this._isCampaign;
+    data['stock'] = this._stock;
     data['item'] = this._item.toJson();
     return data;
   }

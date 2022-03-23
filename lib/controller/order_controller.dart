@@ -385,7 +385,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   void pickImage() async {
-    _orderAttachment = await ImagePicker().pickImage(source: ImageSource.gallery);
+    _orderAttachment = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 50);
     update();
   }
 

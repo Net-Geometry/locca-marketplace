@@ -48,7 +48,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
               parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.17 : 0.20)),
+                  childAspectRatio: (1/0.20),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
                 itemCount: parcelController.parcelCategoryList.length,
@@ -66,14 +66,14 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       child: Row(children: [
 
                         Container(
-                          height: 50, width: 50, alignment: Alignment.center,
+                          height: 55, width: 55, alignment: Alignment.center,
                           decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.2), shape: BoxShape.circle),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
                                   '/${parcelController.parcelCategoryList[index].image}',
-                              height: 25, width: 25,
+                              height: 30, width: 30,
                             ),
                           ),
                         ),

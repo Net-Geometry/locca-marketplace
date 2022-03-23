@@ -385,7 +385,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : SizedBox(),
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text('subtotal'.tr, style: robotoMedium),
+                          Text(_module.addOn ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
                           Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
                         ]),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

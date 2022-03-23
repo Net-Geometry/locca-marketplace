@@ -13,12 +13,12 @@ import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class CartProductWidget extends StatelessWidget {
+class CartItemWidget extends StatelessWidget {
   final CartModel cart;
   final int cartIndex;
   final List<AddOns> addOns;
   final bool isAvailable;
-  CartProductWidget({@required this.cart, @required this.cartIndex, @required this.isAvailable, @required this.addOns});
+  CartItemWidget({@required this.cart, @required this.cartIndex, @required this.isAvailable, @required this.addOns});
 
   @override
   Widget build(BuildContext context) {
@@ -129,15 +129,15 @@ class CartProductWidget extends StatelessWidget {
                       ),
 
                       Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        (Get.find<SplashController>().configModel.moduleConfig.module.unit
-                        || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
+                        ((Get.find<SplashController>().configModel.moduleConfig.module.unit && cart.item.unitType != null)
+                        || (Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg && Get.find<SplashController>().configModel.toggleVegNonVeg)) ? Container(
                           padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             color: Theme.of(context).primaryColor,
                           ),
                           child: Text(
-                            Get.find<SplashController>().configModel.moduleConfig.module.unit ? cart.item.unitType
+                            Get.find<SplashController>().configModel.moduleConfig.module.unit ? cart.item.unitType ?? ''
                                 : cart.item.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                           ),
@@ -147,7 +147,7 @@ class CartProductWidget extends StatelessWidget {
                           QuantityButton(
                             onTap: () {
                               if (cart.quantity > 1) {
-                                Get.find<CartController>().setQuantity(false, cart);
+                                Get.find<CartController>().setQuantity(false, cart, cart.stock);
                               }else {
                                 Get.find<CartController>().removeFromCart(cartIndex);
                               }
@@ -156,7 +156,7 @@ class CartProductWidget extends StatelessWidget {
                           ),
                           Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                           QuantityButton(
-                            onTap: () => Get.find<CartController>().setQuantity(true, cart),
+                            onTap: () => Get.find<CartController>().setQuantity(true, cart, cart.stock),
                             isIncrement: true,
                           ),
                         ]),
@@ -174,7 +174,7 @@ class CartProductWidget extends StatelessWidget {
 
                     ]),
 
-                    _addOnText.isNotEmpty ? Padding(
+                    (Get.find<SplashController>().configModel.moduleConfig.module.addOn && _addOnText.isNotEmpty) ? Padding(
                       padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                       child: Row(children: [
                         SizedBox(width: 80),
