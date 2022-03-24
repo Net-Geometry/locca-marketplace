@@ -12,7 +12,8 @@ import 'package:get/get.dart';
 class RateReviewScreen extends StatefulWidget {
   final List<OrderDetailsModel> orderDetailsList;
   final DeliveryMan deliveryMan;
-  RateReviewScreen({@required this.orderDetailsList, @required this.deliveryMan});
+  final int orderID;
+  RateReviewScreen({@required this.orderDetailsList, @required this.deliveryMan, @required this.orderID});
 
   @override
   _RateReviewScreenState createState() => _RateReviewScreenState();
@@ -24,7 +25,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: widget.deliveryMan == null ? 1 : 2, initialIndex: 0, vsync: this);
+    _tabController = TabController(length: (widget.deliveryMan == null || widget.orderDetailsList.length == 0) ? 1 : 2, initialIndex: 0, vsync: this);
     Get.find<ItemController>().initRatingData(widget.orderDetailsList);
   }
   @override
@@ -45,11 +46,13 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
               indicatorWeight: 3,
               unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
               labelStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-              tabs: widget.deliveryMan != null ? [
+              tabs: widget.orderDetailsList.length > 0 ? widget.deliveryMan != null ? [
                 Tab(text: widget.orderDetailsList.length > 1 ? 'items'.tr : 'item'.tr),
                 Tab(text: 'delivery_man'.tr),
               ] : [
                 Tab(text: widget.orderDetailsList.length > 1 ? 'items'.tr : 'item'.tr),
+              ] : [
+                Tab(text: 'delivery_man'.tr),
               ],
             ),
           ),
@@ -57,11 +60,13 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
 
         Expanded(child: TabBarView(
           controller: _tabController,
-          children: widget.deliveryMan != null ? [
+          children: widget.orderDetailsList.length > 0 ? widget.deliveryMan != null ? [
             ItemReviewWidget(orderDetailsList: widget.orderDetailsList),
-            DeliveryManReviewWidget(deliveryMan: widget.deliveryMan, orderID: widget.orderDetailsList[0].orderId.toString()),
+            DeliveryManReviewWidget(deliveryMan: widget.deliveryMan, orderID: widget.orderID.toString()),
           ] : [
             ItemReviewWidget(orderDetailsList: widget.orderDetailsList),
+          ] : [
+            DeliveryManReviewWidget(deliveryMan: widget.deliveryMan, orderID: widget.orderID.toString()),
           ],
         )),
 

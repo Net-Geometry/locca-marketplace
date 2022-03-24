@@ -406,7 +406,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               ),
             ),
 
-            (_order.orderStatus == 'delivered' && orderController.orderDetails[0].itemCampaignId == null) ? Center(
+            (_order.orderStatus == 'delivered' && (_parcel ? _order.deliveryMan != null : orderController.orderDetails[0].itemCampaignId == null)) ? Center(
               child: Container(
                 width: Dimensions.WEB_MAX_WIDTH,
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
@@ -422,7 +422,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       }
                     });
                     Get.toNamed(RouteHelper.getReviewRoute(), arguments: RateReviewScreen(
-                      orderDetailsList: _orderDetailsList, deliveryMan: _order.deliveryMan,
+                      orderDetailsList: _orderDetailsList, deliveryMan: _order.deliveryMan, orderID: _order.id,
                     ));
                   },
                 ),

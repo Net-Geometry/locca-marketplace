@@ -97,7 +97,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                         if (itemController.deliveryManRating == 0) {
                           showCustomSnackBar('give_a_rating'.tr);
                         } else if (_controller.text.isEmpty) {
-                          showCustomSnackBar('write_a_review');
+                          showCustomSnackBar('write_a_review'.tr);
                         } else {
                           FocusScopeNode currentFocus = FocusScope.of(context);
                           if (!currentFocus.hasPrimaryFocus) {

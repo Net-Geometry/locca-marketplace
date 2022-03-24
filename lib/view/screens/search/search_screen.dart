@@ -162,11 +162,11 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                             ),
                             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                            Text(
+                            Expanded(child: Text(
                               searchController.suggestedItemList[index].name,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                               maxLines: 2, overflow: TextOverflow.ellipsis,
-                            ),
+                            )),
                           ]),
                         ),
                       );

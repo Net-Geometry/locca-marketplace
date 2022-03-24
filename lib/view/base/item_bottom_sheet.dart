@@ -199,15 +199,15 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                   ),
 
                   Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    (Get.find<SplashController>().configModel.moduleConfig.module.unit
-                     || Get.find<SplashController>().configModel.toggleVegNonVeg) ? Container(
+                    ((Get.find<SplashController>().configModel.moduleConfig.module.unit && widget.item.unitType != null)
+                    || (Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg && Get.find<SplashController>().configModel.toggleVegNonVeg)) ? Container(
                       padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                         color: Theme.of(context).primaryColor,
                       ),
                       child: Text(
-                        Get.find<SplashController>().configModel.moduleConfig.module.unit ? widget.item.unitType
+                        Get.find<SplashController>().configModel.moduleConfig.module.unit ? widget.item.unitType ?? ''
                             : widget.item.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
                       ),
