@@ -1,3 +1,4 @@
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -16,7 +17,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetPlatform.isDesktop ? WebMenuBar() : AppBar(
+    return ResponsiveHelper.isDesktop(context) ? WebMenuBar() : AppBar(
       title: Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyText1.color)),
       centerTitle: true,
       leading: isBackButtonExist ? IconButton(

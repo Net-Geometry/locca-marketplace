@@ -45,6 +45,7 @@ class HomeScreen extends StatefulWidget {
       }
     }
     Get.find<SplashController>().getModules();
+    print('--------${Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null}');
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null) {
       Get.find<BannerController>().getFeaturedBanner();
       Get.find<StoreController>().getFeaturedStoreList();
@@ -74,7 +75,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<SplashController>(builder: (splashController) {
-      bool _showMobileModule = !GetPlatform.isWeb && splashController.module == null && splashController.configModel.module == null;
+      bool _showMobileModule = !ResponsiveHelper.isDesktop(context) && splashController.module == null && splashController.configModel.module == null;
       bool _isParcel = splashController.module != null && splashController.configModel.moduleConfig.module.isParcel;
 
       return Scaffold(

@@ -6,6 +6,7 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
@@ -50,8 +51,8 @@ class SplashController extends GetxController implements GetxService {
     return _isSuccess;
   }
 
-  Future<void> initSharedData() async {
-    if(!GetPlatform.isWeb) {
+  Future<void> initSharedData(BuildContext context) async {
+    if(!ResponsiveHelper.isDesktop(context)) {
       await splashRepo.setModule(null);
     }
     _module = await splashRepo.initSharedData();

@@ -75,7 +75,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if(GetPlatform.isWeb) {
-      Get.find<SplashController>().initSharedData();
+      Get.find<SplashController>().initSharedData(context);
       Get.find<CartController>().getCartData();
       _route();
     }

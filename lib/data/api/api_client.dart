@@ -33,7 +33,7 @@ class ApiClient extends GetxService {
       _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
     }catch(e) {}
     int _moduleID;
-    if(GetPlatform.isWeb && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
+    if(GetPlatform.isDesktop && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
       try {
         _moduleID = ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.MODULE_ID))).id;
       }catch(e) {}

@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -125,7 +126,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
               }else if(parcelController.destinationAddress == null) {
                 showCustomSnackBar('select_destination_address'.tr);
               }else {
-                if(GetPlatform.isWeb) {
+                if(ResponsiveHelper.isDesktop(context)) {
                   Get.dialog(Dialog(
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
                     insetPadding: EdgeInsets.all(30),

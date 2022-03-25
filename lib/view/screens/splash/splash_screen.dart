@@ -49,7 +49,6 @@ class _SplashScreenState extends State<SplashScreen> {
       _firstTime = false;
     });
 
-    Get.find<SplashController>().initSharedData();
     Get.find<CartController>().getCartData();
     _route();
 
@@ -106,6 +105,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    Get.find<SplashController>().initSharedData(context);
+
     return Scaffold(
       key: _globalKey,
       body: GetBuilder<SplashController>(builder: (splashController) {
