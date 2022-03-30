@@ -19,7 +19,7 @@ class OrderShimmer extends StatelessWidget {
             width: Dimensions.WEB_MAX_WIDTH,
             child: Shimmer(
               duration: Duration(seconds: 2),
-              enabled: orderController.runningOrderList == null,
+              enabled: orderController.runningOrderModel == null,
               child: Column(children: [
 
                 Row(children: [

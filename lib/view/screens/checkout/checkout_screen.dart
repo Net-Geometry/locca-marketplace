@@ -375,14 +375,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                        Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('prescription'.tr, style: robotoMedium),
-                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                          ImagePickerWidget(
-                            image: '', pickedFile: orderController.orderAttachment,
-                            onTap: () => orderController.pickImage(),
-                          ),
-                        ]) : SizedBox(),
+                        Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(children: [
+                              Text('prescription'.tr, style: robotoMedium),
+                              SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              Text(
+                                '(${'max_size_2_mb'.tr})',
+                                style: robotoRegular.copyWith(
+                                  fontSize: Dimensions.fontSizeExtraSmall,
+                                  color: Theme.of(context).errorColor,
+                                ),
+                              ),
+                            ]),
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            ImagePickerWidget(
+                              image: '', rawFile: orderController.rawAttachment,
+                              onTap: () => orderController.pickImage(),
+                            ),
+                          ],
+                        ) : SizedBox(),
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text(_module.addOn ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),

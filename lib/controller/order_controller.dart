@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -10,6 +12,7 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/timeslote_model.dart';
 import 'package:sixam_mart/data/repository/order_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
@@ -21,8 +24,8 @@ class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;
   OrderController({@required this.orderRepo});
 
-  List<OrderModel> _runningOrderList;
-  List<OrderModel> _historyOrderList;
+  PaginatedOrderModel _runningOrderModel;
+  PaginatedOrderModel _historyOrderModel;
   List<OrderDetailsModel> _orderDetails;
   int _paymentMethodIndex = 0;
   OrderModel _trackModel;
@@ -35,19 +38,12 @@ class OrderController extends GetxController implements GetxService {
   int _selectedDateSlot = 0;
   int _selectedTimeSlot = 0;
   double _distance;
-  bool _runningPaginate = false;
-  int _runningPageSize;
-  List<int> _runningOffsetList = [];
-  int _runningOffset = 1;
-  bool _historyPaginate = false;
-  int _historyPageSize;
-  List<int> _historyOffsetList = [];
-  int _historyOffset = 1;
   int _addressIndex = -1;
   XFile _orderAttachment;
+  Uint8List _rawAttachment;
 
-  List<OrderModel> get runningOrderList => _runningOrderList;
-  List<OrderModel> get historyOrderList => _historyOrderList;
+  PaginatedOrderModel get runningOrderModel => _runningOrderModel;
+  PaginatedOrderModel get historyOrderModel => _historyOrderModel;
   List<OrderDetailsModel> get orderDetails => _orderDetails;
   int get paymentMethodIndex => _paymentMethodIndex;
   OrderModel get trackModel => _trackModel;
@@ -60,87 +56,47 @@ class OrderController extends GetxController implements GetxService {
   int get selectedDateSlot => _selectedDateSlot;
   int get selectedTimeSlot => _selectedTimeSlot;
   double get distance => _distance;
-  bool get runningPaginate => _runningPaginate;
-  int get runningPageSize => _runningPageSize;
-  int get runningOffset => _runningOffset;
-  bool get historyPaginate => _historyPaginate;
-  int get historyPageSize => _historyPageSize;
-  int get historyOffset => _historyOffset;
   int get addressIndex => _addressIndex;
   XFile get orderAttachment => _orderAttachment;
+  Uint8List get rawAttachment => _rawAttachment;
 
   Future<void> getRunningOrders(int offset) async {
     if(offset == 1) {
-      _runningOffsetList = [];
-      _runningOffset = 1;
-      _runningOrderList = null;
+      _runningOrderModel = null;
       update();
     }
-    if (!_runningOffsetList.contains(offset)) {
-      _runningOffsetList.add(offset);
-      Response response = await orderRepo.getRunningOrderList(offset);
-      if (response.statusCode == 200) {
-        if (offset == 1) {
-          _runningOrderList = [];
-        }
-        _runningOrderList.addAll(PaginatedOrderModel.fromJson(response.body).orders);
-        _runningPageSize = PaginatedOrderModel.fromJson(response.body).totalSize;
-        _runningPaginate = false;
-        update();
-      } else {
-        ApiChecker.checkApi(response);
+    Response response = await orderRepo.getRunningOrderList(offset);
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _runningOrderModel = PaginatedOrderModel.fromJson(response.body);
+      }else {
+        _runningOrderModel.orders.addAll(PaginatedOrderModel.fromJson(response.body).orders);
+        _runningOrderModel.offset = PaginatedOrderModel.fromJson(response.body).offset;
+        _runningOrderModel.totalSize = PaginatedOrderModel.fromJson(response.body).totalSize;
       }
+      update();
     } else {
-      if(_runningPaginate) {
-        _runningPaginate = false;
-        update();
-      }
+      ApiChecker.checkApi(response);
     }
   }
 
   Future<void> getHistoryOrders(int offset) async {
     if(offset == 1) {
-      _historyOffsetList = [];
-      _historyOrderList = null;
+      _historyOrderModel = null;
       update();
     }
-    _historyOffset = offset;
-    if (!_historyOffsetList.contains(offset)) {
-      _historyOffsetList.add(offset);
-      Response response = await orderRepo.getHistoryOrderList(offset);
-      if (response.statusCode == 200) {
-        if (offset == 1) {
-          _historyOrderList = [];
-        }
-        _historyOrderList.addAll(PaginatedOrderModel.fromJson(response.body).orders);
-        _historyPageSize = PaginatedOrderModel.fromJson(response.body).totalSize;
-        _historyPaginate = false;
-        update();
-      } else {
-        ApiChecker.checkApi(response);
+    Response response = await orderRepo.getHistoryOrderList(offset);
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _historyOrderModel = PaginatedOrderModel.fromJson(response.body);
+      }else {
+        _historyOrderModel.orders.addAll(PaginatedOrderModel.fromJson(response.body).orders);
+        _historyOrderModel.offset = PaginatedOrderModel.fromJson(response.body).offset;
+        _historyOrderModel.totalSize = PaginatedOrderModel.fromJson(response.body).totalSize;
       }
+      update();
     } else {
-      if(_historyPaginate) {
-        _historyPaginate = false;
-        update();
-      }
-    }
-  }
-
-  void showBottomLoader(bool isRunning) {
-    if(isRunning) {
-      _runningPaginate = true;
-    }else {
-      _historyPaginate = true;
-    }
-    update();
-  }
-
-  void setOffset(int offset, bool isRunning) {
-    if(isRunning) {
-      _runningOffset = offset;
-    }else {
-      _historyOffset = offset;
+      ApiChecker.checkApi(response);
     }
   }
 
@@ -208,6 +164,7 @@ class OrderController extends GetxController implements GetxService {
       String orderID = response.body['order_id'].toString();
       callback(true, message, orderID);
       _orderAttachment = null;
+      _rawAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
     } else {
       callback(false, response.statusText, '-1');
@@ -227,6 +184,7 @@ class OrderController extends GetxController implements GetxService {
     _selectedTimeSlot = 0;
     _distance = null;
     _orderAttachment = null;
+    _rawAttachment = null;
   }
 
   void setAddressIndex(int index) {
@@ -242,13 +200,13 @@ class OrderController extends GetxController implements GetxService {
     Get.back();
     if (response.statusCode == 200) {
       OrderModel orderModel;
-      for(OrderModel order in _runningOrderList) {
+      for(OrderModel order in _runningOrderModel.orders) {
         if(order.id == orderID) {
           orderModel = order;
           break;
         }
       }
-      _runningOrderList.remove(orderModel);
+      _runningOrderModel.orders.remove(orderModel);
       _showCancelled = true;
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
@@ -386,6 +344,10 @@ class OrderController extends GetxController implements GetxService {
 
   void pickImage() async {
     _orderAttachment = await ImagePicker().pickImage(source: ImageSource.gallery, imageQuality: 50);
+    if(_orderAttachment != null) {
+      _orderAttachment = await NetworkInfo.compressImage(_orderAttachment);
+      _rawAttachment = await _orderAttachment.readAsBytes();
+    }
     update();
   }
 

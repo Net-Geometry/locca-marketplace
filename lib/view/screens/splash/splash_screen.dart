@@ -105,7 +105,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    Get.find<SplashController>().initSharedData(context);
+    Get.find<SplashController>().initSharedData();
 
     return Scaffold(
       key: _globalKey,
@@ -116,7 +116,7 @@ class _SplashScreenState extends State<SplashScreen> {
             children: [
               Image.asset(Images.logo, width: 200),
               /*SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25)),*/
+              Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25)),*/
             ],
           ) : NoInternetScreen(child: SplashScreen(orderID: widget.orderID)),
         );

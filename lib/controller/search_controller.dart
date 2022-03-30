@@ -224,8 +224,8 @@ class SearchController extends GetxController implements GetxService {
             _itemResultText = query;
             _searchItemList = [];
             _allItemList = [];
-            _searchItemList.addAll(ItemModel.fromJson(response.body).products);
-            _allItemList.addAll(ItemModel.fromJson(response.body).products);
+            _searchItemList.addAll(ItemModel.fromJson(response.body).items);
+            _allItemList.addAll(ItemModel.fromJson(response.body).items);
           }
         }
       } else {

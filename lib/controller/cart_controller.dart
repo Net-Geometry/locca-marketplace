@@ -10,27 +10,20 @@ class CartController extends GetxController implements GetxService {
   CartController({@required this.cartRepo});
 
   List<CartModel> _cartList = [];
-  double _amount = 0.0;
 
   List<CartModel> get cartList => _cartList;
-  double get amount => _amount;
 
   void getCartData() {
     _cartList = [];
     _cartList.addAll(cartRepo.getCartList());
-    _cartList.forEach((cart) {
-      _amount = _amount + (cart.discountedPrice * cart.quantity);
-    });
   }
 
   void addToCart(CartModel cartModel, int index) {
-    if(index != null) {
-      _amount = _amount - (_cartList[index].discountedPrice * _cartList[index].quantity);
+    if(index != null && index != -1) {
       _cartList.replaceRange(index, index+1, [cartModel]);
     }else {
       _cartList.add(cartModel);
     }
-    _amount = _amount + (cartModel.discountedPrice * cartModel.quantity);
     cartRepo.addToCartList(_cartList);
     update();
   }
@@ -42,11 +35,9 @@ class CartController extends GetxController implements GetxService {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
         _cartList[index].quantity = _cartList[index].quantity + 1;
-        _amount = _amount + _cartList[index].discountedPrice;
       }
     } else {
       _cartList[index].quantity = _cartList[index].quantity - 1;
-      _amount = _amount - _cartList[index].discountedPrice;
     }
     cartRepo.addToCartList(_cartList);
 
@@ -54,7 +45,6 @@ class CartController extends GetxController implements GetxService {
   }
 
   void removeFromCart(int index) {
-    _amount = _amount - (_cartList[index].discountedPrice * _cartList[index].quantity);
     _cartList.removeAt(index);
     cartRepo.addToCartList(_cartList);
     update();
@@ -68,23 +58,22 @@ class CartController extends GetxController implements GetxService {
 
   void clearCartList() {
     _cartList = [];
-    _amount = 0;
     cartRepo.addToCartList(_cartList);
     update();
   }
 
-  bool isExistInCart(CartModel cartModel, bool isUpdate, int cartIndex) {
+  int isExistInCart(int itemID, String variationType, bool isUpdate, int cartIndex) {
     for(int index=0; index<_cartList.length; index++) {
-      if(_cartList[index].item.id == cartModel.item.id && (_cartList[index].variation.length > 0 ? _cartList[index].variation[0].type
-          == cartModel.variation[0].type : true)) {
+      if(_cartList[index].item.id == itemID && (_cartList[index].variation.length > 0 ? _cartList[index].variation[0].type
+          == variationType : true)) {
         if((isUpdate && index == cartIndex)) {
-          return false;
+          return -1;
         }else {
-          return true;
+          return index;
         }
       }
     }
-    return false;
+    return -1;
   }
 
   bool existAnotherStoreItem(int storeID) {
@@ -99,7 +88,6 @@ class CartController extends GetxController implements GetxService {
   void removeAllAndAddToCart(CartModel cartModel) {
     _cartList = [];
     _cartList.add(cartModel);
-    _amount = cartModel.discountedPrice * cartModel.quantity;
     cartRepo.addToCartList(_cartList);
     update();
   }

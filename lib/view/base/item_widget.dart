@@ -110,15 +110,15 @@ class ItemWidget extends StatelessWidget {
                   ),
                   SizedBox(height: isStore ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
-                  Text(
-                    isStore ? store.address : item.storeName ?? '',
+                  (isStore ? store.address != null : item.storeName != null) ? Text(
+                    isStore ? store.address ?? '' : item.storeName ?? '',
                     style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeExtraSmall,
                       color: Theme.of(context).disabledColor,
                     ),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
-                  ),
-                  SizedBox(height: (_desktop || isStore) ? 5 : 0),
+                  ) : SizedBox(),
+                  SizedBox(height: ((_desktop || isStore) && (isStore ? store.address != null : item.storeName != null)) ? 5 : 0),
 
                   !isStore ? RatingBar(
                     rating: isStore ? store.avgRating : item.avgRating, size: _desktop ? 15 : 12,

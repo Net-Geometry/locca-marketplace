@@ -120,7 +120,6 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
           (price - PriceConverter.convertWithDiscount(price, _discount, _discountType)),
           itemController.quantity, _addOnIdList, _addOnsList, widget.isCampaign, _stock, widget.item,
         );
-        //bool isExistInCart = Get.find<CartController>().isExistInCart(_cartModel, fromCart, cartIndex);
 
         return SingleChildScrollView(
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -251,6 +250,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                   shrinkWrap: true,
                   itemCount: widget.item.choiceOptions.length,
                   physics: NeverScrollableScrollPhysics(),
+                  padding: EdgeInsets.zero,
                   itemBuilder: (context, index) {
                     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(widget.item.choiceOptions[index].title, style: robotoMedium),
@@ -264,11 +264,12 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         ),
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
                         itemCount: widget.item.choiceOptions[index].options.length,
                         itemBuilder: (context, i) {
                           return InkWell(
                             onTap: () {
-                              itemController.setCartVariationIndex(index, i);
+                              itemController.setCartVariationIndex(index, i, widget.item);
                             },
                             child: Container(
                               alignment: Alignment.center,
@@ -334,6 +335,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                       shrinkWrap: true,
                       physics: NeverScrollableScrollPhysics(),
                       itemCount: widget.item.addOns.length,
+                      padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return InkWell(
                           onTap: () {
@@ -464,8 +466,8 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
                         ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
                     buttonText: (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0)
-                        ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr : widget.cart != null
-                        ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                        ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
+                        : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
                     onPressed: (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0) ? null : () {
                       Get.back();
                       if(widget.isCampaign) {
@@ -486,37 +488,13 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             },
                           ), barrierDismissible: false);
                         } else {
-                          Get.find<CartController>().addToCart(_cartModel, widget.cartIndex);
+                          Get.find<CartController>().addToCart(
+                            _cartModel, widget.cartIndex != null ? widget.cartIndex : itemController.cartIndex,
+                          );
                           _showCartSnackBar(context);
                         }
                       }
                     },
-                    /*onPressed: (!isExistInCart) ? () {
-                      if (!isExistInCart) {
-                        Get.back();
-                        if(isCampaign) {
-                          Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                            fromCart: false, cartList: [_cartModel],
-                          ));
-                        }else {
-                          if (Get.find<CartController>().existAnotherRestaurantProduct(_cartModel.product.restaurantId)) {
-                            Get.dialog(ConfirmationDialog(
-                              icon: Images.warning,
-                              title: 'are_you_sure_to_reset'.tr,
-                              description: 'if_you_continue'.tr,
-                              onYesPressed: () {
-                                Get.back();
-                                Get.find<CartController>().removeAllAndAddToCart(_cartModel);
-                                _showCartSnackBar(context);
-                              },
-                            ), barrierDismissible: false);
-                          } else {
-                            Get.find<CartController>().addToCart(_cartModel, cartIndex);
-                            _showCartSnackBar(context);
-                          }
-                        }
-                      }
-                    } : null,*/
 
                   )),
                 ]),

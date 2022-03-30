@@ -83,6 +83,13 @@ class SplashRepo {
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
       sharedPreferences.getString(AppConstants.LANGUAGE_CODE), module != null ? module.id : null,
     );
+    // if(module == null && ResponsiveHelper.isDesktop(context)) {
+    //   await sharedPreferences.remove(AppConstants.USER_ADDRESS);
+    //   apiClient.updateHeader(
+    //     sharedPreferences.getString(AppConstants.TOKEN), null,
+    //     sharedPreferences.getString(AppConstants.LANGUAGE_CODE), null,
+    //   );
+    // }
     if(module != null) {
       await sharedPreferences.setString(AppConstants.MODULE_ID, jsonEncode(module.toJson()));
     }else {

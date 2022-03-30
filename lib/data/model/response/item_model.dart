@@ -1,41 +1,30 @@
 class ItemModel {
-  int _totalSize;
-  String _limit;
-  String _offset;
-  List<Item> _products;
+  int totalSize;
+  String limit;
+  int offset;
+  List<Item> items;
 
-  ItemModel(
-      {int totalSize, String limit, String offset, List<Item> products}) {
-    this._totalSize = totalSize;
-    this._limit = limit;
-    this._offset = offset;
-    this._products = products;
-  }
-
-  int get totalSize => _totalSize;
-  String get limit => _limit;
-  String get offset => _offset;
-  List<Item> get products => _products;
+  ItemModel({this.totalSize, this.limit, this.offset, this.items});
 
   ItemModel.fromJson(Map<String, dynamic> json) {
-    _totalSize = json['total_size'];
-    _limit = json['limit'].toString();
-    _offset = json['offset'].toString();
+    totalSize = json['total_size'];
+    limit = json['limit'].toString();
+    offset = (json['offset'] != null && json['offset'].toString().trim().isNotEmpty) ? int.parse(json['offset'].toString()) : null;
     if (json['products'] != null) {
-      _products = [];
+      items = [];
       json['products'].forEach((v) {
-        _products.add(new Item.fromJson(v));
+        items.add(new Item.fromJson(v));
       });
     }
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['total_size'] = this._totalSize;
-    data['limit'] = this._limit;
-    data['offset'] = this._offset;
-    if (this._products != null) {
-      data['products'] = this._products.map((v) => v.toJson()).toList();
+    data['total_size'] = this.totalSize;
+    data['limit'] = this.limit;
+    data['offset'] = this.offset;
+    if (this.items != null) {
+      data['products'] = this.items.map((v) => v.toJson()).toList();
     }
     return data;
   }

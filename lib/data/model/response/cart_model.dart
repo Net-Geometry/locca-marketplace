@@ -102,26 +102,20 @@ class CartModel {
 }
 
 class AddOn {
-  int _id;
-  int _quantity;
+  int id;
+  int quantity;
 
-  AddOn({int id, int quantity}) {
-    this._id = id;
-    this._quantity = quantity;
-  }
-
-  int get id => _id;
-  int get quantity => _quantity;
+  AddOn({this.id, this.quantity});
 
   AddOn.fromJson(Map<String, dynamic> json) {
-    _id = json['id'];
-    _quantity = json['quantity'];
+    id = json['id'];
+    quantity = json['quantity'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['id'] = this._id;
-    data['quantity'] = this._quantity;
+    data['id'] = this.id;
+    data['quantity'] = this.quantity;
     return data;
   }
 }

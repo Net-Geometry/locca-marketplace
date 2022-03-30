@@ -14,6 +14,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
 import 'package:flutter/material.dart';
@@ -41,21 +42,6 @@ class _StoreScreenState extends State<StoreScreen> {
       Get.find<CategoryController>().getCategoryList(true);
     }
     Get.find<StoreController>().getStoreItemList(widget.store.id, 1, 'all', false);
-    scrollController?.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent
-          && Get.find<StoreController>().storeProducts != null
-          && !Get.find<StoreController>().itemPaginate) {
-        int pageSize = (Get.find<StoreController>().itemPageSize / 10).ceil();
-        if (Get.find<StoreController>().itemOffset < pageSize) {
-          Get.find<StoreController>().setItemOffset(Get.find<StoreController>().itemOffset+1);
-          print('end of the page');
-          Get.find<StoreController>().showItemBottomLoader();
-          Get.find<StoreController>().getStoreItemList(
-            widget.store.id, Get.find<StoreController>().itemOffset, Get.find<StoreController>().type, false,
-          );
-        }
-      }
-    });
   }
 
   @override
@@ -237,23 +223,24 @@ class _StoreScreenState extends State<StoreScreen> {
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                 ),
-                child: Column(children: [
-                  ItemsView(
+                child: PaginatedListView(
+                  scrollController: scrollController,
+                  onPaginate: (int offset) => storeController.getStoreItemList(widget.store.id, offset, storeController.type, false),
+                  totalSize: storeController.storeItemModel != null ? storeController.storeItemModel.totalSize : null,
+                  offset: storeController.storeItemModel != null ? storeController.storeItemModel.offset : null,
+                  itemView: ItemsView(
                     isStore: false, stores: null,
-                    items: storeController.categoryList.length > 0 ? storeController.storeProducts : null,
+                    items: (storeController.categoryList.length > 0 && storeController.storeItemModel != null)
+                        ? storeController.storeItemModel.items : null,
                     inStorePage: true, type: storeController.type, onVegFilterTap: (String type) {
-                      storeController.getStoreItemList(storeController.store.id, 1, type, true);
-                    },
+                    storeController.getStoreItemList(storeController.store.id, 1, type, true);
+                  },
                     padding: EdgeInsets.symmetric(
                       horizontal: Dimensions.PADDING_SIZE_SMALL,
                       vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
                     ),
                   ),
-                  storeController.itemPaginate ? Center(child: Padding(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    child: CircularProgressIndicator(),
-                  )) : SizedBox(),
-                ]),
+                ),
               ))),
             ],
           ) : Center(child: CircularProgressIndicator());

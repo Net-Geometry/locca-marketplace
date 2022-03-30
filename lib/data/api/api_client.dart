@@ -1,8 +1,6 @@
 import 'dart:convert';
-import 'dart:io';
 import 'dart:typed_data';
 import 'package:get/get_connect/http/src/request/request.dart';
-import 'package:http_parser/http_parser.dart';
 
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/error_response.dart';
@@ -12,7 +10,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:path/path.dart';
 import 'package:flutter/foundation.dart' as Foundation;
 import 'package:http/http.dart' as Http;
 
@@ -27,13 +24,15 @@ class ApiClient extends GetxService {
 
   ApiClient({@required this.appBaseUrl, @required this.sharedPreferences}) {
     token = sharedPreferences.getString(AppConstants.TOKEN);
-    debugPrint('Token: $token');
+    if(Foundation.kDebugMode) {
+      print('Token: $token');
+    }
     AddressModel _addressModel;
     try {
       _addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.USER_ADDRESS)));
     }catch(e) {}
     int _moduleID;
-    if(GetPlatform.isDesktop && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
+    if(GetPlatform.isWeb && sharedPreferences.containsKey(AppConstants.MODULE_ID)) {
       try {
         _moduleID = ModuleModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.MODULE_ID))).id;
       }catch(e) {}
@@ -56,7 +55,9 @@ class ApiClient extends GetxService {
 
   Future<Response> getData(String uri, {Map<String, dynamic> query, Map<String, String> headers}) async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
+      if(Foundation.kDebugMode) {
+        print('====> API Call: $uri\nHeader: $_mainHeaders');
+      }
       Http.Response _response = await Http.get(
         Uri.parse(appBaseUrl+uri),
         headers: headers ?? _mainHeaders,
@@ -69,8 +70,10 @@ class ApiClient extends GetxService {
 
   Future<Response> postData(String uri, dynamic body, {Map<String, String> headers}) async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
-      debugPrint('====> API Body: $body');
+      if(Foundation.kDebugMode) {
+        print('====> API Call: $uri\nHeader: $_mainHeaders');
+        print('====> API Body: $body');
+      }
       Http.Response _response = await Http.post(
         Uri.parse(appBaseUrl+uri),
         body: jsonEncode(body),
@@ -84,25 +87,19 @@ class ApiClient extends GetxService {
 
   Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String> headers}) async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
-      debugPrint('====> API Body: $body');
+      if(Foundation.kDebugMode) {
+        print('====> API Call: $uri\nHeader: $_mainHeaders');
+        print('====> API Body: $body with ${multipartBody.length} picture');
+      }
       Http.MultipartRequest _request = Http.MultipartRequest('POST', Uri.parse(appBaseUrl+uri));
       _request.headers.addAll(headers ?? _mainHeaders);
       for(MultipartBody multipart in multipartBody) {
         if(multipart.file != null) {
-          if(Foundation.kIsWeb) {
-            Uint8List _list = await multipart.file.readAsBytes();
-            Http.MultipartFile _part = Http.MultipartFile(
-              multipart.key, multipart.file.readAsBytes().asStream(), _list.length,
-              filename: basename(multipart.file.path), contentType: MediaType('image', 'jpg'),
-            );
-            _request.files.add(_part);
-          }else {
-            File _file = File(multipart.file.path);
-            _request.files.add(Http.MultipartFile(
-              multipart.key, _file.readAsBytes().asStream(), _file.lengthSync(), filename: _file.path.split('/').last,
-            ));
-          }
+          Uint8List _list = await multipart.file.readAsBytes();
+          _request.files.add(Http.MultipartFile(
+            multipart.key, multipart.file.readAsBytes().asStream(), _list.length,
+            filename: '${DateTime.now().toString()}.png',
+          ));
         }
       }
       _request.fields.addAll(body);
@@ -115,8 +112,10 @@ class ApiClient extends GetxService {
 
   Future<Response> putData(String uri, dynamic body, {Map<String, String> headers}) async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
-      debugPrint('====> API Body: $body');
+      if(Foundation.kDebugMode) {
+        print('====> API Call: $uri\nHeader: $_mainHeaders');
+        print('====> API Body: $body');
+      }
       Http.Response _response = await Http.put(
         Uri.parse(appBaseUrl+uri),
         body: jsonEncode(body),
@@ -130,7 +129,9 @@ class ApiClient extends GetxService {
 
   Future<Response> deleteData(String uri, {Map<String, String> headers}) async {
     try {
-      debugPrint('====> API Call: $uri\nHeader: $_mainHeaders');
+      if(Foundation.kDebugMode) {
+        print('====> API Call: $uri\nHeader: $_mainHeaders');
+      }
       Http.Response _response = await Http.delete(
         Uri.parse(appBaseUrl+uri),
         headers: headers ?? _mainHeaders,
@@ -161,7 +162,9 @@ class ApiClient extends GetxService {
     }else if(_response.statusCode != 200 && _response.body == null) {
       _response = Response(statusCode: 0, statusText: noInternetMessage);
     }
-    debugPrint('====> API Response: [${_response.statusCode}] $uri\n${_response.body}');
+    if(Foundation.kDebugMode) {
+      print('====> API Response: [${_response.statusCode}] $uri\n${_response.body}');
+    }
     return _response;
   }
 }

@@ -5,7 +5,7 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 class PaginatedOrderModel {
   int totalSize;
   String limit;
-  String offset;
+  int offset;
   List<OrderModel> orders;
 
   PaginatedOrderModel({this.totalSize, this.limit, this.offset, this.orders});
@@ -13,7 +13,7 @@ class PaginatedOrderModel {
   PaginatedOrderModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
     limit = json['limit'].toString();
-    offset = json['offset'].toString();
+    offset = (json['offset'] != null && json['offset'].toString().trim().isNotEmpty) ? int.parse(json['offset'].toString()) : null;
     if (json['orders'] != null) {
       orders = [];
       json['orders'].forEach((v) {

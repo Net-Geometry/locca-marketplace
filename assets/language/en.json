@@ -430,5 +430,8 @@
   "track_delivery": "Track Delivery",
   "cancel_delivery": "Cancel Delivery",
   "delivery_id": "Delivery ID",
-  "featured_stores": "Featured Stores"
+
+  "version_1.1": "Version 1.1",
+  "featured_stores": "Featured Stores",
+  "max_size_2_mb": "Max size 2MB"
 }

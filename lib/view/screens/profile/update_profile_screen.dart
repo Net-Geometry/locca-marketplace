@@ -60,7 +60,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           backButton: true,
           circularImage: ImagePickerWidget(
             image: '${Get.find<SplashController>().configModel.baseUrls.customerImageUrl}/${userController.userInfoModel.image}',
-            pickedFile: userController.pickedFile, onTap: () => userController.pickImage(),
+            onTap: () => userController.pickImage(), rawFile: userController.rawFile,
           ),
           mainWidget: Column(children: [
 

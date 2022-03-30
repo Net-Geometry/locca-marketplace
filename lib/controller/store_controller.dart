@@ -18,87 +18,60 @@ class StoreController extends GetxController implements GetxService {
   final StoreRepo storeRepo;
   StoreController({@required this.storeRepo});
 
-  List<Store> _storeList;
+  StoreModel _storeModel;
   List<Store> _popularStoreList;
   List<Store> _latestStoreList;
   List<Store> _featuredStoreList;
   Store _store;
-  List<Item> _storeItemList;
+  ItemModel _storeItemModel;
   int _categoryIndex = 0;
   List<CategoryModel> _categoryList;
   bool _isLoading = false;
-  int _pageSize;
-  List<String> _offsetList = [];
-  int _offset = 1;
   String _storeType = 'all';
   List<ReviewModel> _storeReviewList;
-  bool _itemPaginate = false;
-  int _itemPageSize;
-  List<int> _itemOffsetList = [];
-  int _itemOffset = 1;
   String _type = 'all';
 
-  List<Store> get storeList => _storeList;
+  StoreModel get storeModel => _storeModel;
   List<Store> get popularStoreList => _popularStoreList;
   List<Store> get latestStoreList => _latestStoreList;
   List<Store> get featuredStoreList => _featuredStoreList;
   Store get store => _store;
-  List<Item> get storeProducts => _storeItemList;
+  ItemModel get storeItemModel => _storeItemModel;
   int get categoryIndex => _categoryIndex;
   List<CategoryModel> get categoryList => _categoryList;
   bool get isLoading => _isLoading;
-  int get popularPageSize => _pageSize;
-  int get offset => _offset;
   String get storeType => _storeType;
   List<ReviewModel> get storeReviewList => _storeReviewList;
-  bool get itemPaginate => _itemPaginate;
-  int get itemPageSize => _itemPageSize;
-  int get itemOffset => _itemOffset;
   String get type => _type;
 
-  void setOffset(int offset) {
-    _offset = offset;
-  }
-
-  Future<void> getStoreList(String offset, bool reload) async {
-    if(offset == '1' || reload) {
-      _offsetList = [];
-      _offset = 1;
-      if(reload) {
-        _storeList = null;
-      }
+  Future<void> getStoreList(int offset, bool reload) async {
+    if(reload) {
+      _storeModel = null;
       update();
     }
-    if (!_offsetList.contains(offset)) {
-      _offsetList.add(offset);
-      Response response = await storeRepo.getStoreList(offset, _storeType);
-      if (response.statusCode == 200) {
-        if (offset == '1') {
-          _storeList = [];
-        }
-        _storeList.addAll(StoreModel.fromJson(response.body).stores);
-        _pageSize = StoreModel.fromJson(response.body).totalSize;
-        _isLoading = false;
-        update();
-      } else {
-        ApiChecker.checkApi(response);
+    Response response = await storeRepo.getStoreList(offset, _storeType);
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _storeModel = StoreModel.fromJson(response.body);
+      }else {
+        _storeModel.totalSize = StoreModel.fromJson(response.body).totalSize;
+        _storeModel.offset = StoreModel.fromJson(response.body).offset;
+        _storeModel.stores.addAll(StoreModel.fromJson(response.body).stores);
       }
+      update();
     } else {
-      if(isLoading) {
-        _isLoading = false;
-        update();
-      }
+      ApiChecker.checkApi(response);
     }
   }
 
   void setStoreType(String type) {
     _storeType = type;
-    getStoreList('1', true);
+    getStoreList(1, true);
   }
 
   Future<void> getPopularStoreList(bool reload, String type, bool notify) async {
     _type = type;
-    if(reload){
+    if(reload) {
       _popularStoreList = null;
     }
     if(notify) {
@@ -204,59 +177,35 @@ class StoreController extends GetxController implements GetxService {
   }
 
   Future<void> getStoreItemList(int storeID, int offset, String type, bool notify) async {
-    _itemOffset = offset;
-    if(offset == 1 || _storeItemList == null) {
+    if(offset == 1 || _storeItemModel == null) {
       _type = type;
-      _itemOffsetList = [];
-      _storeItemList = null;
-      _itemOffset = 1;
+      _storeItemModel = null;
       if(notify) {
         update();
       }
     }
-    if (!_itemOffsetList.contains(offset)) {
-      _itemOffsetList.add(offset);
-      Response response = await storeRepo.getStoreItemList(
-        storeID, offset,
-        (_store != null && _store.categoryIds.length > 0 && _categoryIndex != 0)
-            ? _categoryList[_categoryIndex].id : 0, type,
-      );
-      if (response.statusCode == 200) {
-        if (offset == 1) {
-          _storeItemList = [];
-        }
-        _storeItemList.addAll(ItemModel.fromJson(response.body).products);
-        _itemPageSize = ItemModel.fromJson(response.body).totalSize;
-        _itemPaginate = false;
-        update();
-      } else {
-        ApiChecker.checkApi(response);
+    Response response = await storeRepo.getStoreItemList(
+      storeID, offset,
+      (_store != null && _store.categoryIds.length > 0 && _categoryIndex != 0)
+          ? _categoryList[_categoryIndex].id : 0, type,
+    );
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _storeItemModel = ItemModel.fromJson(response.body);
+      }else {
+        _storeItemModel.items.addAll(ItemModel.fromJson(response.body).items);
+        _storeItemModel.totalSize = ItemModel.fromJson(response.body).totalSize;
+        _storeItemModel.offset = ItemModel.fromJson(response.body).offset;
       }
     } else {
-      if(_itemPaginate) {
-        _itemPaginate = false;
-        update();
-      }
+      ApiChecker.checkApi(response);
     }
-  }
-
-  void showItemBottomLoader() {
-    _itemPaginate = true;
-    update();
-  }
-
-  void setItemOffset(int offset) {
-    _itemOffset = offset;
-  }
-
-  void showBottomLoader() {
-    _isLoading = true;
     update();
   }
 
   void setCategoryIndex(int index) {
     _categoryIndex = index;
-    _storeItemList = null;
+    _storeItemModel = null;
     getStoreItemList(_store.id, 1, Get.find<StoreController>().type, false);
     update();
   }

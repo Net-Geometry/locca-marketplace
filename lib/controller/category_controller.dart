@@ -105,7 +105,7 @@ class CategoryController extends GetxController implements GetxService {
       if (offset == 1) {
         _categoryItemList = [];
       }
-      _categoryItemList.addAll(ItemModel.fromJson(response.body).products);
+      _categoryItemList.addAll(ItemModel.fromJson(response.body).items);
       _pageSize = ItemModel.fromJson(response.body).totalSize;
       _isLoading = false;
     } else {
@@ -169,7 +169,7 @@ class CategoryController extends GetxController implements GetxService {
           } else {
             _itemResultText = query;
             _searchItemList = [];
-            _searchItemList.addAll(ItemModel.fromJson(response.body).products);
+            _searchItemList.addAll(ItemModel.fromJson(response.body).items);
           }
         }
       } else {

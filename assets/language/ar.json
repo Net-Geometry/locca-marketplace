@@ -430,5 +430,8 @@
   "track_delivery": "تتبع التسليم",
   "cancel_delivery": "إلغاء التسليم",
   "delivery_id": "معرف التسليم",
-  "featured_stores": "المتاجر المميزة"
+
+  "version_1.1": "Version 1.1",
+  "featured_stores": "المتاجر المميزة",
+  "max_size_2_mb": "أقصى حجم 2 ميغا بايت"
 }

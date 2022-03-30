@@ -1,7 +1,7 @@
 class StoreModel {
   int totalSize;
   String limit;
-  String offset;
+  int offset;
   List<Store> stores;
 
   StoreModel({this.totalSize, this.limit, this.offset, this.stores});
@@ -9,7 +9,7 @@ class StoreModel {
   StoreModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
     limit = json['limit'].toString();
-    offset = json['offset'].toString();
+    offset = (json['offset'] != null && json['offset'].toString().trim().isNotEmpty) ? int.parse(json['offset'].toString()) : null;
     if (json['stores'] != null) {
       stores = [];
       json['stores'].forEach((v) {

@@ -16,9 +16,11 @@ class ProfileBgWidget extends StatelessWidget {
 
       Stack(clipBehavior: Clip.none, children: [
 
-        Container(
-          width: Dimensions.WEB_MAX_WIDTH, height: 260,
-          color: Theme.of(context).primaryColor,
+        Center(
+          child: Container(
+            width: Dimensions.WEB_MAX_WIDTH, height: 260,
+            color: Theme.of(context).primaryColor,
+          ),
         ),
 
         SizedBox(

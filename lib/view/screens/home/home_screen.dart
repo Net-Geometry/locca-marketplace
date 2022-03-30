@@ -14,12 +14,13 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/store_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
 import 'package:flutter/material.dart';
@@ -38,14 +39,13 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getPopularItemList(reload, 'all', false);
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
       Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
-      Get.find<StoreController>().getStoreList('1', reload);
+      Get.find<StoreController>().getStoreList(1, reload);
       if(Get.find<AuthController>().isLoggedIn()) {
         Get.find<UserController>().getUserInfo();
         Get.find<NotificationController>().getNotificationList(reload);
       }
     }
     Get.find<SplashController>().getModules();
-    print('--------${Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null}');
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel.module == null) {
       Get.find<BannerController>().getFeaturedBanner();
       Get.find<StoreController>().getFeaturedStoreList();
@@ -93,7 +93,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<ItemController>().getPopularItemList(true, 'all', false);
                 await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
                 await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
-                await Get.find<StoreController>().getStoreList('1', true);
+                await Get.find<StoreController>().getStoreList(1, true);
                 if(Get.find<AuthController>().isLoggedIn()) {
                   await Get.find<UserController>().getUserInfo();
                   await Get.find<NotificationController>().getNotificationList(true);
@@ -122,7 +122,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).backgroundColor,
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel.module == null) ? InkWell(
-                        onTap: () => Get.find<SplashController>().setModule(null),
+                        onTap: () async {
+                          await Get.find<SplashController>().setModule(null);
+                          Get.find<BannerController>().getFeaturedBanner();
+                          Get.find<SplashController>().getModules();
+                          if(Get.find<AuthController>().isLoggedIn()) {
+                            Get.find<LocationController>().getAddressList();
+                          }
+                          Get.find<StoreController>().getFeaturedStoreList();
+                        },
                         child: Image.asset(Images.module_icon, height: 22, width: 22),
                       ) : SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel.module
@@ -273,7 +281,7 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ? 'all_restaurants'.tr : 'all_stores'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                             )),
-                            storeController.storeList != null ? PopupMenuButton(
+                            storeController.storeModel != null ? PopupMenuButton(
                               itemBuilder: (context) {
                                 return [
                                   PopupMenuItem(value: 'all', child: Text('all'.tr), textStyle: robotoMedium.copyWith(
@@ -300,7 +308,23 @@ class _HomeScreenState extends State<HomeScreen> {
                           ]);
                         }),
                       ),
-                      StoreView(scrollController: _scrollController),
+
+                      GetBuilder<StoreController>(builder: (storeController) {
+                        return PaginatedListView(
+                          scrollController: _scrollController,
+                          totalSize: storeController.storeModel != null ? storeController.storeModel.totalSize : null,
+                          offset: storeController.storeModel != null ? storeController.storeModel.offset : null,
+                          onPaginate: (int offset) async => await storeController.getStoreList(offset, false),
+                          itemView: ItemsView(
+                            isStore: true, items: null,
+                            stores: storeController.storeModel != null ? storeController.storeModel.stores : null,
+                            padding: EdgeInsets.symmetric(
+                              horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,
+                              vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0,
+                            ),
+                          ),
+                        );
+                      }),
 
                     ]) : ModuleView(splashController: splashController),
                   )),

@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
@@ -26,6 +27,7 @@ class ItemController extends GetxController implements GetxService {
   String _reviewedType = 'all';
   static List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   int _imageIndex = 0;
+  int _cartIndex = -1;
 
   List<Item> get popularItemList => _popularItemList;
   List<Item> get reviewedItemList => _reviewedItemList;
@@ -38,6 +40,7 @@ class ItemController extends GetxController implements GetxService {
   String get reviewType => _reviewedType;
   List<String> get itemTypeList => _itemTypeList;
   int get imageIndex => _imageIndex;
+  int get cartIndex => _cartIndex;
 
   Future<void> getPopularItemList(bool reload, String type, bool notify) async {
     _popularType = type;
@@ -51,7 +54,7 @@ class ItemController extends GetxController implements GetxService {
       Response response = await itemRepo.getPopularItemList(type);
       if (response.statusCode == 200) {
         _popularItemList = [];
-        _popularItemList.addAll(ItemModel.fromJson(response.body).products);
+        _popularItemList.addAll(ItemModel.fromJson(response.body).items);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -72,7 +75,7 @@ class ItemController extends GetxController implements GetxService {
       Response response = await itemRepo.getReviewedItemList(type);
       if (response.statusCode == 200) {
         _reviewedItemList = [];
-        _reviewedItemList.addAll(ItemModel.fromJson(response.body).products);
+        _reviewedItemList.addAll(ItemModel.fromJson(response.body).items);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -86,7 +89,7 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
-  void initData(Item product, CartModel cart) {
+  void initData(Item item, CartModel cart) {
     _variationIndex = [];
     _addOnQtyList = [];
     _addOnActiveList = [];
@@ -97,7 +100,7 @@ class ItemController extends GetxController implements GetxService {
         _variationTypes.addAll(cart.variation[0].type.split('-'));
       }
       int _varIndex = 0;
-      product.choiceOptions.forEach((choiceOption) {
+      item.choiceOptions.forEach((choiceOption) {
         for(int index=0; index<choiceOption.options.length; index++) {
           if(choiceOption.options[index].trim().replaceAll(' ', '') == _variationTypes[_varIndex].trim()) {
             _variationIndex.add(index);
@@ -108,7 +111,7 @@ class ItemController extends GetxController implements GetxService {
       });
       List<int> _addOnIdList = [];
       cart.addOnIds.forEach((addOnId) => _addOnIdList.add(addOnId.id));
-      product.addOns.forEach((addOn) {
+      item.addOns.forEach((addOn) {
         if(_addOnIdList.contains(addOn.id)) {
           _addOnActiveList.add(true);
           _addOnQtyList.add(cart.addOnIds[_addOnIdList.indexOf(addOn.id)].quantity);
@@ -119,12 +122,48 @@ class ItemController extends GetxController implements GetxService {
       });
     }else {
       _quantity = 1;
-      product.choiceOptions.forEach((element) => _variationIndex.add(0));
-      product.addOns.forEach((addOn) {
+      item.choiceOptions.forEach((element) => _variationIndex.add(0));
+      item.addOns.forEach((addOn) {
         _addOnActiveList.add(false);
         _addOnQtyList.add(1);
       });
+      setExistInCart(item, notify: false);
     }
+  }
+
+  int setExistInCart(Item item, {bool notify = true}) {
+    List<String> _variationList = [];
+    for (int index = 0; index < item.choiceOptions.length; index++) {
+      _variationList.add(item.choiceOptions[index].options[_variationIndex[index]].replaceAll(' ', ''));
+    }
+    String variationType = '';
+    bool isFirst = true;
+    _variationList.forEach((variation) {
+      if (isFirst) {
+        variationType = '$variationType$variation';
+        isFirst = false;
+      } else {
+        variationType = '$variationType-$variation';
+      }
+    });
+    _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
+    if(_cartIndex != -1) {
+      _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;
+      _addOnActiveList = [];
+      _addOnQtyList = [];
+      List<int> _addOnIdList = [];
+      Get.find<CartController>().cartList[_cartIndex].addOnIds.forEach((addOnId) => _addOnIdList.add(addOnId.id));
+      item.addOns.forEach((addOn) {
+        if(_addOnIdList.contains(addOn.id)) {
+          _addOnActiveList.add(true);
+          _addOnQtyList.add(Get.find<CartController>().cartList[_cartIndex].addOnIds[_addOnIdList.indexOf(addOn.id)].quantity);
+        }else {
+          _addOnActiveList.add(false);
+          _addOnQtyList.add(1);
+        }
+      });
+    }
+    return _cartIndex;
   }
 
   void setAddOnQuantity(bool isIncrement, int index) {
@@ -149,9 +188,10 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
-  void setCartVariationIndex(int index, int i) {
+  void setCartVariationIndex(int index, int i, Item item) {
     _variationIndex[index] = i;
     _quantity = 1;
+    setExistInCart(item);
     update();
   }
 

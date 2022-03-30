@@ -6,7 +6,6 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
@@ -38,6 +37,8 @@ class SplashController extends GetxController implements GetxService {
       _configModel = ConfigModel.fromJson(response.body);
       if(_configModel.module != null) {
         setModule(_configModel.module);
+      }else if(GetPlatform.isWeb) {
+        setModule(splashRepo.getModule());
       }
       _isSuccess = true;
     }else {
@@ -51,11 +52,14 @@ class SplashController extends GetxController implements GetxService {
     return _isSuccess;
   }
 
-  Future<void> initSharedData(BuildContext context) async {
-    if(!ResponsiveHelper.isDesktop(context)) {
-      await splashRepo.setModule(null);
+  Future<void> initSharedData() async {
+    if(!GetPlatform.isWeb) {
+      _module = null;
+      splashRepo.initSharedData();
+    }else {
+      _module = await splashRepo.initSharedData();
     }
-    _module = await splashRepo.initSharedData();
+    await setModule(_module, notify: false);
   }
 
   bool showIntro() {
@@ -70,13 +74,15 @@ class SplashController extends GetxController implements GetxService {
     _firstTimeConnectionCheck = isChecked;
   }
 
-  Future<void> setModule(ModuleModel module) async {
+  Future<void> setModule(ModuleModel module, {bool notify = true}) async {
     _module = module;
     splashRepo.setModule(module);
     if(module != null) {
       _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
     }
-    update();
+    if(notify) {
+      update();
+    }
   }
 
   Module getModule(String moduleType) => Module.fromJson(_data['module_config'][moduleType]);
