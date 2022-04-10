@@ -11,6 +11,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -18,6 +19,7 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/widget/best_reviewed_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
@@ -70,6 +72,13 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
 
     HomeScreen.loadData(false);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    _scrollController?.dispose();
   }
 
   @override
@@ -202,11 +211,15 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(AppConstants.NEW_HOME ? 25 : Dimensions.RADIUS_SMALL),
                           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
                         ),
                         child: Row(children: [
-                          Icon(Icons.search, size: 25, color: Theme.of(context).primaryColor),
+                          SizedBox(width: AppConstants.NEW_HOME ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                          Icon(
+                            Icons.search, size: 25,
+                            color: AppConstants.NEW_HOME ? Theme.of(context).hintColor : Theme.of(context).primaryColor,
+                          ),
                           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                           Expanded(child: Text(
                             Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
@@ -268,8 +281,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       }),
 
                       GetBuilder<ItemController>(builder: (itemController) {
-                        return itemController.reviewedItemList == null ? PopularItemView(itemController: itemController, isPopular: false)
-                            : itemController.reviewedItemList.length == 0 ? SizedBox() : PopularItemView(itemController: itemController, isPopular: false);
+                        return itemController.reviewedItemList == null ? AppConstants.NEW_HOME
+                            ? BestReviewedItemView(itemController: itemController)
+                            : PopularItemView(itemController: itemController, isPopular: false)
+                            : itemController.reviewedItemList.length == 0 ? SizedBox()
+                            : AppConstants.NEW_HOME ? BestReviewedItemView(itemController: itemController)
+                            : PopularItemView(itemController: itemController, isPopular: false);
                       }),
 
                       Padding(
@@ -316,7 +333,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           offset: storeController.storeModel != null ? storeController.storeModel.offset : null,
                           onPaginate: (int offset) async => await storeController.getStoreList(offset, false),
                           itemView: ItemsView(
-                            isStore: true, items: null,
+                            isStore: true, items: null, homeStore: true,
                             stores: storeController.storeModel != null ? storeController.storeModel.stores : null,
                             padding: EdgeInsets.symmetric(
                               horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,

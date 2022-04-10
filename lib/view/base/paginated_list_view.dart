@@ -56,13 +56,6 @@ class _PaginatedListViewState extends State<PaginatedListView> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-
-    widget.scrollController?.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     if(widget.offset != null && widget.offset == 1) {
       _offset = 1;

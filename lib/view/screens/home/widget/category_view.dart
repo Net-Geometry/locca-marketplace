@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -29,7 +30,7 @@ class CategoryView extends StatelessWidget {
           children: [
             Expanded(
               child: SizedBox(
-                height: 85,
+                height: AppConstants.NEW_HOME ? 65 : 85,
                 child: categoryController.categoryList != null ? ListView.builder(
                   controller: _scrollController,
                   itemCount: categoryController.categoryList.length > 15 ? 15 : categoryController.categoryList.length,
@@ -44,25 +45,39 @@ class CategoryView extends StatelessWidget {
                           categoryController.categoryList[index].id, categoryController.categoryList[index].name,
                         )),
                         child: SizedBox(
-                          width: 60,
+                          width: AppConstants.NEW_HOME ? 75 : 60,
                           child: Column(children: [
                             Container(
-                              height: 50, width: 50,
+                              height: AppConstants.NEW_HOME ? 65 : 50, width: AppConstants.NEW_HOME ? 65 : 50,
                               margin: EdgeInsets.only(
                                 left: index == 0 ? 0 : Dimensions.PADDING_SIZE_EXTRA_SMALL,
                                 right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
                               ),
-                              child: ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel.baseUrls.categoryImageUrl}/${categoryController.categoryList[index].image}',
-                                  height: 50, width: 50, fit: BoxFit.cover,
+                              child: Stack(children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                  child: CustomImage(
+                                    image: '${Get.find<SplashController>().configModel.baseUrls.categoryImageUrl}/${categoryController.categoryList[index].image}',
+                                    height: AppConstants.NEW_HOME ? 65 : 50, width: AppConstants.NEW_HOME ? 65 : 50, fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
+                                AppConstants.NEW_HOME ? Positioned(bottom: 0, left: 0, right: 0, child: Container(
+                                  padding: EdgeInsets.symmetric(vertical: 2),
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.vertical(bottom: Radius.circular(Dimensions.RADIUS_SMALL)),
+                                    color: Theme.of(context).primaryColor.withOpacity(0.8),
+                                  ),
+                                  child: Text(
+                                    categoryController.categoryList[index].name, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                    textAlign: TextAlign.center,
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                                  ),
+                                )) : SizedBox(),
+                              ]),
                             ),
-                            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            SizedBox(height: AppConstants.NEW_HOME ? 0 : Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                            Padding(
+                            AppConstants.NEW_HOME ? SizedBox() : Padding(
                               padding: EdgeInsets.only(right: index == 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                               child: Text(
                                 categoryController.categoryList[index].name,

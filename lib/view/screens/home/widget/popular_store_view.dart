@@ -35,7 +35,7 @@ class PopularStoreView extends StatelessWidget {
     return Column(
       children: [
         Padding(
-          padding: EdgeInsets.fromLTRB(10, isPopular ? 2 : 15, 10, 10),
+          padding: EdgeInsets.fromLTRB(10, isPopular ? AppConstants.NEW_HOME ? 15 : 2 : 15, 10, 10),
           child: TitleWidget(
             title: isFeatured ? 'featured_stores'.tr : isPopular ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                 ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}',

@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
@@ -38,6 +39,7 @@ class BannerView extends StatelessWidget {
                 autoPlay: true,
                 enlargeCenterPage: true,
                 disableCenter: true,
+                viewportFraction: AppConstants.NEW_HOME ? 0.95 : 0.8,
                 autoPlayInterval: Duration(seconds: 7),
                 onPageChanged: (index, reason) {
                   bannerController.setCurrentIndex(index, true);

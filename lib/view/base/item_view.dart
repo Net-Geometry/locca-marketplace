@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/item_shimmer.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/home/widget/store_widget.dart';
 
 class ItemsView extends StatelessWidget {
   final List<Item> items;
@@ -22,10 +24,11 @@ class ItemsView extends StatelessWidget {
   final bool inStorePage;
   final String type;
   final bool isFeatured;
+  final bool homeStore;
   final Function(String type) onVegFilterTap;
   ItemsView({@required this.stores, @required this.items, @required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false});
+    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false, this.homeStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +55,7 @@ class ItemsView extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : 4,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : homeStore ? 2.1 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: isScrollable ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
@@ -60,7 +63,7 @@ class ItemsView extends StatelessWidget {
         itemCount: _length,
         padding: padding,
         itemBuilder: (context, index) {
-          return ItemWidget(
+          return homeStore ? StoreWidget(store: stores[index], index: index, inStore: inStorePage) : ItemWidget(
             isStore: isStore, item: isStore ? null : items[index],
             store: isStore ? stores[index] : null, index: index, length: _length, isCampaign: isCampaign,
             inStore: inStorePage,

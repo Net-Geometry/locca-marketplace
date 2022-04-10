@@ -3,7 +3,8 @@ import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart';
-  static const double APP_VERSION = 1.1;
+  static const double APP_VERSION = 1.2;
+  static const bool NEW_HOME = true;
 
   static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
   static const String CATEGORY_URI = '/api/v1/categories';

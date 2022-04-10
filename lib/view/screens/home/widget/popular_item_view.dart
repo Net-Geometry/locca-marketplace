@@ -6,6 +6,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -93,7 +94,7 @@ class PopularItemView extends StatelessWidget {
                           child: CustomImage(
                             image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
                                 '/${_itemList[index].image}',
-                            height: 80, width: 70, fit: BoxFit.cover,
+                            height: 80, width: 80, fit: BoxFit.cover,
                           ),
                         ),
                         DiscountTag(
@@ -128,7 +129,16 @@ class PopularItemView extends StatelessWidget {
                             Row(
                               children: [
                                 Expanded(
-                                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                  child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                    (_itemList[index].discount > 0 && AppConstants.NEW_HOME) ? Flexible(child: Text(
+                                      PriceConverter.convertPrice(_startingPrice),
+                                      style: robotoMedium.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).errorColor,
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                    )) : SizedBox(),
+                                    SizedBox(width: (_itemList[index].discount > 0 && AppConstants.NEW_HOME)
+                                        ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                                     Text(
                                       PriceConverter.convertPrice(
                                         _startingPrice, discount: _itemList[index].discount,
@@ -136,8 +146,9 @@ class PopularItemView extends StatelessWidget {
                                       ),
                                       style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
                                     ),
-                                    SizedBox(width: _itemList[index].discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
-                                    _itemList[index].discount > 0 ? Flexible(child: Text(
+                                    SizedBox(width: (_itemList[index].discount > 0 && !AppConstants.NEW_HOME)
+                                        ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                                    (_itemList[index].discount > 0 && !AppConstants.NEW_HOME)  ? Flexible(child: Text(
                                       PriceConverter.convertPrice(_startingPrice),
                                       style: robotoMedium.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
@@ -146,7 +157,14 @@ class PopularItemView extends StatelessWidget {
                                     )) : SizedBox(),
                                   ]),
                                 ),
-                                Icon(Icons.add, size: 20),
+                                Container(
+                                  height: AppConstants.NEW_HOME ? 25 : null, width: AppConstants.NEW_HOME ? 25 : null,
+                                  decoration: AppConstants.NEW_HOME ? BoxDecoration(
+                                    shape: BoxShape.circle,
+                                    color: Theme.of(context).primaryColor
+                                  ) : null,
+                                  child: Icon(Icons.add, size: 20, color: AppConstants.NEW_HOME ? Colors.white : null),
+                                ),
                               ],
                             ),
                           ]),

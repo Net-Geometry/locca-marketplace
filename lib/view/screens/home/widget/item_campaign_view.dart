@@ -5,6 +5,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -57,7 +58,14 @@ class ItemCampaignView extends StatelessWidget {
                       Dialog(child: ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
                     );
                   },
-                  child: Container(
+                  child: AppConstants.NEW_HOME ? ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    child: CustomImage(
+                      image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
+                          '/${campaignController.itemCampaignList[index].image}',
+                      height: 150, width: 150, fit: BoxFit.cover,
+                    ),
+                  ) : Container(
                     height: 150,
                     width: 130,
                     decoration: BoxDecoration(

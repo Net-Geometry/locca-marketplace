@@ -51,10 +51,35 @@ class StoreDescriptionView extends StatelessWidget {
         ),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(
-            store.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: _textColor),
-            maxLines: 1, overflow: TextOverflow.ellipsis,
-          ),
+          Row(children: [
+            Expanded(child: Text(
+              store.name, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: _textColor),
+              maxLines: 1, overflow: TextOverflow.ellipsis,
+            )),
+            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+            InkWell(
+              onTap: () {},
+              child: Icon(Icons.search, color: Theme.of(context).primaryColor),
+            ),
+            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+            GetBuilder<WishListController>(builder: (wishController) {
+              bool _isWished = wishController.wishStoreIdList.contains(store.id);
+              return InkWell(
+                onTap: () {
+                  if(Get.find<AuthController>().isLoggedIn()) {
+                    _isWished ? wishController.removeFromWishList(store.id, true)
+                        : wishController.addToWishList(null, store, true);
+                  }else {
+                    showCustomSnackBar('you_are_not_logged_in'.tr);
+                  }
+                },
+                child: Icon(
+                  _isWished ? Icons.favorite : Icons.favorite_border,
+                  color: _isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                ),
+              );
+            }),
+          ]),
           SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
           Text(
             store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -72,24 +97,6 @@ class StoreDescriptionView extends StatelessWidget {
             ),
           ]),
         ])),
-        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-        GetBuilder<WishListController>(builder: (wishController) {
-          bool _isWished = wishController.wishStoreIdList.contains(store.id);
-          return InkWell(
-            onTap: () {
-              if(Get.find<AuthController>().isLoggedIn()) {
-                _isWished ? wishController.removeFromWishList(store.id, true)
-                    : wishController.addToWishList(null, store, true);
-              }else {
-                showCustomSnackBar('you_are_not_logged_in'.tr);
-              }
-            },
-            child: Icon(
-              _isWished ? Icons.favorite : Icons.favorite_border,
-              color: _isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-            ),
-          );
-        }),
 
       ]),
       SizedBox(height: ResponsiveHelper.isDesktop(context) ? 30 : Dimensions.PADDING_SIZE_SMALL),
