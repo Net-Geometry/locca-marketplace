@@ -12,6 +12,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
@@ -58,7 +59,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'set_location'.tr, isBackButtonExist: widget.fromHome),
       body: SafeArea(child: Padding(
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: GetBuilder<LocationController>(builder: (locationController) {
           return _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -87,23 +88,28 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
 
           ]) : Center(child: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
-            child: Center(child: SizedBox(width: 700, child: Column(children: [
-              Image.asset(Images.delivery_location, height: 220),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              Text(
-                'find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-              ),
-              Padding(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-                child: Text(
-                  'by_allowing_location_access'.tr, textAlign: TextAlign.center,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-              ),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
-            ]))),
+            child: Center(child: Column(
+              children: [
+                Container(constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height*0.65),width: 700, child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
+                  Image.asset(Images.delivery_location, height: 220),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  Text(
+                    'find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                  ),
+                  Padding(
+                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                    child: Text(
+                      'by_allowing_location_access'.tr, textAlign: TextAlign.center,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    ),
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                ])),
+                ResponsiveHelper.isWeb()? FooterView() : SizedBox.shrink()
+              ],
+            )),
           ));
         }),
       )),

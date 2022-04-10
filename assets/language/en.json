@@ -433,5 +433,18 @@
 
   "version_1.1": "Version 1.1",
   "featured_stores": "Featured Stores",
-  "max_size_2_mb": "Max size 2MB"
+  "max_size_2_mb": "Max size 2MB",
+
+  "news_letter": "NEWS LETTER",
+  "subscribe_to_out_new_channel_to_get_latest_updates": "Subscribe to our news letter to get latest updates",
+  "your_email_address": "Your Email Address",
+  "subscribe": "Subscribe",
+  "follow_us_on": "Follow us on",
+  "download_our_app": "DOWNLOAD OUR APP",
+  "download_our_apps": "DOWNLOAD OUR APPS",
+  "quick_links": "Quick Links",
+  "my_account" : "My Account",
+  "contact_us": "Contact Us",
+  "copyright": "copyright © 2022",
+  "terms_and_condition": "Terms & Conditions"
 }

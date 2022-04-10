@@ -433,5 +433,18 @@
 
   "version_1.1": "Version 1.1",
   "featured_stores": "المتاجر المميزة",
-  "max_size_2_mb": "أقصى حجم 2 ميغا بايت"
+  "max_size_2_mb": "أقصى حجم 2 ميغا بايت",
+
+  "news_letter": "رسالة الأخبار",
+  "subscribe_to_out_new_channel_to_get_latest_updates": "اشترك في قناة جديدة للحصول على آخر التحديثات",
+  "your_email_address": "عنوان بريدك الإلكتروني",
+  "subscribe": "يشترك",
+  "follow_us_on": "اتبعنا",
+  "download_our_app": "قم بتنزيل تطبيقنا",
+  "download_our_apps": "قم بتنزيل تطبيقنا",
+  "quick_links": "روابط سريعة",
+  "my_account" : "حسابي",
+  "contact_us": "اتصل بنا",
+  "copyright": "حقوق النشر © 2022",
+  "terms_and_condition": "الشروط والأحكام"
 }

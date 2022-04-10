@@ -53,4 +53,12 @@ class Images {
   static const String parcel = 'assets/image/parcel.png';
   static const String distance = 'assets/image/distance.png';
   static const String delivery = 'assets/image/delivery.png';
+  static const String twitter = 'assets/image/twitter.png';
+  static const String youtube = 'assets/image/youtube.png';
+  static const String linkedin = 'assets/image/linkedin_icon.png';
+  static const String instagram = 'assets/image/instagram_icon.png';
+  static const String pinterest = 'assets/image/pinterest.png';
+  static const String play_store = 'assets/image/play_store.png';
+  static const String app_store = 'assets/image/app_store.png';
+
 }

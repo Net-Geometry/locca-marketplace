@@ -147,6 +147,7 @@ class ItemController extends GetxController implements GetxService {
       }
     });
     _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
+    print('-----------cart index $_cartIndex');
     if(_cartIndex != -1) {
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;
       _addOnActiveList = [];
