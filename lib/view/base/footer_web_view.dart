@@ -14,7 +14,7 @@ class FooterView extends StatelessWidget {
   Widget build(BuildContext context) {
     TextEditingController _newsLetterController = TextEditingController();
     return Container(
-      color: Theme.of(context).primaryColor.withOpacity(0.8),
+      color: Theme.of(context).primaryColor.withOpacity(0.2),
       width: double.maxFinite,
       child: Center(
         child: Column(
@@ -23,12 +23,10 @@ class FooterView extends StatelessWidget {
               width: Dimensions.WEB_MAX_WIDTH,
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(flex: 4, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE ),
+                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
                     Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-
                       Text(Get.find<SplashController>().configModel.businessName ?? AppConstants.APP_NAME,
-                          style: TextStyle(fontWeight: FontWeight.w800,fontSize: 44,color: Theme.of(context).primaryColor)),
+                          style: TextStyle(fontWeight: FontWeight.w600,fontSize: 44,color: Theme.of(context).primaryColor/*Color(0xFF2F3C2C)*/)),
                     ]),
                     const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -48,7 +46,7 @@ class FooterView extends StatelessWidget {
                                 style: robotoMedium.copyWith(color: Colors.black),
                                 decoration: InputDecoration(
                                   hintText: 'your_email_address'.tr,
-                                  hintStyle: robotoRegular.copyWith(color: Colors.grey,fontSize: Dimensions.fontSizeLarge),
+                                  hintStyle: robotoRegular.copyWith(color: Colors.grey,fontSize: Dimensions.fontSizeSmall),
                                   border: InputBorder.none,
                                 ),
                                 maxLines: 1
@@ -148,31 +146,28 @@ class FooterView extends StatelessWidget {
                     const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
-                          onTap: (){
+                      return InkWell(hoverColor: Colors.transparent, onTap: (){
                             // Navigator.pushNamed(context, Routes.getProfileRoute());
                           },
-                          child: Text('profile'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('profile'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
                     const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
-                        onTap: (){
+                      return InkWell(hoverColor: Colors.transparent, onTap: (){
                           // Navigator.pushNamed(context, Routes.getAddressRoute());
                         },
-                          child: Text('address'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('address'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
                     const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
-                        onTap: (){
+                      return InkWell(hoverColor: Colors.transparent, onTap: (){
                           // Navigator.pushNamed(context, Routes.getDashboardRoute('order'));
                         },
-                          child: Text('my_orders'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('my_orders'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
 
@@ -186,33 +181,33 @@ class FooterView extends StatelessWidget {
                     const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
+                      return InkWell(hoverColor: Colors.transparent,
                         // onTap: () =>  Navigator.pushNamed(context, Routes.getSupportRoute()),
-                          child: Text('contact_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('contact_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
                     const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
+                      return InkWell(hoverColor: Colors.transparent,
                         // onTap: () => Navigator.pushNamed(context, Routes.getPolicyRoute()),
-                          child: Text('privacy_policy'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('privacy_policy'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
                     const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
+                      return InkWell(hoverColor: Colors.transparent,
                         // onTap: () => Navigator.pushNamed(context, Routes.getTermsRoute()),
-                          child: Text('terms_and_condition'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('terms_and_condition'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
                     const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                     TextHover(builder: (hovered) {
-                      return InkWell(
+                      return InkWell(hoverColor: Colors.transparent,
                         // onTap: () => Navigator.pushNamed(context, Routes.getAboutUsRoute()),
-                          child: Text('about_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).cardColor)
+                          child: Text('about_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
 

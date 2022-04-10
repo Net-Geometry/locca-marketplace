@@ -90,7 +90,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
             physics: BouncingScrollPhysics(),
             child: Center(child: Column(
               children: [
-                Container(constraints: BoxConstraints(minHeight: ResponsiveHelper.isWeb() ? MediaQuery.of(context).size.height*0.65 : 0.0),width: 700,
+                Container(constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.height*0.628 : 0.0 ) , width: 700,
                     child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
                       Image.asset(Images.delivery_location, height: 220),
                       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
@@ -106,7 +106,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
                       BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
                 ])),
 
-                ResponsiveHelper.isWeb() ? FooterView() : SizedBox.shrink()
+                ResponsiveHelper.isDesktop(context) ? FooterView() : SizedBox.shrink()
               ],
             )),
           ));
