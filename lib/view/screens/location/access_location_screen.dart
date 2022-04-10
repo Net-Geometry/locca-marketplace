@@ -90,24 +90,23 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
             physics: BouncingScrollPhysics(),
             child: Center(child: Column(
               children: [
-                Container(constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height*0.65),width: 700, child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
-                  Image.asset(Images.delivery_location, height: 220),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                  Text(
-                    'find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                  ),
-                  Padding(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-                    child: Text(
-                      'by_allowing_location_access'.tr, textAlign: TextAlign.center,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                    ),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                  BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                Container(constraints: BoxConstraints(minHeight: ResponsiveHelper.isWeb() ? MediaQuery.of(context).size.height*0.65 : 0.0),width: 700,
+                    child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
+                      Image.asset(Images.delivery_location, height: 220),
+                      SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                      Text('find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                      Padding(padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                        child: Text('by_allowing_location_access'.tr, textAlign: TextAlign.center,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                        ),
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                      BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
                 ])),
-                ResponsiveHelper.isWeb()? FooterView() : SizedBox.shrink()
+
+                ResponsiveHelper.isWeb() ? FooterView() : SizedBox.shrink()
               ],
             )),
           ));
