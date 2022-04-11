@@ -8,6 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/image_picker_widget.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
@@ -66,80 +67,87 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: Center(child: FooterView(
+                minHeight: 0.45,
+                child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                Text(
-                  'first_name'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                MyTextField(
-                  hintText: 'first_name'.tr,
-                  controller: _firstNameController,
-                  focusNode: _firstNameFocus,
-                  nextFocus: _lastNameFocus,
-                  inputType: TextInputType.name,
-                  capitalization: TextCapitalization.words,
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-                Text(
-                  'last_name'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                MyTextField(
-                  hintText: 'last_name'.tr,
-                  controller: _lastNameController,
-                  focusNode: _lastNameFocus,
-                  nextFocus: _emailFocus,
-                  inputType: TextInputType.name,
-                  capitalization: TextCapitalization.words,
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-                Text(
-                  'email'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                MyTextField(
-                  hintText: 'email'.tr,
-                  controller: _emailController,
-                  focusNode: _emailFocus,
-                  inputAction: TextInputAction.done,
-                  inputType: TextInputType.emailAddress,
-                ),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-                Row(children: [
                   Text(
-                    'phone'.tr,
+                    'first_name'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
-                  SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  Text('(${'non_changeable'.tr})', style: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).errorColor,
-                  )),
-                ]),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                MyTextField(
-                  hintText: 'phone'.tr,
-                  controller: _phoneController,
-                  focusNode: _phoneFocus,
-                  inputType: TextInputType.phone,
-                  isEnabled: false,
-                ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  MyTextField(
+                    hintText: 'first_name'.tr,
+                    controller: _firstNameController,
+                    focusNode: _firstNameFocus,
+                    nextFocus: _lastNameFocus,
+                    inputType: TextInputType.name,
+                    capitalization: TextCapitalization.words,
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-              ]))),
+                  Text(
+                    'last_name'.tr,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  MyTextField(
+                    hintText: 'last_name'.tr,
+                    controller: _lastNameController,
+                    focusNode: _lastNameFocus,
+                    nextFocus: _emailFocus,
+                    inputType: TextInputType.name,
+                    capitalization: TextCapitalization.words,
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                  Text(
+                    'email'.tr,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  MyTextField(
+                    hintText: 'email'.tr,
+                    controller: _emailController,
+                    focusNode: _emailFocus,
+                    inputAction: TextInputAction.done,
+                    inputType: TextInputType.emailAddress,
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                  Row(children: [
+                    Text(
+                      'phone'.tr,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    ),
+                    SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    Text('(${'non_changeable'.tr})', style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).errorColor,
+                    )),
+                  ]),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  MyTextField(
+                    hintText: 'phone'.tr,
+                    controller: _phoneController,
+                    focusNode: _phoneFocus,
+                    inputType: TextInputType.phone,
+                    isEnabled: false,
+                  ),
+
+                  //
+                  ResponsiveHelper.isDesktop(context) ? Padding(
+                    padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+                    child: UpdateProfileButton(isLoading: userController.isLoading, onPressed: () {
+                      return _updateProfile(userController);
+                    }),
+                  ) : SizedBox.shrink() ,
+
+                ])),
+              )),
             ))),
 
-            !userController.isLoading ? CustomButton(
-              onPressed: () => _updateProfile(userController),
-              margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              buttonText: 'update'.tr,
-            ) : Center(child: CircularProgressIndicator()),
+            ResponsiveHelper.isDesktop(context) ? SizedBox.shrink() : UpdateProfileButton(isLoading: userController.isLoading, onPressed: () => _updateProfile(userController)),
 
           ]),
         ) : Center(child: CircularProgressIndicator()) : NotLoggedInScreen();
@@ -177,5 +185,20 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         showCustomSnackBar(_responseModel.message);
       }
     }
+  }
+}
+
+class UpdateProfileButton extends StatelessWidget {
+  final bool isLoading;
+  final Function onPressed;
+  const UpdateProfileButton({Key key, @required this.isLoading, @required this.onPressed}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return !isLoading ? CustomButton(
+      onPressed: onPressed,
+      margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      buttonText: 'update'.tr,
+    ) : Center(child: CircularProgressIndicator());
   }
 }

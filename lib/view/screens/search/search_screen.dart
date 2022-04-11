@@ -50,7 +50,7 @@ class _SearchScreenState extends State<SearchScreen> {
       child: Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
         body: SafeArea(child: Padding(
-          padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
           child: GetBuilder<SearchController>(builder: (searchController) {
             _searchController.text = searchController.searchText;
             return Column(children: [
@@ -75,108 +75,108 @@ class _SearchScreenState extends State<SearchScreen> {
 
               Expanded(child: searchController.isSearchMode ? SingleChildScrollView(
                 physics: BouncingScrollPhysics(),
-                padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                child: FooterView(
+                  child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  searchController.historyList.length > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                    InkWell(
-                      onTap: () => searchController.clearSearchAddress(),
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: 4),
-                        child: Text('clear_all'.tr, style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-                        )),
+                    searchController.historyList.length > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      InkWell(
+                        onTap: () => searchController.clearSearchAddress(),
+                        child: Padding(
+                          padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: 4),
+                          child: Text('clear_all'.tr, style: robotoRegular.copyWith(
+                            fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
+                          )),
+                        ),
                       ),
-                    ),
-                  ]) : SizedBox(),
+                    ]) : SizedBox(),
 
-                  ListView.builder(
-                    itemCount: searchController.historyList.length,
-                    physics: NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemBuilder: (context, index) {
-                      return Column(children: [
-                        Row(children: [
-                          Expanded(
-                            child: InkWell(
-                              onTap: () => searchController.searchData(searchController.historyList[index]),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                                child: Text(
-                                  searchController.historyList[index],
-                                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                    ListView.builder(
+                      itemCount: searchController.historyList.length,
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return Column(children: [
+                          Row(children: [
+                            Expanded(
+                              child: InkWell(
+                                onTap: () => searchController.searchData(searchController.historyList[index]),
+                                child: Padding(
+                                  padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  child: Text(
+                                    searchController.historyList[index],
+                                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
                               ),
                             ),
-                          ),
-                          InkWell(
-                            onTap: () => searchController.removeHistory(index),
-                            child: Padding(
-                              padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                              child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
-                            ),
-                          )
-                        ]),
-                        index != searchController.historyList.length-1 ? Divider() : SizedBox(),
-                      ]);
-                    },
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-                  (_isLoggedIn && searchController.suggestedItemList != null) ? Text(
-                    'suggestions'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  ) : SizedBox(),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                  (_isLoggedIn && searchController.suggestedItemList != null) ? searchController.suggestedItemList.length > 0 ?  GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 4, childAspectRatio: (1/ 0.4),
-                      mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL, crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-                    ),
-                    physics: NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: searchController.suggestedItemList.length,
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () {
-                          ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                            ItemBottomSheet(item: searchController.suggestedItemList[index]),
-                            backgroundColor: Colors.transparent, isScrollControlled: true,
-                          ) : Get.dialog(
-                            Dialog(child: ItemBottomSheet(item: searchController.suggestedItemList[index])),
-                          );
-                        },
-                        child: Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                          ),
-                          child: Row(children: [
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                              child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
-                                    '/${searchController.suggestedItemList[index].image}',
-                                width: 45, height: 45, fit: BoxFit.cover,
+                            InkWell(
+                              onTap: () => searchController.removeHistory(index),
+                              child: Padding(
+                                padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
                               ),
-                            ),
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                            Expanded(child: Text(
-                              searchController.suggestedItemList[index].name,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                              maxLines: 2, overflow: TextOverflow.ellipsis,
-                            )),
+                            )
                           ]),
-                        ),
-                      );
-                    },
-                  ) : Padding(padding: EdgeInsets.only(top: 10), child: Text('no_suggestions_available'.tr)) : SizedBox(),
-                ]))),
-              ) : SearchResultWidget(searchText: _searchController.text.trim())),
+                          index != searchController.historyList.length-1 ? Divider() : SizedBox(),
+                        ]);
+                      },
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-              ResponsiveHelper.isDesktop(context) ? FooterView() : SizedBox.shrink()
+                    (_isLoggedIn && searchController.suggestedItemList != null) ? Text(
+                      'suggestions'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                    ) : SizedBox(),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    (_isLoggedIn && searchController.suggestedItemList != null) ? searchController.suggestedItemList.length > 0 ?  GridView.builder(
+                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 4, childAspectRatio: (1/ 0.4),
+                        mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL, crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                      ),
+                      physics: NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: searchController.suggestedItemList.length,
+                      itemBuilder: (context, index) {
+                        return InkWell(
+                          onTap: () {
+                            ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
+                              ItemBottomSheet(item: searchController.suggestedItemList[index]),
+                              backgroundColor: Colors.transparent, isScrollControlled: true,
+                            ) : Get.dialog(
+                              Dialog(child: ItemBottomSheet(item: searchController.suggestedItemList[index])),
+                            );
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            ),
+                            child: Row(children: [
+                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                child: CustomImage(
+                                  image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
+                                      '/${searchController.suggestedItemList[index].image}',
+                                  width: 45, height: 45, fit: BoxFit.cover,
+                                ),
+                              ),
+                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              Expanded(child: Text(
+                                searchController.suggestedItemList[index].name,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                maxLines: 2, overflow: TextOverflow.ellipsis,
+                              )),
+                            ]),
+                          ),
+                        );
+                      },
+                    ) : Padding(padding: EdgeInsets.only(top: 10), child: Text('no_suggestions_available'.tr)) : SizedBox(),
+                  ])),
+                ),
+              ) : SearchResultWidget(searchText: _searchController.text.trim())),
 
             ]);
           }),

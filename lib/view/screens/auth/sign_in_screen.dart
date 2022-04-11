@@ -14,6 +14,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/auth/widget/code_picker_widget.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
@@ -90,11 +91,11 @@ class _SignInScreenState extends State<SignInScreen> {
           child: Scrollbar(
             child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Center(
+              // padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: FooterView(child: Center(
                 child: Container(
                   width: context.width > 700 ? 700 : context.width,
-                  padding: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
+                  padding: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                   decoration: context.width > 700 ? BoxDecoration(
                     color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)],
@@ -207,7 +208,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     ]);
                   }),
                 ),
-              ),
+              )),
             ),
           ),
         )),

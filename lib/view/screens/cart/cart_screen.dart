@@ -11,7 +11,9 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/view/base/web_constrained_box.dart';
 import 'package:sixam_mart/view/screens/cart/widget/cart_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -63,20 +65,24 @@ class _CartScreenState extends State<CartScreen> {
               Expanded(
                 child: Scrollbar(
                   child: SingleChildScrollView(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL), physics: BouncingScrollPhysics(),
-                    child: Center(
+                    padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    physics: BouncingScrollPhysics(),
+                    child: FooterView(
                       child: SizedBox(
                         width: Dimensions.WEB_MAX_WIDTH,
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                           // Product
-                          ListView.builder(
-                            physics: NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            itemCount: cartController.cartList.length,
-                            itemBuilder: (context, index) {
-                              return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: _addOnsList[index], isAvailable: _availableList[index]);
-                            },
+                          WebConstrainedBox(
+                            dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
+                            child: ListView.builder(
+                              physics: NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              itemCount: cartController.cartList.length,
+                              itemBuilder: (context, index) {
+                                return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: _addOnsList[index], isAvailable: _availableList[index]);
+                              },
+                            ),
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
@@ -108,6 +114,8 @@ class _CartScreenState extends State<CartScreen> {
                             ],
                           ) : SizedBox(),
 
+                          ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: _availableList) : SizedBox.shrink(),
+
 
                         ]),
                       ),
@@ -116,25 +124,37 @@ class _CartScreenState extends State<CartScreen> {
                 ),
               ),
 
-              Container(
-                width: Dimensions.WEB_MAX_WIDTH,
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
-                  if(Get.find<SplashController>().module == null) {
-                    showCustomSnackBar('choose_a_store_category_first'.tr);
-                  }else if(!cartController.cartList.first.item.scheduleOrder && _availableList.contains(false)) {
-                    showCustomSnackBar('one_or_more_product_unavailable'.tr);
-                  } else {
-                    Get.find<CouponController>().removeCouponData(false);
-                    Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
-                  }
-                }),
-              ),
+              ResponsiveHelper.isDesktop(context) ? SizedBox.shrink() : CheckoutButton(cartController: cartController, availableList: _availableList),
 
             ],
-          ) : NoDataScreen(isCart: true, text: '');
+          ) : NoDataScreen(isCart: true, text: '', showFooter: true);
         },
       ),
+    );
+  }
+
+}
+
+class CheckoutButton extends StatelessWidget {
+  final CartController cartController;
+  final List<bool> availableList;
+  const CheckoutButton({Key key, @required this.cartController, @required this.availableList}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: Dimensions.WEB_MAX_WIDTH,
+      padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE) : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
+        if(Get.find<SplashController>().module == null) {
+          showCustomSnackBar('choose_a_store_category_first'.tr);
+        }else if(!cartController.cartList.first.item.scheduleOrder && availableList.contains(false)) {
+          showCustomSnackBar('one_or_more_product_unavailable'.tr);
+        } else {
+          Get.find<CouponController>().removeCouponData(false);
+          Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
+        }
+      }),
     );
   }
 }

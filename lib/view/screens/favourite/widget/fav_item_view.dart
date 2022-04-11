@@ -21,16 +21,14 @@ class FavItemView extends StatelessWidget {
           },
           child: SingleChildScrollView(
             physics: AlwaysScrollableScrollPhysics(),
-            child: Column(
-              children: [
-                Center(child: Container(width: Dimensions.WEB_MAX_WIDTH, constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.height*0.6 : 0.0 ),
-                  child: ItemsView(
-                    isStore: isStore, items: wishController.wishItemList, stores: wishController.wishStoreList,
-                    noDataText: 'no_wish_data_found'.tr,
-                  ),
-                )),
-                ResponsiveHelper.isDesktop(context) ? isSearch ? SizedBox.shrink() : FooterView() : SizedBox.shrink()
-              ],
+            child: FooterView(
+              child: Container(
+                width: Dimensions.WEB_MAX_WIDTH,
+                child: ItemsView(
+                  isStore: isStore, items: wishController.wishItemList, stores: wishController.wishStoreList,
+                  noDataText: 'no_wish_data_found'.tr,
+                ),
+              ),
             ),
           ),
         );

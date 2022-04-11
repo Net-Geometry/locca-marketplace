@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -8,20 +9,31 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:url_launcher/url_launcher.dart';
 class FooterView extends StatelessWidget {
-  const FooterView({Key key}) : super(key: key);
+  final Widget child;
+  final double minHeight;
+  final bool visibility;
+  const FooterView({Key key, @required this.child, this.minHeight = 0.65, this.visibility = true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    bool _visibility = visibility && ResponsiveHelper.isDesktop(context) ;
     TextEditingController _newsLetterController = TextEditingController();
-    return Container(
-      color: Theme.of(context).primaryColor.withOpacity(0.2),
-      width: double.maxFinite,
-      child: Center(
-        child: Column(
-          children: [
-            SizedBox(
-              width: Dimensions.WEB_MAX_WIDTH,
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return Column(children: [
+
+      ConstrainedBox(
+        constraints: BoxConstraints(minHeight: _visibility ? MediaQuery.of(context).size.height * minHeight : MediaQuery.of(context).size.height *0.7) ,
+        child: child,
+      ),
+
+      _visibility ? Container(
+        color: Theme.of(context).primaryColor.withOpacity(0.2),
+        width: double.maxFinite,
+        child: Center(
+          child: Column(
+            children: [
+              SizedBox(
+                width: Dimensions.WEB_MAX_WIDTH,
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Expanded(flex: 4, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
                     Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
@@ -39,47 +51,47 @@ class FooterView extends StatelessWidget {
                     Container(width: 400,
                       decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                           boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)]),
-                            child: Row(children: [
-                              SizedBox(width: 20),
-                              Expanded(child: TextField(
-                                controller: _newsLetterController,
-                                style: robotoMedium.copyWith(color: Colors.black),
-                                decoration: InputDecoration(
-                                  hintText: 'your_email_address'.tr,
-                                  hintStyle: robotoRegular.copyWith(color: Colors.grey,fontSize: Dimensions.fontSizeSmall),
-                                  border: InputBorder.none,
-                                ),
-                                maxLines: 1
-                              )),
-                              InkWell(
-                                onTap: (){
-                                  String email = _newsLetterController.text.trim().toString();
-                                  print(email);
-                                  // if (email.isEmpty) {
-                                  //   showCustomSnackBar(getTranslated('enter_email_address', context), context);
-                                  // }else if (EmailChecker.isNotValid(email)) {
-                                  //   showCustomSnackBar(getTranslated('enter_valid_email', context), context);
-                                  // }else{
-                                  //   Provider.of<NewsLetterProvider>(context, listen: false).addToNewsLetter(context, email).then((value) {
-                                  //     _newsLetterController.clear();
-                                  //   });
-                                  // }
-                                },
-                                child: Container(
-                                  margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                                  decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
-                                  padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
-                                  child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white,fontSize: Dimensions.fontSizeDefault)),
-                                  ),
-                                )
-                              ],
+                      child: Row(children: [
+                        SizedBox(width: 20),
+                        Expanded(child: TextField(
+                            controller: _newsLetterController,
+                            style: robotoMedium.copyWith(color: Colors.black),
+                            decoration: InputDecoration(
+                              hintText: 'your_email_address'.tr,
+                              hintStyle: robotoRegular.copyWith(color: Colors.grey,fontSize: Dimensions.fontSizeSmall),
+                              border: InputBorder.none,
                             ),
+                            maxLines: 1
+                        )),
+                        InkWell(
+                          onTap: (){
+                            String email = _newsLetterController.text.trim().toString();
+                            print(email);
+                            // if (email.isEmpty) {
+                            //   showCustomSnackBar(getTranslated('enter_email_address', context), context);
+                            // }else if (EmailChecker.isNotValid(email)) {
+                            //   showCustomSnackBar(getTranslated('enter_valid_email', context), context);
+                            // }else{
+                            //   Provider.of<NewsLetterProvider>(context, listen: false).addToNewsLetter(context, email).then((value) {
+                            //     _newsLetterController.clear();
+                            //   });
+                            // }
+                          },
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                            decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
+                            padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
+                            child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white,fontSize: Dimensions.fontSizeDefault)),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        )
+                      ],
+                      ),
+                    ),
+                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                          // const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                    // const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
-                          /*GetBuilder<SplashController>(
+                    /*GetBuilder<SplashController>(
                               builder: (splashController) {
 
                                 return Column(
@@ -125,8 +137,8 @@ class FooterView extends StatelessWidget {
                               }
                           ),*/
 
-                        ],
-                      )),
+                  ],
+                  )),
                   Expanded(flex: 4, child: Column(children: [
                     const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
 
@@ -147,8 +159,8 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent, onTap: (){
-                            // Navigator.pushNamed(context, Routes.getProfileRoute());
-                          },
+                        // Navigator.pushNamed(context, Routes.getProfileRoute());
+                      },
                           child: Text('profile'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -156,8 +168,8 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent, onTap: (){
-                          // Navigator.pushNamed(context, Routes.getAddressRoute());
-                        },
+                        // Navigator.pushNamed(context, Routes.getAddressRoute());
+                      },
                           child: Text('address'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -165,8 +177,8 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent, onTap: (){
-                          // Navigator.pushNamed(context, Routes.getDashboardRoute('order'));
-                        },
+                        // Navigator.pushNamed(context, Routes.getDashboardRoute('order'));
+                      },
                           child: Text('my_orders'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -182,7 +194,7 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent,
-                        // onTap: () =>  Navigator.pushNamed(context, Routes.getSupportRoute()),
+                          // onTap: () =>  Navigator.pushNamed(context, Routes.getSupportRoute()),
                           child: Text('contact_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -190,7 +202,7 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent,
-                        // onTap: () => Navigator.pushNamed(context, Routes.getPolicyRoute()),
+                          // onTap: () => Navigator.pushNamed(context, Routes.getPolicyRoute()),
                           child: Text('privacy_policy'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -198,7 +210,7 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent,
-                        // onTap: () => Navigator.pushNamed(context, Routes.getTermsRoute()),
+                          // onTap: () => Navigator.pushNamed(context, Routes.getTermsRoute()),
                           child: Text('terms_and_condition'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeDefault)));
                     }),
@@ -206,22 +218,24 @@ class FooterView extends StatelessWidget {
 
                     TextHover(builder: (hovered) {
                       return InkWell(hoverColor: Colors.transparent,
-                        // onTap: () => Navigator.pushNamed(context, Routes.getAboutUsRoute()),
+                          // onTap: () => Navigator.pushNamed(context, Routes.getAboutUsRoute()),
                           child: Text('about_us'.tr, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
                               : robotoRegular.copyWith(color: Colors.black,fontSize: Dimensions.fontSizeDefault)));
                     }),
 
-                    ],)),
+                  ],)),
                 ],
+                ),
               ),
-            ),
-            Divider(thickness: .5),
-            Text('${'copyright'.tr} '),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT)
-          ],
+              Divider(thickness: .5),
+              Text('${'copyright'.tr} '),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT)
+            ],
+          ),
         ),
-      ),
-    );
+      ) : SizedBox.shrink(),
+
+    ]);
   }
 }
 _launchURL(String url) async {
