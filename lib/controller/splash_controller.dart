@@ -19,6 +19,7 @@ class SplashController extends GetxController implements GetxService {
   bool _hasConnection = true;
   ModuleModel _module;
   List<ModuleModel> _moduleList;
+  int _moduleIndex = 0;
   Map<String, dynamic> _data = Map();
 
   ConfigModel get configModel => _configModel;
@@ -26,10 +27,12 @@ class SplashController extends GetxController implements GetxService {
   bool get firstTimeConnectionCheck => _firstTimeConnectionCheck;
   bool get hasConnection => _hasConnection;
   ModuleModel get module => _module;
+  int get moduleIndex => _moduleIndex;
   List<ModuleModel> get moduleList => _moduleList;
 
   Future<bool> getConfigData() async {
     _hasConnection = true;
+    _moduleIndex = 0;
     Response response = await splashRepo.getConfigData();
     bool _isSuccess = false;
     if(response.statusCode == 200) {
@@ -88,6 +91,7 @@ class SplashController extends GetxController implements GetxService {
   Module getModule(String moduleType) => Module.fromJson(_data['module_config'][moduleType]);
 
   Future<void> getModules() async {
+    _moduleIndex = 0;
     Response response = await splashRepo.getModules();
     if (response.statusCode == 200) {
       _moduleList = [];
@@ -119,6 +123,11 @@ class SplashController extends GetxController implements GetxService {
         HomeScreen.loadData(true);
       }
     }
+  }
+
+  void setModuleIndex(int index) {
+    _moduleIndex = index;
+    update();
   }
 
 }

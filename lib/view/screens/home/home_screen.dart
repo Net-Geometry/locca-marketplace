@@ -239,55 +239,23 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.WEB_MAX_WIDTH,
                     child: !_showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      GetBuilder<BannerController>(builder: (bannerController) {
-                        return bannerController.bannerImageList == null ? BannerView(
-                          bannerController: bannerController, bannerList: bannerController.bannerImageList,
-                          bannerDataList: bannerController.bannerDataList,
-                        ) : bannerController.bannerImageList.length == 0 ? SizedBox() : BannerView(
-                          bannerController: bannerController, bannerList: bannerController.bannerImageList,
-                          bannerDataList: bannerController.bannerDataList,
-                        );
-                      }),
-
-                      GetBuilder<CategoryController>(builder: (categoryController) {
-                        return categoryController.categoryList == null ? CategoryView(categoryController: categoryController)
-                            : categoryController.categoryList.length == 0 ? SizedBox() : CategoryView(categoryController: categoryController);
-                      }),
-
-                      GetBuilder<StoreController>(builder: (storeController) {
-                        return storeController.popularStoreList == null ? PopularStoreView(
-                          storeController: storeController, isPopular: true, isFeatured: false,
-                        ) : storeController.popularStoreList.length == 0 ? SizedBox() : PopularStoreView(
-                          storeController: storeController, isPopular: true, isFeatured: false,
-                        );
-                      }),
-
-                      GetBuilder<CampaignController>(builder: (campaignController) {
-                        return campaignController.itemCampaignList == null ? ItemCampaignView(campaignController: campaignController)
-                            : campaignController.itemCampaignList.length == 0 ? SizedBox() : ItemCampaignView(campaignController: campaignController);
-                      }),
-
-                      GetBuilder<ItemController>(builder: (itemController) {
-                        return itemController.popularItemList == null ? PopularItemView(itemController: itemController, isPopular: true)
-                            : itemController.popularItemList.length == 0 ? SizedBox() : PopularItemView(itemController: itemController, isPopular: true);
-                      }),
-
-                      GetBuilder<StoreController>(builder: (storeController) {
-                        return storeController.latestStoreList == null ? PopularStoreView(
-                          storeController: storeController, isPopular: false, isFeatured: false,
-                        ) : storeController.latestStoreList.length == 0 ? SizedBox() : PopularStoreView(
-                          storeController: storeController, isPopular: false, isFeatured: false,
-                        );
-                      }),
-
-                      GetBuilder<ItemController>(builder: (itemController) {
-                        return itemController.reviewedItemList == null ? AppConstants.NEW_HOME
-                            ? BestReviewedItemView(itemController: itemController)
-                            : PopularItemView(itemController: itemController, isPopular: false)
-                            : itemController.reviewedItemList.length == 0 ? SizedBox()
-                            : AppConstants.NEW_HOME ? BestReviewedItemView(itemController: itemController)
-                            : PopularItemView(itemController: itemController, isPopular: false);
-                      }),
+                      AppConstants.NEW_HOME ? Column(children: [
+                        BannerView(isFeatured: false),
+                        CategoryView(),
+                        ItemCampaignView(),
+                        BestReviewedItemView(),
+                        PopularStoreView(isPopular: true, isFeatured: false),
+                        PopularItemView(isPopular: true),
+                        PopularStoreView(isPopular: false, isFeatured: false),
+                      ]) : Column(children: [
+                        BannerView(isFeatured: false),
+                        CategoryView(),
+                        PopularStoreView(isPopular: true, isFeatured: false),
+                        ItemCampaignView(),
+                        PopularItemView(isPopular: true),
+                        PopularStoreView(isPopular: false, isFeatured: false),
+                        PopularItemView(isPopular: false),
+                      ]),
 
                       Padding(
                         padding: EdgeInsets.fromLTRB(10, 15, 0, 5),
@@ -333,7 +301,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           offset: storeController.storeModel != null ? storeController.storeModel.offset : null,
                           onPaginate: (int offset) async => await storeController.getStoreList(offset, false),
                           itemView: ItemsView(
-                            isStore: true, items: null, homeStore: true,
+                            isStore: true, items: null, newHomeStore: AppConstants.NEW_HOME,
                             stores: storeController.storeModel != null ? storeController.storeModel.stores : null,
                             padding: EdgeInsets.symmetric(
                               horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,

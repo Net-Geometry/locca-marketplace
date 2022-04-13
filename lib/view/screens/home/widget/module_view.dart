@@ -3,7 +3,6 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -26,13 +25,7 @@ class ModuleView extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
       GetBuilder<BannerController>(builder: (bannerController) {
-        return bannerController.featuredBannerList == null ? BannerView(
-          bannerController: bannerController, bannerList: bannerController.featuredBannerList,
-          bannerDataList: bannerController.featuredBannerDataList, isFeatured: true,
-        ) : bannerController.featuredBannerList.length == 0 ? SizedBox() : BannerView(
-          bannerController: bannerController, bannerList: bannerController.featuredBannerList,
-          bannerDataList: bannerController.featuredBannerDataList, isFeatured: true,
-        );
+        return BannerView(isFeatured: true);
       }),
 
       splashController.moduleList != null ? splashController.moduleList.length > 0 ? GridView.builder(
@@ -132,13 +125,7 @@ class ModuleView extends StatelessWidget {
         ) : AddressShimmer(isEnabled: Get.find<AuthController>().isLoggedIn() && locationController.addressList == null);
       }),
 
-      GetBuilder<StoreController>(builder: (storeController) {
-        return storeController.featuredStoreList == null ? PopularStoreView(
-          storeController: storeController, isPopular: false, isFeatured: true,
-        ) : storeController.featuredStoreList.length == 0 ? SizedBox() : PopularStoreView(
-          storeController: storeController, isPopular: false, isFeatured: true,
-        );
-      }),
+      PopularStoreView(isPopular: false, isFeatured: true),
 
       SizedBox(height: 30),
 

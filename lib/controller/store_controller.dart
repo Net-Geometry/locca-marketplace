@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
 class StoreController extends GetxController implements GetxService {
@@ -24,12 +25,15 @@ class StoreController extends GetxController implements GetxService {
   List<Store> _featuredStoreList;
   Store _store;
   ItemModel _storeItemModel;
+  ItemModel _storeSearchItemModel;
   int _categoryIndex = 0;
   List<CategoryModel> _categoryList;
   bool _isLoading = false;
   String _storeType = 'all';
   List<ReviewModel> _storeReviewList;
   String _type = 'all';
+  String _searchType = 'all';
+  String _searchText = '';
 
   StoreModel get storeModel => _storeModel;
   List<Store> get popularStoreList => _popularStoreList;
@@ -37,12 +41,15 @@ class StoreController extends GetxController implements GetxService {
   List<Store> get featuredStoreList => _featuredStoreList;
   Store get store => _store;
   ItemModel get storeItemModel => _storeItemModel;
+  ItemModel get storeSearchItemModel => _storeSearchItemModel;
   int get categoryIndex => _categoryIndex;
   List<CategoryModel> get categoryList => _categoryList;
   bool get isLoading => _isLoading;
   String get storeType => _storeType;
   List<ReviewModel> get storeReviewList => _storeReviewList;
   String get type => _type;
+  String get searchType => _searchType;
+  String get searchText => _searchText;
 
   Future<void> getStoreList(int offset, bool reload) async {
     if(reload) {
@@ -201,6 +208,37 @@ class StoreController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
+  }
+
+  Future<void> getStoreSearchItemList(String searchText, String storeID, int offset, String type) async {
+    if(searchText.isEmpty) {
+      showCustomSnackBar('write_item_name'.tr);
+    }else {
+      _searchText = searchText;
+      if(offset == 1 || _storeSearchItemModel == null) {
+        _searchType = type;
+        _storeSearchItemModel = null;
+        update();
+      }
+      Response response = await storeRepo.getStoreSearchItemList(searchText, storeID, offset, type);
+      if (response.statusCode == 200) {
+        if (offset == 1) {
+          _storeSearchItemModel = ItemModel.fromJson(response.body);
+        }else {
+          _storeSearchItemModel.items.addAll(ItemModel.fromJson(response.body).items);
+          _storeSearchItemModel.totalSize = ItemModel.fromJson(response.body).totalSize;
+          _storeSearchItemModel.offset = ItemModel.fromJson(response.body).offset;
+        }
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  void initSearchData() {
+    _storeSearchItemModel = ItemModel(items: []);
+    _searchText = '';
   }
 
   void setCategoryIndex(int index) {

@@ -58,7 +58,7 @@ class StoreDescriptionView extends StatelessWidget {
             )),
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             InkWell(
-              onTap: () {},
+              onTap: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(store.id)),
               child: Icon(Icons.search, color: Theme.of(context).primaryColor),
             ),
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),

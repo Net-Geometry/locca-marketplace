@@ -2,39 +2,27 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/menu/menu_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
 
-class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
+class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {
+  @override
+  State<WebMenuBar> createState() => _WebMenuBarState();
+
+  @override
+  Size get preferredSize => Size(Dimensions.WEB_MAX_WIDTH, 70);
+}
+
+class _WebMenuBarState extends State<WebMenuBar> {
+  final TextEditingController _searchController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
-    bool _showJoin = (Get.find<SplashController>().configModel.toggleDmRegistration
-        || Get.find<SplashController>().configModel.toggleStoreRegistration) && ResponsiveHelper.isDesktop(context);
-    List<PopupMenuEntry> _entryList = [];
-    if(Get.find<SplashController>().configModel.toggleDmRegistration) {
-      _entryList.add(PopupMenuItem(child: Text('join_as_a_delivery_man'.tr), onTap: () async {
-        if(await canLaunch('${AppConstants.BASE_URL}/deliveryman/apply')) {
-          launch('${AppConstants.BASE_URL}/deliveryman/apply');
-        }
-      }));
-    }
-    if(Get.find<SplashController>().configModel.toggleStoreRegistration) {
-      _entryList.add(PopupMenuItem(child: Text(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-          ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr), onTap: () async {
-        if(await canLaunch('${AppConstants.BASE_URL}/store/apply')) {
-          launch('${AppConstants.BASE_URL}/store/apply');
-        }
-      }));
-    }
-
     return Center(child: Container(
       width: Dimensions.WEB_MAX_WIDTH,
       color: Theme.of(context).cardColor,
@@ -68,91 +56,113 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                       maxLines: 1, overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  Icon(Icons.arrow_drop_down, color: Theme.of(context).primaryColor),
+                  Icon(Icons.keyboard_arrow_down, color: Theme.of(context).primaryColor),
                 ],
               );
             }),
           ),
         )) : Expanded(child: SizedBox()),
+        SizedBox(width: 20),
 
-        MenuButton(icon: Icons.home, title: 'home'.tr, onTap: () => Get.toNamed(RouteHelper.getInitialRoute())),
+        Get.find<LocationController>().getUserAddress() == null ? Row(children: [
+          MenuButton(title: 'home'.tr, onTap: () => Get.toNamed(RouteHelper.getInitialRoute())),
+          SizedBox(width: 20),
+          MenuButton(title: 'about_us'.tr, onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('about-us'))),
+          SizedBox(width: 20),
+          MenuButton(title: 'privacy_policy'.tr, onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('privacy-policy'))),
+          SizedBox(width: 40),
+        ]) : SizedBox(width: 300, child: SearchField(
+          controller: _searchController,
+          hint: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+              ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
+          suffixIcon: Icons.search,
+          filledColor: Theme.of(context).backgroundColor,
+          iconPressed: () {
+            Get.toNamed(RouteHelper.getSearchRoute(queryText: _searchController.text.trim()));
+            _searchController.text = '';
+          },
+          onSubmit: (text) {
+            Get.toNamed(RouteHelper.getSearchRoute(queryText: _searchController.text.trim()));
+            _searchController.text = '';
+          },
+        )),
+
+        MenuIconButton(icon: Icons.notifications, onTap: () => Get.toNamed(RouteHelper.getNotificationRoute())),
         SizedBox(width: 20),
-        MenuButton(icon: Icons.search, title: 'search'.tr, onTap: () => Get.toNamed(RouteHelper.getSearchRoute())),
+        MenuIconButton(icon: Icons.favorite, onTap: () => Get.toNamed(RouteHelper.getMainRoute('favourite'))),
         SizedBox(width: 20),
-        MenuButton(icon: Icons.notifications, title: 'notification'.tr, onTap: () => Get.toNamed(RouteHelper.getNotificationRoute())),
+        MenuIconButton(icon: Icons.shopping_cart, isCart: true, onTap: () => Get.toNamed(RouteHelper.getCartRoute())),
         SizedBox(width: 20),
-        MenuButton(icon: Icons.favorite_outlined, title: 'favourite'.tr, onTap: () => Get.toNamed(RouteHelper.getMainRoute('favourite'))),
-        SizedBox(width: 20),
-        MenuButton(icon: Icons.shopping_cart, title: 'my_cart'.tr, isCart: true, onTap: () => Get.toNamed(RouteHelper.getCartRoute())),
-        SizedBox(width: 20),
-        MenuButton(icon: Icons.menu, title: 'menu'.tr, onTap: () {
-          Get.bottomSheet(MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+        MenuIconButton(icon: Icons.menu_open, onTap: () {
+          Scaffold.of(context).openEndDrawer();
         }),
         SizedBox(width: 20),
         GetBuilder<AuthController>(builder: (authController) {
-          return MenuButton(
-            icon: authController.isLoggedIn() ? Icons.shopping_bag : Icons.lock,
-            title: authController.isLoggedIn() ? 'my_orders'.tr : 'sign_in'.tr,
-            onTap: () => Get.toNamed(authController.isLoggedIn() ? RouteHelper.getMainRoute('order') : RouteHelper.getSignInRoute(RouteHelper.main)),
+          return InkWell(
+            onTap: () {
+              Get.toNamed(authController.isLoggedIn() ? RouteHelper.getMainRoute('order') : RouteHelper.getSignInRoute(RouteHelper.main));
+            },
+            child: Container(
+              height: 40,
+              padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                color: Theme.of(context).primaryColor,
+              ),
+              child: Row(children: [
+                Icon(authController.isLoggedIn() ? Icons.person : Icons.lock, size: 20, color: Colors.white),
+                SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                Text(authController.isLoggedIn() ? 'profile'.tr : 'sign_in'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
+              ]),
+            ),
           );
         }),
-        SizedBox(width: _showJoin ? 20 : 0),
-
-        _showJoin ? PopupMenuButton<int>(
-          itemBuilder: (BuildContext context) => _entryList,
-          child: Container(
-            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-            ),
-            child: Row(children: [
-              Text('join_us'.tr, style: robotoMedium.copyWith(color: Colors.white)),
-              Icon(Icons.arrow_drop_down, size: 20, color: Colors.white),
-            ]),
-          ),
-        ) : SizedBox(),
 
       ]),
     ));
   }
-  @override
-  Size get preferredSize => Size(Dimensions.WEB_MAX_WIDTH, 70);
 }
 
 class MenuButton extends StatelessWidget {
-  final IconData icon;
   final String title;
-  final bool isCart;
   final Function onTap;
-  MenuButton({@required this.icon, @required this.title, this.isCart = false, @required this.onTap});
+  MenuButton({@required this.title, @required this.onTap});
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
-      child: Row(children: [
-        Stack(clipBehavior: Clip.none, children: [
+      child: Text(title, style: robotoRegular),
+    );
+  }
+}
 
-          Icon(icon, size: 20),
+class MenuIconButton extends StatelessWidget {
+  final IconData icon;
+  final bool isCart;
+  final Function onTap;
+  const MenuIconButton({@required this.icon, this.isCart = false, @required this.onTap});
 
-          isCart ? GetBuilder<CartController>(builder: (cartController) {
-            return cartController.cartList.length > 0 ? Positioned(
-              top: -5, right: -5,
-              child: Container(
-                height: 15, width: 15, alignment: Alignment.center,
-                decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
-                child: Text(
-                  cartController.cartList.length.toString(),
-                  style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).cardColor),
-                ),
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      onPressed: onTap,
+      icon: GetBuilder<CartController>(builder: (cartController) {
+        return Stack(children: [
+          Icon(icon, color: Theme.of(context).textTheme.bodyText1.color),
+          (isCart && cartController.cartList.length > 0) ? Positioned(
+            top: -5, right: -5,
+            child: Container(
+              height: 15, width: 15, alignment: Alignment.center,
+              decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
+              child: Text(
+                cartController.cartList.length.toString(),
+                style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).cardColor),
               ),
-            ) : SizedBox();
-          }) : SizedBox(),
-        ]),
-        SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-
-        Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-      ]),
+            ),
+          ) : SizedBox()
+        ]);
+      }),
     );
   }
 }

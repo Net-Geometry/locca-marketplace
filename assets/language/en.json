@@ -1,4 +1,24 @@
 {
+
+  "landing_page_texts": "Landing Page Texts",
+  "more_than_just_a_reliable_ecommerce_platform": "More than just a reliable e-commerce platform",
+  "choose_your_location_to_start_shopping": "Choose your location to start shopping",
+  "your_ecommerce_venture_starts_here": "Your e-commerce venture starts here ! ",
+  "enjoy_all_services_in_one_platform": "Enjoy all services in one platform",
+  "download_app_to_enjoy_more": "Download app to enjoy more!",
+  "download_our_app_from": "Download our app from",
+  "trusted_by_customers_and_store_owners": "Trusted by customers and store owners",
+  "thousands_of_stores": "Thousands of stores",
+  "excellent_shopping_experience": "Excellent Shopping Experience",
+  "easy_checkout_and_payment_system": "Easy Checkout & payment system",
+  "become_a_seller": "Become a Seller",
+  "register_as_seller_and_open_shop_in": "Register as seller and open shop in",
+  "to_start_your_business": "to start your business",
+  "explore_more": "Explore More",
+  "pick_from_map": "Pick From Map",
+  "register": "Register",
+  "register_as_delivery_man_and_earn_money": "Register as delivery man and earn money",
+
   "connection_to_api_server_failed": "Connection to API server failed due to internet connection",
   "select_language": "Select Language",
   "save": "Save",
@@ -433,5 +453,11 @@
 
   "version_1.1": "Version 1.1",
   "featured_stores": "Featured Stores",
-  "max_size_2_mb": "Max size 2MB"
+  "max_size_2_mb": "Max size 2MB",
+
+  "version_1.2": "Version 1.2",
+  "no_parcel_category_data_found": "No parcel category data found",
+  "search_item_in_store": "Search item in store...",
+  "write_item_name": "Write item name",
+  "view_more": "View More"
 }

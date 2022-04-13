@@ -22,6 +22,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/view/screens/location/widget/module_dialog.dart';
+import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 
 class LocationController extends GetxController implements GetxService {
   final LocationRepo locationRepo;
@@ -333,7 +334,7 @@ class LocationController extends GetxController implements GetxService {
     }
   }
 
-  void setLocation(String placeID, String address, GoogleMapController mapController) async {
+  Future<AddressModel> setLocation(String placeID, String address, GoogleMapController mapController) async {
     _loading = true;
     update();
 
@@ -359,6 +360,10 @@ class LocationController extends GetxController implements GetxService {
     }
     _loading = false;
     update();
+    return AddressModel(
+      latitude: _pickPosition.latitude.toString(), longitude: _pickPosition.longitude.toString(),
+      addressType: 'others', address: _pickAddress,
+    );
   }
 
   void disableButton() {
@@ -418,6 +423,20 @@ class LocationController extends GetxController implements GetxService {
 
   void setPlaceMark(String address) {
     _address = address;
+  }
+
+  void checkPermission(Function onTap) async {
+    LocationPermission permission = await Geolocator.checkPermission();
+    if(permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if(permission == LocationPermission.denied) {
+      showCustomSnackBar('you_have_to_allow'.tr);
+    }else if(permission == LocationPermission.deniedForever) {
+      Get.dialog(PermissionDialog());
+    }else {
+      onTap();
+    }
   }
 
 }

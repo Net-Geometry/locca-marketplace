@@ -53,4 +53,15 @@ class Images {
   static const String parcel = 'assets/image/parcel.png';
   static const String distance = 'assets/image/distance.png';
   static const String delivery = 'assets/image/delivery.png';
+  static const String profile = 'assets/image/profile.png';
+  static const String landing_app_store = 'assets/image/landing_app_store.png';
+  static const String landing_checkout = 'assets/image/landing_checkout.png';
+  static const String landing_choose_location = 'assets/image/landing_choose_location.png';
+  static const String landing_excellent = 'assets/image/landing_excellent.png';
+  static const String landing_google_play = 'assets/image/landing_google_play.png';
+  static const String landing_bg = 'assets/image/landing_bg.png';
+  static const String landing_store_open = 'assets/image/landing_store_open.png';
+  static const String landing_stores = 'assets/image/landing_stores.png';
+  static const String landing_trusted = 'assets/image/landing_trusted.png';
+  static const String landing_delivery_man = 'assets/image/landing_delivery_man.png';
 }

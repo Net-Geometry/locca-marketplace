@@ -16,6 +16,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class SearchScreen extends StatefulWidget {
+  final String queryText;
+  SearchScreen({@required this.queryText});
+
   @override
   _SearchScreenState createState() => _SearchScreenState();
 }
@@ -33,6 +36,10 @@ class _SearchScreenState extends State<SearchScreen> {
       Get.find<SearchController>().getSuggestedItems();
     }
     Get.find<SearchController>().getHistoryList();
+    if(widget.queryText.isNotEmpty) {
+      _searchController.text = widget.queryText;
+      _actionSearch(true);
+    }
   }
 
   @override
@@ -61,8 +68,8 @@ class _SearchScreenState extends State<SearchScreen> {
                   hint: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
                       ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
                   suffixIcon: !searchController.isSearchMode ? Icons.filter_list : Icons.search,
-                  iconPressed: () => _actionSearch(searchController, false),
-                  onSubmit: (text) => _actionSearch(searchController, true),
+                  iconPressed: () => _actionSearch(false),
+                  onSubmit: (text) => _actionSearch(true),
                 )),
                 CustomButton(
                   onPressed: () => searchController.isSearchMode ? Get.back() : searchController.setSearchMode(true),
@@ -182,22 +189,22 @@ class _SearchScreenState extends State<SearchScreen> {
     );
   }
 
-  void _actionSearch(SearchController searchController, bool isSubmit) {
-    if(searchController.isSearchMode || isSubmit) {
+  void _actionSearch(bool isSubmit) {
+    if(Get.find<SearchController>().isSearchMode || isSubmit) {
       if(_searchController.text.trim().isNotEmpty) {
-        searchController.searchData(_searchController.text.trim());
+        Get.find<SearchController>().searchData(_searchController.text.trim());
       }else {
         showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
             ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr);
       }
     }else {
       List<double> _prices = [];
-      if(!searchController.isStore) {
-        searchController.allItemList.forEach((product) => _prices.add(product.price));
+      if(!Get.find<SearchController>().isStore) {
+        Get.find<SearchController>().allItemList.forEach((product) => _prices.add(product.price));
         _prices.sort();
       }
       double _maxValue = _prices.length > 0 ? _prices[_prices.length-1] : 1000;
-      Get.dialog(FilterWidget(maxValue: _maxValue, isStore: searchController.isStore));
+      Get.dialog(FilterWidget(maxValue: _maxValue, isStore: Get.find<SearchController>().isStore));
     }
   }
 }

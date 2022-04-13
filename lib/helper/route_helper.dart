@@ -47,6 +47,7 @@ import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
 import 'package:sixam_mart/view/screens/store/all_store_screen.dart';
 import 'package:sixam_mart/view/screens/store/campaign_screen.dart';
+import 'package:sixam_mart/view/screens/store/store_item_search_screen.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:sixam_mart/view/screens/store/review_screen.dart';
 import 'package:sixam_mart/view/screens/search/search_screen.dart';
@@ -101,6 +102,7 @@ class RouteHelper {
   static String parcelCategory = '/parcel-category';
   static String parcelLocation = '/parcel-location';
   static String parcelRequest = '/parcel-request';
+  static String searchStoreItem = '/search-store-item';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -123,7 +125,7 @@ class RouteHelper {
     return '$forgotPassword?page=${fromSocialLogin ? 'social-login' : 'forgot-password'}&data=${fromSocialLogin ? _data : 'null'}';
   }
   static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
-  static String getSearchRoute() => '$search';
+  static String getSearchRoute({String queryText}) => '$search?query=${queryText ?? ''}';
   static String getStoreRoute(int id, String page) => '$store?id=$id&page=$page';
   static String getOrderDetailsRoute(int orderID) {
     return '$orderDetails?id=$orderID';
@@ -183,6 +185,7 @@ class RouteHelper {
     String _destinationAddress = base64Url.encode(utf8.encode(jsonEncode(destinationAddress.toJson())));
     return '$parcelRequest?category=$_category&picked=$_pickedUpAddress&destination=$_destinationAddress';
   }
+  static String getSearchStoreItemRoute(int storeID) => '$searchStoreItem?id=$storeID';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -229,7 +232,7 @@ class RouteHelper {
     GetPage(name: resetPassword, page: () => NewPassScreen(
       resetToken: Get.parameters['token'], number: Get.parameters['phone'], fromPasswordChange: Get.parameters['page'] == 'password-change',
     )),
-    GetPage(name: search, page: () => getRoute(SearchScreen())),
+    GetPage(name: search, page: () => getRoute(SearchScreen(queryText: Get.parameters['query']))),
     GetPage(name: store, page: () {
       return getRoute(Get.arguments != null ? Get.arguments : StoreScreen(
         store: Store(id: int.parse(Get.parameters['id'])),
@@ -305,6 +308,7 @@ class RouteHelper {
       pickedUpAddress: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['picked'].replaceAll(' ', '+'))))),
       destinationAddress: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['destination'].replaceAll(' ', '+'))))),
     ))),
+    GetPage(name: searchStoreItem, page: () => getRoute(StoreItemSearchScreen(storeID: Get.parameters['id']))),
   ];
 
   static getRoute(Widget navigateTo) {

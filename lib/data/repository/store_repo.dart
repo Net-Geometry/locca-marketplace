@@ -33,6 +33,12 @@ class StoreRepo {
     );
   }
 
+  Future<Response> getStoreSearchItemList(String searchText, String storeID, int offset, String type) async {
+    return await apiClient.getData(
+      '${AppConstants.STORE_ITEM_URI}?store_id=$storeID&query=$searchText&offset=$offset&limit=10&type=$type',
+    );
+  }
+
   Future<Response> getStoreReviewList(String storeID) async {
     return await apiClient.getData('${AppConstants.STORE_REVIEW_URI}?store_id=$storeID');
   }

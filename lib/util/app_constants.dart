@@ -1,3 +1,4 @@
+import 'package:sixam_mart/data/model/response/choose_us_model.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:sixam_mart/util/images.dart';
 
@@ -93,6 +94,13 @@ class AppConstants {
   static const String ZONE_ID = 'zoneId';
   static const String MODULE_ID = 'moduleId';
   static const String LOCALIZATION_KEY = 'X-localization';
+
+  static List<ChooseUsModel> whyChooseUsList = [
+    ChooseUsModel(icon: Images.landing_trusted, title: 'trusted_by_customers_and_store_owners'),
+    ChooseUsModel(icon: Images.landing_stores, title: 'thousands_of_stores'),
+    ChooseUsModel(icon: Images.landing_excellent, title: 'excellent_shopping_experience'),
+    ChooseUsModel(icon: Images.landing_checkout, title: 'easy_checkout_and_payment_system'),
+  ];
 
   static List<LanguageModel> languages = [
     LanguageModel(imageUrl: Images.english, languageName: 'English', countryCode: 'US', languageCode: 'en'),

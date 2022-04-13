@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 
 class PaginatedListView extends StatefulWidget {
   final ScrollController scrollController;
@@ -28,31 +31,35 @@ class _PaginatedListViewState extends State<PaginatedListView> {
     _offset = 1;
     _offsetList = [1];
 
-    widget.scrollController?.addListener(() async {
+    widget.scrollController?.addListener(() {
       if (widget.scrollController.position.pixels == widget.scrollController.position.maxScrollExtent
           && widget.totalSize != null && !_isLoading) {
-        int pageSize = (widget.totalSize / 10).ceil();
-        if (_offset < pageSize && !_offsetList.contains(_offset+1)) {
-
-          setState(() {
-            _offset++;
-            _offsetList.add(_offset);
-            _isLoading = true;
-          });
-          await widget.onPaginate(_offset);
-          setState(() {
-            _isLoading = false;
-          });
-
-        }else {
-          if(_isLoading) {
-            setState(() {
-              _isLoading = false;
-            });
-          }
-        }
+        _paginate();
       }
     });
+  }
+
+  void _paginate() async {
+    int pageSize = (widget.totalSize / 10).ceil();
+    if (_offset < pageSize && !_offsetList.contains(_offset+1)) {
+
+      setState(() {
+        _offset++;
+        _offsetList.add(_offset);
+        _isLoading = true;
+      });
+      await widget.onPaginate(_offset);
+      setState(() {
+        _isLoading = false;
+      });
+
+    }else {
+      if(_isLoading) {
+        setState(() {
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   @override
@@ -66,10 +73,20 @@ class _PaginatedListViewState extends State<PaginatedListView> {
 
       widget.itemView,
 
-      _isLoading ? Center(child: Padding(
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor)),
-      )) : SizedBox(),
+      Center(child: Padding(
+        padding: (_isLoading || ResponsiveHelper.isDesktop(context)) ? EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL) : EdgeInsets.zero,
+        child: _isLoading ? CircularProgressIndicator() : (ResponsiveHelper.isDesktop(context) && widget.totalSize != null) ? InkWell(
+          onTap: _paginate,
+          child: Container(
+            padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_LARGE),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              color: Theme.of(context).primaryColor,
+            ),
+            child: Text('view_more'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+          ),
+        ) : SizedBox(),
+      )),
 
     ]);
   }

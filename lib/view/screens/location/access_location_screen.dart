@@ -12,12 +12,12 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
-import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/location/widget/web_landing_page.dart';
 
 class AccessLocationScreen extends StatefulWidget {
   final bool fromSignUp;
@@ -56,11 +56,14 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'set_location'.tr, isBackButtonExist: widget.fromHome),
+      appBar: CustomAppBar(title: 'set_location'.tr, backButton: widget.fromHome),
+      endDrawer: MenuDrawer(),
       body: SafeArea(child: Padding(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: GetBuilder<LocationController>(builder: (locationController) {
-          return _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          return ResponsiveHelper.isDesktop(context) ? WebLandingPage(
+            fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
+          ) : _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
             locationController.addressList != null ? locationController.addressList.length > 0 ? Expanded(
               child: ListView.builder(
@@ -127,7 +130,7 @@ class BottomButton extends StatelessWidget {
           // String _color = '0xFFAA6843';
           // String _color1 = '0xFFc7794c';
           // Get.find<ThemeController>().changeTheme(Color(int.parse(_color)), Color(int.parse(_color1)));
-          _checkPermission(() async {
+          Get.find<LocationController>().checkPermission(() async {
             Get.dialog(CustomLoader(), barrierDismissible: false);
             AddressModel _address = await Get.find<LocationController>().getCurrentLocation(true);
             ResponseModel _response = await locationController.getZone(_address.latitude, _address.longitude, false);
@@ -171,20 +174,6 @@ class BottomButton extends StatelessWidget {
       ),
 
     ])));
-  }
-
-  void _checkPermission(Function onTap) async {
-    LocationPermission permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-    }
-    if(permission == LocationPermission.denied) {
-      showCustomSnackBar('you_have_to_allow'.tr);
-    }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(PermissionDialog());
-    }else {
-      onTap();
-    }
   }
 }
 

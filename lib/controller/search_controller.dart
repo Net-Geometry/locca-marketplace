@@ -236,6 +236,7 @@ class SearchController extends GetxController implements GetxService {
   }
 
   void getHistoryList() {
+    _isSearchMode = true;
     _searchText = '';
     _historyList = [];
     _historyList.addAll(searchRepo.getSearchAddress());

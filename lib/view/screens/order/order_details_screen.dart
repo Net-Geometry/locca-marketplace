@@ -244,7 +244,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModule(_order.moduleType).showRestaurantText
                       ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  Row(children: [
+                  (_parcel && _order.parcelCategory == null) ? Text(
+                    'no_parcel_category_data_found'.tr,
+                  ) : Row(children: [
                     ClipOval(child: CustomImage(
                       image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${_order.parcelCategory.image}'
                           : '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${_order.store.logo}',

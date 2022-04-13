@@ -19,130 +19,127 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class ItemCampaignView extends StatelessWidget {
-  final CampaignController campaignController;
-  ItemCampaignView({@required this.campaignController});
-
   @override
   Widget build(BuildContext context) {
-    ScrollController _scrollController = ScrollController();
+    return GetBuilder<CampaignController>(builder: (campaignController) {
+      return (campaignController.itemCampaignList != null && campaignController.itemCampaignList.length == 0) ? SizedBox() : Column(
+        children: [
+          Padding(
+            padding: EdgeInsets.fromLTRB(10, 15, 10, 10),
+            child: TitleWidget(title: 'campaigns'.tr, onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute())),
+          ),
 
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.fromLTRB(10, 15, 10, 10),
-          child: TitleWidget(title: 'campaigns'.tr, onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute())),
-        ),
+          SizedBox(
+            height: 150,
+            child: campaignController.itemCampaignList != null ? ListView.builder(
+              controller: ScrollController(),
+              physics: BouncingScrollPhysics(),
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              itemCount: campaignController.itemCampaignList.length > 10 ? 10 : campaignController.itemCampaignList.length,
+              itemBuilder: (context, index){
+                bool _isAvailable = DateConverter.isAvailable(
+                  campaignController.itemCampaignList[index].availableTimeStarts,
+                  campaignController.itemCampaignList[index].availableTimeEnds,
+                );
 
-        SizedBox(
-          height: 150,
-          child: campaignController.itemCampaignList != null ? ListView.builder(
-            controller: _scrollController,
-            physics: BouncingScrollPhysics(),
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
-            itemCount: campaignController.itemCampaignList.length > 10 ? 10 : campaignController.itemCampaignList.length,
-            itemBuilder: (context, index){
-              bool _isAvailable = DateConverter.isAvailable(
-                campaignController.itemCampaignList[index].availableTimeStarts,
-                campaignController.itemCampaignList[index].availableTimeEnds,
-              );
-
-              return Padding(
-                padding: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
-                child: InkWell(
-                  onTap: () {
-                    ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                      ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true),
-                      backgroundColor: Colors.transparent, isScrollControlled: true,
-                    ) : Get.dialog(
-                      Dialog(child: ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
-                    );
-                  },
-                  child: AppConstants.NEW_HOME ? ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                    child: CustomImage(
-                      image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
-                          '/${campaignController.itemCampaignList[index].image}',
-                      height: 150, width: 150, fit: BoxFit.cover,
-                    ),
-                  ) : Container(
-                    height: 150,
-                    width: 130,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
+                return Padding(
+                  padding: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+                  child: InkWell(
+                    onTap: () {
+                      ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
+                        ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true),
+                        backgroundColor: Colors.transparent, isScrollControlled: true,
+                      ) : Get.dialog(
+                        Dialog(child: ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
+                      );
+                    },
+                    child: AppConstants.NEW_HOME ? ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      boxShadow: [BoxShadow(
-                        color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300],
-                        blurRadius: 5, spreadRadius: 1,
-                      )],
-                    ),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                      child: CustomImage(
+                        image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
+                            '/${campaignController.itemCampaignList[index].image}',
+                        height: 150, width: 150, fit: BoxFit.cover,
+                      ),
+                    ) : Container(
+                      height: 150,
+                      width: 130,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        boxShadow: [BoxShadow(
+                          color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300],
+                          blurRadius: 5, spreadRadius: 1,
+                        )],
+                      ),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                      Stack(children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
-                                '/${campaignController.itemCampaignList[index].image}',
-                            height: 90, width: 130, fit: BoxFit.cover,
+                        Stack(children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
+                                  '/${campaignController.itemCampaignList[index].image}',
+                              height: 90, width: 130, fit: BoxFit.cover,
+                            ),
+                          ),
+                          DiscountTag(
+                            discount: campaignController.itemCampaignList[index].storeDiscount > 0
+                                ? campaignController.itemCampaignList[index].storeDiscount
+                                : campaignController.itemCampaignList[index].discount,
+                            discountType: campaignController.itemCampaignList[index].storeDiscount > 0 ? 'percent'
+                                : campaignController.itemCampaignList[index].discountType,
+                          ),
+                          _isAvailable ? SizedBox() : NotAvailableWidget(),
+                        ]),
+
+                        Expanded(
+                          child: Padding(
+                            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Text(
+                                campaignController.itemCampaignList[index].name,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                              SizedBox(height: 2),
+
+                              Text(
+                                campaignController.itemCampaignList[index].storeName,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                              SizedBox(height: 2),
+
+                              Row(
+                                children: [
+                                  Expanded(
+                                    child: Text(
+                                      PriceConverter.convertPrice(campaignController.itemCampaignList[index].price),
+                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                    ),
+                                  ),
+                                  Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
+                                  Text(
+                                    campaignController.itemCampaignList[index].avgRating.toStringAsFixed(1),
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                                  ),
+                                ],
+                              ),
+                            ]),
                           ),
                         ),
-                        DiscountTag(
-                          discount: campaignController.itemCampaignList[index].storeDiscount > 0
-                              ? campaignController.itemCampaignList[index].storeDiscount
-                              : campaignController.itemCampaignList[index].discount,
-                          discountType: campaignController.itemCampaignList[index].storeDiscount > 0 ? 'percent'
-                              : campaignController.itemCampaignList[index].discountType,
-                        ),
-                        _isAvailable ? SizedBox() : NotAvailableWidget(),
+
                       ]),
-
-                      Expanded(
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Text(
-                              campaignController.itemCampaignList[index].name,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(height: 2),
-
-                            Text(
-                              campaignController.itemCampaignList[index].storeName,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                            ),
-                            SizedBox(height: 2),
-
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    PriceConverter.convertPrice(campaignController.itemCampaignList[index].price),
-                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                  ),
-                                ),
-                                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
-                                Text(
-                                  campaignController.itemCampaignList[index].avgRating.toStringAsFixed(1),
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                                ),
-                              ],
-                            ),
-                          ]),
-                        ),
-                      ),
-
-                    ]),
+                    ),
                   ),
-                ),
-              );
-            },
-          ) : ItemCampaignShimmer(campaignController: campaignController),
-        ),
-      ],
-    );
+                );
+              },
+            ) : ItemCampaignShimmer(campaignController: campaignController),
+          ),
+        ],
+      );
+    });
   }
 }
 

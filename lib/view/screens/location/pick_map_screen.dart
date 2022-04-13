@@ -7,9 +7,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/view/screens/location/widget/serach_location_widget.dart';
@@ -103,7 +101,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
               child: FloatingActionButton(
                 child: Icon(Icons.my_location, color: Theme.of(context).primaryColor),
                 mini: true, backgroundColor: Theme.of(context).cardColor,
-                onPressed: () => _checkPermission(() {
+                onPressed: () => Get.find<LocationController>().checkPermission(() {
                   Get.find<LocationController>().getCurrentLocation(false, mapController: _mapController);
                 }),
               ),
@@ -155,19 +153,5 @@ class _PickMapScreenState extends State<PickMapScreen> {
         }),
       ))),
     );
-  }
-
-  void _checkPermission(Function onTap) async {
-    LocationPermission permission = await Geolocator.checkPermission();
-    if(permission == LocationPermission.denied) {
-      permission = await Geolocator.requestPermission();
-    }
-    if(permission == LocationPermission.denied) {
-      showCustomSnackBar('you_have_to_allow'.tr);
-    }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(PermissionDialog());
-    }else {
-      onTap();
-    }
   }
 }
