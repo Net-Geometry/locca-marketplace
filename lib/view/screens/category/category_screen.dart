@@ -6,6 +6,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -22,7 +24,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'categories'.tr),
-      body: SafeArea(child: Scrollbar(child: SingleChildScrollView(child: Center(child: SizedBox(
+      endDrawer: MenuDrawer(),
+      body: SafeArea(child: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
         width: Dimensions.WEB_MAX_WIDTH,
         child: GetBuilder<CategoryController>(builder: (catController) {
           return catController.categoryList != null ? catController.categoryList.length > 0 ? GridView.builder(

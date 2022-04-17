@@ -24,7 +24,9 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/image_picker_widget.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
@@ -79,6 +81,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
+      endDrawer: MenuDrawer(),
       body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
         List<DropdownMenuItem<int>> _addressList = [];
         _addressList.add(DropdownMenuItem<int>(value: -1, child: SizedBox(
@@ -184,7 +187,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   Expanded(child: Scrollbar(child: SingleChildScrollView(
                     physics: BouncingScrollPhysics(),
                     padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    child: Center(child: SizedBox(
+                    child: FooterView(child: SizedBox(
                       width: Dimensions.WEB_MAX_WIDTH,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -449,94 +452,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ]),
 
+                        ResponsiveHelper.isDesktop(context) ? Padding(
+                          padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+                          child: _orderPlaceButton(
+                            orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total,
+                          ),
+                        ) : SizedBox(),
+
                       ]),
                     )),
                   ))),
 
-                  Container(
-                    width: Dimensions.WEB_MAX_WIDTH,
-                    alignment: Alignment.center,
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: () {
-                      bool _isAvailable = true;
-                      DateTime _scheduleStartDate = DateTime.now();
-                      DateTime _scheduleEndDate = DateTime.now();
-                      if(orderController.timeSlots == null || orderController.timeSlots.length == 0) {
-                        _isAvailable = false;
-                      }else {
-                        DateTime _date = orderController.selectedDateSlot == 0 ? DateTime.now() : DateTime.now().add(Duration(days: 1));
-                        DateTime _startTime = orderController.timeSlots[orderController.selectedTimeSlot].startTime;
-                        DateTime _endTime = orderController.timeSlots[orderController.selectedTimeSlot].endTime;
-                        _scheduleStartDate = DateTime(_date.year, _date.month, _date.day, _startTime.hour, _startTime.minute+1);
-                        _scheduleEndDate = DateTime(_date.year, _date.month, _date.day, _endTime.hour, _endTime.minute+1);
-                        for (CartModel cart in _cartList) {
-                          if (!DateConverter.isAvailable(
-                            cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-                            time: storeController.store.scheduleOrder ? _scheduleStartDate : null,
-                          ) && !DateConverter.isAvailable(
-                            cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-                            time: storeController.store.scheduleOrder ? _scheduleEndDate : null,
-                          )) {
-                            _isAvailable = false;
-                            break;
-                          }
-                        }
-                      }
-                      if(!_isCashOnDeliveryActive && !_isDigitalPaymentActive) {
-                        showCustomSnackBar('no_payment_method_is_enabled'.tr);
-                      }else if(_orderAmount < storeController.store.minimumOrder) {
-                        showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store.minimumOrder}');
-                      }else if((orderController.selectedDateSlot == 0 && _todayClosed) || (orderController.selectedDateSlot == 1 && _tomorrowClosed)) {
-                        showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                            ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
-                      }else if (orderController.timeSlots == null || orderController.timeSlots.length == 0) {
-                        if(storeController.store.scheduleOrder) {
-                          showCustomSnackBar('select_a_time'.tr);
-                        }else {
-                          showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                              ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
-                        }
-                      }else if (!_isAvailable) {
-                        showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
-                      }else if (orderController.orderType != 'take_away' && orderController.distance == -1 && _deliveryCharge == -1) {
-                        showCustomSnackBar('delivery_fee_not_set_yet'.tr);
-                      }
-                      else {
-                        List<Cart> carts = [];
-                        for (int index = 0; index < _cartList.length; index++) {
-                          CartModel cart = _cartList[index];
-                          List<int> _addOnIdList = [];
-                          List<int> _addOnQtyList = [];
-                          cart.addOnIds.forEach((addOn) {
-                            _addOnIdList.add(addOn.id);
-                            _addOnQtyList.add(addOn.quantity);
-                          });
-                          carts.add(Cart(
-                            cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
-                            cart.discountedPrice.toString(), '', cart.variation,
-                            cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
-                          ));
-                        }
-                        AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
-                            : locationController.addressList[orderController.addressIndex];
-                        orderController.placeOrder(PlaceOrderBody(
-                          cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
-                          scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
-                              && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(_scheduleEndDate),
-                          orderAmount: _total, orderNote: _noteController.text, orderType: orderController.orderType,
-                          paymentMethod: _isCashOnDeliveryActive ? orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                              : 'digital_payment' : 'digital_payment',
-                          couponCode: (Get.find<CouponController>().discount > 0 || (Get.find<CouponController>().coupon != null
-                              && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon.code : null,
-                          storeId: _cartList[0].item.storeId,
-                          address: _address.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
-                          contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
-                              '${Get.find<UserController>().userInfoModel.lName}',
-                          contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
-                          discountAmount: _discount, taxAmount: _tax, receiverDetails: null, parcelCategoryId: null, chargePayer: null,
-                        ), _callback);
-                      }
-                    }) : Center(child: CircularProgressIndicator()),
+                  ResponsiveHelper.isDesktop(context) ? SizedBox() : _orderPlaceButton(
+                    orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total,
                   ),
 
                 ],
@@ -578,4 +506,94 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       showCustomSnackBar(message);
     }
   }
+
+  Widget _orderPlaceButton(OrderController orderController, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
+      double orderAmount, double deliveryCharge, double tax, double discount, double total) {
+    return Container(
+      width: Dimensions.WEB_MAX_WIDTH,
+      alignment: Alignment.center,
+      padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: () {
+        bool _isAvailable = true;
+        DateTime _scheduleStartDate = DateTime.now();
+        DateTime _scheduleEndDate = DateTime.now();
+        if(orderController.timeSlots == null || orderController.timeSlots.length == 0) {
+          _isAvailable = false;
+        }else {
+          DateTime _date = orderController.selectedDateSlot == 0 ? DateTime.now() : DateTime.now().add(Duration(days: 1));
+          DateTime _startTime = orderController.timeSlots[orderController.selectedTimeSlot].startTime;
+          DateTime _endTime = orderController.timeSlots[orderController.selectedTimeSlot].endTime;
+          _scheduleStartDate = DateTime(_date.year, _date.month, _date.day, _startTime.hour, _startTime.minute+1);
+          _scheduleEndDate = DateTime(_date.year, _date.month, _date.day, _endTime.hour, _endTime.minute+1);
+          for (CartModel cart in _cartList) {
+            if (!DateConverter.isAvailable(
+              cart.item.availableTimeStarts, cart.item.availableTimeEnds,
+              time: storeController.store.scheduleOrder ? _scheduleStartDate : null,
+            ) && !DateConverter.isAvailable(
+              cart.item.availableTimeStarts, cart.item.availableTimeEnds,
+              time: storeController.store.scheduleOrder ? _scheduleEndDate : null,
+            )) {
+              _isAvailable = false;
+              break;
+            }
+          }
+        }
+        if(!_isCashOnDeliveryActive && !_isDigitalPaymentActive) {
+          showCustomSnackBar('no_payment_method_is_enabled'.tr);
+        }else if(orderAmount < storeController.store.minimumOrder) {
+          showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store.minimumOrder}');
+        }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
+          showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+              ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
+        }else if (orderController.timeSlots == null || orderController.timeSlots.length == 0) {
+          if(storeController.store.scheduleOrder) {
+            showCustomSnackBar('select_a_time'.tr);
+          }else {
+            showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
+          }
+        }else if (!_isAvailable) {
+          showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
+        }else if (orderController.orderType != 'take_away' && orderController.distance == -1 && deliveryCharge == -1) {
+          showCustomSnackBar('delivery_fee_not_set_yet'.tr);
+        }
+        else {
+          List<Cart> carts = [];
+          for (int index = 0; index < _cartList.length; index++) {
+            CartModel cart = _cartList[index];
+            List<int> _addOnIdList = [];
+            List<int> _addOnQtyList = [];
+            cart.addOnIds.forEach((addOn) {
+              _addOnIdList.add(addOn.id);
+              _addOnQtyList.add(addOn.quantity);
+            });
+            carts.add(Cart(
+              cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
+              cart.discountedPrice.toString(), '', cart.variation,
+              cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
+            ));
+          }
+          AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
+              : locationController.addressList[orderController.addressIndex];
+          orderController.placeOrder(PlaceOrderBody(
+            cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
+            scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
+                && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(_scheduleEndDate),
+            orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
+            paymentMethod: _isCashOnDeliveryActive ? orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+                : 'digital_payment' : 'digital_payment',
+            couponCode: (Get.find<CouponController>().discount > 0 || (Get.find<CouponController>().coupon != null
+                && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon.code : null,
+            storeId: _cartList[0].item.storeId,
+            address: _address.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
+            contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
+                '${Get.find<UserController>().userInfoModel.lName}',
+            contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
+            discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null, chargePayer: null,
+          ), _callback);
+        }
+      }) : Center(child: CircularProgressIndicator()),
+    );
+  }
+
 }

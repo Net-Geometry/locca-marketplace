@@ -5,6 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/screens/review/widget/delivery_man_widget.dart';
 import 'package:flutter/material.dart';
@@ -28,7 +29,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
       return Scrollbar(child: SingleChildScrollView(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         physics: BouncingScrollPhysics(),
-        child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           widget.deliveryMan != null ? DeliveryManWidget(deliveryMan: widget.deliveryMan) : SizedBox(),
           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),

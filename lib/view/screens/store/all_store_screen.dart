@@ -3,9 +3,11 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 
 class AllStoreScreen extends StatefulWidget {
   final bool isPopular;
@@ -37,6 +39,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
       appBar: CustomAppBar(title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
           ? Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
           ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
+      endDrawer: MenuDrawer(),
       body: RefreshIndicator(
         onRefresh: () async {
           if(widget.isFeatured) {
@@ -51,7 +54,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
             );
           }
         },
-        child: Scrollbar(child: SingleChildScrollView(child: Center(child: SizedBox(
+        child: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
           width: Dimensions.WEB_MAX_WIDTH,
           child: GetBuilder<StoreController>(builder: (storeController) {
             return ItemsView(

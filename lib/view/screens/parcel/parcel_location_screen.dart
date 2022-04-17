@@ -13,6 +13,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
@@ -47,12 +49,13 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_location'.tr),
+      endDrawer: MenuDrawer(),
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         return Column(children: [
 
           Expanded(child: SingleChildScrollView(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               SearchLocationWidget(
                 mapController: null,
@@ -111,37 +114,48 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                       return SizedBox();
                     }
                   },
-                ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())) : SizedBox();
+                ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Padding(
+                  padding: const EdgeInsets.only(top: 50),
+                  child: Center(child: CircularProgressIndicator()),
+                ) : SizedBox();
               }),
+
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
+              ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController) : SizedBox(),
 
             ]))),
           )),
 
-          CustomButton(
-            margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            buttonText: 'save_and_continue'.tr,
-            onPressed: () {
-              if(parcelController.pickupAddress == null) {
-                showCustomSnackBar('select_pickup_address'.tr);
-              }else if(parcelController.destinationAddress == null) {
-                showCustomSnackBar('select_destination_address'.tr);
-              }else {
-                if(ResponsiveHelper.isDesktop(context)) {
-                  Get.dialog(Dialog(
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
-                    insetPadding: EdgeInsets.all(30),
-                    clipBehavior: Clip.antiAliasWithSaveLayer,
-                    child: ReceiverDetailsBottomSheet(category: widget.category),
-                  ));
-                }else {
-                  Get.bottomSheet(ReceiverDetailsBottomSheet(category: widget.category));
-                }
-              }
-            },
-          ),
+          ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomButton(parcelController),
 
         ]);
       }),
     );
   }
+
+  Widget _bottomButton(ParcelController parcelController) {
+    return CustomButton(
+      margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      buttonText: 'save_and_continue'.tr,
+      onPressed: () {
+        if(parcelController.pickupAddress == null) {
+          showCustomSnackBar('select_pickup_address'.tr);
+        }else if(parcelController.destinationAddress == null) {
+          showCustomSnackBar('select_destination_address'.tr);
+        }else {
+          if(ResponsiveHelper.isDesktop(context)) {
+            Get.dialog(Dialog(
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+              insetPadding: EdgeInsets.all(30),
+              clipBehavior: Clip.antiAliasWithSaveLayer,
+              child: ReceiverDetailsBottomSheet(category: widget.category),
+            ));
+          }else {
+            Get.bottomSheet(ReceiverDetailsBottomSheet(category: widget.category));
+          }
+        }
+      },
+    );
+  }
+
 }

@@ -13,7 +13,9 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
@@ -55,6 +57,7 @@ class _StoreScreenState extends State<StoreScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
+      endDrawer: MenuDrawer(),
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CategoryController>(builder: (categoryController) {
@@ -218,7 +221,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 ))),
               ) : SliverToBoxAdapter(child: SizedBox()),
 
-              SliverToBoxAdapter(child: Center(child: Container(
+              SliverToBoxAdapter(child: FooterView(child: Container(
                 width: Dimensions.WEB_MAX_WIDTH,
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,

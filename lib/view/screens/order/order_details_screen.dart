@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -16,6 +17,8 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
@@ -82,6 +85,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             Get.back();
           }
         }),
+        endDrawer: MenuDrawer(),
         body: GetBuilder<OrderController>(builder: (orderController) {
           double _deliveryCharge = 0;
           double _itemsPrice = 0;
@@ -111,8 +115,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Row(children: [
                   Text('${_parcel ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
@@ -356,103 +360,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                 ]),
 
+                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
+                ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, _order, _parcel) : SizedBox(),
+
               ]))),
             ))),
 
-            !orderController.showCancelled ? Center(
-              child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
-                child: Row(children: [
-                  (_order.orderStatus == 'pending' || _order.orderStatus == 'accepted' || _order.orderStatus == 'confirmed'
-                  || _order.orderStatus == 'processing' || _order.orderStatus == 'handover'|| _order.orderStatus == 'picked_up') ? Expanded(
-                    child: CustomButton(
-                      buttonText: _parcel ? 'track_delivery'.tr : 'track_order'.tr,
-                      margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                      onPressed: () {
-                        Get.toNamed(RouteHelper.getOrderTrackingRoute(_order.id));
-                      },
-                    ),
-                  ) : SizedBox(),
-                  _order.orderStatus == 'pending' ? Expanded(child: Padding(
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    child: TextButton(
-                      style: TextButton.styleFrom(minimumSize: Size(1, 50), shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
-                      )),
-                      onPressed: () {
-                        Get.dialog(ConfirmationDialog(
-                          icon: Images.warning, description: 'are_you_sure_to_cancel'.tr, onYesPressed: () {
-                            orderController.cancelOrder(_order.id);
-                          },
-                        ));
-                      },
-                      child: Text(_parcel ? 'cancel_delivery'.tr : 'cancel_order'.tr, style: robotoBold.copyWith(
-                        color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeLarge,
-                      )),
-                    ),
-                  )) : SizedBox(),
-
-                ]),
-              ),
-            ) : Center(
-              child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
-                height: 50,
-                margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                alignment: Alignment.center,
-                decoration: BoxDecoration(
-                  border: Border.all(width: 2, color: Theme.of(context).primaryColor),
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                ),
-                child: Text('order_cancelled'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-              ),
-            ),
-
-            (_order.orderStatus == 'delivered' && (_parcel ? _order.deliveryMan != null : orderController.orderDetails[0].itemCampaignId == null)) ? Center(
-              child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                child: CustomButton(
-                  buttonText: 'review'.tr,
-                  onPressed: () {
-                    List<OrderDetailsModel> _orderDetailsList = [];
-                    List<int> _orderDetailsIdList = [];
-                    orderController.orderDetails.forEach((orderDetail) {
-                      if(!_orderDetailsIdList.contains(orderDetail.itemDetails.id)) {
-                        _orderDetailsList.add(orderDetail);
-                        _orderDetailsIdList.add(orderDetail.itemDetails.id);
-                      }
-                    });
-                    Get.toNamed(RouteHelper.getReviewRoute(), arguments: RateReviewScreen(
-                      orderDetailsList: _orderDetailsList, deliveryMan: _order.deliveryMan, orderID: _order.id,
-                    ));
-                  },
-                ),
-              ),
-            ) : SizedBox(),
-
-            (_order.orderStatus == 'failed' && Get.find<SplashController>().configModel.cashOnDelivery) ? Center(
-              child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                child: CustomButton(
-                  buttonText: 'switch_to_cash_on_delivery'.tr,
-                  onPressed: () {
-                    Get.dialog(ConfirmationDialog(
-                      icon: Images.warning, description: 'are_you_sure_to_switch'.tr,
-                      onYesPressed: () {
-                        orderController.switchToCOD(_order.id.toString()).then((isSuccess) {
-                          Get.back();
-                          if(isSuccess) {
-                            Get.back();
-                          }
-                        });
-                      }
-                    ));
-                  },
-                ),
-              ),
-            ) : SizedBox(),
+            ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomView(orderController, _order, _parcel),
 
           ]) : Center(child: CircularProgressIndicator());
         }),
@@ -486,5 +400,104 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
       );
     },
   );
+
+  Widget _bottomView(OrderController orderController, OrderModel order, bool parcel) {
+    return Column(children: [
+      !orderController.showCancelled ? Center(
+        child: SizedBox(
+          width: Dimensions.WEB_MAX_WIDTH,
+          child: Row(children: [
+            (order.orderStatus == 'pending' || order.orderStatus == 'accepted' || order.orderStatus == 'confirmed'
+                || order.orderStatus == 'processing' || order.orderStatus == 'handover'|| order.orderStatus == 'picked_up') ? Expanded(
+              child: CustomButton(
+                buttonText: parcel ? 'track_delivery'.tr : 'track_order'.tr,
+                margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                onPressed: () {
+                  Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
+                },
+              ),
+            ) : SizedBox(),
+            order.orderStatus == 'pending' ? Expanded(child: Padding(
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: TextButton(
+                style: TextButton.styleFrom(minimumSize: Size(1, 50), shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
+                )),
+                onPressed: () {
+                  Get.dialog(ConfirmationDialog(
+                    icon: Images.warning, description: 'are_you_sure_to_cancel'.tr, onYesPressed: () {
+                    orderController.cancelOrder(order.id);
+                  },
+                  ));
+                },
+                child: Text(parcel ? 'cancel_delivery'.tr : 'cancel_order'.tr, style: robotoBold.copyWith(
+                  color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeLarge,
+                )),
+              ),
+            )) : SizedBox(),
+
+          ]),
+        ),
+      ) : Center(
+        child: Container(
+          width: Dimensions.WEB_MAX_WIDTH,
+          height: 50,
+          margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            border: Border.all(width: 2, color: Theme.of(context).primaryColor),
+            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          ),
+          child: Text('order_cancelled'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+        ),
+      ),
+
+      (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : orderController.orderDetails[0].itemCampaignId == null)) ? Center(
+        child: Container(
+          width: Dimensions.WEB_MAX_WIDTH,
+          padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          child: CustomButton(
+            buttonText: 'review'.tr,
+            onPressed: () {
+              List<OrderDetailsModel> _orderDetailsList = [];
+              List<int> _orderDetailsIdList = [];
+              orderController.orderDetails.forEach((orderDetail) {
+                if(!_orderDetailsIdList.contains(orderDetail.itemDetails.id)) {
+                  _orderDetailsList.add(orderDetail);
+                  _orderDetailsIdList.add(orderDetail.itemDetails.id);
+                }
+              });
+              Get.toNamed(RouteHelper.getReviewRoute(), arguments: RateReviewScreen(
+                orderDetailsList: _orderDetailsList, deliveryMan: order.deliveryMan, orderID: order.id,
+              ));
+            },
+          ),
+        ),
+      ) : SizedBox(),
+
+      (order.orderStatus == 'failed' && Get.find<SplashController>().configModel.cashOnDelivery) ? Center(
+        child: Container(
+          width: Dimensions.WEB_MAX_WIDTH,
+          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          child: CustomButton(
+            buttonText: 'switch_to_cash_on_delivery'.tr,
+            onPressed: () {
+              Get.dialog(ConfirmationDialog(
+                  icon: Images.warning, description: 'are_you_sure_to_switch'.tr,
+                  onYesPressed: () {
+                    orderController.switchToCOD(order.id.toString()).then((isSuccess) {
+                      Get.back();
+                      if(isSuccess) {
+                        Get.back();
+                      }
+                    });
+                  }
+              ));
+            },
+          ),
+        ),
+      ) : SizedBox(),
+    ]);
+  }
 
 }

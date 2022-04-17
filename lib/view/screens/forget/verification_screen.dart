@@ -13,6 +13,8 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 
 class VerificationScreen extends StatefulWidget {
   final String number;
@@ -62,12 +64,13 @@ class _VerificationScreenState extends State<VerificationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'otp_verification'.tr),
+      endDrawer: MenuDrawer(),
       body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        child: Center(child: Container(
+        child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
           padding: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
+          margin: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
           decoration: context.width > 700 ? BoxDecoration(
             color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)],

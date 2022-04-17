@@ -6,7 +6,9 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -32,6 +34,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
+      endDrawer: MenuDrawer(),
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<CampaignController>(builder: (campaignController) {
         return CustomScrollView(
@@ -69,7 +72,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
               ),
             ),
 
-            SliverToBoxAdapter(child: Center(child: Container(
+            SliverToBoxAdapter(child: FooterView(child: Container(
               width: Dimensions.WEB_MAX_WIDTH,
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               decoration: BoxDecoration(

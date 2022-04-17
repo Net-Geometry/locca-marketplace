@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 
@@ -30,7 +32,7 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
     return Scaffold(
       appBar: PreferredSize(
         child: Container(
-          height: 60 + context.mediaQueryPadding.top, width: Dimensions.WEB_MAX_WIDTH, alignment: Alignment.center,
+          height: 60 + context.mediaQueryPadding.top, width: Dimensions.WEB_MAX_WIDTH,
           padding: EdgeInsets.only(top: context.mediaQueryPadding.top),
           color: Theme.of(context).cardColor,
           child: Padding(
@@ -82,8 +84,8 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
       body: GetBuilder<StoreController>(builder: (storeController) {
         return SingleChildScrollView(
           controller: _scrollController,
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-          child: PaginatedListView(
+          padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: PaginatedListView(
             scrollController: _scrollController,
             onPaginate: (int offset) => storeController.getStoreSearchItemList(
               storeController.searchText, widget.storeID, offset, storeController.searchType,
@@ -92,13 +94,12 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
             offset: storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel.offset : null,
             itemView: ItemsView(
               isStore: false, stores: null,
-              items: (storeController.categoryList.length > 0 && storeController.storeSearchItemModel != null)
-                  ? storeController.storeSearchItemModel.items : null,
+              items: storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel.items : null,
               inStorePage: true, type: storeController.searchType, onVegFilterTap: (String type) {
-                storeController.getStoreSearchItemList(storeController.searchText, widget.storeID, 1, type);
-              },
+              storeController.getStoreSearchItemList(storeController.searchText, widget.storeID, 1, type);
+            },
             ),
-          ),
+          ))),
         );
       }),
 

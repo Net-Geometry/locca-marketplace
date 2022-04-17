@@ -459,5 +459,18 @@
   "no_parcel_category_data_found": "لم يتم العثور على بيانات فئة الطرد",
   "search_item_in_store": "البحث عن عنصر في المتجر ...",
   "write_item_name": "اكتب اسم العنصر",
-  "view_more": "عرض المزيد"
+  "view_more": "عرض المزيد",
+  "news_letter": "رسالة الأخبار",
+  "subscribe_to_out_new_channel_to_get_latest_updates": "اشترك في قناة جديدة للحصول على آخر التحديثات",
+  "your_email_address": "عنوان بريدك الإلكتروني",
+  "subscribe": "يشترك",
+  "follow_us_on": "اتبعنا",
+  "download_our_app": "قم بتنزيل تطبيقنا",
+  "download_our_apps": "قم بتنزيل تطبيقنا",
+  "quick_links": "روابط سريعة",
+  "my_account" : "حسابي",
+  "contact_us": "اتصل بنا",
+  "copyright": "حقوق النشر © 6amTech",
+  "terms_and_condition": "الشروط والأحكام",
+  "add_address": "اضف عنوان"
 }

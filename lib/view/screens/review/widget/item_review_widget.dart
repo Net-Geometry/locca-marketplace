@@ -8,6 +8,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -26,7 +27,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
     return GetBuilder<ItemController>(builder: (itemController) {
       return Scrollbar(child: SingleChildScrollView(
         physics: BouncingScrollPhysics(),
-        child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: ListView.builder(
+        child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: ListView.builder(
           itemCount: widget.orderDetailsList.length,
           physics: NeverScrollableScrollPhysics(),
           shrinkWrap: true,

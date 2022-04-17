@@ -19,6 +19,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
 
@@ -57,9 +58,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
       physics: BouncingScrollPhysics(),
-      child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(children: [
+      child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(children: [
+
+        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
         Container(
           height: 270,
@@ -216,7 +218,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
         GetBuilder<SplashController>(builder: (splashController) {
           if(splashController.moduleList != null && _timer == null) {
             _timer = Timer.periodic(Duration(seconds: 5), (timer) {
-              int _index = splashController.moduleIndex == splashController.moduleList.length ? 0 :splashController.moduleIndex+1;
+              int _index = splashController.moduleIndex == splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
               splashController.setModuleIndex(_index);
               _pageController.animateToPage(_index, duration: Duration(seconds: 1), curve: Curves.easeInOut);
             });

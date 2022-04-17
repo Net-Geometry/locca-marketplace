@@ -9,6 +9,7 @@ import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -18,6 +19,8 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
@@ -55,6 +58,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_request'.tr),
+      endDrawer: MenuDrawer(),
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         double _charge = -1;
         if(parcelController.distance != -1 && _isLoggedIn) {
@@ -67,8 +71,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         return _isLoggedIn ? Column(children: [
 
           Expanded(child: SingleChildScrollView(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               CardWidget(child: Row(children: [
 
@@ -176,30 +180,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 onTap: () => parcelController.setPaymentIndex(1, true),
               ) : SizedBox(),
 
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
+              ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, _charge) : SizedBox(),
+
             ]))),
           )),
 
-          !parcelController.isLoading ? CustomButton(
-            buttonText: 'confirm_parcel_request'.tr,
-            margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            onPressed: () {
-              if(parcelController.distance == -1) {
-                showCustomSnackBar('delivery_fee_not_set_yet'.tr);
-              }else {
-                Get.find<ParcelController>().startLoader(true);
-                Get.find<OrderController>().placeOrder(PlaceOrderBody(
-                  cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
-                  orderAmount: _charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
-                  paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery' : 'digital_payment', couponCode: null,
-                  storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
-                  longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
-                  contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
-                  contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '', discountAmount: 0, taxAmount: 0,
-                  parcelCategoryId: widget.parcelCategory.id.toString(), chargePayer: parcelController.payerTypes[parcelController.payerIndex],
-                ), orderCallback);
-              }
-            },
-          ) : Center(child: CircularProgressIndicator()),
+          ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomButton(parcelController, _charge),
 
         ]) : NotLoggedInScreen();
       }),
@@ -226,6 +213,30 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     }else {
       showCustomSnackBar(message);
     }
+  }
+
+  Widget _bottomButton(ParcelController parcelController, double charge) {
+    return !parcelController.isLoading ? CustomButton(
+      buttonText: 'confirm_parcel_request'.tr,
+      margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      onPressed: () {
+        if(parcelController.distance == -1) {
+          showCustomSnackBar('delivery_fee_not_set_yet'.tr);
+        }else {
+          Get.find<ParcelController>().startLoader(true);
+          Get.find<OrderController>().placeOrder(PlaceOrderBody(
+            cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
+            orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
+            paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery' : 'digital_payment', couponCode: null,
+            storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
+            longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
+            contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
+            contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '', discountAmount: 0, taxAmount: 0,
+            parcelCategoryId: widget.parcelCategory.id.toString(), chargePayer: parcelController.payerTypes[parcelController.payerIndex],
+          ), orderCallback);
+        }
+      },
+    ) : Center(child: CircularProgressIndicator());
   }
 
 }

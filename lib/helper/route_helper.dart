@@ -39,6 +39,7 @@ import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/notification/notification_screen.dart';
 import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
+import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_location_screen.dart';
@@ -98,11 +99,12 @@ class RouteHelper {
   static const String editAddress = '/edit-address';
   static const String storeReview = '/store-review';
   static const String allStores = '/stores';
-  static String itemImages = '/item-images';
-  static String parcelCategory = '/parcel-category';
-  static String parcelLocation = '/parcel-location';
-  static String parcelRequest = '/parcel-request';
-  static String searchStoreItem = '/search-store-item';
+  static const String itemImages = '/item-images';
+  static const String parcelCategory = '/parcel-category';
+  static const String parcelLocation = '/parcel-location';
+  static const String parcelRequest = '/parcel-request';
+  static const String searchStoreItem = '/search-store-item';
+  static const String order = '/order';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -186,6 +188,7 @@ class RouteHelper {
     return '$parcelRequest?category=$_category&picked=$_pickedUpAddress&destination=$_destinationAddress';
   }
   static String getSearchStoreItemRoute(int storeID) => '$searchStoreItem?id=$storeID';
+  static String getOrderRoute() => '$order';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -309,6 +312,7 @@ class RouteHelper {
       destinationAddress: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['destination'].replaceAll(' ', '+'))))),
     ))),
     GetPage(name: searchStoreItem, page: () => getRoute(StoreItemSearchScreen(storeID: Get.parameters['id']))),
+    GetPage(name: order, page: () => getRoute(OrderScreen())),
   ];
 
   static getRoute(Widget navigateTo) {

@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/order/widget/track_details_view.dart';
 import 'package:sixam_mart/view/screens/order/widget/tracking_stepper_widget.dart';
 import 'package:flutter/material.dart';
@@ -57,6 +58,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'order_tracking'.tr),
+      endDrawer: MenuDrawer(),
       body: GetBuilder<OrderController>(builder: (orderController) {
         OrderModel _track;
         if(orderController.trackModel != null) {

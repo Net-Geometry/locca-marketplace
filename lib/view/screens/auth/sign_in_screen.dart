@@ -14,6 +14,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/auth/widget/code_picker_widget.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
@@ -86,15 +88,16 @@ class _SignInScreenState extends State<SignInScreen> {
           onPressed: () => Get.back(),
           icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyText1.color),
         ), elevation: 0, backgroundColor: Colors.transparent) : null,
+        endDrawer: MenuDrawer(),
         body: SafeArea(child: Center(
           child: Scrollbar(
             child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Center(
+              child: FooterView(child: Center(
                 child: Container(
                   width: context.width > 700 ? 700 : context.width,
-                  padding: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
+                  padding: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  margin: context.width > 700 ? EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : EdgeInsets.zero,
                   decoration: context.width > 700 ? BoxDecoration(
                     color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], blurRadius: 5, spreadRadius: 1)],
@@ -124,8 +127,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               onChanged: (CountryCode countryCode) {
                                 _countryDialCode = countryCode.dialCode;
                               },
-                              initialSelection: _countryDialCode != null ? _countryDialCode : Get.find<LocalizationController>().locale.countryCode,
-                              favorite: [_countryDialCode],
+                              initialSelection: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel.country).code
+                                  : Get.find<LocalizationController>().locale.countryCode,
+                              favorite: [CountryCode.fromCountryCode(Get.find<SplashController>().configModel.country).code],
                               showDropDownButton: true,
                               padding: EdgeInsets.zero,
                               showFlagMain: true,
@@ -207,7 +211,7 @@ class _SignInScreenState extends State<SignInScreen> {
                     ]);
                   }),
                 ),
-              ),
+              )),
             ),
           ),
         )),

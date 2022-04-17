@@ -10,6 +10,8 @@ import 'package:get/get.dart';
 import 'dart:typed_data';
 import 'dart:ui';
 
+import 'package:sixam_mart/view/base/menu_drawer.dart';
+
 class MapScreen extends StatefulWidget {
   final AddressModel address;
   final bool fromStore;
@@ -36,6 +38,7 @@ class _MapScreenState extends State<MapScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'location'.tr),
+      endDrawer: MenuDrawer(),
       body: Center(
         child: Container(
           width: Dimensions.WEB_MAX_WIDTH,

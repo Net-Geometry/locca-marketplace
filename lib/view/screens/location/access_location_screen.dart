@@ -12,6 +12,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
@@ -59,53 +60,55 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
       appBar: CustomAppBar(title: 'set_location'.tr, backButton: widget.fromHome),
       endDrawer: MenuDrawer(),
       body: SafeArea(child: Padding(
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: GetBuilder<LocationController>(builder: (locationController) {
-          return ResponsiveHelper.isDesktop(context) ? WebLandingPage(
+          return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
             fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
-          ) : _isLoggedIn ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          ) : _isLoggedIn ? Column(children: [
+            Expanded(child: SingleChildScrollView(
+              child: FooterView(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-            locationController.addressList != null ? locationController.addressList.length > 0 ? Expanded(
-              child: ListView.builder(
-                physics: BouncingScrollPhysics(),
-                itemCount: locationController.addressList.length,
-                itemBuilder: (context, index) {
-                  return Center(child: SizedBox(width: 700, child: AddressWidget(
-                    address: locationController.addressList[index],
-                    fromAddress: false,
-                    onTap: () {
-                      Get.dialog(CustomLoader(), barrierDismissible: false);
-                      AddressModel _address = locationController.addressList[index];
-                      locationController.saveAddressAndNavigate(
-                        _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
-                      );
-                    },
-                  )));
-                },
-              ),
-            ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Expanded(child: Center(child: CircularProgressIndicator())),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                locationController.addressList != null ? locationController.addressList.length > 0 ? ListView.builder(
+                  physics: NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemCount: locationController.addressList.length,
+                  itemBuilder: (context, index) {
+                    return Center(child: SizedBox(width: 700, child: AddressWidget(
+                      address: locationController.addressList[index],
+                      fromAddress: false,
+                      onTap: () {
+                        Get.dialog(CustomLoader(), barrierDismissible: false);
+                        AddressModel _address = locationController.addressList[index];
+                        locationController.saveAddressAndNavigate(
+                          _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
+                        );
+                      },
+                    )));
+                  },
+                ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Center(child: CircularProgressIndicator()),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-            BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                ResponsiveHelper.isDesktop(context) ? BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route) : SizedBox(),
 
+              ])),
+            )),
+            ResponsiveHelper.isDesktop(context) ? SizedBox() : BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
           ]) : Center(child: SingleChildScrollView(
             physics: BouncingScrollPhysics(),
-            child: Center(child: SizedBox(width: 700, child: Column(children: [
-              Image.asset(Images.delivery_location, height: 220),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              Text(
-                'find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-              ),
-              Padding(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-                child: Text(
-                  'by_allowing_location_access'.tr, textAlign: TextAlign.center,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-              ),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-              BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+            child: FooterView(child: SizedBox( width: 700,
+                child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
+                  Image.asset(Images.delivery_location, height: 220),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                  Text('find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                  Padding(padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                    child: Text('by_allowing_location_access'.tr, textAlign: TextAlign.center,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    ),
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                  BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
             ]))),
           ));
         }),

@@ -30,6 +30,7 @@ class SearchController extends GetxController implements GetxService {
   bool _isDiscountedItems = false;
   bool _veg = false;
   bool _nonVeg = false;
+  String _searchHomeText = '';
 
   List<Item> get searchItemList => _searchItemList;
   List<Item> get allItemList => _allItemList;
@@ -48,6 +49,7 @@ class SearchController extends GetxController implements GetxService {
   bool get isDiscountedItems => _isDiscountedItems;
   bool get veg => _veg;
   bool get nonVeg => _nonVeg;
+  String get searchHomeText => _searchHomeText;
 
   void toggleVeg() {
     _veg = !_veg;
@@ -185,8 +187,9 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void searchData(String query) async {
-    if((_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)) {
+  void searchData(String query, bool fromHome) async {
+    if((_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && (query != _itemResultText || fromHome))) {
+      _searchHomeText = query;
       _searchText = query;
       _rating = -1;
       _upperValue = 0;
@@ -203,7 +206,9 @@ class SearchController extends GetxController implements GetxService {
       }
       searchRepo.saveSearchHistory(_historyList);
       _isSearchMode = false;
-      update();
+      if(!fromHome) {
+        update();
+      }
 
       Response response = await searchRepo.getSearchData(query, _isStore);
       if (response.statusCode == 200) {
@@ -273,6 +278,11 @@ class SearchController extends GetxController implements GetxService {
     _veg = false;
     _nonVeg = false;
     _sortIndex = -1;
+    update();
+  }
+
+  void clearSearchHomeText() {
+    _searchHomeText = '';
     update();
   }
 

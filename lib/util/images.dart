@@ -64,4 +64,10 @@ class Images {
   static const String landing_stores = 'assets/image/landing_stores.png';
   static const String landing_trusted = 'assets/image/landing_trusted.png';
   static const String landing_delivery_man = 'assets/image/landing_delivery_man.png';
+  static const String twitter = 'assets/image/twitter.png';
+  static const String youtube = 'assets/image/youtube.png';
+  static const String linkedin = 'assets/image/linkedin_icon.png';
+  static const String instagram = 'assets/image/instagram_icon.png';
+  static const String pinterest = 'assets/image/pinterest.png';
+  static const String orders = 'assets/image/orders.png';
 }

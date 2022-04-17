@@ -3,6 +3,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/favourite/widget/fav_item_view.dart';
 import 'package:flutter/material.dart';
@@ -27,6 +28,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProv
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'favourite'.tr, backButton: false),
+      endDrawer: MenuDrawer(),
       body: Get.find<AuthController>().isLoggedIn() ? SafeArea(child: Column(children: [
 
         Container(

@@ -21,6 +21,9 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
     Menu(icon: Images.profile, title: 'profile'.tr, onTap: () {
       Get.offNamed(RouteHelper.getProfileRoute());
     }),
+    Menu(icon: Images.orders, title: 'my_orders'.tr, onTap: () {
+      Get.offNamed(RouteHelper.getOrderRoute());
+    }),
     Menu(icon: Images.location, title: 'my_address'.tr, onTap: () {
       Get.offNamed(RouteHelper.getAddressRoute());
     }),

@@ -16,6 +16,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
@@ -89,6 +90,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
+        endDrawer: MenuDrawer(),
         backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
             ? Theme.of(context).backgroundColor : null,
         body: _isParcel ? ParcelCategoryScreen() : SafeArea(

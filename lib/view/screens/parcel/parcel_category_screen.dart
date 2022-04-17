@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/footer_web_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
@@ -29,8 +30,8 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
         return Stack(clipBehavior: Clip.none, children: [
 
           SingleChildScrollView(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Center(child: Image.asset(Images.parcel, height: 200)),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -46,9 +47,10 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
+                controller: ScrollController(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: (1/0.20),
+                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.20),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
                 itemCount: parcelController.parcelCategoryList.length,

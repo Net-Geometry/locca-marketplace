@@ -9,6 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
@@ -146,6 +147,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               ),
             ],
           ),
+          endDrawer: MenuDrawer(),
           body: Center(child: SizedBox(
             width: Dimensions.WEB_MAX_WIDTH,
             child: Column(children: [

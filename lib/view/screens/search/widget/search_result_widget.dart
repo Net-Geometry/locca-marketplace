@@ -81,7 +81,7 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
         onNotification: (scrollNotification) {
           if (scrollNotification is ScrollEndNotification) {
             Get.find<SearchController>().setStore(_tabController.index == 1);
-            Get.find<SearchController>().searchData(widget.searchText);
+            Get.find<SearchController>().searchData(widget.searchText, false);
           }
           return false;
         },

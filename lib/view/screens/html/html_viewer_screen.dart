@@ -6,6 +6,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:universal_ui/universal_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -57,6 +58,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
       appBar: CustomAppBar(title: widget.htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
           : widget.htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : widget.htmlType == HtmlType.PRIVACY_POLICY
           ? 'privacy_policy'.tr : 'no_data_found'.tr),
+      endDrawer: MenuDrawer(),
       body: Center(
         child: Container(
           width: Dimensions.WEB_MAX_WIDTH,
