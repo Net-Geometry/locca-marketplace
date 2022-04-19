@@ -1,7 +1,7 @@
 import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -41,11 +41,6 @@ class WebCampaignView extends StatelessWidget {
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
           itemCount: campaignController.itemCampaignList.length > 3 ? 4 : campaignController.itemCampaignList.length,
           itemBuilder: (context, index){
-            bool _isAvailable = DateConverter.isAvailable(
-              campaignController.itemCampaignList[index].availableTimeStarts,
-              campaignController.itemCampaignList[index].availableTimeEnds,
-            );
-
             if(index == 3) {
               return InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute()),
@@ -104,7 +99,8 @@ class WebCampaignView extends StatelessWidget {
                           : campaignController.itemCampaignList[index].discountType,
                       fromTop: Dimensions.PADDING_SIZE_LARGE, fontSize: Dimensions.fontSizeExtraSmall,
                     ),
-                    _isAvailable ? SizedBox() : NotAvailableWidget(),
+                    Get.find<ItemController>().isAvailable(campaignController.itemCampaignList[index])
+                        ? SizedBox() : NotAvailableWidget(),
                   ]),
 
                   Expanded(

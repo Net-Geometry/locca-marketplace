@@ -87,122 +87,125 @@ class _WebLandingPageState extends State<WebLandingPage> {
         ),
         SizedBox(height: 20),
 
-        Container(
-          height: 150,
-          decoration: BoxDecoration(
+        Stack(children: [
+          ClipRRect(
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-            image: DecorationImage(
-              image: AssetImage(Images.landing_bg), fit: BoxFit.cover,
-              colorFilter: ColorFilter.mode(Theme.of(context).primaryColor.withOpacity(0.05), BlendMode.modulate),
-            ),
+            child: Opacity(opacity: 0.05, child: Image.asset(Images.landing_bg, height: 150, width: context.width, fit: BoxFit.fill)),
           ),
-          child: Row(children: [
-            Expanded(flex: 3, child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Column(children: [
-                Image.asset(Images.landing_choose_location, height: 80, width: 80),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
-                  child: Text('choose_your_location_to_start_shopping'.tr, style: robotoMedium, textAlign: TextAlign.center),
-                ),
-              ]),
-            )),
-            Expanded(flex: 7, child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child: Row(children: [
-                Expanded(child: TypeAheadField(
-                  textFieldConfiguration: TextFieldConfiguration(
-                    controller: _controller,
-                    textInputAction: TextInputAction.search,
-                    textCapitalization: TextCapitalization.words,
-                    keyboardType: TextInputType.streetAddress,
-                    decoration: InputDecoration(
-                      hintText: 'search_location'.tr,
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
-                      ),
-                      enabledBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(10),
-                        borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
-                      ),
-                      hintStyle: Theme.of(context).textTheme.headline2.copyWith(
-                        fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor,
-                      ),
-                      filled: true, fillColor: Theme.of(context).cardColor,
-                      suffixIcon: IconButton(
-                        onPressed: () async {
-                          Get.dialog(CustomLoader(), barrierDismissible: false);
-                          _address = await Get.find<LocationController>().getCurrentLocation(true);
-                          _controller.text = _address.address;
-                          Get.back();
-                        },
-                        icon: Icon(Icons.my_location, color: Theme.of(context).primaryColor),
-                      ),
-                    ),
-                    style: Theme.of(context).textTheme.headline2.copyWith(
-                      color: Theme.of(context).textTheme.bodyText1.color, fontSize: Dimensions.fontSizeLarge,
-                    ),
+          Container(
+            height: 150,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+              color: Theme.of(context).primaryColor.withOpacity(0.05),
+            ),
+            child: Row(children: [
+              Expanded(flex: 3, child: Padding(
+                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                child: Column(children: [
+                  Image.asset(Images.landing_choose_location, height: 80, width: 80),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                    child: Text('choose_your_location_to_start_shopping'.tr, style: robotoMedium, textAlign: TextAlign.center),
                   ),
-                  suggestionsCallback: (pattern) async {
-                    return await Get.find<LocationController>().searchLocation(context, pattern);
-                  },
-                  itemBuilder: (context, PredictionModel suggestion) {
-                    return Padding(
-                      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                      child: Row(children: [
-                        Icon(Icons.location_on),
-                        Expanded(child: Text(
-                          suggestion.description, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: Theme.of(context).textTheme.headline2.copyWith(
-                            color: Theme.of(context).textTheme.bodyText1.color, fontSize: Dimensions.fontSizeLarge,
-                          ),
-                        )),
-                      ]),
-                    );
-                  },
-                  onSuggestionSelected: (PredictionModel suggestion) async {
-                    _controller.text = suggestion.description;
-                    _address = await Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, null);
-                  },
-                )),
-                SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                CustomButton(
-                  width: 150, height: 60,
-                  buttonText: 'set_location'.tr,
-                  onPressed: () async {
-                    if(_address != null && _controller.text.trim().isNotEmpty) {
-                      Get.dialog(CustomLoader(), barrierDismissible: false);
-                      ResponseModel _response = await Get.find<LocationController>().getZone(
-                        _address.latitude, _address.longitude, false,
+                ]),
+              )),
+              Expanded(flex: 7, child: Padding(
+                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                child: Row(children: [
+                  Expanded(child: TypeAheadField(
+                    textFieldConfiguration: TextFieldConfiguration(
+                      controller: _controller,
+                      textInputAction: TextInputAction.search,
+                      textCapitalization: TextCapitalization.words,
+                      keyboardType: TextInputType.streetAddress,
+                      decoration: InputDecoration(
+                        hintText: 'search_location'.tr,
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
+                        ),
+                        enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
+                        ),
+                        hintStyle: Theme.of(context).textTheme.headline2.copyWith(
+                          fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor,
+                        ),
+                        filled: true, fillColor: Theme.of(context).cardColor,
+                        suffixIcon: IconButton(
+                          onPressed: () async {
+                            Get.dialog(CustomLoader(), barrierDismissible: false);
+                            _address = await Get.find<LocationController>().getCurrentLocation(true);
+                            _controller.text = _address.address;
+                            Get.back();
+                          },
+                          icon: Icon(Icons.my_location, color: Theme.of(context).primaryColor),
+                        ),
+                      ),
+                      style: Theme.of(context).textTheme.headline2.copyWith(
+                        color: Theme.of(context).textTheme.bodyText1.color, fontSize: Dimensions.fontSizeLarge,
+                      ),
+                    ),
+                    suggestionsCallback: (pattern) async {
+                      return await Get.find<LocationController>().searchLocation(context, pattern);
+                    },
+                    itemBuilder: (context, PredictionModel suggestion) {
+                      return Padding(
+                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                        child: Row(children: [
+                          Icon(Icons.location_on),
+                          Expanded(child: Text(
+                            suggestion.description, maxLines: 1, overflow: TextOverflow.ellipsis,
+                            style: Theme.of(context).textTheme.headline2.copyWith(
+                              color: Theme.of(context).textTheme.bodyText1.color, fontSize: Dimensions.fontSizeLarge,
+                            ),
+                          )),
+                        ]),
                       );
-                      if(_response.isSuccess) {
-                        Get.find<LocationController>().saveAddressAndNavigate(
-                          _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
-                        );
-                      }else {
-                        Get.back();
-                        showCustomSnackBar('service_not_available_in_current_location'.tr);
-                      }
-                    }else {
-                      showCustomSnackBar('pick_an_address'.tr);
-                    }
-                  },
-                ),
-                SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-                CustomButton(
-                  width: 160, height: 60,
-                  buttonText: 'pick_from_map'.tr,
-                  onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute(
-                    widget.route == null ? widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation : widget.route,
-                    widget.route != null,
+                    },
+                    onSuggestionSelected: (PredictionModel suggestion) async {
+                      _controller.text = suggestion.description;
+                      _address = await Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, null);
+                    },
                   )),
-                ),
-              ]),
-            )),
-          ]),
-        ),
+                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  CustomButton(
+                    width: 150, height: 60,
+                    buttonText: 'set_location'.tr,
+                    onPressed: () async {
+                      if(_address != null && _controller.text.trim().isNotEmpty) {
+                        Get.dialog(CustomLoader(), barrierDismissible: false);
+                        ResponseModel _response = await Get.find<LocationController>().getZone(
+                          _address.latitude, _address.longitude, false,
+                        );
+                        if(_response.isSuccess) {
+                          Get.find<LocationController>().saveAddressAndNavigate(
+                            _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
+                          );
+                        }else {
+                          Get.back();
+                          showCustomSnackBar('service_not_available_in_current_location'.tr);
+                        }
+                      }else {
+                        showCustomSnackBar('pick_an_address'.tr);
+                      }
+                    },
+                  ),
+                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  CustomButton(
+                    width: 160, height: 60,
+                    buttonText: 'pick_from_map'.tr,
+                    onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute(
+                      widget.route == null ? widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation : widget.route,
+                      widget.route != null,
+                    )),
+                  ),
+                ]),
+              )),
+            ]),
+          ),
+        ]),
         SizedBox(height: 40),
 
         Text(
@@ -218,17 +221,18 @@ class _WebLandingPageState extends State<WebLandingPage> {
         GetBuilder<SplashController>(builder: (splashController) {
           if(splashController.moduleList != null && _timer == null) {
             _timer = Timer.periodic(Duration(seconds: 5), (timer) {
-              int _index = splashController.moduleIndex == splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
+              int _index = splashController.moduleIndex >= splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
               splashController.setModuleIndex(_index);
-              _pageController.animateToPage(_index, duration: Duration(seconds: 1), curve: Curves.easeInOut);
+              _pageController.animateToPage(_index, duration: Duration(seconds: 1), curve: Curves.linear);
             });
           }
           return splashController.moduleList != null ? SizedBox(height: 450, child: Stack(children: [
             PageView.builder(
               controller: _pageController,
               itemCount: splashController.moduleList.length,
-              onPageChanged: (int index) => splashController.setModuleIndex(index == splashController.moduleList.length ? 0 : index),
+              onPageChanged: (int index) => splashController.setModuleIndex(index >= splashController.moduleList.length ? 0 : index),
               itemBuilder: (context, index) {
+                index = splashController.moduleIndex >= splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
                   child: Row(children: [
@@ -261,12 +265,12 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 itemCount: splashController.moduleList.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_LARGE),
                     child: Column(children: [
                       InkWell(
                         onTap: () {
                           splashController.setModuleIndex(index);
-                          _pageController.animateToPage(index, duration: Duration(seconds: 1), curve: Curves.easeInOut);
+                          _pageController.animateToPage(index, duration: Duration(seconds: 1), curve: Curves.linear);
                         },
                         child: CustomImage(
                           image: '${_config.baseUrls.moduleImageUrl}/${splashController.moduleList[index].thumbnail}',

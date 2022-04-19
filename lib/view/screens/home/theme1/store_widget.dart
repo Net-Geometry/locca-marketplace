@@ -1,5 +1,7 @@
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -26,15 +28,6 @@ class StoreWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     BaseUrls _baseUrls = Get.find<SplashController>().configModel.baseUrls;
     bool _desktop = ResponsiveHelper.isDesktop(context);
-    double _discount;
-    String _discountType;
-    bool _isAvailable;
-    _discount = store.discount != null ? store.discount.discount : 0;
-    _discountType = store.discount != null ? store.discount.discountType : 'percent';
-    // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
-    // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
-    _isAvailable = store.open == 1 && store.active;
-
     return InkWell(
       onTap: () {
         Get.toNamed(
@@ -62,10 +55,11 @@ class StoreWidget extends StatelessWidget {
               ),
             ),
             DiscountTag(
-              discount: _discount, discountType: _discountType,
+              discount: Get.find<StoreController>().getDiscount(store),
+              discountType: Get.find<StoreController>().getDiscountType(store),
               freeDelivery: store.freeDelivery,
             ),
-            _isAvailable ? SizedBox() : NotAvailableWidget(isStore: true),
+            Get.find<StoreController>().isOpenNow(store) ? SizedBox() : NotAvailableWidget(isStore: true),
           ]),
 
           Padding(
@@ -90,7 +84,7 @@ class StoreWidget extends StatelessWidget {
                     ),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   ) : SizedBox(),
-                  SizedBox(height: ((_desktop) && (store.address != null)) ? 5 : 0),
+                  SizedBox(height: store.address != null ? 5 : 0),
 
                   RatingBar(
                     rating: store.avgRating, size: _desktop ? 15 : 12,
@@ -130,3 +124,62 @@ class StoreWidget extends StatelessWidget {
     );
   }
 }
+
+class StoreShimmer extends StatelessWidget {
+  final bool isEnable;
+  StoreShimmer({@required this.isEnable});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+        color: Theme.of(context).cardColor,
+        boxShadow: [BoxShadow(
+          color: Colors.grey[Get.isDarkMode ? 700 : 300], spreadRadius: 1, blurRadius: 5,
+        )],
+      ),
+      child: Shimmer(
+        duration: Duration(seconds: 2),
+        enabled: isEnable,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+          Container(
+            height: 120, width: Dimensions.WEB_MAX_WIDTH,
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+              color: Colors.grey[300],
+            ),
+          ),
+
+          Padding(
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: Row(children: [
+
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+
+                  Container(height: 15, width: 150, color: Colors.grey[300]),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                  Container(height: 10, width: 50, color: Colors.grey[300]),
+                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                  RatingBar(rating: 0, size: 12, ratingCount: 0),
+
+                ]),
+              ),
+              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+              Icon(Icons.favorite_border,  size: 25, color: Theme.of(context).disabledColor),
+
+            ]),
+          ),
+
+        ]),
+      ),
+    );
+  }
+}
+

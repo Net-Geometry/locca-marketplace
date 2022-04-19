@@ -1,4 +1,8 @@
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -128,6 +132,16 @@ class SplashController extends GetxController implements GetxService {
   void setModuleIndex(int index) {
     _moduleIndex = index;
     update();
+  }
+
+  void removeModule() {
+    setModule(null);
+    Get.find<BannerController>().getFeaturedBanner();
+    getModules();
+    if(Get.find<AuthController>().isLoggedIn()) {
+      Get.find<LocationController>().getAddressList();
+    }
+    Get.find<StoreController>().getFeaturedStoreList();
   }
 
 }

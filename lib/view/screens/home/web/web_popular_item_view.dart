@@ -2,7 +2,6 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -46,22 +45,6 @@ class WebPopularItemView extends StatelessWidget {
           padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
           itemCount: _itemList.length > 5 ? 6 : _itemList.length,
           itemBuilder: (context, index){
-            double _startingPrice;
-            if (_itemList[index].choiceOptions.length != 0) {
-              List<double> _priceList = [];
-              _itemList[index].variations.forEach((variation) => _priceList.add(variation.price));
-              _priceList.sort((a, b) => a.compareTo(b));
-              _startingPrice = _priceList[0];
-            } else {
-              _startingPrice = _itemList[index].price;
-            }
-            bool _isAvailable = DateConverter.isAvailable(
-              _itemList[index].availableTimeStarts,
-              _itemList[index].availableTimeEnds,
-            );
-            double _discount = _itemList[index].storeDiscount == 0 ? _itemList[index].discount : _itemList[index].storeDiscount;
-            String _discountType = _itemList[index].storeDiscount == 0 ? _itemList[index].discountType : 'percent';
-
             if(index == 5) {
               return InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular)),
@@ -115,10 +98,10 @@ class WebPopularItemView extends StatelessWidget {
                       ),
                     ),
                     DiscountTag(
-                      discount: _discount,
-                      discountType: _discountType,
+                      discount: itemController.getDiscount(_itemList[index]),
+                      discountType: itemController.getDiscountType(_itemList[index]),
                     ),
-                    _isAvailable ? SizedBox() : NotAvailableWidget(),
+                    itemController.isAvailable(_itemList[index]) ? SizedBox() : NotAvailableWidget(),
                   ]),
 
                   Expanded(
@@ -153,7 +136,7 @@ class WebPopularItemView extends StatelessWidget {
                             ),
                             SizedBox(width: _itemList[index].discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                             _itemList[index].discount > 0 ? Expanded(child: Text(
-                              PriceConverter.convertPrice(_startingPrice),
+                              PriceConverter.convertPrice(itemController.getStartingPrice(_itemList[index])),
                               style: robotoRegular.copyWith(
                                 fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                                 decoration: TextDecoration.lineThrough,

@@ -9,6 +9,7 @@ import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class ItemController extends GetxController implements GetxService {
@@ -281,5 +282,26 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
   }
+
+  double getStartingPrice(Item item) {
+    double _startingPrice = 0;
+    if (item.choiceOptions.length != 0) {
+      List<double> _priceList = [];
+      item.variations.forEach((variation) => _priceList.add(variation.price));
+      _priceList.sort((a, b) => a.compareTo(b));
+      _startingPrice = _priceList[0];
+    } else {
+      _startingPrice = item.price;
+    }
+    return _startingPrice;
+  }
+
+  bool isAvailable(Item item) {
+    return DateConverter.isAvailable(item.availableTimeStarts, item.availableTimeEnds);
+  }
+
+  double getDiscount(Item item) => item.storeDiscount == 0 ? item.discount : item.storeDiscount;
+
+  String getDiscountType(Item item) => item.storeDiscount == 0 ? item.discountType : 'percent';
 
 }

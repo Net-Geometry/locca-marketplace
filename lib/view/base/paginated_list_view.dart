@@ -34,7 +34,7 @@ class _PaginatedListViewState extends State<PaginatedListView> {
     widget.scrollController?.addListener(() {
       if (widget.scrollController.position.pixels == widget.scrollController.position.maxScrollExtent
           && widget.totalSize != null && !_isLoading) {
-        if(!ResponsiveHelper.isDesktop(context)) {
+        if(mounted && !ResponsiveHelper.isDesktop(context)) {
           _paginate();
         }
       }

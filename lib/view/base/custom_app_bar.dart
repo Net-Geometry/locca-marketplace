@@ -30,7 +30,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
       actions: showCart ? [
         IconButton(onPressed: () => Get.toNamed(RouteHelper.getCartRoute()),
         icon: CartWidget(color: Theme.of(context).textTheme.bodyText1.color, size: 25),
-      )] : null,
+      )] : [SizedBox()],
     );
   }
 

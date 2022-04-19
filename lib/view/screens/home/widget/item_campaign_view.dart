@@ -1,11 +1,10 @@
 import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -38,11 +37,6 @@ class ItemCampaignView extends StatelessWidget {
               padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
               itemCount: campaignController.itemCampaignList.length > 10 ? 10 : campaignController.itemCampaignList.length,
               itemBuilder: (context, index){
-                bool _isAvailable = DateConverter.isAvailable(
-                  campaignController.itemCampaignList[index].availableTimeStarts,
-                  campaignController.itemCampaignList[index].availableTimeEnds,
-                );
-
                 return Padding(
                   padding: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
                   child: InkWell(
@@ -54,14 +48,7 @@ class ItemCampaignView extends StatelessWidget {
                         Dialog(child: ItemBottomSheet(item: campaignController.itemCampaignList[index], isCampaign: true)),
                       );
                     },
-                    child: AppConstants.NEW_HOME ? ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel.baseUrls.campaignImageUrl}'
-                            '/${campaignController.itemCampaignList[index].image}',
-                        height: 150, width: 150, fit: BoxFit.cover,
-                      ),
-                    ) : Container(
+                    child: Container(
                       height: 150,
                       width: 130,
                       decoration: BoxDecoration(
@@ -90,7 +77,8 @@ class ItemCampaignView extends StatelessWidget {
                             discountType: campaignController.itemCampaignList[index].storeDiscount > 0 ? 'percent'
                                 : campaignController.itemCampaignList[index].discountType,
                           ),
-                          _isAvailable ? SizedBox() : NotAvailableWidget(),
+                          Get.find<ItemController>().isAvailable(campaignController.itemCampaignList[index])
+                              ? SizedBox() : NotAvailableWidget(),
                         ]),
 
                         Expanded(

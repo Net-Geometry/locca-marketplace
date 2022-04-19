@@ -97,11 +97,11 @@ class WebPopularStoreView extends StatelessWidget {
                       ),
                     ),
                     DiscountTag(
-                      discount: _storeList[index].discount != null
-                          ? _storeList[index].discount.discount : 0,
-                      discountType: 'percent', freeDelivery: _storeList[index].freeDelivery,
+                      discount: storeController.getDiscount(_storeList[index]),
+                      discountType: storeController.getDiscountType(_storeList[index]),
+                      freeDelivery: _storeList[index].freeDelivery,
                     ),
-                    (_storeList[index].open == 1 && _storeList[index].active) ? SizedBox() : NotAvailableWidget(isStore: true),
+                    storeController.isOpenNow(_storeList[index]) ? SizedBox() : NotAvailableWidget(isStore: true),
                     Positioned(
                       top: Dimensions.PADDING_SIZE_EXTRA_SMALL, right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
                       child: GetBuilder<WishListController>(builder: (wishController) {

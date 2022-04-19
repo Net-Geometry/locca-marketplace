@@ -19,8 +19,9 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/widget/best_reviewed_item_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
@@ -120,6 +121,8 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
               scrollController: _scrollController,
+            ) : AppConstants.NEW_HOME ? Theme1HomeScreen(
+              scrollController: _scrollController, splashController: splashController, showMobileModule: _showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,
               physics: AlwaysScrollableScrollPhysics(),
@@ -133,15 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).backgroundColor,
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel.module == null) ? InkWell(
-                        onTap: () async {
-                          await Get.find<SplashController>().setModule(null);
-                          Get.find<BannerController>().getFeaturedBanner();
-                          Get.find<SplashController>().getModules();
-                          if(Get.find<AuthController>().isLoggedIn()) {
-                            Get.find<LocationController>().getAddressList();
-                          }
-                          Get.find<StoreController>().getFeaturedStoreList();
-                        },
+                        onTap: () => splashController.removeModule(),
                         child: Image.asset(Images.module_icon, height: 22, width: 22),
                       ) : SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel.module
@@ -179,14 +174,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       )),
                       InkWell(
                         child: GetBuilder<NotificationController>(builder: (notificationController) {
-                          bool _hasNewNotification = false;
-                          if(notificationController.notificationList != null) {
-                            _hasNewNotification = notificationController.notificationList.length
-                                != notificationController.getSeenNotificationCount();
-                          }
                           return Stack(children: [
                             Icon(Icons.notifications, size: 25, color: Theme.of(context).textTheme.bodyText1.color),
-                            _hasNewNotification ? Positioned(top: 0, right: 0, child: Container(
+                            notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                               height: 10, width: 10, decoration: BoxDecoration(
                               color: Theme.of(context).primaryColor, shape: BoxShape.circle,
                               border: Border.all(width: 1, color: Theme.of(context).cardColor),
@@ -198,6 +188,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ),
                     ]),
                   )),
+                  actions: [SizedBox()],
                 ),
 
                 // Search Button
@@ -213,14 +204,13 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(AppConstants.NEW_HOME ? 25 : Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
                         ),
                         child: Row(children: [
-                          SizedBox(width: AppConstants.NEW_HOME ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
                           Icon(
                             Icons.search, size: 25,
-                            color: AppConstants.NEW_HOME ? Theme.of(context).hintColor : Theme.of(context).primaryColor,
+                            color: Theme.of(context).primaryColor,
                           ),
                           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                           Expanded(child: Text(
@@ -241,59 +231,24 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.WEB_MAX_WIDTH,
                     child: !_showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      AppConstants.NEW_HOME ? Column(children: [
-                        BannerView(isFeatured: false),
-                        CategoryView(),
-                        ItemCampaignView(),
-                        BestReviewedItemView(),
-                        PopularStoreView(isPopular: true, isFeatured: false),
-                        PopularItemView(isPopular: true),
-                        PopularStoreView(isPopular: false, isFeatured: false),
-                      ]) : Column(children: [
-                        BannerView(isFeatured: false),
-                        CategoryView(),
-                        PopularStoreView(isPopular: true, isFeatured: false),
-                        ItemCampaignView(),
-                        PopularItemView(isPopular: true),
-                        PopularStoreView(isPopular: false, isFeatured: false),
-                        PopularItemView(isPopular: false),
-                      ]),
+                      BannerView(isFeatured: false),
+                      CategoryView(),
+                      PopularStoreView(isPopular: true, isFeatured: false),
+                      ItemCampaignView(),
+                      PopularItemView(isPopular: true),
+                      PopularStoreView(isPopular: false, isFeatured: false),
+                      PopularItemView(isPopular: false),
 
                       Padding(
                         padding: EdgeInsets.fromLTRB(10, 15, 0, 5),
-                        child: GetBuilder<StoreController>(builder: (storeController) {
-                          return Row(children: [
-                            Expanded(child: Text(
-                              Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
-                                  ? 'all_restaurants'.tr : 'all_stores'.tr,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                            )),
-                            storeController.storeModel != null ? PopupMenuButton(
-                              itemBuilder: (context) {
-                                return [
-                                  PopupMenuItem(value: 'all', child: Text('all'.tr), textStyle: robotoMedium.copyWith(
-                                    color: storeController.storeType == 'all'
-                                        ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
-                                  )),
-                                  PopupMenuItem(value: 'take_away', child: Text('take_away'.tr), textStyle: robotoMedium.copyWith(
-                                    color: storeController.storeType == 'take_away'
-                                        ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
-                                  )),
-                                  PopupMenuItem(value: 'delivery', child: Text('delivery'.tr), textStyle: robotoMedium.copyWith(
-                                    color: storeController.storeType == 'delivery'
-                                        ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).disabledColor,
-                                  )),
-                                ];
-                              },
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
-                              child: Padding(
-                                padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                                child: Icon(Icons.filter_list),
-                              ),
-                              onSelected: (value) => storeController.setStoreType(value),
-                            ) : SizedBox(),
-                          ]);
-                        }),
+                        child: Row(children: [
+                          Expanded(child: Text(
+                            Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                                ? 'all_restaurants'.tr : 'all_stores'.tr,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                          )),
+                          FilterView(),
+                        ]),
                       ),
 
                       GetBuilder<StoreController>(builder: (storeController) {
@@ -303,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           offset: storeController.storeModel != null ? storeController.storeModel.offset : null,
                           onPaginate: (int offset) async => await storeController.getStoreList(offset, false),
                           itemView: ItemsView(
-                            isStore: true, items: null, newHomeStore: AppConstants.NEW_HOME,
+                            isStore: true, items: null,
                             stores: storeController.storeModel != null ? storeController.storeModel.stores : null,
                             padding: EdgeInsets.symmetric(
                               horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,

@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -98,7 +99,7 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
-    return _buildContent();
+    return ResponsiveHelper.isDesktop(context) ? _buildContent() : SizedBox();
   }
 
   Widget _buildContent() {

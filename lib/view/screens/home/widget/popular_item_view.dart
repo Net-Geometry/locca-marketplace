@@ -2,11 +2,9 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -47,22 +45,6 @@ class PopularItemView extends StatelessWidget {
               padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
               itemCount: _itemList.length > 10 ? 10 : _itemList.length,
               itemBuilder: (context, index){
-                double _startingPrice;
-                if (_itemList[index].choiceOptions.length != 0) {
-                  List<double> _priceList = [];
-                  _itemList[index].variations.forEach((variation) => _priceList.add(variation.price));
-                  _priceList.sort((a, b) => a.compareTo(b));
-                  _startingPrice = _priceList[0];
-                } else {
-                  _startingPrice = _itemList[index].price;
-                }
-                bool _isAvailable = DateConverter.isAvailable(
-                  _itemList[index].availableTimeStarts,
-                  _itemList[index].availableTimeEnds,
-                );
-                double _discount = _itemList[index].storeDiscount == 0 ? _itemList[index].discount : _itemList[index].storeDiscount;
-                String _discountType = _itemList[index].storeDiscount == 0 ? _itemList[index].discountType : 'percent';
-
                 return Padding(
                   padding: EdgeInsets.fromLTRB(2, 2, Dimensions.PADDING_SIZE_SMALL, 2),
                   child: InkWell(
@@ -97,10 +79,10 @@ class PopularItemView extends StatelessWidget {
                             ),
                           ),
                           DiscountTag(
-                            discount: _discount,
-                            discountType: _discountType,
+                            discount: itemController.getDiscount(_itemList[index]),
+                            discountType: itemController.getDiscountType(_itemList[index]),
                           ),
-                          _isAvailable ? SizedBox() : NotAvailableWidget(),
+                          itemController.isAvailable(_itemList[index]) ? SizedBox() : NotAvailableWidget(),
                         ]),
 
                         Expanded(
@@ -125,47 +107,29 @@ class PopularItemView extends StatelessWidget {
                                 ratingCount: _itemList[index].ratingCount,
                               ),
 
-                              Row(
-                                children: [
-                                  Expanded(
-                                    child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                      (_itemList[index].discount > 0 && AppConstants.NEW_HOME) ? Flexible(child: Text(
-                                        PriceConverter.convertPrice(_startingPrice),
-                                        style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).errorColor,
-                                          decoration: TextDecoration.lineThrough,
-                                        ),
-                                      )) : SizedBox(),
-                                      SizedBox(width: (_itemList[index].discount > 0 && AppConstants.NEW_HOME)
-                                          ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
-                                      Text(
-                                        PriceConverter.convertPrice(
-                                          _startingPrice, discount: _itemList[index].discount,
-                                          discountType: _itemList[index].discountType,
-                                        ),
-                                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                              Row(children: [
+                                Expanded(
+                                  child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                                    Text(
+                                      PriceConverter.convertPrice(
+                                        itemController.getStartingPrice(_itemList[index]),
+                                        discount: _itemList[index].discount,
+                                        discountType: _itemList[index].discountType,
                                       ),
-                                      SizedBox(width: (_itemList[index].discount > 0 && !AppConstants.NEW_HOME)
-                                          ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
-                                      (_itemList[index].discount > 0 && !AppConstants.NEW_HOME)  ? Flexible(child: Text(
-                                        PriceConverter.convertPrice(_startingPrice),
-                                        style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                                          decoration: TextDecoration.lineThrough,
-                                        ),
-                                      )) : SizedBox(),
-                                    ]),
-                                  ),
-                                  Container(
-                                    height: AppConstants.NEW_HOME ? 25 : null, width: AppConstants.NEW_HOME ? 25 : null,
-                                    decoration: AppConstants.NEW_HOME ? BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Theme.of(context).primaryColor
-                                    ) : null,
-                                    child: Icon(Icons.add, size: 20, color: AppConstants.NEW_HOME ? Colors.white : null),
-                                  ),
-                                ],
-                              ),
+                                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                    ),
+                                    SizedBox(width: _itemList[index].discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                                    _itemList[index].discount > 0  ? Flexible(child: Text(
+                                      PriceConverter.convertPrice(itemController.getStartingPrice(_itemList[index])),
+                                      style: robotoMedium.copyWith(
+                                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                                        decoration: TextDecoration.lineThrough,
+                                      ),
+                                    )) : SizedBox(),
+                                  ]),
+                                ),
+                                Icon(Icons.add, size: 20),
+                              ]),
                             ]),
                           ),
                         ),
@@ -196,48 +160,61 @@ class PopularItemShimmer extends StatelessWidget {
       padding: EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
       itemCount: 10,
       itemBuilder: (context, index){
-        return Container(
-          height: 80, width: 200,
-          margin: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-          decoration: BoxDecoration(
-            color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-            boxShadow: [BoxShadow(color: Colors.grey[300], blurRadius: 10, spreadRadius: 1)],
-          ),
-          child: Shimmer(
-            duration: Duration(seconds: 1),
-            interval: Duration(seconds: 1),
-            enabled: enabled,
-            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        return Padding(
+          padding: EdgeInsets.fromLTRB(2, 2, Dimensions.PADDING_SIZE_SMALL, 2),
+          child: Container(
+            height: 90, width: 250,
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              boxShadow: [BoxShadow(
+                color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300],
+                blurRadius: 5, spreadRadius: 1,
+              )],
+            ),
+            child: Shimmer(
+              duration: Duration(seconds: 1),
+              interval: Duration(seconds: 1),
+              enabled: enabled,
+              child: Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-              Container(
-                height: 70, width: 70,
-                decoration: BoxDecoration(
+                Container(
+                  height: 80, width: 80,
+                  decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                    color: Colors.grey[300]
+                    color: Colors.grey[300],
+                  ),
                 ),
-              ),
 
-              Expanded(
-                child: Padding(
-                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Container(height: 15, width: 100, color: Colors.grey[300]),
-                    SizedBox(height: 5),
+                Expanded(
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Container(height: 15, width: 100, color: Colors.grey[300]),
+                      SizedBox(height: 5),
 
-                    Container(height: 10, width: 130, color: Colors.grey[300]),
-                    SizedBox(height: 5),
+                      Container(height: 10, width: 130, color: Colors.grey[300]),
+                      SizedBox(height: 5),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Container(height: 10, width: 30, color: Colors.grey[300]),
-                      RatingBar(rating: 0.0, size: 12, ratingCount: 0),
+                      RatingBar(rating: 0, size: 12, ratingCount: 0),
+
+                      Row(children: [
+                        Expanded(
+                          child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
+                            Container(height: 15, width: 50, color: Colors.grey[300]),
+                            SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            Container(height: 10, width: 50, color: Colors.grey[300]),
+                          ]),
+                        ),
+                        Icon(Icons.add, size: 20),
+                      ]),
                     ]),
-                  ]),
+                  ),
                 ),
-              ),
 
-            ]),
+              ]),
+            ),
           ),
         );
       },

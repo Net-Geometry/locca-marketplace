@@ -297,4 +297,10 @@ class StoreController extends GetxController implements GetxService {
     return false;
   }
 
+  bool isOpenNow(Store store) => store.open == 1 && store.active;
+
+  double getDiscount(Store store) => store.discount != null ? store.discount.discount : 0;
+
+  String getDiscountType(Store store) => store.discount != null ? store.discount.discountType : 'percent';
+
 }
