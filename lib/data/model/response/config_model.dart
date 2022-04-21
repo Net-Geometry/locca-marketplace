@@ -20,9 +20,6 @@ class ConfigModel {
   bool orderDeliveryVerification;
   bool cashOnDelivery;
   bool digitalPayment;
-  String termsAndConditions;
-  String privacyPolicy;
-  String aboutUs;
   double perKmShippingCharge;
   double minimumShippingCharge;
   double freeDeliveryOver;
@@ -42,6 +39,9 @@ class ConfigModel {
   double parcelMinimumShippingCharge;
   ModuleModel module;
   ModuleConfig moduleConfig;
+  LandingPageSettings landingPageSettings;
+  List<SocialMedia> socialMedia;
+  String footerText;
 
   ConfigModel(
       {this.businessName,
@@ -63,9 +63,6 @@ class ConfigModel {
         this.orderDeliveryVerification,
         this.cashOnDelivery,
         this.digitalPayment,
-        this.termsAndConditions,
-        this.privacyPolicy,
-        this.aboutUs,
         this.perKmShippingCharge,
         this.minimumShippingCharge,
         this.freeDeliveryOver,
@@ -84,7 +81,10 @@ class ConfigModel {
         this.module,
         this.moduleConfig,
         this.parcelPerKmShippingCharge,
-        this.parcelMinimumShippingCharge
+        this.parcelMinimumShippingCharge,
+        this.landingPageSettings,
+        this.socialMedia,
+        this.footerText,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -111,9 +111,6 @@ class ConfigModel {
     orderDeliveryVerification = json['order_delivery_verification'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    termsAndConditions = json['terms_and_conditions'];
-    privacyPolicy = json['privacy_policy'];
-    aboutUs = json['about_us'];
     perKmShippingCharge = json['per_km_shipping_charge'].toDouble();
     minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
     freeDeliveryOver = json['free_delivery_over'] != null ? json['free_delivery_over'].toDouble() : null;
@@ -142,6 +139,16 @@ class ConfigModel {
         : null;
     parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'].toDouble();
     parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
+    landingPageSettings = json['landing_page_settings'] != null
+        ? LandingPageSettings.fromJson(json['landing_page_settings'])
+        : null;
+    if (json['social_media'] != null) {
+      socialMedia = <SocialMedia>[];
+      json['social_media'].forEach((v) {
+        socialMedia.add(SocialMedia.fromJson(v));
+      });
+    }
+    footerText = json['footer_text'];
   }
 
   Map<String, dynamic> toJson() {
@@ -169,9 +176,6 @@ class ConfigModel {
     data['order_delivery_verification'] = this.orderDeliveryVerification;
     data['cash_on_delivery'] = this.cashOnDelivery;
     data['digital_payment'] = this.digitalPayment;
-    data['terms_and_conditions'] = this.termsAndConditions;
-    data['privacy_policy'] = this.privacyPolicy;
-    data['about_us'] = this.aboutUs;
     data['per_km_shipping_charge'] = this.perKmShippingCharge;
     data['minimum_shipping_charge'] = this.minimumShippingCharge;
     data['free_delivery_over'] = this.freeDeliveryOver;
@@ -197,6 +201,13 @@ class ConfigModel {
     }
     data['parcel_per_km_shipping_charge'] = this.parcelPerKmShippingCharge;
     data['parcel_minimum_shipping_charge'] = this.parcelMinimumShippingCharge;
+    if (this.landingPageSettings != null) {
+      data['landing_page_settings'] = this.landingPageSettings.toJson();
+    }
+    if (this.socialMedia != null) {
+      data['social_media'] = this.socialMedia.map((v) => v.toJson()).toList();
+    }
+    data['footer_text'] = this.footerText;
     return data;
   }
 }
@@ -217,6 +228,7 @@ class BaseUrls {
   String moduleImageUrl;
   String orderAttachmentUrl;
   String parcelCategoryImageUrl;
+  String landingPageImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -234,6 +246,7 @@ class BaseUrls {
         this.moduleImageUrl,
         this.orderAttachmentUrl,
         this.parcelCategoryImageUrl,
+        this.landingPageImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -252,6 +265,7 @@ class BaseUrls {
     moduleImageUrl = json['module_image_url'];
     orderAttachmentUrl = json['order_attachment_url'];
     parcelCategoryImageUrl = json['parcel_category_image_url'];
+    landingPageImageUrl = json['landing_page_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -271,6 +285,7 @@ class BaseUrls {
     data['module_image_url'] = this.moduleImageUrl;
     data['order_attachment_url'] = this.orderAttachmentUrl;
     data['parcel_category_image_url'] = this.parcelCategoryImageUrl;
+    data['landing_page_image_url'] = this.landingPageImageUrl;
     return data;
   }
 }
@@ -343,6 +358,7 @@ class Module {
   bool orderAttachment;
   bool showRestaurantText;
   bool isParcel;
+  String description;
 
   Module(
       {
@@ -354,6 +370,7 @@ class Module {
         this.orderAttachment,
         this.showRestaurantText,
         this.isParcel,
+        this.description,
       });
 
   Module.fromJson(Map<String, dynamic> json) {
@@ -365,6 +382,7 @@ class Module {
     orderAttachment = json['order_attachment'];
     showRestaurantText = json['show_restaurant_text'];
     isParcel = json['is_parcel'];
+    description = json['description'];
   }
 
   Map<String, dynamic> toJson() {
@@ -378,6 +396,7 @@ class Module {
     data['order_attachment'] = this.orderAttachment;
     data['show_restaurant_text'] = this.showRestaurantText;
     data['is_parcel'] = this.isParcel;
+    data['description'] = this.description;
     return data;
   }
 }
@@ -394,6 +413,55 @@ class OrderStatus {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['accepted'] = this.accepted;
+    return data;
+  }
+}
+
+class LandingPageSettings {
+  String mobileAppSectionImage;
+  String topContentImage;
+
+  LandingPageSettings({this.mobileAppSectionImage, this.topContentImage});
+
+  LandingPageSettings.fromJson(Map<String, dynamic> json) {
+    mobileAppSectionImage = json['mobile_app_section_image'];
+    topContentImage = json['top_content_image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['mobile_app_section_image'] = this.mobileAppSectionImage;
+    data['top_content_image'] = this.topContentImage;
+    return data;
+  }
+}
+
+class SocialMedia {
+  int id;
+  String name;
+  String link;
+  int status;
+
+  SocialMedia(
+      {this.id,
+        this.name,
+        this.link,
+        this.status,
+      });
+
+  SocialMedia.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    name = json['name'];
+    link = json['link'];
+    status = json['status'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['name'] = this.name;
+    data['link'] = this.link;
+    data['status'] = this.status;
     return data;
   }
 }

@@ -7,29 +7,34 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-class FooterView extends StatelessWidget {
+class FooterView extends StatefulWidget {
   final Widget child;
   final double minHeight;
   final bool visibility;
   const FooterView({Key key, @required this.child, this.minHeight = 0.65, this.visibility = true}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    bool _visibility = visibility && ResponsiveHelper.isDesktop(context) ;
-    TextEditingController _newsLetterController = TextEditingController();
-    Color _color = Colors.white;
+  State<FooterView> createState() => _FooterViewState();
+}
 
+class _FooterViewState extends State<FooterView> {
+  TextEditingController _newsLetterController = TextEditingController();
+  Color _color = Colors.white;
+
+  @override
+  Widget build(BuildContext context) {
     return Column(children: [
 
       ConstrainedBox(
-        constraints: BoxConstraints(minHeight: _visibility ? MediaQuery.of(context).size.height * minHeight : MediaQuery.of(context).size.height *0.7) ,
-        child: child,
+        constraints: BoxConstraints(minHeight: (widget.visibility && ResponsiveHelper.isDesktop(context)) ? MediaQuery.of(context).size.height * widget.minHeight : MediaQuery.of(context).size.height *0.7) ,
+        child: widget.child,
       ),
 
-      _visibility ? Container(
+      (widget.visibility && ResponsiveHelper.isDesktop(context)) ? Container(
         color: Color(0xFF42514A),
         width: context.width,
         margin: EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
@@ -45,15 +50,15 @@ class FooterView extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(
                     AppConstants.APP_NAME,
-                    style: robotoBold.copyWith(fontSize: 45, color: _color),
+                    style: robotoBold.copyWith(fontSize: 40, color: _color),
                   ),
                 ]),
                 const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                Text('news_letter'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeDefault)),
+                Text('news_letter'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
                 const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-                Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall)),
                 const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 Container(
@@ -77,23 +82,23 @@ class FooterView extends StatelessWidget {
                     )),
                     InkWell(
                       onTap: (){
-                        String email = _newsLetterController.text.trim().toString();
-                        print(email);
-                        // if (email.isEmpty) {
-                        //   showCustomSnackBar(getTranslated('enter_email_address', context), context);
-                        // }else if (EmailChecker.isNotValid(email)) {
-                        //   showCustomSnackBar(getTranslated('enter_valid_email', context), context);
-                        // }else{
-                        //   Provider.of<NewsLetterProvider>(context, listen: false).addToNewsLetter(context, email).then((value) {
-                        //     _newsLetterController.clear();
-                        //   });
-                        // }
+                        String _email = _newsLetterController.text.trim().toString();
+                        print(_email);
+                        if (_email.isEmpty) {
+                          showCustomSnackBar('enter_email_address'.tr);
+                        }else if (!GetUtils.isEmail(_email)) {
+                          showCustomSnackBar('enter_a_valid_email_address'.tr);
+                        }else{
+                          Get.find<SplashController>().subscribeMail(_email).then((value) {
+                            _newsLetterController.clear();
+                          });
+                        }
                       },
                       child: Container(
                         margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
                         padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
-                        child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault)),
+                        child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
                       ),
                     )
                   ],
@@ -154,7 +159,7 @@ class FooterView extends StatelessWidget {
               Expanded(flex: 4, child: Column(children: [
                 const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
 
-                Text('download_our_apps'.tr, style: robotoBold.copyWith(color: _color, fontSize: 24)),
+                Text('download_our_apps'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraLarge)),
                 const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -162,14 +167,14 @@ class FooterView extends StatelessWidget {
                     onTap: () => _launchURL(Get.find<SplashController>().configModel.appUrlAndroid ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                      child: Image.asset(Images.landing_google_play, height: 50, fit: BoxFit.contain),
+                      child: Image.asset(Images.landing_google_play, height: 40, fit: BoxFit.contain),
                     ),
                   ),
                   InkWell(
                     onTap: () => _launchURL(Get.find<SplashController>().configModel.appUrlIos ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                      child: Image.asset(Images.landing_app_store, height: 50, fit: BoxFit.contain),
+                      child: Image.asset(Images.landing_app_store, height: 40, fit: BoxFit.contain),
                     ),
                   ),
                 ])
@@ -188,6 +193,16 @@ class FooterView extends StatelessWidget {
                 const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                 FooterButton(title: 'my_orders'.tr, route: RouteHelper.getOrderRoute()),
+
+                SizedBox(height: Get.find<SplashController>().configModel.toggleStoreRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
+                Get.find<SplashController>().configModel.toggleStoreRegistration ? FooterButton(
+                  title: 'become_a_seller'.tr, url: true, route: '${AppConstants.BASE_URL}/store/apply',
+                ) : SizedBox(),
+
+                SizedBox(height: Get.find<SplashController>().configModel.toggleDmRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
+                Get.find<SplashController>().configModel.toggleDmRegistration ? FooterButton(
+                  title: 'become_a_delivery_man'.tr, url: true, route: '${AppConstants.BASE_URL}/deliveryman/apply',
+                ) : SizedBox(),
 
               ])),
 
@@ -215,7 +230,10 @@ class FooterView extends StatelessWidget {
           ),
           Divider(thickness: 0.5, color: Theme.of(context).disabledColor),
 
-          Text('${'copyright'.tr} ', style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeDefault)),
+          Text(
+            Get.find<SplashController>().configModel.footerText ?? '',
+            style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall),
+          ),
           const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         ])),
@@ -231,24 +249,30 @@ class FooterView extends StatelessWidget {
       throw 'Could not launch $url';
     }
   }
-
 }
 
 class FooterButton extends StatelessWidget {
   final String title;
   final String route;
-  const FooterButton({@required this.title, @required this.route});
+  final bool url;
+  const FooterButton({@required this.title, @required this.route, this.url = false});
 
   @override
   Widget build(BuildContext context) {
     return TextHover(builder: (hovered) {
       return InkWell(
         hoverColor: Colors.transparent,
-        onTap: route.isNotEmpty ? () {
-          Get.toNamed(route);
+        onTap: route.isNotEmpty ? () async {
+          if(url) {
+            if(await canLaunch(route)) {
+              launch(route);
+            }
+          }else {
+            Get.toNamed(route);
+          }
         } : null,
-        child: Text(title, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor)
-            : robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
+        child: Text(title, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
+            : robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
       );
     });
   }

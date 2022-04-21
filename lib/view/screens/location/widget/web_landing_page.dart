@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -19,9 +20,10 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/footer_web_view.dart';
+import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
+import 'package:universal_html/html.dart' as html;
 
 class WebLandingPage extends StatefulWidget {
   final bool fromSignUp;
@@ -64,7 +66,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
         Container(
-          height: 270,
+          height: 250,
           padding: EdgeInsets.only(left: 40),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
@@ -72,16 +74,20 @@ class _WebLandingPageState extends State<WebLandingPage> {
           ),
           child: Row(children: [
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-              Text(AppConstants.APP_NAME, style: robotoBold.copyWith(fontSize: 40)),
+              Text(AppConstants.APP_NAME, style: robotoBold.copyWith(fontSize: 35)),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
               Text(
                 'more_than_just_a_reliable_ecommerce_platform'.tr,
-                style: robotoMedium.copyWith(fontSize: 20, color: Theme.of(context).primaryColor),
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
               ),
             ])),
             Expanded(child: ClipPath(clipper: CustomPath(), child: ClipRRect(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-              child: Image.asset(Images.landing_bg, color: Theme.of(context).primaryColor, height: 270, fit: BoxFit.cover),
+              borderRadius: BorderRadius.horizontal(right: Radius.circular(Dimensions.RADIUS_DEFAULT)),
+              child: CustomImage(
+                image: '${_config.baseUrls.landingPageImageUrl}/${_config.landingPageSettings != null
+                    ? _config.landingPageSettings.topContentImage : ''}',
+                height: 270, fit: BoxFit.cover,
+              ),
             ))),
           ]),
         ),
@@ -90,10 +96,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
         Stack(children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
-            child: Opacity(opacity: 0.05, child: Image.asset(Images.landing_bg, height: 150, width: context.width, fit: BoxFit.fill)),
+            child: Opacity(opacity: 0.05, child: Image.asset(Images.landing_bg, height: 130, width: context.width, fit: BoxFit.fill)),
           ),
           Container(
-            height: 150,
+            height: 130,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
               color: Theme.of(context).primaryColor.withOpacity(0.05),
@@ -102,11 +108,14 @@ class _WebLandingPageState extends State<WebLandingPage> {
               Expanded(flex: 3, child: Padding(
                 padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 child: Column(children: [
-                  Image.asset(Images.landing_choose_location, height: 80, width: 80),
+                  Image.asset(Images.landing_choose_location, height: 70, width: 70),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
-                    child: Text('choose_your_location_to_start_shopping'.tr, style: robotoMedium, textAlign: TextAlign.center),
+                    child: Text(
+                      'choose_your_location_to_start_shopping'.tr, textAlign: TextAlign.center,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    ),
                   ),
                 ]),
               )),
@@ -171,7 +180,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                   )),
                   SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                   CustomButton(
-                    width: 150, height: 60,
+                    width: 150, height: 60, fontSize: Dimensions.fontSizeDefault,
                     buttonText: 'set_location'.tr,
                     onPressed: () async {
                       if(_address != null && _controller.text.trim().isNotEmpty) {
@@ -194,7 +203,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                   ),
                   SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                   CustomButton(
-                    width: 160, height: 60,
+                    width: 160, height: 60, fontSize: Dimensions.fontSizeDefault,
                     buttonText: 'pick_from_map'.tr,
                     onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute(
                       widget.route == null ? widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation : widget.route,
@@ -210,11 +219,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
 
         Text(
           'your_ecommerce_venture_starts_here'.tr,
-          style: robotoBold.copyWith(fontSize: 26, color: Theme.of(context).primaryColor),
+          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
         ),
         Text(
           'enjoy_all_services_in_one_platform'.tr,
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).disabledColor),
+          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
         ),
         SizedBox(height: 40),
 
@@ -223,7 +232,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
             _timer = Timer.periodic(Duration(seconds: 5), (timer) {
               int _index = splashController.moduleIndex >= splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
               splashController.setModuleIndex(_index);
-              _pageController.animateToPage(_index, duration: Duration(seconds: 1), curve: Curves.linear);
+              _pageController.animateToPage(_index, duration: Duration(seconds: 2), curve: Curves.easeInOut);
             });
           }
           return splashController.moduleList != null ? SizedBox(height: 450, child: Stack(children: [
@@ -240,10 +249,22 @@ class _WebLandingPageState extends State<WebLandingPage> {
                       SizedBox(height: 80),
                       Text(
                         splashController.moduleList[index].moduleName,
-                        style: robotoBold.copyWith(fontSize: 20), textAlign: TextAlign.center,
+                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center,
                       ),
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                      Text(splashController.moduleList[index].moduleType, style: robotoRegular),
+                      Expanded(child: SingleChildScrollView(
+                        physics: BouncingScrollPhysics(),
+                        child: Html(
+                          data: splashController.moduleList[index].description ?? '', shrinkWrap: true,
+                          onLinkTap: (String url, RenderContext context, Map<String, String> attributes, element) {
+                            if(url.startsWith('www.')) {
+                              url = 'https://' + url;
+                            }
+                            print('Redirect to url: $url');
+                            html.window.open(url, "_blank");
+                          },
+                        ),
+                      )),
                     ])),
                     CustomImage(
                       image: '${_config.baseUrls.moduleImageUrl}/${splashController.moduleList[index].thumbnail}',
@@ -270,10 +291,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
                       InkWell(
                         onTap: () {
                           splashController.setModuleIndex(index);
-                          _pageController.animateToPage(index, duration: Duration(seconds: 1), curve: Curves.linear);
+                          _pageController.animateToPage(index, duration: Duration(seconds: 2), curve: Curves.easeInOut);
                         },
                         child: CustomImage(
-                          image: '${_config.baseUrls.moduleImageUrl}/${splashController.moduleList[index].thumbnail}',
+                          image: '${_config.baseUrls.moduleImageUrl}/${splashController.moduleList[index].icon}',
                           height: 45, width: 45,
                         ),
                       ),
@@ -297,22 +318,26 @@ class _WebLandingPageState extends State<WebLandingPage> {
         SizedBox(height: _config.toggleStoreRegistration ? 40 : 0),
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-          Image.asset(Images.landing_store_open, height: 450),
+          CustomImage(
+            image: '${_config.baseUrls.landingPageImageUrl}/${_config.landingPageSettings != null
+                ? _config.landingPageSettings.mobileAppSectionImage : ''}',
+            height: 400,
+          ),
           Column(children: [
             Text(
               'download_app_to_enjoy_more'.tr, textAlign: TextAlign.center,
-              style: robotoBold.copyWith(fontSize: 25),
+              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
             ),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Text(
               'download_our_app_from'.tr, textAlign: TextAlign.center,
-              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
             ),
             SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
             Row(children: [
-              Image.asset(Images.landing_google_play, height: 50),
+              Image.asset(Images.landing_google_play, height: 45),
               SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
-              Image.asset(Images.landing_app_store, height: 50),
+              Image.asset(Images.landing_app_store, height: 45),
             ]),
           ]),
         ]),

@@ -2,7 +2,6 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/item_shimmer.dart';
@@ -31,6 +30,7 @@ class ItemsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    int _themeId = Get.find<SplashController>().module.themeId;
     bool _isNull = true;
     int _length = 0;
     if(isStore) {
@@ -54,7 +54,7 @@ class ItemsView extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : AppConstants.NEW_HOME ? 2 : 4,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : _themeId == 2 ? 2 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: isScrollable ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
@@ -62,7 +62,7 @@ class ItemsView extends StatelessWidget {
         itemCount: _length,
         padding: padding,
         itemBuilder: (context, index) {
-          return AppConstants.NEW_HOME ? StoreWidget(store: stores[index], index: index, inStore: inStorePage) : ItemWidget(
+          return _themeId == 2 ? StoreWidget(store: stores[index], index: index, inStore: inStorePage) : ItemWidget(
             isStore: isStore, item: isStore ? null : items[index],
             store: isStore ? stores[index] : null, index: index, length: _length, isCampaign: isCampaign,
             inStore: inStorePage,
@@ -76,7 +76,7 @@ class ItemsView extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : AppConstants.NEW_HOME ? 2 : 4,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : _themeId == 2 ? 2 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: isScrollable ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
@@ -84,7 +84,7 @@ class ItemsView extends StatelessWidget {
         itemCount: shimmerLength,
         padding: padding,
         itemBuilder: (context, index) {
-          return AppConstants.NEW_HOME ? StoreShimmer(isEnable: _isNull)
+          return _themeId == 2 ? StoreShimmer(isEnable: _isNull)
               : ItemShimmer(isEnabled: _isNull, isStore: isStore, hasDivider: index != shimmerLength-1);
         },
       ),

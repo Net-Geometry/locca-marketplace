@@ -11,7 +11,6 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -121,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
               scrollController: _scrollController,
-            ) : AppConstants.NEW_HOME ? Theme1HomeScreen(
+            ) : Get.find<SplashController>().module.themeId == 2 ? Theme1HomeScreen(
               scrollController: _scrollController, splashController: splashController, showMobileModule: _showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,

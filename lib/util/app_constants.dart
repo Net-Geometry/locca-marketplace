@@ -5,9 +5,8 @@ import 'package:sixam_mart/util/images.dart';
 class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.2;
-  static const bool NEW_HOME = true;
 
-  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
+  static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -74,6 +73,10 @@ class AppConstants {
   static const String UPDATE_ZONE_URL = '/api/v1/customer/update-zone';
   static const String MODULES_URI = '/api/v1/module';
   static const String PARCEL_CATEGORY_URI = '/api/v1/parcel-category';
+  static const String ABOUT_US_URI = '/about-us';
+  static const String PRIVACY_POLICY_URI = '/privacy-policy';
+  static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
+  static const String SUBSCRIPTION_URI = '/api/v1/newsletter/subscribe';
 
   // Shared Key
   static const String THEME = '6ammart_theme';

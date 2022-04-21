@@ -10,8 +10,10 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
 class SplashController extends GetxController implements GetxService {
@@ -25,6 +27,7 @@ class SplashController extends GetxController implements GetxService {
   List<ModuleModel> _moduleList;
   int _moduleIndex = 0;
   Map<String, dynamic> _data = Map();
+  String _htmlText;
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -33,6 +36,7 @@ class SplashController extends GetxController implements GetxService {
   ModuleModel get module => _module;
   int get moduleIndex => _moduleIndex;
   List<ModuleModel> get moduleList => _moduleList;
+  String get htmlText => _htmlText;
 
   Future<bool> getConfigData() async {
     _hasConnection = true;
@@ -142,6 +146,32 @@ class SplashController extends GetxController implements GetxService {
       Get.find<LocationController>().getAddressList();
     }
     Get.find<StoreController>().getFeaturedStoreList();
+  }
+
+  Future<void> getHtmlText(HtmlType htmlType) async {
+    _htmlText = null;
+    Response response = await splashRepo.getHtmlText(htmlType);
+    if (response.statusCode == 200) {
+      _htmlText = response.body;
+      if(_htmlText != null && _htmlText.isNotEmpty) {
+        _htmlText = _htmlText.replaceAll('href=', 'target="_blank" href=');
+      }else {
+        _htmlText = '';
+      }
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> subscribeMail(String email) async {
+    Response response = await splashRepo.subscribeEmail(email);
+    if (response.statusCode == 200) {
+      showCustomSnackBar('subscribed_successfully'.tr, isError: false);
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
 }

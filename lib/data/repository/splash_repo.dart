@@ -7,6 +7,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sixam_mart/util/html_type.dart';
 
 class SplashRepo {
   ApiClient apiClient;
@@ -83,13 +84,6 @@ class SplashRepo {
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneId.toString(),
       sharedPreferences.getString(AppConstants.LANGUAGE_CODE), module != null ? module.id : null,
     );
-    // if(module == null && ResponsiveHelper.isDesktop(context)) {
-    //   await sharedPreferences.remove(AppConstants.USER_ADDRESS);
-    //   apiClient.updateHeader(
-    //     sharedPreferences.getString(AppConstants.TOKEN), null,
-    //     sharedPreferences.getString(AppConstants.LANGUAGE_CODE), null,
-    //   );
-    // }
     if(module != null) {
       await sharedPreferences.setString(AppConstants.MODULE_ID, jsonEncode(module.toJson()));
     }else {
@@ -105,6 +99,22 @@ class SplashRepo {
       }catch(e) {}
     }
     return _module;
+  }
+
+  Future<Response> getHtmlText(HtmlType htmlType) async {
+    return await apiClient.getData(
+      htmlType == HtmlType.TERMS_AND_CONDITION ? AppConstants.TERMS_AND_CONDITIONS_URI
+        : htmlType == HtmlType.PRIVACY_POLICY ? AppConstants.PRIVACY_POLICY_URI : AppConstants.ABOUT_US_URI,
+      headers: {
+        'Content-Type': 'application/json; charset=UTF-8',
+        'Accept': 'application/json',
+        AppConstants.MODULE_ID: ''
+      },
+    );
+  }
+
+  Future<Response> subscribeEmail(String email) async {
+    return await apiClient.postData(AppConstants.SUBSCRIPTION_URI, {'email': email});
   }
 
 }
