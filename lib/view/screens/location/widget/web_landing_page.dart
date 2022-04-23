@@ -24,6 +24,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
 import 'package:universal_html/html.dart' as html;
+import 'package:url_launcher/url_launcher.dart';
 
 class WebLandingPage extends StatefulWidget {
   final bool fromSignUp;
@@ -241,7 +242,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
               itemCount: splashController.moduleList.length,
               onPageChanged: (int index) => splashController.setModuleIndex(index >= splashController.moduleList.length ? 0 : index),
               itemBuilder: (context, index) {
-                index = splashController.moduleIndex >= splashController.moduleList.length-1 ? 0 : splashController.moduleIndex+1;
+                index = splashController.moduleIndex >= splashController.moduleList.length ? 0 : splashController.moduleIndex;
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
                   child: Row(children: [
@@ -317,7 +318,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
         _config.toggleStoreRegistration ? RegistrationCard(isStore: true) : SizedBox(),
         SizedBox(height: _config.toggleStoreRegistration ? 40 : 0),
 
-        Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+        (_config.landingPageLinks.appUrlAndroidStatus == '1' || _config.landingPageLinks.appUrlIosStatus == '1') ? Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
           CustomImage(
             image: '${_config.baseUrls.landingPageImageUrl}/${_config.landingPageSettings != null
                 ? _config.landingPageSettings.mobileAppSectionImage : ''}',
@@ -335,12 +336,27 @@ class _WebLandingPageState extends State<WebLandingPage> {
             ),
             SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
             Row(children: [
-              Image.asset(Images.landing_google_play, height: 45),
-              SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
-              Image.asset(Images.landing_app_store, height: 45),
+              _config.landingPageLinks.appUrlAndroidStatus == '1' ? InkWell(
+                onTap: () async {
+                  if(await canLaunch(_config.landingPageLinks.appUrlAndroid)) {
+                    launch(_config.landingPageLinks.appUrlAndroid);
+                  }
+                },
+                child: Image.asset(Images.landing_google_play, height: 45),
+              ) : SizedBox(),
+              SizedBox(width: (_config.landingPageLinks.appUrlAndroidStatus == '1' && _config.landingPageLinks.appUrlIosStatus == '1')
+                  ? Dimensions.PADDING_SIZE_LARGE : 0),
+              _config.landingPageLinks.appUrlIosStatus == '1' ? InkWell(
+                onTap: () async {
+                  if(await canLaunch(_config.landingPageLinks.appUrlIos)) {
+                    launch(_config.landingPageLinks.appUrlIos);
+                  }
+                },
+                child: Image.asset(Images.landing_app_store, height: 45),
+              ) : SizedBox(),
             ]),
           ]),
-        ]),
+        ]) : SizedBox(),
         SizedBox(height: 40),
 
         _config.toggleDmRegistration ? RegistrationCard(isStore: false) : SizedBox(),

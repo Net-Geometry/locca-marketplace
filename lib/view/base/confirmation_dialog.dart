@@ -29,7 +29,7 @@ class ConfirmationDialog extends StatelessWidget {
 
             Padding(
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child: Image.asset(icon, width: 50, height: 50),
+              child: Image.asset(icon, width: 50, height: 50, color: Theme.of(context).primaryColor),
             ),
 
             title != null ? Padding(

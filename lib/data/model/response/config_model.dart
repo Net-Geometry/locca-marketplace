@@ -42,6 +42,7 @@ class ConfigModel {
   LandingPageSettings landingPageSettings;
   List<SocialMedia> socialMedia;
   String footerText;
+  LandingPageLinks landingPageLinks;
 
   ConfigModel(
       {this.businessName,
@@ -85,6 +86,7 @@ class ConfigModel {
         this.landingPageSettings,
         this.socialMedia,
         this.footerText,
+        this.landingPageLinks,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -149,6 +151,7 @@ class ConfigModel {
       });
     }
     footerText = json['footer_text'];
+    landingPageLinks = json['landing_page_links'] != null ? LandingPageLinks.fromJson(json['landing_page_links']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -208,6 +211,9 @@ class ConfigModel {
       data['social_media'] = this.socialMedia.map((v) => v.toJson()).toList();
     }
     data['footer_text'] = this.footerText;
+    if (this.landingPageLinks != null) {
+      data['landing_page_links'] = this.landingPageLinks.toJson();
+    }
     return data;
   }
 }
@@ -462,6 +468,36 @@ class SocialMedia {
     data['name'] = this.name;
     data['link'] = this.link;
     data['status'] = this.status;
+    return data;
+  }
+}
+
+class LandingPageLinks {
+  String appUrlAndroidStatus;
+  String appUrlAndroid;
+  String appUrlIosStatus;
+  String appUrlIos;
+
+  LandingPageLinks(
+      {this.appUrlAndroidStatus,
+        this.appUrlAndroid,
+        this.appUrlIosStatus,
+        this.appUrlIos,
+      });
+
+  LandingPageLinks.fromJson(Map<String, dynamic> json) {
+    appUrlAndroidStatus = json['app_url_android_status'].toString();
+    appUrlAndroid = json['app_url_android'];
+    appUrlIosStatus = json['app_url_ios_status'].toString();
+    appUrlIos = json['app_url_ios'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['app_url_android_status'] = this.appUrlAndroidStatus;
+    data['app_url_android'] = this.appUrlAndroid;
+    data['app_url_ios_status'] = this.appUrlIosStatus;
+    data['app_url_ios'] = this.appUrlIos;
     return data;
   }
 }

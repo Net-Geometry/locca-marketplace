@@ -28,6 +28,7 @@ class SplashController extends GetxController implements GetxService {
   int _moduleIndex = 0;
   Map<String, dynamic> _data = Map();
   String _htmlText;
+  bool _isLoading = false;
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -37,6 +38,7 @@ class SplashController extends GetxController implements GetxService {
   int get moduleIndex => _moduleIndex;
   List<ModuleModel> get moduleList => _moduleList;
   String get htmlText => _htmlText;
+  bool get isLoading => _isLoading;
 
   Future<bool> getConfigData() async {
     _hasConnection = true;
@@ -164,14 +166,20 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> subscribeMail(String email) async {
+  Future<bool> subscribeMail(String email) async {
+    _isLoading = true;
+    bool _isSuccess = false;
+    update();
     Response response = await splashRepo.subscribeEmail(email);
     if (response.statusCode == 200) {
       showCustomSnackBar('subscribed_successfully'.tr, isError: false);
+      _isSuccess = true;
     }else {
       ApiChecker.checkApi(response);
     }
+    _isLoading = false;
     update();
+    return _isSuccess;
   }
 
 }

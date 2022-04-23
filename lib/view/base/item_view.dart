@@ -23,14 +23,14 @@ class ItemsView extends StatelessWidget {
   final bool inStorePage;
   final String type;
   final bool isFeatured;
+  final bool showTheme1Store;
   final Function(String type) onVegFilterTap;
   ItemsView({@required this.stores, @required this.items, @required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false});
+    this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false, this.showTheme1Store = false});
 
   @override
   Widget build(BuildContext context) {
-    int _themeId = Get.find<SplashController>().module.themeId;
     bool _isNull = true;
     int _length = 0;
     if(isStore) {
@@ -54,7 +54,7 @@ class ItemsView extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : _themeId == 2 ? 2 : 4,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : showTheme1Store ? 1.9 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: isScrollable ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
@@ -62,7 +62,7 @@ class ItemsView extends StatelessWidget {
         itemCount: _length,
         padding: padding,
         itemBuilder: (context, index) {
-          return _themeId == 2 ? StoreWidget(store: stores[index], index: index, inStore: inStorePage) : ItemWidget(
+          return showTheme1Store ? StoreWidget(store: stores[index], index: index, inStore: inStorePage) : ItemWidget(
             isStore: isStore, item: isStore ? null : items[index],
             store: isStore ? stores[index] : null, index: index, length: _length, isCampaign: isCampaign,
             inStore: inStorePage,
@@ -76,7 +76,7 @@ class ItemsView extends StatelessWidget {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : _themeId == 2 ? 2 : 4,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : showTheme1Store ? 1.9 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
         physics: isScrollable ? BouncingScrollPhysics() : NeverScrollableScrollPhysics(),
@@ -84,7 +84,7 @@ class ItemsView extends StatelessWidget {
         itemCount: shimmerLength,
         padding: padding,
         itemBuilder: (context, index) {
-          return _themeId == 2 ? StoreShimmer(isEnable: _isNull)
+          return showTheme1Store ? StoreShimmer(isEnable: _isNull)
               : ItemShimmer(isEnabled: _isNull, isStore: isStore, hasDivider: index != shimmerLength-1);
         },
       ),

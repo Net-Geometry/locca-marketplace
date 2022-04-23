@@ -12,6 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
 
 class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {
@@ -106,11 +107,13 @@ class _WebMenuBarState extends State<WebMenuBar> {
           List<DropdownMenuItem<int>> _languageList = [];
           for(int index=0; index<AppConstants.languages.length; index++) {
             _languageList.add(DropdownMenuItem(
-              child: Row(children: [
-                Image.asset(AppConstants.languages[index].imageUrl, height: 20, width: 20),
-                SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                Text(AppConstants.languages[index].languageName, style: robotoRegular),
-              ]),
+              child: TextHover(builder: (hovered) {
+                return Row(children: [
+                  Image.asset(AppConstants.languages[index].imageUrl, height: 20, width: 20),
+                  SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  Text(AppConstants.languages[index].languageName, style: robotoRegular.copyWith(color: hovered ? Theme.of(context).primaryColor : null)),
+                ]);
+              }),
               value: index,
             ));
             if(AppConstants.languages[index].languageCode == localizationController.locale.languageCode) {
@@ -136,7 +139,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
         GetBuilder<AuthController>(builder: (authController) {
           return InkWell(
             onTap: () {
-              Get.toNamed(authController.isLoggedIn() ? RouteHelper.getMainRoute('order') : RouteHelper.getSignInRoute(RouteHelper.main));
+              Get.toNamed(authController.isLoggedIn() ? RouteHelper.getProfileRoute() : RouteHelper.getSignInRoute(RouteHelper.main));
             },
             child: Container(
               height: 40,
@@ -176,10 +179,12 @@ class MenuButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onTap,
-      child: Text(title, style: robotoRegular),
-    );
+    return TextHover(builder: (hovered) {
+      return InkWell(
+        onTap: onTap,
+        child: Text(title, style: robotoRegular.copyWith(color: hovered ? Theme.of(context).primaryColor : null)),
+      );
+    });
   }
 }
 
@@ -191,25 +196,30 @@ class MenuIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return IconButton(
-      onPressed: onTap,
-      icon: GetBuilder<CartController>(builder: (cartController) {
-        return Stack(clipBehavior: Clip.none, children: [
-          Icon(icon, color: Theme.of(context).textTheme.bodyText1.color),
-          (isCart && cartController.cartList.length > 0) ? Positioned(
-            top: -5, right: -5,
-            child: Container(
-              height: 15, width: 15, alignment: Alignment.center,
-              decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
-              child: Text(
-                cartController.cartList.length.toString(),
-                style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).cardColor),
-              ),
+    return TextHover(builder: (hovered) {
+      return IconButton(
+        onPressed: onTap,
+        icon: GetBuilder<CartController>(builder: (cartController) {
+          return Stack(clipBehavior: Clip.none, children: [
+            Icon(
+              icon,
+              color: hovered ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyText1.color,
             ),
-          ) : SizedBox()
-        ]);
-      }),
-    );
+            (isCart && cartController.cartList.length > 0) ? Positioned(
+              top: -5, right: -5,
+              child: Container(
+                height: 15, width: 15, alignment: Alignment.center,
+                decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
+                child: Text(
+                  cartController.cartList.length.toString(),
+                  style: robotoRegular.copyWith(fontSize: 12, color: Theme.of(context).cardColor),
+                ),
+              ),
+            ) : SizedBox()
+          ]);
+        }),
+      );
+    });
   }
 }
 

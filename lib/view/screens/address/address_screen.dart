@@ -47,7 +47,7 @@ class _AddressScreenState extends State<AddressScreen> {
       ),
       floatingActionButtonLocation: ResponsiveHelper.isDesktop(context) ? FloatingActionButtonLocation.centerFloat : null,
       body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
-        return locationController.addressList != null ? locationController.addressList.length > 0 ? RefreshIndicator(
+        return RefreshIndicator(
           onRefresh: () async {
             await locationController.getAddressList();
           },
@@ -70,7 +70,7 @@ class _AddressScreenState extends State<AddressScreen> {
                       ]),
                     ) : SizedBox.shrink(),
 
-                    ListView.builder(
+                    locationController.addressList != null ? locationController.addressList.length > 0 ? ListView.builder(
                       padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                       itemCount: locationController.addressList.length,
                       physics: NeverScrollableScrollPhysics(),
@@ -111,13 +111,13 @@ class _AddressScreenState extends State<AddressScreen> {
                           ),
                         );
                       },
-                    ),
+                    ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Center(child: CircularProgressIndicator()),
                   ],
                 ),
               ),
             )),
           )),
-        ) : NoDataScreen(text: 'no_saved_address_found'.tr) : Center(child: CircularProgressIndicator());
+        );
       }) : NotLoggedInScreen(),
     );
   }

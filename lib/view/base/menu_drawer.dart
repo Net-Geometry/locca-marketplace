@@ -18,7 +18,7 @@ class MenuDrawer extends StatefulWidget {
 }
 
 class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMixin {
-  static List<Menu> _menuList = [
+  List<Menu> _menuList = [
     Menu(icon: Images.profile, title: 'profile'.tr, onTap: () {
       Get.offNamed(RouteHelper.getProfileRoute());
     }),
@@ -58,10 +58,7 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
   static const _staggerTime = Duration(milliseconds: 50);
   static const _buttonDelayTime = Duration(milliseconds: 150);
   static const _buttonTime = Duration(milliseconds: 500);
-  final _animationDuration = _initialDelayTime +
-      (_staggerTime * _menuList.length) +
-      _buttonDelayTime +
-      _buttonTime;
+  final _animationDuration = _initialDelayTime + (_staggerTime * 7) + _buttonDelayTime + _buttonTime;
 
   AnimationController _staggeredController;
   final List<Interval> _itemSlideIntervals = [];

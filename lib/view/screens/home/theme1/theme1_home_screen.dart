@@ -165,7 +165,7 @@ class Theme1HomeScreen extends StatelessWidget {
                   offset: storeController.storeModel != null ? storeController.storeModel.offset : null,
                   onPaginate: (int offset) async => await storeController.getStoreList(offset, false),
                   itemView: ItemsView(
-                    isStore: true, items: null,
+                    isStore: true, items: null, showTheme1Store: true,
                     stores: storeController.storeModel != null ? storeController.storeModel.stores : null,
                     padding: EdgeInsets.symmetric(
                       horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,

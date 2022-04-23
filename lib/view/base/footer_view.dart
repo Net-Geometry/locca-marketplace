@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -24,6 +25,7 @@ class FooterView extends StatefulWidget {
 class _FooterViewState extends State<FooterView> {
   TextEditingController _newsLetterController = TextEditingController();
   Color _color = Colors.white;
+  ConfigModel _config = Get.find<SplashController>().configModel;
 
   @override
   Widget build(BuildContext context) {
@@ -80,104 +82,120 @@ class _FooterViewState extends State<FooterView> {
                       ),
                       maxLines: 1,
                     )),
-                    InkWell(
-                      onTap: (){
-                        String _email = _newsLetterController.text.trim().toString();
-                        print(_email);
-                        if (_email.isEmpty) {
-                          showCustomSnackBar('enter_email_address'.tr);
-                        }else if (!GetUtils.isEmail(_email)) {
-                          showCustomSnackBar('enter_a_valid_email_address'.tr);
-                        }else{
-                          Get.find<SplashController>().subscribeMail(_email).then((value) {
-                            _newsLetterController.clear();
-                          });
-                        }
-                      },
-                      child: Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                        decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
-                        padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
-                        child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
-                      ),
-                    )
-                  ],
-                  ),
+                    GetBuilder<SplashController>(builder: (splashController) {
+                      return !splashController.isLoading ? InkWell(
+                        onTap: () {
+                          String _email = _newsLetterController.text.trim().toString();
+                          if (_email.isEmpty) {
+                            showCustomSnackBar('enter_email_address'.tr);
+                          }else if (!GetUtils.isEmail(_email)) {
+                            showCustomSnackBar('enter_a_valid_email_address'.tr);
+                          }else{
+                            Get.find<SplashController>().subscribeMail(_email).then((value) {
+                              if(value) {
+                                _newsLetterController.clear();
+                              }
+                            });
+                          }
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
+                          padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
+                          child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
+                        ),
+                      ) : Center(child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                        child: CircularProgressIndicator(),
+                      ));
+                    }),
+                  ]),
                 ),
                 const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                // const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+              ])),
 
-                /*GetBuilder<SplashController>(
-                              builder: (splashController) {
-
-                                return Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    if(splashController.configModel.socialMediaLink.length != null && splashController.configModel.socialMediaLink.length > 0)  Text(getTranslated('follow_us_on', context), style: rubikRegular.copyWith(color: ColorResources.footerTextColor(context),fontSize: Dimensions.FONT_SIZE_DEFAULT)),
-                                    Container(height: 50,
-                                      child: ListView.builder(
-                                        scrollDirection: Axis.horizontal,
-                                        shrinkWrap: true,
-                                        itemCount: splashController.configModel.socialMediaLink.length,
-                                        itemBuilder: (BuildContext context, index){
-                                          String name = splashController.configModel.socialMediaLink[index].name;
-                                          String icon;
-                                          if(name == 'facebook'){
-                                            icon = Images.facebook;
-                                          }else if(name == 'linkedin'){
-                                            icon = Images.linkedin;
-                                          } else if(name == 'youtube'){
-                                            icon = Images.youtube;
-                                          }else if(name == 'twitter'){
-                                            icon = Images.twitter;
-                                          }else if(name == 'instagram'){
-                                            icon = Images.instagram;
-                                          }else if(name == 'pinterest'){
-                                            icon = Images.pinterest;
-                                          }
-                                          return  splashController.configModel.socialMediaLink.length > 0 ?
-                                          InkWell(
-                                            onTap: (){
-                                              _launchURL(splashController.configModel.socialMediaLink[index].link);
-                                            },
-                                            child: Padding(
-                                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                              child: Image.asset(icon,height: Dimensions.PADDING_SIZE_EXTRA_LARGE,width: Dimensions.PADDING_SIZE_EXTRA_LARGE,fit: BoxFit.contain),
-                                            ),
-                                          ):SizedBox();
-
-                                        },),
-                                    ),
-                                  ],
-                                );
-                              }
-                          ),*/
-
-              ],
-              )),
               Expanded(flex: 4, child: Column(children: [
                 const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
 
-                Text('download_our_apps'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraLarge)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                (_config.landingPageLinks.appUrlAndroidStatus == '1' || _config.landingPageLinks.appUrlIosStatus == '1') ? Text(
+                  'download_our_apps'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraLarge),
+                ) : SizedBox(),
+                SizedBox(height: (_config.landingPageLinks.appUrlAndroidStatus == '1' || _config.landingPageLinks.appUrlIosStatus == '1')
+                    ? Dimensions.PADDING_SIZE_LARGE : 0),
 
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  InkWell(
-                    onTap: () => _launchURL(Get.find<SplashController>().configModel.appUrlAndroid ?? ''),
+                  _config.landingPageLinks.appUrlAndroidStatus == '1' ? InkWell(
+                    onTap: () => _launchURL(_config.landingPageLinks.appUrlAndroid ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                       child: Image.asset(Images.landing_google_play, height: 40, fit: BoxFit.contain),
                     ),
-                  ),
-                  InkWell(
-                    onTap: () => _launchURL(Get.find<SplashController>().configModel.appUrlIos ?? ''),
+                  ) : SizedBox(),
+                  _config.landingPageLinks.appUrlIosStatus == '1' ? InkWell(
+                    onTap: () => _launchURL(_config.landingPageLinks.appUrlIos ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                       child: Image.asset(Images.landing_app_store, height: 40, fit: BoxFit.contain),
                     ),
-                  ),
-                ])
+                  ) : SizedBox(),
+                ]),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                if(_config.socialMedia.length != null
+                && _config.socialMedia.length > 0)  GetBuilder<SplashController>(builder: (splashController) {
+                  return Column(children: [
+
+                    Text(
+                      'follow_us_on'.tr,
+                      style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall),
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                    SizedBox(height: 50, child: ListView.builder(
+                      scrollDirection: Axis.horizontal,
+                      shrinkWrap: true,
+                      physics: NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
+                      itemCount: splashController.configModel.socialMedia.length,
+                      itemBuilder: (context, index) {
+                        String name = splashController.configModel.socialMedia[index].name;
+                        String icon;
+                        if(name == 'facebook'){
+                          icon = Images.facebook;
+                        }else if(name == 'linkedin'){
+                          icon = Images.linkedin;
+                        } else if(name == 'youtube'){
+                          icon = Images.youtube;
+                        }else if(name == 'twitter'){
+                          icon = Images.twitter;
+                        }else if(name == 'instagram'){
+                          icon = Images.instagram;
+                        }else if(name == 'pinterest'){
+                          icon = Images.pinterest;
+                        }
+                        return  Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          child: InkWell(
+                            onTap: () async {
+                              String _url = splashController.configModel.socialMedia[index].link;
+                              if(!_url.startsWith('https://')) {
+                                _url = 'https://' + _url;
+                              }
+                              _url = _url.replaceFirst('www.', '');
+                              if(await canLaunch(_url)) {
+                                _launchURL(_url);
+                              }
+                            },
+                            child: Image.asset(icon, height: 30, width: 30, fit: BoxFit.contain),
+                          ),
+                        );
+
+                      },
+                    )),
+
+                  ]);
+                }),
               ])) ,
 
               Expanded(flex: 2, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -194,13 +212,13 @@ class _FooterViewState extends State<FooterView> {
 
                 FooterButton(title: 'my_orders'.tr, route: RouteHelper.getOrderRoute()),
 
-                SizedBox(height: Get.find<SplashController>().configModel.toggleStoreRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
-                Get.find<SplashController>().configModel.toggleStoreRegistration ? FooterButton(
+                SizedBox(height: _config.toggleStoreRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
+                _config.toggleStoreRegistration ? FooterButton(
                   title: 'become_a_seller'.tr, url: true, route: '${AppConstants.BASE_URL}/store/apply',
                 ) : SizedBox(),
 
-                SizedBox(height: Get.find<SplashController>().configModel.toggleDmRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
-                Get.find<SplashController>().configModel.toggleDmRegistration ? FooterButton(
+                SizedBox(height: _config.toggleDmRegistration ? Dimensions.PADDING_SIZE_SMALL : 0),
+                _config.toggleDmRegistration ? FooterButton(
                   title: 'become_a_delivery_man'.tr, url: true, route: '${AppConstants.BASE_URL}/deliveryman/apply',
                 ) : SizedBox(),
 
@@ -231,7 +249,7 @@ class _FooterViewState extends State<FooterView> {
           Divider(thickness: 0.5, color: Theme.of(context).disabledColor),
 
           Text(
-            Get.find<SplashController>().configModel.footerText ?? '',
+            _config.footerText ?? '',
             style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall),
           ),
           const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
@@ -271,7 +289,7 @@ class FooterButton extends StatelessWidget {
             Get.toNamed(route);
           }
         } : null,
-        child: Text(title, style: hovered? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
+        child: Text(title, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
             : robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall)),
       );
     });

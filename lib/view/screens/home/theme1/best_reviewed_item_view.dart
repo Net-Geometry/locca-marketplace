@@ -61,7 +61,7 @@ class BestReviewedItemView extends StatelessWidget {
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                         boxShadow: [BoxShadow(
-                          color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300],
+                          color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300],
                           blurRadius: 5, spreadRadius: 1,
                         )],
                       ),

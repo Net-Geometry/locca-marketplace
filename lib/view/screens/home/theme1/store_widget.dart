@@ -41,7 +41,7 @@ class StoreWidget extends StatelessWidget {
           borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(
-            color: Colors.grey[Get.isDarkMode ? 700 : 300], spreadRadius: 1, blurRadius: 5,
+            color: Colors.grey[Get.isDarkMode ? 800 : 300], spreadRadius: 1, blurRadius: 5,
           )],
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -51,8 +51,8 @@ class StoreWidget extends StatelessWidget {
               borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
               child: CustomImage(
                 image: '${_baseUrls.storeCoverPhotoUrl}/${store.coverPhoto}',
-                height: 120, width: Dimensions.WEB_MAX_WIDTH, fit: BoxFit.cover,
-              ),
+                height: context.width * 0.3, width: Dimensions.WEB_MAX_WIDTH, fit: BoxFit.cover,
+              )
             ),
             DiscountTag(
               discount: Get.find<StoreController>().getDiscount(store),
@@ -62,8 +62,8 @@ class StoreWidget extends StatelessWidget {
             Get.find<StoreController>().isOpenNow(store) ? SizedBox() : NotAvailableWidget(isStore: true),
           ]),
 
-          Padding(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          Expanded(child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
             child: Row(children: [
 
               Expanded(
@@ -74,7 +74,7 @@ class StoreWidget extends StatelessWidget {
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                     maxLines: _desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  SizedBox(height: 2),
 
                   (store.address != null) ? Text(
                     store.address ?? '',
@@ -84,7 +84,7 @@ class StoreWidget extends StatelessWidget {
                     ),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   ) : SizedBox(),
-                  SizedBox(height: store.address != null ? 5 : 0),
+                  SizedBox(height: store.address != null ? 2 : 0),
 
                   RatingBar(
                     rating: store.avgRating, size: _desktop ? 15 : 12,
@@ -117,7 +117,7 @@ class StoreWidget extends StatelessWidget {
               }),
 
             ]),
-          ),
+          )),
 
         ]),
       ),
@@ -137,7 +137,7 @@ class StoreShimmer extends StatelessWidget {
         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(
-          color: Colors.grey[Get.isDarkMode ? 700 : 300], spreadRadius: 1, blurRadius: 5,
+          color: Colors.grey[Get.isDarkMode ? 800 : 300], spreadRadius: 1, blurRadius: 5,
         )],
       ),
       child: Shimmer(
@@ -146,15 +146,15 @@ class StoreShimmer extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Container(
-            height: 120, width: Dimensions.WEB_MAX_WIDTH,
+            height: context.width * 0.3, width: Dimensions.WEB_MAX_WIDTH,
             decoration: BoxDecoration(
               borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
               color: Colors.grey[300],
             ),
           ),
 
-          Padding(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          Expanded(child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
             child: Row(children: [
 
               Expanded(
@@ -175,7 +175,7 @@ class StoreShimmer extends StatelessWidget {
               Icon(Icons.favorite_border,  size: 25, color: Theme.of(context).disabledColor),
 
             ]),
-          ),
+          )),
 
         ]),
       ),

@@ -120,7 +120,7 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
               scrollController: _scrollController,
-            ) : Get.find<SplashController>().module.themeId == 2 ? Theme1HomeScreen(
+            ) : (Get.find<SplashController>().module != null && Get.find<SplashController>().module.themeId == 2) ? Theme1HomeScreen(
               scrollController: _scrollController, splashController: splashController, showMobileModule: _showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,
@@ -136,7 +136,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel.module == null) ? InkWell(
                         onTap: () => splashController.removeModule(),
-                        child: Image.asset(Images.module_icon, height: 22, width: 22),
+                        child: Image.asset(Images.module_icon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyText1.color),
                       ) : SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel.module
                           == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
