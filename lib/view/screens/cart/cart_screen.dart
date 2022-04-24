@@ -67,7 +67,9 @@ class _CartScreenState extends State<CartScreen> {
               Expanded(
                 child: Scrollbar(
                   child: SingleChildScrollView(
-                    padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.only(
+                      top: Dimensions.PADDING_SIZE_SMALL,
+                    ) : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                     physics: BouncingScrollPhysics(),
                     child: FooterView(
                       child: SizedBox(
