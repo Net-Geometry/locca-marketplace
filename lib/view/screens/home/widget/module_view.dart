@@ -50,7 +50,7 @@ class ModuleView extends StatelessWidget {
                 ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                   child: CustomImage(
-                    image: '${splashController.configModel.baseUrls.moduleImageUrl}/${splashController.moduleList[index].thumbnail}',
+                    image: '${splashController.configModel.baseUrls.moduleImageUrl}/${splashController.moduleList[index].icon}',
                     height: 50, width: 50,
                   ),
                 ),

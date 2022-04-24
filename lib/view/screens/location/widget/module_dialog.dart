@@ -56,7 +56,7 @@ class ModuleDialog extends StatelessWidget {
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         CustomImage(
-                          image: '${splashController.configModel.baseUrls.moduleImageUrl}/${splashController.moduleList[index].thumbnail}',
+                          image: '${splashController.configModel.baseUrls.moduleImageUrl}/${splashController.moduleList[index].icon}',
                           height: 80, width: 80,
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

@@ -322,7 +322,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
           CustomImage(
             image: '${_config.baseUrls.landingPageImageUrl}/${_config.landingPageSettings != null
                 ? _config.landingPageSettings.mobileAppSectionImage : ''}',
-            height: 400,
+            width: 500,
           ),
           Column(children: [
             Text(

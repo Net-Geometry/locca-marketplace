@@ -112,7 +112,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
                     onTap: () {},
                     isSelected: currentSelectedIndex == counter,
                     title: splashController.moduleList[counter].moduleName,
-                    icon: splashController.moduleList[counter].thumbnail,
+                    icon: splashController.moduleList[counter].icon,
                     animationController: _animationController,
                     selectedColor: selectedColor,
                     defaultTextStyle: defaultTextStyle,
