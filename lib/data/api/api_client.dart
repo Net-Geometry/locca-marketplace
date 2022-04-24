@@ -64,6 +64,7 @@ class ApiClient extends GetxService {
       ).timeout(Duration(seconds: timeoutInSeconds));
       return handleResponse(_response, uri);
     } catch (e) {
+      print('------------${e.toString()}');
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
   }

@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/search/widget/filter_widget.dart';
 import 'package:sixam_mart/view/screens/search/widget/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -50,10 +51,22 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
               style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
             ),
             SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-            Text(
+            Expanded(child: Text(
               'results_found'.tr,
               style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-            ),
+            )),
+            widget.searchText.isNotEmpty ? InkWell(
+              onTap: () {
+                List<double> _prices = [];
+                if(!Get.find<SearchController>().isStore) {
+                  Get.find<SearchController>().allItemList.forEach((product) => _prices.add(product.price));
+                  _prices.sort();
+                }
+                double _maxValue = _prices.length > 0 ? _prices[_prices.length-1] : 1000;
+                Get.dialog(FilterWidget(maxValue: _maxValue, isStore: Get.find<SearchController>().isStore));
+              },
+              child: Icon(Icons.filter_list),
+            ) : SizedBox(),
           ]),
         )));
       }),

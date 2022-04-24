@@ -51,7 +51,7 @@ class FilterWidget extends StatelessWidget {
                 physics: NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 4 : ResponsiveHelper.isTab(context) ? 3 : 2,
+                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 3 : 2,
                   childAspectRatio: 3, crossAxisSpacing: 10, mainAxisSpacing: 10,
                 ),
                 itemBuilder: (context, index) {
@@ -85,12 +85,14 @@ class FilterWidget extends StatelessWidget {
 
               Text('filter_by'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-              Get.find<SplashController>().configModel.toggleVegNonVeg ? CustomCheckBox(
+              (Get.find<SplashController>().configModel.toggleVegNonVeg
+              && Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg) ? CustomCheckBox(
                 title: 'veg'.tr,
                 value: searchController.veg,
                 onClick: () => searchController.toggleVeg(),
               ) : SizedBox(),
-              Get.find<SplashController>().configModel.toggleVegNonVeg ? CustomCheckBox(
+              (Get.find<SplashController>().configModel.toggleVegNonVeg
+              && Get.find<SplashController>().configModel.moduleConfig.module.vegNonVeg) ? CustomCheckBox(
                 title: 'non_veg'.tr,
                 value: searchController.nonVeg,
                 onClick: () => searchController.toggleNonVeg(),

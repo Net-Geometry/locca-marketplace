@@ -255,6 +255,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                       Expanded(child: SingleChildScrollView(
                         physics: BouncingScrollPhysics(),
+                        padding: EdgeInsets.zero,
                         child: Html(
                           data: splashController.moduleList[index].description ?? '', shrinkWrap: true,
                           onLinkTap: (String url, RenderContext context, Map<String, String> attributes, element) {
