@@ -35,7 +35,8 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
           height: 60 + context.mediaQueryPadding.top, width: Dimensions.WEB_MAX_WIDTH,
           padding: EdgeInsets.only(top: context.mediaQueryPadding.top),
           color: Theme.of(context).cardColor,
-          child: Padding(
+          alignment: Alignment.center,
+          child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
             padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
             child: Row(children: [
 
@@ -76,7 +77,7 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
               )),
 
             ]),
-          ),
+          )),
         ),
         preferredSize: Size(Dimensions.WEB_MAX_WIDTH, 60),
       ),

@@ -35,7 +35,7 @@ class StoreRepo {
 
   Future<Response> getStoreSearchItemList(String searchText, String storeID, int offset, String type) async {
     return await apiClient.getData(
-      '${AppConstants.STORE_ITEM_URI}?store_id=$storeID&query=$searchText&offset=$offset&limit=10&type=$type',
+      '${AppConstants.SEARCH_URI}items/search?store_id=$storeID&name=$searchText&offset=$offset&limit=10&type=$type',
     );
   }
 
