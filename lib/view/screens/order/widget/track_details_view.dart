@@ -20,7 +20,7 @@ class TrackDetailsView extends StatelessWidget {
   Widget build(BuildContext context) {
     double _distance = 0;
     bool _takeAway = track.orderType == 'take_away';
-    if(track.orderStatus == 'picked_up' && track.deliveryMan != null) {
+    if(track.deliveryMan != null) {
       _distance = Geolocator.distanceBetween(
         double.parse(track.deliveryAddress.latitude), double.parse(track.deliveryAddress.longitude),
         double.parse(track.deliveryMan.lat ?? '0'), double.parse(track.deliveryMan.lng ?? '0'),

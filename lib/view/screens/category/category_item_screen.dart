@@ -62,7 +62,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
           Get.find<CategoryController>().showBottomLoader();
           Get.find<CategoryController>().getCategoryStoreList(
             Get.find<CategoryController>().subCategoryIndex == 0 ? widget.categoryID
-                : Get.find<CategoryController>().subCategoryList[Get.find<CategoryController>().subCategoryIndex].id,
+                : Get.find<CategoryController>().subCategoryList[Get.find<CategoryController>().subCategoryIndex].id.toString(),
             Get.find<CategoryController>().offset+1, Get.find<CategoryController>().type, false,
           );
         }
@@ -113,7 +113,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
               onSubmitted: (String query) => catController.searchData(
                 query, catController.subCategoryIndex == 0 ? widget.categoryID
-                  : catController.subCategoryList[catController.subCategoryIndex].id,
+                  : catController.subCategoryList[catController.subCategoryIndex].id.toString(),
                 catController.type,
               ),
             ) : Text(widget.categoryName, style: robotoRegular.copyWith(
@@ -249,19 +249,19 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
                       if(catController.isSearching) {
                         catController.searchData(
                           catController.searchText, catController.subCategoryIndex == 0 ? widget.categoryID
-                            : catController.subCategoryList[catController.subCategoryIndex].id, catController.type,
+                            : catController.subCategoryList[catController.subCategoryIndex].id.toString(), catController.type,
                         );
                       }else {
                         if(_tabController.index == 1) {
                           catController.getCategoryStoreList(
                             catController.subCategoryIndex == 0 ? widget.categoryID
-                                : catController.subCategoryList[catController.subCategoryIndex].id,
+                                : catController.subCategoryList[catController.subCategoryIndex].id.toString(),
                             1, catController.type, false,
                           );
                         }else {
                           catController.getCategoryItemList(
                             catController.subCategoryIndex == 0 ? widget.categoryID
-                                : catController.subCategoryList[catController.subCategoryIndex].id,
+                                : catController.subCategoryList[catController.subCategoryIndex].id.toString(),
                             1, catController.type, false,
                           );
                         }
