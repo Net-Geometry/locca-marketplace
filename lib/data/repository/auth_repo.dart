@@ -34,7 +34,7 @@ class AuthRepo {
 
   Future<Response> updateToken() async {
     String _deviceToken;
-    if (GetPlatform.isIOS) {
+    if (GetPlatform.isIOS && !GetPlatform.isWeb) {
       FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
       NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
         alert: true, announcement: false, badge: true, carPlay: false,
