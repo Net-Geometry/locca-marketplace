@@ -15,6 +15,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
@@ -30,6 +31,13 @@ class ParcelLocationScreen extends StatefulWidget {
 }
 
 class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
+  TextEditingController _streetNumberController = TextEditingController();
+  TextEditingController _houseController = TextEditingController();
+  TextEditingController _floorController = TextEditingController();
+  final FocusNode _streetNode = FocusNode();
+  final FocusNode _houseNode = FocusNode();
+  final FocusNode _floorNode = FocusNode();
+
 
   @override
   void initState() {
@@ -44,6 +52,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
       Get.find<UserController>().getUserInfo();
     }
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _streetNumberController.dispose();
+    _houseController.dispose();
+    _floorController.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -81,11 +98,51 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                   fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {
                   if(parcelController.isPickedUp) {
                     parcelController.setPickupAddress(address, true);
+                    _streetNumberController.text = '';
+                    _houseController.text = '';
+                    _floorController.text = '';
                   }else {
                     parcelController.setDestinationAddress(address);
                   }
                 },
                 )),
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+              Row(
+                children: [
+                  Text('sender_address'.tr, style: robotoMedium),
+                  SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                  Text('(${'optional'.tr})', style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
+                ],
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+              MyTextField(
+                hintText: 'street_number'.tr,
+                inputType: TextInputType.streetAddress,
+                focusNode: _streetNode,
+                nextFocus: _houseNode,
+                controller: _streetNumberController,
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+              MyTextField(
+                hintText: 'house'.tr,
+                inputType: TextInputType.text,
+                focusNode: _houseNode,
+                nextFocus: _floorNode,
+                controller: _houseController,
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+              MyTextField(
+                hintText: 'floor'.tr,
+                inputType: TextInputType.text,
+                focusNode: _floorNode,
+                inputAction: TextInputAction.done,
+                controller: _floorController,
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -104,7 +161,27 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
                         fromAddress: false,
                         onTap: () {
                           if(parcelController.isPickedUp) {
-                            parcelController.setPickupAddress(locationController.addressList[index], true);
+                            _streetNumberController.text = locationController.addressList[index].streetNumber;
+                            _houseController.text = locationController.addressList[index].house;
+                            _floorController.text = locationController.addressList[index].floor;
+
+                            AddressModel _pickup = AddressModel(
+                              address: locationController.addressList[index].address,
+                              additionalAddress: locationController.addressList[index].additionalAddress,
+                              addressType: locationController.addressList[index].addressType,
+                              contactPersonName: locationController.addressList[index].contactPersonName,
+                              contactPersonNumber: locationController.addressList[index].contactPersonNumber,
+                              latitude: locationController.addressList[index].latitude,
+                              longitude: locationController.addressList[index].longitude,
+                              method: locationController.addressList[index].method,
+                              zoneId: locationController.addressList[index].zoneId,
+                              id: locationController.addressList[index].id,
+                              streetNumber: _streetNumberController.text.trim(),
+                              house: _houseController.text.trim(),
+                              floor: _floorController.text.trim(),
+                            );
+
+                            parcelController.setPickupAddress(_pickup, true);
                           }else {
                             parcelController.setDestinationAddress(locationController.addressList[index]);
                           }
@@ -143,6 +220,24 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
         }else if(parcelController.destinationAddress == null) {
           showCustomSnackBar('select_destination_address'.tr);
         }else {
+          AddressModel _pickup = AddressModel(
+            address: parcelController.pickupAddress.address,
+            additionalAddress: parcelController.pickupAddress.additionalAddress,
+            addressType: parcelController.pickupAddress.addressType,
+            contactPersonName: parcelController.pickupAddress.contactPersonName,
+            contactPersonNumber: parcelController.pickupAddress.contactPersonNumber,
+            latitude: parcelController.pickupAddress.latitude,
+            longitude: parcelController.pickupAddress.longitude,
+            method: parcelController.pickupAddress.method,
+            zoneId: parcelController.pickupAddress.zoneId,
+            id: parcelController.pickupAddress.id,
+            streetNumber: _streetNumberController.text.trim(),
+            house: _houseController.text.trim(),
+            floor: _floorController.text.trim(),
+          );
+
+          parcelController.setPickupAddress(_pickup, true);
+
           if(ResponsiveHelper.isDesktop(context)) {
             Get.dialog(Dialog(
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
@@ -151,7 +246,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> {
               child: ReceiverDetailsBottomSheet(category: widget.category),
             ));
           }else {
-            Get.bottomSheet(ReceiverDetailsBottomSheet(category: widget.category));
+            Get.bottomSheet(ReceiverDetailsBottomSheet(category: widget.category),isScrollControlled: true);
           }
         }
       },

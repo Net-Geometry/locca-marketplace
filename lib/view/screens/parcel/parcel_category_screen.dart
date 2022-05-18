@@ -50,7 +50,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                 controller: ScrollController(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.20),
+                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
                 itemCount: parcelController.parcelCategoryList.length,

@@ -262,7 +262,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 Text(
-                  'street_number'.tr,
+                  "${'street_number'.tr} (${'optional'.tr})",
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -276,12 +276,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 Text(
-                  'apartment'.tr,
+                  "${'house'.tr} (${'optional'.tr})",
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                 MyTextField(
-                  hintText: 'apartment'.tr,
+                  hintText: 'house'.tr,
                   inputType: TextInputType.text,
                   focusNode: _houseNode,
                   nextFocus: _floorNode,
@@ -290,7 +290,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                 Text(
-                  'floor'.tr,
+                  "${'floor'.tr} (${'optional'.tr})",
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

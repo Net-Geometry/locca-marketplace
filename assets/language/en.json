@@ -473,5 +473,10 @@
   "explore_more": "Explore More",
   "pick_from_map": "Pick From Map",
   "register": "Register",
-  "register_as_delivery_man_and_earn_money": "Register as delivery man and earn money"
+  "register_as_delivery_man_and_earn_money": "Register as delivery man and earn money",
+  "street_number": "Street Number",
+  "house": "House",
+  "floor": "Floor",
+  "sender_address": "Sender Address",
+  "optional": "Optional"
 }

@@ -473,5 +473,10 @@
   "explore_more": "استكشاف المزيد",
   "pick_from_map": "اختر من الخريطة",
   "register": "يسجل",
-  "register_as_delivery_man_and_earn_money": "سجل كرجل توصيل واكسب المال"
+  "register_as_delivery_man_and_earn_money": "سجل كرجل توصيل واكسب المال",
+  "street_number": "رقم الشارع",
+  "house": "منزل",
+  "floor": "أرضية",
+  "sender_address": "عنوان المرسل",
+  "optional": "اختياري"
 }

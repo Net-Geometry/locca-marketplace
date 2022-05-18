@@ -46,23 +46,49 @@ class TrackDetailsView extends StatelessWidget {
 
         Row(children: [
 
-          Expanded(child: Text(
+          Expanded(flex: 3, child: Text(
             _takeAway ? track.deliveryAddress.address : track.deliveryMan.location,
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-            maxLines: 2, overflow: TextOverflow.ellipsis,
+            maxLines: 5, overflow: TextOverflow.ellipsis,
           )),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-          SizedBox(width: 100, child: CustomDivider(color: Theme.of(context).primaryColor, height: 2)),
+          SizedBox(width: 80, child: CustomDivider(color: Theme.of(context).primaryColor, height: 2)),
 
           Container(height: 10, width: 10, decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor)),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-          Expanded(child: Text(
-            _takeAway ? track.store.address : track.deliveryAddress.address,
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-            maxLines: 2, overflow: TextOverflow.ellipsis,
-          )),
+          // Expanded(flex: 5, child: Text(
+          //   _takeAway ? track.store.address : track.deliveryAddress.address,
+          //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+          //   maxLines: 2, overflow: TextOverflow.ellipsis,
+          // )),
+          Expanded(
+            flex: 5,
+            child: _takeAway ? Text(track.store.address, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+              maxLines: 2, overflow: TextOverflow.ellipsis,
+            ) : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(
+                track.deliveryAddress.address ,
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 4, overflow: TextOverflow.ellipsis,
+              ),
+              SizedBox(height: 5),
+
+              if(track.deliveryAddress.streetNumber != null || track.deliveryAddress.house != null || track.deliveryAddress.floor != null)
+                Wrap(children: [
+                  Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber + ', ',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                  ),
+                  Text('house'.tr +': ' + track.deliveryAddress.house + ', ',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                  ) ,
+                  Text('floor'.tr+': ' + track.deliveryAddress.floor ,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                  ) ,
+                ]),
+            ]),
+          ),
+
 
         ]),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

@@ -61,7 +61,6 @@ class AddressModel {
     data['street_number'] = this.streetNumber;
     data['house'] = this.house;
     data['floor'] = this.floor;
-
     return data;
   }
 }
