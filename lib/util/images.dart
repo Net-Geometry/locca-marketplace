@@ -70,4 +70,5 @@ class Images {
   static const String instagram = 'assets/image/instagram.png';
   static const String pinterest = 'assets/image/pinterest.png';
   static const String orders = 'assets/image/orders.png';
+  static const String sender = 'assets/image/sender.png';
 }

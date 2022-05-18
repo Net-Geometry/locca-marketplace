@@ -478,5 +478,12 @@
   "house": "House",
   "floor": "Floor",
   "sender_address": "Sender Address",
-  "optional": "Optional"
+  "optional": "Optional",
+  "set_from_saved_address": "Set from Saved Address",
+  "sender_information": "Sender Information",
+  "pickup_information": "Pickup Information",
+  "sender_name": "Sender Name",
+  "sender_phone_number": "Sender Phone Number",
+  "receiver_information": "Receiver Information",
+  "destination_information": "Destination Information"
 }

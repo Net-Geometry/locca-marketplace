@@ -478,5 +478,12 @@
   "house": "منزل",
   "floor": "أرضية",
   "sender_address": "عنوان المرسل",
-  "optional": "اختياري"
+  "optional": "اختياري",
+  "set_from_saved_address": "تعيين من العنوان المحفوظ",
+  "sender_information": "معلومات المرسل",
+  "pickup_information": "معلومات الالتقاط",
+  "sender_name": "اسم المرسل",
+  "sender_phone_number": "رقم هاتف المرسل",
+  "receiver_information": "معلومات استقبال",
+  "destination_information": "معلومات الوجهة"
 }
