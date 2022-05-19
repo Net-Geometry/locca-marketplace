@@ -26,12 +26,19 @@ class DetailsWidget extends StatelessWidget {
         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
       ),
 
-      if(address.streetNumber != null || address.house != null || address.floor != null)
-        Text(
-          'street_number'.tr+ ': ' + address.streetNumber + ', ' + 'house'.tr +': ' + address.house + ', ' +
-              'floor'.tr+': ' + address.floor,
-          maxLines: 2, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-        ),
+      Wrap(children: [
+        address.streetNumber != null ? Text('street_number'.tr+ ': ' + address.streetNumber + ', ',
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+
+        address.streetNumber != null ? Text('house'.tr +': ' + address.house + ', ',
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+
+        address.streetNumber != null ? Text('floor'.tr+': ' + address.floor,
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+      ]),
 
       Text(
         address.contactPersonNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,

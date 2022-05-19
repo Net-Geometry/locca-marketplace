@@ -58,11 +58,6 @@ class TrackDetailsView extends StatelessWidget {
           Container(height: 10, width: 10, decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor)),
           SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-          // Expanded(flex: 5, child: Text(
-          //   _takeAway ? track.store.address : track.deliveryAddress.address,
-          //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-          //   maxLines: 2, overflow: TextOverflow.ellipsis,
-          // )),
           Expanded(
             flex: 5,
             child: _takeAway ? Text(track.store.address, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
@@ -74,18 +69,20 @@ class TrackDetailsView extends StatelessWidget {
               ),
               SizedBox(height: 5),
 
-              if(track.deliveryAddress.streetNumber != null || track.deliveryAddress.house != null || track.deliveryAddress.floor != null)
-                Wrap(children: [
-                  Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber ?? '' + ', ',
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                  ),
-                  Text('house'.tr +': ' + track.deliveryAddress.house ?? '' + ', ',
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                  ) ,
-                  Text('floor'.tr+': ' + track.deliveryAddress.floor ?? '',
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                  ) ,
-                ]),
+              Wrap(children: [
+                track.deliveryAddress.streetNumber != null ? Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber  + ', ',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                ) : SizedBox(),
+
+                track.deliveryAddress.house != null ? Text('house'.tr +': ' + track.deliveryAddress.house  + ', ',
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                ) : SizedBox(),
+
+                track.deliveryAddress.floor != null ? Text('floor'.tr+': ' + track.deliveryAddress.floor ,
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
+                ) : SizedBox(),
+
+              ]),
             ]),
           ),
 
