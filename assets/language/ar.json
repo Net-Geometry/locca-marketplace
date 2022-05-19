@@ -485,5 +485,6 @@
   "sender_name": "اسم المرسل",
   "sender_phone_number": "رقم هاتف المرسل",
   "receiver_information": "معلومات استقبال",
-  "destination_information": "معلومات الوجهة"
+  "destination_information": "معلومات الوجهة",
+  "continue": "يكمل"
 }

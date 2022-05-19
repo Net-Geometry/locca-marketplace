@@ -40,10 +40,9 @@ class AddressModel {
     zoneId = json['zone_id'];
     method = json['_method'];
     contactPersonName = json['contact_person_name'];
-    ///TODO: need to change
-    streetNumber = /*json['street_number']*/ "32";
-    house = /*json['apartment']*/ "7A";
-    floor = /*json['floor']*/ "2nd";
+    streetNumber = json['road'];
+    house = json['house'];
+    floor = json['floor'] ;
   }
 
   Map<String, dynamic> toJson() {
@@ -58,7 +57,7 @@ class AddressModel {
     data['zone_id'] = this.zoneId;
     data['_method'] = this.method;
     data['contact_person_name'] = this.contactPersonName;
-    data['street_number'] = this.streetNumber;
+    data['road'] = this.streetNumber;
     data['house'] = this.house;
     data['floor'] = this.floor;
     return data;
