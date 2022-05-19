@@ -53,24 +53,22 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
 
     Get.find<ParcelController>().setPickupAddress(Get.find<LocationController>().getUserAddress(), false);
-    Get.find<ParcelController>().setIsPickedUp(false, false);
+    Get.find<ParcelController>().setIsPickedUp(true, false);
     Get.find<ParcelController>().setIsSender(true, false);
     if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
-    if (Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
-      _senderNameController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.fName + ' ' + Get.find<UserController>().userInfoModel.lName : '';
-      _senderPhoneController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.phone : '';
+    if (Get.find<AuthController>().isLoggedIn()){
+      if(Get.find<UserController>().userInfoModel == null){
+        Get.find<UserController>().getUserInfo();
+        _senderNameController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.fName + ' ' + Get.find<UserController>().userInfoModel.lName : '';
+        _senderPhoneController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.phone : '';
+      }else{
+        _senderNameController.text = Get.find<UserController>().userInfoModel.fName + ' ' + Get.find<UserController>().userInfoModel.lName ?? '';
+        _senderPhoneController.text = Get.find<UserController>().userInfoModel.phone ?? '';
+      }
     }
-    /*if (Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel != null) {
-      _senderNameController.text = Get.find<UserController>().userInfoModel.fName + ' ' + Get.find<UserController>().userInfoModel.lName;
-      _senderPhoneController.text = Get.find<UserController>().userInfoModel.phone;
-    }*/
-    else{
-      _senderNameController.text = Get.find<UserController>().userInfoModel.fName + ' ' + Get.find<UserController>().userInfoModel.lName ?? '';
-      _senderPhoneController.text = Get.find<UserController>().userInfoModel.phone ?? '';
-    }
+
     _tabController.addListener((){
       print('my index is'+ _tabController.index.toString());
       Get.find<ParcelController>().setIsPickedUp(_tabController.index == 0, false);
@@ -334,8 +332,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                  address: parcelController.pickupAddress.address,
                  additionalAddress: parcelController.pickupAddress.additionalAddress,
                  addressType: parcelController.pickupAddress.addressType,
-                 contactPersonName: parcelController.pickupAddress.contactPersonName ,
-                 contactPersonNumber: parcelController.pickupAddress.contactPersonNumber ,
+                 contactPersonName: _senderNameController.text.trim(),
+                 contactPersonNumber: _senderPhoneController.text.trim(),
                  latitude: parcelController.pickupAddress.latitude,
                  longitude: parcelController.pickupAddress.longitude,
                  method: parcelController.pickupAddress.method,
@@ -346,6 +344,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                  floor: _senderFloorController.text.trim(),
                );
                parcelController.setPickupAddress(_pickup, true);
+
+               print('pickup : ${_pickup.toJson()}');
 
                _tabController.animateTo(1);
              }
@@ -366,8 +366,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   address: parcelController.destinationAddress.address,
                   additionalAddress: parcelController.destinationAddress.additionalAddress,
                   addressType: parcelController.destinationAddress.addressType,
-                  contactPersonName: parcelController.destinationAddress.contactPersonName,
-                  contactPersonNumber: parcelController.destinationAddress.contactPersonNumber,
+                  contactPersonName: _receiverNameController.text.trim(),
+                  contactPersonNumber: _receiverPhoneController.text.trim(),
                   latitude: parcelController.destinationAddress.latitude,
                   longitude: parcelController.destinationAddress.longitude,
                   method: parcelController.destinationAddress.method,

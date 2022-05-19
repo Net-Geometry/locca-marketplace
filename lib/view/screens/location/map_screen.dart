@@ -90,6 +90,7 @@ class _MapScreenState extends State<MapScreen> {
                             )),
 
                             Text(widget.address.address, style: robotoMedium),
+                            Text('street_number'.tr+ ': ' + widget.address.streetNumber),
 
                             if(widget.address.streetNumber != null || widget.address.house != null || widget.address.floor != null )
                               Text('street_number'.tr+ ': ' + widget.address.streetNumber+', ' + 'house'.tr +': ' +

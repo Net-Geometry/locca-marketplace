@@ -486,5 +486,6 @@
   "sender_phone_number": "Sender Phone Number",
   "receiver_information": "Receiver Information",
   "destination_information": "Destination Information",
-  "continue": "Continue"
+  "continue": "Continue",
+  "not_provided": "Not Provided"
 }

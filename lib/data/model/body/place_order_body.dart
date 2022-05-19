@@ -134,10 +134,9 @@ class PlaceOrderBody {
     _addressType = json['address_type'];
     _parcelCategoryId = json['parcel_category_id'];
     _chargePayer = json['charge_payer'];
-    ///TODO: need to change..
-    _streetNumber = /*json['street_number']*/ '32';
-    _house = /*json['apartment']*/ '7A';
-    _floor = /*json['floor']*/ '2nd';
+    _streetNumber = json['road'];
+    _house = json['apartment'];
+    _floor = json['floor'];
   }
 
   Map<String, String> toJson() {
@@ -181,7 +180,7 @@ class PlaceOrderBody {
     if (this._chargePayer != null) {
       data['charge_payer'] = this._chargePayer;
     }
-    data['street_number'] = this._streetNumber;
+    data['road'] = this._streetNumber;
     data['house'] = this._house;
     data['floor'] = this._floor;
     return data;

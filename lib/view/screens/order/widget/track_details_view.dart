@@ -76,13 +76,13 @@ class TrackDetailsView extends StatelessWidget {
 
               if(track.deliveryAddress.streetNumber != null || track.deliveryAddress.house != null || track.deliveryAddress.floor != null)
                 Wrap(children: [
-                  Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber + ', ',
+                  Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber ?? '' + ', ',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
                   ),
-                  Text('house'.tr +': ' + track.deliveryAddress.house + ', ',
+                  Text('house'.tr +': ' + track.deliveryAddress.house ?? '' + ', ',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
                   ) ,
-                  Text('floor'.tr+': ' + track.deliveryAddress.floor ,
+                  Text('floor'.tr+': ' + track.deliveryAddress.floor ?? '',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
                   ) ,
                 ]),

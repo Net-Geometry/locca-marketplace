@@ -51,9 +51,9 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final TextEditingController _couponController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
-  TextEditingController _streetNumberController = TextEditingController();
-  TextEditingController _houseController = TextEditingController();
-  TextEditingController _floorController = TextEditingController();
+  final TextEditingController _streetNumberController = TextEditingController();
+  final TextEditingController _houseController = TextEditingController();
+  final TextEditingController _floorController = TextEditingController();
   final FocusNode _streetNode = FocusNode();
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
@@ -233,6 +233,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             items: _addressList,
                             itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
                             onChanged: (int index) {
+                              print('address :  ${locationController.addressList[index].toJson()}');
                               if(storeController.store.selfDeliverySystem == 0) {
                                 orderController.getDistanceInKM(
                                   LatLng(
@@ -243,6 +244,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 );
                               }
                               orderController.setAddressIndex(index);
+                              _streetNumberController.text = index == -1 ? locationController.getUserAddress().streetNumber : locationController.addressList[index].streetNumber ;
+                              _houseController.text = index == -1 ? locationController.getUserAddress().house : locationController.addressList[index].house;
+                              _floorController.text = index == -1 ? locationController.getUserAddress().floor : locationController.addressList[index].floor;
                             },
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
@@ -654,6 +658,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
                 '${Get.find<UserController>().userInfoModel.lName}',
             contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
+            streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
             discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null, chargePayer: null,
           ), _callback);
         }

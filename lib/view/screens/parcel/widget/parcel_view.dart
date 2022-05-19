@@ -79,7 +79,7 @@ class _ParcelViewState extends State<ParcelView> {
               SearchLocationWidget(
                 mapController: null,
                 pickedAddress: parcelController.isSender ? parcelController.pickupAddress.address : parcelController.destinationAddress != null ? parcelController.destinationAddress.address : '',
-                isEnabled: parcelController.isSender ? parcelController.isPickedUp : !parcelController.isPickedUp,
+                isEnabled: widget.isSender ? parcelController.isPickedUp : !parcelController.isPickedUp,
                 isPickedUp: parcelController.isSender,
                 hint: parcelController.isSender ? 'pick_up'.tr : 'destination'.tr,
               ),
@@ -98,6 +98,10 @@ class _ParcelViewState extends State<ParcelView> {
                         widget.floorController.text = '';
                       }else {
                         parcelController.setDestinationAddress(address);
+                        widget.streetController.text = '';
+                        widget.houseController.text = '';
+                        widget.floorController.text = '';
+                        print(parcelController.destinationAddress.toJson());
                       }
                     },
                     )),
@@ -133,7 +137,36 @@ class _ParcelViewState extends State<ParcelView> {
                                                 address: locationController.addressList[index],
                                                 fromAddress: false,
                                                 onTap: () {
-                                                  if(parcelController.isSender) {
+                                                  print(locationController.addressList[index].toJson());
+
+                                                  widget.streetController.text = locationController.addressList[index].streetNumber;
+                                                  widget.houseController.text = locationController.addressList[index].house;
+                                                  widget.floorController.text = locationController.addressList[index].floor;
+
+                                                  AddressModel _address = AddressModel(
+                                                    address: locationController.addressList[index].address,
+                                                    additionalAddress: locationController.addressList[index].additionalAddress,
+                                                    addressType: locationController.addressList[index].addressType,
+                                                    contactPersonName: locationController.addressList[index].contactPersonName,
+                                                    contactPersonNumber: locationController.addressList[index].contactPersonNumber,
+                                                    latitude: locationController.addressList[index].latitude,
+                                                    longitude: locationController.addressList[index].longitude,
+                                                    method: locationController.addressList[index].method,
+                                                    zoneId: locationController.addressList[index].zoneId,
+                                                    id: locationController.addressList[index].id,
+                                                    /*streetNumber: widget.streetController.text.trim() ?? '',
+                                                    house: widget.houseController.text.trim() ?? '',
+                                                    floor: widget.floorController.text.trim() ?? '',*/
+                                                  );
+                                                  if(parcelController.isSender){
+                                                    parcelController.setPickupAddress(_address, true);
+                                                    Get.back();
+                                                  }else{
+                                                    parcelController.setDestinationAddress(_address);
+                                                    Get.back();
+                                                  }
+
+                                                   /* if(parcelController.isSender) {
                                                     widget.streetController.text = locationController.addressList[index].streetNumber;
                                                     widget.houseController.text = locationController.addressList[index].house;
                                                     widget.floorController.text = locationController.addressList[index].floor;
@@ -180,7 +213,7 @@ class _ParcelViewState extends State<ParcelView> {
 
                                                     parcelController.setDestinationAddress(_destination);
                                                     Get.back();
-                                                  }
+                                                  }*/
                                                 },
                                               )));
                                             }else {

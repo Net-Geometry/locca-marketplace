@@ -486,5 +486,6 @@
   "sender_phone_number": "رقم هاتف المرسل",
   "receiver_information": "معلومات استقبال",
   "destination_information": "معلومات الوجهة",
-  "continue": "يكمل"
+  "continue": "يكمل",
+  "not_provided": "غير مزود"
 }

@@ -33,7 +33,6 @@ class DetailsWidget extends StatelessWidget {
           maxLines: 2, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
         ),
 
-
       Text(
         address.contactPersonNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
