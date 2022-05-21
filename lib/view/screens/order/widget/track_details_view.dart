@@ -10,11 +10,13 @@ import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/order/widget/address_details.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class TrackDetailsView extends StatelessWidget {
+  final String status;
   final OrderModel track;
-  TrackDetailsView({@required this.track});
+  TrackDetailsView({@required this.track, @required this.status});
 
   @override
   Widget build(BuildContext context) {
@@ -62,28 +64,8 @@ class TrackDetailsView extends StatelessWidget {
             flex: 5,
             child: _takeAway ? Text(track.store.address, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               maxLines: 2, overflow: TextOverflow.ellipsis,
-            ) : Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(
-                track.deliveryAddress.address ,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 4, overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(height: 5),
-
-              Wrap(children: [
-                track.deliveryAddress.streetNumber != null ? Text('street_number'.tr+ ': ' + track.deliveryAddress.streetNumber  + ', ',
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                ) : SizedBox(),
-
-                track.deliveryAddress.house != null ? Text('house'.tr +': ' + track.deliveryAddress.house  + ', ',
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                ) : SizedBox(),
-
-                track.deliveryAddress.floor != null ? Text('floor'.tr+': ' + track.deliveryAddress.floor ,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
-                ) : SizedBox(),
-
-              ]),
-            ]),
+            ) : (track.orderType == 'parcel' && status == 'picked_up') ? AddressDetails(addressDetails: track.receiverDetails)
+                : AddressDetails(addressDetails: track.deliveryAddress),
           ),
 
 

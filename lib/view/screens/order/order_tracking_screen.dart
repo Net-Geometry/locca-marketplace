@@ -110,7 +110,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
           Positioned(
             bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
-            child: TrackDetailsView(track: _track),
+            child: TrackDetailsView(status: _track.orderStatus, track: _track),
           ),
 
         ]))) : Center(child: CircularProgressIndicator());
