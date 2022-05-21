@@ -11,6 +11,7 @@ import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/screens/order/widget/address_details.dart';
 
 class MapScreen extends StatefulWidget {
   final AddressModel address;
@@ -80,7 +81,7 @@ class _MapScreenState extends State<MapScreen> {
                               ? Icons.work_outline : Icons.location_on,
                           size: 30, color: Theme.of(context).primaryColor,
                         ),
-                        SizedBox(width: 10),
+                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -88,20 +89,14 @@ class _MapScreenState extends State<MapScreen> {
                             Text(widget.address.addressType.tr, style: robotoRegular.copyWith(
                               fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
                             )),
+                            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                            Text(widget.address.address, style: robotoMedium),
-                            Text('street_number'.tr+ ': ' + widget.address.streetNumber),
-
-                            if(widget.address.streetNumber != null || widget.address.house != null || widget.address.floor != null )
-                              Text('street_number'.tr+ ': ' + widget.address.streetNumber+', ' + 'house'.tr +': ' +
-                                  widget.address.house +', ' + 'floor'.tr+': ' +widget.address.floor,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                              ),
-
+                            AddressDetails(addressDetails: widget.address),
 
                           ]),
                         ),
                       ]),
+                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                       Text('- ${widget.address.contactPersonName}', style: robotoMedium.copyWith(
                         color: Theme.of(context).primaryColor,
