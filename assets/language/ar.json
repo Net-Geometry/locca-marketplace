@@ -473,5 +473,19 @@
   "explore_more": "استكشاف المزيد",
   "pick_from_map": "اختر من الخريطة",
   "register": "يسجل",
-  "register_as_delivery_man_and_earn_money": "سجل كرجل توصيل واكسب المال"
+  "register_as_delivery_man_and_earn_money": "سجل كرجل توصيل واكسب المال",
+  "street_number": "رقم الشارع",
+  "house": "منزل",
+  "floor": "أرضية",
+  "sender_address": "عنوان المرسل",
+  "optional": "اختياري",
+  "set_from_saved_address": "تعيين من العنوان المحفوظ",
+  "sender_information": "معلومات المرسل",
+  "pickup_information": "معلومات الالتقاط",
+  "sender_name": "اسم المرسل",
+  "sender_phone_number": "رقم هاتف المرسل",
+  "receiver_information": "معلومات استقبال",
+  "destination_information": "معلومات الوجهة",
+  "continue": "يكمل",
+  "not_provided": "غير مزود"
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -24,6 +25,20 @@ class DetailsWidget extends StatelessWidget {
         address.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
       ),
+
+      Wrap(children: [
+        address.streetNumber != null ? Text('street_number'.tr+ ': ' + address.streetNumber + ', ',
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+
+        address.streetNumber != null ? Text('house'.tr +': ' + address.house + ', ',
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+
+        address.streetNumber != null ? Text('floor'.tr+': ' + address.floor,
+          maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+        ) : SizedBox(),
+      ]),
 
       Text(
         address.contactPersonNumber ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,

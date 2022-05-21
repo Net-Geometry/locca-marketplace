@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -19,6 +20,15 @@ class ParcelCategoryScreen extends StatefulWidget {
 }
 
 class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    if(Get.find<UserController>().userInfoModel == null) {
+      Get.find<UserController>().getUserInfo();
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -50,7 +60,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                 controller: ScrollController(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.20),
+                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
                 itemCount: parcelController.parcelCategoryList.length,
@@ -119,7 +129,7 @@ class ParcelShimmer extends StatelessWidget {
     return GridView.builder(
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-        childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.15 : 0.20)),
+        childAspectRatio: (1/(ResponsiveHelper.isMobile(context) ? 0.20 : 0.20)),
         crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
       ),
       itemCount: 10,

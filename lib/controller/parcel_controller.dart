@@ -18,7 +18,8 @@ class ParcelController extends GetxController implements GetxService {
   List<ParcelCategoryModel> _parcelCategoryList;
   AddressModel _pickupAddress;
   AddressModel _destinationAddress;
-  bool _isPickedUp = false;
+  bool _isPickedUp = true;
+  bool _isSender = true;
   bool _isLoading = false;
   double _distance = -1;
   List<String> _payerTypes = ['sender', 'receiver'];
@@ -29,6 +30,7 @@ class ParcelController extends GetxController implements GetxService {
   AddressModel get pickupAddress => _pickupAddress;
   AddressModel get destinationAddress => _destinationAddress;
   bool get isPickedUp => _isPickedUp;
+  bool get isSender => _isSender;
   bool get isLoading => _isLoading;
   double get distance => _distance;
   int get payerIndex => _payerIndex;
@@ -86,6 +88,13 @@ class ParcelController extends GetxController implements GetxService {
 
   void setIsPickedUp(bool isPickedUp, bool notify) {
     _isPickedUp = isPickedUp;
+    if(notify) {
+      update();
+    }
+  }
+
+  void setIsSender(bool sender, bool notify) {
+    _isSender = sender;
     if(notify) {
       update();
     }

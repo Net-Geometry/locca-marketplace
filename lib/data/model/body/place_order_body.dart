@@ -26,6 +26,9 @@ class PlaceOrderBody {
   String _addressType;
   String _parcelCategoryId;
   String _chargePayer;
+  String _streetNumber;
+  String _house;
+  String _floor;
 
   PlaceOrderBody(
       {@required List<Cart> cart,
@@ -49,6 +52,10 @@ class PlaceOrderBody {
         @required String addressType,
         @required String parcelCategoryId,
         @required String chargePayer,
+        @required String streetNumber,
+        @required String house,
+        @required String floor,
+
       }) {
     this._cart = cart;
     this._couponDiscountAmount = couponDiscountAmount;
@@ -71,6 +78,9 @@ class PlaceOrderBody {
     this._addressType = addressType;
     this._parcelCategoryId = parcelCategoryId;
     this._chargePayer = chargePayer;
+    this._streetNumber = streetNumber;
+    this._house = house;
+    this._floor = floor;
   }
 
   List<Cart> get cart => _cart;
@@ -93,6 +103,9 @@ class PlaceOrderBody {
   String get contactPersonNumber => _contactPersonNumber;
   String get parcelCategoryId => _parcelCategoryId;
   String get chargePayer => _chargePayer;
+  String get streetNumber => _streetNumber;
+  String get house => _house;
+  String get floor => _floor;
 
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -121,6 +134,9 @@ class PlaceOrderBody {
     _addressType = json['address_type'];
     _parcelCategoryId = json['parcel_category_id'];
     _chargePayer = json['charge_payer'];
+    _streetNumber = json['road'];
+    _house = json['apartment'];
+    _floor = json['floor'];
   }
 
   Map<String, String> toJson() {
@@ -164,6 +180,9 @@ class PlaceOrderBody {
     if (this._chargePayer != null) {
       data['charge_payer'] = this._chargePayer;
     }
+    data['road'] = this._streetNumber;
+    data['house'] = this._house;
+    data['floor'] = this._floor;
     return data;
   }
 }

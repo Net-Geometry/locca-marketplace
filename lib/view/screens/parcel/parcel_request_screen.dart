@@ -231,7 +231,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
             longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
             contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
-            contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '', discountAmount: 0, taxAmount: 0,
+            contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '',
+            streetNumber: widget.pickedUpAddress.streetNumber ?? '', house: widget.pickedUpAddress.house ?? '',
+            floor: widget.pickedUpAddress.floor ?? '',
+            discountAmount: 0, taxAmount: 0,
             parcelCategoryId: widget.parcelCategory.id.toString(), chargePayer: parcelController.payerTypes[parcelController.payerIndex],
           ), orderCallback);
         }

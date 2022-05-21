@@ -27,6 +27,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/image_picker_widget.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
@@ -50,6 +51,13 @@ class CheckoutScreen extends StatefulWidget {
 class _CheckoutScreenState extends State<CheckoutScreen> {
   final TextEditingController _couponController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
+  final TextEditingController _streetNumberController = TextEditingController();
+  final TextEditingController _houseController = TextEditingController();
+  final TextEditingController _floorController = TextEditingController();
+  final FocusNode _streetNode = FocusNode();
+  final FocusNode _houseNode = FocusNode();
+  final FocusNode _floorNode = FocusNode();
+
   double _taxPercent = 0;
   bool _isCashOnDeliveryActive;
   bool _isDigitalPaymentActive;
@@ -74,6 +82,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
     }
   }
+
+  @override
+  void dispose() {
+    super.dispose();
+    _streetNumberController.dispose();
+    _houseController.dispose();
+    _floorController.dispose();
+  }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -215,6 +233,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             items: _addressList,
                             itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
                             onChanged: (int index) {
+                              print('address :  ${locationController.addressList[index].toJson()}');
                               if(storeController.store.selfDeliverySystem == 0) {
                                 orderController.getDistanceInKM(
                                   LatLng(
@@ -225,7 +244,57 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 );
                               }
                               orderController.setAddressIndex(index);
+                              _streetNumberController.text = index == -1 ? locationController.getUserAddress().streetNumber : locationController.addressList[index].streetNumber ;
+                              _houseController.text = index == -1 ? locationController.getUserAddress().house : locationController.addressList[index].house;
+                              _floorController.text = index == -1 ? locationController.getUserAddress().floor : locationController.addressList[index].floor;
                             },
+                          ),
+                          SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                          Text(
+                            'street_number'.tr,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          ),
+                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                          MyTextField(
+                            hintText: 'street_number'.tr,
+                            inputType: TextInputType.streetAddress,
+                            focusNode: _streetNode,
+                            nextFocus: _houseNode,
+                            controller: _streetNumberController,
+                          ),
+                          SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                          Text(
+                            'house'.tr + ' / ' + 'floor'.tr + ' ' + 'number'.tr,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          ),
+                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                          Row(
+                            children: [
+                              Expanded(
+                                child: MyTextField(
+                                  hintText: 'house'.tr,
+                                  inputType: TextInputType.text,
+                                  focusNode: _houseNode,
+                                  nextFocus: _floorNode,
+                                  controller: _houseController,
+                                ),
+                              ),
+                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+                              Expanded(
+                                child: MyTextField(
+                                  hintText: 'floor'.tr,
+                                  inputType: TextInputType.text,
+                                  focusNode: _floorNode,
+                                  inputAction: TextInputAction.done,
+                                  controller: _floorController,
+                                ),
+                              ),
+                            ],
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                         ]) : SizedBox(),
@@ -589,6 +658,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
                 '${Get.find<UserController>().userInfoModel.lName}',
             contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
+            streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
             discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null, chargePayer: null,
           ), _callback);
         }
