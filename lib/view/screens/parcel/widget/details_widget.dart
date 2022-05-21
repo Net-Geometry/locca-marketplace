@@ -27,15 +27,15 @@ class DetailsWidget extends StatelessWidget {
       ),
 
       Wrap(children: [
-        address.streetNumber != null ? Text('street_number'.tr+ ': ' + address.streetNumber + ', ',
+        (address.streetNumber != null && address.streetNumber.isNotEmpty) ? Text('street_number'.tr+ ': ' + address.streetNumber + ', ',
           maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
         ) : SizedBox(),
 
-        address.streetNumber != null ? Text('house'.tr +': ' + address.house + ', ',
+        (address.house != null && address.house.isNotEmpty) ? Text('house'.tr +': ' + address.house + ', ',
           maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
         ) : SizedBox(),
 
-        address.streetNumber != null ? Text('floor'.tr+': ' + address.floor,
+        (address.floor != null && address.floor.isNotEmpty) ? Text('floor'.tr+': ' + address.floor,
           maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
         ) : SizedBox(),
       ]),

@@ -17,15 +17,15 @@ class AddressDetails extends StatelessWidget {
       SizedBox(height: 5),
 
       Wrap(children: [
-        addressDetails.streetNumber != null ? Text('street_number'.tr+ ': ' + addressDetails.streetNumber  + ', ',
+        (addressDetails.streetNumber != null && addressDetails.streetNumber.isNotEmpty) ? Text('street_number'.tr+ ': ' + addressDetails.streetNumber  + ', ',
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
         ) : SizedBox(),
 
-        addressDetails.house != null ? Text('house'.tr +': ' + addressDetails.house  + ', ',
+        (addressDetails.house != null && addressDetails.house.isNotEmpty) ? Text('house'.tr +': ' + addressDetails.house  + ', ',
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
         ) : SizedBox(),
 
-        addressDetails.floor != null ? Text('floor'.tr+': ' + addressDetails.floor ,
+        (addressDetails.floor != null && addressDetails.floor.isNotEmpty) ? Text('floor'.tr+': ' + addressDetails.floor ,
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), maxLines: 2, overflow: TextOverflow.ellipsis,
         ) : SizedBox(),
 
