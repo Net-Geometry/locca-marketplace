@@ -67,8 +67,6 @@ class TrackDetailsView extends StatelessWidget {
             ) : (track.orderType == 'parcel' && status == 'picked_up') ? AddressDetails(addressDetails: track.receiverDetails)
                 : AddressDetails(addressDetails: track.deliveryAddress),
           ),
-
-
         ]),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
