@@ -24,7 +24,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
 import 'package:universal_html/html.dart' as html;
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class WebLandingPage extends StatefulWidget {
   final bool fromSignUp;
@@ -339,8 +339,8 @@ class _WebLandingPageState extends State<WebLandingPage> {
             Row(children: [
               _config.landingPageLinks.appUrlAndroidStatus == '1' ? InkWell(
                 onTap: () async {
-                  if(await canLaunch(_config.landingPageLinks.appUrlAndroid)) {
-                    launch(_config.landingPageLinks.appUrlAndroid);
+                  if(await canLaunchUrlString(_config.landingPageLinks.appUrlAndroid)) {
+                    launchUrlString(_config.landingPageLinks.appUrlAndroid);
                   }
                 },
                 child: Image.asset(Images.landing_google_play, height: 45),
@@ -349,8 +349,8 @@ class _WebLandingPageState extends State<WebLandingPage> {
                   ? Dimensions.PADDING_SIZE_LARGE : 0),
               _config.landingPageLinks.appUrlIosStatus == '1' ? InkWell(
                 onTap: () async {
-                  if(await canLaunch(_config.landingPageLinks.appUrlIos)) {
-                    launch(_config.landingPageLinks.appUrlIos);
+                  if(await canLaunchUrlString(_config.landingPageLinks.appUrlIos)) {
+                    launchUrlString(_config.landingPageLinks.appUrlIos);
                   }
                 },
                 child: Image.asset(Images.landing_app_store, height: 45),

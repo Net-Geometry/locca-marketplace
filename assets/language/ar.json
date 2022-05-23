@@ -388,8 +388,8 @@
   "version": "الإصدار",
   "no_payment_method_is_enabled": "لم يتم تمكين طريقة الدفع",
   "ratings": "التقييمات",
-  "select_store_category": "حدد فئة المتجر",
-  "no_store_category_found": "لم يتم العثور على فئة متجر",
+  "select_module": "حدد فئة المتجر",
+  "no_module_found": "لم يتم العثور على فئة متجر",
   "year": "عام",
   "month": "شهر",
   "week": "أسبوع",
@@ -423,7 +423,7 @@
   "destination": "المكان المقصود",
   "no_parcel_category_found": "لم يتم العثور على فئة قطعة",
   "parcel_category": "فئة الطرد",
-  "choose_a_store_category_first": "اختر فئة المتجر أولا",
+  "choose_a_module_first": "اختر فئة المتجر أولا",
   "parcel_location": "موقع القطعة",
   "you_placed_the_parcel_request_successfully": "قمت بوضع طلب الطرد بنجاح",
   "your_parcel_request_is_placed_successfully": "تم وضع طلب الطرد الخاص بك بنجاح. نبدأ عملية التسليم الخاصة بنا وسوف نتلقى البند الخاص بك قريبا.",
@@ -474,6 +474,8 @@
   "pick_from_map": "اختر من الخريطة",
   "register": "يسجل",
   "register_as_delivery_man_and_earn_money": "سجل كرجل توصيل واكسب المال",
+
+  "version_1.4": "Version 1.4",
   "street_number": "رقم الشارع",
   "house": "منزل",
   "floor": "أرضية",
@@ -487,5 +489,8 @@
   "receiver_information": "معلومات استقبال",
   "destination_information": "معلومات الوجهة",
   "continue": "يكمل",
-  "not_provided": "غير مزود"
+  "not_provided": "غير مزود",
+  "item_details": "تفاصيل العنصر",
+  "enter_sender_name": "أدخل اسم المرسل",
+  "enter_sender_phone_number": "أدخل رقم هاتف المرسل"
 }

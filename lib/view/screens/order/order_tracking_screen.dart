@@ -56,7 +56,6 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('type :-------------------: ${Get.find<OrderController>().orderType}');
     return Scaffold(
       appBar: CustomAppBar(title: 'order_tracking'.tr),
       endDrawer: MenuDrawer(),

@@ -44,13 +44,16 @@ class ApiClient extends GetxService {
   }
 
   void updateHeader(String token, String zoneID, String languageCode, int moduleID) {
-    _mainHeaders = {
+    Map<String, String> _header = {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.ZONE_ID: zoneID,
-      AppConstants.MODULE_ID: moduleID != null ? moduleID.toString() : '',
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };
+    if(moduleID != null) {
+      _header.addAll({AppConstants.MODULE_ID: moduleID.toString()});
+    }
+    _mainHeaders = _header;
   }
 
   Future<Response> getData(String uri, {Map<String, dynamic> query, Map<String, String> headers}) async {

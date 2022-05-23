@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -14,7 +15,6 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
-import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -59,12 +59,7 @@ class ItemWidget extends StatelessWidget {
             arguments: StoreScreen(store: store, fromModule: isFeatured),
           );
         }else {
-          ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-            ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
-            backgroundColor: Colors.transparent, isScrollControlled: true,
-          ) : Get.dialog(
-            Dialog(child: ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
-          );
+          Get.find<ItemController>().navigateToItemPage(item, context, inStore: inStore, isCampaign: isCampaign);
         }
       },
       child: Container(

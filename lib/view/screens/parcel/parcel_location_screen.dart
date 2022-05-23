@@ -61,10 +61,13 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       }
     }
 
-    _tabController.addListener((){
-      print('my index is'+ _tabController.index.toString());
+    _tabController?.addListener((){
+      // if(_tabController.index == 1) {
+      //   _validateSender(true);
+      // }
       Get.find<ParcelController>().setIsPickedUp(_tabController.index == 0, false);
       Get.find<ParcelController>().setIsSender(_tabController.index == 0, true);
+      print('my index is'+ _tabController.index.toString());
       print('is sender : ${Get.find<ParcelController>().isSender}');
     });
   }
@@ -90,70 +93,74 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_location'.tr),
       endDrawer: MenuDrawer(),
-      body: Column(children: [
+      body: GetBuilder<ParcelController>(builder: (parcelController) {
+        return Column(children: [
 
-        Expanded(child: Column(children: [
+          Expanded(child: Column(children: [
 
-          Center(
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-              width: Dimensions.WEB_MAX_WIDTH,
-              color: Theme.of(context).cardColor,
-              child: Column(
-                children: [
-                  TabBar(
-                    controller: _tabController,
-                    indicatorColor: Theme.of(context).primaryColor,
-                    indicatorWeight: 0,
-                    indicator: BoxDecoration(borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.RADIUS_SMALL), topRight: Radius.circular(Dimensions.RADIUS_SMALL)), color: Theme.of(context).primaryColor,),
-                    labelColor: Theme.of(context).primaryColor,
-                    unselectedLabelColor: Colors.black,
-                    unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                    labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                    tabs: [
-                      GetBuilder<ParcelController>(builder: (parcelController) {
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: 5.0),
-                              child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Image.asset(Images.sender, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                                SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                                Text('sender'.tr, style: robotoMedium.copyWith(color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
-                              ]),
-                            );
-                      }),
-                      GetBuilder<ParcelController>(builder: (parcelController) {
-                            return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Image.asset(Images.sender, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                              SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                              Text('receiver'.tr, style: robotoMedium.copyWith(color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
-                            ]);
-                      }),
-                    ],
-                  ),
-                  Container(height: 3, width: Dimensions.WEB_MAX_WIDTH, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
-                ],
+            Center(
+              child: Container(
+                padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                width: Dimensions.WEB_MAX_WIDTH,
+                color: Theme.of(context).cardColor,
+                child: Column(
+                  children: [
+                    TabBar(
+                      controller: _tabController,
+                      indicatorColor: Theme.of(context).primaryColor,
+                      indicatorWeight: 0,
+                      indicator: BoxDecoration(borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.RADIUS_SMALL), topRight: Radius.circular(Dimensions.RADIUS_SMALL)), color: Theme.of(context).primaryColor,),
+                      labelColor: Theme.of(context).primaryColor,
+                      unselectedLabelColor: Colors.black,
+                      onTap: (int index) {
+                        if(index == 1) {
+                          _validateSender();
+                        }
+                      },
+                      unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                      labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                      tabs: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 5.0),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            Image.asset(Images.sender, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
+                            SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            Text('sender'.tr, style: robotoMedium.copyWith(color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
+                          ]),
+                        ),
+                        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Image.asset(Images.sender, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
+                          SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          Text('receiver'.tr, style: robotoMedium.copyWith(color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
+                        ]),
+                      ],
+                    ),
+                    Container(height: 3, width: Dimensions.WEB_MAX_WIDTH, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
+                  ],
+                ),
               ),
             ),
-          ),
 
-          Expanded(child: TabBarView(
-            controller: _tabController,
-            children: [
-              ParcelView(
-                isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController,
-                streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
-              ),
-              ParcelView(
-                isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController,
-                streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
-              ),
-            ],
-          )),
-        ])),
+            Expanded(child: TabBarView(
+              controller: _tabController,
+              physics: NeverScrollableScrollPhysics(),
+              children: [
+                ParcelView(
+                  isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController, bottomButton: _bottomButton(),
+                  streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
+                ),
+                ParcelView(
+                  isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController, bottomButton: _bottomButton(),
+                  streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
+                ),
+              ],
+            )),
+          ])),
 
-        ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomButton(),
+          ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomButton(),
 
-      ])
+        ]);
+      }),
     );
   }
 
@@ -164,40 +171,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
           margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
           buttonText: parcelController.isSender ? 'continue'.tr : 'save_and_continue'.tr,
           onPressed: () {
-
             if( _tabController.index == 0 ) {
-
-              if(parcelController.pickupAddress == null) {
-                showCustomSnackBar('select_pickup_address'.tr);
-              }
-              else if(_senderNameController.text.isEmpty){
-                showCustomSnackBar('enter_sender_name'.tr);
-              }
-              else if(_senderPhoneController.text.isEmpty){
-                showCustomSnackBar('enter_sender_phone_number'.tr);
-              }
-              else{
-                AddressModel _pickup = AddressModel(
-                 address: parcelController.pickupAddress.address,
-                 additionalAddress: parcelController.pickupAddress.additionalAddress,
-                 addressType: parcelController.pickupAddress.addressType,
-                 contactPersonName: _senderNameController.text.trim(),
-                 contactPersonNumber: _senderPhoneController.text.trim(),
-                 latitude: parcelController.pickupAddress.latitude,
-                 longitude: parcelController.pickupAddress.longitude,
-                 method: parcelController.pickupAddress.method,
-                 zoneId: parcelController.pickupAddress.zoneId,
-                 id: parcelController.pickupAddress.id,
-                 streetNumber: _senderStreetNumberController.text.trim(),
-                 house: _senderHouseController.text.trim(),
-                 floor: _senderFloorController.text.trim(),
-               );
-               parcelController.setPickupAddress(_pickup, true);
-
-               print('pickup : ${_pickup.toJson()}');
-
-               _tabController.animateTo(1);
-             }
+              _validateSender();
             }
             else{
 
@@ -230,7 +205,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                 parcelController.setDestinationAddress(_destination);
 
                 print('pickup : ${Get.find<ParcelController>().pickupAddress.toJson()}');
-                print('-----------------------------------');
                 print('destination : ${Get.find<ParcelController>().destinationAddress.toJson()}');
 
                 Get.toNamed(RouteHelper.getParcelRequestRoute(
@@ -244,6 +218,38 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         );
       }
     );
+  }
+
+  void _validateSender() {
+    if(Get.find<ParcelController>().pickupAddress == null) {
+      showCustomSnackBar('select_pickup_address'.tr);
+      _tabController.animateTo(0);
+    } else if(_senderNameController.text.isEmpty){
+      showCustomSnackBar('enter_sender_name'.tr);
+      _tabController.animateTo(0);
+    } else if(_senderPhoneController.text.isEmpty){
+      showCustomSnackBar('enter_sender_phone_number'.tr);
+      _tabController.animateTo(0);
+    } else{
+      AddressModel _pickup = AddressModel(
+        address: Get.find<ParcelController>().pickupAddress.address,
+        additionalAddress: Get.find<ParcelController>().pickupAddress.additionalAddress,
+        addressType: Get.find<ParcelController>().pickupAddress.addressType,
+        contactPersonName: _senderNameController.text.trim(),
+        contactPersonNumber: _senderPhoneController.text.trim(),
+        latitude: Get.find<ParcelController>().pickupAddress.latitude,
+        longitude: Get.find<ParcelController>().pickupAddress.longitude,
+        method: Get.find<ParcelController>().pickupAddress.method,
+        zoneId: Get.find<ParcelController>().pickupAddress.zoneId,
+        id: Get.find<ParcelController>().pickupAddress.id,
+        streetNumber: _senderStreetNumberController.text.trim(),
+        house: _senderHouseController.text.trim(),
+        floor: _senderFloorController.text.trim(),
+      );
+      Get.find<ParcelController>().setPickupAddress(_pickup, true);
+      print('pickup : ${_pickup.toJson()}');
+      _tabController.animateTo(1);
+    }
   }
 
 }

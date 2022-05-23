@@ -26,7 +26,7 @@ import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderModel orderModel;
@@ -274,8 +274,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         if(!_parcel) {
                           String url ='https://www.google.com/maps/dir/?api=1&destination=${_order.store.latitude}'
                               ',${_order.store.longitude}&mode=d';
-                          if (await canLaunch(url)) {
-                            await launch(url);
+                          if (await canLaunchUrlString(url)) {
+                            await launchUrlString(url);
                           }else {
                             showCustomSnackBar('unable_to_launch_google_map'.tr);
                           }

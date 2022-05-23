@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class RegistrationCard extends StatelessWidget {
   final bool isStore;
@@ -46,8 +46,8 @@ class RegistrationCard extends StatelessWidget {
                 width: 100, height: 40,
                 onPressed: () async {
                   String _url = isStore ? '${AppConstants.BASE_URL}/store/apply' : '${AppConstants.BASE_URL}/deliveryman/apply';
-                  if(await canLaunch(_url)) {
-                    launch(_url);
+                  if(await canLaunchUrlString(_url)) {
+                    launchUrlString(_url);
                   }
                 },
               ),

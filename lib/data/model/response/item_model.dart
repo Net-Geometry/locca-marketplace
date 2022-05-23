@@ -57,6 +57,7 @@ class Item {
   int moduleId;
   String unitType;
   int stock;
+  String availableDateStarts;
 
   Item(
       {this.id,
@@ -134,6 +135,7 @@ class Item {
     veg = json['veg'] != null ? int.parse(json['veg'].toString()) : 0;
     stock = json['stock'];
     unitType = json['unit_type'];
+    availableDateStarts = json['available_date_starts'];
   }
 
   Map<String, dynamic> toJson() {
@@ -173,6 +175,7 @@ class Item {
     data['module_id'] = this.moduleId;
     data['stock'] = this.stock;
     data['unit_type'] = this.unitType;
+    data['available_date_starts'] = this.availableDateStarts;
     return data;
   }
 }

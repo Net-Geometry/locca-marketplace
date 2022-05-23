@@ -6,7 +6,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class DeliveryManWidget extends StatelessWidget {
   final DeliveryMan deliveryMan;
@@ -39,7 +39,7 @@ class DeliveryManWidget extends StatelessWidget {
           ),
           subtitle: RatingBar(rating: deliveryMan.avgRating, size: 15, ratingCount: deliveryMan.ratingCount ?? 0),
           trailing: InkWell(
-            onTap: () => launch('tel:${deliveryMan.phone}'),
+            onTap: () => launchUrlString('tel:${deliveryMan.phone}'),
             child: Container(
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
               decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).disabledColor.withOpacity(0.2)),

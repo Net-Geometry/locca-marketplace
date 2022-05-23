@@ -67,7 +67,7 @@ class ModuleView extends StatelessWidget {
           );
         },
       ) : Center(child: Padding(
-        padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_SMALL), child: Text('no_store_category_found'.tr),
+        padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_SMALL), child: Text('no_module_found'.tr),
       )) : ModuleShimmer(isEnabled: splashController.moduleList == null),
       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 

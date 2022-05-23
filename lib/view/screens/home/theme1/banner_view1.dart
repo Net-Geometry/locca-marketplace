@@ -1,15 +1,14 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -51,14 +50,10 @@ class BannerView1 extends StatelessWidget {
                       .configModel.baseUrls.campaignImageUrl : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
                   return InkWell(
                     onTap: () {
+                      print('--------${bannerDataList[index]}');
                       if(bannerDataList[index] is Item) {
-                        Item _product = bannerDataList[index];
-                        ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
-                          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                          builder: (con) => ItemBottomSheet(item: _product),
-                        ) : showDialog(context: context, builder: (con) => Dialog(
-                            child: ItemBottomSheet(item: _product)),
-                        );
+                        Item _item = bannerDataList[index];
+                        Get.find<ItemController>().navigateToItemPage(_item, context);
                       }else if(bannerDataList[index] is Store) {
                         Store _store = bannerDataList[index];
                         if(isFeatured && Get.find<SplashController>().moduleList != null) {

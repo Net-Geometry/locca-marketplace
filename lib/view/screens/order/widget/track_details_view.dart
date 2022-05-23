@@ -11,7 +11,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/order/widget/address_details.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class TrackDetailsView extends StatelessWidget {
   final String status;
@@ -62,7 +62,7 @@ class TrackDetailsView extends StatelessWidget {
 
           Expanded(
             flex: 5,
-            child: _takeAway ? Text(track.store.address, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+            child: (_takeAway && track.orderType != 'parcel') ? Text(track.store.address, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               maxLines: 2, overflow: TextOverflow.ellipsis,
             ) : (track.orderType == 'parcel' && status == 'picked_up') ? AddressDetails(addressDetails: track.receiverDetails)
                 : AddressDetails(addressDetails: track.deliveryAddress),
@@ -74,8 +74,8 @@ class TrackDetailsView extends StatelessWidget {
           onTap: () async {
             String url ='https://www.google.com/maps/dir/?api=1&destination=${track.store.latitude}'
                 ',${track.store.longitude}&mode=d';
-            if (await canLaunch(url)) {
-              await launch(url);
+            if (await canLaunchUrlString(url)) {
+              await launchUrlString(url);
             }else {
               showCustomSnackBar('unable_to_launch_google_map'.tr);
             }
@@ -125,8 +125,8 @@ class TrackDetailsView extends StatelessWidget {
           ])),
           InkWell(
             onTap: () async {
-              if(await canLaunch('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}')) {
-                launch('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}');
+              if(await canLaunchUrlString('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}')) {
+                launchUrlString('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}');
               }else {
                 showCustomSnackBar('${'can_not_launch'.tr} ${_takeAway ? track.store.phone : track.deliveryMan.phone}');
               }

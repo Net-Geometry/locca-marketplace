@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
@@ -24,20 +25,20 @@ class CartController extends GetxController implements GetxService {
     }else {
       _cartList.add(cartModel);
     }
+    Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
     cartRepo.addToCartList(_cartList);
     update();
   }
 
-  void setQuantity(bool isIncrement, CartModel cart, int stock) {
-    int index = _cartList.indexOf(cart);
+  void setQuantity(bool isIncrement, int cartIndex, int stock) {
     if (isIncrement) {
-      if(Get.find<SplashController>().configModel.moduleConfig.module.stock && cartList[index].quantity >= stock) {
+      if(Get.find<SplashController>().configModel.moduleConfig.module.stock && cartList[cartIndex].quantity >= stock) {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
-        _cartList[index].quantity = _cartList[index].quantity + 1;
+        _cartList[cartIndex].quantity = _cartList[cartIndex].quantity + 1;
       }
     } else {
-      _cartList[index].quantity = _cartList[index].quantity - 1;
+      _cartList[cartIndex].quantity = _cartList[cartIndex].quantity - 1;
     }
     cartRepo.addToCartList(_cartList);
 

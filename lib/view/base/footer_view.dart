@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class FooterView extends StatefulWidget {
   final Widget child;
@@ -183,7 +183,7 @@ class _FooterViewState extends State<FooterView> {
                                 _url = 'https://' + _url;
                               }
                               _url = _url.replaceFirst('www.', '');
-                              if(await canLaunch(_url)) {
+                              if(await canLaunchUrlString(_url)) {
                                 _launchURL(_url);
                               }
                             },
@@ -261,8 +261,8 @@ class _FooterViewState extends State<FooterView> {
   }
 
   _launchURL(String url) async {
-    if (await canLaunch(url)) {
-      await launch(url);
+    if (await canLaunchUrlString(url)) {
+      await launchUrlString(url);
     } else {
       throw 'Could not launch $url';
     }
@@ -282,8 +282,8 @@ class FooterButton extends StatelessWidget {
         hoverColor: Colors.transparent,
         onTap: route.isNotEmpty ? () async {
           if(url) {
-            if(await canLaunch(route)) {
-              launch(route);
+            if(await canLaunchUrlString(route)) {
+              launchUrlString(route);
             }
           }else {
             Get.toNamed(route);

@@ -147,7 +147,7 @@ class CartItemWidget extends StatelessWidget {
                           QuantityButton(
                             onTap: () {
                               if (cart.quantity > 1) {
-                                Get.find<CartController>().setQuantity(false, cart, cart.stock);
+                                Get.find<CartController>().setQuantity(false, cartIndex, cart.stock);
                               }else {
                                 Get.find<CartController>().removeFromCart(cartIndex);
                               }
@@ -156,7 +156,7 @@ class CartItemWidget extends StatelessWidget {
                           ),
                           Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                           QuantityButton(
-                            onTap: () => Get.find<CartController>().setQuantity(true, cart, cart.stock),
+                            onTap: () => Get.find<CartController>().setQuantity(true, cartIndex, cart.stock),
                             isIncrement: true,
                           ),
                         ]),

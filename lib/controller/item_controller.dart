@@ -10,7 +10,11 @@ import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 
 class ItemController extends GetxController implements GetxService {
   final ItemRepo itemRepo;
@@ -29,6 +33,9 @@ class ItemController extends GetxController implements GetxService {
   static List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   int _imageIndex = 0;
   int _cartIndex = -1;
+  Item _item;
+  int _productSelect = 0;
+  int _imageSliderIndex = 0;
 
   List<Item> get popularItemList => _popularItemList;
   List<Item> get reviewedItemList => _reviewedItemList;
@@ -42,6 +49,9 @@ class ItemController extends GetxController implements GetxService {
   List<String> get itemTypeList => _itemTypeList;
   int get imageIndex => _imageIndex;
   int get cartIndex => _cartIndex;
+  Item get item => _item;
+  int get productSelect => _productSelect;
+  int get imageSliderIndex => _imageSliderIndex;
 
   Future<void> getPopularItemList(bool reload, String type, bool notify) async {
     _popularType = type;
@@ -128,11 +138,12 @@ class ItemController extends GetxController implements GetxService {
         _addOnActiveList.add(false);
         _addOnQtyList.add(1);
       });
+      print('-------$_variationIndex');
       setExistInCart(item, notify: false);
     }
   }
 
-  int setExistInCart(Item item, {bool notify = true}) {
+  int setExistInCart(Item item, {bool notify = false}) {
     List<String> _variationList = [];
     for (int index = 0; index < item.choiceOptions.length; index++) {
       _variationList.add(item.choiceOptions[index].options[_variationIndex[index]].replaceAll(' ', ''));
@@ -163,6 +174,9 @@ class ItemController extends GetxController implements GetxService {
           _addOnQtyList.add(1);
         }
       });
+    }
+    if(notify) {
+      update();
     }
     return _cartIndex;
   }
@@ -283,6 +297,35 @@ class ItemController extends GetxController implements GetxService {
     }
   }
 
+  Future<void> getProductDetails(Item item) async {
+    _item = null;
+    if(item.name != null) {
+      _item = item;
+    }else {
+      _item = null;
+      Response response = await itemRepo.getItemDetails(item.id);
+      if (response.statusCode == 200) {
+        _item = Item.fromJson(response.body);
+      } else {
+        ApiChecker.checkApi(response);
+      }
+    }
+    initData(_item, null);
+    setExistInCart(item, notify: false);
+  }
+
+  void setSelect(int select, bool notify){
+    _productSelect = select;
+    if(notify){
+      update();
+    }
+  }
+
+  void setImageSliderIndex(int index) {
+    _imageSliderIndex = index;
+    update();
+  }
+
   double getStartingPrice(Item item) {
     double _startingPrice = 0;
     if (item.choiceOptions.length != 0) {
@@ -303,5 +346,18 @@ class ItemController extends GetxController implements GetxService {
   double getDiscount(Item item) => item.storeDiscount == 0 ? item.discount : item.storeDiscount;
 
   String getDiscountType(Item item) => item.storeDiscount == 0 ? item.discountType : 'percent';
+
+  void navigateToItemPage(Item item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
+    if(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText) {
+      ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
+        ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
+        backgroundColor: Colors.transparent, isScrollControlled: true,
+      ) : Get.dialog(
+        Dialog(child: ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
+      );
+    }else {
+      Get.toNamed(RouteHelper.getItemDetailsRoute(item.id), arguments: ItemDetailsScreen(item: item));
+    }
+  }
 
 }

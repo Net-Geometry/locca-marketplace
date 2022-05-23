@@ -141,7 +141,6 @@ class CategoryController extends GetxController implements GetxService {
   }
 
   void searchData(String query, String categoryID, String type) async {
-    print('-------${(_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)}');
     if((_isStore && query.isNotEmpty && query != _storeResultText) || (!_isStore && query.isNotEmpty && query != _itemResultText)) {
       _searchText = query;
       _type = type;

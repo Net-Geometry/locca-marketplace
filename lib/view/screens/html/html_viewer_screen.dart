@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:universal_html/html.dart' as html;
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class HtmlViewerScreen extends StatefulWidget {
   final HtmlType htmlType;
@@ -61,7 +61,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   key: Key(widget.htmlType.toString()),
                   isSelectable: true,
                   onTapUrl: (String url) {
-                    return launch(url);
+                    return launchUrlString(url);
                   },
                 ) : SelectableHtml(
                   data: splashController.htmlText, shrinkWrap: true,

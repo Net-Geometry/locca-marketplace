@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -8,7 +9,6 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
-import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/search/widget/filter_widget.dart';
@@ -149,12 +149,7 @@ class _SearchScreenState extends State<SearchScreen> {
                       itemBuilder: (context, index) {
                         return InkWell(
                           onTap: () {
-                            ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                              ItemBottomSheet(item: searchController.suggestedItemList[index]),
-                              backgroundColor: Colors.transparent, isScrollControlled: true,
-                            ) : Get.dialog(
-                              Dialog(child: ItemBottomSheet(item: searchController.suggestedItemList[index])),
-                            );
+                            Get.find<ItemController>().navigateToItemPage(searchController.suggestedItemList[index], context);
                           },
                           child: Container(
                             decoration: BoxDecoration(

@@ -163,7 +163,7 @@
   "pick_address": "Pick Address",
   "are_you_sure_to_reset": "Are you sure want to reset?",
   "if_you_change_location": "You have some items in your cart. If you change your location, your cart and other data related to your current delivery location will be reset.",
-  "if_you_change_category": "You have some items in your cart. If you change your store category, your cart and other data related to your current store category will be reset.",
+  "if_you_change_category": "You have some items in your cart. If you change your module, your cart and other data related to your current module will be reset.",
   "if_you_continue": "You have item from another restaurant in cart. If you continue, your all previous item from cart will be removed.",
   "if_you_continue_without_another_store": "If you want to change store type it will reset your cart and other related cache data.",
   "yes_and_continue": "Yes and Continue",
@@ -388,8 +388,8 @@
   "version": "Version",
   "no_payment_method_is_enabled": "No payment method is enabled",
   "ratings": "ratings",
-  "select_store_category": "Select Store Category",
-  "no_store_category_found": "No store category found",
+  "select_module": "Select Module",
+  "no_module_found": "No module found",
   "year": "year",
   "month": "month",
   "week": "week",
@@ -423,7 +423,7 @@
   "destination": "Destination",
   "no_parcel_category_found": "No parcel category found",
   "parcel_category": "Parcel Category",
-  "choose_a_store_category_first": "Choose a store category first",
+  "choose_a_module_first": "Choose a module first",
   "parcel_location": "Parcel Location",
   "you_placed_the_parcel_request_successfully": "You Place The Parcel Request Successfully",
   "your_parcel_request_is_placed_successfully": "Your parcel request is placed successfully. We start our delivery process and will receive your item soon.",
@@ -474,6 +474,8 @@
   "pick_from_map": "Pick From Map",
   "register": "Register",
   "register_as_delivery_man_and_earn_money": "Register as delivery man and earn money",
+
+  "version_1.4": "Version 1.4",
   "street_number": "Street Number",
   "house": "House",
   "floor": "Floor",
@@ -487,5 +489,8 @@
   "receiver_information": "Receiver Information",
   "destination_information": "Destination Information",
   "continue": "Continue",
-  "not_provided": "Not Provided"
+  "not_provided": "Not Provided",
+  "item_details": "Item Details",
+  "enter_sender_name": "Enter sender name",
+  "enter_sender_phone_number": "Enter sender phone number"
 }

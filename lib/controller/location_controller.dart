@@ -219,6 +219,7 @@ class LocationController extends GetxController implements GetxService {
             ? 'your_selected_location_is_from_different_zone'.tr : 'your_selected_location_is_from_different_zone_store'.tr);
       }else {
         getAddressList();
+        Get.find<OrderController>().setAddressIndex(0);
         String message = response.body["message"];
         responseModel = ResponseModel(true, message);
       }

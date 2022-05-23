@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/support/widget/support_button.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class SupportScreen extends StatefulWidget {
   @override
@@ -50,8 +50,8 @@ class _SupportScreenState extends State<SupportScreen> {
               icon: Icons.call, title: 'call'.tr, color: Colors.red,
               info: Get.find<SplashController>().configModel.phone,
               onTap: () async {
-                if(await canLaunch('tel:${Get.find<SplashController>().configModel.phone}')) {
-                  launch('tel:${Get.find<SplashController>().configModel.phone}');
+                if(await canLaunchUrlString('tel:${Get.find<SplashController>().configModel.phone}')) {
+                  launchUrlString('tel:${Get.find<SplashController>().configModel.phone}');
                 }else {
                   showCustomSnackBar('${'can_not_launch'.tr} ${Get.find<SplashController>().configModel.phone}');
                 }
@@ -67,7 +67,7 @@ class _SupportScreenState extends State<SupportScreen> {
                   scheme: 'mailto',
                   path: Get.find<SplashController>().configModel.email,
                 );
-                launch(emailLaunchUri.toString());
+                launchUrlString(emailLaunchUri.toString());
               },
             ),
 

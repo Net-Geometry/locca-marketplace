@@ -1,13 +1,12 @@
 import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -107,13 +106,8 @@ class WebBannerView extends StatelessWidget {
 
   void _onTap(int index, BuildContext context) {
     if(bannerController.bannerDataList[index] is Item) {
-      Item _product = bannerController.bannerDataList[index];
-      ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
-        context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-        builder: (con) => ItemBottomSheet(item: _product),
-      ) : showDialog(context: context, builder: (con) => Dialog(
-          child: ItemBottomSheet(item: _product)),
-      );
+      Item _item = bannerController.bannerDataList[index];
+      Get.find<ItemController>().navigateToItemPage(_item, context);
     }else if(bannerController.bannerDataList[index] is Store) {
       Store _store = bannerController.bannerDataList[index];
       Get.toNamed(

@@ -26,6 +26,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
+import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
 import 'package:sixam_mart/view/screens/forget/forget_pass_screen.dart';
 import 'package:sixam_mart/view/screens/forget/new_pass_screen.dart';
@@ -105,6 +106,7 @@ class RouteHelper {
   static const String parcelRequest = '/parcel-request';
   static const String searchStoreItem = '/search-store-item';
   static const String order = '/order';
+  static const String itemDetails = '/item-details';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -189,6 +191,7 @@ class RouteHelper {
   }
   static String getSearchStoreItemRoute(int storeID) => '$searchStoreItem?id=$storeID';
   static String getOrderRoute() => '$order';
+  static String getItemDetailsRoute(int itemID) => '$itemDetails?id=$itemID';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -313,6 +316,7 @@ class RouteHelper {
     ))),
     GetPage(name: searchStoreItem, page: () => getRoute(StoreItemSearchScreen(storeID: Get.parameters['id']))),
     GetPage(name: order, page: () => getRoute(OrderScreen())),
+    GetPage(name: itemDetails, page: () => getRoute(Get.arguments != null ? Get.arguments : ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']))))),
   ];
 
   static getRoute(Widget navigateTo) {

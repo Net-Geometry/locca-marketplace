@@ -23,4 +23,10 @@ class ItemRepo extends GetxService {
   Future<Response> submitDeliveryManReview(ReviewBody reviewBody) async {
     return await apiClient.postData(AppConstants.DELIVER_MAN_REVIEW_URI, reviewBody.toJson());
   }
+
+  Future<Response> getItemDetails(int itemID) async {
+    return apiClient.getData('${AppConstants.ITEM_DETAILS_URI}$itemID');
+  }
+
+  
 }

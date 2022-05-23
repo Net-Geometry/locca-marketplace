@@ -233,7 +233,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             items: _addressList,
                             itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
                             onChanged: (int index) {
-                              print('address :  ${locationController.addressList[index].toJson()}');
                               if(storeController.store.selfDeliverySystem == 0) {
                                 orderController.getDistanceInKM(
                                   LatLng(
@@ -244,9 +243,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 );
                               }
                               orderController.setAddressIndex(index);
-                              _streetNumberController.text = index == -1 ? locationController.getUserAddress().streetNumber : locationController.addressList[index].streetNumber ;
-                              _houseController.text = index == -1 ? locationController.getUserAddress().house : locationController.addressList[index].house;
-                              _floorController.text = index == -1 ? locationController.getUserAddress().floor : locationController.addressList[index].floor;
+                              _streetNumberController.text = index == -1 ? locationController.getUserAddress().streetNumber ?? '' : locationController.addressList[index].streetNumber ?? '';
+                              _houseController.text = index == -1 ? locationController.getUserAddress().house ?? '' : locationController.addressList[index].house ?? '';
+                              _floorController.text = index == -1 ? locationController.getUserAddress().floor ?? '' : locationController.addressList[index].floor ?? '';
                             },
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
