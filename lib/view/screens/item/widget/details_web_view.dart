@@ -45,7 +45,7 @@ class DetailsWebView extends StatelessWidget {
                         height: Get.size.height*0.5,
                         child: CustomImage(
                           fit: BoxFit.cover,
-                          image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${itemController.item.image}',
+                          image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${_imageList[itemController.productSelect]}',
                         ),
                       ),
                       SizedBox(height: 10),
@@ -88,6 +88,7 @@ class DetailsWebView extends StatelessWidget {
                         shrinkWrap: true,
                         itemCount: itemController.item.choiceOptions.length,
                         physics: NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
                           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(itemController.item.choiceOptions[index].title, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),

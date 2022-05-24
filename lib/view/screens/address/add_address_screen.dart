@@ -330,7 +330,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     if(widget.address == null) {
                       locationController.addAddress(_addressModel, widget.fromCheckout).then((response) {
                         if(response.isSuccess) {
-                          Get.back();
+                          Get.back(result: _addressModel);
                           showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
                         }else {
                           showCustomSnackBar(response.message);

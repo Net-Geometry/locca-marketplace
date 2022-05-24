@@ -41,28 +41,25 @@ class ItemTitleView extends StatelessWidget {
             style: robotoMedium.copyWith(fontSize: 30),
             maxLines: 2, overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
-          Row(
-            children: [
-              RatingBar(rating: item.avgRating, ratingCount: item.ratingCount, size: 21),
-              const SizedBox(width: 30),
+          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          RatingBar(rating: item.avgRating, ratingCount: item.ratingCount, size: 21),
+          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-              item.discount > 0 ? Flexible(
-                child: Text(
-                  '${PriceConverter.convertPrice(_startingPrice)}'
-                      '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}',
-                  style: robotoRegular.copyWith(color: Colors.red, decoration: TextDecoration.lineThrough,fontSize: Dimensions.fontSizeLarge),
-                ),
-              ) : SizedBox(),
-
-              const SizedBox(width: 10),
-              Text(
-                '${PriceConverter.convertPrice(_startingPrice, discount: item.discount, discountType: item.discountType)}'
-                    '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: item.discount, discountType: item.discountType)}' : ''}',
-                style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 30),
+          Row(children: [
+            Text(
+              '${PriceConverter.convertPrice(_startingPrice, discount: item.discount, discountType: item.discountType)}'
+                  '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: item.discount, discountType: item.discountType)}' : ''}',
+              style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 30),
+            ),
+            const SizedBox(width: 10),
+            item.discount > 0 ? Flexible(
+              child: Text(
+                '${PriceConverter.convertPrice(_startingPrice)}'
+                    '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}',
+                style: robotoRegular.copyWith(color: Colors.red, decoration: TextDecoration.lineThrough,fontSize: Dimensions.fontSizeLarge),
               ),
-            ],
-          ),
+            ) : SizedBox(),
+          ]),
 
         ],);
     })

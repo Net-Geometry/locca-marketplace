@@ -223,7 +223,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('deliver_to'.tr, style: robotoMedium),
                             TextButton.icon(
-                              onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(true)),
+                              onPressed: () async {
+                                var _address = await Get.toNamed(RouteHelper.getAddAddressRoute(true));
+                                if(_address != null) {
+                                  _streetNumberController.text = _address.streetNumber ?? '';
+                                  _houseController.text = _address.house ?? '';
+                                  _floorController.text = _address.floor ?? '';
+                                }
+                              },
                               icon: Icon(Icons.add, size: 20),
                               label: Text('add'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             ),
