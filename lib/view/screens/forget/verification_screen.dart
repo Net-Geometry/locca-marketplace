@@ -83,7 +83,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               ) : RichText(text: TextSpan(children: [
                 TextSpan(text: 'enter_the_verification_sent_to'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
                 TextSpan(text: ' $_number', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyText1.color)),
-              ])),
+              ]), textAlign: TextAlign.center),
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 39, vertical: 35),

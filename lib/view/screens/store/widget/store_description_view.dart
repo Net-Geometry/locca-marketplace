@@ -59,7 +59,11 @@ class StoreDescriptionView extends StatelessWidget {
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             InkWell(
               onTap: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(store.id)),
-              child: Icon(Icons.search, color: Theme.of(context).primaryColor),
+              child: ResponsiveHelper.isDesktop(context) ? Container(
+                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT), color: Theme.of(context).primaryColor),
+                child: Center(child: Icon(Icons.search, color: Colors.white)),
+              ) : Icon(Icons.search, color: Theme.of(context).primaryColor),
             ),
             SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
             GetBuilder<WishListController>(builder: (wishController) {
@@ -73,7 +77,11 @@ class StoreDescriptionView extends StatelessWidget {
                     showCustomSnackBar('you_are_not_logged_in'.tr);
                   }
                 },
-                child: Icon(
+                child: ResponsiveHelper.isDesktop(context) ? Container(
+                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT), color: Theme.of(context).primaryColor),
+                  child: Center(child: Icon(_isWished ? Icons.favorite : Icons.favorite_border, color: Colors.white)),
+                ) : Icon(
                   _isWished ? Icons.favorite : Icons.favorite_border,
                   color: _isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                 ),

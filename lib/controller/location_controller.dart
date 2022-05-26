@@ -10,6 +10,7 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/location_repo.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -93,11 +94,11 @@ class LocationController extends GetxController implements GetxService {
     }
     String _addressFromGeocode = await getAddressFromGeocode(LatLng(_myPosition.latitude, _myPosition.longitude));
     fromAddress ? _address = _addressFromGeocode : _pickAddress = _addressFromGeocode;
-    ResponseModel _responseModel = await getZone(_myPosition.latitude.toString(), _myPosition.longitude.toString(), true);
+    ZoneResponseModel _responseModel = await getZone(_myPosition.latitude.toString(), _myPosition.longitude.toString(), true);
     _buttonDisabled = !_responseModel.isSuccess;
     _addressModel = AddressModel(
       latitude: _myPosition.latitude.toString(), longitude: _myPosition.longitude.toString(), addressType: 'others',
-      zoneId: _responseModel.isSuccess ? int.parse(_responseModel.message) : 0,
+      zoneId: _responseModel.isSuccess ? _responseModel.zoneIds[0] : 0, zoneIds: _responseModel.zoneIds,
       address: _addressFromGeocode,
     );
     _loading = false;
@@ -105,22 +106,26 @@ class LocationController extends GetxController implements GetxService {
     return _addressModel;
   }
 
-  Future<ResponseModel> getZone(String lat, String long, bool markerLoad) async {
+  Future<ZoneResponseModel> getZone(String lat, String long, bool markerLoad) async {
     if(markerLoad) {
       _loading = true;
     }else {
       _isLoading = true;
     }
     update();
-    ResponseModel _responseModel;
+    ZoneResponseModel _responseModel;
     Response response = await locationRepo.getZone(lat, long);
     if(response.statusCode == 200) {
       _inZone = true;
-      _zoneID = response.body['zone_id'];
-      _responseModel = ResponseModel(true, response.body['zone_id'].toString());
+      _zoneID = int.parse(jsonDecode(response.body['zone_id'])[0].toString());
+      List<int> _zoneIds = [];
+      jsonDecode(response.body['zone_id']).forEach((zoneId) {
+        _zoneIds.add(int.parse(zoneId.toString()));
+      });
+      _responseModel = ZoneResponseModel(true, '', _zoneIds);
     }else {
       _inZone = false;
-      _responseModel = ResponseModel(false, response.statusText);
+      _responseModel = ZoneResponseModel(false, response.statusText, []);
     }
     if(markerLoad) {
       _loading = false;
@@ -147,7 +152,7 @@ class LocationController extends GetxController implements GetxService {
             heading: 1, accuracy: 1, altitude: 1, speedAccuracy: 1, speed: 1,
           );
         }
-        ResponseModel _responseModel = await getZone(position.target.latitude.toString(), position.target.longitude.toString(), true);
+        ZoneResponseModel _responseModel = await getZone(position.target.latitude.toString(), position.target.longitude.toString(), true);
         _buttonDisabled = !_responseModel.isSuccess;
         if (_changeAddress) {
           String _addressFromGeocode = await getAddressFromGeocode(LatLng(position.target.latitude, position.target.longitude));
@@ -248,7 +253,7 @@ class LocationController extends GetxController implements GetxService {
 
   Future<bool> saveUserAddress(AddressModel address) async {
     String userAddress = jsonEncode(address.toJson());
-    return await locationRepo.saveUserAddress(userAddress, address.zoneId);
+    return await locationRepo.saveUserAddress(userAddress, address.zoneIds);
   }
 
   AddressModel getUserAddress() {
@@ -286,7 +291,9 @@ class LocationController extends GetxController implements GetxService {
     Get.find<LocationController>().getZone(address.latitude, address.longitude, false).then((response) async {
       if (response.isSuccess) {
         Get.find<CartController>().clearCartList();
-        address.zoneId = int.parse(response.message);
+        address.zoneId = response.zoneIds[0];
+        address.zoneIds = [];
+        address.zoneIds.addAll(response.zoneIds);
         autoNavigate(address, fromSignUp, route, canRoute, isDesktop);
       } else {
         Get.back();

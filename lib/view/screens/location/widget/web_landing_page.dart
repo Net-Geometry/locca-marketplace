@@ -9,7 +9,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -186,7 +186,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                     onPressed: () async {
                       if(_address != null && _controller.text.trim().isNotEmpty) {
                         Get.dialog(CustomLoader(), barrierDismissible: false);
-                        ResponseModel _response = await Get.find<LocationController>().getZone(
+                        ZoneResponseModel _response = await Get.find<LocationController>().getZone(
                           _address.latitude, _address.longitude, false,
                         );
                         if(_response.isSuccess) {

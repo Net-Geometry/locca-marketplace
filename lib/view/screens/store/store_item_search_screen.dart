@@ -96,7 +96,7 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
             itemView: ItemsView(
               isStore: false, stores: null,
               items: storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel.items : null,
-              type: storeController.searchText != null ? storeController.searchType : null,
+              type: storeController.searchText.isNotEmpty ? storeController.searchType : null,
               inStorePage: true, onVegFilterTap: (String type) {
               storeController.getStoreSearchItemList(storeController.searchText, widget.storeID, 1, type);
             },

@@ -1,3 +1,4 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -7,7 +8,7 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/parcel_repo.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
@@ -71,9 +72,11 @@ class ParcelController extends GetxController implements GetxService {
           contactPersonName: Get.find<LocationController>().getUserAddress().contactPersonName,
           contactPersonNumber: Get.find<LocationController>().getUserAddress().contactPersonNumber,
         );
-        ResponseModel _response = await Get.find<LocationController>().getZone(_address.latitude, _address.longitude, false);
+        ZoneResponseModel _response = await Get.find<LocationController>().getZone(_address.latitude, _address.longitude, false);
         if (_response.isSuccess) {
-          _address.zoneId = int.parse(_response.message);
+          _address.zoneId =  _response.zoneIds[0];
+          _address.zoneIds = [];
+          _address.zoneIds.addAll(_response.zoneIds);
           if(isPickedUp) {
             setPickupAddress(_address, true);
           }else {
