@@ -110,25 +110,19 @@ class ItemTitleView extends StatelessWidget {
             ]),
             SizedBox(height: 5),
 
-            Row(children: [
-              Flexible(
-                child: Text(
-                  '${PriceConverter.convertPrice(_startingPrice, discount: item.discount, discountType: item.discountType)}'
-                      '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: item.discount, discountType: item.discountType)}' : ''}',
-                  style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
-                ),
-              ),
-              SizedBox(width: 10),
-
-              item.discount > 0 ? Flexible(
-                child: Text(
-                  '${PriceConverter.convertPrice(_startingPrice)}'
-                      '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}',
-                  style: robotoRegular.copyWith(color: Theme.of(context).hintColor, decoration: TextDecoration.lineThrough),
-                ),
-              ) : SizedBox(),
-            ]),
+            Text(
+              '${PriceConverter.convertPrice(_startingPrice, discount: item.discount, discountType: item.discountType)}'
+                  '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: item.discount, discountType: item.discountType)}' : ''}',
+              style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
+            ),
             SizedBox(height: 5),
+
+            item.discount > 0 ? Text(
+              '${PriceConverter.convertPrice(_startingPrice)}'
+                  '${_endingPrice!= null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}',
+              style: robotoRegular.copyWith(color: Theme.of(context).hintColor, decoration: TextDecoration.lineThrough),
+            ) : SizedBox(),
+            SizedBox(height: item.discount > 0 ? 5 : 0),
 
             Row(children: [
 

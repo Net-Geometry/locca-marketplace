@@ -49,16 +49,16 @@ class DetailsWebView extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 10),
-                      Container(height: 100, child: itemController.item.image != null ? ListView.builder(
+                      Container(height: 70, child: itemController.item.image != null ? ListView.builder(
                         itemCount: _imageList.length,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context,index){
                           return Padding(
-                            padding: const EdgeInsets.only(right: 5),
+                            padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
                             child: InkWell(
                               onTap: () => itemController.setSelect(index,true),
                               child: Container(
-                                width: 100,
+                                width: 70,
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                                   border: Border.all(color: index == itemController.productSelect ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,

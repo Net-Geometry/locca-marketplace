@@ -7,11 +7,13 @@ import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/item/widget/details_app_bar.dart';
 import 'package:sixam_mart/view/screens/item/widget/details_web_view.dart';
 import 'package:sixam_mart/view/screens/item/widget/item_image_view.dart';
@@ -233,12 +235,21 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
               width: 1170,
               padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: CustomButton(
-                buttonText: itemController.cartIndex != -1 ? 'already_added_in_cart'.tr : (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0) ? 'out_of_stock'.tr : 'add_to_cart'.tr,
-                onPressed: (itemController.cartIndex == -1 && (!Get.find<SplashController>().configModel.moduleConfig.module.stock || _stock > 0)) ?  () {
-                  if(itemController.cartIndex == -1 && (!Get.find<SplashController>().configModel.moduleConfig.module.stock || _stock > 0)) {
-                    Get.find<CartController>().addToCart(_cartModel, null);
-                    _key.currentState.shake();
-                    showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                buttonText: (Get.find<SplashController>().configModel.moduleConfig.module.stock && _stock <= 0) ? 'out_of_stock'.tr
+                    : itemController.item.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                onPressed: (!Get.find<SplashController>().configModel.moduleConfig.module.stock || _stock > 0) ?  () {
+                  if(!Get.find<SplashController>().configModel.moduleConfig.module.stock || _stock > 0) {
+                    if(itemController.item.availableDateStarts != null) {
+                      Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                        fromCart: false, cartList: [_cartModel],
+                      ));
+                    }else {
+                      if(itemController.cartIndex == -1) {
+                        Get.find<CartController>().addToCart(_cartModel, itemController.cartIndex);
+                      }
+                      _key.currentState.shake();
+                      showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                    }
                   }
                 } : null,
               ),

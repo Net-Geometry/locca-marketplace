@@ -27,12 +27,20 @@ class AddressDialog extends StatelessWidget {
           Expanded(
             child: Scrollbar(
               child: GetBuilder<LocationController>(builder: (locationController) {
+                // List<AddressModel> _addressList = [];
+                // if(locationController.addressList != null) {
+                //   for(int index=0; index<locationController.addressList.length; index++) {
+                //     if(locationController.getUserAddress().zoneIds.contains(locationController.addressList[index].zoneId)) {
+                //       _addressList.add(locationController.addressList);
+                //     }
+                //   }
+                // }
                 return Get.find<AuthController>().isLoggedIn() ? locationController.addressList != null ? locationController.addressList.length > 0 ? ListView.builder(
                   physics: AlwaysScrollableScrollPhysics(),
                   // shrinkWrap: true,
                   itemCount: locationController.addressList.length,
                   itemBuilder: (context, index) {
-                    if(locationController.addressList[index].zoneId == locationController.getUserAddress().zoneId) {
+                    if(locationController.getUserAddress().zoneIds.contains(locationController.addressList[index].zoneId)) {
                       return Center(child: SizedBox(width: 700, child: AddressWidget(
                         address: locationController.addressList[index],
                         fromAddress: false,

@@ -74,13 +74,17 @@ class ParcelController extends GetxController implements GetxService {
         );
         ZoneResponseModel _response = await Get.find<LocationController>().getZone(_address.latitude, _address.longitude, false);
         if (_response.isSuccess) {
-          _address.zoneId =  _response.zoneIds[0];
-          _address.zoneIds = [];
-          _address.zoneIds.addAll(_response.zoneIds);
-          if(isPickedUp) {
-            setPickupAddress(_address, true);
+          if(Get.find<LocationController>().getUserAddress().zoneIds.contains(_response.zoneIds[0])) {
+            _address.zoneId =  _response.zoneIds[0];
+            _address.zoneIds = [];
+            _address.zoneIds.addAll(_response.zoneIds);
+            if(isPickedUp) {
+              setPickupAddress(_address, true);
+            }else {
+              setDestinationAddress(_address);
+            }
           }else {
-            setDestinationAddress(_address);
+            showCustomSnackBar('your_selected_location_is_from_different_zone_store'.tr);
           }
         } else {
           showCustomSnackBar(_response.message);

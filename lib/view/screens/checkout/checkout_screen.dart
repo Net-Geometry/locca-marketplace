@@ -111,7 +111,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         )));
         if(locationController.addressList != null) {
           for(int index=0; index<locationController.addressList.length; index++) {
-            if(locationController.addressList[index].zoneId == Get.find<LocationController>().getUserAddress().zoneId) {
+            if(Get.find<LocationController>().getUserAddress().zoneIds.contains(locationController.addressList[index].zoneId)) {
               _addressList.add(DropdownMenuItem<int>(value: index, child: SizedBox(
                 width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
                 child: AddressWidget(
