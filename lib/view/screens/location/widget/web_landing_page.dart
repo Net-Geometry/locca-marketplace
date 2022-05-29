@@ -25,6 +25,7 @@ import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:url_launcher/url_launcher_string.dart';
+import 'package:intl/intl.dart' as intl;
 
 class WebLandingPage extends StatefulWidget {
   final bool fromSignUp;
@@ -42,6 +43,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
   AddressModel _address;
   ConfigModel _config = Get.find<SplashController>().configModel;
   Timer _timer;
+  bool _isRtl;
 
   @override
   void initState() {
@@ -60,6 +62,8 @@ class _WebLandingPageState extends State<WebLandingPage> {
 
   @override
   Widget build(BuildContext context) {
+    _isRtl = intl.Bidi.isRtlLanguage(Get.locale.languageCode);
+
     return SingleChildScrollView(
       physics: BouncingScrollPhysics(),
       child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(children: [
@@ -68,12 +72,12 @@ class _WebLandingPageState extends State<WebLandingPage> {
 
         Container(
           height: 250,
-          padding: EdgeInsets.only(left: 40),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
             color: Theme.of(context).primaryColor.withOpacity(0.05),
           ),
           child: Row(children: [
+            SizedBox(width: 40),
             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(AppConstants.APP_NAME, style: robotoBold.copyWith(fontSize: 35)),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
@@ -82,8 +86,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
               ),
             ])),
-            Expanded(child: ClipPath(clipper: CustomPath(), child: ClipRRect(
-              borderRadius: BorderRadius.horizontal(right: Radius.circular(Dimensions.RADIUS_DEFAULT)),
+            Expanded(child: ClipPath(clipper: CustomPath(isRtl: _isRtl), child: ClipRRect(
+              borderRadius: BorderRadius.horizontal(
+                right: _isRtl ? Radius.circular(0) : Radius.circular(Dimensions.RADIUS_DEFAULT),
+                left: _isRtl ? Radius.circular(Dimensions.RADIUS_DEFAULT) : Radius.circular(0),
+              ),
               child: CustomImage(
                 image: '${_config.baseUrls.landingPageImageUrl}/${_config.landingPageSettings != null
                     ? _config.landingPageSettings.topContentImage : ''}',
@@ -381,14 +388,25 @@ class _WebLandingPageState extends State<WebLandingPage> {
 }
 
 class CustomPath extends CustomClipper<Path> {
+  final bool isRtl;
+  CustomPath({@required this.isRtl});
+
   @override
   Path getClip(Size size) {
-    final path = Path()
-      ..moveTo(0, size.height)
-      ..lineTo(size.width*0.3, 0)
-      ..lineTo(size.width, 0)
-      ..lineTo(size.width, size.height)
-      ..close();
+    final path = Path();
+    if(isRtl) {
+      path..moveTo(0, size.height)
+        ..lineTo(size.width, size.height)
+        ..lineTo(size.width*0.7, 0)
+        ..lineTo(0, 0)
+        ..close();
+    }else {
+      path..moveTo(0, size.height)
+        ..lineTo(size.width*0.3, 0)
+        ..lineTo(size.width, 0)
+        ..lineTo(size.width, size.height)
+        ..close();
+    }
     return path;
   }
 
