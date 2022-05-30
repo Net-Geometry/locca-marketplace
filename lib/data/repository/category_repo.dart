@@ -11,7 +11,6 @@ class CategoryRepo {
   Future<Response> getCategoryList(bool allCategory) async {
     return await apiClient.getData(AppConstants.CATEGORY_URI, headers: allCategory ? {
       'Content-Type': 'application/json; charset=UTF-8',
-      AppConstants.MODULE_ID: '',
       AppConstants.LOCALIZATION_KEY: Get.find<LocalizationController>().locale.languageCode
           ?? AppConstants.languages[0].languageCode
     } : null);
