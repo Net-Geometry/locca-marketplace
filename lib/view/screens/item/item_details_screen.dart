@@ -9,7 +9,9 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -244,11 +246,25 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         fromCart: false, cartList: [_cartModel],
                       ));
                     }else {
-                      if(itemController.cartIndex == -1) {
-                        Get.find<CartController>().addToCart(_cartModel, itemController.cartIndex);
+                      if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId)) {
+                        Get.dialog(ConfirmationDialog(
+                          icon: Images.warning,
+                          title: 'are_you_sure_to_reset'.tr,
+                          description: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                              ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                          onYesPressed: () {
+                            Get.back();
+                            Get.find<CartController>().removeAllAndAddToCart(_cartModel);
+                            showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                          },
+                        ), barrierDismissible: false);
+                      } else {
+                        if(itemController.cartIndex == -1) {
+                          Get.find<CartController>().addToCart(_cartModel, itemController.cartIndex);
+                        }
+                        _key.currentState.shake();
+                        showCustomSnackBar('item_added_to_cart'.tr, isError: false);
                       }
-                      _key.currentState.shake();
-                      showCustomSnackBar('item_added_to_cart'.tr, isError: false);
                     }
                   }
                 } : null,
