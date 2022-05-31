@@ -9,7 +9,9 @@ import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -167,8 +169,22 @@ class DetailsWebView extends StatelessWidget {
                           child: CustomButton(
                             buttonText: itemController.cartIndex != -1 ? 'already_added_in_cart'.tr : (Get.find<SplashController>().configModel.moduleConfig.module.stock && stock <= 0) ? 'out_of_stock'.tr : 'add_to_cart'.tr,
                             onPressed: (itemController.cartIndex == -1 && (!Get.find<SplashController>().configModel.moduleConfig.module.stock || stock > 0)) ?  () {
-                              if(itemController.cartIndex == -1 && (!Get.find<SplashController>().configModel.moduleConfig.module.stock || stock > 0)) {
-                                Get.find<CartController>().addToCart(cartModel, null);
+                              if (Get.find<CartController>().existAnotherStoreItem(cartModel.item.storeId)) {
+                                Get.dialog(ConfirmationDialog(
+                                  icon: Images.warning,
+                                  title: 'are_you_sure_to_reset'.tr,
+                                  description: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
+                                      ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                  onYesPressed: () {
+                                    Get.back();
+                                    Get.find<CartController>().removeAllAndAddToCart(cartModel);
+                                    showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                                  },
+                                ), barrierDismissible: false);
+                              } else {
+                                if(itemController.cartIndex == -1) {
+                                  Get.find<CartController>().addToCart(cartModel, itemController.cartIndex);
+                                }
                                 showCustomSnackBar('item_added_to_cart'.tr, isError: false);
                               }
                             } : null,
