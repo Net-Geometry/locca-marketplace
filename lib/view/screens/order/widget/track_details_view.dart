@@ -75,7 +75,7 @@ class TrackDetailsView extends StatelessWidget {
             String url ='https://www.google.com/maps/dir/?api=1&destination=${track.store.latitude}'
                 ',${track.store.longitude}&mode=d';
             if (await canLaunchUrlString(url)) {
-              await launchUrlString(url);
+              await launchUrlString(url, mode: LaunchMode.externalApplication);
             }else {
               showCustomSnackBar('unable_to_launch_google_map'.tr);
             }
@@ -126,7 +126,7 @@ class TrackDetailsView extends StatelessWidget {
           InkWell(
             onTap: () async {
               if(await canLaunchUrlString('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}')) {
-                launchUrlString('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}');
+                launchUrlString('tel:${_takeAway ? track.store.phone : track.deliveryMan.phone}', mode: LaunchMode.externalApplication);
               }else {
                 showCustomSnackBar('${'can_not_launch'.tr} ${_takeAway ? track.store.phone : track.deliveryMan.phone}');
               }
