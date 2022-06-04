@@ -172,8 +172,8 @@ class DetailsWebView extends StatelessWidget {
                         SizedBox(width: 400, child: Row(children: [
                           Expanded(flex:5, child: Container(
                             child: CustomButton(
-                              buttonText: itemController.cartIndex != -1 ? 'already_added_in_cart'.tr : (Get.find<SplashController>().configModel.moduleConfig.module.stock && stock <= 0) ? 'out_of_stock'.tr : 'add_to_cart'.tr,
-                              onPressed: (itemController.cartIndex == -1 && (!Get.find<SplashController>().configModel.moduleConfig.module.stock || stock > 0)) ?  () {
+                              buttonText: itemController.cartIndex != -1 ? 'update_in_cart'.tr : (Get.find<SplashController>().configModel.moduleConfig.module.stock && stock <= 0) ? 'out_of_stock'.tr : 'add_to_cart'.tr,
+                              onPressed: (!Get.find<SplashController>().configModel.moduleConfig.module.stock || stock > 0) ?  () {
                                 if (Get.find<CartController>().existAnotherStoreItem(cartModel.item.storeId)) {
                                   Get.dialog(ConfirmationDialog(
                                     icon: Images.warning,
