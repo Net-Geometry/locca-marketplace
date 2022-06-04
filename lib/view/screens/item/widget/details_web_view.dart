@@ -31,6 +31,9 @@ class DetailsWebView extends StatelessWidget {
       _imageList.add(itemController.item.image);
       _imageList.addAll(itemController.item.images);
 
+      String _baseUrl = itemController.item.availableDateStarts == null ? Get.find<SplashController>().
+      configModel.baseUrls.itemImageUrl : Get.find<SplashController>().configModel.baseUrls.campaignImageUrl;
+
       return SingleChildScrollView(child: ConstrainedBox(
         constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height -560),
         child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -47,7 +50,7 @@ class DetailsWebView extends StatelessWidget {
                         height: Get.size.height*0.5,
                         child: CustomImage(
                           fit: BoxFit.cover,
-                          image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${_imageList[itemController.productSelect]}',
+                          image: '$_baseUrl/${_imageList[itemController.productSelect]}',
                         ),
                       ),
                       SizedBox(height: 10),
@@ -69,7 +72,7 @@ class DetailsWebView extends StatelessWidget {
                                 padding: const EdgeInsets.all(2),
                                 child: CustomImage(
                                   fit: BoxFit.cover,
-                                  image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}/${_imageList[index]}',
+                                  image: '$_baseUrl/${_imageList[index]}',
                                 ),
                               ),
                             ),
