@@ -46,6 +46,7 @@ class _MapScreenState extends State<MapScreen> {
           child: Stack(children: [
             GoogleMap(
               initialCameraPosition: CameraPosition(target: _latLng, zoom: 17),
+              minMaxZoomPreference: MinMaxZoomPreference(0, 16),
               zoomGesturesEnabled: true,
               myLocationButtonEnabled: false,
               zoomControlsEnabled: false,

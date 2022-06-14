@@ -70,6 +70,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     : _initialPosition,
                 zoom: 17,
               ),
+              minMaxZoomPreference: MinMaxZoomPreference(0, 16),
               myLocationButtonEnabled: false,
               onMapCreated: (GoogleMapController mapController) {
                 _mapController = mapController;
