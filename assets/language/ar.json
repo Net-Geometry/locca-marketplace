@@ -492,5 +492,11 @@
   "not_provided": "غير مزود",
   "item_details": "تفاصيل العنصر",
   "enter_sender_name": "أدخل اسم المرسل",
-  "enter_sender_phone_number": "أدخل رقم هاتف المرسل"
+  "enter_sender_phone_number": "أدخل رقم هاتف المرسل",
+
+  "your_account_remove_successfully": "تمت إزالة حسابك بنجاح",
+  "there_is_a_problem_on_removing_your_account": "هناك مشكلة في إزالة حسابك",
+  "remove_account": "إزالة الحساب",
+  "are_you_sure_to_delete_account": "هل أنت متأكد من حذف حسابك?",
+  "it_will_remove_your_all_information": "سوف يزيل كل المعلومات الخاصة بك."
 }

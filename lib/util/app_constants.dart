@@ -77,6 +77,7 @@ class AppConstants {
   static const String PRIVACY_POLICY_URI = '/privacy-policy';
   static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
   static const String SUBSCRIPTION_URI = '/api/v1/newsletter/subscribe';
+  static const String CUSTOMER_REMOVE = '/api/v1/customer/remove-account';
 
   // Shared Key
   static const String THEME = '6ammart_theme';
