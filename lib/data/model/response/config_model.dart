@@ -43,6 +43,11 @@ class ConfigModel {
   List<SocialMedia> socialMedia;
   String footerText;
   LandingPageLinks landingPageLinks;
+  int loyaltyPointExchangeRate;
+  double loyaltyPointItemPurchasePoint;
+  int loyaltyPointStatus;
+  int minimumPointToTransfer;
+  int customerWalletStatus;
 
   ConfigModel(
       {this.businessName,
@@ -87,6 +92,11 @@ class ConfigModel {
         this.socialMedia,
         this.footerText,
         this.landingPageLinks,
+        this.loyaltyPointExchangeRate,
+        this.loyaltyPointItemPurchasePoint,
+        this.loyaltyPointStatus,
+        this.minimumPointToTransfer,
+        this.customerWalletStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -152,6 +162,11 @@ class ConfigModel {
     }
     footerText = json['footer_text'];
     landingPageLinks = json['landing_page_links'] != null ? LandingPageLinks.fromJson(json['landing_page_links']) : null;
+    loyaltyPointExchangeRate = json['loyalty_point_exchange_rate'];
+    loyaltyPointItemPurchasePoint = /*json['loyalty_point_item_purchase_point'].toDouble()*/ 10.0;
+    loyaltyPointStatus = json['loyalty_point_status'] ?? 1;
+    minimumPointToTransfer = json['minimum_point_to_transfer'];
+    customerWalletStatus = json['customer_wallet_status'] ?? 1;
   }
 
   Map<String, dynamic> toJson() {
@@ -214,6 +229,11 @@ class ConfigModel {
     if (this.landingPageLinks != null) {
       data['landing_page_links'] = this.landingPageLinks.toJson();
     }
+    data['loyalty_point_exchange_rate'] = this.loyaltyPointExchangeRate;
+    data['loyalty_point_item_purchase_point'] = this.loyaltyPointItemPurchasePoint;
+    data['loyalty_point_status'] = this.loyaltyPointStatus;
+    data['minimum_point_to_transfer'] = this.minimumPointToTransfer;
+    data['customer_wallet_status'] = this.customerWalletStatus;
     return data;
   }
 }

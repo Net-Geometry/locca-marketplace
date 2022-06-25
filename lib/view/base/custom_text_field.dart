@@ -18,6 +18,7 @@ class CustomTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final String prefixIcon;
   final bool divider;
+  final TextAlign textAlign;
 
   CustomTextField(
       {this.hintText = 'Write something...',
@@ -33,7 +34,8 @@ class CustomTextField extends StatefulWidget {
       this.prefixIcon,
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
-      this.divider = false}
+      this.divider = false,
+      this.textAlign = TextAlign.start}
   );
 
   @override
@@ -51,6 +53,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           maxLines: widget.maxLines,
           controller: widget.controller,
           focusNode: widget.focusNode,
+          textAlign: widget.textAlign,
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
           textInputAction: widget.inputAction,
           keyboardType: widget.inputType,

@@ -8,6 +8,8 @@ class UserInfoModel {
   String password;
   int orderCount;
   int memberSinceDays;
+  double walletBalance;
+  int loyaltyPoint;
 
   UserInfoModel(
       {this.id,
@@ -18,7 +20,9 @@ class UserInfoModel {
         this.phone,
         this.password,
         this.orderCount,
-        this.memberSinceDays});
+        this.memberSinceDays,
+        this.walletBalance,
+        this.loyaltyPoint});
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -30,6 +34,8 @@ class UserInfoModel {
     password = json['password'];
     orderCount = json['order_count'];
     memberSinceDays = json['member_since_days'];
+    walletBalance = json['wallet_balance'].toDouble();
+    loyaltyPoint = json['loyalty_point'];
   }
 
   Map<String, dynamic> toJson() {
@@ -43,6 +49,8 @@ class UserInfoModel {
     data['password'] = this.password;
     data['order_count'] = this.orderCount;
     data['member_since_days'] = this.memberSinceDays;
+    data['wallet_balance'] = this.walletBalance;
+    data['loyalty_point'] = this.loyaltyPoint;
     return data;
   }
 }
