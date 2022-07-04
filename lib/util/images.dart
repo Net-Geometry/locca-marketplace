@@ -73,4 +73,7 @@ class Images {
   static const String sender = 'assets/image/sender.png';
   static const String wallet = 'assets/image/wallet.png';
   static const String loyal = 'assets/image/loyal.png';
+  static const String refer_image = 'assets/image/refer_a_friend.png';
+  static const String earn_money = 'assets/image/earn_money.png';
+  static const String refer_code = 'assets/image/refer_code.png';
 }

@@ -29,6 +29,7 @@ class PlaceOrderBody {
   String _streetNumber;
   String _house;
   String _floor;
+  String _dmTips;
 
   PlaceOrderBody(
       {@required List<Cart> cart,
@@ -55,7 +56,7 @@ class PlaceOrderBody {
         @required String streetNumber,
         @required String house,
         @required String floor,
-
+        @required String dmTips,
       }) {
     this._cart = cart;
     this._couponDiscountAmount = couponDiscountAmount;
@@ -81,6 +82,7 @@ class PlaceOrderBody {
     this._streetNumber = streetNumber;
     this._house = house;
     this._floor = floor;
+    this._dmTips = dmTips;
   }
 
   List<Cart> get cart => _cart;
@@ -106,6 +108,7 @@ class PlaceOrderBody {
   String get streetNumber => _streetNumber;
   String get house => _house;
   String get floor => _floor;
+  String get dmTips => _dmTips;
 
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -137,6 +140,7 @@ class PlaceOrderBody {
     _streetNumber = json['road'];
     _house = json['apartment'];
     _floor = json['floor'];
+    _dmTips = json['dm_tips'];
   }
 
   Map<String, String> toJson() {
@@ -183,6 +187,7 @@ class PlaceOrderBody {
     data['road'] = this._streetNumber;
     data['house'] = this._house;
     data['floor'] = this._floor;
+    data['dm_tips'] = this._dmTips;
     return data;
   }
 }

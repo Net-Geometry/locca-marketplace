@@ -102,6 +102,10 @@ class AppConstants {
   static const String MODULE_ID = 'moduleId';
   static const String LOCALIZATION_KEY = 'X-localization';
 
+
+  // Delivery Tips
+  static List<int> tips = [0, 5, 10, 15, 20, 30, 50];
+
   static List<ChooseUsModel> whyChooseUsList = [
     ChooseUsModel(icon: Images.landing_trusted, title: 'trusted_by_customers_and_store_owners'),
     ChooseUsModel(icon: Images.landing_stores, title: 'thousands_of_stores'),

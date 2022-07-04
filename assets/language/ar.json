@@ -499,5 +499,24 @@
   "remove_account": "إزالة الحساب",
   "are_you_sure_to_delete_account": "هل أنت متأكد من حذف حسابك?",
   "it_will_remove_your_all_information": "سوف يزيل كل المعلومات الخاصة بك.",
-  "no_restaurant_data_found": "لم يتم العثور على بيانات مطعم"
+  "no_restaurant_data_found": "لم يتم العثور على بيانات مطعم",
+
+  "loyalty_points": "نقاط الولاء",
+  "wallet_amount": "مبلغ المحفظة",
+  "convert_to_currency": "تحويل إلى عملة",
+  "transaction_history": "تاريخ المعاملات",
+  "pay_from_your_existing_balance": "ادفع من رصيدك الحالي",
+  "wallet_payment": "دفع المحفظة",
+  "delivery_man_tips": "نصائح رجل التوصيل ",
+  "enter_amount": "أدخل المبلغ",
+  "refer_and_earn": "الإحالة وكسب",
+  "earn_money_on_every_referral": "كسب المال على كل إحالة",
+  "one_referral": "1 الإحالة",
+  "refer_your_code_to_your_friend": "إحالة الكود الخاص بك إلى أصدقائك",
+  "get": "يحصل",
+  "on_joining": "عند الانضمام",
+  "your_referral_code": "رمز الإحالة الخاص بك",
+  "referral_code_copied": "تم نسخ رمز الإحالة",
+  "tap_to_copy": "انقر للنسخ",
+  "share": "شارك"
 }

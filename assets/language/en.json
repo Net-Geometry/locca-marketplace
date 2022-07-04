@@ -499,5 +499,24 @@
   "delete_account": "Delete Account",
   "are_you_sure_to_delete_account": "Are you sure to delete your account?",
   "it_will_remove_your_all_information": "It will remove your all information.",
-  "no_restaurant_data_found": "No restaurant data found"
+  "no_restaurant_data_found": "No restaurant data found",
+
+  "loyalty_points": "Loyalty Points",
+  "wallet_amount": "Wallet Amount",
+  "convert_to_currency": "Convert To Currency",
+  "transaction_history": "Transaction History",
+  "pay_from_your_existing_balance": "Pay from your existing balance",
+  "wallet_payment": "Wallet Payment",
+  "delivery_man_tips": "Delivery Man Tips ",
+  "enter_amount": "Enter Amount..",
+  "refer_and_earn": "Refer & Earn",
+  "earn_money_on_every_referral": "Earn money on every referral",
+  "one_referral": "1 Referral",
+  "refer_your_code_to_your_friend": "Refer your code to your friends",
+  "get": "Get",
+  "on_joining": "on joining",
+  "your_referral_code": "Your Referral Code",
+  "referral_code_copied": "Referral Code Copied",
+  "tap_to_copy": "Tap to copy",
+  "share": "Share"
 }

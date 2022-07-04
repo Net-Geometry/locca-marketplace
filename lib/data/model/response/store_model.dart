@@ -49,6 +49,7 @@ class Store {
   double avgRating;
   double tax;
   int ratingCount;
+  int featured;
   int selfDeliverySystem;
   bool posSystem;
   double deliveryCharge;
@@ -81,6 +82,7 @@ class Store {
         this.scheduleOrder,
         this.avgRating,
         this.tax,
+        this.featured,
         this.ratingCount,
         this.selfDeliverySystem,
         this.posSystem,
@@ -121,6 +123,7 @@ class Store {
     deliveryCharge = json['delivery_charge'].toDouble();
     open = json['open'];
     active = json['active'];
+    featured = json['featured'];
     deliveryTime = json['delivery_time'];
     veg = json['veg'];
     nonVeg = json['non_veg'];
@@ -162,6 +165,7 @@ class Store {
     data['open'] = this.open;
     data['active'] = this.active;
     data['veg'] = this.veg;
+    data['featured'] = this.featured;
     data['non_veg'] = this.nonVeg;
     data['module_id'] = this.moduleId;
     data['order_place_to_schedule_interval'] = this.orderPlaceToScheduleInterval;

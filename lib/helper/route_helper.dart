@@ -47,6 +47,7 @@ import 'package:sixam_mart/view/screens/parcel/parcel_location_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_request_screen.dart';
 import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
+import 'package:sixam_mart/view/screens/refer_and_earn/refer_and_earn_screen.dart';
 import 'package:sixam_mart/view/screens/store/all_store_screen.dart';
 import 'package:sixam_mart/view/screens/store/campaign_screen.dart';
 import 'package:sixam_mart/view/screens/store/store_item_search_screen.dart';
@@ -109,6 +110,7 @@ class RouteHelper {
   static const String order = '/order';
   static const String itemDetails = '/item-details';
   static const String wallet = '/wallet';
+  static const String referAndEarn = '/refer-and-earn';
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -195,6 +197,7 @@ class RouteHelper {
   static String getOrderRoute() => '$order';
   static String getItemDetailsRoute(int itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute(bool fromWallet) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}';
+  static String getReferAndEarnRoute() => '$referAndEarn';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -321,6 +324,7 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments != null ? Get.arguments : ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id'])), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () => getRoute(WalletScreen(fromWallet: Get.parameters['page'] == 'wallet'))),
+    GetPage(name: referAndEarn, page: () => getRoute(ReferAndEarnScreen())),
   ];
 
   static getRoute(Widget navigateTo) {

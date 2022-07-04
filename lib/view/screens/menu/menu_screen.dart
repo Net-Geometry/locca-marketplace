@@ -35,6 +35,9 @@ class _MenuScreenState extends State<MenuScreen> {
       MenuModel(icon: Images.terms, title: 'terms_conditions'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
     ];
 
+    if(Get.find<SplashController>().configModel.refEarningStatus == 1 ){
+      _menuList.add(MenuModel(icon: Images.refer_code, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute()));
+    }
     if(Get.find<SplashController>().configModel.customerWalletStatus == 1 ){
       _menuList.add(MenuModel(icon: Images.wallet, title: 'wallet'.tr, route: RouteHelper.getWalletRoute(true)));
     }
