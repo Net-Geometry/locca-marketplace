@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -37,20 +38,6 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
     Menu(icon: Images.support, title: 'help_support'.tr, onTap: () {
       Get.offNamed(RouteHelper.getSupportRoute());
     }),
-    Menu(icon: Images.log_out, title: Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, onTap: () {
-      Get.back();
-      if(Get.find<AuthController>().isLoggedIn()) {
-        Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
-          Get.find<AuthController>().clearSharedData();
-          Get.find<CartController>().clearCartList();
-          Get.find<WishListController>().removeWishes();
-          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-        }), useSafeArea: false);
-      }else {
-        Get.find<WishListController>().removeWishes();
-        Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
-      }
-    }),
   ];
 
   static const _initialDelayTime = Duration(milliseconds: 200);
@@ -66,6 +53,37 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
   @override
   void initState() {
     super.initState();
+
+    if(Get.find<SplashController>().configModel.customerWalletStatus == 1) {
+      _menuList.add(Menu(icon: Images.wallet, title: 'wallet'.tr, onTap: () {
+        Get.offNamed(RouteHelper.getWalletRoute(true));
+      }));
+    }
+
+    if(Get.find<SplashController>().configModel.loyaltyPointStatus == 1) {
+      _menuList.add(Menu(icon: Images.loyal, title: 'loyalty_points'.tr, onTap: () {
+        Get.offNamed(RouteHelper.getWalletRoute(false));
+      }));
+    }
+    if(Get.find<SplashController>().configModel.refEarningStatus == 1) {
+      _menuList.add(Menu(icon: Images.refer_code, title: 'refer_and_earn'.tr, onTap: () {
+        Get.offNamed(RouteHelper.getReferAndEarnRoute());
+      }));
+    }
+    _menuList.add(Menu(icon: Images.log_out, title: Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, onTap: () {
+      Get.back();
+      if(Get.find<AuthController>().isLoggedIn()) {
+        Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
+          Get.find<AuthController>().clearSharedData();
+          Get.find<CartController>().clearCartList();
+          Get.find<WishListController>().removeWishes();
+          Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+        }), useSafeArea: false);
+      }else {
+        Get.find<WishListController>().removeWishes();
+        Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+      }
+    }));
 
     _createAnimationIntervals();
 
