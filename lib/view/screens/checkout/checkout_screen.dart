@@ -517,8 +517,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           icon: Images.digital_payment,
                           title: 'digital_payment'.tr,
                           subtitle: 'faster_and_safe_way'.tr,
-                          isSelected: /*_isCashOnDeliveryActive ?*/ orderController.paymentMethodIndex == 1 /*: orderController.paymentMethodIndex == 0*/,
-                          onTap: () => orderController.setPaymentMethod(/*_isCashOnDeliveryActive ?*/ 1 /*: 0*/),
+                          isSelected: orderController.paymentMethodIndex == 1,
+                          onTap: () => orderController.setPaymentMethod(1),
                         ) : SizedBox(),
                         _isWalletActive ? PaymentButton(
                           icon: Images.wallet,

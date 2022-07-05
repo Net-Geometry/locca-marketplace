@@ -32,9 +32,7 @@ class _WalletScreenState extends State<WalletScreen> {
   void initState() {
     super.initState();
     if(_isLoggedIn){
-      if(Get.find<UserController>().userInfoModel == null) {
-        Get.find<UserController>().getUserInfo();
-      }
+      Get.find<UserController>().getUserInfo();
       Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet);
 
       Get.find<WalletController>().setOffset(1);
@@ -112,17 +110,16 @@ class _WalletScreenState extends State<WalletScreen> {
                                           ])
                                           : Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
 
-                                        Text(
-                                          userController.userInfoModel.loyaltyPoint == null ? '0' : userController.userInfoModel.loyaltyPoint.toString(),
-                                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyText1.color),
-                                        ),
-                                        Text(
-                                          'loyalty_points'.tr + ' !',
-                                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyText1.color),
-                                        ),
-                                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-
-                                      ],)
+                                            Text(
+                                              userController.userInfoModel.loyaltyPoint == null ? '0' : userController.userInfoModel.loyaltyPoint.toString(),
+                                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyText1.color),
+                                            ),
+                                            Text(
+                                              'loyalty_points'.tr + ' !',
+                                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyText1.color),
+                                            ),
+                                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                      ])
                                     ]),
                                   ),
 

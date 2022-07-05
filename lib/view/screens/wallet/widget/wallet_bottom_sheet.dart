@@ -27,7 +27,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
     print(widget.fromWallet);
 
     int _exchangePointRate = Get.find<SplashController>().configModel.loyaltyPointExchangeRate;
-    int _minimumExchangePoint = Get.find<SplashController>().configModel.minimumPointToTransfer;
+    int _minimumExchangePoint = Get.find<SplashController>().configModel.minimumPointToTransfer ?? 0 ;
 
     return Container(
       width: 550,

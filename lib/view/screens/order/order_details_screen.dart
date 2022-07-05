@@ -352,7 +352,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       Text('(+) ${PriceConverter.convertPrice(_dmTips)}', style: robotoRegular),
                     ],
                   ) : SizedBox(),
-                  SizedBox(height: 10),
+                  SizedBox(height: _dmTips > 0 ? 10 : 0),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('delivery_fee'.tr, style: robotoRegular),

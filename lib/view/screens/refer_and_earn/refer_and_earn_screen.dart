@@ -32,12 +32,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
-    // if(Get.find<SplashController>().configModel == null){
-    //   Get.find<SplashController>().getConfigData();
-    // }
-    // Get.find<UserController>().getUserInfo();
     if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
-      print('user model empty');
       Get.find<UserController>().getUserInfo();
     }
   }
@@ -58,7 +53,8 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
               Text(
-                  'one_referral'.tr + '= ' + PriceConverter.convertPrice(Get.find<SplashController>().configModel != null ? Get.find<SplashController>().configModel.refEarningExchangeRate.toDouble() : 0.0),
+                  'one_referral'.tr + '= ' + PriceConverter.convertPrice(Get.find<SplashController>().configModel != null
+                      ? Get.find<SplashController>().configModel.refEarningExchangeRate.toDouble() : 0.0),
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
               ),
               SizedBox(height: 40),
@@ -105,9 +101,10 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                     height: 50, decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
                     child: (Get.find<UserController>().userInfoModel != null) ? Row(children: [
                       Expanded(
-                          child: Text('${Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.refCode : ''}',
-                              style: robotoBlack.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraLarge),
-                          ),
+                        child: Text(
+                          '${Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel.refCode ?? '' : ''}',
+                          style: robotoBlack.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraLarge),
+                        ),
                       ),
                       InkWell(
                         onTap: () {
@@ -116,7 +113,8 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                             showCustomSnackBar('referral_code_copied'.tr, isError: false);
                           }
                         },
-                          child: Text('tap_to_copy'.tr, style: robotoMedium)),
+                        child: Text('tap_to_copy'.tr, style: robotoMedium),
+                      ),
                     ]) : CircularProgressIndicator(),
                   ),
                 ),

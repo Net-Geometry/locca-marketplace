@@ -54,7 +54,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
           }
         }
         
-        return Center(
+        return orderController.trackModel != null ? Center(
           child: SingleChildScrollView(
             child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -103,7 +103,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
               ),
             ]))),
           ),
-        );
+        ) : Center(child: CircularProgressIndicator());
       }),
     );
   }
