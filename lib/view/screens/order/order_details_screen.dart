@@ -252,7 +252,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   (_parcel && _order.parcelCategory == null) ? Text(
                     'no_parcel_category_data_found'.tr,
-                  ) : _order.store != null ? Row(children: [
+                  ) : (!_parcel && _order.store == null) ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                    child: Text('no_restaurant_data_found'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                  )) : Row(children: [
 
                     ClipOval(child: CustomImage(
                       image: _parcel ? '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}/${_order.parcelCategory.image}'
@@ -288,10 +291,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     ) : SizedBox(),
 
-                  ]) : Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
-                    child: Text('no_restaurant_data_found'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                  )),
+                  ]),
                 ])),
                 SizedBox(height: _parcel ? 0 : Dimensions.PADDING_SIZE_LARGE),
 
