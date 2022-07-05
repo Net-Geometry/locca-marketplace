@@ -148,8 +148,8 @@ class RouteHelper {
     return '$map?address=$_data&page=$page';
   }
   static String getAddressRoute() => '$address';
-  static String getOrderSuccessRoute(String orderID, String status, bool parcel) {
-    return '$orderSuccess?id=$orderID&type=${parcel ? 'parcel' : 'delivery'}&status=$status';
+  static String getOrderSuccessRoute(String orderID) {
+    return '$orderSuccess?id=$orderID';
   }
   static String getPaymentRoute(String id, int user, String type) => '$payment?id=$id&user=$user&type=$type';
   static String getCheckoutRoute(String page) => '$checkout?page=$page';
@@ -171,7 +171,7 @@ class RouteHelper {
   static String getReviewRoute() => '$rateReview';
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
   static String getCartRoute() => '$cart';
-  static String getAddAddressRoute(bool fromCheckout) => '$addAddress?page=${fromCheckout ? 'checkout' : 'address'}';
+  static String getAddAddressRoute(bool fromCheckout, int zoneId) => '$addAddress?page=${fromCheckout ? 'checkout' : 'address'}&zone_id=$zoneId';
   static String getEditAddressRoute(AddressModel address) {
     String _data = base64Url.encode(utf8.encode(jsonEncode(address.toJson())));
     return '$editAddress?data=$_data';
@@ -264,10 +264,7 @@ class RouteHelper {
       return getRoute(MapScreen(fromStore: Get.parameters['page'] == 'store', address: _data));
     }),
     GetPage(name: address, page: () => getRoute(AddressScreen())),
-    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(
-      orderID: Get.parameters['id'], success: Get.parameters['status'].contains('success'),
-      parcel: Get.parameters['type'] == 'parcel',
-    ))),
+    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id']))),
     GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
         id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user'],
     ))))),
@@ -298,7 +295,9 @@ class RouteHelper {
     GetPage(name: support, page: () => getRoute(SupportScreen())),
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),
     GetPage(name: cart, page: () => getRoute(CartScreen(fromNav: false))),
-    GetPage(name: addAddress, page: () => getRoute(AddAddressScreen(fromCheckout: Get.parameters['page'] == 'checkout'))),
+    GetPage(name: addAddress, page: () => getRoute(AddAddressScreen(
+      fromCheckout: Get.parameters['page'] == 'checkout', zoneId: int.parse(Get.parameters['zone_id']),
+    ))),
     GetPage(name: editAddress, page: () => getRoute(AddAddressScreen(
       fromCheckout: false,
       address: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['data'].replaceAll(' ', '+'))))),

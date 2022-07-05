@@ -108,29 +108,29 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: MenuDrawer(),
       body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
-        List<DropdownMenuItem<int>> _addressList = [];
-        _addressList.add(DropdownMenuItem<int>(value: -1, child: SizedBox(
-          width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
-          child: AddressWidget(
-            address: Get.find<LocationController>().getUserAddress(),
-            fromAddress: false, fromCheckout: true,
-          ),
-        )));
-        if(locationController.addressList != null) {
-          for(int index=0; index<locationController.addressList.length; index++) {
-            if(Get.find<LocationController>().getUserAddress().zoneIds.contains(locationController.addressList[index].zoneId)) {
-              _addressList.add(DropdownMenuItem<int>(value: index, child: SizedBox(
-                width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
-                child: AddressWidget(
-                  address: locationController.addressList[index],
-                  fromAddress: false, fromCheckout: true,
-                ),
-              )));
+        return GetBuilder<StoreController>(builder: (storeController) {
+          List<DropdownMenuItem<int>> _addressList = [];
+          _addressList.add(DropdownMenuItem<int>(value: -1, child: SizedBox(
+            width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
+            child: AddressWidget(
+              address: Get.find<LocationController>().getUserAddress(),
+              fromAddress: false, fromCheckout: true,
+            ),
+          )));
+          if(locationController.addressList != null && storeController.store != null) {
+            for(int index=0; index<locationController.addressList.length; index++) {
+              if(locationController.addressList[index].zoneIds.contains(storeController.store.zoneId)) {
+                _addressList.add(DropdownMenuItem<int>(value: index, child: SizedBox(
+                  width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
+                  child: AddressWidget(
+                    address: locationController.addressList[index],
+                    fromAddress: false, fromCheckout: true,
+                  ),
+                )));
+              }
             }
           }
-        }
 
-        return GetBuilder<StoreController>(builder: (storeController) {
           bool _todayClosed = false;
           bool _tomorrowClosed = false;
           if(storeController.store != null) {
@@ -204,7 +204,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               }
 
               _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
-              double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + _tax;
+              double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + _tax + orderController.tips;
 
               return (orderController.distance != null && locationController.addressList != null) ? Column(
                 children: [
@@ -231,15 +231,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             Text('deliver_to'.tr, style: robotoMedium),
                             TextButton.icon(
                               onPressed: () async {
-                                var _address = await Get.toNamed(RouteHelper.getAddAddressRoute(true));
+                                var _address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, storeController.store.zoneId));
                                 if(_address != null) {
-                                  orderController.getDistanceInKM(
-                                    LatLng(
-                                      double.parse(_address.latitude),
-                                      double.parse(_address.longitude),
-                                    ),
-                                    LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
-                                  );
+                                  if(storeController.store.selfDeliverySystem == 0) {
+                                    orderController.getDistanceInKM(
+                                      LatLng(double.parse(_address.latitude), double.parse(_address.longitude)),
+                                      LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
+                                    );
+                                  }
                                   _streetNumberController.text = _address.streetNumber ?? '';
                                   _houseController.text = _address.house ?? '';
                                   _floorController.text = _address.floor ?? '';
@@ -590,6 +589,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
                         ]),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                        (Get.find<SplashController>().configModel.dmTipsStatus == 1) ? Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('delivery_man_tips'.tr, style: robotoRegular),
+                            Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular),
+                          ],
+                        ) : SizedBox.shrink(),
+                        SizedBox(height: Get.find<SplashController>().configModel.dmTipsStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('delivery_fee'.tr, style: robotoRegular),
                           _deliveryCharge == -1 ? Text(
@@ -646,22 +655,21 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
       Get.find<OrderController>().stopLoader();
       HomeScreen.loadData(true);
-      if((_isCashOnDeliveryActive && Get.find<OrderController>().paymentMethodIndex == 0) || (_isWalletActive && Get.find<OrderController>().paymentMethodIndex == 2)) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success', false));
+      if(_isCashOnDeliveryActive && Get.find<OrderController>().paymentMethodIndex == 1) {
+        if(GetPlatform.isWeb) {
+          Get.back();
+          String hostname = html.window.location.hostname;
+          String protocol = html.window.location.protocol;
+          String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+              .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          html.window.open(selectedUrl,"_self");
+        } else{
+          Get.offNamed(RouteHelper.getPaymentRoute(
+            orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType,
+          ));
+        }
       }else {
-       if(GetPlatform.isWeb) {
-         Get.back();
-         String hostname = html.window.location.hostname;
-         String protocol = html.window.location.protocol;
-         String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-             .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID'
-             '&type=${Get.find<OrderController>().orderType}&status=';
-         html.window.open(selectedUrl,"_self");
-       } else{
-         Get.offNamed(RouteHelper.getPaymentRoute(
-           orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType,
-         ));
-       }
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
       Get.find<OrderController>().clearPrevData();
       Get.find<CouponController>().removeCouponData(false);

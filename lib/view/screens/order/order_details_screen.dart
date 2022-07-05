@@ -93,6 +93,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double _couponDiscount = 0;
           double _tax = 0;
           double _addOns = 0;
+          double _dmTips = 0;
           OrderModel _order = orderController.trackModel;
           bool _parcel = false;
           if(orderController.orderDetails != null) {
@@ -101,6 +102,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             _couponDiscount = _order.couponDiscountAmount;
             _discount = _order.storeDiscountAmount;
             _tax = _order.totalTaxAmount;
+            _dmTips = _order.dmTips;
             for(OrderDetailsModel orderDetails in orderController.orderDetails) {
               for(AddOn addOn in orderDetails.addOns) {
                 _addOns = _addOns + (addOn.price * addOn.quantity);
@@ -109,7 +111,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             }
           }
           double _subTotal = _itemsPrice + _addOns;
-          double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount;
+          double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount + _dmTips;
 
           return orderController.orderDetails != null ? Column(children: [
 
@@ -156,7 +158,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     ),
                     child: Text(
-                      _order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : 'digital_payment'.tr,
+                      _order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : _order.paymentMethod == 'wallet' ? 'wallet_payment'.tr : 'digital_payment'.tr,
                       style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
                     ),
                   ),
@@ -341,6 +343,15 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     Text('vat_tax'.tr, style: robotoRegular),
                     Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
                   ]),
+                  SizedBox(height: 10),
+
+                  (_dmTips > 0) ? Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Text('delivery_man_tips'.tr, style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(_dmTips)}', style: robotoRegular),
+                    ],
+                  ) : SizedBox(),
                   SizedBox(height: 10),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

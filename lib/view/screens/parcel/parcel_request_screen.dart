@@ -250,6 +250,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 isSelected: parcelController.paymentIndex == 1,
                 onTap: () => parcelController.setPaymentIndex(1, true),
               ) : SizedBox(),
+              (Get.find<SplashController>().configModel.customerWalletStatus == 1 && parcelController.payerIndex == 0) ? PaymentButton(
+                icon: Images.wallet,
+                title: 'wallet_payment'.tr,
+                subtitle: 'pay_from_your_existing_balance'.tr,
+                isSelected: parcelController.paymentIndex == 2,
+                onTap: () => parcelController.setPaymentIndex(2, true),
+              ) : SizedBox(),
 
               SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
               ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, _charge) : SizedBox(),
@@ -267,19 +274,19 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   void orderCallback(bool isSuccess, String message, String orderID) {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
-      if(Get.find<ParcelController>().paymentIndex == 0) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, 'success', true));
-      }else {
+      if(Get.find<ParcelController>().paymentIndex == 1) {
         if(GetPlatform.isWeb) {
           Get.back();
           String hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&type=parcel&status=';
+              .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id, 'parcel'));
         }
+      }else {
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
       Get.find<OrderController>().updateTips(-1, notify: false);
     }else {
@@ -299,16 +306,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           Get.find<OrderController>().placeOrder(PlaceOrderBody(
             cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
             orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
-            paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery' : 'digital_payment', couponCode: null,
-            storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
+            paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery' : parcelController.paymentIndex == 1 ? 'digital_payment' : 'wallet',
+            couponCode: null, storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
             longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
             contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
             contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '',
             streetNumber: widget.pickedUpAddress.streetNumber ?? '', house: widget.pickedUpAddress.house ?? '',
             floor: widget.pickedUpAddress.floor ?? '',
-            discountAmount: 0, taxAmount: 0,
-            parcelCategoryId: widget.parcelCategory.id.toString(), chargePayer: parcelController.payerTypes[parcelController.payerIndex],
-            dmTips: _tipController.text.trim(),
+            discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
+            chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
           ), orderCallback);
         }
       },

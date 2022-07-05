@@ -75,6 +75,7 @@ class OrderModel {
   AddressModel deliveryAddress;
   AddressModel receiverDetails;
   ParcelCategoryModel parcelCategory;
+  double dmTips;
 
   OrderModel(
       {this.id,
@@ -116,6 +117,7 @@ class OrderModel {
         this.parcelCategory,
         this.store,
         this.orderAttachment,
+        this.dmTips,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -158,6 +160,7 @@ class OrderModel {
     deliveryAddress = json['delivery_address'] != null ? new AddressModel.fromJson(json['delivery_address']) : null;
     receiverDetails = json['receiver_details'] != null ? new AddressModel.fromJson(json['receiver_details']) : null;
     parcelCategory = json['parcel_category'] != null ? new ParcelCategoryModel.fromJson(json['parcel_category']) : null;
+    dmTips = json['dm_tips'].toDouble();
   }
 
   Map<String, dynamic> toJson() {
@@ -211,6 +214,7 @@ class OrderModel {
     if (this.parcelCategory != null) {
       data['parcel_category'] = this.parcelCategory.toJson();
     }
+    data['dm_tips'] = this.dmTips;
     return data;
   }
 }
