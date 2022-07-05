@@ -121,71 +121,73 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
     return Align(alignment: Alignment.topRight, child: Container(
       width: 300,
       decoration: BoxDecoration(borderRadius: BorderRadius.only(bottomLeft: Radius.circular(30)), color: Theme.of(context).cardColor),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
+      child: SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
+          children: [
 
-          Container(
-            padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE, horizontal: 25),
-            margin: EdgeInsets.only(right: 30),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.only(bottomRight: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
-              color: Theme.of(context).primaryColor,
+            Container(
+              padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE, horizontal: 25),
+              margin: EdgeInsets.only(right: 30),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.only(bottomRight: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+                color: Theme.of(context).primaryColor,
+              ),
+              alignment: Alignment.centerLeft,
+              child: Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20, color: Colors.white)),
             ),
-            alignment: Alignment.centerLeft,
-            child: Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20, color: Colors.white)),
-          ),
 
-          ListView.builder(
-            itemCount: _menuList.length,
-            physics: NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-            itemBuilder: (context, index) {
-              return AnimatedBuilder(
-                animation: _staggeredController,
-                builder: (context, child) {
-                  final animationPercent = Curves.easeOut.transform(
-                    _itemSlideIntervals[index].transform(_staggeredController.value),
-                  );
-                  final opacity = animationPercent;
-                  final slideDistance = (1.0 - animationPercent) * 150;
+            ListView.builder(
+              itemCount: _menuList.length,
+              physics: NeverScrollableScrollPhysics(),
+              shrinkWrap: true,
+              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+              itemBuilder: (context, index) {
+                return AnimatedBuilder(
+                  animation: _staggeredController,
+                  builder: (context, child) {
+                    final animationPercent = Curves.easeOut.transform(
+                      _itemSlideIntervals[index].transform(_staggeredController.value),
+                    );
+                    final opacity = animationPercent;
+                    final slideDistance = (1.0 - animationPercent) * 150;
 
-                  return Opacity(
-                    opacity: opacity,
-                    child: Transform.translate(
-                      offset: Offset(slideDistance, 0),
-                      child: child,
-                    ),
-                  );
-                },
-                child: InkWell(
-                  onTap: _menuList[index].onTap,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    child: Row(children: [
-
-                      Container(
-                        height: 60, width: 60, alignment: Alignment.center,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE),
-                          color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).errorColor : Colors.green,
-                        ),
-                        child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
+                    return Opacity(
+                      opacity: opacity,
+                      child: Transform.translate(
+                        offset: Offset(slideDistance, 0),
+                        child: child,
                       ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    );
+                  },
+                  child: InkWell(
+                    onTap: _menuList[index].onTap,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      child: Row(children: [
 
-                      Text(_menuList[index].title, style: robotoMedium),
+                        Container(
+                          height: 60, width: 60, alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE),
+                            color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).errorColor : Colors.green,
+                          ),
+                          child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
+                        ),
+                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                    ]),
+                        Text(_menuList[index].title, style: robotoMedium),
+
+                      ]),
+                    ),
                   ),
-                ),
-              );
-            },
-          ),
+                );
+              },
+            ),
 
-        ],
+          ],
+        ),
       ),
     ));
   }
