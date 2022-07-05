@@ -14,6 +14,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 
 class ReferAndEarnScreen extends StatefulWidget {
@@ -40,6 +41,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      endDrawer: MenuDrawer(),
       appBar: CustomAppBar(title: 'refer_and_earn'.tr),
       body: Center(
         child: SizedBox(
