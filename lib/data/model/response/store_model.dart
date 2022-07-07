@@ -125,7 +125,7 @@ class Store {
     deliveryCharge = json['delivery_charge'].toDouble();
     open = json['open'];
     active = json['active'];
-    featured = json['featured'];
+    featured = int.parse(json['featured'].toString());
     zoneId = json['zone_id'];
     deliveryTime = json['delivery_time'];
     veg = json['veg'];
