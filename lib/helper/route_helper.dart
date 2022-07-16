@@ -20,6 +20,7 @@ import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
 import 'package:sixam_mart/view/screens/category/category_item_screen.dart';
 import 'package:sixam_mart/view/screens/category/category_screen.dart';
+import 'package:sixam_mart/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
@@ -111,6 +112,8 @@ class RouteHelper {
   static const String itemDetails = '/item-details';
   static const String wallet = '/wallet';
   static const String referAndEarn = '/refer-and-earn';
+  static const String chatScreen = '/chat-screen';
+
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(int orderID) => '$splash?id=$orderID';
@@ -198,6 +201,10 @@ class RouteHelper {
   static String getItemDetailsRoute(int itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute(bool fromWallet) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}';
   static String getReferAndEarnRoute() => '$referAndEarn';
+  static String getChatRoute({OrderModel orderModel}) {
+    String _orderModel = base64Encode(utf8.encode(jsonEncode(orderModel)));
+    return '$chatScreen?order=$_orderModel';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -324,6 +331,11 @@ class RouteHelper {
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments != null ? Get.arguments : ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id'])), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () => getRoute(WalletScreen(fromWallet: Get.parameters['page'] == 'wallet'))),
     GetPage(name: referAndEarn, page: () => getRoute(ReferAndEarnScreen())),
+    GetPage(name: chatScreen, page: () {
+      ///TODO:
+      final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
+      return getRoute(ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null));
+      }),
   ];
 
   static getRoute(Widget navigateTo) {

@@ -107,6 +107,9 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     Get.find<SplashController>().initSharedData();
+    if(Get.find<LocationController>().getUserAddress() != null && Get.find<LocationController>().getUserAddress().zoneIds == null) {
+      Get.find<AuthController>().clearSharedAddress();
+    }
 
     return Scaffold(
       key: _globalKey,

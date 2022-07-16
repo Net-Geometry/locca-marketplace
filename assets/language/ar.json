@@ -539,5 +539,6 @@
   "add_fund_by_admin": "اضافة تمويل من قبل الادارة",
   "credit": "الإئتمان",
   "debit": "مدين",
-  "you_do_not_have_sufficient_balance_in_wallet": "ليس لديك رصيد كاف في المحفظة"
+  "you_do_not_have_sufficient_balance_in_wallet": "ليس لديك رصيد كاف في المحفظة",
+  "live_chat": "دردشة مباشرة"
 }

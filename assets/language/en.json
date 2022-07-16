@@ -539,5 +539,6 @@
   "add_fund_by_admin": "Add fund by admin",
   "credit": "Credit",
   "debit": "Debit",
-  "you_do_not_have_sufficient_balance_in_wallet": "You do not have sufficient balance in wallet"
+  "you_do_not_have_sufficient_balance_in_wallet": "You do not have sufficient balance in wallet",
+  "live_chat": "Live Chat"
 }

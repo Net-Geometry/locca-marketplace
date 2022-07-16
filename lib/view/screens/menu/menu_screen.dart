@@ -33,6 +33,7 @@ class _MenuScreenState extends State<MenuScreen> {
       MenuModel(icon: Images.policy, title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
       MenuModel(icon: Images.about_us, title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
       MenuModel(icon: Images.terms, title: 'terms_conditions'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+      MenuModel(icon: Images.chat, title: 'live_chat'.tr, route: RouteHelper.getChatRoute(orderModel: null)),
     ];
 
     if(Get.find<SplashController>().configModel.refEarningStatus == 1 ){
