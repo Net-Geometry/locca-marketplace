@@ -332,7 +332,6 @@ class RouteHelper {
     GetPage(name: wallet, page: () => getRoute(WalletScreen(fromWallet: Get.parameters['page'] == 'wallet'))),
     GetPage(name: referAndEarn, page: () => getRoute(ReferAndEarnScreen())),
     GetPage(name: chatScreen, page: () {
-      ///TODO:
       final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
       return getRoute(ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null));
       }),

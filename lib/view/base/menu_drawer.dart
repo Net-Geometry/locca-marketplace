@@ -38,6 +38,9 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
     Menu(icon: Images.support, title: 'help_support'.tr, onTap: () {
       Get.offNamed(RouteHelper.getSupportRoute());
     }),
+    Menu(icon: Images.chat, title: 'live_chat'.tr, onTap: () {
+      Get.offNamed(RouteHelper.getChatRoute(orderModel: null));
+    }),
   ];
 
   static const _initialDelayTime = Duration(milliseconds: 200);
