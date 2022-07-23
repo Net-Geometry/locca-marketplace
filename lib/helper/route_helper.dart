@@ -201,9 +201,9 @@ class RouteHelper {
   static String getItemDetailsRoute(int itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute(bool fromWallet) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}';
   static String getReferAndEarnRoute() => '$referAndEarn';
-  static String getChatRoute({OrderModel orderModel}) {
+  static String getChatRoute({@required OrderModel orderModel, @required bool isStore}) {
     String _orderModel = base64Encode(utf8.encode(jsonEncode(orderModel)));
-    return '$chatScreen?order=$_orderModel';
+    return '$chatScreen?order=$_orderModel&page=${isStore ? 'restaurant' : 'admin/deliveryMan'}';
   }
 
   static List<GetPage> routes = [
@@ -333,7 +333,7 @@ class RouteHelper {
     GetPage(name: referAndEarn, page: () => getRoute(ReferAndEarnScreen())),
     GetPage(name: chatScreen, page: () {
       final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
-      return getRoute(ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null));
+      return getRoute(ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null, isStore: Get.parameters['page'] == 'restaurant'));
       }),
   ];
 

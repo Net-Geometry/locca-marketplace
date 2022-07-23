@@ -38,7 +38,7 @@ class OrderDetailsScreen extends StatefulWidget {
 }
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
-  StreamSubscription _stream;
+  Timer _timer;
 
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
@@ -48,23 +48,25 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     Get.find<OrderController>().getOrderDetails(widget.orderId.toString());
   }
 
+  void _startApiCall(){
+    _timer = Timer.periodic(Duration(seconds: 10), (timer) {
+      Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
+    });
+  }
+
   @override
   void initState() {
     super.initState();
 
-    _stream = FirebaseMessaging.onMessage.listen((RemoteMessage message) {
-      print("onMessage on Details: ${message.data}");
-      _loadData(context, true);
-    });
-
     _loadData(context, false);
+    _startApiCall();
   }
 
   @override
   void dispose() {
     super.dispose();
 
-    _stream.cancel();
+    _timer?.cancel();
   }
 
   @override
@@ -291,6 +293,19 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     ) : SizedBox(),
 
+                    !_parcel ? TextButton.icon(
+                      onPressed: () async {
+                        _timer?.cancel();
+                        await Get.toNamed(RouteHelper.getChatRoute(orderModel: widget.orderModel, isStore: true));
+                        _startApiCall();
+                      },
+                      icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
+                      label: Text(
+                        'message'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                      ),
+                    ) : SizedBox(),
+
                   ]),
                 ])),
                 SizedBox(height: _parcel ? 0 : Dimensions.PADDING_SIZE_LARGE),
@@ -429,8 +444,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: CustomButton(
                 buttonText: parcel ? 'track_delivery'.tr : 'track_order'.tr,
                 margin: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                onPressed: () {
-                  Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
+                onPressed: () async{
+                  _timer?.cancel();
+                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
+                  _startApiCall();
                 },
               ),
             ) : SizedBox(),

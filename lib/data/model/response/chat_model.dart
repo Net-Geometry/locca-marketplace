@@ -32,57 +32,42 @@ class ChatModel {
 
 class Messages {
   int id;
-  int conversationId;
-  CustomerId customerId;
-  DeliverymanId deliverymanId;
+  int userId;
+  int adminId;
+  int restaurantId;
+  int deliverymanId;
   String message;
-  String reply;
-  List<String> attachment;
+  int checked;
   List<String> image;
   bool isReply;
   String createdAt;
   String updatedAt;
 
-  Messages(
-      {this.id,
-        this.conversationId,
-        this.customerId,
-        this.deliverymanId,
-        this.message,
-        this.reply,
-        this.attachment,
-        this.image,
-        this.isReply,
-        this.createdAt,
-        this.updatedAt});
+  Messages({
+    this.id,
+    this.userId,
+    this.adminId,
+    this.restaurantId,
+    this.deliverymanId,
+    this.message,
+    this.checked,
+    this.image,
+    this.isReply,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Messages.fromJson(Map<String, dynamic> json) {
     id = json['id'];
-    try{
-      conversationId = json['conversation_id'];
-    }catch(e){
-      conversationId = int.parse(json['conversation_id']);
-    }
-    if(json['customer_id']!=null){
-      customerId = json['customer_id'] != null
-          ? new CustomerId.fromJson(json['customer_id'])
-          : null;
-    }
-
-    if(json['deliveryman_id']!= null){
-      deliverymanId = json['deliveryman_id'] != null
-          ? new DeliverymanId.fromJson(json['deliveryman_id'])
-          : null;
-    }
+    userId = json['user_id'];
+    adminId = json['admin_id'];
+    restaurantId = json['restaurant_id'];
+    deliverymanId = json['deliveryman_id'];
     message = json['message'];
-    reply = json['reply'];
-    if(json['attachment']!=null && json['attachment']!=[]){
-      attachment = json['attachment'].cast<String>();
-    }
+    checked = json['checked'];
     if(json['image']!=null){
       image = json['image'].cast<String>();
     }
-
     isReply = json['is_reply'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
@@ -91,58 +76,17 @@ class Messages {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['id'] = this.id;
-    data['conversation_id'] = this.conversationId;
-    if (this.customerId != null) {
-      data['customer_id'] = this.customerId.toJson();
-    }
-    if (this.deliverymanId != null) {
-      data['deliveryman_id'] = this.deliverymanId.toJson();
-    }
+    data['user_id'] = this.userId;
+    data['admin_id'] = this.adminId;
+    data['restaurant_id'] = this.restaurantId;
+    data['deliveryman_id'] = this.deliverymanId;
     data['message'] = this.message;
-    data['reply'] = this.reply;
-    data['attachment'] = this.attachment;
+    data['checked'] = this.checked;
     data['image'] = this.image;
+    data['is_reply'] = this.isReply;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
 
-
-    return data;
-  }
-}
-
-class CustomerId {
-  String name;
-  String image;
-
-  CustomerId({this.name, this.image});
-
-  CustomerId.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    image = json['image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['image'] = this.image;
-    return data;
-  }
-}
-class DeliverymanId {
-  String name;
-  String image;
-
-  DeliverymanId({this.name, this.image});
-
-  DeliverymanId.fromJson(Map<String, dynamic> json) {
-    name = json['name'];
-    image = json['image'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
-    data['name'] = this.name;
-    data['image'] = this.image;
     return data;
   }
 }

@@ -85,8 +85,10 @@ class AppConstants {
   //MESSAGING
   static const String GET_DELIVERYMAN_MESSAGE_URI = '/api/v1/customer/message/get-order-message';
   static const String GET_ADMIN_MESSAGE_URL = '/api/v1/customer/message/get-admin-message';
+  static const String GET_STORE_MESSAGE_URL = '/api/v1/customer/message/get-store-message';
   static const String SEND_MESSAGE_TO_ADMIN_URL = '/api/v1/customer/message/send-admin-message';
   static const String SEND_MESSAGE_TO_DELIVERY_MAN_URL = '/api/v1/customer/message/send/customer';
+  static const String SEND_MESSAGE_TO_STORE_URL = '/api/v1/customer/message/send-store-message';
 
   // Shared Key
   static const String THEME = '6ammart_theme';

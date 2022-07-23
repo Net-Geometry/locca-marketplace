@@ -1,7 +1,9 @@
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/repository/chat_repo.dart';
@@ -12,7 +14,6 @@ class ChatController extends GetxController implements GetxService{
 
   List<bool> _showDate;
   List<XFile> _imageFiles;
-  // XFile _imageFile;
   bool _isSendButtonActive = false;
   bool _isSeen = false;
   bool _isSend = true;
@@ -22,7 +23,6 @@ class ChatController extends GetxController implements GetxService{
 
   List<bool> get showDate => _showDate;
   List<XFile> get imageFiles => _imageFiles;
-  // XFile get imageFile => _imageFile;
   bool get isSendButtonActive => _isSendButtonActive;
   bool get isSeen => _isSeen;
   bool get isSend => _isSend;
@@ -36,27 +36,25 @@ class ChatController extends GetxController implements GetxService{
   List <XFile>_chatImage = [];
   List<XFile> get chatImage => _chatImage;
 
-  Future<void> getDeliveryManMessages(int orderId) async {
-    Response response = await chatRepo.getDeliveryManMessage(orderId,1);
-    // _deliveryManMessages = [];
-    if (response != null && response.body['messages'] != {} && response.statusCode == 200) {
-      _messageList.addAll(ChatModel.fromJson(response.body).messages);
-    } else {
-      ApiChecker.checkApi(response);
+  Future<void> getMessages(int offset, OrderModel orderModel, bool isFirst, {bool isStore = false}) async {
+    if(isStore){
+      print('Come to chat with restaurant');
     }
-    update();
-  }
-
-  Future<void> getMessages(int offset, OrderModel orderModel, bool isFirst) async {
     Response _response;
     if(isFirst) {
       _messageList = [];
     }
-    //
     if(orderModel == null) {
-      _response = await chatRepo.getAdminMessage(1);
+      print('=================Come to chat with admin=============');
+      _response = await chatRepo.getAdminMessage(offset);
     }else {
-      _response = await chatRepo.getDeliveryManMessage(orderModel.id, 1);
+      if(isStore){
+        print('======================Come to chat with restaurant===================');
+        _response = await chatRepo.getStoreMessage(orderModel.store.id, 1);
+      }else{
+        print('=================Come to chat with deliveryman====================');
+        _response = await chatRepo.getDeliveryManMessage(orderModel.id, 1);
+      }
     }
     if (_response != null&& _response.body['messages'] != {} && _response.statusCode == 200) {
       _messageList = [];
@@ -86,45 +84,40 @@ class ChatController extends GetxController implements GetxService{
     update();
   }
 
-  Future<Response> sendMessageToDeliveryMan(String message, List<XFile> file, int orderId) async {
-    _isLoading = true;
-    // notifyListeners();
-    Response response = await chatRepo.sendMessageToDeliveryMan(message, file, orderId);
-    if (response.statusCode == 200) {
-      // _imageFiles = [];
-      // _chatImage = [];
-      file =[];
-      getDeliveryManMessages(orderId);
-      _isLoading = false;
-    } else {
-      print('===${response.statusCode}');
-    }
-    _imageFiles = [];
-    _chatImage = [];
-    _isSendButtonActive = false;
-    update();
-    _isLoading = false;
-    return response;
-  }
-
-  Future<Response> sendMessage(String message, OrderModel order) async {
+  Future<Response> sendMessage({@required String message, @required OrderModel order, @required bool isStore}) async {
     Response _response;
     _isLoading = true;
-    // notifyListeners();
+    update();
+
+    List<MultipartBody> _myImages = [];
+    _chatImage.forEach((image) {
+      _myImages.add(MultipartBody('images[]', image));
+    });
+
     if(order == null) {
-      _response = await chatRepo.sendMessageToAdmin(message, _chatImage);
+      _response = await chatRepo.sendMessageToAdmin(message, _myImages);
     }else {
-      _response = await chatRepo.sendMessageToDeliveryMan(message, _chatImage, order.id);
+      if(isStore){
+        _response = await chatRepo.sendMessageToRestaurant(message, _myImages, order.store.id);
+      }else{
+        _response = await chatRepo.sendMessageToDeliveryMan(message, _myImages, order.deliveryMan.id);
+      }
     }
+    print(_response.statusCode);
     if (_response.statusCode == 200) {
-      // _imageFiles = [];
-      // _chatImage = [];
-      getMessages(1, order, false);
+      if(order == null) {
+        getMessages(1, order, false, isStore: false);
+        print('---------again call admin---------');
+      }else {
+        if(isStore){
+          getMessages(1, order, false, isStore: true);
+          print('---------again call restaurant---------');
+        }else{
+          getMessages(1, order, false);
+          print('---------again call deliveryman---------');
+        }
+      }
       _isLoading = false;
-    } else {
-      // http.StreamedResponse r = _response;
-      // http.Response _response = await http.Response.fromStream(await _response.send());
-      // ApiChecker.checkApi(context, _response.stream.bytesToString());
     }
     _imageFiles = [];
     _chatImage = [];

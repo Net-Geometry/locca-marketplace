@@ -19,25 +19,20 @@ class ChatRepo {
     return await apiClient.getData('${AppConstants.GET_ADMIN_MESSAGE_URL}?offset=$offset&limit=100');
   }
 
-
-  Future<Response> sendMessageToDeliveryMan(String message, List<XFile> file, int orderId) async {
-    List<MultipartBody> _body;
-    for(int i=0; i<file.length;i++){
-      if(file != null) {
-        _body.add(MultipartBody('image[]', file[i]));
-      }
-    }
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_DELIVERY_MAN_URL, {'message': message, 'order_id': orderId.toString()}, _body);
+  Future<Response> getStoreMessage(int storeId, int offset) async {
+    return await apiClient.getData('${AppConstants.GET_STORE_MESSAGE_URL}?store_id=$storeId&offset=$offset&limit=100');
   }
 
-  Future<Response> sendMessageToAdmin(String message, List<XFile> file) async {
-    List<MultipartBody> _body;
-    for(int i=0; i<file.length;i++){
-      if(file != null) {
-        _body.add(MultipartBody('image[]', file[i]));
-      }
-    }
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_ADMIN_URL, {'message': message}, _body);
+  Future<Response> sendMessageToDeliveryMan(String message, List<MultipartBody> images, int deliverymanId) async {
+    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_DELIVERY_MAN_URL, {'message': message, 'deliveryman_id': deliverymanId.toString()}, images);
+  }
+
+  Future<Response> sendMessageToAdmin(String message, List<MultipartBody> images) async {
+    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_ADMIN_URL, {'message': message, 'admin_id': '1'}, images);
+  }
+
+  Future<Response> sendMessageToRestaurant(String message, List<MultipartBody> images, int restaurantId) async {
+    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_STORE_URL+'?store_id=$restaurantId', {'message': message}, images);
   }
 
 }

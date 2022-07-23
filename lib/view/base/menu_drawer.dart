@@ -39,7 +39,7 @@ class _MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateM
       Get.offNamed(RouteHelper.getSupportRoute());
     }),
     Menu(icon: Images.chat, title: 'live_chat'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getChatRoute(orderModel: null));
+      Get.offNamed(RouteHelper.getChatRoute(orderModel: null, isStore: false));
     }),
   ];
 

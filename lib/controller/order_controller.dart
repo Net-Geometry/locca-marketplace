@@ -162,6 +162,22 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
+  Future<ResponseModel> timerTrackOrder(String orderID) async {
+    _showCancelled = false;
+
+    Response response = await orderRepo.trackOrder(orderID);
+    if (response.statusCode == 200) {
+      _trackModel = OrderModel.fromJson(response.body);
+      _responseModel = ResponseModel(true, response.body.toString());
+    } else {
+      _responseModel = ResponseModel(false, response.statusText);
+      ApiChecker.checkApi(response);
+    }
+    update();
+
+    return _responseModel;
+  }
+
   Future<void> placeOrder(PlaceOrderBody placeOrderBody, Function(bool isSuccess, String message, String orderID) callback) async {
     _isLoading = true;
     update();
