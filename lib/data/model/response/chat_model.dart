@@ -39,7 +39,7 @@ class Messages {
   String message;
   int checked;
   List<String> image;
-  bool isReply;
+  int isReply;
   String createdAt;
   String updatedAt;
 

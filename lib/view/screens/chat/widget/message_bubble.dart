@@ -17,9 +17,9 @@ class MessageBubble extends StatefulWidget {
   final Messages messages;
   final bool isAdmin;
   final OrderModel orderModel;
-  final bool isRestaurant;
+  final bool isStore;
 
-  const MessageBubble({Key key, this.messages, this.isAdmin, this.orderModel, this.isRestaurant}) : super(key: key);
+  const MessageBubble({Key key, this.messages, this.isAdmin, this.orderModel, this.isStore}) : super(key: key);
 
   @override
   State<MessageBubble> createState() => _MessageBubbleState();
@@ -35,30 +35,35 @@ class _MessageBubbleState extends State<MessageBubble> {
 
     _baseUrl = Get.find<SplashController>().configModel.baseUrls;
 
-    if(widget.messages.isReply){
+    if(widget.messages.isReply == 1){
 
-      if(widget.messages.adminId != null && widget.isAdmin && !widget.isRestaurant){
+      if(widget.messages.adminId != null && widget.isAdmin && !widget.isStore){
+        print('admin chat start');
         _receiverName = Get.find<SplashController>().configModel.businessName;
         _receiverImage = _baseUrl.businessLogoUrl+'/'+(Get.find<SplashController>().configModel.logo ?? '');
       }
-      else if(widget.messages.deliverymanId != null && !widget.isRestaurant){
+      else if(widget.messages.deliverymanId != null && !widget.isStore){
+        print('deliveryman chat start');
+
         _receiverName = widget.orderModel.deliveryMan.fName + ' ' + widget.orderModel.deliveryMan.lName;
         _receiverImage = _baseUrl.deliveryManImageUrl+'/'+(widget.orderModel.deliveryMan.image ?? '');
       }
-      else if(widget.messages.restaurantId != null && widget.isRestaurant){
+      else if(widget.messages.restaurantId != null && widget.isStore){
+        print('store chat start');
+
         _receiverName = widget.orderModel.store.name;
         _receiverImage = _baseUrl.storeImageUrl+'/'+(widget.orderModel.store.logo ?? '');
       }
     }
 
-    return (widget.messages.isReply != null && widget.messages.isReply) ?
+    return (widget.messages.isReply != null && widget.messages.isReply == 1) ?
     Container(
       margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text(_receiverName ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        Text(_receiverName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -76,7 +81,7 @@ class _MessageBubbleState extends State<MessageBubble> {
             child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
 
-                  if(widget.messages.isReply != null && widget.messages.isReply)  Flexible(
+                  if(widget.messages.isReply != null && widget.messages.isReply == 1)  Flexible(
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).secondaryHeaderColor,
@@ -181,7 +186,7 @@ class _MessageBubbleState extends State<MessageBubble> {
                       itemBuilder: (BuildContext context, index){
                         return  widget.messages.image.length > 0 ?
                         InkWell(
-                          onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialog(imageUrl: widget.messages.image[index])),
+                          onTap: () => showDialog(context: context, builder: (ctx)  =>  ImageDialog(imageUrl: '${_baseUrl.chatImageUrl}/${widget.messages.image[index] ?? ''}')),
                           child: Padding(
                             padding: EdgeInsets.only(
                               left: Dimensions.PADDING_SIZE_SMALL , right:  0,

@@ -76,8 +76,8 @@ class _ChatScreenState extends State<ChatScreen> {
     final bool _isAdmin = widget.orderModel == null ? true : false;
 
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : ResponsiveHelper.isMobilePhone() && _isAdmin ? null
-          : AppBar(title: _isAdmin ? Text('${Get.find<SplashController>().configModel.businessName}')
+      appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar()
+        : AppBar(title: _isAdmin ? Text('${Get.find<SplashController>().configModel.businessName}')
           : widget.isStore ? Text(widget.orderModel.store.name)
           : Text(widget.orderModel.deliveryMan.fName +' '+ widget.orderModel.deliveryMan.lName),
           backgroundColor: Theme.of(context).primaryColor,
@@ -92,16 +92,16 @@ class _ChatScreenState extends State<ChatScreen> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(50),
                   child: CustomImage(
-                    image: _isAdmin ? '' : widget.isStore
-                        ? '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${widget.orderModel.store.logo}'
-                        : '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${widget.orderModel.deliveryMan.image}',
+                    image: _isAdmin ? '${Get.find<SplashController>().configModel.baseUrls.businessLogoUrl}/${(Get.find<SplashController>().configModel.logo ?? '')}' : widget.isStore
+                        ? '${Get.find<SplashController>().configModel.baseUrls.storeImageUrl}/${(widget.orderModel.store.logo ?? '')}'
+                        : '${Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl}/${(widget.orderModel.deliveryMan.image ?? '')}',
                   ),
                 ),
               ),
             )
           ]),
 
-      body: _isLoggedIn? SafeArea(
+      body: _isLoggedIn ? SafeArea(
         child: Center(
           child: Container(
             width: ResponsiveHelper.isDesktop(context) ? Dimensions.WEB_MAX_WIDTH : MediaQuery.of(context).size.width,
@@ -114,7 +114,7 @@ class _ChatScreenState extends State<ChatScreen> {
                       physics: AlwaysScrollableScrollPhysics(),
                       itemCount: chatController.messageList.length,
                       itemBuilder: (context, index){
-                        return MessageBubble(messages: chatController.messageList[index], isAdmin: _isAdmin, orderModel: widget.orderModel,isRestaurant: widget.isStore);
+                        return MessageBubble(messages: chatController.messageList[index], isAdmin: _isAdmin, orderModel: widget.orderModel, isStore: widget.isStore);
                       }) : SizedBox() : Center(child: CircularProgressIndicator()),
                 );
               }),
