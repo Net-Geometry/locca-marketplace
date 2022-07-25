@@ -6,7 +6,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.5;
 
-  static const String BASE_URL = 'http://192.168.68.151/6ammart-backend';
+  static const String BASE_URL = 'http://192.168.68.154/6ammart-backend';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -83,11 +83,11 @@ class AppConstants {
   static const String LOYALTY_POINT_TRANSFER_URL = '/api/v1/customer/loyalty-point/point-transfer';
 
   //MESSAGING
-  static const String GET_DELIVERYMAN_MESSAGE_URI = '/api/v1/customer/message/get-order-message';
+  static const String GET_DELIVERYMAN_MESSAGE_URI = '/api/v1/customer/message/get-deliveryman-message';
   static const String GET_ADMIN_MESSAGE_URL = '/api/v1/customer/message/get-admin-message';
   static const String GET_STORE_MESSAGE_URL = '/api/v1/customer/message/get-store-message';
   static const String SEND_MESSAGE_TO_ADMIN_URL = '/api/v1/customer/message/send-admin-message';
-  static const String SEND_MESSAGE_TO_DELIVERY_MAN_URL = '/api/v1/customer/message/send/customer';
+  static const String SEND_MESSAGE_TO_DELIVERYMAN_URL = '/api/v1/customer/message/send-deliveryman-message';
   static const String SEND_MESSAGE_TO_STORE_URL = '/api/v1/customer/message/send-store-message';
 
   // Shared Key

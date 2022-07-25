@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -63,7 +62,7 @@ class _MessageBubbleState extends State<MessageBubble> {
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text(_receiverName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        Text(_receiverName ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -135,6 +134,7 @@ class _MessageBubbleState extends State<MessageBubble> {
         ),
       ]),
     )
+
     : Container(
       padding: const EdgeInsets.symmetric(horizontal:Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),

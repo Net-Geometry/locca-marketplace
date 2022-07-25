@@ -211,7 +211,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
                   Expanded(child: Scrollbar(child: SingleChildScrollView(
                     physics: BouncingScrollPhysics(),
-                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.PADDING_SIZE_SMALL),
                     child: FooterView(child: SizedBox(
                       width: Dimensions.WEB_MAX_WIDTH,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

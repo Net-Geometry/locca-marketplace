@@ -24,7 +24,7 @@ class ChatRepo {
   }
 
   Future<Response> sendMessageToDeliveryMan(String message, List<MultipartBody> images, int deliverymanId) async {
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_DELIVERY_MAN_URL, {'message': message, 'deliveryman_id': deliverymanId.toString()}, images);
+    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_DELIVERYMAN_URL, {'message': message, 'deliveryman_id': deliverymanId.toString()}, images);
   }
 
   Future<Response> sendMessageToAdmin(String message, List<MultipartBody> images) async {
