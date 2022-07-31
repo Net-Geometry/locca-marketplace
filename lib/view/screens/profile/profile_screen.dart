@@ -80,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ]) : SizedBox(),
 
                 SizedBox(height: _showWalletCard ? Dimensions.PADDING_SIZE_SMALL : 0),
-                _showWalletCard ? Row(children: [
+                (_showWalletCard && _isLoggedIn) ? Row(children: [
                   Get.find<SplashController>().configModel.customerWalletStatus == 1 ? ProfileCard(
                     title: 'wallet_amount'.tr,
                     data: PriceConverter.convertPrice(userController.userInfoModel.walletBalance),

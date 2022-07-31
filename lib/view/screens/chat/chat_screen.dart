@@ -18,6 +18,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/chat/widget/message_bubble.dart';
@@ -76,6 +77,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final bool _isAdmin = widget.orderModel == null ? true : false;
 
     return Scaffold(
+      endDrawer: MenuDrawer(),
       appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar()
         : AppBar(title: _isAdmin ? Text('${Get.find<SplashController>().configModel.businessName}')
           : widget.isStore ? Text(widget.orderModel.store.name)

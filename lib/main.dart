@@ -31,6 +31,14 @@ Future<void> main() async {
   }
   setPathUrlStrategy();
   WidgetsFlutterBinding.ensureInitialized();
+  if(GetPlatform.isWeb){
+    await Firebase.initializeApp(options: FirebaseOptions(
+      apiKey: 'AIzaSyDFN-73p8zKVZbA0i5DtO215XzAb-xuGSE',
+      appId: '1:1000163153346:web:4f702a4b5adbd5c906b25b',
+      messagingSenderId: 'G-L1GNL2YV61',
+      projectId: 'ammart-8885e',
+    ));
+  }
   await Firebase.initializeApp();
   Map<String, Map<String, String>> _languages = await di.init();
 
