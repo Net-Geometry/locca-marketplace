@@ -3,6 +3,7 @@ import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -92,6 +93,9 @@ class SplashController extends GetxController implements GetxService {
     splashRepo.setModule(module);
     if(module != null) {
       _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
+    }
+    if(Get.find<AuthController>().isLoggedIn()) {
+      Get.find<WishListController>().getWishList();
     }
     if(notify) {
       update();

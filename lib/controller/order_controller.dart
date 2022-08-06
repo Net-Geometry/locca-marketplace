@@ -381,6 +381,9 @@ class OrderController extends GetxController implements GetxService {
 
   void updateTips(int index, {bool notify = true}) {
     _selectedTips = index;
+    if(_selectedTips == -1) {
+      _tips = 0;
+    }
     if(notify) {
       update();
     }
