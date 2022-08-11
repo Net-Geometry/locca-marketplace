@@ -292,18 +292,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     ) : SizedBox(),
 
-                    !_parcel ? TextButton.icon(
-                      onPressed: () async {
-                        _timer?.cancel();
-                        await Get.toNamed(RouteHelper.getChatRoute(orderModel: widget.orderModel, isStore: true));
-                        _startApiCall();
-                      },
-                      icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
-                      label: Text(
-                        'message'.tr,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                      ),
-                    ) : SizedBox(),
+                    // !_parcel ? TextButton.icon(
+                    //   onPressed: () async {
+                    //     _timer?.cancel();
+                    //     await Get.toNamed(RouteHelper.getChatRoute(orderModel: widget.orderModel, isStore: true));
+                    //     _startApiCall();
+                    //   },
+                    //   icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
+                    //   label: Text(
+                    //     'message'.tr,
+                    //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                    //   ),
+                    // ) : SizedBox(),
 
                   ]),
                 ])),

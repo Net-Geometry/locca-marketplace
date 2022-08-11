@@ -119,14 +119,14 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             child: TrackingStepperWidget(status: _track.orderStatus, takeAway: _track.orderType == 'take_away'),
           ),
 
-          Positioned(
-            bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
-            child: TrackDetailsView(status: _track.orderStatus, track: _track, callback: () async{
-              _timer?.cancel();
-              await Get.toNamed(RouteHelper.getChatRoute(orderModel: _track, isStore: false));
-              _startApiCall();
-            }),
-          ),
+          // Positioned(
+          //   bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
+          //   child: TrackDetailsView(status: _track.orderStatus, track: _track, callback: () async{
+          //     _timer?.cancel();
+          //     await Get.toNamed(RouteHelper.getChatRoute(orderModel: _track, isStore: false));
+          //     _startApiCall();
+          //   }),
+          // ),
 
         ]))) : Center(child: CircularProgressIndicator());
       }),

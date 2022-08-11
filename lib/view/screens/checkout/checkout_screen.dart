@@ -655,7 +655,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }
       Get.find<OrderController>().stopLoader();
       HomeScreen.loadData(true);
-      if(_isCashOnDeliveryActive && Get.find<OrderController>().paymentMethodIndex == 1) {
+      if(Get.find<OrderController>().paymentMethodIndex == 1) {
         if(GetPlatform.isWeb) {
           Get.back();
           String hostname = html.window.location.hostname;
