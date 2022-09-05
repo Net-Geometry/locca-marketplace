@@ -1,8 +1,8 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:flutter/material.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/helper/user_type.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class ChatRepo {
@@ -11,28 +11,28 @@ class ChatRepo {
   ChatRepo({@required this.apiClient, @required this.sharedPreferences});
 
 
-  Future<Response> getDeliveryManMessage(int orderId,int offset) async {
-    return await apiClient.getData('${AppConstants.GET_DELIVERYMAN_MESSAGE_URI}?offset=$offset&limit=100&order_id=$orderId');
+  Future<Response> getConversationList(int offset) async {
+    return apiClient.getData(AppConstants.CONVERSATION_LIST_URI + '?limit=10&offset=$offset');
   }
 
-  Future<Response> getAdminMessage(int offset) async {
-    return await apiClient.getData('${AppConstants.GET_ADMIN_MESSAGE_URL}?offset=$offset&limit=100');
+  Future<Response> searchConversationList(String name) async {
+    return apiClient.getData(AppConstants.SEARCH_CONVERSATION_LIST_URI + '?name=$name&limit=20&offset=1');
   }
 
-  Future<Response> getStoreMessage(int storeId, int offset) async {
-    return await apiClient.getData('${AppConstants.GET_STORE_MESSAGE_URL}?store_id=$storeId&offset=$offset&limit=100');
+  Future<Response> getMessages(int offset, int userID, UserType userType, int conversationID) async {
+    return await apiClient.getData('${AppConstants.MESSAGE_LIST_URI}?${conversationID != null ? 'conversation_id' :userType == UserType.admin ? 'admin_id'
+        : userType == UserType.vendor ? 'vendor_id' : 'delivery_man_id'}=${conversationID ?? userID}&offset=$offset&limit=10');
   }
 
-  Future<Response> sendMessageToDeliveryMan(String message, List<MultipartBody> images, int deliverymanId) async {
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_DELIVERYMAN_URL, {'message': message, 'deliveryman_id': deliverymanId.toString()}, images);
-  }
-
-  Future<Response> sendMessageToAdmin(String message, List<MultipartBody> images) async {
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_ADMIN_URL, {'message': message, 'admin_id': '1'}, images);
-  }
-
-  Future<Response> sendMessageToRestaurant(String message, List<MultipartBody> images, int restaurantId) async {
-    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_TO_STORE_URL+'?store_id=$restaurantId', {'message': message}, images);
+  Future<Response> sendMessage(String message, List<MultipartBody> images, int userID, UserType userType, int conversationID) async {
+    Map<String, String> _fields = Map();
+    _fields.addAll({'message': message, 'receiver_type': userType.name, 'offset': '1', 'limit': '10'});
+    if(conversationID != null) {
+      _fields.addAll({'conversation_id': conversationID.toString()});
+    }else {
+      _fields.addAll({'receiver_id': userID.toString()});
+    }
+    return await apiClient.postMultipartData(AppConstants.SEND_MESSAGE_URI, _fields, images);
   }
 
 }

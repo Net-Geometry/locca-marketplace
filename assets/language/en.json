@@ -541,5 +541,14 @@
   "debit": "Debit",
   "you_do_not_have_sufficient_balance_in_wallet": "You do not have sufficient balance in wallet",
   "live_chat": "Live Chat",
-  "write_somethings": "Write Somethings"
+  "write_somethings": "Write Somethings",
+  "can_not_add_more_than_3_image": "Write Somethings",
+  "no_conversation_found": "No conversation found",
+  "no_message_found": "No message found",
+  "refer": "Refer",
+  "not_found": "Not Found",
+  "no_address_found": "No Address Found",
+  "chat_with": "Chat with",
+  "user_deleted": "User Deleted",
+  "conversation_list": "Conversation List"
 }

@@ -6,7 +6,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.5;
 
-  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
+  static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -19,7 +19,7 @@ class AppConstants {
   static const String CONFIG_URI = '/api/v1/config';
   static const String TRACK_URI = '/api/v1/customer/order/track?order_id=';
   static const String MESSAGE_URI = '/api/v1/customer/message/get';
-  static const String SEND_MESSAGE_URI = '/api/v1/customer/message/send';
+  // static const String SEND_MESSAGE_URI = '/api/v1/customer/message/send';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/verify-token';
   static const String RESET_PASSWORD_URI = '/api/v1/auth/reset-password';
@@ -83,12 +83,10 @@ class AppConstants {
   static const String LOYALTY_POINT_TRANSFER_URL = '/api/v1/customer/loyalty-point/point-transfer';
 
   //MESSAGING
-  static const String GET_DELIVERYMAN_MESSAGE_URI = '/api/v1/customer/message/get-deliveryman-message';
-  static const String GET_ADMIN_MESSAGE_URL = '/api/v1/customer/message/get-admin-message';
-  static const String GET_STORE_MESSAGE_URL = '/api/v1/customer/message/get-store-message';
-  static const String SEND_MESSAGE_TO_ADMIN_URL = '/api/v1/customer/message/send-admin-message';
-  static const String SEND_MESSAGE_TO_DELIVERYMAN_URL = '/api/v1/customer/message/send-deliveryman-message';
-  static const String SEND_MESSAGE_TO_STORE_URL = '/api/v1/customer/message/send-store-message';
+  static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';
+  static const String SEARCH_CONVERSATION_LIST_URI = '/api/v1/customer/message/search-list';
+  static const String MESSAGE_LIST_URI = '/api/v1/customer/message/details';
+  static const String SEND_MESSAGE_URI = '/api/v1/customer/message/send';
 
   // Shared Key
   static const String THEME = '6ammart_theme';

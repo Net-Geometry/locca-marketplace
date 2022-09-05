@@ -2,9 +2,11 @@ import 'dart:convert';
 
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
@@ -21,6 +23,7 @@ import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
 import 'package:sixam_mart/view/screens/category/category_item_screen.dart';
 import 'package:sixam_mart/view/screens/category/category_screen.dart';
 import 'package:sixam_mart/view/screens/chat/chat_screen.dart';
+import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
@@ -112,7 +115,8 @@ class RouteHelper {
   static const String itemDetails = '/item-details';
   static const String wallet = '/wallet';
   static const String referAndEarn = '/refer-and-earn';
-  static const String chatScreen = '/chat-screen';
+  static const String messages = '/messages';
+  static const String conversation = '/conversation';
 
 
   static String getInitialRoute() => '$initial';
@@ -201,10 +205,18 @@ class RouteHelper {
   static String getItemDetailsRoute(int itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute(bool fromWallet) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}';
   static String getReferAndEarnRoute() => '$referAndEarn';
-  static String getChatRoute({@required OrderModel orderModel, @required bool isStore}) {
-    String _orderModel = base64Encode(utf8.encode(jsonEncode(orderModel)));
-    return '$chatScreen?order=$_orderModel&page=${isStore ? 'restaurant' : 'admin/deliveryMan'}';
+  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationID, int index}) {
+    String _notificationBody = 'null';
+    if(notificationBody != null) {
+      _notificationBody = base64Encode(utf8.encode(jsonEncode(notificationBody.toJson())));
+    }
+    String _user = 'null';
+    if(user != null) {
+      _user = base64Encode(utf8.encode(jsonEncode(user.toJson())));
+    }
+    return '$messages?notification=$_notificationBody&user=$_user&conversation_id=$conversationID&index=$index';
   }
+  static String getConversationRoute() => '$conversation';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -331,10 +343,21 @@ class RouteHelper {
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments != null ? Get.arguments : ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id'])), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () => getRoute(WalletScreen(fromWallet: Get.parameters['page'] == 'wallet'))),
     GetPage(name: referAndEarn, page: () => getRoute(ReferAndEarnScreen())),
-    GetPage(name: chatScreen, page: () {
-      final _orderModel = jsonDecode(utf8.decode(base64Url.decode(Get.parameters['order'].replaceAll(' ', '+'))));
-      return getRoute(ChatScreen(orderModel : _orderModel != null ? OrderModel.fromJson(_orderModel) : null, isStore: Get.parameters['page'] == 'restaurant'));
-      }),
+    GetPage(name: messages, page: () {
+      NotificationBody _notificationBody;
+      if(Get.parameters['notification'] != 'null') {
+        _notificationBody = NotificationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification'].replaceAll(' ', '+')))));
+      }
+      User _user;
+      if(Get.parameters['user'] != 'null') {
+        _user = User.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['user'].replaceAll(' ', '+')))));
+      }
+      return getRoute(ChatScreen(
+        notificationBody: _notificationBody, user: _user, index: Get.parameters['index'] != 'null' ? int.parse(Get.parameters['index']) : null,
+        conversationID: (Get.parameters['conversation_id'] != null && Get.parameters['conversation_id'] != 'null') ? int.parse(Get.parameters['conversation_id']) : null,
+      ));
+    }),
+    GetPage(name: conversation, page: () => ConversationScreen()),
   ];
 
   static getRoute(Widget navigateTo) {
