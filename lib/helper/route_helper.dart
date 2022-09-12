@@ -17,6 +17,8 @@ import 'package:sixam_mart/view/base/image_viewer_screen.dart';
 import 'package:sixam_mart/view/base/not_found.dart';
 import 'package:sixam_mart/view/screens/address/add_address_screen.dart';
 import 'package:sixam_mart/view/screens/address/address_screen.dart';
+import 'package:sixam_mart/view/screens/auth/delivery_man_registration_screen.dart';
+import 'package:sixam_mart/view/screens/auth/restaurant_registration_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
@@ -117,6 +119,8 @@ class RouteHelper {
   static const String referAndEarn = '/refer-and-earn';
   static const String messages = '/messages';
   static const String conversation = '/conversation';
+  static const String restaurantRegistration = '/restaurant-registration';
+  static const String deliveryManRegistration = '/delivery-man-registration';
 
 
   static String getInitialRoute() => '$initial';
@@ -217,6 +221,8 @@ class RouteHelper {
     return '$messages?notification=$_notificationBody&user=$_user&conversation_id=$conversationID&index=$index';
   }
   static String getConversationRoute() => '$conversation';
+  static String getRestaurantRegistrationRoute() => '$restaurantRegistration';
+  static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -358,6 +364,8 @@ class RouteHelper {
       ));
     }),
     GetPage(name: conversation, page: () => ConversationScreen()),
+    GetPage(name: restaurantRegistration, page: () => RestaurantRegistrationScreen()),
+    GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
   ];
 
   static getRoute(Widget navigateTo) {

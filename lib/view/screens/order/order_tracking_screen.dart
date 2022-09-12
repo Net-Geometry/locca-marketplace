@@ -6,7 +6,9 @@ import 'dart:ui';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -119,14 +121,17 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
             child: TrackingStepperWidget(status: _track.orderStatus, takeAway: _track.orderType == 'take_away'),
           ),
 
-          // Positioned(
-          //   bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
-          //   child: TrackDetailsView(status: _track.orderStatus, track: _track, callback: () async{
-          //     _timer?.cancel();
-          //     await Get.toNamed(RouteHelper.getChatRoute(orderModel: _track, isStore: false));
-          //     _startApiCall();
-          //   }),
-          // ),
+          Positioned(
+            bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
+            child: TrackDetailsView(status: _track.orderStatus, track: _track, callback: () async{
+              _timer?.cancel();
+              await Get.toNamed(RouteHelper.getChatRoute(
+                notificationBody: NotificationBody(deliverymanId: _track.deliveryMan.id, orderId: int.parse(widget.orderID)),
+                user: User(id: _track.deliveryMan.id, fName: _track.deliveryMan.fName, lName: _track.deliveryMan.lName, image: _track.deliveryMan.image),
+              ));
+              _startApiCall();
+            }),
+          ),
 
         ]))) : Center(child: CircularProgressIndicator());
       }),

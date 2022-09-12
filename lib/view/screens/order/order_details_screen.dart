@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -290,6 +292,20 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           }
                           }, icon: Icon(Icons.directions), label: Text('direction'.tr),
 
+                    ) : SizedBox(),
+
+                    (_order.orderStatus != 'delivered' && _order.orderStatus != 'failed' && _order.orderStatus != 'canceled' && _order.orderStatus != 'refunded') ? TextButton.icon(
+                      onPressed: () async {
+                        await Get.toNamed(RouteHelper.getChatRoute(
+                          notificationBody: NotificationBody(orderId: _order.id, restaurantId: _order.store.vendorId),
+                          user: User(id: _order.store.vendorId, fName: _order.store.name, lName: '', image: _order.store.logo),
+                        ));
+                      },
+                      icon: Icon(Icons.chat_bubble_outline, color: Theme.of(context).primaryColor, size: 20),
+                      label: Text(
+                        'chat'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                      ),
                     ) : SizedBox(),
 
                     // !_parcel ? TextButton.icon(

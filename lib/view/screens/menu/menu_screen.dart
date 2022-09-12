@@ -48,14 +48,14 @@ class _MenuScreenState extends State<MenuScreen> {
     if(Get.find<SplashController>().configModel.toggleDmRegistration && !ResponsiveHelper.isDesktop(context)) {
       _menuList.add(MenuModel(
         icon: Images.delivery_man_join, title: 'join_as_a_delivery_man'.tr,
-        route: '${AppConstants.BASE_URL}/deliveryman/apply',
+        route: RouteHelper.getDeliverymanRegistrationRoute(),
       ));
     }
     if(Get.find<SplashController>().configModel.toggleStoreRegistration && !ResponsiveHelper.isDesktop(context)) {
       _menuList.add(MenuModel(
         icon: Images.restaurant_join, title: Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
           ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr,
-        route: '${AppConstants.BASE_URL}/store/apply',
+        route: RouteHelper.getRestaurantRegistrationRoute(),
       ));
     }
     _menuList.add(MenuModel(icon: Images.log_out, title: _isLoggedIn ? 'logout'.tr : 'sign_in'.tr, route: ''));

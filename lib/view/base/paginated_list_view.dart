@@ -14,7 +14,7 @@ class PaginatedListView extends StatefulWidget {
   final bool reverse;
   const PaginatedListView({
     Key key, @required this.scrollController, @required this.onPaginate, @required this.totalSize,
-    @required this.offset, @required this.itemView, this.enabledPagination = true, this.reverse,
+    @required this.offset, @required this.itemView, this.enabledPagination = true, this.reverse = false,
   }) : super(key: key);
 
   @override
