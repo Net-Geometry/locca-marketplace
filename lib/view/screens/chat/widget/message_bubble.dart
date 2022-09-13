@@ -25,12 +25,12 @@ class MessageBubble extends StatelessWidget {
     bool _isReply = message.senderId != Get.find<UserController>().userInfoModel.userInfo.id;
 
     return (message != null && _isReply) ? Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text('${user.fName} ${user.lName}' ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        Text('${user.fName} ${user.lName}' ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
@@ -106,6 +106,7 @@ class MessageBubble extends StatelessWidget {
       ]),
     ) : Container(
       padding: const EdgeInsets.symmetric(horizontal:Dimensions.PADDING_SIZE_DEFAULT),
+      margin: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
       child: GetBuilder<UserController>(builder: (profileController) {
 
@@ -114,7 +115,7 @@ class MessageBubble extends StatelessWidget {
           Text(
             '${profileController.userInfoModel != null ? profileController.userInfoModel.fName ?? '' : ''} '
                 '${profileController.userInfoModel != null ? profileController.userInfoModel.lName ?? '' : ''}',
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
+            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 

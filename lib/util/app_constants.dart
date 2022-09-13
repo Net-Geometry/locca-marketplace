@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/images.dart';
 
 class AppConstants {
   static const String APP_NAME = '6amMart';
-  static const double APP_VERSION = 1.5;
+  static const double APP_VERSION = 1.6;
 
   static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CATEGORY_URI = '/api/v1/categories';
@@ -19,7 +19,6 @@ class AppConstants {
   static const String CONFIG_URI = '/api/v1/config';
   static const String TRACK_URI = '/api/v1/customer/order/track?order_id=';
   static const String MESSAGE_URI = '/api/v1/customer/message/get';
-  // static const String SEND_MESSAGE_URI = '/api/v1/customer/message/send';
   static const String FORGET_PASSWORD_URI = '/api/v1/auth/forgot-password';
   static const String VERIFY_TOKEN_URI = '/api/v1/auth/verify-token';
   static const String RESET_PASSWORD_URI = '/api/v1/auth/reset-password';

@@ -254,7 +254,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   (_parcel && _order.parcelCategory == null) ? Text(
-                    'no_parcel_category_data_found'.tr,
+                    'no_parcel_category_data_found'.tr, style: robotoMedium
                   ) : (!_parcel && _order.store == null) ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
                     child: Text('no_restaurant_data_found'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -294,7 +294,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     ) : SizedBox(),
 
-                    (_order.orderStatus != 'delivered' && _order.orderStatus != 'failed' && _order.orderStatus != 'canceled' && _order.orderStatus != 'refunded') ? TextButton.icon(
+                    (!_parcel && _order.orderStatus != 'delivered' && _order.orderStatus != 'failed' && _order.orderStatus != 'canceled' && _order.orderStatus != 'refunded') ? TextButton.icon(
                       onPressed: () async {
                         await Get.toNamed(RouteHelper.getChatRoute(
                           notificationBody: NotificationBody(orderId: _order.id, restaurantId: _order.store.vendorId),
