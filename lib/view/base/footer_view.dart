@@ -42,6 +42,8 @@ class _FooterViewState extends State<FooterView> {
         margin: EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
         child: Center(child: Column(children: [
 
+
+
           SizedBox(
             width: Dimensions.WEB_MAX_WIDTH,
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
