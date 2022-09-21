@@ -124,7 +124,14 @@ class RouteHelper {
 
 
   static String getInitialRoute() => '$initial';
-  static String getSplashRoute(int orderID) => '$splash?id=$orderID';
+  static String getSplashRoute(NotificationBody body) {
+    String _data = 'null';
+    if(body != null) {
+      List<int> _encoded = utf8.encode(jsonEncode(body.toJson()));
+      _data = base64Encode(_encoded);
+    }
+    return '$splash?data=$_data';
+  }
   static String getLanguageRoute(String page) => '$language?page=$page';
   static String getOnBoardingRoute() => '$onBoarding';
   static String getSignInRoute(String page) => '$signIn?page=$page';
@@ -226,7 +233,14 @@ class RouteHelper {
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
-    GetPage(name: splash, page: () => SplashScreen(orderID: Get.parameters['id'] == 'null' ? null : Get.parameters['id'])),
+    GetPage(name: splash, page: () {
+      NotificationBody _data;
+      if(Get.parameters['data'] != 'null') {
+        List<int> _decode = base64Decode(Get.parameters['data'].replaceAll(' ', '+'));
+        _data = NotificationBody.fromJson(jsonDecode(utf8.decode(_decode)));
+      }
+      return SplashScreen(body: _data);
+    }),
     GetPage(name: language, page: () => ChooseLanguageScreen(fromMenu: Get.parameters['page'] == 'menu')),
     GetPage(name: onBoarding, page: () => OnBoardingScreen()),
     GetPage(name: signIn, page: () => SignInScreen(
