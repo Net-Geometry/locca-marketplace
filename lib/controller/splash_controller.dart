@@ -30,6 +30,7 @@ class SplashController extends GetxController implements GetxService {
   Map<String, dynamic> _data = Map();
   String _htmlText;
   bool _isLoading = false;
+  int _selectedModuleIndex = 0;
 
   ConfigModel get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -40,6 +41,12 @@ class SplashController extends GetxController implements GetxService {
   List<ModuleModel> get moduleList => _moduleList;
   String get htmlText => _htmlText;
   bool get isLoading => _isLoading;
+  int get selectedModuleIndex => _selectedModuleIndex;
+
+  void selectModuleIndex(int index) {
+    _selectedModuleIndex = index;
+    update();
+  }
 
   Future<bool> getConfigData() async {
     _hasConnection = true;

@@ -5,7 +5,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
-import 'package:sixam_mart/data/model/body/restaurant_body.dart';
+import 'package:sixam_mart/data/model/body/store_body.dart';
 import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -186,9 +186,9 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.ZONE_LIST_URI);
   }
 
-  Future<Response> registerRestaurant(RestaurantBody restaurant, XFile logo, XFile cover) async {
+  Future<Response> registerStore(StoreBody store, XFile logo, XFile cover) async {
     return apiClient.postMultipartData(
-      AppConstants.RESTAURANT_REGISTER_URI, restaurant.toJson(), [MultipartBody('logo', logo), MultipartBody('cover_photo', cover)],
+      AppConstants.STORE_REGISTER_URI, store.toJson(), [MultipartBody('logo', logo), MultipartBody('cover_photo', cover)],
     );
   }
 

@@ -81,7 +81,7 @@ class AppConstants {
   static const String LOYALTY_TRANSACTION_URL = '/api/v1/customer/loyalty-point/transactions';
   static const String LOYALTY_POINT_TRANSFER_URL = '/api/v1/customer/loyalty-point/point-transfer';
   static const String ZONE_LIST_URI = '/api/v1/zone/list';
-  static const String RESTAURANT_REGISTER_URI = '/api/v1/auth/vendor/register';
+  static const String STORE_REGISTER_URI = '/api/v1/auth/vendor/register';
   static const String DM_REGISTER_URI = '/api/v1/auth/delivery-man/store';
 
   //MESSAGING

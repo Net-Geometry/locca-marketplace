@@ -18,7 +18,7 @@ import 'package:sixam_mart/view/base/not_found.dart';
 import 'package:sixam_mart/view/screens/address/add_address_screen.dart';
 import 'package:sixam_mart/view/screens/address/address_screen.dart';
 import 'package:sixam_mart/view/screens/auth/delivery_man_registration_screen.dart';
-import 'package:sixam_mart/view/screens/auth/restaurant_registration_screen.dart';
+import 'package:sixam_mart/view/screens/auth/store_registration_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
@@ -378,7 +378,7 @@ class RouteHelper {
       ));
     }),
     GetPage(name: conversation, page: () => ConversationScreen()),
-    GetPage(name: restaurantRegistration, page: () => RestaurantRegistrationScreen()),
+    GetPage(name: restaurantRegistration, page: () => StoreRegistrationScreen()),
     GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
   ];
 

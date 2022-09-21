@@ -3,7 +3,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/data/model/body/restaurant_body.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/store_body.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -11,16 +12,17 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/screens/auth/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/auth/widget/select_location_view.dart';
 
-class RestaurantRegistrationScreen extends StatefulWidget {
-  const RestaurantRegistrationScreen({Key key}) : super(key: key);
+class StoreRegistrationScreen extends StatefulWidget {
+  const StoreRegistrationScreen({Key key}) : super(key: key);
 
   @override
-  State<RestaurantRegistrationScreen> createState() => _RestaurantRegistrationScreenState();
+  State<StoreRegistrationScreen> createState() => _StoreRegistrationScreenState();
 }
 
-class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScreen> {
+class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _vatController = TextEditingController();
@@ -54,14 +56,14 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'restaurant_registration'.tr),
+      appBar: CustomAppBar(title: 'store_registration'.tr),
       body: SingleChildScrollView(
         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: GetBuilder<AuthController>(builder: (authController) {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             CustomTextField(
-              hintText: 'restaurant_name'.tr,
+              hintText: 'store_name'.tr,
               controller: _nameController,
               focusNode: _nameFocus,
               nextFocus: _addressFocus,
@@ -72,7 +74,7 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
             CustomTextField(
-              hintText: 'restaurant_address'.tr,
+              hintText: 'store_address'.tr,
               controller: _addressController,
               focusNode: _addressFocus,
               nextFocus: _vatFocus,
@@ -115,6 +117,9 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                 showTitle: true,
               )),
             ]),
+            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+            ModuleViewWidget(),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
             Text(
@@ -290,9 +295,9 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                 String _password = _passwordController.text.trim();
                 String _confirmPassword = _confirmPasswordController.text.trim();
                 if(_name.isEmpty) {
-                  showCustomSnackBar('enter_restaurant_name'.tr);
+                  showCustomSnackBar('enter_store_name'.tr);
                 }else if(_address.isEmpty) {
-                  showCustomSnackBar('enter_restaurant_address'.tr);
+                  showCustomSnackBar('enter_store_address'.tr);
                 }else if(_vat.isEmpty) {
                   showCustomSnackBar('enter_vat_amount'.tr);
                 }else if(_minTime.isEmpty) {
@@ -302,11 +307,11 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                 }else if(double.parse(_minTime) > double.parse(_maxTime)) {
                   showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
                 }else if(authController.pickedLogo == null) {
-                  showCustomSnackBar('select_restaurant_logo'.tr);
+                  showCustomSnackBar('select_store_logo'.tr);
                 }else if(authController.pickedCover == null) {
-                  showCustomSnackBar('select_restaurant_cover_photo'.tr);
+                  showCustomSnackBar('select_store_cover_photo'.tr);
                 }else if(authController.restaurantLocation == null) {
-                  showCustomSnackBar('set_restaurant_location'.tr);
+                  showCustomSnackBar('set_store_location'.tr);
                 }else if(_fName.isEmpty) {
                   showCustomSnackBar('enter_your_first_name'.tr);
                 }else if(_lName.isEmpty) {
@@ -324,11 +329,13 @@ class _RestaurantRegistrationScreenState extends State<RestaurantRegistrationScr
                 }else if(_password != _confirmPassword) {
                   showCustomSnackBar('confirm_password_does_not_matched'.tr);
                 }else {
-                  authController.registerRestaurant(RestaurantBody(
-                    restaurantName: _name, restaurantAddress: _address, vat: _vat, minDeliveryTime: _minTime,
+                  print('%%%%%%%%%%%${Get.find<SplashController>().moduleList[Get.find<SplashController>().selectedModuleIndex].id}');
+                  authController.registerStore(StoreBody(
+                    storeName: _name, storeAddress: _address, vat: _vat, minDeliveryTime: _minTime,
                     maxDeliveryTime: _maxTime, lat: authController.restaurantLocation.latitude.toString(), email: _email,
                     lng: authController.restaurantLocation.longitude.toString(), fName: _fName, lName: _lName, phone: _phone,
                     password: _password, zoneId: authController.zoneList[authController.selectedZoneIndex].id.toString(),
+                    moduleId: Get.find<SplashController>().moduleList[Get.find<SplashController>().selectedModuleIndex].id.toString(),
                   ));
                 }
               },

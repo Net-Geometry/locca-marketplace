@@ -5,7 +5,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
-import 'package:sixam_mart/data/model/body/restaurant_body.dart';
+import 'package:sixam_mart/data/model/body/store_body.dart';
 import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
@@ -374,13 +374,13 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> registerRestaurant(RestaurantBody restaurantBody) async {
+  Future<void> registerStore(StoreBody storeBody) async {
     _isLoading = true;
     update();
-    Response response = await authRepo.registerRestaurant(restaurantBody, _pickedLogo, _pickedCover);
+    Response response = await authRepo.registerStore(storeBody, _pickedLogo, _pickedCover);
     if(response.statusCode == 200) {
       Get.offAllNamed(RouteHelper.getInitialRoute());
-      showCustomSnackBar('restaurant_registration_successful'.tr, isError: false);
+      showCustomSnackBar('store_registration_successful'.tr, isError: false);
     }else {
       ApiChecker.checkApi(response);
     }

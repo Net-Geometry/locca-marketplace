@@ -1,6 +1,6 @@
-class RestaurantBody {
-  String restaurantName;
-  String restaurantAddress;
+class StoreBody {
+  String storeName;
+  String storeAddress;
   String vat;
   String minDeliveryTime;
   String maxDeliveryTime;
@@ -12,10 +12,11 @@ class RestaurantBody {
   String email;
   String password;
   String zoneId;
+  String moduleId;
 
-  RestaurantBody(
-      {this.restaurantName,
-        this.restaurantAddress,
+  StoreBody(
+      {this.storeName,
+        this.storeAddress,
         this.vat,
         this.minDeliveryTime,
         this.maxDeliveryTime,
@@ -27,11 +28,12 @@ class RestaurantBody {
         this.email,
         this.password,
         this.zoneId,
+        this.moduleId,
       });
 
-  RestaurantBody.fromJson(Map<String, dynamic> json) {
-    restaurantName = json['restaurant_name'];
-    restaurantAddress = json['restaurant_address'];
+  StoreBody.fromJson(Map<String, dynamic> json) {
+    storeName = json['store_name'];
+    storeAddress = json['store_address'];
     vat = json['vat'];
     minDeliveryTime = json['min_delivery_time'];
     maxDeliveryTime = json['max_delivery_time'];
@@ -43,12 +45,13 @@ class RestaurantBody {
     email = json['email'];
     password = json['password'];
     zoneId = json['zone_id'];
+    moduleId = json['module_id'];
   }
 
   Map<String, String> toJson() {
     final Map<String, String> data = new Map<String, String>();
-    data['restaurant_name'] = this.restaurantName;
-    data['restaurant_address'] = this.restaurantAddress;
+    data['store_name'] = this.storeName;
+    data['store_address'] = this.storeAddress;
     data['vat'] = this.vat;
     data['min_delivery_time'] = this.minDeliveryTime;
     data['max_delivery_time'] = this.maxDeliveryTime;
@@ -60,6 +63,7 @@ class RestaurantBody {
     data['email'] = this.email;
     data['password'] = this.password;
     data['zone_id'] = this.zoneId;
+    data['module_id'] = this.moduleId;
     return data;
   }
 }
