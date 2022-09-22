@@ -605,5 +605,6 @@
   "chat_with": "Chat with",
   "user_deleted": "User Deleted",
   "maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time": "Maximum Delivery Time Can Not Be Smaller Then Minimum Delivery Time",
-  "not_available_module": "Not Available Module"
+  "not_available_module": "Not Available Module",
+  "delivery_time_type": "Delivery Time Type"
 }

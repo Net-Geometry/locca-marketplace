@@ -51,6 +51,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     super.initState();
 
     Get.find<AuthController>().getZoneList();
+    Get.find<AuthController>().setDeliveryTimeTypeIndex(Get.find<AuthController>().deliveryTimeTypeList[0], false);
   }
 
   @override
@@ -117,10 +118,45 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 showTitle: true,
               )),
             ]),
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-            ModuleViewWidget(),
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            Row(children: [
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(
+                      'delivery_time_type'.tr,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    Container(
+                      padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 2, blurRadius: 5, offset: Offset(0, 5))],
+                      ),
+                      child: DropdownButton<String>(
+                        value: authController.deliveryTimeTypeList[authController.deliveryTimeTypeIndex],
+                        items: authController.deliveryTimeTypeList.map((String value) {
+                          return DropdownMenuItem<String>(
+                            value: value,
+                            child: Text(value.tr),
+                          );
+                        }).toList(),
+                        onChanged: (value) {
+                          authController.setDeliveryTimeTypeIndex(value, true);
+                        },
+                        isExpanded: true,
+                        underline: SizedBox(),
+                      ),
+                    ),
+                  ]),
+                ),
+                SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+                Expanded(child: ModuleViewWidget()),
+              ],
+            ),
+            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Text(
               'logo'.tr,
@@ -331,11 +367,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 }else {
                   print('%%%%%%%%%%%${Get.find<SplashController>().moduleList[Get.find<SplashController>().selectedModuleIndex].id}');
                   authController.registerStore(StoreBody(
-                    storeName: _name, storeAddress: _address, vat: _vat, minDeliveryTime: _minTime,
+                    storeName: _name, storeAddress: _address, tax: _vat, minDeliveryTime: _minTime,
                     maxDeliveryTime: _maxTime, lat: authController.restaurantLocation.latitude.toString(), email: _email,
                     lng: authController.restaurantLocation.longitude.toString(), fName: _fName, lName: _lName, phone: _phone,
                     password: _password, zoneId: authController.zoneList[authController.selectedZoneIndex].id.toString(),
                     moduleId: Get.find<SplashController>().moduleList[Get.find<SplashController>().selectedModuleIndex].id.toString(),
+                    deliveryTimeType: authController.deliveryTimeTypeList[authController.deliveryTimeTypeIndex],
                   ));
                 }
               },

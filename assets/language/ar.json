@@ -605,5 +605,6 @@
   "chat_with": "الدردشة مع",
   "user_deleted": "تم حذف المستخدم",
   "maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time": "لا يمكن أن يكون الحد الأقصى لوقت التسليم أصغر من الحد الأدنى لوقت التسليم",
-  "not_available_module": "وحدة غير متوفرة"
+  "not_available_module": "وحدة غير متوفرة",
+  "delivery_time_type": "نوع وقت التسليم"
 }

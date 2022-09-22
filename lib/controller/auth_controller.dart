@@ -38,6 +38,8 @@ class AuthController extends GetxController implements GetxService {
   int _identityTypeIndex = 0;
   List<String> _dmTypeList = ['freelancer', 'salary_based'];
   int _dmTypeIndex = 0;
+  List<String> _deliveryTimeTypeList = ['minute', 'hour', 'days'];
+  int _deliveryTimeTypeIndex = 0;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -54,6 +56,8 @@ class AuthController extends GetxController implements GetxService {
   int get identityTypeIndex => _identityTypeIndex;
   List<String> get dmTypeList => _dmTypeList;
   int get dmTypeIndex => _dmTypeIndex;
+  List<String> get deliveryTimeTypeList => _deliveryTimeTypeList;
+  int get deliveryTimeTypeIndex => _deliveryTimeTypeIndex;
 
   Future<ResponseModel> registration(SignUpBody signUpBody) async {
     _isLoading = true;
@@ -435,6 +439,13 @@ class AuthController extends GetxController implements GetxService {
 
   void setDMTypeIndex(String dmType, bool notify) {
     _dmTypeIndex = _dmTypeList.indexOf(dmType);
+    if(notify) {
+      update();
+    }
+  }
+
+  void setDeliveryTimeTypeIndex(String type, bool notify) {
+    _deliveryTimeTypeIndex = _deliveryTimeTypeList.indexOf(type);
     if(notify) {
       update();
     }
