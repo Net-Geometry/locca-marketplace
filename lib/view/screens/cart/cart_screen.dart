@@ -35,31 +35,31 @@ class _CartScreenState extends State<CartScreen> {
       endDrawer: MenuDrawer(),
       body: GetBuilder<CartController>(
         builder: (cartController) {
-          List<List<AddOns>> _addOnsList = [];
-          List<bool> _availableList = [];
-          double _itemPrice = 0;
-          double _addOns = 0;
-          cartController.cartList.forEach((cartModel) {
-
-            List<AddOns> _addOnList = [];
-            cartModel.addOnIds.forEach((addOnId) {
-              for(AddOns addOns in cartModel.item.addOns) {
-                if(addOns.id == addOnId.id) {
-                  _addOnList.add(addOns);
-                  break;
-                }
-              }
-            });
-            _addOnsList.add(_addOnList);
-
-            _availableList.add(DateConverter.isAvailable(cartModel.item.availableTimeStarts, cartModel.item.availableTimeEnds));
-
-            for(int index=0; index<_addOnList.length; index++) {
-              _addOns = _addOns + (_addOnList[index].price * cartModel.addOnIds[index].quantity);
-            }
-            _itemPrice = _itemPrice + (cartModel.price * cartModel.quantity);
-          });
-          double _subTotal = _itemPrice + _addOns;
+          // List<List<AddOns>> _addOnsList = [];
+          // List<bool> _availableList = [];
+          // double _itemPrice = 0;
+          // double _addOns = 0;
+          // cartController.cartList.forEach((cartModel) {
+          //
+          //   List<AddOns> _addOnList = [];
+          //   cartModel.addOnIds.forEach((addOnId) {
+          //     for(AddOns addOns in cartModel.item.addOns) {
+          //       if(addOns.id == addOnId.id) {
+          //         _addOnList.add(addOns);
+          //         break;
+          //       }
+          //     }
+          //   });
+          //   _addOnsList.add(_addOnList);
+          //
+          //   _availableList.add(DateConverter.isAvailable(cartModel.item.availableTimeStarts, cartModel.item.availableTimeEnds));
+          //
+          //   for(int index=0; index<_addOnList.length; index++) {
+          //     _addOns = _addOns + (_addOnList[index].price * cartModel.addOnIds[index].quantity);
+          //   }
+          //   _itemPrice = _itemPrice + (cartModel.price * cartModel.quantity);
+          // });
+          // double _subTotal = _itemPrice + _addOns;
 
           return cartController.cartList.length > 0 ? Column(
             children: [
@@ -84,7 +84,7 @@ class _CartScreenState extends State<CartScreen> {
                               shrinkWrap: true,
                               itemCount: cartController.cartList.length,
                               itemBuilder: (context, index) {
-                                return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: _addOnsList[index], isAvailable: _availableList[index]);
+                                return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
                               },
                             ),
                           ),
@@ -93,7 +93,7 @@ class _CartScreenState extends State<CartScreen> {
                           // Total
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('item_price'.tr, style: robotoRegular),
-                            Text(PriceConverter.convertPrice(_itemPrice), style: robotoRegular),
+                            Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular),
                           ]),
                           SizedBox(height: Get.find<SplashController>().configModel.moduleConfig.module.addOn ? 10 : 0),
 
@@ -101,7 +101,7 @@ class _CartScreenState extends State<CartScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('addons'.tr, style: robotoRegular),
-                              Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
+                              Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular),
                             ],
                           ) : SizedBox(),
 
@@ -114,11 +114,11 @@ class _CartScreenState extends State<CartScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('subtotal'.tr, style: robotoMedium),
-                              Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                              Text(PriceConverter.convertPrice(cartController.subTotal), style: robotoMedium),
                             ],
                           ) : SizedBox(),
 
-                          ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: _availableList) : SizedBox.shrink(),
+                          ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : SizedBox.shrink(),
 
 
                         ]),
@@ -128,7 +128,7 @@ class _CartScreenState extends State<CartScreen> {
                 ),
               ),
 
-              ResponsiveHelper.isDesktop(context) ? SizedBox.shrink() : CheckoutButton(cartController: cartController, availableList: _availableList),
+              ResponsiveHelper.isDesktop(context) ? SizedBox.shrink() : CheckoutButton(cartController: cartController, availableList: cartController.availableList),
 
             ],
           ) : NoDataScreen(isCart: true, text: '', showFooter: true);

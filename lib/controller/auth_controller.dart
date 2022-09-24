@@ -38,7 +38,7 @@ class AuthController extends GetxController implements GetxService {
   int _identityTypeIndex = 0;
   List<String> _dmTypeList = ['freelancer', 'salary_based'];
   int _dmTypeIndex = 0;
-  List<String> _deliveryTimeTypeList = ['minute', 'hour', 'days'];
+  List<String> _deliveryTimeTypeList = ['minute', 'hours', 'days'];
   int _deliveryTimeTypeIndex = 0;
 
   bool get isLoading => _isLoading;

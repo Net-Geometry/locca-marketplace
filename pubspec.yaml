@@ -48,6 +48,7 @@ dependencies:
   dotted_border: ^2.0.0+1
   share_plus: ^4.0.10
   fwfh_text_style: ^2.22.8+1
+  expandable_bottom_sheet: ^1.1.1+1
 
 dev_dependencies:
   flutter_test:

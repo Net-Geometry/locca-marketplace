@@ -1,6 +1,7 @@
 class Images {
   static const String logo = 'assets/image/logo.png';
   static const String placeholder = 'assets/image/placeholder.jpg';
+  static const String notification_placeholder = 'assets/image/notification_placeholder.jpg';
   static const String arabic = 'assets/image/arabic.png';
   static const String call = 'assets/image/call.png';
   static const String checked = 'assets/image/checked.png';
@@ -81,4 +82,9 @@ class Images {
   static const String chat = 'assets/image/chat.png';
   static const String image = 'assets/image/image.png';
   static const String send = 'assets/image/send.png';
+  static const String on_the_way_gif = 'assets/image/on_the_way.gif';
+  static const String processing_gif = 'assets/image/processing.gif';
+  static const String cooking_gif = 'assets/image/cooking.gif';
+  static const String pending_gif = 'assets/image/pending.gif';
+  static const String handover_gif = 'assets/image/handover.gif';
 }

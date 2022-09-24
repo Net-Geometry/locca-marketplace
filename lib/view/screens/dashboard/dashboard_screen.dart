@@ -1,6 +1,9 @@
 import 'dart:async';
 
+import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
@@ -12,6 +15,8 @@ import 'package:sixam_mart/view/screens/menu/menu_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+
+import 'widget/running_order_view_widget.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
@@ -28,9 +33,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
   GlobalKey<ScaffoldMessengerState> _scaffoldKey = GlobalKey();
   bool _canExit = GetPlatform.isWeb ? true : false;
 
+  GlobalKey<ExpandableBottomSheetState> key = new GlobalKey();
+  ExpansionStatus _expansionStatus = ExpansionStatus.contracted;
+
   @override
   void initState() {
     super.initState();
+    Get.find<OrderController>().getRunningOrders(1, fromDashBoard: true);
 
     _pageIndex = widget.pageIndex;
 
@@ -84,44 +93,92 @@ class _DashboardScreenState extends State<DashboardScreen> {
           }
         }
       },
-      child: Scaffold(
-        key: _scaffoldKey,
+      child: GetBuilder<OrderController>(
+        builder: (orderController) {
+          List<OrderModel> _runningOrder = orderController.runningOrderModel != null ? orderController.runningOrderModel.orders : [];
 
-        floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : FloatingActionButton(
-          elevation: 5,
-          backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-          onPressed: () => _setPage(2),
-          child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
-        ),
-        floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+          List<OrderModel> _reversOrder =  List.from(_runningOrder.reversed);
 
-        bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? SizedBox() : BottomAppBar(
-          elevation: 5,
-          notchMargin: 5,
-          clipBehavior: Clip.antiAlias,
-          shape: CircularNotchedRectangle(),
+          return Scaffold(
+            key: _scaffoldKey,
 
-          child: Padding(
-            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-            child: Row(children: [
-              BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-              BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-              Expanded(child: SizedBox()),
-              BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-              BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-                Get.bottomSheet(MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+            floatingActionButton: ResponsiveHelper.isDesktop(context) ? null :
+            (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() : FloatingActionButton(
+                  elevation: 5,
+                  backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                  onPressed: () => _setPage(2),
+                  child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
+                ),
+            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+
+            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? SizedBox() :
+            (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() :  BottomAppBar(
+                  elevation: 5,
+                  notchMargin: 5,
+                  clipBehavior: Clip.antiAlias,
+                  shape: CircularNotchedRectangle(),
+
+                  child: Padding(
+                    padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    child: Row(children: [
+                      BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+                      BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+                      Expanded(child: SizedBox()),
+                      BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
+                        Get.bottomSheet(MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+                      }),
+                    ]),
+                  ),
+                ),
+            body: ExpandableBottomSheet(
+              key: key,
+              background: PageView.builder(
+                  controller: _pageController,
+                  itemCount: _screens.length,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return _screens[index];
+                  },
+                ),
+
+              persistentContentHeight: 100 ,
+
+              onIsContractedCallback: () {
+                if(!orderController.showOneOrder) {
+                  orderController.showOrders();
+                }
+              },
+              onIsExtendedCallback: () {
+                if(orderController.showOneOrder) {
+                  orderController.showOrders();
+                }
+              },
+
+              enableToggle: true,
+
+              // animationCurveExpand: Curves.bounceOut,
+              // animationCurveContract: Curves.ease,
+
+              expandableContent: (!orderController.showBottomSheet && orderController.runningOrderModel != null) ? null : Dismissible(
+                  key: UniqueKey(),
+                  onDismissed: (direction) {
+                    if(orderController.showBottomSheet){
+                      orderController.showRunningOrders();
+                    }
+                  },
+                  child: RunningOrderViewWidget(reversOrder: _reversOrder, moreTap: (){
+                  _expansionStatus = key.currentState.expansionStatus;
+                  setState(() {
+
+                });
               }),
-            ]),
-          ),
-        ),
-        body: PageView.builder(
-          controller: _pageController,
-          itemCount: _screens.length,
-          physics: NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            return _screens[index];
-          },
-        ),
+                  ),
+
+            ),
+
+          );
+        }
       ),
     );
   }
@@ -132,4 +189,10 @@ class _DashboardScreenState extends State<DashboardScreen> {
       _pageIndex = pageIndex;
     });
   }
+
+  Widget trackView(BuildContext context, {@required bool status}) {
+    return Container(height: 3, decoration: BoxDecoration(color: status ? Theme.of(context).primaryColor
+        : Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)));
+  }
 }
+

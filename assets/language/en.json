@@ -576,6 +576,7 @@
   "enter_delivery_man_last_name": "Enter delivery man last name",
   "enter_delivery_man_email_address": "Enter delivery man email address",
   "enter_delivery_man_phone_number": "Enter delivery man phone number",
+  "enter_a_valid_phone_number": "Enter a valid phone number",
   "enter_password_for_delivery_man": "Enter password for delivery man",
   "enter_delivery_man_identity_number": "Enter delivery man identity number",
   "upload_delivery_man_image": "Upload delivery man image",
@@ -606,5 +607,9 @@
   "user_deleted": "User Deleted",
   "maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time": "Maximum Delivery Time Can Not Be Smaller Then Minimum Delivery Time",
   "not_available_module": "Not Available Module",
-  "delivery_time_type": "Delivery Time Type"
+  "delivery_time_type": "Delivery Time Type",
+  "your_order_is": "Your Order is",
+  "you_do_not_have_enough_point_to_exchange": "You do not have enough point to exchange",
+  "minute": "Minute",
+  "hours": "Hours"
 }

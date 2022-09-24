@@ -69,7 +69,7 @@ class WishListController extends GetxController implements GetxService {
       update();
       response.body['item'].forEach((item) async {
         Item _item = Item.fromJson(item);
-        if(Get.find<SplashController>().module != null && Get.find<SplashController>().module.id == _item.moduleId) {
+        if(Get.find<SplashController>().module == null || Get.find<SplashController>().module.id == _item.moduleId) {
           _wishItemList.add(_item);
           _wishItemIdList.add(_item.id);
         }
@@ -79,7 +79,7 @@ class WishListController extends GetxController implements GetxService {
         try{
           _store = Store.fromJson(store);
         }catch(e){}
-        if(Get.find<SplashController>().module != null && _store != null && Get.find<SplashController>().module.id == _store.moduleId) {
+        if(_store != null && (Get.find<SplashController>().module == null || Get.find<SplashController>().module.id == _store.moduleId)) {
           _wishStoreList.add(_store);
           _wishStoreIdList.add(_store.id);
         }

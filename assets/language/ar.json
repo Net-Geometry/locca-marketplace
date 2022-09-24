@@ -576,6 +576,7 @@
   "enter_delivery_man_last_name": "أدخل الاسم الأخير لرجل التوصيل",
   "enter_delivery_man_email_address": "أدخل عنوان البريد الإلكتروني لرجل التوصيل",
   "enter_delivery_man_phone_number": "أدخل رقم هاتف مندوب التوصيل",
+  "enter_a_valid_phone_number": "أدخل رقم هاتف صالح",
   "enter_password_for_delivery_man": "أدخل كلمة المرور لرجل التوصيل",
   "enter_delivery_man_identity_number": "أدخل رقم هوية مندوب التوصيل",
   "upload_delivery_man_image": "تحميل صورة رجل التسليم",
@@ -606,5 +607,9 @@
   "user_deleted": "تم حذف المستخدم",
   "maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time": "لا يمكن أن يكون الحد الأقصى لوقت التسليم أصغر من الحد الأدنى لوقت التسليم",
   "not_available_module": "وحدة غير متوفرة",
-  "delivery_time_type": "نوع وقت التسليم"
+  "delivery_time_type": "نوع وقت التسليم",
+  "your_order_is": "طلبك هو",
+  "you_do_not_have_enough_point_to_exchange": "ليس لديك نقطة كافية للتبادل",
+  "minute": "اللحظة",
+  "hours": "ساعات"
 }
