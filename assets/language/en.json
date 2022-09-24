@@ -611,5 +611,7 @@
   "your_order_is": "Your Order is",
   "you_do_not_have_enough_point_to_exchange": "You do not have enough point to exchange",
   "minute": "Minute",
-  "hours": "Hours"
+  "hours": "Hours",
+  "set_your_store_location": "Set Your Store Location",
+  "select_your_store_zone": "Select Your Store Zone"
 }

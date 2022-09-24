@@ -47,7 +47,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
 
           Center(
             child: Text(
-              'zone'.tr,
+              'set_your_store_location'.tr,
               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
             ),
           ),
@@ -166,6 +166,14 @@ class _SelectLocationViewState extends State<SelectLocationView> {
             )),
           ]) : SizedBox(),
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+          Center(
+            child: Text(
+              'select_your_store_zone'.tr,
+              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+            ),
+          ),
+          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
           authController.zoneIds != null ? Container(
             padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
