@@ -41,6 +41,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
         return false;
       },
       child: Scaffold(
+        backgroundColor: Theme.of(context).cardColor,
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
         endDrawer: MenuDrawer(),
         body: GetBuilder<OrderController>(builder: (orderController){

@@ -150,12 +150,22 @@ class CheckoutButton extends StatelessWidget {
       width: Dimensions.WEB_MAX_WIDTH,
       padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE) : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
       child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
-        if(Get.find<SplashController>().module == null) {
+        /*if(Get.find<SplashController>().module == null) {
           showCustomSnackBar('choose_a_module_first'.tr);
-        }else if(!cartController.cartList.first.item.scheduleOrder && availableList.contains(false)) {
+        }else */if(!cartController.cartList.first.item.scheduleOrder && availableList.contains(false)) {
           showCustomSnackBar('one_or_more_product_unavailable'.tr);
         } else {
+          if(Get.find<SplashController>().module == null) {
+            int i = 0;
+            for(i ; i < Get.find<SplashController>().moduleList.length; i++){
+              if(cartController.cartList[0].item.moduleId == Get.find<SplashController>().moduleList[i].id){
+                break;
+              }
+            }
+            Get.find<SplashController>().setModule(Get.find<SplashController>().moduleList[i]);
+          }
           Get.find<CouponController>().removeCouponData(false);
+
           Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
         }
       }),
