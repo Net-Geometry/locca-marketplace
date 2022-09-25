@@ -66,10 +66,10 @@ class AuthController extends GetxController implements GetxService {
     Response response = await authRepo.registration(signUpBody);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      Get.find<UserController>().getUserInfo();
       if(!Get.find<SplashController>().configModel.customerVerification) {
         authRepo.saveUserToken(response.body["token"]);
         await authRepo.updateToken();
+        Get.find<UserController>().getUserInfo();
       }
       responseModel = ResponseModel(true, response.body["token"]);
     } else {
@@ -86,12 +86,12 @@ class AuthController extends GetxController implements GetxService {
     Response response = await authRepo.login(phone: phone, password: password);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      Get.find<UserController>().getUserInfo();
       if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
 
       }else {
         authRepo.saveUserToken(response.body['token']);
         await authRepo.updateToken();
+        Get.find<UserController>().getUserInfo();
       }
       responseModel = ResponseModel(true, '${response.body['is_phone_verified']}${response.body['token']}');
     } else {
@@ -219,6 +219,7 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       authRepo.saveUserToken(token);
       await authRepo.updateToken();
+      Get.find<UserController>().getUserInfo();
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
       responseModel = ResponseModel(false, response.statusText);
@@ -236,6 +237,7 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       authRepo.saveUserToken(token);
       await authRepo.updateToken();
+      Get.find<UserController>().getUserInfo();
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
       responseModel = ResponseModel(false, response.statusText);

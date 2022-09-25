@@ -12,7 +12,9 @@ class ModuleViewWidget extends StatelessWidget {
       List<int> _moduleIndexList = [];
       if(splashController.moduleList != null) {
         for(int index=0; index < splashController.moduleList.length; index++) {
-          _moduleIndexList.add(index);
+          if(splashController.moduleList[index].moduleType != 'parcel') {
+            _moduleIndexList.add(index);
+          }
         }
       }
       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
