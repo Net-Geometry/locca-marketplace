@@ -11,8 +11,7 @@ import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 
 class RunningOrderViewWidget extends StatelessWidget {
   final List<OrderModel> reversOrder;
-  final Function moreTap;
-  RunningOrderViewWidget({Key key, @required this.reversOrder, @required this.moreTap}) : super(key: key);
+  RunningOrderViewWidget({Key key, @required this.reversOrder}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -112,16 +111,16 @@ class RunningOrderViewWidget extends StatelessWidget {
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT,
                                       vertical: Dimensions.PADDING_SIZE_SMALL),
                                   child: Row(children: [
-                                    Expanded(child: trackView(context, status: true)),
+                                    Expanded(child: trackView(context, status: _status >= 1 ? true : false)),
                                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                                    Expanded(child: trackView(context, status: true )),
+                                    Expanded(child: trackView(context, status: _status >= 2 ? true : false)),
                                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                                    Expanded(child: trackView(context, status: false)),
+                                    Expanded(child: trackView(context, status: _status >= 3 ? true : false)),
                                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                                    Expanded(child: trackView(context, status: false)),
+                                    Expanded(child: trackView(context, status: _status >= 4 ? true : false)),
                                   ]),
                                 ),
                               ) : SizedBox()
@@ -133,7 +132,7 @@ class RunningOrderViewWidget extends StatelessWidget {
                         padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
                         child: isFirstOrder ? InkWell(
-                          onTap: moreTap,
+                          onTap: () => Get.toNamed(RouteHelper.getOrderRoute()),
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                                 Text('+${orderController.runningOrderModel.orders.length}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
                                 Text('more'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),

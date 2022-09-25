@@ -167,12 +167,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                       orderController.showRunningOrders();
                     }
                   },
-                  child: RunningOrderViewWidget(reversOrder: _reversOrder, moreTap: (){
-                  _expansionStatus = key.currentState.expansionStatus;
-                  setState(() {
-
-                });
-              }),
+                  child: RunningOrderViewWidget(reversOrder: _reversOrder),
                   ),
 
             ),
