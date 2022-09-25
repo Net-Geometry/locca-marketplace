@@ -34,7 +34,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
   bool _canExit = GetPlatform.isWeb ? true : false;
 
   GlobalKey<ExpandableBottomSheetState> key = new GlobalKey();
-  ExpansionStatus _expansionStatus = ExpansionStatus.contracted;
 
   @override
   void initState() {
@@ -157,17 +156,15 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
               enableToggle: true,
 
-              // animationCurveExpand: Curves.bounceOut,
-              // animationCurveContract: Curves.ease,
-
-              expandableContent: (!orderController.showBottomSheet && orderController.runningOrderModel != null) ? null : Dismissible(
-                  key: UniqueKey(),
-                  onDismissed: (direction) {
-                    if(orderController.showBottomSheet){
-                      orderController.showRunningOrders();
-                    }
-                  },
-                  child: RunningOrderViewWidget(reversOrder: _reversOrder),
+              expandableContent: ((!orderController.showBottomSheet && orderController.runningOrderModel != null) || ResponsiveHelper.isDesktop(context))
+                  ? null : Dismissible(
+                      key: UniqueKey(),
+                      onDismissed: (direction) {
+                        if(orderController.showBottomSheet){
+                          orderController.showRunningOrders();
+                        }
+                      },
+                      child: RunningOrderViewWidget(reversOrder: _reversOrder),
                   ),
 
             ),

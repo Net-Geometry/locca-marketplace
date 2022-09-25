@@ -653,6 +653,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if(widget.fromCart) {
         Get.find<CartController>().clearCartList();
       }
+      if(!Get.find<OrderController>().showBottomSheet){
+        Get.find<OrderController>().showRunningOrders();
+      }
       Get.find<OrderController>().stopLoader();
       HomeScreen.loadData(true);
       if(Get.find<OrderController>().paymentMethodIndex == 1) {
