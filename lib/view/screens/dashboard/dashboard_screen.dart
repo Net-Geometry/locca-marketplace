@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
@@ -35,10 +36,17 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   GlobalKey<ExpandableBottomSheetState> key = new GlobalKey();
 
+  bool _isLogin;
+
   @override
   void initState() {
     super.initState();
-    Get.find<OrderController>().getRunningOrders(1, fromDashBoard: true);
+
+    _isLogin = Get.find<AuthController>().isLoggedIn();
+
+    if(_isLogin){
+      Get.find<OrderController>().getRunningOrders(1, fromDashBoard: true);
+    }
 
     _pageIndex = widget.pageIndex;
 
@@ -131,7 +139,6 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   ),
                 ),
             body: ExpandableBottomSheet(
-              key: key,
               background: PageView.builder(
                   controller: _pageController,
                   itemCount: _screens.length,
@@ -156,7 +163,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
               enableToggle: true,
 
-              expandableContent: ((!orderController.showBottomSheet && orderController.runningOrderModel != null) || ResponsiveHelper.isDesktop(context))
+              expandableContent: (ResponsiveHelper.isDesktop(context) || !_isLogin) ? null : (!orderController.showBottomSheet && orderController.runningOrderModel != null )
                   ? null : Dismissible(
                       key: UniqueKey(),
                       onDismissed: (direction) {
