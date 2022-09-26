@@ -118,8 +118,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 ),
             floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
-            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? SizedBox() :
-            (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() :  BottomAppBar(
+            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? SizedBox()
+                : (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() :  BottomAppBar(
                   elevation: 5,
                   notchMargin: 5,
                   clipBehavior: Clip.antiAlias,

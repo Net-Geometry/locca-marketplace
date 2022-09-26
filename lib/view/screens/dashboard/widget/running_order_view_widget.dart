@@ -134,7 +134,7 @@ class RunningOrderViewWidget extends StatelessWidget {
                         child: isFirstOrder ? InkWell(
                           onTap: () => Get.toNamed(RouteHelper.getOrderRoute()),
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Text('+${orderController.runningOrderModel.orders.length}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                                Text('+${orderController.runningOrderModel.orders.length - 1}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
                                 Text('more'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),
                               ]),
                             )
