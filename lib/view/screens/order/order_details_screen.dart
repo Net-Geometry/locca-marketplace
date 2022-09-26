@@ -32,7 +32,8 @@ import 'package:url_launcher/url_launcher_string.dart';
 class OrderDetailsScreen extends StatefulWidget {
   final OrderModel orderModel;
   final int orderId;
-  OrderDetailsScreen({@required this.orderModel, @required this.orderId});
+  final bool fromNotification;
+  OrderDetailsScreen({@required this.orderModel, @required this.orderId, this.fromNotification = false});
 
   @override
   _OrderDetailsScreenState createState() => _OrderDetailsScreenState();
@@ -74,17 +75,19 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        if(widget.orderModel == null) {
-          return Get.offAllNamed(RouteHelper.getInitialRoute());
-        }else {
+        if(widget.fromNotification) {
+          Get.offAllNamed(RouteHelper.getInitialRoute());
+          return true;
+        } else {
+          Get.back();
           return true;
         }
       },
       child: Scaffold(
         appBar: CustomAppBar(title: 'order_details'.tr, onBackPressed: () {
-          if(widget.orderModel == null) {
+          if(widget.fromNotification) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
-          }else {
+          } else {
             Get.back();
           }
         }),

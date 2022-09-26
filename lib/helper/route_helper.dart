@@ -153,13 +153,13 @@ class RouteHelper {
   static String getResetPasswordRoute(String phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute({String queryText}) => '$search?query=${queryText ?? ''}';
   static String getStoreRoute(int id, String page) => '$store?id=$id&page=$page';
-  static String getOrderDetailsRoute(int orderID) {
-    return '$orderDetails?id=$orderID';
+  static String getOrderDetailsRoute(int orderID, {bool fromNotification}) {
+    return '$orderDetails?id=$orderID&from=${fromNotification.toString()}';
   }
   static String getProfileRoute() => '$profile';
   static String getUpdateProfileRoute() => '$updateProfile';
   static String getCouponRoute() => '$coupon';
-  static String getNotificationRoute() => '$notification';
+  static String getNotificationRoute({bool fromNotification}) => '$notification?from=${fromNotification.toString()}';
   static String getMapRoute(AddressModel addressModel, String page) {
     List<int> _encoded = utf8.encode(jsonEncode(addressModel.toJson()));
     String _data = base64Encode(_encoded);
@@ -216,7 +216,7 @@ class RouteHelper {
   static String getItemDetailsRoute(int itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
   static String getWalletRoute(bool fromWallet) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}';
   static String getReferAndEarnRoute() => '$referAndEarn';
-  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationID, int index}) {
+  static String getChatRoute({@required NotificationBody notificationBody, User user, int conversationID, int index, bool fromNotification}) {
     String _notificationBody = 'null';
     if(notificationBody != null) {
       _notificationBody = base64Encode(utf8.encode(jsonEncode(notificationBody.toJson())));
@@ -225,7 +225,7 @@ class RouteHelper {
     if(user != null) {
       _user = base64Encode(utf8.encode(jsonEncode(user.toJson())));
     }
-    return '$messages?notification=$_notificationBody&user=$_user&conversation_id=$conversationID&index=$index';
+    return '$messages?notification=$_notificationBody&user=$_user&conversation_id=$conversationID&index=$index&from=${fromNotification.toString()}';
   }
   static String getConversationRoute() => '$conversation';
   static String getRestaurantRegistrationRoute() => '$restaurantRegistration';
@@ -291,12 +291,12 @@ class RouteHelper {
       ));
     }),
     GetPage(name: orderDetails, page: () {
-      return getRoute(Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null));
+      return getRoute(Get.arguments != null ? Get.arguments : OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true'));
     }),
     GetPage(name: profile, page: () => getRoute(ProfileScreen())),
     GetPage(name: updateProfile, page: () => getRoute(UpdateProfileScreen())),
     GetPage(name: coupon, page: () => getRoute(CouponScreen())),
-    GetPage(name: notification, page: () => getRoute(NotificationScreen())),
+    GetPage(name: notification, page: () => getRoute(NotificationScreen(fromNotification: Get.parameters['from'] == 'true'))),
     GetPage(name: map, page: () {
       List<int> _decode = base64Decode(Get.parameters['address'].replaceAll(' ', '+'));
       AddressModel _data = AddressModel.fromJson(jsonDecode(utf8.decode(_decode)));
@@ -373,7 +373,7 @@ class RouteHelper {
         _user = User.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['user'].replaceAll(' ', '+')))));
       }
       return getRoute(ChatScreen(
-        notificationBody: _notificationBody, user: _user, index: Get.parameters['index'] != 'null' ? int.parse(Get.parameters['index']) : null,
+        notificationBody: _notificationBody, user: _user, index: Get.parameters['index'] != 'null' ? int.parse(Get.parameters['index']) : null, fromNotification: Get.parameters['from'] == 'true',
         conversationID: (Get.parameters['conversation_id'] != null && Get.parameters['conversation_id'] != 'null') ? int.parse(Get.parameters['conversation_id']) : null,
       ));
     }),

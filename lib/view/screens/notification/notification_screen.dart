@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class NotificationScreen extends StatefulWidget {
+  final bool fromNotification;
+  const NotificationScreen({this.fromNotification = false});
 
   @override
   State<NotificationScreen> createState() => _NotificationScreenState();
@@ -44,17 +46,19 @@ class _NotificationScreenState extends State<NotificationScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        if(Get.previousRoute.isEmpty) {
-          return Get.offAllNamed(RouteHelper.getInitialRoute());
-        }else {
+        if(widget.fromNotification) {
+          Get.offAllNamed(RouteHelper.getInitialRoute());
+          return true;
+        } else {
+          Get.back();
           return true;
         }
       },
       child: Scaffold(
         appBar: CustomAppBar(title: 'notification'.tr, onBackPressed: () {
-          if(Get.previousRoute.isEmpty) {
+          if(widget.fromNotification){
             Get.offAllNamed(RouteHelper.getInitialRoute());
-          }else {
+          }else{
             Get.back();
           }
         }),

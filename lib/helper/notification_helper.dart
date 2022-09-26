@@ -27,11 +27,11 @@ class NotificationHelper {
         if(payload != null && payload.isNotEmpty) {
           _payload = NotificationBody.fromJson(jsonDecode(payload));
           if(_payload.notificationType == NotificationType.order) {
-            Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(_payload.orderId.toString())));
+            Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(_payload.orderId.toString()), fromNotification: true));
           } else if(_payload.notificationType == NotificationType.general) {
-            Get.toNamed(RouteHelper.getNotificationRoute());
+            Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
           } else{
-            Get.toNamed(RouteHelper.getChatRoute(notificationBody: _payload, conversationID: _payload.conversationId));
+            Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: _payload, conversationID: _payload.conversationId, fromNotification: true));
           }
         }
       }catch (e) {}
@@ -78,12 +78,11 @@ class NotificationHelper {
         if(message.data != null || message.data.isNotEmpty) {
           NotificationBody _notificationBody = convertNotification(message.data);
           if(_notificationBody.notificationType == NotificationType.order) {
-            print('order call-------------');
-            Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id'])));
+            Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(message.data['order_id']), fromNotification: true));
           } else if(_notificationBody.notificationType == NotificationType.general) {
-            Get.toNamed(RouteHelper.getNotificationRoute());
+            Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
           } else{
-            Get.toNamed(RouteHelper.getChatRoute(notificationBody: _notificationBody, conversationID: _notificationBody.conversationId));
+            Get.offAllNamed(RouteHelper.getChatRoute(notificationBody: _notificationBody, conversationID: _notificationBody.conversationId, fromNotification: true));
           }
         }
       }catch (e) {}

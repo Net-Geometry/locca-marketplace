@@ -78,11 +78,11 @@ class _SplashScreenState extends State<SplashScreen> {
           }else {
             if(widget.body != null) {
               if (widget.body.notificationType == NotificationType.order) {
-                Get.offNamed(RouteHelper.getOrderDetailsRoute(widget.body.orderId));
+                Get.offNamed(RouteHelper.getOrderDetailsRoute(widget.body.orderId, fromNotification: true));
               }else if(widget.body.notificationType == NotificationType.general){
-                Get.offNamed(RouteHelper.getNotificationRoute());
+                Get.offNamed(RouteHelper.getNotificationRoute(fromNotification: true));
               }else {
-                Get.offNamed(RouteHelper.getChatRoute(notificationBody: widget.body, conversationID: widget.body.conversationId));
+                Get.offNamed(RouteHelper.getChatRoute(notificationBody: widget.body, conversationID: widget.body.conversationId, fromNotification: true));
               }
             }else {
               if (Get.find<AuthController>().isLoggedIn()) {

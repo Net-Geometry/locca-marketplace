@@ -27,7 +27,8 @@ class ChatScreen extends StatefulWidget {
   final User user;
   final int conversationID;
   final int index;
-  const ChatScreen({@required this.notificationBody, @required this.user, this.conversationID, this.index});
+  final bool fromNotification;
+  const ChatScreen({@required this.notificationBody, @required this.user, this.conversationID, this.index, this.fromNotification = false});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -74,10 +75,12 @@ class _ChatScreenState extends State<ChatScreen> {
       }
 
       return WillPopScope(
-        onWillPop: () async {
-          if(Get.previousRoute.isEmpty) {
-            return Get.offAllNamed(RouteHelper.getInitialRoute());
-          }else {
+        onWillPop: () async{
+          if(widget.fromNotification) {
+            Get.offAllNamed(RouteHelper.getInitialRoute());
+            return true;
+          } else {
+            Get.back();
             return true;
           }
         },
@@ -86,7 +89,7 @@ class _ChatScreenState extends State<ChatScreen> {
           appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : AppBar(
             leading: IconButton(
               onPressed: () {
-                if(Get.previousRoute.isEmpty) {
+                if(widget.fromNotification) {
                   Get.offAllNamed(RouteHelper.getInitialRoute());
                 }else {
                   Get.back();

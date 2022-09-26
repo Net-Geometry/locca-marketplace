@@ -74,8 +74,14 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
                       int point = Get.find<UserController>().userInfoModel.loyaltyPoint;
 
                       if(_amount <_minimumExchangePoint){
+                        if(Get.isBottomSheetOpen){
+                          Get.back();
+                        }
                         showCustomSnackBar('please_exchange_more_then'.tr + ' $_minimumExchangePoint ' + 'points'.tr);
                       }else if(point < _amount){
+                        if(Get.isBottomSheetOpen){
+                          Get.back();
+                        }
                         showCustomSnackBar('you_do_not_have_enough_point_to_exchange'.tr);
                       } else {
                         walletController.pointToWallet(_amount, widget.fromWallet);
