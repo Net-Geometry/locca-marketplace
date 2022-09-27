@@ -110,7 +110,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             key: _scaffoldKey,
 
             floatingActionButton: ResponsiveHelper.isDesktop(context) ? null :
-            (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() : FloatingActionButton(
+            (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel.orders.isNotEmpty) ? SizedBox() : FloatingActionButton(
                   elevation: 5,
                   backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                   onPressed: () => _setPage(2),
@@ -119,7 +119,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
             floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
             bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? SizedBox()
-                : (orderController.showBottomSheet && orderController.runningOrderModel != null) ? SizedBox() :  BottomAppBar(
+                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel.orders.isNotEmpty) ? SizedBox() :  BottomAppBar(
                   elevation: 5,
                   notchMargin: 5,
                   clipBehavior: Clip.antiAlias,
@@ -163,8 +163,9 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
               enableToggle: true,
 
-              expandableContent: (ResponsiveHelper.isDesktop(context) || !_isLogin) ? null : (!orderController.showBottomSheet && orderController.runningOrderModel != null )
-                  ? null : Dismissible(
+              expandableContent: (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
+                  || orderController.runningOrderModel.orders.isEmpty || !orderController.showBottomSheet) ? null
+                  : Dismissible(
                       key: UniqueKey(),
                       onDismissed: (direction) {
                         if(orderController.showBottomSheet){
