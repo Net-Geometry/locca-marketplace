@@ -31,8 +31,8 @@ class NotificationDialog extends StatelessWidget {
                 ),
               ),
 
-              notificationModel.data.image != null ? Container(
-                /*height: 150,*/ width: MediaQuery.of(context).size.width,
+              (notificationModel.data.image != null && notificationModel.data.image.isNotEmpty) ? Container(
+                width: MediaQuery.of(context).size.width,
                 margin: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).primaryColor.withOpacity(0.20)),
                 child: ClipRRect(
@@ -40,7 +40,7 @@ class NotificationDialog extends StatelessWidget {
                   child: CustomImage(
                     isNotification: true,
                     image: '${Get.find<SplashController>().configModel.baseUrls.notificationImageUrl}/${notificationModel.data.image}',
-                    /*height: 150,*/ width: MediaQuery.of(context).size.width, fit: BoxFit.contain,
+                    width: MediaQuery.of(context).size.width, fit: BoxFit.contain,
                   ),
                 ),
               ) : SizedBox(),
