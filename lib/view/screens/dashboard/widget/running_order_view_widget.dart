@@ -81,11 +81,14 @@ class RunningOrderViewWidget extends StatelessWidget {
 
                       Center(
                         child: SizedBox(
-                          height: 60, width: 60,
-                          child: Image.asset( _status == 2 ? _orderStatus == OrderStatusType.confirmed.name || _orderStatus == OrderStatusType.accepted.name ? Images.processing_gif
-                              : Images.cooking_gif : _status == 3
-                              ? _orderStatus == OrderStatusType.handover.name ? Images.handover_gif : Images.on_the_way_gif : Images.pending_gif,
-                        height: _status == 1 ? 25 : 60, width: _status == 1 ? 25 : 60, fit: BoxFit.fill),
+                          height: _orderStatus == OrderStatusType.pending.name ? 50 : 60, width: _orderStatus == OrderStatusType.pending.name ? 50 : 60,
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Image.asset( _status == 2 ? _orderStatus == OrderStatusType.confirmed.name || _orderStatus == OrderStatusType.accepted.name ? Images.confirmed_gif
+                                : Images.processing_gif : _status == 3
+                                ? _orderStatus == OrderStatusType.handover.name ? Images.handover_gif : Images.on_the_way_gif : Images.pending_gif,
+                        height: 60, width: 60, fit: BoxFit.fill),
+                          ),
                         ),
                       ),
 
@@ -131,13 +134,13 @@ class RunningOrderViewWidget extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
-                        child: isFirstOrder ? InkWell(
+                        child: isFirstOrder ? !(reversOrder.length < 2) ? InkWell(
                           onTap: () => Get.toNamed(RouteHelper.getOrderRoute()),
                           child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                Text('+${orderController.runningOrderModel.orders.length - 1}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                                Text('+${reversOrder.length - 1}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
                                 Text('more'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)),
                               ]),
-                            )
+                            ) : Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor)
                             : Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor),
                       ),
 

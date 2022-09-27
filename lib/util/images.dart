@@ -84,7 +84,7 @@ class Images {
   static const String send = 'assets/image/send.png';
   static const String on_the_way_gif = 'assets/image/on_the_way.gif';
   static const String processing_gif = 'assets/image/processing.gif';
-  static const String cooking_gif = 'assets/image/cooking.gif';
+  static const String confirmed_gif = 'assets/image/confirmed.gif';
   static const String pending_gif = 'assets/image/pending.gif';
   static const String handover_gif = 'assets/image/handover.gif';
 }
