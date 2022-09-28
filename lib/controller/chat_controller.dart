@@ -8,7 +8,7 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
-import 'package:sixam_mart/data/model/response/message_model.dart';
+import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/data/repository/chat_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/user_type.dart';
@@ -28,7 +28,7 @@ class ChatController extends GetxController implements GetxService {
   List<Message>  _adminManMessage = [];
   List <XFile>_chatImage = [];
   List <Uint8List>_chatRawImage = [];
-  MessageModel  _messageModel;
+  ChatModel  _messageModel;
   ConversationsModel _conversationModel;
   ConversationsModel _searchConversationModel;
   bool _hasAdmin = true;
@@ -43,7 +43,7 @@ class ChatController extends GetxController implements GetxService {
   List<Message> get adminManMessages => _adminManMessage;
   List<XFile> get chatImage => _chatImage;
   List<Uint8List> get chatRawImage => _chatRawImage;
-  MessageModel get messageModel => _messageModel;
+  ChatModel get messageModel => _messageModel;
   ConversationsModel get conversationModel => _conversationModel;
   ConversationsModel get searchConversationModel => _searchConversationModel;
   bool get hasAdmin => _hasAdmin;
@@ -177,7 +177,7 @@ class ChatController extends GetxController implements GetxService {
           await Get.find<UserController>().getUserInfo();
         }
         /// Manage Receiver
-        _messageModel = MessageModel.fromJson(_response.body);
+        _messageModel = ChatModel.fromJson(_response.body);
         if(_messageModel.conversation == null) {
           _messageModel.conversation = Conversation(sender: User(
             id: Get.find<UserController>().userInfoModel.id, image: Get.find<UserController>().userInfoModel.image,
@@ -189,9 +189,9 @@ class ChatController extends GetxController implements GetxService {
         }
         _sortMessage(notificationBody.adminId);
       }else {
-        _messageModel.totalSize = MessageModel.fromJson(_response.body).totalSize;
-        _messageModel.offset = MessageModel.fromJson(_response.body).offset;
-        _messageModel.messages.addAll(MessageModel.fromJson(_response.body).messages);
+        _messageModel.totalSize = ChatModel.fromJson(_response.body).totalSize;
+        _messageModel.offset = ChatModel.fromJson(_response.body).offset;
+        _messageModel.messages.addAll(ChatModel.fromJson(_response.body).messages);
       }
     } else {
       ApiChecker.checkApi(_response);
@@ -255,7 +255,7 @@ class ChatController extends GetxController implements GetxService {
       _chatRawImage = [];
       _isSendButtonActive = false;
       _isLoading = false;
-      _messageModel = MessageModel.fromJson(_response.body);
+      _messageModel = ChatModel.fromJson(_response.body);
       if(index != null && _searchConversationModel != null) {
         _searchConversationModel.conversations[index].lastMessageTime = DateConverter.isoStringToLocalString(_messageModel.messages[0].createdAt);
       }else if(index != null && _conversationModel != null) {

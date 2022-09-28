@@ -4,7 +4,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
-import 'package:sixam_mart/data/model/response/message_model.dart';
+import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/user_type.dart';

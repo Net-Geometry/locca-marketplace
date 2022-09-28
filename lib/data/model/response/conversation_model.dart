@@ -1,5 +1,5 @@
 
-import 'package:sixam_mart/data/model/response/message_model.dart';
+import 'package:sixam_mart/data/model/response/chat_model.dart';
 
 class ConversationsModel {
   int totalSize;
