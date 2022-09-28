@@ -44,7 +44,8 @@ class NotificationDialog extends StatelessWidget {
                   ),
                 ),
               ) : SizedBox(),
-              SizedBox(height: notificationModel.data.image != null ? Dimensions.PADDING_SIZE_LARGE : 0),
+              SizedBox(height: (notificationModel.data.image != null && notificationModel.data.image.isNotEmpty)
+                  ? Dimensions.PADDING_SIZE_LARGE : 0),
 
               Padding(
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
