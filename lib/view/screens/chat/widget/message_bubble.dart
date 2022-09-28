@@ -39,7 +39,7 @@ class MessageBubble extends StatelessWidget {
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
               image: '${userType == UserType.admin ? _baseUrl.businessLogoUrl : userType == UserType.vendor
-                  ? _baseUrl.vendorImageUrl : _baseUrl.deliveryManImageUrl}/${user.image}',
+                  ? _baseUrl.storeImageUrl : _baseUrl.deliveryManImageUrl}/${user != null ? user.image : ''}',
             ),
             borderRadius: BorderRadius.circular(20.0),
           ),

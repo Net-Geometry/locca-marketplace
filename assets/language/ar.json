@@ -613,5 +613,6 @@
   "minute": "اللحظة",
   "hours": "ساعات",
   "set_your_store_location": "حدد موقع متجرك",
-  "select_your_store_zone": "حدد منطقة متجرك"
+  "select_your_store_zone": "حدد منطقة متجرك",
+  "deleted": "تم الحذف"
 }

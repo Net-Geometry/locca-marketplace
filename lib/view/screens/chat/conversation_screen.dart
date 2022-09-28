@@ -132,7 +132,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                         String _baseUrl = '';
                         if(_type == UserType.vendor.name) {
-                          _baseUrl = Get.find<SplashController>().configModel.baseUrls.vendorImageUrl;
+                          _baseUrl = Get.find<SplashController>().configModel.baseUrls.storeImageUrl;
                         }else if(_type == UserType.delivery_man.name) {
                           _baseUrl = Get.find<SplashController>().configModel.baseUrls.deliveryManImageUrl;
                         }else if(_type == UserType.admin.name){
@@ -180,13 +180,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                                     _user != null ? Text(
                                       '${_user.fName} ${_user.lName}', style: robotoMedium,
-                                    ) : Text('user_deleted'.tr, style: robotoMedium),
+                                    ) : Text('${_type.tr} ${'deleted'.tr}', style: robotoMedium),
                                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-                                    Text(
+                                    _user != null ? Text(
                                       '${_type.tr}',
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                    ),
+                                    ) : SizedBox(),
                                   ])),
                                 ]),
                               ),
