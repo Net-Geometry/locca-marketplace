@@ -127,7 +127,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                       ]),
                       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                      CustomButton(buttonText: 'share'.tr,icon: Icons.share, onPressed: () => Share.share('${'this_is_my_share_code'.tr}: ${userController.userInfoModel.refCode}')),
+                      CustomButton(buttonText: 'share'.tr,icon: Icons.share, onPressed: () => Share.share('${'this_is_my_refer_code'.tr}: ${userController.userInfoModel.refCode}')),
 
                     ]);
                   }
