@@ -57,7 +57,14 @@ class _ConversationScreenState extends State<ConversationScreen> {
         appBar: CustomAppBar(title: 'conversation_list'.tr),
         endDrawer: MenuDrawer(),
         floatingActionButton: (chatController.conversationModel != null && !chatController.hasAdmin) ? FloatingActionButton.extended(
-          label: Text('${'chat_with'.tr} ${Get.find<SplashController>().configModel.businessName}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
+          label: SizedBox(
+            width: context.width * 0.75,
+            child: Text(
+              '${'chat_with'.tr} ${Get.find<SplashController>().configModel.businessName}',
+                maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white),
+            ),
+          ),
           icon: Icon(Icons.chat, color: Colors.white),
           backgroundColor: Theme.of(context).primaryColor,
           onPressed: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: NotificationBody(
