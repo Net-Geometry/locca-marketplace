@@ -620,5 +620,6 @@
   "what_is_wrong_with_this_order": "What's wrong with this order",
   "ex_please_provide_any_note": "Ex. Please provide any note",
   "upload_image": "Upload Image",
-  "submit_refund_request": "Submit refund request"
+  "submit_refund_request": "Submit refund request",
+  "unable_to_found_url": "Unable to found url"
 }

@@ -1,18 +1,22 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class BannerView extends StatelessWidget {
   final bool isFeatured;
@@ -47,22 +51,28 @@ class BannerView extends StatelessWidget {
                 itemCount: bannerList.length == 0 ? 1 : bannerList.length,
                 itemBuilder: (context, index, _) {
                   String _baseUrl = bannerDataList[index] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel.baseUrls.campaignImageUrl : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
+                      .configModel.baseUrls.campaignImageUrl  : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
                   return InkWell(
-                    onTap: () {
+                    onTap: () async {
                       print('--------${bannerDataList[index]}');
                       if(bannerDataList[index] is Item) {
                         Item _item = bannerDataList[index];
                         Get.find<ItemController>().navigateToItemPage(_item, context);
                       }else if(bannerDataList[index] is Store) {
+                        print('it clicked------');
                         Store _store = bannerDataList[index];
-                        if(isFeatured && Get.find<SplashController>().moduleList != null) {
-                          for(ModuleModel module in Get.find<SplashController>().moduleList) {
+                        if(isFeatured && (Get.find<LocationController>().getUserAddress().zoneData != null && Get.find<LocationController>().getUserAddress().zoneData.length > 0)) {
+                          /*for(ModuleModel module in Get.find<SplashController>().moduleList) {
                             if(module.id == _store.moduleId) {
                               Get.find<SplashController>().setModule(module);
                               break;
                             }
-                          }
+                          }*/
+                          print('----------------------------------${Get.find<LocationController>().getUserAddress().zoneData.length}');
+                          ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((data) => data.id == _store.zoneId);
+
+                          Modules _module = _zoneData.modules.firstWhere((module) => module.id == _store.moduleId);
+                          Get.find<SplashController>().setModule(ModuleModel(id: _module.id, moduleName: _module.moduleName, moduleType: _module.moduleType, themeId: _module.themeId, storesCount: _module.storesCount));
                         }
                         Get.toNamed(
                           RouteHelper.getStoreRoute(_store.id, isFeatured ? 'module' : 'banner'),
@@ -71,6 +81,13 @@ class BannerView extends StatelessWidget {
                       }else if(bannerDataList[index] is BasicCampaignModel) {
                         BasicCampaignModel _campaign = bannerDataList[index];
                         Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
+                      }else {
+                        String url = bannerDataList[index];
+                        if (await canLaunchUrlString(url)) {
+                          await launchUrlString(url, mode: LaunchMode.externalApplication);
+                        }else {
+                          showCustomSnackBar('unable_to_found_url'.tr);
+                        }
                       }
                     },
                     child: Container(

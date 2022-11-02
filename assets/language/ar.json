@@ -620,5 +620,6 @@
   "what_is_wrong_with_this_order": "ما الخطأ في هذا الطلب",
   "ex_please_provide_any_note": "السابق. يرجى تقديم أي ملاحظة",
   "upload_image": "تحميل الصور",
-  "submit_refund_request": "إرسال طلب استرداد"
+  "submit_refund_request": "إرسال طلب استرداد",
+  "unable_to_found_url": "تعذر العثور على عنوان url"
 }

@@ -34,8 +34,10 @@ class BannerController extends GetxController implements GetxService {
         _featuredBannerList.add(banner.image);
         if(banner.item != null) {
           _featuredBannerDataList.add(banner.item);
-        }else {
+        }else if(banner.store != null){
           _featuredBannerDataList.add(banner.store);
+        }else if(banner.type == 'default'){
+          _featuredBannerDataList.add(banner.link);
         }
       });
     } else {
@@ -60,8 +62,10 @@ class BannerController extends GetxController implements GetxService {
           _bannerImageList.add(banner.image);
           if(banner.item != null) {
             _bannerDataList.add(banner.item);
-          }else {
+          }else if(banner.store != null){
             _bannerDataList.add(banner.store);
+          }else if(banner.type == 'default'){
+            _bannerDataList.add(banner.link);
           }
         });
       } else {

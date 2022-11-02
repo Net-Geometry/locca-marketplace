@@ -40,17 +40,18 @@ class Banner {
   String title;
   String type;
   String image;
+  String link;
   Store store;
   Item item;
 
-  Banner(
-      {this.id, this.title, this.type, this.image, this.store, this.item});
+  Banner({this.id, this.title, this.type, this.image,this.link, this.store, this.item});
 
   Banner.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     title = json['title'];
     type = json['type'];
     image = json['image'];
+    link = json['link'] != null ? json['link'] : null;
     store = json['store'] != null ? Store.fromJson(json['store']) : null;
     item = json['item'] != null ? Item.fromJson(json['item']) : null;
   }
@@ -61,6 +62,7 @@ class Banner {
     data['title'] = this.title;
     data['type'] = this.type;
     data['image'] = this.image;
+    data['link'] = this.link;
     if (this.store != null) {
       data['store'] = this.store.toJson();
     }
