@@ -109,13 +109,13 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String _token = response.body['token'];
       if(_token != null && _token.isNotEmpty) {
-        if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
-          Get.toNamed(RouteHelper.getVerificationRoute(socialLogInBody.email, _token, RouteHelper.signUp, ''));
-        }else {
+        // if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
+        //   Get.toNamed(RouteHelper.getVerificationRoute(socialLogInBody.email, _token, RouteHelper.signUp, ''));
+        // }else {
           authRepo.saveUserToken(response.body['token']);
           await authRepo.updateToken();
           Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
-        }
+        // }
       }else {
         Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
       }

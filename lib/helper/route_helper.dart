@@ -48,6 +48,7 @@ import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
+import 'package:sixam_mart/view/screens/order/refund_request_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_location_screen.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_request_screen.dart';
@@ -121,6 +122,7 @@ class RouteHelper {
   static const String conversation = '/conversation';
   static const String restaurantRegistration = '/restaurant-registration';
   static const String deliveryManRegistration = '/delivery-man-registration';
+  static const String refund = '/refund';
 
 
   static String getInitialRoute() => '$initial';
@@ -230,6 +232,7 @@ class RouteHelper {
   static String getConversationRoute() => '$conversation';
   static String getRestaurantRegistrationRoute() => '$restaurantRegistration';
   static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
+  static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -380,6 +383,7 @@ class RouteHelper {
     GetPage(name: conversation, page: () => ConversationScreen()),
     GetPage(name: restaurantRegistration, page: () => StoreRegistrationScreen()),
     GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
+    GetPage(name: refund, page: () => RefundRequestScreen(orderId: Get.parameters['id'])),
   ];
 
   static getRoute(Widget navigateTo) {

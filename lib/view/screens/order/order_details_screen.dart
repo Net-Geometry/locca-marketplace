@@ -324,6 +324,19 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     //   ),
                     // ) : SizedBox(),
 
+                    (_order.orderStatus == 'delivered' && orderController.orderDetails[0].itemCampaignId == null) ?
+                    InkWell(
+                      onTap: () => Get.toNamed(RouteHelper.getRefundRequestRoute(_order.id.toString())),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          border: Border.all(color: Theme.of(context).primaryColor, width: 1),
+                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        ),
+                        padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: Dimensions.PADDING_SIZE_SMALL),
+                        child: Text('refund_this_order'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                      ),
+                    ) : SizedBox(),
+
                   ]),
                 ])),
                 SizedBox(height: _parcel ? 0 : Dimensions.PADDING_SIZE_LARGE),

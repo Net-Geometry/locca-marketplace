@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/distance_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/data/model/response/refund_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/timeslote_model.dart';
@@ -45,6 +46,9 @@ class OrderController extends GetxController implements GetxService {
   int _selectedTips = -1;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;
+  List<String> _refundReasons;
+  int _selectedReasonIndex = 0;
+  XFile _refundImage;
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel get historyOrderModel => _historyOrderModel;
@@ -67,6 +71,16 @@ class OrderController extends GetxController implements GetxService {
   int get selectedTips => _selectedTips;
   bool get showBottomSheet => _showBottomSheet;
   bool get showOneOrder => _showOneOrder;
+  int get selectedReasonIndex => _selectedReasonIndex;
+  XFile get refundImage => _refundImage;
+  List<String> get refundReasons => _refundReasons;
+
+  void selectReason(int index,{bool isUpdate = true}){
+    _selectedReasonIndex = index;
+    if(isUpdate) {
+      update();
+    }
+  }
 
   void showOrders(){
     _showOneOrder = !_showOneOrder;
@@ -77,6 +91,55 @@ class OrderController extends GetxController implements GetxService {
     _showBottomSheet = !_showBottomSheet;
     update();
   }
+
+  void pickRefundImage(bool isRemove) async {
+    if(isRemove) {
+      _refundImage = null;
+    }else {
+      _refundImage = await ImagePicker().pickImage(source: ImageSource.gallery);
+      update();
+    }
+  }
+
+  Future<void> getRefundReasons()async {
+    Response response = await orderRepo.getRefundReasons();
+    if (response.statusCode == 200) {
+      RefundModel _refundModel = RefundModel.fromJson(response.body);
+      _refundReasons = [];
+      _refundReasons.insert(0, 'select_an_option');
+      _refundModel.refundReasons.forEach((element) {
+        _refundReasons.add(element.reason);
+      });
+    }else{
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> submitRefundRequest(String note, String orderId)async {
+    if(_selectedReasonIndex == 0){
+      showCustomSnackBar('please_select_reason'.tr);
+    }else{
+      _isLoading = true;
+      update();
+      Map<String, String> _body = Map();
+      _body.addAll(<String, String>{
+        'customer_reason': _refundReasons[selectedReasonIndex],
+        'order_id': orderId,
+        'customer_note': note,
+      });
+      Response response = await orderRepo.submitRefundRequest(_body, _refundImage);
+      if (response.statusCode == 200) {
+        showCustomSnackBar(response.body['message'], isError: false);
+        Get.offAllNamed(RouteHelper.getInitialRoute());
+      }else {
+        ApiChecker.checkApi(response);
+      }
+      _isLoading = false;
+      update();
+    }
+  }
+
 
   Future<void> getRunningOrders(int offset, {bool isUpdate = false, bool fromDashBoard = false}) async {
     if(offset == 1) {
@@ -144,9 +207,11 @@ class OrderController extends GetxController implements GetxService {
     return _orderDetails;
   }
 
-  void setPaymentMethod(int index) {
+  void setPaymentMethod(int index, {bool isUpdate = true}) {
     _paymentMethodIndex = index;
-    update();
+    if(isUpdate){
+      update();
+    }
   }
 
   void addTips(double tips){

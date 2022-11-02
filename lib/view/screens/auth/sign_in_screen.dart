@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
+import 'package:sixam_mart/view/screens/auth/widget/social_login_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   final bool exitFromApp;
@@ -204,7 +205,7 @@ class _SignInScreenState extends State<SignInScreen> {
                       ]) : Center(child: CircularProgressIndicator()),
                       SizedBox(height: 30),
 
-                      // SocialLoginWidget(),
+                      SocialLoginWidget(),
 
                       GuestButton(),
 

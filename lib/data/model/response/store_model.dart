@@ -53,7 +53,8 @@ class Store {
   int zoneId;
   int selfDeliverySystem;
   bool posSystem;
-  double deliveryCharge;
+  double minimumShippingCharge;
+  double perKmShippingCharge;
   int open;
   bool active;
   String deliveryTime;
@@ -89,7 +90,8 @@ class Store {
         this.ratingCount,
         this.selfDeliverySystem,
         this.posSystem,
-        this.deliveryCharge,
+        this.minimumShippingCharge,
+        this.perKmShippingCharge,
         this.open,
         this.active,
         this.deliveryTime,
@@ -124,7 +126,8 @@ class Store {
     ratingCount = json['rating_count '];
     selfDeliverySystem = json['self_delivery_system'];
     posSystem = json['pos_system'];
-    deliveryCharge = json['delivery_charge'].toDouble();
+    minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
+    perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0;
     open = json['open'];
     active = json['active'];
     featured = int.parse(json['featured'].toString());
@@ -167,7 +170,8 @@ class Store {
     data['rating_count '] = this.ratingCount;
     data['self_delivery_system'] = this.selfDeliverySystem;
     data['pos_system'] = this.posSystem;
-    data['delivery_charge'] = this.deliveryCharge;
+    data['minimum_shipping_charge'] = this.minimumShippingCharge;
+    data['per_km_shipping_charge'] = this.perKmShippingCharge;
     data['open'] = this.open;
     data['active'] = this.active;
     data['veg'] = this.veg;

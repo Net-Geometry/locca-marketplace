@@ -13,6 +13,7 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -62,8 +63,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   final FocusNode _floorNode = FocusNode();
 
   double _taxPercent = 0;
-  bool _isCashOnDeliveryActive;
-  bool _isDigitalPaymentActive;
+  bool _isCashOnDeliveryActive = false;
+  bool _isDigitalPaymentActive = false;
   bool _isLoggedIn;
   List<CartModel> _cartList;
   bool _isWalletActive;
@@ -73,14 +74,16 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.initState();
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     if(_isLoggedIn) {
+      Get.find<LocationController>().getZone(
+          Get.find<LocationController>().getUserAddress().latitude,
+          Get.find<LocationController>().getUserAddress().longitude, false, updateInAddress: true
+      );
       if(Get.find<UserController>().userInfoModel == null) {
         Get.find<UserController>().getUserInfo();
       }
       if(Get.find<LocationController>().addressList == null) {
         Get.find<LocationController>().getAddressList();
       }
-      _isCashOnDeliveryActive = Get.find<SplashController>().configModel.cashOnDelivery;
-      _isDigitalPaymentActive = Get.find<SplashController>().configModel.digitalPayment;
       _cartList = [];
       widget.fromCart ? _cartList.addAll(Get.find<CartController>().cartList) : _cartList.addAll(widget.cartList);
       Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
@@ -142,15 +145,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             return GetBuilder<OrderController>(builder: (orderController) {
               double _deliveryCharge = -1;
               double _charge = -1;
-              if(storeController.store != null && storeController.store.selfDeliverySystem == 1) {
-                _deliveryCharge = storeController.store.deliveryCharge;
-                _charge = storeController.store.deliveryCharge;
-              }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
-                _deliveryCharge = orderController.distance * Get.find<SplashController>().configModel.perKmShippingCharge;
-                _charge = orderController.distance * Get.find<SplashController>().configModel.perKmShippingCharge;
-                if(_deliveryCharge < Get.find<SplashController>().configModel.minimumShippingCharge) {
-                  _deliveryCharge = Get.find<SplashController>().configModel.minimumShippingCharge;
-                  _charge = Get.find<SplashController>().configModel.minimumShippingCharge;
+              if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && Get.find<SplashController>().module != null
+                  && (Get.find<LocationController>().getUserAddress().zoneData != null && Get.find<LocationController>().getUserAddress().zoneData.length > 0)) {
+
+                ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((data) => data.id == storeController.store.zoneId);
+                _isCashOnDeliveryActive = _zoneData.cashOnDelivery;
+                _isDigitalPaymentActive = _zoneData.digitalPayment;
+                orderController.setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
+
+                double _zoneCharge;
+                if(_zoneData.modules.length > 0){
+                  _zoneCharge =  _zoneData.modules.firstWhere((module) => module.id == Get.find<SplashController>().module.id).pivot.perKmShippingCharge;
+                }
+
+                double _perKmCharge = storeController.store.selfDeliverySystem == 1 ? storeController.store.perKmShippingCharge
+                    : (_zoneCharge != null ? _zoneCharge : Get.find<SplashController>().configModel.perKmShippingCharge);
+                double _minimumCharge = storeController.store.selfDeliverySystem == 1 ? storeController.store.minimumShippingCharge
+                    :  (_zoneCharge != null ? _zoneData.modules.firstWhere((module) => module.id == Get.find<SplashController>().module.id).pivot.minimumShippingCharge
+                    : Get.find<SplashController>().configModel.minimumShippingCharge);
+                _deliveryCharge = orderController.distance * _perKmCharge;
+                _charge = orderController.distance * _perKmCharge;
+
+                if(_deliveryCharge < _minimumCharge) {
+                  _deliveryCharge = _minimumCharge;
+                  _charge = _minimumCharge;
                 }
               }
 

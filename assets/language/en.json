@@ -615,5 +615,10 @@
   "set_your_store_location": "Set Your Store Location",
   "select_your_store_zone": "Select Your Store Zone",
   "deleted": "Deleted",
-  "this_is_my_refer_code": "This is my share code"
+  "this_is_my_refer_code": "This is my share code",
+  "refund_request": "Refund Request",
+  "what_is_wrong_with_this_order": "What's wrong with this order",
+  "ex_please_provide_any_note": "Ex. Please provide any note",
+  "upload_image": "Upload Image",
+  "submit_refund_request": "Submit refund request"
 }

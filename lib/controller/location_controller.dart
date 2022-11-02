@@ -106,13 +106,15 @@ class LocationController extends GetxController implements GetxService {
     return _addressModel;
   }
 
-  Future<ZoneResponseModel> getZone(String lat, String long, bool markerLoad) async {
+  Future<ZoneResponseModel> getZone(String lat, String long, bool markerLoad, {bool updateInAddress = false}) async {
     if(markerLoad) {
       _loading = true;
     }else {
       _isLoading = true;
     }
-    update();
+    if(!updateInAddress){
+      update();
+    }
     ZoneResponseModel _responseModel;
     Response response = await locationRepo.getZone(lat, long);
     if(response.statusCode == 200) {
@@ -122,10 +124,19 @@ class LocationController extends GetxController implements GetxService {
       jsonDecode(response.body['zone_id']).forEach((zoneId) {
         _zoneIds.add(int.parse(zoneId.toString()));
       });
-      _responseModel = ZoneResponseModel(true, '', _zoneIds);
+      List<ZoneData> _zoneData = [];
+      response.body['zone_data'].forEach((data) {
+        _zoneData.add(ZoneData.fromJson(data));
+      });
+      _responseModel = ZoneResponseModel(true, '', _zoneIds, _zoneData);
+      if(updateInAddress) {
+        AddressModel _address = getUserAddress();
+        _address.zoneData = _zoneData;
+        saveUserAddress(_address);
+      }
     }else {
       _inZone = false;
-      _responseModel = ZoneResponseModel(false, response.statusText, []);
+      _responseModel = ZoneResponseModel(false, response.statusText, [], []);
     }
     if(markerLoad) {
       _loading = false;

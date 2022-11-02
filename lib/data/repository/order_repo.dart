@@ -54,4 +54,12 @@ class OrderRepo {
         '&destination_lat=${destinationLatLng.latitude}&destination_lng=${destinationLatLng.longitude}');
   }
 
+  Future<Response> getRefundReasons() async {
+    return await apiClient.getData('${AppConstants.REFUND_REASONS_URI}');
+  }
+
+  Future<Response> submitRefundRequest(Map<String, String> body, XFile data) async {
+    return apiClient.postMultipartData(AppConstants.REFUND_REQUEST_URI, body,  [MultipartBody('image[]', data)]);
+  }
+
 }

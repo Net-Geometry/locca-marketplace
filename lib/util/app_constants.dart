@@ -6,7 +6,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 1.6;
 
-  static const String BASE_URL = 'https://6ammart-admin.6amtech.com';
+  static const String BASE_URL = 'https://6ammart.6am.one/dev';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -83,6 +83,8 @@ class AppConstants {
   static const String ZONE_LIST_URI = '/api/v1/zone/list';
   static const String STORE_REGISTER_URI = '/api/v1/auth/vendor/register';
   static const String DM_REGISTER_URI = '/api/v1/auth/delivery-man/store';
+  static const String REFUND_REASONS_URI = '/api/v1/customer/order/refund-reasons';
+  static const String REFUND_REQUEST_URI = '/api/v1/customer/order/refund-request';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';

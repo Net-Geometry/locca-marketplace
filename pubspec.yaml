@@ -49,6 +49,9 @@ dependencies:
   share_plus: ^4.0.10
   fwfh_text_style: ^2.22.8+1
   expandable_bottom_sheet: ^1.1.1+1
+  google_sign_in: ^5.4.2
+  google_sign_in_web: ^0.10.2
+  flutter_facebook_auth: ^5.0.1
 
 dev_dependencies:
   flutter_test:

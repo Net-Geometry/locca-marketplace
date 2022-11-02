@@ -1,3 +1,5 @@
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+
 class AddressModel {
   int id;
   String addressType;
@@ -13,6 +15,7 @@ class AddressModel {
   String streetNumber;
   String house;
   String floor;
+  List<ZoneData> zoneData;
 
   AddressModel(
       {this.id,
@@ -29,6 +32,7 @@ class AddressModel {
       this.streetNumber,
       this.house,
       this.floor,
+      this.zoneData,
       });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
@@ -46,6 +50,12 @@ class AddressModel {
     streetNumber = json['road'];
     house = json['house'];
     floor = json['floor'] ;
+    if (json['zone_data'] != null) {
+      zoneData = [];
+      json['zone_data'].forEach((v) {
+        zoneData.add(new ZoneData.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -64,6 +74,9 @@ class AddressModel {
     data['road'] = this.streetNumber;
     data['house'] = this.house;
     data['floor'] = this.floor;
+    if (this.zoneData != null) {
+      data['zone_data'] = this.zoneData.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }

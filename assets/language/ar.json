@@ -615,5 +615,10 @@
   "set_your_store_location": "حدد موقع متجرك",
   "select_your_store_zone": "حدد منطقة متجرك",
   "deleted": "تم الحذف",
-  "this_is_my_refer_code": "هذا هو رمز مشاركتي"
+  "this_is_my_refer_code": "هذا هو رمز مشاركتي",
+  "refund_request": "طلب ارجاع",
+  "what_is_wrong_with_this_order": "ما الخطأ في هذا الطلب",
+  "ex_please_provide_any_note": "السابق. يرجى تقديم أي ملاحظة",
+  "upload_image": "تحميل الصور",
+  "submit_refund_request": "إرسال طلب استرداد"
 }
