@@ -5,14 +5,18 @@ class ParcelCategoryModel {
   String description;
   String createdAt;
   String updatedAt;
+  double parcelPerKmShippingCharge;
+  double parcelMinimumShippingCharge;
 
-  ParcelCategoryModel(
-      {this.id,
+  ParcelCategoryModel({
+        this.id,
         this.image,
         this.name,
         this.description,
         this.createdAt,
-        this.updatedAt});
+        this.updatedAt,
+        this.parcelPerKmShippingCharge,
+        this.parcelMinimumShippingCharge});
 
   ParcelCategoryModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -21,6 +25,8 @@ class ParcelCategoryModel {
     description = json['description'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
+    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'] != null ? json['parcel_per_km_shipping_charge'].toDouble() : null;
+    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'] != null ? json['parcel_minimum_shipping_charge'].toDouble() : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -31,6 +37,8 @@ class ParcelCategoryModel {
     data['description'] = this.description;
     data['created_at'] = this.createdAt;
     data['updated_at'] = this.updatedAt;
+    data['parcel_per_km_shipping_charge'] = this.parcelPerKmShippingCharge;
+    data['parcel_minimum_shipping_charge'] = this.parcelMinimumShippingCharge;
     return data;
   }
 }
