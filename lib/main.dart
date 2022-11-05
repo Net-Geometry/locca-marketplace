@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -55,14 +56,14 @@ Future<void> main() async {
     }
   }catch(e) {}
 
-  // if (ResponsiveHelper.isWeb()) {
-  //   FacebookAuth.i.webInitialize(
-  //     appId: "452131619626499",
-  //     cookie: true,
-  //     xfbml: true,
-  //     version: "v9.0",
-  //   );
-  // }
+  if (ResponsiveHelper.isWeb()) {
+    await FacebookAuth.instance.webAndDesktopInitialize(
+      appId: "380903914182154",
+      cookie: true,
+      xfbml: true,
+      version: "v15.0",
+    );
+  }
   runApp(MyApp(languages: _languages, body: _body));
 }
 
