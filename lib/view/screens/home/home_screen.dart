@@ -35,6 +35,7 @@ class HomeScreen extends StatefulWidget {
 
   static Future<void> loadData(bool reload) async {
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel.moduleConfig.module.isParcel) {
+      Get.find<LocationController>().syncZoneData();
       Get.find<BannerController>().getBannerList(reload);
       Get.find<CategoryController>().getCategoryList(reload);
       Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
@@ -101,6 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: RefreshIndicator(
             onRefresh: () async {
               if(Get.find<SplashController>().module != null) {
+                await Get.find<LocationController>().syncZoneData();
                 await Get.find<BannerController>().getBannerList(true);
                 await Get.find<CategoryController>().getCategoryList(true);
                 await Get.find<StoreController>().getPopularStoreList(true, 'all', false);

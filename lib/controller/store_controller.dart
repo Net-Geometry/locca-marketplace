@@ -120,7 +120,15 @@ class StoreController extends GetxController implements GetxService {
     Response response = await storeRepo.getFeaturedStoreList();
     if (response.statusCode == 200) {
       _featuredStoreList = [];
-      response.body['stores'].forEach((store) => _featuredStoreList.add(Store.fromJson(store)));
+      List<int> _moduleIdList = [];
+      Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
+        zone.modules.forEach((module) => _moduleIdList.add(module.id));
+      });
+      response.body['stores'].forEach((store) {
+        if(_moduleIdList.contains(Store.fromJson(store).moduleId)) {
+          _featuredStoreList.add(Store.fromJson(store));
+        }
+      });
     } else {
       ApiChecker.checkApi(response);
     }
@@ -142,7 +150,7 @@ class StoreController extends GetxController implements GetxService {
   void initCheckoutData(int storeID) {
     if(_store == null || _store.id != storeID || Get.find<OrderController>().distance == null) {
       Get.find<CouponController>().removeCouponData(false);
-      Get.find<OrderController>().clearPrevData();
+      Get.find<OrderController>().clearPrevData(null);
       Get.find<StoreController>().getStoreDetails(Store(id: storeID), false);
     }else {
       Get.find<OrderController>().initializeTimeSlot(_store);
@@ -169,6 +177,8 @@ class StoreController extends GetxController implements GetxService {
         );
         if(fromModule) {
           HomeScreen.loadData(true);
+        }else {
+          Get.find<OrderController>().clearPrevData(_store.zoneId);
         }
       } else {
         ApiChecker.checkApi(response);

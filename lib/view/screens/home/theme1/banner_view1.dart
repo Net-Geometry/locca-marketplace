@@ -9,10 +9,12 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class BannerView1 extends StatelessWidget {
   final bool isFeatured;
@@ -49,8 +51,7 @@ class BannerView1 extends StatelessWidget {
                   String _baseUrl = bannerDataList[index] is BasicCampaignModel ? Get.find<SplashController>()
                       .configModel.baseUrls.campaignImageUrl : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
                   return InkWell(
-                    onTap: () {
-                      print('--------${bannerDataList[index]}');
+                    onTap: () async {
                       if(bannerDataList[index] is Item) {
                         Item _item = bannerDataList[index];
                         Get.find<ItemController>().navigateToItemPage(_item, context);
@@ -71,6 +72,13 @@ class BannerView1 extends StatelessWidget {
                       }else if(bannerDataList[index] is BasicCampaignModel) {
                         BasicCampaignModel _campaign = bannerDataList[index];
                         Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
+                      }else {
+                        String url = bannerDataList[index];
+                        if (await canLaunchUrlString(url)) {
+                          await launchUrlString(url, mode: LaunchMode.externalApplication);
+                        }else {
+                          showCustomSnackBar('unable_to_found_url'.tr);
+                        }
                       }
                     },
                     child: Container(

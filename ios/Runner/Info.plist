@@ -65,21 +65,11 @@
     		<string>Editor</string>
     		<key>CFBundleURLSchemes</key>
     		<array>
-    			<!-- TODO Replace this value: -->
     			<!-- Copied from GoogleService-Info.plist key REVERSED_CLIENT_ID -->
     			<string>com.googleusercontent.apps.1000163153346-hp7bhaospkotp5url7sh5pdsk3en85vi</string>
+    			<string>fb380903914182154</string>
     		</array>
     	</dict>
-    </array>
-
-    <key>CFBundleURLTypes</key>
-    <array>
-      <dict>
-      <key>CFBundleURLSchemes</key>
-      <array>
-        <string>fb380903914182154</string>
-      </array>
-      </dict>
     </array>
     <key>FacebookAppID</key>
     <string>380903914182154</string>

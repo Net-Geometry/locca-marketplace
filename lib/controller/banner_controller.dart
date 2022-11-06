@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/banner_model.dart';
 import 'package:sixam_mart/data/repository/banner_repo.dart';
@@ -26,18 +27,24 @@ class BannerController extends GetxController implements GetxService {
       _featuredBannerList = [];
       _featuredBannerDataList = [];
       BannerModel _bannerModel = BannerModel.fromJson(response.body);
+      List<int> _moduleIdList = [];
+      Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
+        zone.modules.forEach((module) => _moduleIdList.add(module.id));
+      });
       _bannerModel.campaigns.forEach((campaign) {
         _featuredBannerList.add(campaign.image);
         _featuredBannerDataList.add(campaign);
       });
       _bannerModel.banners.forEach((banner) {
-        _featuredBannerList.add(banner.image);
-        if(banner.item != null) {
+        if(banner.item != null && _moduleIdList.contains(banner.item.moduleId)) {
           _featuredBannerDataList.add(banner.item);
-        }else if(banner.store != null){
+          _featuredBannerList.add(banner.image);
+        }else if(banner.store != null && _moduleIdList.contains(banner.store.moduleId)) {
           _featuredBannerDataList.add(banner.store);
-        }else if(banner.type == 'default'){
+          _featuredBannerList.add(banner.image);
+        }else if(banner.type == 'default') {
           _featuredBannerDataList.add(banner.link);
+          _featuredBannerList.add(banner.image);
         }
       });
     } else {

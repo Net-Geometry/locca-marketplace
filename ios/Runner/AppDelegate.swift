@@ -2,10 +2,10 @@ import UIKit
 import Flutter
 import GoogleMaps
 import Firebase
-import FacebookCore
+import FBSDKCoreKit
 
 @UIApplicationMain
-@objc class AppDelegate: FlutterAppDelegate, UIResponder, UIApplicationDelegate {
+@objc class AppDelegate: FlutterAppDelegate {
   override func application(
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
@@ -13,11 +13,6 @@ import FacebookCore
     FirebaseApp.configure()
     GMSServices.provideAPIKey("AIzaSyCaCSJ0BZItSyXqBv8vpD1N4WBffJeKhLQ")
     GeneratedPluginRegistrant.register(with: self)
-    ApplicationDelegate.shared.application(
-                application,
-                didFinishLaunchingWithOptions: launchOptions
-            )
-
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }
 }

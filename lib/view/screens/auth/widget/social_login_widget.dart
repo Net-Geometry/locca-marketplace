@@ -22,22 +22,21 @@ class SocialLoginWidget extends StatelessWidget {
       ],
     );
 
-    return /*(Get.find<SplashController>().configModel.socialLogin[0].status
-    || Get.find<SplashController>().configModel.socialLogin[1].status) ?*/ Column(children: [
+    return (Get.find<SplashController>().configModel.socialLogin[0].status
+    || Get.find<SplashController>().configModel.socialLogin[1].status) ? Column(children: [
 
       Center(child: Text('social_login'.tr, style: robotoMedium)),
       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-       /* Get.find<SplashController>().configModel.socialLogin[0].status ?*/ InkWell(
+        Get.find<SplashController>().configModel.socialLogin[0].status ? InkWell(
           onTap: () async {
             GoogleSignInAccount _googleAccount = await _googleSignIn.signIn();
             GoogleSignInAuthentication _auth = await _googleAccount.authentication;
-            print('-----------email: ${_googleAccount.email}/ id: ${_googleAccount.id}/ token: ${_auth.accessToken}');
             if(_googleAccount != null) {
               Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
-                email: _googleAccount.email, token: _auth.accessToken, uniqueId: _googleAccount.id, medium: 'google',
+                email: _googleAccount.email, token: _auth.idToken, uniqueId: _googleAccount.id, medium: 'google',
               ));
             }
           },
@@ -51,11 +50,11 @@ class SocialLoginWidget extends StatelessWidget {
             ),
             child: Image.asset(Images.google),
           ),
-        )/* : SizedBox()*/,
-        // SizedBox(width: Get.find<SplashController>().configModel.socialLogin[0].status ? Dimensions.PADDING_SIZE_SMALL : 0),
+        ) : SizedBox(),
+        SizedBox(width: Get.find<SplashController>().configModel.socialLogin[0].status ? Dimensions.PADDING_SIZE_SMALL : 0),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-        /*Get.find<SplashController>().configModel.socialLogin[1].status ?*/ InkWell(
+        Get.find<SplashController>().configModel.socialLogin[1].status ? InkWell(
           onTap: () async{
             LoginResult _result = await FacebookAuth.instance.login();
             if (_result.status == LoginStatus.success) {
@@ -79,11 +78,11 @@ class SocialLoginWidget extends StatelessWidget {
             ),
             child: Image.asset(Images.facebook),
           ),
-        ) /*: SizedBox()*/,
+        ) : SizedBox(),
 
       ]),
       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-    ]) /*: SizedBox()*/;
+    ]) : SizedBox();
   }
 }

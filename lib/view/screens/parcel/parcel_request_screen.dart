@@ -66,8 +66,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         double _charge = -1;
         if(parcelController.distance != -1 && _isLoggedIn) {
-          double _parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge != null ? widget.parcelCategory.parcelPerKmShippingCharge : 0;
-          double _parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge != null ? widget.parcelCategory.parcelMinimumShippingCharge : 0;
+          double _parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge != null ? widget.parcelCategory.parcelPerKmShippingCharge
+              : Get.find<SplashController>().configModel.parcelPerKmShippingCharge;
+          double _parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge != null ? widget.parcelCategory.parcelMinimumShippingCharge
+              : Get.find<SplashController>().configModel.parcelMinimumShippingCharge;
           _charge = parcelController.distance * _parcelPerKmShippingCharge;
           if(_charge < _parcelMinimumShippingCharge) {
             _charge = _parcelMinimumShippingCharge;
@@ -273,7 +275,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     );
   }
 
-  void orderCallback(bool isSuccess, String message, String orderID) {
+  void orderCallback(bool isSuccess, String message, String orderID, int zoneID) {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
       if(Get.find<ParcelController>().paymentIndex == 1) {
@@ -317,7 +319,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
-          ), orderCallback);
+          ), widget.pickedUpAddress.zoneId, orderCallback);
         }
       },
     ) : Center(child: CircularProgressIndicator());

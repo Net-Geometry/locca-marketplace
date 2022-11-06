@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
@@ -11,6 +12,7 @@ import 'package:sixam_mart/data/model/response/refund_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/timeslote_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/order_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/network_info.dart';
@@ -102,6 +104,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> getRefundReasons()async {
+    _selectedReasonIndex = 0;
     Response response = await orderRepo.getRefundReasons();
     if (response.statusCode == 200) {
       RefundModel _refundModel = RefundModel.fromJson(response.body);
@@ -261,7 +264,7 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<void> placeOrder(PlaceOrderBody placeOrderBody, Function(bool isSuccess, String message, String orderID) callback) async {
+  Future<void> placeOrder(PlaceOrderBody placeOrderBody, int zoneID, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
     _isLoading = true;
     update();
     print(placeOrderBody.toJson());
@@ -270,12 +273,12 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String message = response.body['message'];
       String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID);
+      callback(true, message, orderID, zoneID);
       _orderAttachment = null;
       _rawAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
     } else {
-      callback(false, response.statusText, '-1');
+      callback(false, response.statusText, '-1', zoneID);
     }
     update();
   }
@@ -285,12 +288,17 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void clearPrevData() {
+  void clearPrevData(int zoneID) {
     _addressIndex = -1;
-    _paymentMethodIndex = Get.find<SplashController>().configModel.cashOnDelivery ? 0
-        : Get.find<SplashController>().configModel.digitalPayment ? 1
-        : Get.find<SplashController>().configModel.customerWalletStatus == 1 ? 2 : 0;
-
+    try {
+      ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((element) => element.id == zoneID);
+      _paymentMethodIndex = _zoneData.cashOnDelivery ? 0 : _zoneData.digitalPayment ? 1
+          : Get.find<SplashController>().configModel.customerWalletStatus == 1 ? 2 : 0;
+    }catch(e) {
+      _paymentMethodIndex = Get.find<SplashController>().configModel.cashOnDelivery ? 0
+          : Get.find<SplashController>().configModel.digitalPayment ? 1
+          : Get.find<SplashController>().configModel.customerWalletStatus == 1 ? 2 : 0;
+    }
     _selectedDateSlot = 0;
     _selectedTimeSlot = 0;
     _distance = null;

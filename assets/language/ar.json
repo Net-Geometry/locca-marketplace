@@ -621,5 +621,7 @@
   "ex_please_provide_any_note": "السابق. يرجى تقديم أي ملاحظة",
   "upload_image": "تحميل الصور",
   "submit_refund_request": "إرسال طلب استرداد",
-  "unable_to_found_url": "تعذر العثور على عنوان url"
+  "unable_to_found_url": "تعذر العثور على عنوان url",
+  "refund_this_order": "برد هذا الطلب",
+  "select_an_option": "حدد اختيارا"
 }

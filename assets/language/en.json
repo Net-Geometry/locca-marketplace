@@ -621,5 +621,7 @@
   "ex_please_provide_any_note": "Ex. Please provide any note",
   "upload_image": "Upload Image",
   "submit_refund_request": "Submit refund request",
-  "unable_to_found_url": "Unable to found url"
+  "unable_to_found_url": "Unable to found url",
+  "refund_this_order": "Refund This Order",
+  "select_an_option": "Select an option"
 }

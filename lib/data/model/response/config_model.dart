@@ -51,6 +51,8 @@ class ConfigModel {
   int dmTipsStatus;
   int refEarningStatus;
   double refEarningExchangeRate;
+  List<SocialLogin> socialLogin;
+  bool refundActiveStatus;
 
   ConfigModel(
       {this.businessName,
@@ -103,6 +105,8 @@ class ConfigModel {
         this.dmTipsStatus,
         this.refEarningStatus,
         this.refEarningExchangeRate,
+        this.socialLogin,
+        this.refundActiveStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -175,7 +179,14 @@ class ConfigModel {
     customerWalletStatus = json['customer_wallet_status'];
     dmTipsStatus = json['dm_tips_status'];
     refEarningStatus = json['ref_earning_status'];
+    refundActiveStatus = json['refund_active_status'];
     refEarningExchangeRate = json['ref_earning_exchange_rate'].toDouble();
+    if (json['social_login'] != null) {
+      socialLogin = <SocialLogin>[];
+      json['social_login'].forEach((v) {
+        socialLogin.add(new SocialLogin.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -246,6 +257,10 @@ class ConfigModel {
     data['dm_tips_status'] = this.dmTipsStatus;
     data['ref_earning_status'] = this.refEarningStatus;
     data['ref_earning_exchange_rate'] = this.refEarningExchangeRate;
+    data['refund_active_status'] = this.refundActiveStatus;
+    if (this.socialLogin != null) {
+      data['social_login'] = this.socialLogin.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -534,6 +549,25 @@ class LandingPageLinks {
     data['app_url_android'] = this.appUrlAndroid;
     data['app_url_ios_status'] = this.appUrlIosStatus;
     data['app_url_ios'] = this.appUrlIos;
+    return data;
+  }
+}
+
+class SocialLogin {
+  String loginMedium;
+  bool status;
+
+  SocialLogin({this.loginMedium, this.status});
+
+  SocialLogin.fromJson(Map<String, dynamic> json) {
+    loginMedium = json['login_medium'];
+    status = json['status'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['login_medium'] = this.loginMedium;
+    data['status'] = this.status;
     return data;
   }
 }

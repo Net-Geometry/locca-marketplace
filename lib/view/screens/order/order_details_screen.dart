@@ -324,8 +324,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     //   ),
                     // ) : SizedBox(),
 
-                    (_order.orderStatus == 'delivered' && orderController.orderDetails[0].itemCampaignId == null) ?
-                    InkWell(
+                    (Get.find<SplashController>().configModel.refundActiveStatus && _order.orderStatus == 'delivered'
+                    && (_parcel || orderController.orderDetails[0].itemCampaignId == null)) ? InkWell(
                       onTap: () => Get.toNamed(RouteHelper.getRefundRequestRoute(_order.id.toString())),
                       child: Container(
                         decoration: BoxDecoration(

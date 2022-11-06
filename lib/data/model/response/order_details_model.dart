@@ -105,7 +105,7 @@ class AddOn {
   AddOn.fromJson(Map<String, dynamic> json) {
     name = json['name'];
     price = json['price'].toDouble();
-    quantity = json['quantity'];
+    quantity = int.parse(json['quantity'].toString());
   }
 
   Map<String, dynamic> toJson() {

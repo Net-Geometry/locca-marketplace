@@ -136,7 +136,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
           bool _todayClosed = false;
           bool _tomorrowClosed = false;
+          Pivot _moduleData;
           if(storeController.store != null) {
+            for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
+              for(Modules m in zData.modules) {
+                if(m.id == Get.find<SplashController>().module.id) {
+                  _moduleData = m.pivot;
+                  break;
+                }
+              }
+              if(_moduleData != null) {
+                break;
+              }
+            }
             _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);
             _tomorrowClosed = storeController.isStoreClosed(false, storeController.store.active, storeController.store.schedules);
             _taxPercent = storeController.store.tax;
@@ -145,30 +157,19 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             return GetBuilder<OrderController>(builder: (orderController) {
               double _deliveryCharge = -1;
               double _charge = -1;
-              if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && Get.find<SplashController>().module != null
-                  && (Get.find<LocationController>().getUserAddress().zoneData != null && Get.find<LocationController>().getUserAddress().zoneData.length > 0)) {
-
-                ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((data) => data.id == storeController.store.zoneId);
-                _isCashOnDeliveryActive = _zoneData.cashOnDelivery;
-                _isDigitalPaymentActive = _zoneData.digitalPayment;
-                orderController.setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
-
-                double _zoneCharge;
-                if(_zoneData.modules.length > 0){
-                  _zoneCharge =  _zoneData.modules.firstWhere((module) => module.id == Get.find<SplashController>().module.id).pivot.perKmShippingCharge;
+              if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store.selfDeliverySystem == 1) {
+                _deliveryCharge = orderController.distance * storeController.store.perKmShippingCharge;
+                _charge = orderController.distance * storeController.store.perKmShippingCharge;
+                if(_deliveryCharge < storeController.store.minimumShippingCharge) {
+                  _deliveryCharge = storeController.store.minimumShippingCharge;
+                  _charge = storeController.store.minimumShippingCharge;
                 }
-
-                double _perKmCharge = storeController.store.selfDeliverySystem == 1 ? storeController.store.perKmShippingCharge
-                    : (_zoneCharge != null ? _zoneCharge : Get.find<SplashController>().configModel.perKmShippingCharge);
-                double _minimumCharge = storeController.store.selfDeliverySystem == 1 ? storeController.store.minimumShippingCharge
-                    :  (_zoneCharge != null ? _zoneData.modules.firstWhere((module) => module.id == Get.find<SplashController>().module.id).pivot.minimumShippingCharge
-                    : Get.find<SplashController>().configModel.minimumShippingCharge);
-                _deliveryCharge = orderController.distance * _perKmCharge;
-                _charge = orderController.distance * _perKmCharge;
-
-                if(_deliveryCharge < _minimumCharge) {
-                  _deliveryCharge = _minimumCharge;
-                  _charge = _minimumCharge;
+              }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
+                _deliveryCharge = orderController.distance * _moduleData.perKmShippingCharge;
+                _charge = orderController.distance * _moduleData.perKmShippingCharge;
+                if(_deliveryCharge < _moduleData.minimumShippingCharge) {
+                  _deliveryCharge = _moduleData.minimumShippingCharge;
+                  _charge = _moduleData.minimumShippingCharge;
                 }
               }
 
@@ -666,7 +667,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  void _callback(bool isSuccess, String message, String orderID) async {
+  void _callback(bool isSuccess, String message, String orderID, int zoneID) async {
     if(isSuccess) {
       if(widget.fromCart) {
         Get.find<CartController>().clearCartList();
@@ -692,7 +693,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
-      Get.find<OrderController>().clearPrevData();
+      Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
       Get.find<OrderController>().updateTips(-1, notify: false);
     }else {
@@ -785,7 +786,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
             discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
             chargePayer: null, dmTips: _tipController.text.trim(),
-          ), _callback);
+          ), storeController.store.zoneId, _callback);
         }
       }) : Center(child: CircularProgressIndicator()),
     );

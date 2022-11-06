@@ -71,6 +71,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     await browser.openUrlRequest(
       urlRequest: URLRequest(url: Uri.parse(selectedUrl)),
       options: InAppBrowserClassOptions(
+        crossPlatform: InAppBrowserOptions(hideUrlBar: true, hideToolbarTop: true),
         inAppWebViewGroupOptions: InAppWebViewGroupOptions(
           crossPlatform: InAppWebViewOptions(useShouldOverrideUrlLoading: true, useOnLoadResource: true),
         ),

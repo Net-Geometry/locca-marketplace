@@ -78,6 +78,8 @@ class ParcelController extends GetxController implements GetxService {
             _address.zoneId =  _response.zoneIds[0];
             _address.zoneIds = [];
             _address.zoneIds.addAll(_response.zoneIds);
+            _address.zoneData = [];
+            _address.zoneData.addAll(_response.zoneData);
             if(isPickedUp) {
               setPickupAddress(_address, true);
             }else {

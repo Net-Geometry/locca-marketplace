@@ -9,7 +9,7 @@ class ModuleModel {
   int storesCount;
   String createdAt;
   String updatedAt;
-  List<Zones> zones;
+  List<ModuleZoneData> zones;
 
   ModuleModel(
       {this.id,
@@ -37,8 +37,8 @@ class ModuleModel {
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     if (json['zones'] != null) {
-      zones = <Zones>[];
-      json['zones'].forEach((v) => zones.add(new Zones.fromJson(v)));
+      zones = <ModuleZoneData>[];
+      json['zones'].forEach((v) => zones.add(new ModuleZoneData.fromJson(v)));
     }
   }
 
@@ -60,7 +60,7 @@ class ModuleModel {
     return data;
   }
 }
-class Zones {
+class ModuleZoneData {
   int id;
   String name;
   int status;
@@ -69,9 +69,9 @@ class Zones {
   bool cashOnDelivery;
   bool digitalPayment;
 
-  Zones({this.id, this.name, this.status, this.createdAt, this.updatedAt, this.cashOnDelivery, this.digitalPayment});
+  ModuleZoneData({this.id, this.name, this.status, this.createdAt, this.updatedAt, this.cashOnDelivery, this.digitalPayment});
 
-  Zones.fromJson(Map<String, dynamic> json) {
+  ModuleZoneData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     status = json['status'];

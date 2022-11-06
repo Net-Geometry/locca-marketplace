@@ -54,21 +54,18 @@ class BannerView extends StatelessWidget {
                       .configModel.baseUrls.campaignImageUrl  : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
                   return InkWell(
                     onTap: () async {
-                      print('--------${bannerDataList[index]}');
                       if(bannerDataList[index] is Item) {
                         Item _item = bannerDataList[index];
                         Get.find<ItemController>().navigateToItemPage(_item, context);
                       }else if(bannerDataList[index] is Store) {
-                        print('it clicked------');
                         Store _store = bannerDataList[index];
                         if(isFeatured && (Get.find<LocationController>().getUserAddress().zoneData != null && Get.find<LocationController>().getUserAddress().zoneData.length > 0)) {
-                          /*for(ModuleModel module in Get.find<SplashController>().moduleList) {
+                          for(ModuleModel module in Get.find<SplashController>().moduleList) {
                             if(module.id == _store.moduleId) {
                               Get.find<SplashController>().setModule(module);
                               break;
                             }
-                          }*/
-                          print('----------------------------------${Get.find<LocationController>().getUserAddress().zoneData.length}');
+                          }
                           ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((data) => data.id == _store.zoneId);
 
                           Modules _module = _zoneData.modules.firstWhere((module) => module.id == _store.moduleId);

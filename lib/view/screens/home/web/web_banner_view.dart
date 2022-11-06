@@ -7,10 +7,12 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class WebBannerView extends StatelessWidget {
   final BannerController bannerController;
@@ -104,7 +106,7 @@ class WebBannerView extends StatelessWidget {
     );
   }
 
-  void _onTap(int index, BuildContext context) {
+  void _onTap(int index, BuildContext context) async {
     if(bannerController.bannerDataList[index] is Item) {
       Item _item = bannerController.bannerDataList[index];
       Get.find<ItemController>().navigateToItemPage(_item, context);
@@ -117,6 +119,13 @@ class WebBannerView extends StatelessWidget {
     }else if(bannerController.bannerDataList[index] is BasicCampaignModel) {
       BasicCampaignModel _campaign = bannerController.bannerDataList[index];
       Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
+    }else {
+      String url = bannerController.bannerDataList[index];
+      if (await canLaunchUrlString(url)) {
+        await launchUrlString(url, mode: LaunchMode.externalApplication);
+      }else {
+        showCustomSnackBar('unable_to_found_url'.tr);
+      }
     }
   }
 }

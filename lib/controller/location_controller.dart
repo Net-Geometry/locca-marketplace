@@ -99,7 +99,7 @@ class LocationController extends GetxController implements GetxService {
     _addressModel = AddressModel(
       latitude: _myPosition.latitude.toString(), longitude: _myPosition.longitude.toString(), addressType: 'others',
       zoneId: _responseModel.isSuccess ? _responseModel.zoneIds[0] : 0, zoneIds: _responseModel.zoneIds,
-      address: _addressFromGeocode,
+      address: _addressFromGeocode, zoneData: _responseModel.zoneData,
     );
     _loading = false;
     update();
@@ -145,6 +145,18 @@ class LocationController extends GetxController implements GetxService {
     }
     update();
     return _responseModel;
+  }
+
+  Future<void> syncZoneData() async {
+    ZoneResponseModel _response = await getZone(getUserAddress().latitude, getUserAddress().longitude, false);
+    AddressModel _address = getUserAddress();
+    _address.zoneId = _response.zoneIds[0];
+    _address.zoneIds = [];
+    _address.zoneIds.addAll(_response.zoneIds);
+    _address.zoneData = [];
+    _address.zoneData.addAll(_response.zoneData);
+    await saveUserAddress(_address);
+    update();
   }
 
   void updatePosition(CameraPosition position, bool fromAddress) async {
@@ -263,6 +275,7 @@ class LocationController extends GetxController implements GetxService {
   }
 
   Future<bool> saveUserAddress(AddressModel address) async {
+    print('------${address.toJson()}');
     String userAddress = jsonEncode(address.toJson());
     return await locationRepo.saveUserAddress(userAddress, address.zoneIds);
   }
@@ -305,6 +318,8 @@ class LocationController extends GetxController implements GetxService {
         address.zoneId = response.zoneIds[0];
         address.zoneIds = [];
         address.zoneIds.addAll(response.zoneIds);
+        address.zoneData = [];
+        address.zoneData.addAll(response.zoneData);
         autoNavigate(address, fromSignUp, route, canRoute, isDesktop);
       } else {
         Get.back();
@@ -341,7 +356,7 @@ class LocationController extends GetxController implements GetxService {
       Get.find<AuthController>().updateZone();
     }
     HomeScreen.loadData(true);
-    Get.find<OrderController>().clearPrevData();
+    Get.find<OrderController>().clearPrevData(address.zoneId);
     if(fromSignUp) {
       Get.offAllNamed(RouteHelper.getInterestRoute());
     }else {
