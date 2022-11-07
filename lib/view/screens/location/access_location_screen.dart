@@ -1,6 +1,5 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -47,10 +46,6 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
     }
     if(_isLoggedIn) {
       Get.find<LocationController>().getAddressList();
-    }
-    if(Get.find<SplashController>().configModel.module == null
-        && Get.find<SplashController>().moduleList == null) {
-      Get.find<SplashController>().getModules();
     }
   }
 

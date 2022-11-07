@@ -45,9 +45,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
       double.parse(Get.find<SplashController>().configModel.defaultLocation.lat ?? '0'),
       double.parse(Get.find<SplashController>().configModel.defaultLocation.lng ?? '0'),
     );
-    if(Get.find<SplashController>().configModel.module == null && Get.find<SplashController>().moduleList == null) {
-      Get.find<SplashController>().getModules();
-    }
   }
 
   @override
