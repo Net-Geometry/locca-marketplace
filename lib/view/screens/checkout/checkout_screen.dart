@@ -148,6 +148,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               if(_moduleData != null) {
                 break;
               }
+              if(zData.id ==  storeController.store.zoneId){
+                _isCashOnDeliveryActive = zData.cashOnDelivery;
+                _isDigitalPaymentActive = zData.digitalPayment;
+
+                Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
+              }
             }
             _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);
             _tomorrowClosed = storeController.isStoreClosed(false, storeController.store.active, storeController.store.schedules);
