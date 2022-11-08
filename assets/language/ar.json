@@ -623,5 +623,6 @@
   "submit_refund_request": "إرسال طلب استرداد",
   "unable_to_found_url": "تعذر العثور على عنوان url",
   "refund_this_order": "برد هذا الطلب",
-  "select_an_option": "حدد اختيارا"
+  "select_an_option": "حدد اختيارا",
+  "please_select_reason": "الرجاء تحديد السبب"
 }

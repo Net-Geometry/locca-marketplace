@@ -1,4 +1,6 @@
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -109,13 +111,13 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String _token = response.body['token'];
       if(_token != null && _token.isNotEmpty) {
-        // if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
-        //   Get.toNamed(RouteHelper.getVerificationRoute(socialLogInBody.email, _token, RouteHelper.signUp, ''));
-        // }else {
+        if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
+          Get.toNamed(RouteHelper.getVerificationRoute(socialLogInBody.email, _token, RouteHelper.signUp, ''));
+        }else {
           authRepo.saveUserToken(response.body['token']);
           await authRepo.updateToken();
           Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
-        // }
+        }
       }else {
         Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
       }
@@ -287,6 +289,11 @@ class AuthController extends GetxController implements GetxService {
   bool clearSharedData() {
     Get.find<SplashController>().setModule(null);
     return authRepo.clearSharedData();
+  }
+  Future<void> socialLogout() async {
+    final GoogleSignIn _googleSignIn = GoogleSignIn();
+    _googleSignIn.disconnect();
+    await FacebookAuth.instance.logOut();
   }
 
   bool clearSharedAddress() {

@@ -90,6 +90,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
   @override
   Widget build(BuildContext context) {
+    print('---=======>${widget.category.parcelPerKmShippingCharge > 0 ? widget.category.parcelPerKmShippingCharge : null}');
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_location'.tr),
       endDrawer: MenuDrawer(),

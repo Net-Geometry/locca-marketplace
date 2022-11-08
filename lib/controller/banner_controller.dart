@@ -36,15 +36,13 @@ class BannerController extends GetxController implements GetxService {
         _featuredBannerDataList.add(campaign);
       });
       _bannerModel.banners.forEach((banner) {
+        _featuredBannerList.add(banner.image);
         if(banner.item != null && _moduleIdList.contains(banner.item.moduleId)) {
           _featuredBannerDataList.add(banner.item);
-          _featuredBannerList.add(banner.image);
         }else if(banner.store != null && _moduleIdList.contains(banner.store.moduleId)) {
           _featuredBannerDataList.add(banner.store);
-          _featuredBannerList.add(banner.image);
         }else if(banner.type == 'default') {
           _featuredBannerDataList.add(banner.link);
-          _featuredBannerList.add(banner.image);
         }else{
           _featuredBannerDataList.add(null);
         }

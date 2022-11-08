@@ -13,14 +13,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 class SocialLoginWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
-    final GoogleSignIn _googleSignIn = GoogleSignIn(
-      // clientId: '1000163153346-48ckm2uf7h70hmgn74kg1gq02sval158.apps.googleusercontent.com',
-      // serverClientId: '1000163153346-hp7bhaospkotp5url7sh5pdsk3en85vi.apps.googleusercontent.com',
-      scopes: [
-        'email',
-        'https://www.googleapis.com/auth/contacts.readonly',
-      ],
-    );
+    final GoogleSignIn _googleSignIn = GoogleSignIn();
 
     return (Get.find<SplashController>().configModel.socialLogin[0].status
     || Get.find<SplashController>().configModel.socialLogin[1].status) ? Column(children: [
@@ -34,8 +27,11 @@ class SocialLoginWidget extends StatelessWidget {
           onTap: () async {
             GoogleSignInAccount _googleAccount = await _googleSignIn.signIn();
             GoogleSignInAuthentication _auth = await _googleAccount.authentication;
+
+            // _googleSignIn.disconnect();
+
             if(_googleAccount != null) {
-              Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
+             Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
                 email: _googleAccount.email, token: _auth.idToken, uniqueId: _googleAccount.id, medium: 'google',
               ));
             }
@@ -59,6 +55,7 @@ class SocialLoginWidget extends StatelessWidget {
             LoginResult _result = await FacebookAuth.instance.login();
             if (_result.status == LoginStatus.success) {
               Map _userData = await FacebookAuth.instance.getUserData();
+             // await FacebookAuth.instance.logOut();
               if(_userData != null){
                 Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
                   email: _userData['email'], token: _result.accessToken.token, uniqueId: _result.accessToken.userId, medium: 'facebook',

@@ -66,9 +66,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         double _charge = -1;
         if(parcelController.distance != -1 && _isLoggedIn) {
-          double _parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge != null ? widget.parcelCategory.parcelPerKmShippingCharge
+          double _parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge > 0 ? widget.parcelCategory.parcelPerKmShippingCharge
               : Get.find<SplashController>().configModel.parcelPerKmShippingCharge;
-          double _parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge != null ? widget.parcelCategory.parcelMinimumShippingCharge
+          double _parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge > 0 ? widget.parcelCategory.parcelMinimumShippingCharge
               : Get.find<SplashController>().configModel.parcelMinimumShippingCharge;
           _charge = parcelController.distance * _parcelPerKmShippingCharge;
           if(_charge < _parcelMinimumShippingCharge) {

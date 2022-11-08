@@ -623,5 +623,6 @@
   "submit_refund_request": "Submit refund request",
   "unable_to_found_url": "Unable to found url",
   "refund_this_order": "Refund This Order",
-  "select_an_option": "Select an option"
+  "select_an_option": "Select an option",
+  "please_select_reason": "Please Select Reason"
 }

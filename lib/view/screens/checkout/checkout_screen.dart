@@ -139,6 +139,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           Pivot _moduleData;
           if(storeController.store != null) {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
+
+              if(zData.id ==  storeController.store.zoneId){
+                _isCashOnDeliveryActive = zData.cashOnDelivery;
+                _isDigitalPaymentActive = zData.digitalPayment;
+                Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
+              }
               for(Modules m in zData.modules) {
                 if(m.id == Get.find<SplashController>().module.id) {
                   _moduleData = m.pivot;
@@ -147,12 +153,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               }
               if(_moduleData != null) {
                 break;
-              }
-              if(zData.id ==  storeController.store.zoneId){
-                _isCashOnDeliveryActive = zData.cashOnDelivery;
-                _isDigitalPaymentActive = zData.digitalPayment;
-
-                Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
               }
             }
             _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);

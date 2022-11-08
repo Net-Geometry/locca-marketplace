@@ -33,6 +33,7 @@ class MenuButton extends StatelessWidget {
           if(Get.find<AuthController>().isLoggedIn()) {
             Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
               Get.find<AuthController>().clearSharedData();
+              Get.find<AuthController>().socialLogout();
               Get.find<CartController>().clearCartList();
               Get.find<WishListController>().removeWishes();
               Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));

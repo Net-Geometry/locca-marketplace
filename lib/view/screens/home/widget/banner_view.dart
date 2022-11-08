@@ -80,6 +80,7 @@ class BannerView extends StatelessWidget {
                         Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
                       }else {
                         String url = bannerDataList[index];
+                        print('--------------url is: $url');
                         if (await canLaunchUrlString(url)) {
                           await launchUrlString(url, mode: LaunchMode.externalApplication);
                         }else {
