@@ -151,9 +151,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   break;
                 }
               }
-              if(_moduleData != null) {
-                break;
-              }
+              // if(_moduleData != null) {
+              //   break;
+              // }
             }
             _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);
             _tomorrowClosed = storeController.isStoreClosed(false, storeController.store.active, storeController.store.schedules);
