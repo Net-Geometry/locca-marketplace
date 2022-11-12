@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -67,22 +68,49 @@ class WishListController extends GetxController implements GetxService {
     Response response = await wishListRepo.getWishList();
     if (response.statusCode == 200) {
       update();
+
       response.body['item'].forEach((item) async {
         Item _item = Item.fromJson(item);
-        if(Get.find<SplashController>().module == null || Get.find<SplashController>().module.id == _item.moduleId) {
+        if(Get.find<SplashController>().module == null){
+          Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
+            zone.modules.forEach((module) {
+              if(module.id == _item.moduleId){
+                if(module.pivot.zoneId == _item.zoneId){
+                  _wishItemList.add(_item);
+                  _wishItemIdList.add(_item.id);
+                }
+              }
+            });
+          });
+        }else{
           _wishItemList.add(_item);
           _wishItemIdList.add(_item.id);
         }
       });
+
       response.body['store'].forEach((store) async {
-        Store _store;
-        try{
-          _store = Store.fromJson(store);
-        }catch(e){}
-        if(_store != null && (Get.find<SplashController>().module == null || Get.find<SplashController>().module.id == _store.moduleId)) {
-          _wishStoreList.add(_store);
-          _wishStoreIdList.add(_store.id);
+        if(Get.find<SplashController>().module == null){
+          Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
+            zone.modules.forEach((module) {
+              if(module.id == Store.fromJson(store).moduleId){
+                if(module.pivot.zoneId == Store.fromJson(store).zoneId){
+                  _wishStoreList.add(Store.fromJson(store));
+                  _wishStoreIdList.add(Store.fromJson(store).id);
+                }
+              }
+            });
+          });
+        }else{
+          Store _store;
+          try{
+            _store = Store.fromJson(store);
+          }catch(e){}
+          if(_store != null && Get.find<SplashController>().module.id == _store.moduleId) {
+            _wishStoreList.add(_store);
+            _wishStoreIdList.add(_store.id);
+          }
         }
+
       });
     } else {
       ApiChecker.checkApi(response);

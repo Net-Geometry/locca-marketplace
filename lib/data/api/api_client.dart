@@ -50,6 +50,7 @@ class ApiClient extends GetxService {
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       'Authorization': 'Bearer $token'
     };
+    print('-----> module id: $moduleID');
     if(moduleID != null) {
       _header.addAll({AppConstants.MODULE_ID: moduleID.toString()});
     }

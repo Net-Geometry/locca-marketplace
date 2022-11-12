@@ -49,6 +49,7 @@ class Item {
   String availableTimeEnds;
   int storeId;
   String storeName;
+  int zoneId;
   double storeDiscount;
   bool scheduleOrder;
   double avgRating;
@@ -78,6 +79,7 @@ class Item {
         this.availableTimeEnds,
         this.storeId,
         this.storeName,
+        this.zoneId,
         this.storeDiscount,
         this.scheduleOrder,
         this.avgRating,
@@ -127,6 +129,7 @@ class Item {
     availableTimeEnds = json['available_time_ends'];
     storeId = json['store_id'];
     storeName = json['store_name'];
+    zoneId = json['zone_id'];
     storeDiscount = json['store_discount'].toDouble();
     scheduleOrder = json['schedule_order'];
     avgRating = json['avg_rating'].toDouble();
@@ -167,6 +170,7 @@ class Item {
     data['available_time_ends'] = this.availableTimeEnds;
     data['store_id'] = this.storeId;
     data['store_name'] = this.storeName;
+    data['zone_id'] = this.zoneId;
     data['store_discount'] = this.storeDiscount;
     data['schedule_order'] = this.scheduleOrder;
     data['avg_rating'] = this.avgRating;

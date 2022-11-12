@@ -49,9 +49,9 @@ class _WebLandingPageState extends State<WebLandingPage> {
   void initState() {
     super.initState();
 
-    if(Get.find<SplashController>().moduleList == null) {
-      Get.find<SplashController>().getModules();
-    }
+    // if(Get.find<SplashController>().moduleList == null) {
+    //   Get.find<SplashController>().getModules();
+    // }
   }
 
   @override

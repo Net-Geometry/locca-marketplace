@@ -74,10 +74,12 @@ class _HomeScreenState extends State<HomeScreen> {
     super.initState();
 
     HomeScreen.loadData(false);
-    Get.find<LocationController>().getZone(
-        Get.find<LocationController>().getUserAddress().latitude,
-        Get.find<LocationController>().getUserAddress().longitude, false, updateInAddress: true
-    );
+    if(!ResponsiveHelper.isWeb()) {
+      Get.find<LocationController>().getZone(
+          Get.find<LocationController>().getUserAddress().latitude,
+          Get.find<LocationController>().getUserAddress().longitude, false, updateInAddress: true
+      );
+    }
   }
 
   @override

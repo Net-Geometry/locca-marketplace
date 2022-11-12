@@ -13,6 +13,7 @@ import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/location_repo.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -330,6 +331,13 @@ class LocationController extends GetxController implements GetxService {
 
   void autoNavigate(AddressModel address, bool fromSignUp, String route, bool canRoute, bool isDesktop) async {
     if (isDesktop && Get.find<SplashController>().configModel.module == null) {
+      List<int> _zoneIds = address.zoneIds;
+      Map<String, String> _header = {
+        'Content-Type': 'application/json; charset=UTF-8',
+        AppConstants.ZONE_ID: _zoneIds != null ? jsonEncode(_zoneIds) : null,
+      };
+
+      Get.find<SplashController>().getModules(headers: _header);
       if (Get.isDialogOpen) {
         Get.back();
       }

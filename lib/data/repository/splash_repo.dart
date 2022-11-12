@@ -71,8 +71,8 @@ class SplashRepo {
     );
   }
 
-  Future<Response> getModules() async {
-    return await apiClient.getData(AppConstants.MODULES_URI);
+  Future<Response> getModules({Map<String, String> headers}) async {
+    return await apiClient.getData(AppConstants.MODULES_URI, headers: headers);
   }
 
   Future<void> setModule(ModuleModel module) async {

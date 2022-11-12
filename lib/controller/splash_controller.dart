@@ -111,9 +111,9 @@ class SplashController extends GetxController implements GetxService {
 
   Module getModule(String moduleType) => Module.fromJson(_data['module_config'][moduleType]);
 
-  Future<void> getModules() async {
+  Future<void> getModules({Map<String, String> headers}) async {
     _moduleIndex = 0;
-    Response response = await splashRepo.getModules();
+    Response response = await splashRepo.getModules(headers: headers);
     if (response.statusCode == 200) {
       _moduleList = [];
       response.body.forEach((storeCategory) => _moduleList.add(ModuleModel.fromJson(storeCategory)));

@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:flutter/material.dart';
@@ -120,14 +121,20 @@ class StoreController extends GetxController implements GetxService {
     Response response = await storeRepo.getFeaturedStoreList();
     if (response.statusCode == 200) {
       _featuredStoreList = [];
-      List<int> _moduleIdList = [];
+      List<Modules> _moduleList = [];
       Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
-        zone.modules.forEach((module) => _moduleIdList.add(module.id));
+        zone.modules.forEach((module) {
+          _moduleList.add(module);
+        });
       });
       response.body['stores'].forEach((store) {
-        if(_moduleIdList.contains(Store.fromJson(store).moduleId)) {
-          _featuredStoreList.add(Store.fromJson(store));
-        }
+        _moduleList.forEach((module) {
+          if(module.id == Store.fromJson(store).moduleId){
+            if(module.pivot.zoneId == Store.fromJson(store).zoneId){
+              _featuredStoreList.add(Store.fromJson(store));
+            }
+          }
+        });
       });
     } else {
       ApiChecker.checkApi(response);
