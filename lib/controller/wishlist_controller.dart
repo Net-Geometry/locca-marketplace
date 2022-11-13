@@ -62,9 +62,6 @@ class WishListController extends GetxController implements GetxService {
   }
 
   Future<void> getWishList() async {
-    _wishItemList = [];
-    _wishStoreList = [];
-    _wishStoreIdList = [];
     Response response = await wishListRepo.getWishList();
     if (response.statusCode == 200) {
       update();
