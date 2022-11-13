@@ -69,6 +69,10 @@ class WishListController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       update();
 
+      _wishItemList = [];
+      _wishStoreList = [];
+      _wishStoreIdList = [];
+
       response.body['item'].forEach((item) async {
         Item _item = Item.fromJson(item);
         if(Get.find<SplashController>().module == null){
