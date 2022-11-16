@@ -68,6 +68,7 @@ class SplashRepo {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneIds,
       sharedPreferences.getString(AppConstants.LANGUAGE_CODE), storeCategoryID,
+        _addressModel == null ? null : _addressModel.latitude, _addressModel == null ? null : _addressModel.longitude,
     );
   }
 
@@ -83,6 +84,7 @@ class SplashRepo {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneIds,
       sharedPreferences.getString(AppConstants.LANGUAGE_CODE), module != null ? module.id : null,
+        _addressModel == null ? null : _addressModel.latitude, _addressModel == null ? null : _addressModel.longitude
     );
     if(module != null) {
       await sharedPreferences.setString(AppConstants.MODULE_ID, jsonEncode(module.toJson()));

@@ -111,6 +111,8 @@ class AppConstants {
   static const String ZONE_ID = 'zoneId';
   static const String MODULE_ID = 'moduleId';
   static const String LOCALIZATION_KEY = 'X-localization';
+  static const String LATITUDE = 'latitude';
+  static const String LONGITUDE = 'longitude';
 
 
   // Delivery Tips
