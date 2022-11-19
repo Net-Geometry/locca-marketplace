@@ -42,7 +42,7 @@ class LocalizationController extends GetxController implements GetxService {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.TOKEN), _addressModel == null ? null : _addressModel.zoneIds,
       locale.languageCode, Get.find<SplashController>().module != null ? Get.find<SplashController>().module.id : null,
-        _addressModel.latitude, _addressModel.longitude,
+      _addressModel == null ? null : _addressModel.latitude, _addressModel == null ? null : _addressModel.longitude,
     );
     saveLanguage(_locale);
     if(Get.find<LocationController>().getUserAddress() != null) {
