@@ -75,6 +75,9 @@ class AppConstants {
   static const String ABOUT_US_URI = '/about-us';
   static const String PRIVACY_POLICY_URI = '/privacy-policy';
   static const String TERMS_AND_CONDITIONS_URI = '/terms-and-conditions';
+  static const String CANCELATION_URI = '/cancelation';
+  static const String REFUND_URI = '/refund';
+  static const String SHIPPING_POLICY_URI = '/shipping-policy';
   static const String SUBSCRIPTION_URI = '/api/v1/newsletter/subscribe';
   static const String CUSTOMER_REMOVE = '/api/v1/customer/remove-account';
   static const String WALLET_TRANSACTION_URL = '/api/v1/customer/wallet/transactions';

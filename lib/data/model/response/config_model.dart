@@ -53,6 +53,9 @@ class ConfigModel {
   double refEarningExchangeRate;
   List<SocialLogin> socialLogin;
   bool refundActiveStatus;
+  int refundPolicyStatus;
+  int cancellationPolicyStatus;
+  int shippingPolicyStatus;
 
   ConfigModel(
       {this.businessName,
@@ -107,6 +110,9 @@ class ConfigModel {
         this.refEarningExchangeRate,
         this.socialLogin,
         this.refundActiveStatus,
+        this.refundPolicyStatus,
+        this.cancellationPolicyStatus,
+        this.shippingPolicyStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -187,6 +193,9 @@ class ConfigModel {
         socialLogin.add(new SocialLogin.fromJson(v));
       });
     }
+    refundPolicyStatus = json['refund_policy'];
+    cancellationPolicyStatus = json['cancelation_policy'];
+    shippingPolicyStatus = json['shipping_policy'];
   }
 
   Map<String, dynamic> toJson() {

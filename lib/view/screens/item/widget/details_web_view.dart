@@ -139,34 +139,42 @@ class DetailsWebView extends StatelessWidget {
                         ),
 
                         SizedBox(height: 30),
-                        Row(children: [
-                          QuantityButton(
-                            isIncrement: false, quantity: itemController.cartIndex != -1 ? Get.find<CartController>().cartList[itemController.cartIndex].quantity : itemController.quantity,
-                            stock: stock, isExistInCart : itemController.cartIndex != -1, cartIndex: itemController.cartIndex,
-                          ),
-                          SizedBox(width: 30),
 
-                          GetBuilder<CartController>(builder: (cartController) {
-                            return Text(
+                        GetBuilder<CartController>(builder: (cartController) {
+                          return Row(children: [
+                            QuantityButton(
+                              isIncrement: false, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
+                              stock: stock, isExistInCart : itemController.cartIndex != -1, cartIndex: itemController.cartIndex,
+                            ),
+                            SizedBox(width: 30),
+
+                            Text(
                               itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity.toString() : itemController.quantity.toString(),
                               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                            );
-                          }),
-                          SizedBox(width: 30),
-                          QuantityButton(
-                            isIncrement: true, quantity: itemController.cartIndex != -1 ? Get.find<CartController>().cartList[itemController.cartIndex].quantity : itemController.quantity,
-                            stock: stock, cartIndex: itemController.cartIndex, isExistInCart: itemController.cartIndex != -1,
-                          ),
-                        ]),
+                            ),
+                            SizedBox(width: 30),
+
+                            QuantityButton(
+                              isIncrement: true, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
+                              stock: stock, cartIndex: itemController.cartIndex, isExistInCart: itemController.cartIndex != -1,
+                            ),
+                          ]);
+                        }),
                         SizedBox(height: 30),
 
-                        Row(children: [
-                          Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                          SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                          Text(PriceConverter.convertPrice(priceWithAddOns ?? 0.0), style: robotoBold.copyWith(
-                            color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
-                          )),
-                        ]),
+                        GetBuilder<CartController>(
+                          builder: (cartController) {
+                            return Row(children: [
+                              Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                              SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ?
+                              (cartController.cartList[itemController.cartIndex].discountedPrice * cartController.cartList[itemController.cartIndex].quantity)
+                                  : priceWithAddOns ?? 0.0), style: robotoBold.copyWith(
+                                color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
+                              )),
+                            ]);
+                          }
+                        ),
                         SizedBox(height: 30),
 
                         SizedBox(width: 400, child: Row(children: [

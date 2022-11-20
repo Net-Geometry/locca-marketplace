@@ -106,7 +106,9 @@ class SplashRepo {
   Future<Response> getHtmlText(HtmlType htmlType) async {
     return await apiClient.getData(
       htmlType == HtmlType.TERMS_AND_CONDITION ? AppConstants.TERMS_AND_CONDITIONS_URI
-        : htmlType == HtmlType.PRIVACY_POLICY ? AppConstants.PRIVACY_POLICY_URI : AppConstants.ABOUT_US_URI,
+        : htmlType == HtmlType.PRIVACY_POLICY ? AppConstants.PRIVACY_POLICY_URI : htmlType == HtmlType.ABOUT_US
+          ? AppConstants.ABOUT_US_URI : htmlType == HtmlType.SHIPPING_POLICY ? AppConstants.SHIPPING_POLICY_URI
+          : htmlType == HtmlType.CANCELATION ? AppConstants.CANCELATION_URI : AppConstants.REFUND_URI,
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
         'Accept': 'application/json',

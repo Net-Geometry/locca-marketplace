@@ -87,4 +87,7 @@ class Images {
   static const String confirmed_gif = 'assets/image/confirmed.gif';
   static const String pending_gif = 'assets/image/pending.gif';
   static const String handover_gif = 'assets/image/handover.gif';
+  static const String shipping_policy = 'assets/image/shipping_policy.png';
+  static const String cancelation = 'assets/image/cancelation.png';
+  static const String refund = 'assets/image/refund.png';
 }

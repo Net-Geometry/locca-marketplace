@@ -165,7 +165,12 @@ class SplashController extends GetxController implements GetxService {
     _htmlText = null;
     Response response = await splashRepo.getHtmlText(htmlType);
     if (response.statusCode == 200) {
-      _htmlText = response.body;
+      if(htmlType == HtmlType.SHIPPING_POLICY || htmlType == HtmlType.CANCELATION || htmlType == HtmlType.REFUND){
+        _htmlText = response.body['value'];
+      }else{
+        _htmlText = response.body;
+      }
+
       if(_htmlText != null && _htmlText.isNotEmpty) {
         _htmlText = _htmlText.replaceAll('href=', 'target="_blank" href=');
       }else {

@@ -213,13 +213,16 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   ]),
                   SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                  Row(children: [
-                    Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                    SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    Text(PriceConverter.convertPrice(_priceWithAddons ?? 0.0), style:robotoBold.copyWith(
-                      color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
-                    )),
-                  ]),
+                  GetBuilder<CartController>(builder: (cartController) {
+                    return Row(children: [
+                      Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ? (cartController.cartList[itemController.cartIndex].discountedPrice * cartController.cartList[itemController.cartIndex].quantity)
+                          : _priceWithAddons ?? 0.0), style:robotoBold.copyWith(
+                        color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
+                      )),
+                    ]);
+                  }),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
                   (itemController.item.description != null && itemController.item.description.isNotEmpty) ? Column(
@@ -303,7 +306,7 @@ class QuantityButton extends StatelessWidget {
         if(isExistInCart) {
           if (!isIncrement && quantity > 1) {
             Get.find<CartController>().setQuantity(false, cartIndex, stock);
-          } else if (isIncrement) {
+          } else if (isIncrement && quantity > 0) {
             if(quantity < stock || !Get.find<SplashController>().configModel.moduleConfig.module.stock) {
               Get.find<CartController>().setQuantity(true, cartIndex, stock);
             }else {
@@ -313,7 +316,7 @@ class QuantityButton extends StatelessWidget {
         } else {
           if (!isIncrement && quantity > 1) {
             Get.find<ItemController>().setQuantity(false, stock);
-          } else if (isIncrement) {
+          } else if (isIncrement && quantity > 0) {
             if(quantity < stock || !Get.find<SplashController>().configModel.moduleConfig.module.stock) {
               Get.find<ItemController>().setQuantity(true, stock);
             }else {

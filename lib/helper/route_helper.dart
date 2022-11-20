@@ -324,7 +324,10 @@ class RouteHelper {
     }),
     GetPage(name: html, page: () => HtmlViewerScreen(
       htmlType: Get.parameters['page'] == 'terms-and-condition' ? HtmlType.TERMS_AND_CONDITION
-          : Get.parameters['page'] == 'privacy-policy' ? HtmlType.PRIVACY_POLICY : HtmlType.ABOUT_US,
+          : Get.parameters['page'] == 'privacy-policy' ? HtmlType.PRIVACY_POLICY
+          : Get.parameters['page'] == 'shipping-policy' ? HtmlType.SHIPPING_POLICY
+          : Get.parameters['page'] == 'cancellation-policy' ? HtmlType.CANCELATION
+          : Get.parameters['page'] == 'refund-policy' ? HtmlType.REFUND : HtmlType.ABOUT_US,
     )),
     GetPage(name: categories, page: () => getRoute(CategoryScreen())),
     GetPage(name: categoryItem, page: () {

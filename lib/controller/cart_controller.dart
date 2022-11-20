@@ -89,6 +89,8 @@ class CartController extends GetxController implements GetxService {
     }
     cartRepo.addToCartList(_cartList);
 
+    calculationCart();
+
     update();
   }
 

@@ -35,6 +35,15 @@ class _MenuScreenState extends State<MenuScreen> {
       MenuModel(icon: Images.chat, title: 'live_chat'.tr, route: RouteHelper.getConversationRoute()),
     ];
 
+    if(Get.find<SplashController>().configModel.refundPolicyStatus == 1 ){
+      _menuList.add(MenuModel(icon: Images.refund, title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy')));
+    }
+    if(Get.find<SplashController>().configModel.cancellationPolicyStatus == 1 ){
+      _menuList.add(MenuModel(icon: Images.cancelation, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')));
+    }
+    if(Get.find<SplashController>().configModel.shippingPolicyStatus == 1 ){
+      _menuList.add(MenuModel(icon: Images.shipping_policy, title: 'shipping_policy'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')));
+    }
     if(Get.find<SplashController>().configModel.refEarningStatus == 1 ){
       _menuList.add(MenuModel(icon: Images.refer_code, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute()));
     }

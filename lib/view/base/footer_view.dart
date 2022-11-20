@@ -240,6 +240,15 @@ class _FooterViewState extends State<FooterView> {
                 FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
                 const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
+                _config.refundPolicyStatus == 1 ? FooterButton(title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : SizedBox(),
+                SizedBox(height: _config.refundPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+
+                _config.cancellationPolicyStatus == 1 ? FooterButton(title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')) : SizedBox(),
+                SizedBox(height: _config.cancellationPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+
+                _config.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping_policy'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')) : SizedBox(),
+                SizedBox(height: _config.shippingPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+
                 FooterButton(title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
 
               ])),

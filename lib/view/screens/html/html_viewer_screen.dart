@@ -35,7 +35,9 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: widget.htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
           : widget.htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : widget.htmlType == HtmlType.PRIVACY_POLICY
-          ? 'privacy_policy'.tr : 'no_data_found'.tr),
+          ? 'privacy_policy'.tr : widget.htmlType == HtmlType.SHIPPING_POLICY ? 'shipping_policy'.tr
+          : widget.htmlType == HtmlType.REFUND ? 'refund_policy'.tr :  widget.htmlType == HtmlType.CANCELATION
+          ? 'cancellation_policy'.tr : 'no_data_found'.tr),
       endDrawer: MenuDrawer(),
       body: GetBuilder<SplashController>(builder: (splashController) {
         return Center(
@@ -51,7 +53,9 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   height: 50, alignment: Alignment.center, color: Theme.of(context).cardColor, width: Dimensions.WEB_MAX_WIDTH,
                   child: SelectableText(widget.htmlType == HtmlType.TERMS_AND_CONDITION ? 'terms_conditions'.tr
                       : widget.htmlType == HtmlType.ABOUT_US ? 'about_us'.tr : widget.htmlType == HtmlType.PRIVACY_POLICY
-                      ? 'privacy_policy'.tr : 'no_data_found'.tr,
+                      ? 'privacy_policy'.tr : widget.htmlType == HtmlType.SHIPPING_POLICY ? 'shipping_policy'.tr
+                      : widget.htmlType == HtmlType.REFUND ? 'refund_policy'.tr :  widget.htmlType == HtmlType.CANCELATION
+                      ? 'cancellation_policy'.tr : 'no_data_found'.tr,
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black),
                   ),
                 ) : SizedBox(),

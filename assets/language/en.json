@@ -624,5 +624,8 @@
   "unable_to_found_url": "Unable to found url",
   "refund_this_order": "Refund This Order",
   "select_an_option": "Select an option",
-  "please_select_reason": "Please Select Reason"
+  "please_select_reason": "Please Select Reason",
+  "shipping_policy": "Shipping Policy",
+  "cancellation_policy": "Cancellation Policy",
+  "refund_policy": "Refund Policy"
 }
