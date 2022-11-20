@@ -6,7 +6,6 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class DeliveryManWidget extends StatelessWidget {
   final DeliveryMan deliveryMan;

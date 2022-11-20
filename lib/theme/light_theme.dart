@@ -11,5 +11,5 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
   hintColor: Color(0xFF9F9F9F),
   cardColor: Colors.white,
   colorScheme: ColorScheme.light(primary: color, secondary: color),
-  textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(primary: color)),
+  textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: color)),
 );

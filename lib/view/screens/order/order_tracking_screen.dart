@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:collection';
-import 'dart:typed_data';
 import 'dart:ui';
 
 import 'package:sixam_mart/controller/location_controller.dart';

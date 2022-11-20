@@ -4,7 +4,6 @@ import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:get/get.dart';
@@ -27,9 +26,6 @@ class SocialLoginWidget extends StatelessWidget {
           onTap: () async {
             GoogleSignInAccount _googleAccount = await _googleSignIn.signIn();
             GoogleSignInAuthentication _auth = await _googleAccount.authentication;
-
-            // _googleSignIn.disconnect();
-
             if(_googleAccount != null) {
              Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
                 email: _googleAccount.email, token: _auth.idToken, uniqueId: _googleAccount.id, medium: 'google',
@@ -55,14 +51,11 @@ class SocialLoginWidget extends StatelessWidget {
             LoginResult _result = await FacebookAuth.instance.login();
             if (_result.status == LoginStatus.success) {
               Map _userData = await FacebookAuth.instance.getUserData();
-             // await FacebookAuth.instance.logOut();
               if(_userData != null){
                 Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
                   email: _userData['email'], token: _result.accessToken.token, uniqueId: _result.accessToken.userId, medium: 'facebook',
                 ));
               }
-            } else {
-              showCustomSnackBar('${_result.status} ${_result.message}');
             }
           },
           child: Container(

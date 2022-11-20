@@ -448,8 +448,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                 (!widget.item.scheduleOrder && !_isAvailable) ? SizedBox() : Row(children: [
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
-                      minimumSize: Size(50, 50),
-                      primary: Theme.of(context).cardColor, shape: RoundedRectangleBorder(
+                      minimumSize: Size(50, 50), backgroundColor: Theme.of(context).cardColor, shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
                     ),
                     ),
