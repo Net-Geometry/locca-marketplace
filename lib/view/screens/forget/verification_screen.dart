@@ -144,44 +144,47 @@ class _VerificationScreenState extends State<VerificationScreen> {
                 ),
               ]) : SizedBox(),
 
-              authController.verificationCode.length == 4 ? !authController.isLoading ? CustomButton(
-                buttonText: 'verify'.tr,
-                onPressed: () {
-                  if(widget.fromSignUp) {
-                    authController.verifyPhone(_number, widget.token).then((value) {
-                      if(value.isSuccess) {
-                        showAnimatedDialog(context, Center(
-                          child: Container(
-                            width: 300,
-                            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
-                            decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
-                            child: Column(mainAxisSize: MainAxisSize.min, children: [
-                              Image.asset(Images.checked, width: 100, height: 100),
-                              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                              Text('verified'.tr, style: robotoBold.copyWith(
-                                fontSize: 30, color: Theme.of(context).textTheme.bodyText1.color,
-                                decoration: TextDecoration.none,
-                              )),
-                            ]),
-                          ),
-                        ), dismissible: false);
-                        Future.delayed(Duration(seconds: 2), () {
-                          Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
-                        });
-                      }else {
-                        showCustomSnackBar(value.message);
-                      }
-                    });
-                  }else {
-                    authController.verifyToken(_number).then((value) {
-                      if(value.isSuccess) {
-                        Get.toNamed(RouteHelper.getResetPasswordRoute(_number, authController.verificationCode, 'reset-password'));
-                      }else {
-                        showCustomSnackBar(value.message);
-                      }
-                    });
-                  }
-                },
+              authController.verificationCode.length == 4 ? !authController.isLoading ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                child: CustomButton(
+                  buttonText: 'verify'.tr,
+                  onPressed: () {
+                    if(widget.fromSignUp) {
+                      authController.verifyPhone(_number, widget.token).then((value) {
+                        if(value.isSuccess) {
+                          showAnimatedDialog(context, Center(
+                            child: Container(
+                              width: 300,
+                              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+                              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                                Image.asset(Images.checked, width: 100, height: 100),
+                                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                                Text('verified'.tr, style: robotoBold.copyWith(
+                                  fontSize: 30, color: Theme.of(context).textTheme.bodyText1.color,
+                                  decoration: TextDecoration.none,
+                                )),
+                              ]),
+                            ),
+                          ), dismissible: false);
+                          Future.delayed(Duration(seconds: 2), () {
+                            Get.offNamed(RouteHelper.getAccessLocationRoute('verification'));
+                          });
+                        }else {
+                          showCustomSnackBar(value.message);
+                        }
+                      });
+                    }else {
+                      authController.verifyToken(_number).then((value) {
+                        if(value.isSuccess) {
+                          Get.toNamed(RouteHelper.getResetPasswordRoute(_number, authController.verificationCode, 'reset-password'));
+                        }else {
+                          showCustomSnackBar(value.message);
+                        }
+                      });
+                    }
+                  },
+                ),
               ) : Center(child: CircularProgressIndicator()) : SizedBox.shrink(),
 
             ]);

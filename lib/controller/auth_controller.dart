@@ -107,12 +107,12 @@ class AuthController extends GetxController implements GetxService {
   Future<void> loginWithSocialMedia(SocialLogInBody socialLogInBody) async {
     _isLoading = true;
     update();
-    Response response = await authRepo.loginWithSocialMedia(socialLogInBody.email);
+    Response response = await authRepo.loginWithSocialMedia(socialLogInBody);
     if (response.statusCode == 200) {
       String _token = response.body['token'];
       if(_token != null && _token.isNotEmpty) {
         if(Get.find<SplashController>().configModel.customerVerification && response.body['is_phone_verified'] == 0) {
-          Get.toNamed(RouteHelper.getVerificationRoute(socialLogInBody.email, _token, RouteHelper.signUp, ''));
+          Get.toNamed(RouteHelper.getVerificationRoute(response.body['phone'] ?? socialLogInBody.email, _token, RouteHelper.signUp, ''));
         }else {
           authRepo.saveUserToken(response.body['token']);
           await authRepo.updateToken();
@@ -121,6 +121,8 @@ class AuthController extends GetxController implements GetxService {
       }else {
         Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
       }
+    }else if(response.statusCode == 403 && response.body['errors'][0]['code'] == 'email'){
+      Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
     } else {
       showCustomSnackBar(response.statusText);
     }
