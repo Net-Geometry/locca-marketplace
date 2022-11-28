@@ -53,7 +53,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
       }
     });
     storeScrollController?.addListener(() {
-      if (scrollController.position.pixels == scrollController.position.maxScrollExtent
+      if (storeScrollController.position.pixels == storeScrollController.position.maxScrollExtent
           && Get.find<CategoryController>().categoryStoreList != null
           && !Get.find<CategoryController>().isLoading) {
         int pageSize = (Get.find<CategoryController>().restPageSize / 10).ceil();
