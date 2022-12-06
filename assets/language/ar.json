@@ -627,5 +627,6 @@
   "please_select_reason": "الرجاء تحديد السبب",
   "shipping_policy": "سياسة-الشحن",
   "cancellation_policy": "سياسة الإلغاء",
-  "refund_policy": "سياسة الاسترجاع"
+  "refund_policy": "سياسة الاسترجاع",
+  "refund_request_canceled": "تم إلغاء طلب استرداد الأموال"
 }

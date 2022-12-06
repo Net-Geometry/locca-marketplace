@@ -182,7 +182,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                     Expanded(child: SizedBox()),
                     Container(height: 7, width: 7, decoration: BoxDecoration(
-                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'refunded') ? Colors.red : Colors.green,
+                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled') ? Colors.red : Colors.green,
                       shape: BoxShape.circle,
                     )),
                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
