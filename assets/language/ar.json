@@ -628,5 +628,7 @@
   "shipping_policy": "سياسة-الشحن",
   "cancellation_policy": "سياسة الإلغاء",
   "refund_policy": "سياسة الاسترجاع",
-  "refund_request_canceled": "تم إلغاء طلب استرداد الأموال"
+  "refund_request_canceled": "تم إلغاء طلب استرداد الأموال",
+  "refund_cancellation_note": "مذكرة إلغاء استرداد",
+  "refund_request_note": "مذكرة طلب استرداد"
 }

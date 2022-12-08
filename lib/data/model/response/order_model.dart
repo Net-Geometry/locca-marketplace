@@ -76,6 +76,8 @@ class OrderModel {
   AddressModel receiverDetails;
   ParcelCategoryModel parcelCategory;
   double dmTips;
+  String refundCancellationNote;
+  String refundCustomerNote;
 
   OrderModel(
       {this.id,
@@ -118,6 +120,8 @@ class OrderModel {
         this.store,
         this.orderAttachment,
         this.dmTips,
+        this.refundCancellationNote,
+        this.refundCustomerNote,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -161,6 +165,8 @@ class OrderModel {
     receiverDetails = json['receiver_details'] != null ? new AddressModel.fromJson(json['receiver_details']) : null;
     parcelCategory = json['parcel_category'] != null ? new ParcelCategoryModel.fromJson(json['parcel_category']) : null;
     dmTips = json['dm_tips'].toDouble();
+    refundCancellationNote = json['refund_cancellation_note'];
+    refundCustomerNote = json['refund_customer_note'];
   }
 
   Map<String, dynamic> toJson() {
@@ -215,6 +221,8 @@ class OrderModel {
       data['parcel_category'] = this.parcelCategory.toJson();
     }
     data['dm_tips'] = this.dmTips;
+    data['refund_cancellation_note'] = this.refundCancellationNote;
+    data['refund_customer_note'] = this.refundCustomerNote;
     return data;
   }
 }

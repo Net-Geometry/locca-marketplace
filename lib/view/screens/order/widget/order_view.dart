@@ -140,10 +140,10 @@ class OrderView extends StatelessWidget {
                                   padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                    color: Theme.of(context).primaryColor,
+                                    color: Theme.of(context).primaryColor.withOpacity(0.1),
                                   ),
                                   child: Text(paginatedOrderModel.orders[index].orderStatus.tr, style: robotoMedium.copyWith(
-                                    fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor,
+                                    fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
                                   )),
                                 ),
                                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),

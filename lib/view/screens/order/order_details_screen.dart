@@ -22,6 +22,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
+import 'package:sixam_mart/view/screens/order/widget/refund_note_dialogue.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
@@ -161,11 +162,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Container(
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                     ),
                     child: Text(
                       _order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : _order.paymentMethod == 'wallet' ? 'wallet_payment'.tr : 'digital_payment'.tr,
-                      style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
+                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
                     ),
                   ),
                 ]),
@@ -182,17 +183,41 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                     Expanded(child: SizedBox()),
                     Container(height: 7, width: 7, decoration: BoxDecoration(
-                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled') ? Colors.red : Colors.green,
+                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'refunded'
+                          || _order.orderStatus == 'refund_request_canceled') ? Colors.red : Colors.green,
                       shape: BoxShape.circle,
                     )),
                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    Text(
-                      _order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(_order.delivered)}'
-                          : _order.orderStatus.tr,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    GestureDetector(
+                      onTap: (){
+                        if(_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested'){
+                          Get.dialog( RefundReasonDialogue(note: _order.refundCustomerNote), useSafeArea: false);
+                        }
+                      },
+                      child: Text(
+                        _order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(_order.delivered)}'
+                            : _order.orderStatus.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      ),
                     ),
+                    (_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested') ?
+                    Icon(Icons.arrow_drop_down) : SizedBox(),
                   ]),
                 ),
+
+                (_order.orderStatus == 'refund_request_canceled' && _order.refundCancellationNote != null) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Divider(height: Dimensions.PADDING_SIZE_LARGE),
+
+                  Text('refund_cancellation_note'.tr, style: robotoRegular),
+                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                  Text(
+                    _order.refundCancellationNote,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
+                  ),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                ]) : SizedBox(),
+
                 Divider(height: Dimensions.PADDING_SIZE_LARGE),
                 SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 

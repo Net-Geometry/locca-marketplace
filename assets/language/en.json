@@ -628,5 +628,7 @@
   "shipping_policy": "Shipping Policy",
   "cancellation_policy": "Cancellation Policy",
   "refund_policy": "Refund Policy",
-  "refund_request_canceled": "Refund Request Canceled"
+  "refund_request_canceled": "Refund Request Canceled",
+  "refund_cancellation_note": "Refund Cancellation Note",
+  "refund_request_note": "Refund Request Note"
 }
