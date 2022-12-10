@@ -181,7 +181,7 @@ class ConfigModel {
     loyaltyPointExchangeRate = json['loyalty_point_exchange_rate'];
     loyaltyPointItemPurchasePoint = json['loyalty_point_item_purchase_point'].toDouble();
     loyaltyPointStatus = json['loyalty_point_status'] ;
-    minimumPointToTransfer = json['minimum_point_to_transfer'];
+    minimumPointToTransfer = json['loyalty_point_minimum_point'];
     customerWalletStatus = json['customer_wallet_status'];
     dmTipsStatus = json['dm_tips_status'];
     refEarningStatus = json['ref_earning_status'];
@@ -261,7 +261,7 @@ class ConfigModel {
     data['loyalty_point_exchange_rate'] = this.loyaltyPointExchangeRate;
     data['loyalty_point_item_purchase_point'] = this.loyaltyPointItemPurchasePoint;
     data['loyalty_point_status'] = this.loyaltyPointStatus;
-    data['minimum_point_to_transfer'] = this.minimumPointToTransfer;
+    data['loyalty_point_minimum_point'] = this.minimumPointToTransfer;
     data['customer_wallet_status'] = this.customerWalletStatus;
     data['dm_tips_status'] = this.dmTipsStatus;
     data['ref_earning_status'] = this.refEarningStatus;

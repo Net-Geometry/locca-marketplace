@@ -68,6 +68,9 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
                   buttonText: 'convert'.tr,
                   onPressed: () {
                     if(_amountController.text.isEmpty) {
+                      if(Get.isBottomSheetOpen){
+                        Get.back();
+                      }
                       showCustomSnackBar('input_field_is_empty'.tr);
                     }else{
                       int _amount = int.parse(_amountController.text.trim());
