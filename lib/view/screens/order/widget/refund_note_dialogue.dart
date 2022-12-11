@@ -44,7 +44,7 @@ class RefundReasonDialogue extends StatelessWidget {
               Padding(
                 padding: EdgeInsets.fromLTRB(20, 10, 20, 20),
                 child: Text(
-                  note,
+                  note ?? '',
                   textAlign: TextAlign.start,
                   style: robotoRegular.copyWith(
                     color: Theme.of(context).disabledColor,

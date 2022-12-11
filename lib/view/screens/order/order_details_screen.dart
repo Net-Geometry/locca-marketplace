@@ -190,9 +190,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                     GestureDetector(
                       onTap: (){
-                        if(_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested'){
-                          Get.dialog( RefundReasonDialogue(note: _order.refundCustomerNote), useSafeArea: false);
-                        }
+                        // if(_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested'){
+                        //   Get.dialog( RefundReasonDialogue(note: _order.refundCustomerNote), useSafeArea: false);
+                        // }
                       },
                       child: Text(
                         _order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(_order.delivered)}'
@@ -200,8 +200,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
                     ),
-                    (_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested') ?
-                    Icon(Icons.arrow_drop_down) : SizedBox(),
+                    // (_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested') ?
+                    // Icon(Icons.arrow_drop_down) : SizedBox(),
                   ]),
                 ),
 

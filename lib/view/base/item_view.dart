@@ -50,7 +50,6 @@ class _ItemsViewState extends State<ItemsView> {
       }
     }
 
-    print('--------------------->>> $_length=======');
     return Column(children: [
 
       widget.type != null ? VegFilterWidget(type: widget.type, onSelected: widget.onVegFilterTap) : SizedBox(),
@@ -68,7 +67,6 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: _length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          print('store length.......................$_length');
           return widget.showTheme1Store ? StoreWidget(store: widget.stores[index], index: index, inStore: widget.inStorePage) : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items[index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores[index] : null, index: index, length: _length, isCampaign: widget.isCampaign,
