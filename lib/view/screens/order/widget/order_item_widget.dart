@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -22,18 +23,28 @@ class OrderItemWidget extends StatelessWidget {
 
     String _variationText = '';
     if(orderDetails.variation.length > 0) {
-      List<String> _variationTypes = orderDetails.variation[0].type.split('-');
-      if(_variationTypes.length == orderDetails.itemDetails.choiceOptions.length) {
-        int _index = 0;
-        orderDetails.itemDetails.choiceOptions.forEach((choice) {
-          _variationText = _variationText + '${(_index == 0) ? '' : ',  '}${choice.title} - ${_variationTypes[_index]}';
-          _index = _index + 1;
-        });
-      }else {
-        _variationText = orderDetails.itemDetails.variations[0].type;
+      if(orderDetails.variation.length > 0) {
+        List<String> _variationTypes = orderDetails.variation[0].type.split('-');
+        if(_variationTypes.length == orderDetails.itemDetails.choiceOptions.length) {
+          int _index = 0;
+          orderDetails.itemDetails.choiceOptions.forEach((choice) {
+            _variationText = _variationText + '${(_index == 0) ? '' : ',  '}${choice.title} - ${_variationTypes[_index]}';
+            _index = _index + 1;
+          });
+        }else {
+          _variationText = orderDetails.itemDetails.variations[0].type;
+        }
+      }
+    }else if(orderDetails.foodVariation.length > 0) {
+      for(FoodVariation variation in orderDetails.foodVariation) {
+        _variationText += '${_variationText.isNotEmpty ? ', ' : ''}${variation.name} (';
+        for(VariationValue value in variation.variationValues) {
+          _variationText += '${_variationText.endsWith('(') ? '' : ', '}${value.level}';
+        }
+        _variationText += ')';
       }
     }
-    
+
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         ClipRRect(
@@ -97,7 +108,7 @@ class OrderItemWidget extends StatelessWidget {
         ]),
       ) : SizedBox(),
 
-      orderDetails.itemDetails.variations.length > 0 ? Padding(
+      _variationText.isNotEmpty ? Padding(
         padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
         child: Row(children: [
           SizedBox(width: 60),

@@ -424,6 +424,7 @@ class Module {
   bool orderAttachment;
   bool showRestaurantText;
   bool isParcel;
+  bool newVariation;
   String description;
 
   Module(
@@ -436,6 +437,7 @@ class Module {
         this.orderAttachment,
         this.showRestaurantText,
         this.isParcel,
+        this.newVariation,
         this.description,
       });
 
@@ -448,6 +450,7 @@ class Module {
     orderAttachment = json['order_attachment'];
     showRestaurantText = json['show_restaurant_text'];
     isParcel = json['is_parcel'];
+    newVariation = json['new_variation'];
     description = json['description'];
   }
 
@@ -462,6 +465,7 @@ class Module {
     data['order_attachment'] = this.orderAttachment;
     data['show_restaurant_text'] = this.showRestaurantText;
     data['is_parcel'] = this.isParcel;
+    data['new_variation'] = this.newVariation;
     data['description'] = this.description;
     return data;
   }

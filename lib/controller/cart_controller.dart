@@ -28,7 +28,7 @@ class CartController extends GetxController implements GetxService {
   List<List<AddOns>> get addOnsList => _addOnsList;
   List<bool> get availableList => _availableList;
 
-  double calculationCart(){
+  double calculationCart() {
     _addOnsList = [];
     _availableList = [];
     _itemPrice = 0;
@@ -60,6 +60,7 @@ class CartController extends GetxController implements GetxService {
 
   void getCartData() {
     _cartList = [];
+    // cartRepo.addToCartList(_cartList);
     _cartList.addAll(cartRepo.getCartList());
     calculationCart();
   }

@@ -236,7 +236,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 SizedBox(height: _parcel ? Dimensions.PADDING_SIZE_LARGE : 0),
 
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  (Get.find<SplashController>().getModule(_order.moduleType).orderAttachment && _order.orderAttachment != null
+                  (Get.find<SplashController>().getModuleConfig(_order.moduleType).orderAttachment && _order.orderAttachment != null
                   && _order.orderAttachment.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('prescription'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -252,7 +252,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                   ]) : SizedBox(),
-                  SizedBox(width: (Get.find<SplashController>().getModule(_order.moduleType).orderAttachment
+                  SizedBox(width: (Get.find<SplashController>().getModuleConfig(_order.moduleType).orderAttachment
                       && _order.orderAttachment != null && _order.orderAttachment.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
 
                   (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Expanded(
@@ -277,7 +277,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]),
 
                 CardWidget(showCard: _parcel, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModule(_order.moduleType).showRestaurantText
+                  Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(_order.moduleType).showRestaurantText
                       ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
                   SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   (_parcel && _order.parcelCategory == null) ? Text(
@@ -373,7 +373,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]),
                   SizedBox(height: 10),
 
-                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Row(
+                  Get.find<SplashController>().getModuleConfig(_order.moduleType).addOn ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('addons'.tr, style: robotoRegular),
@@ -381,18 +381,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ],
                   ) : SizedBox(),
 
-                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Divider(
+                  Get.find<SplashController>().getModuleConfig(_order.moduleType).addOn ? Divider(
                     thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
                   ) : SizedBox(),
 
-                  Get.find<SplashController>().getModule(_order.moduleType).addOn ? Row(
+                  Get.find<SplashController>().getModuleConfig(_order.moduleType).addOn ? Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('subtotal'.tr, style: robotoMedium),
                       Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
                     ],
                   ) : SizedBox(),
-                  SizedBox(height: Get.find<SplashController>().getModule(_order.moduleType).addOn ? 10 : 0),
+                  SizedBox(height: Get.find<SplashController>().getModuleConfig(_order.moduleType).addOn ? 10 : 0),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('discount'.tr, style: robotoRegular),

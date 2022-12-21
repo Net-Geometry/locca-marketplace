@@ -109,7 +109,15 @@ class SplashController extends GetxController implements GetxService {
     }
   }
 
-  Module getModule(String moduleType) => Module.fromJson(_data['module_config'][moduleType]);
+  Module getModuleConfig(String moduleType) {
+    Module _module = Module.fromJson(_data['module_config'][moduleType]);
+    if(moduleType == 'food') {
+      _module.newVariation = true;
+    }else {
+      _module.newVariation = false;
+    }
+    return _module;
+  }
 
   Future<void> getModules({Map<String, String> headers}) async {
     _moduleIndex = 0;

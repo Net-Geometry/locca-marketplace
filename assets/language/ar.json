@@ -630,5 +630,20 @@
   "refund_policy": "سياسة الاسترجاع",
   "refund_request_canceled": "تم إلغاء طلب استرداد الأموال",
   "refund_cancellation_note": "مذكرة إلغاء استرداد",
-  "refund_request_note": "مذكرة طلب استرداد"
+  "refund_request_note": "مذكرة طلب استرداد",
+  "required": "مطلوب",
+  "maximum_variation_for": "أقصى اختلاف لـ",
+  "is": "هو",
+  "choose_a_variation_from": "اختر الاختلاف من",
+  "choose_at_least": "اختر على الأقل",
+  "variations_from": "الاختلافات من",
+  "minimum": "دقيقة",
+  "maximum": "الأعلى",
+  "and": "و",
+  "you_need_to_select_minimum": "تحتاج إلى تحديد الحد الأدنى",
+  "to_maximum": "إلى أقصى حد",
+  "options": "والخيارات",
+  "option": "مندوحة",
+  "options_from": "خيارات من",
+  "variation": "الاختلاف"
 }

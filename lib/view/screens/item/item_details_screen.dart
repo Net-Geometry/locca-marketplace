@@ -94,7 +94,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
           }
 
           _cartModel = CartModel(
-            price, priceWithDiscount, _variation != null ? [_variation] : [],
+            price, priceWithDiscount, _variation != null ? [_variation] : [], [],
             (price - PriceConverter.convertWithDiscount(price, _discount, _discountType)),
             itemController.quantity, _addOnIdList, _addOnsList, itemController.item.availableDateStarts != null, _stock, itemController.item,
           );

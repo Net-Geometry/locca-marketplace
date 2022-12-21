@@ -767,9 +767,25 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               _addOnIdList.add(addOn.id);
               _addOnQtyList.add(addOn.quantity);
             });
+
+            List<OrderVariation> _variations = [];
+            if(Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation) {
+              for(int i=0; i<cart.item.foodVariations.length; i++) {
+                if(cart.foodVariations[i].contains(true)) {
+                  _variations.add(OrderVariation(name: cart.item.foodVariations[i].name, values: OrderVariationValue(label: [])));
+                  for(int j=0; j<cart.item.foodVariations[i].variationValues.length; j++) {
+                    if(cart.foodVariations[i][j]) {
+                      _variations[_variations.length-1].values.label.add(cart.item.foodVariations[i].variationValues[j].level);
+                    }
+                  }
+                }
+              }
+            }
             carts.add(Cart(
               cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
-              cart.discountedPrice.toString(), '', cart.variation,
+              cart.discountedPrice.toString(), '',
+              Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? null : cart.variation,
+              Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? _variations : null,
               cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
             ));
           }
