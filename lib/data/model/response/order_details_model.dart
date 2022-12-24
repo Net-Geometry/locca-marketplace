@@ -85,6 +85,8 @@ class OrderDetailsModel {
     }
     if (this.variation != null) {
       data['variation'] = this.variation.map((v) => v.toJson()).toList();
+    }else if(this.foodVariation != null) {
+      data['variation'] = this.foodVariation.map((v) => v.toJson()).toList();
     }
     if (this.addOns != null) {
       data['add_ons'] = this.addOns.map((v) => v.toJson()).toList();

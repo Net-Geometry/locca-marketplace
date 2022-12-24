@@ -174,7 +174,11 @@ class ItemController extends GetxController implements GetxService {
         variationType = '$variationType-$variation';
       }
     });
-    _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
+    if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module.moduleType).newVariation) {
+      _cartIndex = -1;
+    }else {
+      _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
+    }
     if(_cartIndex != -1) {
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;
       _addOnActiveList = [];
