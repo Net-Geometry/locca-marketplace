@@ -249,7 +249,7 @@ class Cart {
       });
     }else if (json['variation'] != null) {
       _variations = [];
-      json['variations'].forEach((v) {
+      json['variation'].forEach((v) {
         _variations.add(new OrderVariation.fromJson(v));
       });
     }
