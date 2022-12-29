@@ -292,6 +292,7 @@ class BaseUrls {
   String parcelCategoryImageUrl;
   String landingPageImageUrl;
   String businessLogoUrl;
+  String refundImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -311,6 +312,7 @@ class BaseUrls {
         this.parcelCategoryImageUrl,
         this.landingPageImageUrl,
         this.businessLogoUrl,
+        this.refundImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -331,6 +333,7 @@ class BaseUrls {
     parcelCategoryImageUrl = json['parcel_category_image_url'];
     landingPageImageUrl = json['landing_page_image_url'];
     businessLogoUrl = json['business_logo_url'];
+    refundImageUrl = json['refund_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -352,6 +355,7 @@ class BaseUrls {
     data['parcel_category_image_url'] = this.parcelCategoryImageUrl;
     data['landing_page_image_url'] = this.landingPageImageUrl;
     data['business_logo_url'] = this.businessLogoUrl;
+    data['refund_image_url'] = this.refundImageUrl;
     return data;
   }
 }

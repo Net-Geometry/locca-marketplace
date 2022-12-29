@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -21,12 +22,14 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/store/widget/review_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
@@ -182,39 +185,61 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                     Expanded(child: SizedBox()),
                     Container(height: 7, width: 7, decoration: BoxDecoration(
-                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'refunded'
-                          || _order.orderStatus == 'refund_request_canceled') ? Colors.red : Colors.green,
+                      color: (_order.orderStatus == 'failed' || _order.orderStatus == 'canceled' || _order.orderStatus == 'refund_request_canceled')
+                          ? Colors.red : _order.orderStatus == 'refund_requested' ? Colors.yellow : Colors.green,
                       shape: BoxShape.circle,
                     )),
                     SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    GestureDetector(
-                      onTap: (){
-                        // if(_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested'){
-                        //   Get.dialog( RefundReasonDialogue(note: _order.refundCustomerNote), useSafeArea: false);
-                        // }
-                      },
-                      child: Text(
-                        _order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(_order.delivered)}'
-                            : _order.orderStatus.tr,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                      ),
+                    Text(
+                      _order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(_order.delivered)}'
+                          : _order.orderStatus.tr,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
-                    // (_order.orderStatus == 'refunded' || _order.orderStatus == 'refund_request_canceled' || _order.orderStatus == 'refund_requested') ?
-                    // Icon(Icons.arrow_drop_down) : SizedBox(),
                   ]),
                 ),
 
-                (_order.orderStatus == 'refund_request_canceled' && _order.refundCancellationNote != null) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                (_order.orderStatus == 'refund_requested' || _order.orderStatus == 'refund_request_canceled') ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Divider(height: Dimensions.PADDING_SIZE_LARGE),
 
-                  Text('refund_cancellation_note'.tr, style: robotoRegular),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  _order.orderStatus == 'refund_requested' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                  Text(
-                    _order.refundCancellationNote,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    RichText(text: TextSpan(children: [
+                      TextSpan(text: '${'refund_note'.tr}:', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyText1.color)),
+                      TextSpan(text: '(${(_order.refund != null) ? _order.refund.customerReason : ''})', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyText1.color)),
+                    ])),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                    (_order.refund != null && _order.refund.customerNote != null) ? InkWell(
+                      onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.refund.customerNote), fromOrderDetails: true)),
+                      child: Text(
+                        '${_order.refund.customerNote}', maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                      ),
+                    ) : SizedBox(),
+                    SizedBox(height: (_order.refund != null && _order.refund.image != null) ? Dimensions.PADDING_SIZE_SMALL : 0),
+
+                    (_order.refund != null && _order.refund.image != null && _order.refund.image.isNotEmpty) ? InkWell(
+                      onTap: () => showDialog(context: context, builder: (context) {
+                        return ImageDialog(imageUrl: '${Get.find<SplashController>().configModel.baseUrls.refundImageUrl}/${_order.refund.image.isNotEmpty ? _order.refund.image[0] : ''}');
+                      }),
+                      child: CustomImage(
+                        height: 40, width: 40, fit: BoxFit.cover,
+                        image: _order.refund != null ? '${Get.find<SplashController>().configModel.baseUrls.refundImageUrl}/${_order.refund.image.isNotEmpty ? _order.refund.image[0] : ''}' : '',
+                      ),
+                    ) : SizedBox(),
+                  ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('${'refund_cancellation_note'.tr}:', style: robotoMedium),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                    InkWell(
+                      onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.refund.adminNote), fromOrderDetails: true)),
+                      child: Text(
+                        '${_order.refund != null ? _order.refund.adminNote : ''}', maxLines: 2, overflow: TextOverflow.ellipsis,
+                        style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                      ),
+                    ),
+
+                  ]),
                 ]) : SizedBox(),
 
                 Divider(height: Dimensions.PADDING_SIZE_LARGE),

@@ -645,5 +645,6 @@
   "options": "options",
   "option": "option",
   "options_from": "options from",
-  "variation": "variation"
+  "variation": "variation",
+  "refund_note": "Refund Note"
 }

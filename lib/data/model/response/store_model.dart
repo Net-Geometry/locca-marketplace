@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class StoreModel {
   int totalSize;
   String limit;
@@ -283,6 +285,47 @@ class Schedules {
     data['day'] = this.day;
     data['opening_time'] = this.openingTime;
     data['closing_time'] = this.closingTime;
+    return data;
+  }
+}
+
+class Refund {
+  int id;
+  int orderId;
+  List<String> image;
+  String customerReason;
+  String customerNote;
+  String adminNote;
+
+  Refund(
+      {this.id,
+        this.orderId,
+        this.image,
+        this.customerReason,
+        this.customerNote,
+        this.adminNote,
+      });
+
+  Refund.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    orderId = json['order_id'];
+    if(json['image'] != null){
+      image = [];
+      jsonDecode(json['image']).forEach((v) => image.add(v));
+    }
+    customerReason = json['customer_reason'];
+    customerNote = json['customer_note'];
+    adminNote = json['admin_note'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = new Map<String, dynamic>();
+    data['id'] = this.id;
+    data['order_id'] = this.orderId;
+    data['image'] = this.image;
+    data['customer_reason'] = this.customerReason;
+    data['customer_note'] = this.customerNote;
+    data['admin_note'] = this.adminNote;
     return data;
   }
 }

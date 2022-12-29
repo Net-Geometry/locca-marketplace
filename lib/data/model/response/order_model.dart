@@ -78,6 +78,7 @@ class OrderModel {
   double dmTips;
   String refundCancellationNote;
   String refundCustomerNote;
+  Refund refund;
 
   OrderModel(
       {this.id,
@@ -122,6 +123,7 @@ class OrderModel {
         this.dmTips,
         this.refundCancellationNote,
         this.refundCustomerNote,
+        this.refund,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -167,6 +169,7 @@ class OrderModel {
     dmTips = json['dm_tips'].toDouble();
     refundCancellationNote = json['refund_cancellation_note'];
     refundCustomerNote = json['refund_customer_note'];
+    refund = json['refund'] != null ? new Refund.fromJson(json['refund']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -223,6 +226,9 @@ class OrderModel {
     data['dm_tips'] = this.dmTips;
     data['refund_cancellation_note'] = this.refundCancellationNote;
     data['refund_customer_note'] = this.refundCustomerNote;
+    if (this.deliveryAddress != null) {
+      data['refund'] = this.refund.toJson();
+    }
     return data;
   }
 }
