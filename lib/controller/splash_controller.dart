@@ -12,8 +12,6 @@ import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/html_type.dart';
-import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
@@ -133,24 +131,9 @@ class SplashController extends GetxController implements GetxService {
 
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module.id != _moduleList[index].id) {
-      bool _clearData = (Get.find<CartController>().cartList.length > 0
-          && Get.find<CartController>().cartList[0].item.moduleId != _moduleList[index].id);
-      bool _switch = _module != null && _module.id != _moduleList[index].id;
-      if(_clearData || (_switch && !fromPhone)) {
-        Get.dialog(ConfirmationDialog(
-          icon: Images.warning, title: _clearData ? 'are_you_sure_to_reset'.tr : null,
-          description: 'if_you_continue_without_another_store'.tr,
-          onYesPressed: () async {
-            Get.back();
-            Get.find<CartController>().clearCartList();
-            await Get.find<SplashController>().setModule(_moduleList[index]);
-            HomeScreen.loadData(true);
-          },
-        ));
-      }else {
         await Get.find<SplashController>().setModule(_moduleList[index]);
+        Get.find<CartController>().getCartData();
         HomeScreen.loadData(true);
-      }
     }
   }
 
@@ -162,6 +145,7 @@ class SplashController extends GetxController implements GetxService {
   void removeModule() {
     setModule(null);
     Get.find<BannerController>().getFeaturedBanner();
+    Get.find<CartController>().getCartData();
     getModules();
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<LocationController>().getAddressList();

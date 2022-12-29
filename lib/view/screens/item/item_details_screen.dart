@@ -251,7 +251,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         fromCart: false, cartList: [_cartModel],
                       ));
                     }else {
-                      if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId)) {
+                      if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId, Get.find<SplashController>().module.id)) {
                         Get.dialog(ConfirmationDialog(
                           icon: Images.warning,
                           title: 'are_you_sure_to_reset'.tr,

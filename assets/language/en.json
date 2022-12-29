@@ -646,5 +646,6 @@
   "option": "option",
   "options_from": "options from",
   "variation": "variation",
-  "refund_note": "Refund Note"
+  "refund_note": "Refund Note",
+  "please_select_any_module": "Please select any module"
 }
