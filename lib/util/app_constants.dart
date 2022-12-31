@@ -29,6 +29,7 @@ class AppConstants {
   static const String LOGIN_URI = '/api/v1/auth/login';
   static const String TOKEN_URI = '/api/v1/customer/cm-firebase-token';
   static const String PLACE_ORDER_URI = '/api/v1/customer/order/place';
+  static const String PLACE_PRESCRIPTION_ORDER_URI = '/api/v1/customer/order/prescription/place';
   static const String ADDRESS_LIST_URI = '/api/v1/customer/address/list';
   static const String ZONE_URI = '/api/v1/config/get-zone-id';
   static const String REMOVE_ADDRESS_URI = '/api/v1/customer/address/delete?address_id=';

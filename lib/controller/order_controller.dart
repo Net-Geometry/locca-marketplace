@@ -51,6 +51,9 @@ class OrderController extends GetxController implements GetxService {
   List<String> _refundReasons;
   int _selectedReasonIndex = 0;
   XFile _refundImage;
+  XFile _prescriptionImage;
+  Uint8List _rawPrescription;
+
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel get historyOrderModel => _historyOrderModel;
@@ -75,7 +78,9 @@ class OrderController extends GetxController implements GetxService {
   bool get showOneOrder => _showOneOrder;
   int get selectedReasonIndex => _selectedReasonIndex;
   XFile get refundImage => _refundImage;
+  XFile get prescriptionImage => _prescriptionImage;
   List<String> get refundReasons => _refundReasons;
+  Uint8List get rawPrescription => _rawPrescription;
 
   void selectReason(int index,{bool isUpdate = true}){
     _selectedReasonIndex = index;
@@ -101,6 +106,15 @@ class OrderController extends GetxController implements GetxService {
       _refundImage = await ImagePicker().pickImage(source: ImageSource.gallery);
       update();
     }
+  }
+
+  Future<void> pickPrescriptionImage(bool isCamera) async {
+    _prescriptionImage = await ImagePicker().pickImage(source: isCamera ? ImageSource.camera : ImageSource.gallery, imageQuality: 50);
+    if(_prescriptionImage != null) {
+      _prescriptionImage = await NetworkInfo.compressImage(_prescriptionImage);
+      _rawPrescription = await _prescriptionImage.readAsBytes();
+    }
+    update();
   }
 
   Future<void> getRefundReasons()async {
@@ -269,6 +283,27 @@ class OrderController extends GetxController implements GetxService {
     update();
     print(placeOrderBody.toJson());
     Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment);
+    _isLoading = false;
+    if (response.statusCode == 200) {
+      String message = response.body['message'];
+      String orderID = response.body['order_id'].toString();
+      callback(true, message, orderID, zoneID);
+      _orderAttachment = null;
+      _rawAttachment = null;
+      print('-------- Order placed successfully $orderID ----------');
+    } else {
+      callback(false, response.statusText, '-1', zoneID);
+    }
+    update();
+  }
+
+  Future<void> placePrescriptionOrder(int storeId, int zoneID, double distance, String address, String longitude,
+      String latitude, XFile orderAttachment, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
+
+    print('------------>>> storeId: $storeId / zoneID: $zoneID / distance: $distance / address: $address / longitude: $longitude / latitude: $latitude');
+    _isLoading = true;
+    update();
+    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude,orderAttachment);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body['message'];

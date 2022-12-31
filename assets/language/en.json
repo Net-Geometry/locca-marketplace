@@ -647,5 +647,9 @@
   "options_from": "options from",
   "variation": "variation",
   "refund_note": "Refund Note",
-  "please_select_any_module": "Please select any module"
+  "please_select_any_module": "Please select any module",
+  "prescription_order": "Prescription order",
+  "from_camera": "From Camera",
+  "from_gallery": "From Gallery",
+  "your_prescription": "Your Prescription"
 }

@@ -45,7 +45,8 @@ import 'package:flutter/material.dart';
 class CheckoutScreen extends StatefulWidget {
   final List<CartModel> cartList;
   final bool fromCart;
-  CheckoutScreen({@required this.fromCart, @required this.cartList});
+  final int storeId;
+  CheckoutScreen({@required this.fromCart, @required this.cartList, @required this.storeId});
 
   @override
   _CheckoutScreenState createState() => _CheckoutScreenState();
@@ -84,12 +85,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if(Get.find<LocationController>().addressList == null) {
         Get.find<LocationController>().getAddressList();
       }
-      _cartList = [];
-      widget.fromCart ? _cartList.addAll(Get.find<CartController>().cartList) : _cartList.addAll(widget.cartList);
-      Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
+      if(widget.storeId == null){
+        _cartList = [];
+        widget.fromCart ? _cartList.addAll(Get.find<CartController>().cartList) : _cartList.addAll(widget.cartList);
+        Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
+      }
+      print('store id= ${widget.storeId}');
+      if(widget.storeId != null){
+        Get.find<StoreController>().initCheckoutData(widget.storeId);
+      }
       _isWalletActive = Get.find<SplashController>().configModel.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(-1, notify: false);
-
     }
   }
 
@@ -186,7 +192,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               double _addOns = 0;
               double _subTotal = 0;
               double _orderAmount = 0;
-              if(storeController.store != null) {
+              if(storeController.store != null && _cartList != null) {
                 _cartList.forEach((cartModel) {
                   List<AddOns> _addOnList = [];
                   cartModel.addOnIds.forEach((addOnId) {
@@ -241,14 +247,26 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                       width: Dimensions.WEB_MAX_WIDTH,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
+                        widget.storeId != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Text('your_prescription'.tr, style: robotoMedium),
+                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                          Image.memory(orderController.rawPrescription, height: 200, width: double.infinity, fit: BoxFit.cover),
+                        ]) : SizedBox(),
+                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
                         // Order type
                         Text('delivery_option'.tr, style: robotoMedium),
-                        storeController.store.delivery ? DeliveryOptionButton(
+                        widget.storeId != null ? DeliveryOptionButton(
                           value: 'delivery', title: 'home_delivery'.tr, charge: _charge, isFree: storeController.store.freeDelivery,
-                        ) : SizedBox(),
-                        storeController.store.takeAway ? DeliveryOptionButton(
-                          value: 'take_away', title: 'take_away'.tr, charge: _deliveryCharge, isFree: true,
-                        ) : SizedBox(),
+                        ) : Column(children: [
+                          storeController.store.delivery ? DeliveryOptionButton(
+                            value: 'delivery', title: 'home_delivery'.tr, charge: _charge, isFree: storeController.store.freeDelivery,
+                          ) : SizedBox(),
+                          storeController.store.takeAway ? DeliveryOptionButton(
+                            value: 'take_away', title: 'take_away'.tr, charge: _deliveryCharge, isFree: true,
+                          ) : SizedBox(),
+                        ]),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                         orderController.orderType != 'take_away' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -538,14 +556,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           isSelected: orderController.paymentMethodIndex == 0,
                           onTap: () => orderController.setPaymentMethod(0),
                         ) : SizedBox(),
-                        _isDigitalPaymentActive ? PaymentButton(
+                        widget.storeId == null && _isDigitalPaymentActive ? PaymentButton(
                           icon: Images.digital_payment,
                           title: 'digital_payment'.tr,
                           subtitle: 'faster_and_safe_way'.tr,
                           isSelected: orderController.paymentMethodIndex == 1,
                           onTap: () => orderController.setPaymentMethod(1),
                         ) : SizedBox(),
-                        _isWalletActive ? PaymentButton(
+                        widget.storeId == null && _isWalletActive ? PaymentButton(
                           icon: Images.wallet,
                           title: 'wallet_payment'.tr,
                           subtitle: 'pay_from_your_existing_balance'.tr,
@@ -565,7 +583,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                        Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? Column(
+                        widget.storeId == null && Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(children: [
@@ -587,15 +605,15 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ],
                         ) : SizedBox(),
 
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text(_module.addOn ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
                           Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
-                        ]),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        ]) : SizedBox(),
+                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
+                        widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('discount'.tr, style: robotoRegular),
                           Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
-                        ]),
+                        ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                         (couponController.discount > 0 || couponController.freeDelivery) ? Column(children: [
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -609,10 +627,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ]),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                         ]) : SizedBox(),
-                        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                        widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('vat_tax'.tr, style: robotoRegular),
                           Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
-                        ]),
+                        ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                         (Get.find<SplashController>().configModel.dmTipsStatus == 1) ? Row(
@@ -725,16 +743,18 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           DateTime _endTime = orderController.timeSlots[orderController.selectedTimeSlot].endTime;
           _scheduleStartDate = DateTime(_date.year, _date.month, _date.day, _startTime.hour, _startTime.minute+1);
           _scheduleEndDate = DateTime(_date.year, _date.month, _date.day, _endTime.hour, _endTime.minute+1);
-          for (CartModel cart in _cartList) {
-            if (!DateConverter.isAvailable(
-              cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-              time: storeController.store.scheduleOrder ? _scheduleStartDate : null,
-            ) && !DateConverter.isAvailable(
-              cart.item.availableTimeStarts, cart.item.availableTimeEnds,
-              time: storeController.store.scheduleOrder ? _scheduleEndDate : null,
-            )) {
-              _isAvailable = false;
-              break;
+          if(_cartList != null){
+            for (CartModel cart in _cartList) {
+              if (!DateConverter.isAvailable(
+                cart.item.availableTimeStarts, cart.item.availableTimeEnds,
+                time: storeController.store.scheduleOrder ? _scheduleStartDate : null,
+              ) && !DateConverter.isAvailable(
+                cart.item.availableTimeStarts, cart.item.availableTimeEnds,
+                time: storeController.store.scheduleOrder ? _scheduleEndDate : null,
+              )) {
+                _isAvailable = false;
+                break;
+              }
             }
           }
         }
@@ -758,57 +778,67 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
         }
         else {
-          List<Cart> carts = [];
-          for (int index = 0; index < _cartList.length; index++) {
-            CartModel cart = _cartList[index];
-            List<int> _addOnIdList = [];
-            List<int> _addOnQtyList = [];
-            cart.addOnIds.forEach((addOn) {
-              _addOnIdList.add(addOn.id);
-              _addOnQtyList.add(addOn.quantity);
-            });
+          if(widget.storeId == null){
+            List<Cart> carts = [];
+            for (int index = 0; index < _cartList.length; index++) {
+              CartModel cart = _cartList[index];
+              List<int> _addOnIdList = [];
+              List<int> _addOnQtyList = [];
+              cart.addOnIds.forEach((addOn) {
+                _addOnIdList.add(addOn.id);
+                _addOnQtyList.add(addOn.quantity);
+              });
 
-            List<OrderVariation> _variations = [];
-            if(Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation) {
-              for(int i=0; i<cart.item.foodVariations.length; i++) {
-                if(cart.foodVariations[i].contains(true)) {
-                  _variations.add(OrderVariation(name: cart.item.foodVariations[i].name, values: OrderVariationValue(label: [])));
-                  for(int j=0; j<cart.item.foodVariations[i].variationValues.length; j++) {
-                    if(cart.foodVariations[i][j]) {
-                      _variations[_variations.length-1].values.label.add(cart.item.foodVariations[i].variationValues[j].level);
+              List<OrderVariation> _variations = [];
+              if(Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation) {
+                for(int i=0; i<cart.item.foodVariations.length; i++) {
+                  if(cart.foodVariations[i].contains(true)) {
+                    _variations.add(OrderVariation(name: cart.item.foodVariations[i].name, values: OrderVariationValue(label: [])));
+                    for(int j=0; j<cart.item.foodVariations[i].variationValues.length; j++) {
+                      if(cart.foodVariations[i][j]) {
+                        _variations[_variations.length-1].values.label.add(cart.item.foodVariations[i].variationValues[j].level);
+                      }
                     }
                   }
                 }
               }
+              carts.add(Cart(
+                cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
+                cart.discountedPrice.toString(), '',
+                Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? null : cart.variation,
+                Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? _variations : null,
+                cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
+              ));
             }
-            carts.add(Cart(
-              cart.isCampaign ? null : cart.item.id, cart.isCampaign ? cart.item.id : null,
-              cart.discountedPrice.toString(), '',
-              Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? null : cart.variation,
-              Get.find<SplashController>().getModuleConfig(cart.item.moduleType).newVariation ? _variations : null,
-              cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
-            ));
+            AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
+                : locationController.addressList[orderController.addressIndex];
+            orderController.placeOrder(PlaceOrderBody(
+              cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
+              scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
+                  && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(_scheduleEndDate),
+              orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
+              paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+                  : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
+              couponCode: (Get.find<CouponController>().discount > 0 || (Get.find<CouponController>().coupon != null
+                  && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon.code : null,
+              storeId: _cartList[0].item.storeId,
+              address: _address.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
+              contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
+                  '${Get.find<UserController>().userInfoModel.lName}',
+              contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
+              streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
+              discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
+              chargePayer: null, dmTips: _tipController.text.trim(),
+            ), storeController.store.zoneId, _callback);
+          }else{
+            AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
+                : locationController.addressList[orderController.addressIndex];
+
+            orderController.placePrescriptionOrder(widget.storeId, storeController.store.zoneId, orderController.distance,
+                _address.address, _address.longitude, _address.latitude, orderController.prescriptionImage, _callback,
+            );
           }
-          AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
-              : locationController.addressList[orderController.addressIndex];
-          orderController.placeOrder(PlaceOrderBody(
-            cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
-            scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
-                && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(_scheduleEndDate),
-            orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
-            paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
-            couponCode: (Get.find<CouponController>().discount > 0 || (Get.find<CouponController>().coupon != null
-                && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon.code : null,
-            storeId: _cartList[0].item.storeId,
-            address: _address.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
-            contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel.fName} '
-                '${Get.find<UserController>().userInfoModel.lName}',
-            contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel.phone,
-            streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
-            discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-            chargePayer: null, dmTips: _tipController.text.trim(),
-          ), storeController.store.zoneId, _callback);
+
         }
       }) : Center(child: CircularProgressIndicator()),
     );

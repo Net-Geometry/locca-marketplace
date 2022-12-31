@@ -35,6 +35,7 @@ class StoreController extends GetxController implements GetxService {
   String _type = 'all';
   String _searchType = 'all';
   String _searchText = '';
+  bool _currentState = false;
 
   StoreModel get storeModel => _storeModel;
   List<Store> get popularStoreList => _popularStoreList;
@@ -51,6 +52,19 @@ class StoreController extends GetxController implements GetxService {
   String get type => _type;
   String get searchType => _searchType;
   String get searchText => _searchText;
+  bool get currentState => _currentState;
+
+  void showButtonAnimation(){
+    Future.delayed(Duration(milliseconds: 1000), () {
+      _currentState = true;
+      update();
+    }).then((value) {
+      Future.delayed(Duration(seconds: 5), () {
+        _currentState = false;
+        update();
+      });
+    });
+  }
 
   Future<void> getStoreList(int offset, bool reload) async {
     if(reload) {

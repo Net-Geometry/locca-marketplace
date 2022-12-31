@@ -18,6 +18,7 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -45,7 +46,9 @@ class _StoreScreenState extends State<StoreScreen> {
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
-    Get.find<StoreController>().getStoreItemList(widget.store.id, 1, 'all', false);
+    Get.find<StoreController>().getStoreItemList(widget.store.id, 1, 'all', false).then((value) {
+      Get.find<StoreController>().showButtonAnimation();
+    });
   }
 
   @override
@@ -118,15 +121,41 @@ class _StoreScreenState extends State<StoreScreen> {
                     image: '${Get.find<SplashController>().configModel.baseUrls.storeCoverPhotoUrl}/${_store.coverPhoto}',
                   ),
                 ),
-                actions: [IconButton(
-                  onPressed: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(_store.id)),
-                  icon: Container(
-                    height: 50, width: 50,
-                    decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
-                    alignment: Alignment.center,
-                    child: Icon(Icons.search, size: 20, color: Theme.of(context).cardColor),
+                actions: [
+
+                  Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment ? InkWell(
+                    onTap: () => Get.bottomSheet(CameraButtonSheet(storeId: _store.id)),
+                    child: AnimatedContainer(
+                      duration: Duration(milliseconds: 1000),
+                      width: storeController.currentState == false ? 35 : 150,
+                      height: 30,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).primaryColor,
+                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE),
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: 5),
+                      margin: const EdgeInsets.symmetric(vertical: 8),
+                      child: Center(
+                        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                          storeController.currentState ? Flexible(
+                            child: Text('prescription_order'.tr, style: robotoMedium, maxLines: 1, overflow: TextOverflow.ellipsis),
+                          ) : SizedBox(),
+                          Icon(Icons.assignment_outlined, size: 20, color: Theme.of(context).cardColor)
+                        ]),
+                      ),
+                    ),
+                  ) : SizedBox(),
+
+                  IconButton(
+                    onPressed: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(_store.id)),
+                    icon: Container(
+                      height: 50, width: 50,
+                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
+                      alignment: Alignment.center,
+                      child: Icon(Icons.search, size: 20, color: Theme.of(context).cardColor),
+                    ),
                   ),
-                )],
+                ],
               ),
 
               SliverToBoxAdapter(child: Center(child: Container(
