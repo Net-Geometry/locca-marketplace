@@ -40,15 +40,21 @@ class OrderRepo {
     );
   }
 
-  Future<Response> placePrescriptionOrder(int storeId, double distance, String address, String longitude, String latitude, XFile orderAttachment) async {
+  Future<Response> placePrescriptionOrder(int storeId, double distance, String address, String longitude,
+      String latitude, String note, XFile orderAttachment) async {
+
     Map<String, String> _body = {
       'store_id': storeId.toString(),
       'distance': distance.toString(),
       'address': address,
       'longitude': longitude,
       'latitude': latitude,
+      'order_note': note,
     };
-    return await apiClient.postMultipartData(AppConstants.PLACE_PRESCRIPTION_ORDER_URI, _body, [MultipartBody('order_attachment', orderAttachment)]);
+    return await apiClient.postMultipartData(
+      AppConstants.PLACE_PRESCRIPTION_ORDER_URI, _body,
+      [MultipartBody('order_attachment', orderAttachment)],
+    );
   }
 
   Future<Response> getDeliveryManData(String orderID) async {

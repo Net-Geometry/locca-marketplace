@@ -32,9 +32,6 @@ class CameraButtonSheet extends StatelessWidget {
                 Get.back();
               }
               Get.find<OrderController>().pickPrescriptionImage(true).then((value) {
-                if(Get.isBottomSheetOpen){
-                  Get.back();
-                }
                 if(Get.find<OrderController>().prescriptionImage != null) {
                   Get.toNamed(
                     RouteHelper.getCheckoutRoute('prescription'),
@@ -56,17 +53,19 @@ class CameraButtonSheet extends StatelessWidget {
           ),
 
           InkWell(
-            onTap: () => Get.find<OrderController>().pickPrescriptionImage(false).then((value) {
+            onTap: () {
               if(Get.isBottomSheetOpen){
                 Get.back();
               }
-              if(Get.find<OrderController>().prescriptionImage != null) {
-                Get.toNamed(
-                  RouteHelper.getCheckoutRoute('prescription'),
-                  arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeId),
-                );
-              }
-            }),
+              Get.find<OrderController>().pickPrescriptionImage(false).then((value) {
+                if(Get.find<OrderController>().prescriptionImage != null) {
+                  Get.toNamed(
+                    RouteHelper.getCheckoutRoute('prescription'),
+                    arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeId),
+                  );
+                }
+              });
+            },
             child: Column(children: [
               Container(
                 padding: EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),

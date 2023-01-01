@@ -778,6 +778,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
         }
         else {
+
+          AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
+              : locationController.addressList[orderController.addressIndex];
+
           if(widget.storeId == null){
             List<Cart> carts = [];
             for (int index = 0; index < _cartList.length; index++) {
@@ -810,8 +814,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 cart.quantity, _addOnIdList, cart.addOns, _addOnQtyList,
               ));
             }
-            AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
-                : locationController.addressList[orderController.addressIndex];
+
             orderController.placeOrder(PlaceOrderBody(
               cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
               scheduleAt: !storeController.store.scheduleOrder ? null : (orderController.selectedDateSlot == 0
@@ -831,11 +834,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               chargePayer: null, dmTips: _tipController.text.trim(),
             ), storeController.store.zoneId, _callback);
           }else{
-            AddressModel _address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
-                : locationController.addressList[orderController.addressIndex];
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store.zoneId, orderController.distance,
-                _address.address, _address.longitude, _address.latitude, orderController.prescriptionImage, _callback,
+                _address.address, _address.longitude, _address.latitude, _noteController.text, orderController.prescriptionImage, _callback,
             );
           }
 

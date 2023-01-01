@@ -207,6 +207,7 @@ class OrderController extends GetxController implements GetxService {
     _isLoading = true;
     _showCancelled = false;
 
+    print('-----------order type: ${_trackModel.orderType}');
     if(_trackModel == null || _trackModel.orderType != 'parcel') {
       Response response = await orderRepo.getOrderDetails(orderID);
       _isLoading = false;
@@ -298,12 +299,12 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> placePrescriptionOrder(int storeId, int zoneID, double distance, String address, String longitude,
-      String latitude, XFile orderAttachment, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
+      String latitude, String note, XFile orderAttachment, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
 
     print('------------>>> storeId: $storeId / zoneID: $zoneID / distance: $distance / address: $address / longitude: $longitude / latitude: $latitude');
     _isLoading = true;
     update();
-    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude,orderAttachment);
+    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, orderAttachment);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body['message'];

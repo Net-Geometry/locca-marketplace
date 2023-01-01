@@ -284,18 +284,26 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text('additional_note'.tr, style: robotoRegular),
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                      Container(
-                        width: Dimensions.WEB_MAX_WIDTH,
-                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                          border: Border.all(width: 1, color: Theme.of(context).disabledColor),
-                        ),
+
+                      InkWell(
+                        onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.orderNote), fromOrderDetails: true)),
                         child: Text(
-                          _order.orderNote,
+                          _order.orderNote, overflow: TextOverflow.ellipsis,
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                         ),
                       ),
+                      // Container(
+                      //   width: Dimensions.WEB_MAX_WIDTH,
+                      //   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      //   decoration: BoxDecoration(
+                      //     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      //     border: Border.all(width: 1, color: Theme.of(context).disabledColor),
+                      //   ),
+                      //   child: Text(
+                      //     _order.orderNote,
+                      //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                      //   ),
+                      // ),
                       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                     ]),
                   ) : SizedBox(),
