@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -39,6 +42,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
 
@@ -93,6 +97,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       print('store id= ${widget.storeId}');
       if(widget.storeId != null){
         Get.find<StoreController>().initCheckoutData(widget.storeId);
+        Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
+        Get.find<CouponController>().removeCouponData(false);
       }
       _isWalletActive = Get.find<SplashController>().configModel.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(-1, notify: false);
@@ -226,12 +232,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 }
                 _subTotal = _price + _addOns;
                 _orderAmount = (_price - _discount) + _addOns - _couponDiscount;
+              }
 
-                if (orderController.orderType == 'take_away' || storeController.store.freeDelivery
-                    || (Get.find<SplashController>().configModel.freeDeliveryOver != null && _orderAmount
-                        >= Get.find<SplashController>().configModel.freeDeliveryOver) || couponController.freeDelivery) {
-                  _deliveryCharge = 0;
-                }
+              if (orderController.orderType == 'take_away' || storeController.store.freeDelivery
+                  || (Get.find<SplashController>().configModel.freeDeliveryOver != null && _orderAmount
+                      >= Get.find<SplashController>().configModel.freeDeliveryOver) || couponController.freeDelivery) {
+                _deliveryCharge = 0;
               }
 
               _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
@@ -251,7 +257,65 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Text('your_prescription'.tr, style: robotoMedium),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-                          Image.memory(orderController.rawPrescription, height: 200, width: double.infinity, fit: BoxFit.cover),
+                          SizedBox(
+                            height: 120,
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              physics: BouncingScrollPhysics(),
+                              itemCount: storeController.pickedPrescriptions.length+1,
+                              itemBuilder: (context, index) {
+                                XFile _file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
+                                if(index == storeController.pickedPrescriptions.length) {
+                                  return InkWell(
+                                    onTap: () => Get.bottomSheet(CameraButtonSheet()),
+                                    child: Container(
+                                      height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+                                    ),
+                                      child: Container(
+                                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                                        decoration: BoxDecoration(
+                                          border: Border.all(width: 2, color: Theme.of(context).primaryColor),
+                                          shape: BoxShape.circle,
+                                        ),
+                                        child: Icon(Icons.camera_alt, color: Theme.of(context).primaryColor),
+                                      ),
+                                    ),
+                                  );
+                                }
+                                return Container(
+                                  margin: EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                                  decoration: BoxDecoration(
+                                    border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                  ),
+                                  child: Stack(children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      child: GetPlatform.isWeb ? Image.network(
+                                        _file.path, width: 150, height: 120, fit: BoxFit.cover,
+                                      ) : Image.file(
+                                        File(_file.path), width: 150, height: 120, fit: BoxFit.cover,
+                                      ),
+                                    ),
+                                    Positioned(
+                                      right: 0, top: 0,
+                                      child: InkWell(
+                                        onTap: () => storeController.removePrescriptionImage(index),
+                                        child: Padding(
+                                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                                          child: Icon(Icons.delete_forever, color: Colors.red),
+                                        ),
+                                      ),
+                                    ),
+                                  ]),
+                                );
+                              },
+                            ),
+                          ),
+
+                          // Image.memory(orderController.rawPrescription, height: 200, width: double.infinity, fit: BoxFit.cover),
                         ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -410,7 +474,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : SizedBox(),
 
                         // Coupon
-                        GetBuilder<CouponController>(
+                        widget.storeId == null ? GetBuilder<CouponController>(
                           builder: (couponController) {
                             return Row(children: [
                               Expanded(
@@ -478,8 +542,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               ),
                             ]);
                           },
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        ) : SizedBox(),
+                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_LARGE : 0),
 
                         (orderController.orderType != 'take_away' && Get.find<SplashController>().configModel.dmTipsStatus == 1) ?
                         Container(
@@ -631,7 +695,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Text('vat_tax'.tr, style: robotoRegular),
                           Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
                         ]) : SizedBox(),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
 
                         (Get.find<SplashController>().configModel.dmTipsStatus == 1) ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -652,6 +716,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular,
                           ),
                         ]),
+
                         Padding(
                           padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
                           child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
@@ -776,6 +841,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
         }else if (orderController.orderType != 'take_away' && orderController.distance == -1 && deliveryCharge == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
+        }else if (widget.storeId != null && storeController.pickedPrescriptions.isEmpty) {
+          showCustomSnackBar('please_upload_your_prescription_images'.tr);
         }
         else {
 
@@ -836,7 +903,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store.zoneId, orderController.distance,
-                _address.address, _address.longitude, _address.latitude, _noteController.text, orderController.prescriptionImage, _callback,
+                _address.address, _address.longitude, _address.latitude, _noteController.text, storeController.pickedPrescriptions, _callback,
             );
           }
 

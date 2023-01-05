@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
+
 class CameraButtonSheet extends StatelessWidget {
-  final int storeId;
-  const CameraButtonSheet({Key key, @required this.storeId}) : super(key: key);
+  const CameraButtonSheet({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -31,14 +29,7 @@ class CameraButtonSheet extends StatelessWidget {
               if(Get.isBottomSheetOpen){
                 Get.back();
               }
-              Get.find<OrderController>().pickPrescriptionImage(true).then((value) {
-                if(Get.find<OrderController>().prescriptionImage != null) {
-                  Get.toNamed(
-                    RouteHelper.getCheckoutRoute('prescription'),
-                    arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeId),
-                  );
-                }
-              });
+              Get.find<StoreController>().pickPrescriptionImage(isRemove: false, isCamera: true);
             },
             child: Column(children: [
               Container(
@@ -57,14 +48,7 @@ class CameraButtonSheet extends StatelessWidget {
               if(Get.isBottomSheetOpen){
                 Get.back();
               }
-              Get.find<OrderController>().pickPrescriptionImage(false).then((value) {
-                if(Get.find<OrderController>().prescriptionImage != null) {
-                  Get.toNamed(
-                    RouteHelper.getCheckoutRoute('prescription'),
-                    arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeId),
-                  );
-                }
-              });
+              Get.find<StoreController>().pickPrescriptionImage(isRemove: false, isCamera: false);
             },
             child: Column(children: [
               Container(
