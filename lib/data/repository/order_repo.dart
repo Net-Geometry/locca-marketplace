@@ -41,7 +41,7 @@ class OrderRepo {
   }
 
   Future<Response> placePrescriptionOrder(int storeId, double distance, String address, String longitude,
-      String latitude, String note, List<XFile> orderAttachment) async {
+      String latitude, String note, List<MultipartBody> orderAttachment) async {
 
     Map<String, String> _body = {
       'store_id': storeId.toString(),
@@ -51,10 +51,7 @@ class OrderRepo {
       'latitude': latitude,
       'order_note': note,
     };
-    return await apiClient.postMultipartData(
-      AppConstants.PLACE_PRESCRIPTION_ORDER_URI, _body,
-      [MultipartBody('order_attachment', orderAttachment[0])],
-    );
+    return await apiClient.postMultipartData(AppConstants.PLACE_PRESCRIPTION_ORDER_URI, _body, orderAttachment);
   }
 
   Future<Response> getDeliveryManData(String orderID) async {

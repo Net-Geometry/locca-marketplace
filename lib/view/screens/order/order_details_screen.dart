@@ -260,54 +260,57 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
                 SizedBox(height: _parcel ? Dimensions.PADDING_SIZE_LARGE : 0),
 
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  (Get.find<SplashController>().getModuleConfig(_order.moduleType).orderAttachment && _order.orderAttachment != null
+                (Get.find<SplashController>().getModuleConfig(_order.moduleType).orderAttachment && _order.orderAttachment != null
                   && _order.orderAttachment.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('prescription'.tr, style: robotoRegular),
                     SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                    InkWell(
-                      onTap: () => openDialog(context, '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}'),
-                      child: Center(child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                        child: CustomImage(
-                          image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}',
-                          width: 100, height: 100,
-                        ),
-                      )),
+
+                    SizedBox(
+                      child: GridView.builder(
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            childAspectRatio: 1,
+                            crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
+                            mainAxisSpacing: 10,
+                            crossAxisSpacing: 5,
+                          ),
+                          shrinkWrap: true,
+                          physics: NeverScrollableScrollPhysics(),
+                          itemCount: _order.orderAttachment.length,
+                          itemBuilder: (BuildContext context, index) {
+                            return Padding(
+                              padding: const EdgeInsets.only(right: 8),
+                              child: InkWell(
+                                onTap: () => openDialog(context, '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment[index]}'),
+                                child: Center(child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                  child: CustomImage(
+                                    image: '${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment[index]}',
+                                    width: 100, height: 100,
+                                  ),
+                                )),
+                              ),
+                            );
+                          }),
                     ),
+
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                   ]) : SizedBox(),
                   SizedBox(width: (Get.find<SplashController>().getModuleConfig(_order.moduleType).orderAttachment
                       && _order.orderAttachment != null && _order.orderAttachment.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
 
-                  (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Expanded(
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text('additional_note'.tr, style: robotoRegular),
-                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  (_order.orderNote  != null && _order.orderNote.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('additional_note'.tr, style: robotoRegular),
+                    SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
-                      InkWell(
-                        onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.orderNote), fromOrderDetails: true)),
-                        child: Text(
-                          _order.orderNote, overflow: TextOverflow.ellipsis,
-                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                        ),
+                    InkWell(
+                      onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.orderNote), fromOrderDetails: true)),
+                      child: Text(
+                        _order.orderNote, overflow: TextOverflow.ellipsis, maxLines: 3,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                       ),
-                      // Container(
-                      //   width: Dimensions.WEB_MAX_WIDTH,
-                      //   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                      //   decoration: BoxDecoration(
-                      //     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      //     border: Border.all(width: 1, color: Theme.of(context).disabledColor),
-                      //   ),
-                      //   child: Text(
-                      //     _order.orderNote,
-                      //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                      //   ),
-                      // ),
-                      SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-                    ]),
-                  ) : SizedBox(),
-                ]),
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  ]) : SizedBox(),
 
                 CardWidget(showCard: _parcel, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(_parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(_order.moduleType).showRestaurantText

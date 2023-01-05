@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -67,7 +69,7 @@ class OrderModel {
   double storeDiscountAmount;
   String failed;
   int detailsCount;
-  String orderAttachment;
+  List<String> orderAttachment;
   String chargePayer;
   String moduleType;
   DeliveryMan deliveryMan;
@@ -158,7 +160,13 @@ class OrderModel {
     storeDiscountAmount = json['store_discount_amount'].toDouble();
     failed = json['failed'];
     detailsCount = json['details_count'];
-    orderAttachment = json['order_attachment'];
+    // orderAttachment = json['order_attachment'];
+    if (json['order_attachment'] != null) {
+      orderAttachment = [];
+      jsonDecode(json['order_attachment']).forEach((v) {
+        orderAttachment.add(v);
+      });
+    }
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];
     deliveryMan = json['delivery_man'] != null ? new DeliveryMan.fromJson(json['delivery_man']) : null;

@@ -312,7 +312,7 @@ class OrderController extends GetxController implements GetxService {
     }
     _isLoading = true;
     update();
-    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, orderAttachment);
+    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, _multiParts);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body['message'];

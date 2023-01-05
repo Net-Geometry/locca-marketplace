@@ -426,7 +426,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : SizedBox(),
 
                         // Time Slot
-                        storeController.store.scheduleOrder ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        widget.storeId == null && storeController.store.scheduleOrder ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('preference_time'.tr, style: robotoMedium),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                           SizedBox(
@@ -545,7 +545,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_LARGE : 0),
 
-                        (orderController.orderType != 'take_away' && Get.find<SplashController>().configModel.dmTipsStatus == 1) ?
+                        ( widget.storeId == null && orderController.orderType != 'take_away' && Get.find<SplashController>().configModel.dmTipsStatus == 1) ?
                         Container(
                           color: Theme.of(context).cardColor,
                           padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE, horizontal: Dimensions.PADDING_SIZE_SMALL),
