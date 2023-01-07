@@ -160,9 +160,15 @@ class CartController extends GetxController implements GetxService {
 
   void removeAllAndAddToCart(CartModel cartModel) {
     _cartList = [];
+    for(CartModel cartItem in cartRepo.getCartList()){
+      if(cartItem.item.moduleId != cartModel.item.moduleId){
+        _cartList.add(cartItem);
+      }
+    }
     _cartList.add(cartModel);
     Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
     cartRepo.addToCartList(_cartList);
+    getCartData();
     calculationCart();
     update();
   }

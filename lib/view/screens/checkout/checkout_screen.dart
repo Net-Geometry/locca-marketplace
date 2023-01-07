@@ -234,7 +234,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _orderAmount = (_price - _discount) + _addOns - _couponDiscount;
               }
 
-              if (orderController.orderType == 'take_away' || storeController.store.freeDelivery
+              if (orderController.orderType == 'take_away' || (storeController.store != null && storeController.store.freeDelivery)
                   || (Get.find<SplashController>().configModel.freeDeliveryOver != null && _orderAmount
                       >= Get.find<SplashController>().configModel.freeDeliveryOver) || couponController.freeDelivery) {
                 _deliveryCharge = 0;
@@ -674,11 +674,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
                         ]) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
+
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('discount'.tr, style: robotoRegular),
                           Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
                         ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
                         (couponController.discount > 0 || couponController.freeDelivery) ? Column(children: [
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('coupon_discount'.tr, style: robotoRegular),
@@ -697,7 +699,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
 
-                        (Get.find<SplashController>().configModel.dmTipsStatus == 1) ? Row(
+                        (widget.storeId == null && Get.find<SplashController>().configModel.dmTipsStatus == 1) ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text('delivery_man_tips'.tr, style: robotoRegular),

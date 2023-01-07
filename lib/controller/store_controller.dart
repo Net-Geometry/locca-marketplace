@@ -87,7 +87,7 @@ class StoreController extends GetxController implements GetxService {
   }
 
   void showButtonAnimation(){
-    Future.delayed(Duration(milliseconds: 800), () {
+    Future.delayed(Duration(milliseconds: 600), () {
       _currentState = true;
       update();
     });

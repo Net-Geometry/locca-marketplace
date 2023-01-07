@@ -276,7 +276,8 @@ class _StoreScreenState extends State<StoreScreen> {
       floatingActionButton: GetBuilder<StoreController>(
         builder: (storeController) {
           return Visibility(
-            visible: storeController.showFavButton && Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment,
+            visible: storeController.showFavButton && Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment
+                && (storeController.store != null && storeController.store.prescriptionOrder),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
 
               AnimatedContainer(

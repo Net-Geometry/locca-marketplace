@@ -68,6 +68,7 @@ class Store {
   Discount discount;
   List<Schedules> schedules;
   int vendorId;
+  bool prescriptionOrder;
 
   Store(
       {this.id,
@@ -105,6 +106,7 @@ class Store {
         this.discount,
         this.schedules,
         this.vendorId,
+        this.prescriptionOrder,
       });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -148,6 +150,7 @@ class Store {
       });
     }
     vendorId = json['vendor_id'];
+    prescriptionOrder = json['prescription_order'] != null ? json['prescription_order'] : false;
   }
 
   Map<String, dynamic> toJson() {
@@ -191,6 +194,7 @@ class Store {
       data['schedules'] = this.schedules.map((v) => v.toJson()).toList();
     }
     data['vendor_id'] = this.vendorId;
+    data['prescription_order'] = this.prescriptionOrder;
     return data;
   }
 }

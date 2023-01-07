@@ -160,7 +160,6 @@ class OrderModel {
     storeDiscountAmount = json['store_discount_amount'].toDouble();
     failed = json['failed'];
     detailsCount = json['details_count'];
-    // orderAttachment = json['order_attachment'];
     if (json['order_attachment'] != null) {
       orderAttachment = [];
       jsonDecode(json['order_attachment']).forEach((v) {

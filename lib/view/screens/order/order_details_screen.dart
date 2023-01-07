@@ -105,18 +105,25 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double _dmTips = 0;
           OrderModel _order = orderController.trackModel;
           bool _parcel = false;
+          bool _prescriptionOrder = false;
           if(orderController.orderDetails != null) {
             _parcel = _order.orderType == 'parcel';
+            _prescriptionOrder = _order.orderType == 'delivery';
             _deliveryCharge = _order.deliveryCharge;
             _couponDiscount = _order.couponDiscountAmount;
             _discount = _order.storeDiscountAmount;
             _tax = _order.totalTaxAmount;
             _dmTips = _order.dmTips;
-            for(OrderDetailsModel orderDetails in orderController.orderDetails) {
-              for(AddOn addOn in orderDetails.addOns) {
-                _addOns = _addOns + (addOn.price * addOn.quantity);
+            if(_prescriptionOrder){
+              double orderAmount = _order.orderAmount ?? 0;
+              _itemsPrice = orderAmount - (_tax + _deliveryCharge);
+            } else{
+              for(OrderDetailsModel orderDetails in orderController.orderDetails) {
+                for(AddOn addOn in orderDetails.addOns) {
+                  _addOns = _addOns + (addOn.price * addOn.quantity);
+                }
+                _itemsPrice = _itemsPrice + (orderDetails.price * orderDetails.quantity);
               }
-              _itemsPrice = _itemsPrice + (orderDetails.price * orderDetails.quantity);
             }
           }
           double _subTotal = _itemsPrice + _addOns;
@@ -370,19 +377,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                       ),
                     ) : SizedBox(),
-
-                    // !_parcel ? TextButton.icon(
-                    //   onPressed: () async {
-                    //     _timer?.cancel();
-                    //     await Get.toNamed(RouteHelper.getChatRoute(orderModel: widget.orderModel, isStore: true));
-                    //     _startApiCall();
-                    //   },
-                    //   icon: Icon(Icons.message, color: Theme.of(context).primaryColor, size: 20),
-                    //   label: Text(
-                    //     'message'.tr,
-                    //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                    //   ),
-                    // ) : SizedBox(),
 
                     (Get.find<SplashController>().configModel.refundActiveStatus && _order.orderStatus == 'delivered' && !_parcel
                     && (_parcel || orderController.orderDetails[0].itemCampaignId == null)) ? InkWell(

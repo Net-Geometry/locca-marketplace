@@ -248,7 +248,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   if(!Get.find<SplashController>().configModel.moduleConfig.module.stock || _stock > 0) {
                     if(itemController.item.availableDateStarts != null) {
                       Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                        fromCart: false, cartList: [_cartModel],
+                        storeId: null, fromCart: false, cartList: [_cartModel],
                       ));
                     }else {
                       if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId, Get.find<SplashController>().module.id)) {

@@ -474,7 +474,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         );
                         if(widget.isCampaign) {
                           Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                            fromCart: false, cartList: [_cartModel],
+                            storeId: null, fromCart: false, cartList: [_cartModel],
                           ));
                         }else {
                           if (Get.find<CartController>().existAnotherStoreItem(_cartModel.item.storeId, Get.find<SplashController>().module.id)) {
