@@ -14,7 +14,7 @@ class OrderRepo {
   OrderRepo({@required this.apiClient, @required this.sharedPreferences});
 
   Future<Response> getRunningOrderList(int offset, bool fromDashBoard) async {
-    return await apiClient.getData('${AppConstants.RUNNING_ORDER_LIST_URI}?offset=$offset&limit=${fromDashBoard ? 20 : 10}');
+    return await apiClient.getData('${AppConstants.RUNNING_ORDER_LIST_URI}?offset=$offset&limit=${fromDashBoard ? 50 : 10}');
   }
 
   Future<Response> getHistoryOrderList(int offset) async {

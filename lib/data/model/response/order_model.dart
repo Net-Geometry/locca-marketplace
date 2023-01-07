@@ -161,10 +161,15 @@ class OrderModel {
     failed = json['failed'];
     detailsCount = json['details_count'];
     if (json['order_attachment'] != null) {
-      orderAttachment = [];
-      jsonDecode(json['order_attachment']).forEach((v) {
-        orderAttachment.add(v);
-      });
+      if(json['order_attachment'].toString().startsWith('["')){
+        orderAttachment = [];
+        jsonDecode(json['order_attachment']).forEach((v) {
+          orderAttachment.add(v);
+        });
+      }else{
+        orderAttachment = [];
+        orderAttachment.add(json['order_attachment']);
+      }
     }
     chargePayer = json['charge_payer'];
     moduleType = json['module_type'];

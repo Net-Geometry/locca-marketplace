@@ -49,9 +49,9 @@ class OrderView extends StatelessWidget {
                   scrollController: scrollController,
                   onPaginate: (int offset) {
                     if(isRunning) {
-                      Get.find<OrderController>().getRunningOrders(offset);
+                      Get.find<OrderController>().getRunningOrders(offset, isUpdate: true);
                     }else {
-                      Get.find<OrderController>().getHistoryOrders(offset);
+                      Get.find<OrderController>().getHistoryOrders(offset, isUpdate: true);
                     }
                   },
                   totalSize: paginatedOrderModel != null ? paginatedOrderModel.totalSize : null,

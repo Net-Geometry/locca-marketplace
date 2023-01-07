@@ -285,6 +285,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           physics: NeverScrollableScrollPhysics(),
                           itemCount: _order.orderAttachment.length,
                           itemBuilder: (BuildContext context, index) {
+                            print('---> ${Get.find<SplashController>().configModel.baseUrls.orderAttachmentUrl}/${_order.orderAttachment}');
                             return Padding(
                               padding: const EdgeInsets.only(right: 8),
                               child: InkWell(
