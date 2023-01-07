@@ -47,6 +47,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
+    Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
     if(widget.orderModel == null) {
       await Get.find<SplashController>().getConfigData();
     }

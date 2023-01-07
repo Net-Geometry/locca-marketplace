@@ -302,10 +302,6 @@ class OrderController extends GetxController implements GetxService {
   Future<void> placePrescriptionOrder(int storeId, int zoneID, double distance, String address, String longitude,
       String latitude, String note, List<XFile> orderAttachment, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
 
-    print('------------>>> storeId: $storeId / zoneID: $zoneID / distance: $distance / address: $address / longitude: $longitude / latitude: $latitude');
-
-    ///TODO:Need to implement multi image function ...
-
     List<MultipartBody> _multiParts = [];
     for(XFile file in orderAttachment) {
       _multiParts.add(MultipartBody('order_attachment[]', file));
