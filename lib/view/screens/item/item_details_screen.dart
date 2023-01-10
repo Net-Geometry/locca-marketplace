@@ -119,7 +119,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   ItemImageView(item: itemController.item),
                   SizedBox(height: 20),
 
-                  ItemTitleView(item: itemController.item, inStorePage: widget.inStorePage),
+                  ItemTitleView(item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item.availableDateStarts != null),
                   Divider(height: 20, thickness: 2),
 
                   // Variation

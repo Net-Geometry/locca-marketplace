@@ -652,5 +652,6 @@
   "from_camera": "From Camera",
   "from_gallery": "From Gallery",
   "your_prescription": "Your Prescription",
-  "please_upload_your_prescription_images": "Please upload your prescription image"
+  "please_upload_your_prescription_images": "Please upload your prescription image",
+  "convert": "Convert"
 }
