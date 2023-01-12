@@ -1,5 +1,6 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -151,6 +152,7 @@ class SplashController extends GetxController implements GetxService {
       Get.find<LocationController>().getAddressList();
     }
     Get.find<StoreController>().getFeaturedStoreList();
+    Get.find<CampaignController>().itemCampaignNull();
   }
 
   Future<void> getHtmlText(HtmlType htmlType) async {
