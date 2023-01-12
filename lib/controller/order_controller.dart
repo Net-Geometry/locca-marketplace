@@ -1,4 +1,3 @@
-import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
@@ -160,14 +159,14 @@ class OrderController extends GetxController implements GetxService {
   }
 
 
-  Future<void> getRunningOrders(int offset, {bool isUpdate = false, bool fromDashBoard = false}) async {
+  Future<void> getRunningOrders(int offset, {bool isUpdate = false}) async {
     if(offset == 1) {
       _runningOrderModel = null;
       if(isUpdate) {
         update();
       }
     }
-    Response response = await orderRepo.getRunningOrderList(offset, fromDashBoard);
+    Response response = await orderRepo.getRunningOrderList(offset);
     if (response.statusCode == 200) {
       if (offset == 1) {
         _runningOrderModel = PaginatedOrderModel.fromJson(response.body);
@@ -209,8 +208,7 @@ class OrderController extends GetxController implements GetxService {
     _isLoading = true;
     _showCancelled = false;
 
-    print('-----------order type: ${_trackModel.orderType}');
-    if(_trackModel == null || (_trackModel.orderType != 'parcel')) {
+    if(_trackModel == null || (_trackModel.orderType != 'parcel' && !_trackModel.prescriptionOrder)) {
       Response response = await orderRepo.getOrderDetails(orderID);
       _isLoading = false;
       if (response.statusCode == 200) {

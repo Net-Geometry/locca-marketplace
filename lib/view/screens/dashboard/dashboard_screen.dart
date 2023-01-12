@@ -46,7 +46,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
     _isLogin = Get.find<AuthController>().isLoggedIn();
 
     if(_isLogin){
-      Get.find<OrderController>().getRunningOrders(1, fromDashBoard: true);
+      Get.find<OrderController>().getRunningOrders(1);
     }
 
     _pageIndex = widget.pageIndex;

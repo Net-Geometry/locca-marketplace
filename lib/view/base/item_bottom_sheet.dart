@@ -60,6 +60,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
             : BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
       ),
       child: GetBuilder<ItemController>(builder: (itemController) {
+        print(Get.find<SplashController>().configModel.moduleConfig.module.toJson());
         double _startingPrice;
         double _endingPrice;
         if (widget.item.choiceOptions.length != 0) {
@@ -79,7 +80,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         Variation _variation;
         double _discount = (widget.isCampaign || widget.item.storeDiscount == 0) ? widget.item.discount : widget.item.storeDiscount;
         String _discountType = (widget.isCampaign || widget.item.storeDiscount == 0) ? widget.item.discountType : 'percent';
-        int _stock = widget.item.stock;
+        int _stock = widget.item.stock ?? 0;
 
         if(_newVariation) {
           for(int index = 0; index< widget.item.foodVariations.length; index++) {
@@ -192,7 +193,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                           ),
                         ),
                       ),
-                      RatingBar(rating: widget.item.avgRating, size: 15, ratingCount: widget.item.ratingCount),
+                      !widget.isCampaign ? RatingBar(rating: widget.item.avgRating, size: 15, ratingCount: widget.item.ratingCount) : SizedBox(),
                       Text(
                         '${PriceConverter.convertPrice(_startingPrice, discount: _discount, discountType: _discountType)}'
                             '${_endingPrice != null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: _discount,

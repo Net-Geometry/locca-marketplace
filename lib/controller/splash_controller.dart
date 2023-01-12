@@ -47,7 +47,7 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> getConfigData() async {
+  Future<bool> getConfigData({bool loadModuleData = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
     Response response = await splashRepo.getConfigData();
@@ -57,8 +57,8 @@ class SplashController extends GetxController implements GetxService {
       _configModel = ConfigModel.fromJson(response.body);
       if(_configModel.module != null) {
         setModule(_configModel.module);
-      }else if(GetPlatform.isWeb) {
-        setModule(splashRepo.getModule());
+      }else if(GetPlatform.isWeb || (loadModuleData && _module != null)) {
+        setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
       _isSuccess = true;
     }else {
