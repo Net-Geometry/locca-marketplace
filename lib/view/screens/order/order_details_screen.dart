@@ -117,7 +117,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             _dmTips = _order.dmTips;
             if(_prescriptionOrder){
               double orderAmount = _order.orderAmount ?? 0;
-              _itemsPrice = orderAmount - (_tax + _deliveryCharge);
+              _itemsPrice = (orderAmount + _discount) - (_tax + _deliveryCharge );
             } else{
               for(OrderDetailsModel orderDetails in orderController.orderDetails) {
                 for(AddOn addOn in orderDetails.addOns) {

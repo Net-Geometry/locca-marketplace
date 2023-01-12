@@ -1,3 +1,4 @@
+import 'dart:ffi';
 import 'dart:typed_data';
 
 import 'package:image_picker/image_picker.dart';
@@ -209,7 +210,7 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
 
     print('-----------order type: ${_trackModel.orderType}');
-    if(_trackModel == null || _trackModel.orderType != 'parcel' || _trackModel.orderType != 'delivery') {
+    if(_trackModel == null || (_trackModel.orderType != 'parcel')) {
       Response response = await orderRepo.getOrderDetails(orderID);
       _isLoading = false;
       if (response.statusCode == 200) {

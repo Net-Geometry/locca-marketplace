@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
@@ -38,8 +40,10 @@ class OrderItemWidget extends StatelessWidget {
     }else if(orderDetails.foodVariation.length > 0) {
       for(FoodVariation variation in orderDetails.foodVariation) {
         _variationText += '${_variationText.isNotEmpty ? ', ' : ''}${variation.name} (';
-        for(VariationValue value in variation.variationValues) {
-          _variationText += '${_variationText.endsWith('(') ? '' : ', '}${value.level}';
+        if(variation.variationValues != null){
+          for(VariationValue value in variation.variationValues) {
+            _variationText += '${_variationText.endsWith('(') ? '' : ', '}${value.level}';
+          }
         }
         _variationText += ')';
       }
