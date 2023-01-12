@@ -58,19 +58,7 @@ class CampaignController extends GetxController implements GetxService {
           }else if(moduleType != 'food' && campaign.foodVariations.isEmpty){
             _itemCampaignList.add(campaign);
           }
-
         });
-        // response.body.forEach((campaign) {
-        //   print('----====> module type : ${campaign['module_type']}');
-        //   print('----====> food variation : ${campaign['food_variations']}');
-        //   if(Get.find<SplashController>().getModuleConfig(campaign['module_type']).newVariation
-        //       /*|| (campaign['variations'] == null || campaign['variations'].isEmpty
-        //           */|| (campaign['food_variations'] != null && campaign['food_variations'].isNotEmpty && campaign['food_variations'] != "")) {
-        //     _itemCampaignList.add(Item.fromJson(campaign));
-        //   } /*else{
-        //     _itemCampaignList.add(Item.fromJson(campaign));
-        //   }*/
-        // });
       } else {
         ApiChecker.checkApi(response);
       }
