@@ -130,6 +130,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double _subTotal = _itemsPrice + _addOns;
           double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount + _dmTips;
 
+          print('===========>>> ${orderController.orderDetails}');
+
           return orderController.orderDetails != null ? Column(children: [
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
@@ -381,7 +383,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : SizedBox(),
 
                     (Get.find<SplashController>().configModel.refundActiveStatus && _order.orderStatus == 'delivered' && !_parcel
-                    && (_parcel || orderController.orderDetails[0].itemCampaignId == null)) ? InkWell(
+                    && (_parcel || (orderController.orderDetails.isNotEmpty && orderController.orderDetails[0].itemCampaignId == null))) ? InkWell(
                       onTap: () => Get.toNamed(RouteHelper.getRefundRequestRoute(_order.id.toString())),
                       child: Container(
                         decoration: BoxDecoration(
@@ -573,7 +575,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         ),
       ),
 
-      (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : orderController.orderDetails[0].itemCampaignId == null)) ? Center(
+      (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : (orderController.orderDetails.isNotEmpty && orderController.orderDetails[0].itemCampaignId == null))) ? Center(
         child: Container(
           width: Dimensions.WEB_MAX_WIDTH,
           padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),

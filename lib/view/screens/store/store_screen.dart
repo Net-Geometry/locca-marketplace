@@ -282,7 +282,7 @@ class _StoreScreenState extends State<StoreScreen> {
 
               AnimatedContainer(
                 duration: Duration(milliseconds: 800),
-                width: storeController.currentState == false ? 0 : 150,
+                width: storeController.currentState == false ? 0 : ResponsiveHelper.isDesktop(context) ? 180 : 150,
                 height: 30,
                 curve: Curves.linear,
                 decoration: BoxDecoration(
