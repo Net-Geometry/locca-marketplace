@@ -109,7 +109,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           bool _prescriptionOrder = false;
           if(orderController.orderDetails != null) {
             _parcel = _order.orderType == 'parcel';
-            _prescriptionOrder = _order.orderType == 'delivery';
+            _prescriptionOrder = _order.prescriptionOrder;
             _deliveryCharge = _order.deliveryCharge;
             _couponDiscount = _order.couponDiscountAmount;
             _discount = _order.storeDiscountAmount;
@@ -129,8 +129,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           }
           double _subTotal = _itemsPrice + _addOns;
           double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount + _dmTips;
-
-          print('===========>>> ${orderController.orderDetails}');
 
           return orderController.orderDetails != null ? Column(children: [
 
