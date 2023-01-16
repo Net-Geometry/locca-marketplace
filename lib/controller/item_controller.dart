@@ -160,20 +160,22 @@ class ItemController extends GetxController implements GetxService {
   }
 
   int setExistInCart(Item item, {bool notify = false}) {
-    List<String> _variationList = [];
-    for (int index = 0; index < item.choiceOptions.length; index++) {
-      _variationList.add(item.choiceOptions[index].options[_variationIndex[index]].replaceAll(' ', ''));
-    }
     String variationType = '';
-    bool isFirst = true;
-    _variationList.forEach((variation) {
-      if (isFirst) {
-        variationType = '$variationType$variation';
-        isFirst = false;
-      } else {
-        variationType = '$variationType-$variation';
+    if(!Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module.moduleType).newVariation){
+      List<String> _variationList = [];
+      for (int index = 0; index < item.choiceOptions.length; index++) {
+        _variationList.add(item.choiceOptions[index].options[_variationIndex[index]].replaceAll(' ', ''));
       }
-    });
+      bool isFirst = true;
+      _variationList.forEach((variation) {
+        if (isFirst) {
+          variationType = '$variationType$variation';
+          isFirst = false;
+        } else {
+          variationType = '$variationType-$variation';
+        }
+      });
+    }
     if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module.moduleType).newVariation) {
       _cartIndex = -1;
     }else {
