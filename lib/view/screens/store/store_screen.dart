@@ -277,7 +277,7 @@ class _StoreScreenState extends State<StoreScreen> {
         builder: (storeController) {
           return Visibility(
             visible: storeController.showFavButton && Get.find<SplashController>().configModel.moduleConfig.module.orderAttachment
-                && (storeController.store != null && storeController.store.prescriptionOrder),
+                && (storeController.store != null && storeController.store.prescriptionOrder) && Get.find<SplashController>().configModel.prescriptionStatus,
             child: Row(mainAxisSize: MainAxisSize.min, children: [
 
               AnimatedContainer(

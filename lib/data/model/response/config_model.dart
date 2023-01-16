@@ -56,6 +56,7 @@ class ConfigModel {
   int refundPolicyStatus;
   int cancellationPolicyStatus;
   int shippingPolicyStatus;
+  bool prescriptionStatus;
 
   ConfigModel(
       {this.businessName,
@@ -113,6 +114,7 @@ class ConfigModel {
         this.refundPolicyStatus,
         this.cancellationPolicyStatus,
         this.shippingPolicyStatus,
+        this.prescriptionStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -196,6 +198,7 @@ class ConfigModel {
     refundPolicyStatus = json['refund_policy'];
     cancellationPolicyStatus = json['cancelation_policy'];
     shippingPolicyStatus = json['shipping_policy'];
+    prescriptionStatus = json['prescription_order_status'];
   }
 
   Map<String, dynamic> toJson() {
