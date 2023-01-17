@@ -163,9 +163,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   break;
                 }
               }
-              // if(_moduleData != null) {
-              //   break;
-              // }
             }
             _todayClosed = storeController.isStoreClosed(true, storeController.store.active, storeController.store.schedules);
             _tomorrowClosed = storeController.isStoreClosed(false, storeController.store.active, storeController.store.schedules);
@@ -243,7 +240,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
               double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + _tax + orderController.tips;
 
-              return (orderController.distance != null && locationController.addressList != null) ? Column(
+              return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
 
                   Expanded(child: Scrollbar(child: SingleChildScrollView(
