@@ -114,6 +114,7 @@ class AppConstants {
   static const String TOPIC = 'all_zone_customer';
   static const String ZONE_ID = 'zoneId';
   static const String MODULE_ID = 'moduleId';
+  static const String CACHE_MODULE_ID = 'cacheModuleId';
   static const String LOCALIZATION_KEY = 'X-localization';
   static const String LATITUDE = 'latitude';
   static const String LONGITUDE = 'longitude';

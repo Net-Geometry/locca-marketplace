@@ -18,7 +18,7 @@ class CartWidget extends StatelessWidget {
         color: color,
       ),
       GetBuilder<CartController>(builder: (cartController) {
-        return cartController.cartList.length > 0 && Get.find<SplashController>().module != null ? Positioned(
+        return cartController.cartList.length > 0 /*&& Get.find<SplashController>().module != null*/ ? Positioned(
           top: -5, right: -5,
           child: Container(
             height: size < 20 ? 10 : size/2, width: size < 20 ? 10 : size/2, alignment: Alignment.center,

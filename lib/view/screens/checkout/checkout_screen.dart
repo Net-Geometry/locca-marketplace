@@ -760,6 +760,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       if(widget.fromCart) {
         Get.find<CartController>().clearCartList();
       }
+      Get.find<SplashController>().removeCacheModule();
       if(!Get.find<OrderController>().showBottomSheet){
         Get.find<OrderController>().showRunningOrders();
       }

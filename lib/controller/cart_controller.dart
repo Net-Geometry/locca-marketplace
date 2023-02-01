@@ -65,6 +65,8 @@ class CartController extends GetxController implements GetxService {
 
     _allCartList.addAll(cartRepo.getCartList());
 
+    print('---module : ${Get.find<SplashController>().module}');
+    print('---cache module : ${Get.find<SplashController>().cacheModule}');
     if(Get.find<SplashController>().module != null){
       _cartList = [];
       for(CartModel cartItem in cartRepo.getCartList()){
@@ -73,8 +75,17 @@ class CartController extends GetxController implements GetxService {
         }
       }
     }else{
-      _cartList = [];
-      _cartList.addAll(cartRepo.getCartList());
+      if(Get.find<SplashController>().cacheModule != null){
+        _cartList = [];
+        for(CartModel cartItem in cartRepo.getCartList()){
+          if(cartItem.item.moduleId == Get.find<SplashController>().cacheModule.id){
+            _cartList.add(cartItem);
+          }
+        }
+      }else{
+        _cartList = [];
+        _cartList.addAll(cartRepo.getCartList());
+      }
     }
 
     calculationCart();

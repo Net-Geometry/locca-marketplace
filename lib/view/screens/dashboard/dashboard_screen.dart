@@ -115,11 +115,11 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   elevation: 5,
                   backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                   onPressed: () {
-                    if(Get.find<SplashController>().module != null) {
+                    // if(Get.find<SplashController>().module != null) {
                       _setPage(2);
-                    }else{
-                      showCustomSnackBar('please_select_any_module'.tr);
-                    }
+                    // }else{
+                    //   showCustomSnackBar('please_select_any_module'.tr);
+                    // }
                   },
                   child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
                 ),
