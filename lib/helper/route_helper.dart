@@ -171,7 +171,7 @@ class RouteHelper {
   static String getOrderSuccessRoute(String orderID) {
     return '$orderSuccess?id=$orderID';
   }
-  static String getPaymentRoute(String id, int user, String type) => '$payment?id=$id&user=$user&type=$type';
+  static String getPaymentRoute(String id, int user, String type, double amount, double maximumCodOrderAmount, bool codDelivery) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod=$maximumCodOrderAmount&cod-delivery=$codDelivery';
   static String getCheckoutRoute(String page,{int storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int id) => '$orderTracking?id=$id';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -308,8 +308,10 @@ class RouteHelper {
     GetPage(name: address, page: () => getRoute(AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id']))),
     GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
-        id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user'],
-    ))))),
+        id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']),
+        orderAmount: double.parse(Get.parameters['amount'])), maximumCodOrderAmount: double.parse(Get.parameters['cod'])
+        , isCashOnDelivery: Get.parameters['cod-delivery'] == 'true' ? true : false),
+    )),
     GetPage(name: checkout, page: () {
       CheckoutScreen _checkoutScreen = Get.arguments;
       bool _fromCart = Get.parameters['page'] == 'cart';

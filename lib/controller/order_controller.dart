@@ -279,7 +279,7 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<void> placeOrder(PlaceOrderBody placeOrderBody, int zoneID, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
+  Future<void> placeOrder(PlaceOrderBody placeOrderBody, int zoneID, Function(bool isSuccess, String message, String orderID, int zoneID, double amount, double maximumCodOrderAmount) callback, double amount, double maximumCodOrderAmount) async {
     _isLoading = true;
     update();
     print(placeOrderBody.toJson());
@@ -288,18 +288,19 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String message = response.body['message'];
       String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID, zoneID);
+      callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount);
+      print('---------->> true, $message, $orderID, $zoneID, $amount, maximumCodOrderAmount: $maximumCodOrderAmount');
       _orderAttachment = null;
       _rawAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
     } else {
-      callback(false, response.statusText, '-1', zoneID);
+      callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount);
     }
     update();
   }
 
-  Future<void> placePrescriptionOrder(int storeId, int zoneID, double distance, String address, String longitude,
-      String latitude, String note, List<XFile> orderAttachment, Function(bool isSuccess, String message, String orderID, int zoneID) callback) async {
+  Future<void> placePrescriptionOrder(int storeId, int zoneID, double distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
+      Function(bool isSuccess, String message, String orderID, int zoneID, double orderAmount, double maxCodAmount) callback,  double orderAmount, double maxCodAmount) async {
 
     List<MultipartBody> _multiParts = [];
     for(XFile file in orderAttachment) {
@@ -312,12 +313,12 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String message = response.body['message'];
       String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID, zoneID);
+      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount);
       _orderAttachment = null;
       _rawAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
     } else {
-      callback(false, response.statusText, '-1', zoneID);
+      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount);
     }
     update();
   }

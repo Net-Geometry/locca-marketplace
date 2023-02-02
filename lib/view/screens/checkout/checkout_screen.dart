@@ -153,6 +153,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
 
               if(zData.id ==  storeController.store.zoneId){
+                print('--------------------------zone id : ${zData.id}');
                 _isCashOnDeliveryActive = zData.cashOnDelivery;
                 _isDigitalPaymentActive = zData.digitalPayment;
                 Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
@@ -172,6 +173,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             return GetBuilder<OrderController>(builder: (orderController) {
               double _deliveryCharge = -1;
               double _charge = -1;
+              double _maxCodOrderAmount;
               if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store.selfDeliverySystem == 1) {
                 _deliveryCharge = orderController.distance * storeController.store.perKmShippingCharge;
                 _charge = orderController.distance * storeController.store.perKmShippingCharge;
@@ -186,6 +188,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _deliveryCharge = _moduleData.minimumShippingCharge;
                   _charge = _moduleData.minimumShippingCharge;
                 }
+              }
+              if(_moduleData != null) {
+                _maxCodOrderAmount = _moduleData.maximumCodOrderAmount;
+                print('--------------------------_maxCodOrderAmount : $_maxCodOrderAmount');
               }
 
               double _price = 0;
@@ -734,7 +740,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ResponsiveHelper.isDesktop(context) ? Padding(
                           padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
                           child: _orderPlaceButton(
-                            orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total,
+                            orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total, _maxCodOrderAmount,
                           ),
                         ) : SizedBox(),
 
@@ -743,7 +749,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   ))),
 
                   ResponsiveHelper.isDesktop(context) ? SizedBox() : _orderPlaceButton(
-                    orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total,
+                    orderController, storeController, locationController, _todayClosed, _tomorrowClosed, _orderAmount, _deliveryCharge, _tax, _discount, _total, _maxCodOrderAmount
                   ),
 
                 ],
@@ -755,7 +761,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  void _callback(bool isSuccess, String message, String orderID, int zoneID) async {
+  void _callback(bool isSuccess, String message, String orderID, int zoneID, double amount, double maximumCodOrderAmount) async {
     if(isSuccess) {
       if(widget.fromCart) {
         Get.find<CartController>().clearCartList();
@@ -776,7 +782,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType,
+            orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType, amount, maximumCodOrderAmount, _isCashOnDeliveryActive
           ));
         }
       }else {
@@ -791,7 +797,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Widget _orderPlaceButton(OrderController orderController, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
-      double orderAmount, double deliveryCharge, double tax, double discount, double total) {
+      double orderAmount, double deliveryCharge, double tax, double discount, double total, double maxCodOrderAmount) {
     return Container(
       width: Dimensions.WEB_MAX_WIDTH,
       alignment: Alignment.center,
@@ -830,6 +836,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
           showCustomSnackBar(Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
               ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
+        }else if(orderController.paymentMethodIndex == 0 && _isCashOnDeliveryActive && maxCodOrderAmount != null && maxCodOrderAmount != 0 && (total > maxCodOrderAmount) && widget.storeId == null){
+          showCustomSnackBar('you_cant_order_more_then'.tr + ' ${PriceConverter.convertPrice(maxCodOrderAmount)} ' + 'in_cash_on_delivery'.tr);
         }else if (orderController.timeSlots == null || orderController.timeSlots.length == 0) {
           if(storeController.store.scheduleOrder) {
             showCustomSnackBar('select_a_time'.tr);
@@ -899,11 +907,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
               chargePayer: null, dmTips: _tipController.text.trim(),
-            ), storeController.store.zoneId, _callback);
+            ), storeController.store.zoneId, _callback, total, maxCodOrderAmount);
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store.zoneId, orderController.distance,
-                _address.address, _address.longitude, _address.latitude, _noteController.text, storeController.pickedPrescriptions, _callback,
+                _address.address, _address.longitude, _address.latitude, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
             );
           }
 

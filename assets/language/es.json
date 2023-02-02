@@ -646,5 +646,7 @@
   "from_gallery": "De la galería",
   "your_prescription": "Tu receta",
   "please_upload_your_prescription_images": "Sube tu imagen de receta",
-  "convert": "Convertir"
+  "convert": "Convertir",
+  "you_cant_order_more_then": "No puedes pedir más entonces",
+  "in_cash_on_delivery": "en efectivo contra entrega"
 }

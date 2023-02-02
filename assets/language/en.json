@@ -653,5 +653,7 @@
   "from_gallery": "From Gallery",
   "your_prescription": "Your Prescription",
   "please_upload_your_prescription_images": "Please upload your prescription image",
-  "convert": "Convert"
+  "convert": "Convert",
+  "you_cant_order_more_then": "You can't order more then",
+  "in_cash_on_delivery": "in cash on delivery"
 }
