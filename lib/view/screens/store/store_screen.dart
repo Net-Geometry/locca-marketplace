@@ -286,7 +286,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 height: 30,
                 curve: Curves.linear,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).textTheme.bodyText1.color,
+                  color: Theme.of(context).textTheme.bodyLarge.color,
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                 ),
                 child: storeController.currentState ? Center(

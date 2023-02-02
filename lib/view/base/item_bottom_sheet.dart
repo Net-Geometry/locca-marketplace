@@ -313,7 +313,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             alignment: Alignment.center,
                             margin: EdgeInsets.only(bottom: itemController.addOnActiveList[index] ? 2 : 20),
                             decoration: BoxDecoration(
-                              color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).backgroundColor,
+                              color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.background,
                               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                               border: itemController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
                               boxShadow: itemController.addOnActiveList[index]
