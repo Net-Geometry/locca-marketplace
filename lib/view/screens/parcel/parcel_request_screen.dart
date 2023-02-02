@@ -290,7 +290,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id, 'parcel', orderAmount, maxCodAmount, Get.find<SplashController>().configModel.cashOnDelivery));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, maxCodAmount, Get.find<SplashController>().configModel.cashOnDelivery));
       }
       Get.find<OrderController>().updateTips(-1, notify: false);
     }else {

@@ -18,7 +18,9 @@ import 'package:get/get.dart';
 
 class OrderSuccessfulScreen extends StatefulWidget {
   final String orderID;
-  OrderSuccessfulScreen({@required this.orderID});
+  final double maximumCodOrderAmount;
+  final bool isCashOnDelivery;
+  OrderSuccessfulScreen({@required this.orderID, @required this.maximumCodOrderAmount, @required this.isCashOnDelivery});
 
   @override
   State<OrderSuccessfulScreen> createState() => _OrderSuccessfulScreenState();
@@ -55,7 +57,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
             if (!success) {
               Future.delayed(Duration(seconds: 1), () {
-                Get.dialog(PaymentFailedDialog(orderID: widget.orderID), barrierDismissible: false);
+                Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: widget.isCashOnDelivery, orderAmount: total, maxCodOrderAmount: widget.maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
               });
             }
           }

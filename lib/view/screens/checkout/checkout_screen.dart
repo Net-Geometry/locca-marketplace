@@ -660,7 +660,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 '(${'max_size_2_mb'.tr})',
                                 style: robotoRegular.copyWith(
                                   fontSize: Dimensions.fontSizeExtraSmall,
-                                  color: Theme.of(context).errorColor,
+                                  color: Theme.of(context).colorScheme.error,
                                 ),
                               ),
                             ]),
@@ -786,7 +786,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, maximumCodOrderAmount, _isCashOnDeliveryActive));
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);

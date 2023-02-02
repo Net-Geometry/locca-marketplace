@@ -168,8 +168,8 @@ class RouteHelper {
     return '$map?address=$_data&page=$page';
   }
   static String getAddressRoute() => '$address';
-  static String getOrderSuccessRoute(String orderID) {
-    return '$orderSuccess?id=$orderID';
+  static String getOrderSuccessRoute(String orderID, double maximumCodOrderAmount, bool codDelivery) {
+    return '$orderSuccess?id=$orderID&cod=$maximumCodOrderAmount&cod-delivery=$codDelivery';
   }
   static String getPaymentRoute(String id, int user, String type, double amount, double maximumCodOrderAmount, bool codDelivery) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod=$maximumCodOrderAmount&cod-delivery=$codDelivery';
   static String getCheckoutRoute(String page,{int storeId}) => '$checkout?page=$page&store-id=$storeId';
@@ -306,7 +306,9 @@ class RouteHelper {
       return getRoute(MapScreen(fromStore: Get.parameters['page'] == 'store', address: _data));
     }),
     GetPage(name: address, page: () => getRoute(AddressScreen())),
-    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id']))),
+    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id'],
+        isCashOnDelivery: Get.parameters['cod-delivery'] == 'true' ? true : false, maximumCodOrderAmount: double.parse(Get.parameters['cod'])),
+    )),
     GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
         id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']),
         orderAmount: double.parse(Get.parameters['amount'])), maximumCodOrderAmount: double.parse(Get.parameters['cod'])

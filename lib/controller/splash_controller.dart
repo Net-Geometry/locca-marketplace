@@ -57,9 +57,6 @@ class SplashController extends GetxController implements GetxService {
     if(response.statusCode == 200) {
       _data = response.body;
       _configModel = ConfigModel.fromJson(response.body);
-      print('========   config 1===== : ${_configModel.module}');
-      print('========   config 2===== : $_module');
-      print('========   config 3===== : ${splashRepo.getModule()}');
       if(_configModel.module != null) {
         setModule(_configModel.module);
       }else if(GetPlatform.isWeb || (loadModuleData && _module != null)) {
