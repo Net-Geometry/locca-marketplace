@@ -469,7 +469,7 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderRepo.switchToCOD(orderID);
     bool _isSuccess;
     if (response.statusCode == 200) {
-      Get.offAllNamed(RouteHelper.getInitialRoute());
+      await Get.offAllNamed(RouteHelper.getInitialRoute());
       showCustomSnackBar(response.body['message'], isError: false);
       _isSuccess = true;
     } else {

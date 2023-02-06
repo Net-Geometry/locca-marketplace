@@ -655,5 +655,6 @@
   "please_upload_your_prescription_images": "Please upload your prescription image",
   "convert": "Convert",
   "you_cant_order_more_then": "You can't order more then",
-  "in_cash_on_delivery": "in cash on delivery"
+  "in_cash_on_delivery": "in cash on delivery",
+  "tax_included": "(Tax Included)"
 }

@@ -198,6 +198,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               double _discount = 0;
               double _couponDiscount = couponController.discount;
               double _tax = 0;
+              bool _taxIncluded = Get.find<SplashController>().configModel.taxIncluded == 1;
               double _addOns = 0;
               double _subTotal = 0;
               double _orderAmount = 0;
@@ -244,7 +245,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               }
 
               _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
-              double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + _tax + orderController.tips;
+              double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + (_taxIncluded ? 0 : _tax) + orderController.tips;
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
@@ -697,8 +698,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                         ]) : SizedBox(),
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text('vat_tax'.tr, style: robotoRegular),
-                          Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
+                          Text('vat_tax'.tr + ' ${_taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
+                          Text('${_taxIncluded ? '' : '(+) '}' + PriceConverter.convertPrice(_tax), style: robotoRegular),
                         ]) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
 

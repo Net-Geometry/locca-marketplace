@@ -656,5 +656,6 @@
   "please_upload_your_prescription_images": "يرجى تحميل صورة الوصفة الخاصة بك",
   "convert": "يتحول",
   "you_cant_order_more_then": "لا يمكنك طلب أكثر من ذلك",
-  "in_cash_on_delivery": "نقدا عند التسليم"
+  "in_cash_on_delivery": "نقدا عند التسليم",
+  "tax_included": "(شامل الضريبة)"
 }
