@@ -95,7 +95,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             Get.back();
           }
         }),
-        endDrawer: MenuDrawer(),
+        endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: GetBuilder<OrderController>(builder: (orderController) {
           double _deliveryCharge = 0;
           double _itemsPrice = 0;

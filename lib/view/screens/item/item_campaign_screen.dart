@@ -26,7 +26,7 @@ class _ItemCampaignScreenState extends State<ItemCampaignScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'campaigns'.tr),
-      endDrawer: MenuDrawer(),
+      endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
         width: Dimensions.WEB_MAX_WIDTH,
         child: GetBuilder<CampaignController>(builder: (campController) {

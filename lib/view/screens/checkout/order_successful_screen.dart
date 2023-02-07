@@ -45,7 +45,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
       child: Scaffold(
         backgroundColor: Theme.of(context).cardColor,
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
-        endDrawer: MenuDrawer(),
+        endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: GetBuilder<OrderController>(builder: (orderController){
           double total = 0;
           bool success = true;

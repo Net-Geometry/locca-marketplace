@@ -89,7 +89,7 @@ class _SignInScreenState extends State<SignInScreen> {
           onPressed: () => Get.back(),
           icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge.color),
         ), elevation: 0, backgroundColor: Colors.transparent) : null,
-        endDrawer: MenuDrawer(),
+        endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Center(
           child: Scrollbar(
             child: SingleChildScrollView(

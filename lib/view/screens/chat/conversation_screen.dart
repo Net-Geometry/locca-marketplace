@@ -56,7 +56,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
       return Scaffold(
         appBar: CustomAppBar(title: 'conversation_list'.tr),
-        endDrawer: MenuDrawer(),
+        endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         floatingActionButton: (chatController.conversationModel != null && !chatController.hasAdmin) ? FloatingActionButton.extended(
           label: SizedBox(
             width: context.width * 0.75,

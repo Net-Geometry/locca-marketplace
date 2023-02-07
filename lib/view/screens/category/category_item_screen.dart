@@ -150,7 +150,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               ),
             ],
           ),
-          endDrawer: MenuDrawer(),
+          endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
           body: Center(child: SizedBox(
             width: Dimensions.WEB_MAX_WIDTH,
             child: Column(children: [

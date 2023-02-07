@@ -90,7 +90,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_location'.tr),
-      endDrawer: MenuDrawer(),
+      endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         return Column(children: [
 

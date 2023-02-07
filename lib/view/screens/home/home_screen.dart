@@ -97,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
-        endDrawer: MenuDrawer(),
+        endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
             ? Theme.of(context).colorScheme.background : null,
         body: _isParcel ? ParcelCategoryScreen() : SafeArea(
