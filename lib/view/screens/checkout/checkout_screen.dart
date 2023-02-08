@@ -36,6 +36,7 @@ import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/slot_widget.dart';
 import 'package:get/get.dart';
@@ -738,6 +739,10 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ]),
 
+                        SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                        CheckoutCondition(orderController: orderController),
+
                         ResponsiveHelper.isDesktop(context) ? Padding(
                           padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
                           child: _orderPlaceButton(
@@ -852,6 +857,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
         }else if (widget.storeId != null && storeController.pickedPrescriptions.isEmpty) {
           showCustomSnackBar('please_upload_your_prescription_images'.tr);
+        }else if (!orderController.acceptTerms) {
+          showCustomSnackBar('please_accept_privacy_policy_trams_conditions_refund_policy_first'.tr);
         }
         else {
 

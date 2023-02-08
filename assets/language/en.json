@@ -656,5 +656,8 @@
   "convert": "Convert",
   "you_cant_order_more_then": "You can't order more then",
   "in_cash_on_delivery": "in cash on delivery",
-  "tax_included": "(Tax Included)"
+  "tax_included": "(Tax Included)",
+  "in_stock": "In Stock",
+  "i_have_read_and_agreed_with": "I have read and agreed with",
+  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Please accept Privacy Policy, Trams & Conditions and Refund Policy"
 }

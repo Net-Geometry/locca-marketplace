@@ -649,5 +649,8 @@
   "convert": "Convertir",
   "you_cant_order_more_then": "No puedes pedir más entonces",
   "in_cash_on_delivery": "en efectivo contra entrega",
-  "tax_included": "(Impuesto incluido)"
+  "tax_included": "(Impuesto incluido)",
+  "in_stock": "En stock",
+  "i_have_read_and_agreed_with": "He leído y estoy de acuerdo con",
+  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Por favor acepte la Política de Privacidad, Tranvías y Condiciones y Política de Reembolso"
 }

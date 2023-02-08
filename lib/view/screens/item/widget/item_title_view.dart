@@ -163,16 +163,22 @@ class ItemTitleView extends StatelessWidget {
             ) : SizedBox(),
             SizedBox(height: item.discount > 0 ? 5 : 0),
 
-            !isCampaign ? Row(children: [
+            !isCampaign ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Row(children: [
+                Text(item.avgRating.toStringAsFixed(1), style: robotoRegular.copyWith(
+                  color: Theme.of(context).hintColor,
+                  fontSize: Dimensions.fontSizeLarge,
+                )),
+                SizedBox(width: 5),
 
-              Text(item.avgRating.toStringAsFixed(1), style: robotoRegular.copyWith(
-                color: Theme.of(context).hintColor,
+                RatingBar(rating: item.avgRating, ratingCount: item.ratingCount),
+
+              ]),
+
+              Text(item.stock == 0 ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
+                color: item.stock == 0 ? Theme.of(context).colorScheme.error : Colors.green,
                 fontSize: Dimensions.fontSizeLarge,
               )),
-              SizedBox(width: 5),
-
-              RatingBar(rating: item.avgRating, ratingCount: item.ratingCount),
-
             ]) : SizedBox(),
 
           ]);

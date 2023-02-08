@@ -52,8 +52,7 @@ class OrderController extends GetxController implements GetxService {
   List<String> _refundReasons;
   int _selectedReasonIndex = 0;
   XFile _refundImage;
-  // XFile _prescriptionImage;
-  // Uint8List _rawPrescription;
+  bool _acceptTerms = false;
 
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
@@ -79,9 +78,14 @@ class OrderController extends GetxController implements GetxService {
   bool get showOneOrder => _showOneOrder;
   int get selectedReasonIndex => _selectedReasonIndex;
   XFile get refundImage => _refundImage;
-  // XFile get prescriptionImage => _prescriptionImage;
   List<String> get refundReasons => _refundReasons;
-  // Uint8List get rawPrescription => _rawPrescription;
+  bool get acceptTerms => _acceptTerms;
+
+
+  void toggleTerms() {
+    _acceptTerms = !_acceptTerms;
+    update();
+  }
 
   void selectReason(int index,{bool isUpdate = true}){
     _selectedReasonIndex = index;
