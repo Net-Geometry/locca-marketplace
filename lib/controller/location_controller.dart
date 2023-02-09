@@ -276,7 +276,6 @@ class LocationController extends GetxController implements GetxService {
   }
 
   Future<bool> saveUserAddress(AddressModel address) async {
-    print('------${address.toJson()}');
     String userAddress = jsonEncode(address.toJson());
     return await locationRepo.saveUserAddress(userAddress, address.zoneIds, address.latitude, address.longitude);
   }

@@ -652,5 +652,7 @@
   "tax_included": "(Impuesto incluido)",
   "in_stock": "En stock",
   "i_have_read_and_agreed_with": "He leído y estoy de acuerdo con",
-  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Por favor acepte la Política de Privacidad, Tranvías y Condiciones y Política de Reembolso"
+  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Por favor acepte la Política de Privacidad, Tranvías y Condiciones y Política de Reembolso",
+  "add_voucher": "Agregar cupón",
+  "promo_code": "Código promocional"
 }

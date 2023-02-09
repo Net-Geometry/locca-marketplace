@@ -659,5 +659,7 @@
   "tax_included": "(Tax Included)",
   "in_stock": "In Stock",
   "i_have_read_and_agreed_with": "I have read and agreed with",
-  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Please accept Privacy Policy, Trams & Conditions and Refund Policy"
+  "please_accept_privacy_policy_trams_conditions_refund_policy_first": "Please accept Privacy Policy, Trams & Conditions and Refund Policy",
+  "add_voucher": "Add Voucher",
+  "promo_code": "Promo Code"
 }

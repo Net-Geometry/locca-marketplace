@@ -78,7 +78,6 @@ class SplashController extends GetxController implements GetxService {
     if(!GetPlatform.isWeb) {
       _module = null;
       _cacheModule = splashRepo.getCacheModule();
-      print('====----------> $_cacheModule');
       splashRepo.initSharedData();
     }else {
       _module = await splashRepo.initSharedData();

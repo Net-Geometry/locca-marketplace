@@ -926,7 +926,7 @@ packages:
     source: hosted
     version: "1.0.4"
   modal_bottom_sheet:
-    dependency: "direct main"
+    dependency: "direct overridden"
     description:
       path: modal_bottom_sheet
       ref: HEAD

@@ -49,7 +49,6 @@ class _PaymentScreenState extends State<PaymentScreen> {
         AndroidServiceWorkerController serviceWorkerController = AndroidServiceWorkerController.instance();
         await serviceWorkerController.setServiceWorkerClient(AndroidServiceWorkerClient(
           shouldInterceptRequest: (request) async {
-            print(request);
             return null;
           },
         ));

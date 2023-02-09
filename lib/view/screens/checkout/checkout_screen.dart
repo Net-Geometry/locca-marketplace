@@ -95,7 +95,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         widget.fromCart ? _cartList.addAll(Get.find<CartController>().cartList) : _cartList.addAll(widget.cartList);
         Get.find<StoreController>().initCheckoutData(_cartList[0].item.storeId);
       }
-      print('store id= ${widget.storeId}');
       if(widget.storeId != null){
         Get.find<StoreController>().initCheckoutData(widget.storeId);
         Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
@@ -154,7 +153,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
 
               if(zData.id ==  storeController.store.zoneId){
-                print('--------------------------zone id : ${zData.id}');
                 _isCashOnDeliveryActive = zData.cashOnDelivery;
                 _isDigitalPaymentActive = zData.digitalPayment;
                 Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive ? 0 : _isDigitalPaymentActive ? 1 : 2, isUpdate: false);
@@ -192,7 +190,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               }
               if(_moduleData != null) {
                 _maxCodOrderAmount = _moduleData.maximumCodOrderAmount;
-                print('--------------------------_maxCodOrderAmount : $_maxCodOrderAmount');
               }
 
               double _price = 0;
@@ -481,71 +478,104 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         // Coupon
                         widget.storeId == null ? GetBuilder<CouponController>(
                           builder: (couponController) {
-                            return Row(children: [
-                              Expanded(
-                                child: SizedBox(
-                                  height: 50,
-                                  child: TextField(
-                                    controller: _couponController,
-                                    style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
-                                    decoration: InputDecoration(
-                                      hintText: 'enter_promo_code'.tr,
-                                      hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
-                                      isDense: true,
-                                      filled: true,
-                                      enabled: couponController.discount == 0,
-                                      fillColor: Theme.of(context).cardColor,
-                                      border: OutlineInputBorder(
-                                        borderRadius: BorderRadius.horizontal(
-                                          left: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
-                                          right: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
+                            return Container(
+                              color: Theme.of(context).cardColor,
+                              padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                              child: Column(children: [
+
+                                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                  Text('promo_code'.tr, style: robotoMedium),
+                                  InkWell(
+                                    onTap: () {
+                                      Get.toNamed(RouteHelper.getCouponRoute(fromCheckout: true)).then((value) => _couponController.text = value.toString());
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(10.0),
+                                      child: Row(children: [
+                                        Text('add_voucher'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                                        SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                        Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
+                                      ]),
+                                    ),
+                                  )
+                                ]),
+                                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                                    border: Border.all(color: Theme.of(context).primaryColor),
+                                  ),
+                                  child: Row(children: [
+                                    Expanded(
+                                      child: SizedBox(
+                                        height: 50,
+                                        child: TextField(
+                                          controller: _couponController,
+                                          style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
+                                          decoration: InputDecoration(
+                                            hintText: 'enter_promo_code'.tr,
+                                            hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                                            isDense: true,
+                                            filled: true,
+                                            enabled: couponController.discount == 0,
+                                            fillColor: Theme.of(context).cardColor,
+                                            border: OutlineInputBorder(
+                                              borderRadius: BorderRadius.horizontal(
+                                                left: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
+                                                right: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
+                                              ),
+                                              borderSide: BorderSide.none,
+                                            ),
+                                          ),
                                         ),
-                                        borderSide: BorderSide.none,
                                       ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                              InkWell(
-                                onTap: () {
-                                  String _couponCode = _couponController.text.trim();
-                                  if(couponController.discount < 1 && !couponController.freeDelivery) {
-                                    if(_couponCode.isNotEmpty && !couponController.isLoading) {
-                                      couponController.applyCoupon(_couponCode, (_price-_discount)+_addOns, _deliveryCharge,
-                                          storeController.store.id).then((discount) {
-                                        if (discount > 0) {
-                                          showCustomSnackBar(
-                                            '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                            isError: false,
-                                          );
+                                    InkWell(
+                                      onTap: () {
+                                        String _couponCode = _couponController.text.trim();
+                                        if(couponController.discount < 1 && !couponController.freeDelivery) {
+                                          if(_couponCode.isNotEmpty && !couponController.isLoading) {
+                                            couponController.applyCoupon(_couponCode, (_price-_discount)+_addOns, _deliveryCharge,
+                                                storeController.store.id).then((discount) {
+                                              if (discount > 0) {
+                                                showCustomSnackBar(
+                                                  '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                                                  isError: false,
+                                                );
+                                              }
+                                            });
+                                          } else if(_couponCode.isEmpty) {
+                                            showCustomSnackBar('enter_a_coupon_code'.tr);
+                                          }
+                                        } else {
+                                          couponController.removeCouponData(true);
                                         }
-                                      });
-                                    } else if(_couponCode.isEmpty) {
-                                      showCustomSnackBar('enter_a_coupon_code'.tr);
-                                    }
-                                  } else {
-                                    couponController.removeCouponData(true);
-                                  }
-                                },
-                                child: Container(
-                                  height: 50, width: 100,
-                                  alignment: Alignment.center,
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).primaryColor,
-                                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
-                                    borderRadius: BorderRadius.horizontal(
-                                      left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
-                                      right: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
+                                      },
+                                      child: Container(
+                                        height: 50, width: 100,
+                                        alignment: Alignment.center,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).primaryColor,
+                                          // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
+                                          borderRadius: BorderRadius.horizontal(
+                                            left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
+                                            right: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
+                                          ),
+                                        ),
+                                        child: (couponController.discount <= 0 && !couponController.freeDelivery) ? !couponController.isLoading ? Text(
+                                          'apply'.tr,
+                                          style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
+                                        ) : CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white))
+                                            : Icon(Icons.clear, color: Colors.white),
+                                      ),
                                     ),
-                                  ),
-                                  child: (couponController.discount <= 0 && !couponController.freeDelivery) ? !couponController.isLoading ? Text(
-                                    'apply'.tr,
-                                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
-                                  ) : CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white))
-                                      : Icon(Icons.clear, color: Colors.white),
+                                  ]),
                                 ),
-                              ),
-                            ]);
+                                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
+                              ]),
+                            );
                           },
                         ) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_LARGE : 0),
@@ -808,7 +838,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
       width: Dimensions.WEB_MAX_WIDTH,
       alignment: Alignment.center,
       padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-      child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: () {
+      child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: orderController.acceptTerms ? () {
         bool _isAvailable = true;
         DateTime _scheduleStartDate = DateTime.now();
         DateTime _scheduleEndDate = DateTime.now();
@@ -924,7 +954,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           }
 
         }
-      }) : Center(child: CircularProgressIndicator()),
+      } : null) : Center(child: CircularProgressIndicator()),
     );
   }
 

@@ -55,7 +55,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
             success = orderController.trackModel.paymentStatus == 'paid' || orderController.trackModel.paymentMethod == 'cash_on_delivery';
             parcel = orderController.trackModel.paymentMethod == 'parcel';
 
-            if (!success) {
+            if (!success && !Get.isDialogOpen) {
               Future.delayed(Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: widget.isCashOnDelivery, orderAmount: total, maxCodOrderAmount: widget.maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
               });

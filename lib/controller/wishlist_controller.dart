@@ -26,7 +26,7 @@ class WishListController extends GetxController implements GetxService {
   List<int> get wishStoreIdList => _wishStoreIdList;
   bool get isRemoving => _isRemoving;
 
-  void addToWishList(Item product, Store store, bool isStore) async {
+  void addToWishList(Item product, Store store, bool isStore, {bool getXSnackBar = false}) async {
     if(isStore) {
       _wishStoreIdList.add(store.id);
       _wishStoreList.add(store);
@@ -53,7 +53,7 @@ class WishListController extends GetxController implements GetxService {
       //   _wishItemList.add(product);
       //   _wishItemIdList.add(product.id);
       // }
-      showCustomSnackBar(response.body['message'], isError: false);
+      showCustomSnackBar(response.body['message'], isError: false, getXSnackBar: getXSnackBar);
     } else {
       if(isStore) {
         _wishStoreIdList.forEach((storeId) {
@@ -68,12 +68,12 @@ class WishListController extends GetxController implements GetxService {
           }
         });
       }
-      ApiChecker.checkApi(response);
+      ApiChecker.checkApi(response, getXSnackBar: getXSnackBar);
     }
     update();
   }
 
-  void removeFromWishList(int id, bool isStore) async {
+  void removeFromWishList(int id, bool isStore, {bool getXSnackBar = false}) async {
     _isRemoving = true;
     update();
 
@@ -100,10 +100,10 @@ class WishListController extends GetxController implements GetxService {
     }
     Response response = await wishListRepo.removeWishList(id, isStore);
     if (response.statusCode == 200) {
-      showCustomSnackBar(response.body['message'], isError: false);
+      showCustomSnackBar(response.body['message'], isError: false, getXSnackBar: getXSnackBar);
     }
     else {
-      ApiChecker.checkApi(response);
+      ApiChecker.checkApi(response, getXSnackBar: getXSnackBar);
       if(isStore) {
         _wishStoreIdList.add(storeId);
         _wishStoreList.add(store);
@@ -117,6 +117,8 @@ class WishListController extends GetxController implements GetxService {
   }
 
   Future<void> getWishList() async {
+    _wishItemList = null;
+    _wishStoreList = null;
     Response response = await wishListRepo.getWishList();
     if (response.statusCode == 200) {
       update();

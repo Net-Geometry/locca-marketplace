@@ -94,7 +94,6 @@ class SplashRepo {
   }
 
   Future<void> setCacheModule(ModuleModel module) async {
-    print('----------cache module : $module');
     if(module != null) {
       await sharedPreferences.setString(AppConstants.CACHE_MODULE_ID, jsonEncode(module.toJson()));
     }else {

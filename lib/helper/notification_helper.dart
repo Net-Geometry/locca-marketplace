@@ -26,7 +26,6 @@ class NotificationHelper {
         NotificationBody _payload;
         if(payload != null && payload.payload.isNotEmpty) {
           _payload = NotificationBody.fromJson(jsonDecode(payload.payload));
-          print('conversation id: ${_payload.conversationId}');
           if(_payload.notificationType == NotificationType.order) {
             Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(_payload.orderId.toString()), fromNotification: true));
           } else if(_payload.notificationType == NotificationType.general) {

@@ -286,14 +286,12 @@ class OrderController extends GetxController implements GetxService {
   Future<void> placeOrder(PlaceOrderBody placeOrderBody, int zoneID, Function(bool isSuccess, String message, String orderID, int zoneID, double amount, double maximumCodOrderAmount) callback, double amount, double maximumCodOrderAmount) async {
     _isLoading = true;
     update();
-    print(placeOrderBody.toJson());
     Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment);
     _isLoading = false;
     if (response.statusCode == 200) {
       String message = response.body['message'];
       String orderID = response.body['order_id'].toString();
       callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount);
-      print('---------->> true, $message, $orderID, $zoneID, $amount, maximumCodOrderAmount: $maximumCodOrderAmount');
       _orderAttachment = null;
       _rawAttachment = null;
       print('-------- Order placed successfully $orderID ----------');
@@ -373,7 +371,6 @@ class OrderController extends GetxController implements GetxService {
       _showCancelled = true;
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
-      print(response.statusText);
       ApiChecker.checkApi(response);
     }
     update();

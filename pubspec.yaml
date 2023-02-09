@@ -50,7 +50,6 @@ dependencies:
   google_sign_in: ^5.4.2
   google_sign_in_web: ^0.10.2
   flutter_facebook_auth: ^5.0.1
-  modal_bottom_sheet:
 
 dependency_overrides:
   modal_bottom_sheet:
