@@ -52,7 +52,7 @@ class OrderController extends GetxController implements GetxService {
   List<String> _refundReasons;
   int _selectedReasonIndex = 0;
   XFile _refundImage;
-  bool _acceptTerms = false;
+  bool _acceptTerms = true;
 
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
@@ -332,6 +332,7 @@ class OrderController extends GetxController implements GetxService {
 
   void clearPrevData(int zoneID) {
     _addressIndex = -1;
+    _acceptTerms = true;
     try {
       ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((element) => element.id == zoneID);
       _paymentMethodIndex = _zoneData.cashOnDelivery ? 0 : _zoneData.digitalPayment ? 1
