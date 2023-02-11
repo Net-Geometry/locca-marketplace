@@ -1,6 +1,7 @@
 import 'package:flutter/gestures.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -12,11 +13,17 @@ class CheckoutCondition extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(children: [
-      Checkbox(
-        activeColor: Theme.of(context).primaryColor,
-        value: orderController.acceptTerms,
-        onChanged: (bool isChecked) => orderController.toggleTerms(),
+      SizedBox(
+        width: 24.0,
+        height: 24.0,
+        child: Checkbox(
+          activeColor: Theme.of(context).primaryColor,
+          value: orderController.acceptTerms,
+          onChanged: (bool isChecked) => orderController.toggleTerms(),
+        ),
       ),
+      SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
       Expanded(
         child: RichText(text: TextSpan(children: [
           TextSpan(
@@ -44,7 +51,7 @@ class CheckoutCondition extends StatelessWidget {
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('refund-policy')),
           ),
-        ]), textAlign: TextAlign.start, maxLines: 3, textScaleFactor: 1.1),
+        ]), textAlign: TextAlign.start, maxLines: 3),
       ),
     ]);
   }
