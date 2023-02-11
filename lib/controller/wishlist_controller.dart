@@ -92,6 +92,7 @@ class WishListController extends GetxController implements GetxService {
     }else {
       _idIndex = _wishItemIdList.indexOf(id);
       if(_idIndex != -1) {
+        print('------------$_wishItemList');
         itemId = id;
         _wishItemIdList.removeAt(_idIndex);
         item = _wishItemList[_idIndex];
@@ -126,6 +127,7 @@ class WishListController extends GetxController implements GetxService {
       _wishItemList = [];
       _wishStoreList = [];
       _wishStoreIdList = [];
+      _wishItemIdList = [];
 
       response.body['item'].forEach((item) async {
         Item _item = Item.fromJson(item);
