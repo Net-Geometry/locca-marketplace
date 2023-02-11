@@ -190,9 +190,9 @@ class MyInAppBrowser extends InAppBrowser {
         close();
       }
       if (_isSuccess) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, maxCodOrderAmount, isCashOnDelivery));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, isCashOnDelivery));
       } else if (_isFailed || _isCancel) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, maxCodOrderAmount, isCashOnDelivery));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, isCashOnDelivery));
       }
     }
   }

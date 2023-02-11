@@ -825,7 +825,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, maximumCodOrderAmount, _isCashOnDeliveryActive));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, _isCashOnDeliveryActive));
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
