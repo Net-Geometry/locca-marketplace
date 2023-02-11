@@ -92,7 +92,6 @@ class WishListController extends GetxController implements GetxService {
     }else {
       _idIndex = _wishItemIdList.indexOf(id);
       if(_idIndex != -1) {
-        print('------------$_wishItemList');
         itemId = id;
         _wishItemIdList.removeAt(_idIndex);
         item = _wishItemList[_idIndex];
@@ -130,21 +129,26 @@ class WishListController extends GetxController implements GetxService {
       _wishItemIdList = [];
 
       response.body['item'].forEach((item) async {
-        Item _item = Item.fromJson(item);
-        if(Get.find<SplashController>().module == null){
-          Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
-            zone.modules.forEach((module) {
-              if(module.id == _item.moduleId){
-                if(module.pivot.zoneId == _item.zoneId){
-                  _wishItemList.add(_item);
-                  _wishItemIdList.add(_item.id);
+        if(item['module_type'] == null || !Get.find<SplashController>().getModuleConfig(item['module_type']).newVariation
+            || item['variations'] == null || item['variations'].isEmpty
+            || (item['food_variations'] != null && item['food_variations'].isNotEmpty)){
+
+          Item _item = Item.fromJson(item);
+          if(Get.find<SplashController>().module == null){
+            Get.find<LocationController>().getUserAddress().zoneData.forEach((zone) {
+              zone.modules.forEach((module) {
+                if(module.id == _item.moduleId){
+                  if(module.pivot.zoneId == _item.zoneId){
+                    _wishItemList.add(_item);
+                    _wishItemIdList.add(_item.id);
+                  }
                 }
-              }
+              });
             });
-          });
-        }else{
-          _wishItemList.add(_item);
-          _wishItemIdList.add(_item.id);
+          }else{
+            _wishItemList.add(_item);
+            _wishItemIdList.add(_item.id);
+          }
         }
       });
 

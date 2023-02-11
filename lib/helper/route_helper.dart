@@ -307,7 +307,7 @@ class RouteHelper {
     }),
     GetPage(name: address, page: () => getRoute(AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id'],
-        isCashOnDelivery: Get.parameters['cod-delivery'] == 'true' ? true : false, maximumCodOrderAmount: double.parse(Get.parameters['cod'])),
+        isCashOnDelivery: Get.parameters['cod-delivery'] == 'true' ? true : false, maximumCodOrderAmount: Get.parameters['cod'] != 'null' ? double.parse(Get.parameters['cod']) : null),
     )),
     GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
         id: int.parse(Get.parameters['id']), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']),
