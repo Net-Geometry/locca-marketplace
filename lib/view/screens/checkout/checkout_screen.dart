@@ -316,8 +316,6 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               },
                             ),
                           ),
-
-                          // Image.memory(orderController.rawPrescription, height: 200, width: double.infinity, fit: BoxFit.cover),
                         ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -357,25 +355,30 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               label: Text('add'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             ),
                           ]),
-                          DropdownButton(
-                            value: orderController.addressIndex,
-                            items: _addressList,
-                            itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
-                            onChanged: (int index) {
-                              if(storeController.store.selfDeliverySystem == 0) {
-                                orderController.getDistanceInKM(
-                                  LatLng(
-                                    double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
-                                    double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
-                                  ),
-                                  LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
-                                );
-                              }
-                              orderController.setAddressIndex(index);
-                              _streetNumberController.text = index == -1 ? locationController.getUserAddress().streetNumber ?? '' : locationController.addressList[index].streetNumber ?? '';
-                              _houseController.text = index == -1 ? locationController.getUserAddress().house ?? '' : locationController.addressList[index].house ?? '';
-                              _floorController.text = index == -1 ? locationController.getUserAddress().floor ?? '' : locationController.addressList[index].floor ?? '';
-                            },
+                          Builder(
+                            builder: (context) {
+                              _streetNumberController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().streetNumber ?? '' : locationController.addressList[orderController.addressIndex].streetNumber ?? '';
+                              _houseController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().house ?? '' : locationController.addressList[orderController.addressIndex].house ?? '';
+                              _floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().floor ?? '' : locationController.addressList[orderController.addressIndex].floor ?? '';
+
+                              return DropdownButton(
+                                value: orderController.addressIndex,
+                                items: _addressList,
+                                itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
+                                onChanged: (int index) {
+                                  if(storeController.store.selfDeliverySystem == 0) {
+                                    orderController.getDistanceInKM(
+                                      LatLng(
+                                        double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
+                                        double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
+                                      ),
+                                      LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
+                                    );
+                                  }
+                                  orderController.setAddressIndex(index);
+                                },
+                              );
+                            }
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
