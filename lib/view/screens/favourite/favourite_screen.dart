@@ -1,5 +1,6 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -22,6 +23,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProv
     super.initState();
 
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
+    Get.find<WishListController>().getWishList();
   }
 
   @override
