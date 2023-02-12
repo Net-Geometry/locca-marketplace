@@ -39,7 +39,7 @@ class AddressInputWidget extends StatelessWidget {
             child: Container(
               padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
               decoration: BoxDecoration(
-                color: Theme.of(context).backgroundColor.withOpacity(0.5),
+                color: Theme.of(context).colorScheme.background.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                 // boxShadow: [BoxShadow(color: Col ors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
               ),
@@ -48,7 +48,7 @@ class AddressInputWidget extends StatelessWidget {
                   child: Text(
                     address.isNotEmpty ? address : 'enter_destination'.tr, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault,
-                      color: address.isNotEmpty ? Theme.of(context).textTheme.bodyText1.color : Theme.of(context).hintColor,
+                      color: address.isNotEmpty ? Theme.of(context).textTheme.bodyLarge.color : Theme.of(context).hintColor,
                     ),
                   ),
                 ),

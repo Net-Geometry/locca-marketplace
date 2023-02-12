@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/screens/rider/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/dotted_line.dart';
 
 class TripHistoryItem extends StatelessWidget {
   const TripHistoryItem({Key key}) : super(key: key);
@@ -104,12 +103,12 @@ class TripHistoryItem extends StatelessWidget {
                         children: [
                           Text("Mirpur DOHS",style: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.7)
+                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
                           ),),
                           SizedBox(height: 12,),
                           Text("Dhanmondi 32",style: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.7)
+                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
                           ),),
                         ],
                       ),
@@ -124,7 +123,7 @@ class TripHistoryItem extends StatelessWidget {
 
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text('\$546.00', style: robotoMedium.copyWith(
-              fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyText1.color,
+              fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge.color,
             )),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
             Text('completed'.tr, style: robotoMedium.copyWith(
@@ -173,7 +172,7 @@ class TripHistoryItem extends StatelessWidget {
           SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
           Divider(
             height: 1,
-            color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.4)),
+            color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4)),
           SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
         ],
       ),

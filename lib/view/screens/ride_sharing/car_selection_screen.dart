@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,7 +12,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
-import 'package:sixam_mart/view/screens/rider/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/dotted_line.dart';
 import 'widgets/car_filter_widget.dart';
 import 'widgets/rider_car_list.dart';
 
@@ -119,12 +118,12 @@ class _CarSelectionScreenState extends State<CarSelectionScreen> {
                                             children: [
                                               Text("Mirpur DOHS (inside city)",style: robotoMedium.copyWith(
                                                   fontSize: Dimensions.fontSizeSmall,
-                                                  color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.7)
+                                                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
                                               ),),
                                               SizedBox(height: 18,),
                                               Text("Dhanmondi 32 (inside city)",style: robotoMedium.copyWith(
                                                   fontSize: Dimensions.fontSizeSmall,
-                                                  color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.7)
+                                                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
                                               ),),
                                             ],
                                           ),
