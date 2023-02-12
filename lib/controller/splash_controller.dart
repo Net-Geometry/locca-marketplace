@@ -101,8 +101,12 @@ class SplashController extends GetxController implements GetxService {
     _module = module;
     splashRepo.setModule(module);
     if(module != null) {
+      if(module.moduleType == 'ride_sharing'){
+        _configModel.moduleConfig.module = Module(isParcel: false, isRide: true);
+      }else{
+        _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
+      }
       splashRepo.setCacheModule(module);
-      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
       Get.find<CartController>().getCartData();
     }
     if(Get.find<AuthController>().isLoggedIn()) {
@@ -129,6 +133,7 @@ class SplashController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _moduleList = [];
       response.body.forEach((storeCategory) => _moduleList.add(ModuleModel.fromJson(storeCategory)));
+      _moduleList.add(ModuleModel(id: 12, moduleType: 'ride_sharing', moduleName: 'Ride Sharing'));
     } else {
       ApiChecker.checkApi(response);
     }

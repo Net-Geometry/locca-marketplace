@@ -124,6 +124,14 @@ class RouteHelper {
   static const String deliveryManRegistration = '/delivery-man-registration';
   static const String refund = '/refund';
 
+  static const String selectRideMapLocation = '/select-rider-map-location';
+  static const String selectCarScreen = '/select-car-screen';
+  static const String carDetailsScreen = '/car-details-screen';
+  static const String bookingCheckoutScreen = '/booking-checkout-screen';
+  static const String tripHistoryScreen = '/trip-history-screen';
+  static const String orderStatusScreen = '/order-status-screen';
+  static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
+
 
   static String getInitialRoute() => '$initial';
   static String getSplashRoute(NotificationBody body) {
@@ -233,6 +241,17 @@ class RouteHelper {
   static String getRestaurantRegistrationRoute() => '$restaurantRegistration';
   static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
   static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
+
+  static String getSelectRideMapLocationRoute(String riderType) {
+    String _riderType = base64Url.encode(utf8.encode(jsonEncode(riderType)));
+    return '$selectRideMapLocation?rider_type=$_riderType';
+  }
+  static String getSelectCarScreenRoute() => '$selectCarScreen';
+  static String getCarDetailsScreen() => '$carDetailsScreen';
+  static String getBookingCheckoutScreen() => '$bookingCheckoutScreen';
+  static String getTripHistoryScreen() => '$tripHistoryScreen';
+  static String getOrderStatusScreen() => '$orderStatusScreen';
+  static String getTripCompletedConfirmationScreen() => '$tripCompletedConfirmationScreen';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -391,6 +410,14 @@ class RouteHelper {
     GetPage(name: restaurantRegistration, page: () => StoreRegistrationScreen()),
     GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
     GetPage(name: refund, page: () => RefundRequestScreen(orderId: Get.parameters['id'])),
+
+    GetPage(name: selectRideMapLocation, page: () => SelectMapLocation(riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type'].replaceAll(' ', '+')))),)),
+    GetPage(name: selectCarScreen, page: () => CarSelectionScreen()),
+    GetPage(name: carDetailsScreen, page: () => CarDetailsScreen()),
+    GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen()),
+    GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),
+    GetPage(name: orderStatusScreen, page: () => OrderStatusScreen()),
+    GetPage(name: tripCompletedConfirmationScreen, page: () => TripCompletedConfirmationScreen()),
   ];
 
   static getRoute(Widget navigateTo) {

@@ -1,0 +1,128 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/booking_checkout_controller.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/payment_complete_dialog.dart';
+import 'package:sixam_mart/view/screens/ride_sharing/booking_checkout_screen/widgets/booking_checkout_stepper.dart';
+import 'widgets/booking_complete_info.dart';
+import 'widgets/booking_details_info.dart';
+import 'widgets/select_payment_method.dart';
+
+class BookingCheckoutScreen extends StatefulWidget {
+  const BookingCheckoutScreen({Key key}) : super(key: key);
+
+  @override
+  State<BookingCheckoutScreen> createState() => _BookingCheckoutScreenState();
+}
+
+class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    Get.find<BookingCheckoutController>().updateState(PageState.orderDetails,shouldUpdate: false);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: CustomAppBar(title: 'checkout',),
+      body: Padding(
+        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        child: Column(
+          children: [
+            SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+            ///payment status section
+
+            GetBuilder<BookingCheckoutController>(
+                builder: (bookingCheckoutController){
+                  return BookingCheckoutStepper(pageState: bookingCheckoutController.currentPage.name,);
+                }
+            ),
+
+
+            GetBuilder<BookingCheckoutController>(
+                builder: (bookingCheckoutController){
+                  if(Get.find<BookingCheckoutController>().currentPage.name == 'orderDetails')
+                  return Expanded(child: BookingDetailsInfo());
+                  if(Get.find<BookingCheckoutController>().currentPage.name == 'payment' )
+                    return SelectPaymentMethod();
+                  return Expanded(child: BookingCompleteInfo());
+                }
+            )
+          ],
+
+        ),
+      ),
+      bottomSheet: GetBuilder<BookingCheckoutController>(
+        builder: (bookingCheckoutController){
+          return Container(
+            height: 80,
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              boxShadow: kElevationToShadow[4],
+            ),
+            child: Padding(
+              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  if(bookingCheckoutController.currentPage.name == 'orderDetails')
+                  Container(
+                    width: context.width / 2,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          'total'.tr,
+                          style: robotoRegular.copyWith(
+                            color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
+                          ),),
+                        Text('\$689.87',style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeDefault,
+                            color: Theme.of(context).primaryColor),)
+                      ],
+                    ),
+                  ),
+                  Expanded(
+                    child: CustomButton(
+                      width:bookingCheckoutController.currentPage.name == 'orderDetails' ? 140 : Get.width,
+                      fontSize: Dimensions.fontSizeDefault,
+                      onPressed: () {
+                        if(Get.find<BookingCheckoutController>().currentPage.name == 'payment'){
+                          Get.dialog(PaymentCompleteDialog(
+                            icon: Images.complete_checked, title: 'booking_payment_is_done_successfully'.tr,
+                            description: 'to_know_others_information'.tr,
+                            shortDescription: 'please_call_or_chat_with_car_provider'.tr,
+                            onYesPressed: () {
+                              Get.back();
+                              bookingCheckoutController.updateState(PageState.complete,shouldUpdate: true);
+                            },
+                          ));
+                        }else if(bookingCheckoutController.currentPage.name == 'complete'){
+                          Get.toNamed(RouteHelper.getOrderStatusScreen());
+                        }
+                        else{
+                          bookingCheckoutController.updateState(PageState.payment,shouldUpdate: true);
+                        }
+                      },
+                      buttonText:bookingCheckoutController.currentPage.name == 'complete' ? 'check_order_status'.tr :
+                      bookingCheckoutController.currentPage.name == 'payment' ? 'confirm'.tr:'rent_this_car'.tr,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

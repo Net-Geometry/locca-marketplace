@@ -1,0 +1,209 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/service_type_card.dart';
+import 'package:sixam_mart/view/screens/rider/select_map_location/widgets/service_type_card.dart';
+import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
+import 'dotted_line.dart';
+import 'pick_and_destination_address_info.dart';
+
+class AvailableServiceInfo extends StatelessWidget {
+  const AvailableServiceInfo({Key key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GetBuilder<RiderController>(
+      builder: (riderController){
+        return Container(
+          height: 500,
+          color: Theme.of(context).cardColor,
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                child: Column(
+                  children: [
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    Center(
+                      child: Container(
+                        height: 5, width: 50,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).highlightColor,
+                          borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),),
+                        Image.asset(
+                          Images.edit,
+                          width: 16.0,
+                          height: 16.0,),
+                      ],
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
+                    ///pick up and destination address
+                    Container(
+                      height: 90,
+                      child: Row(
+                        children: [
+                          Column(
+                            children: [
+                              Container(
+                                height: 33,
+                                width: 33,
+                                alignment: Alignment.center,
+                                decoration: riderContainerDecoration,
+                                child: Stack(
+                                  alignment: AlignmentDirectional.center,
+                                  children: [
+                                    Container(
+                                      height: 18,
+                                      width: 18,
+                                      decoration: BoxDecoration(
+                                        color: Theme.of(context).primaryColor,
+                                        borderRadius: BorderRadius.all(Radius.circular(2)),
+                                      ),
+                                    ),
+                                    Container(
+                                      height: 4,
+                                      width: 4,
+                                      decoration: BoxDecoration(
+                                          color: Theme.of(context).cardColor,
+                                          borderRadius: BorderRadius.all(Radius.circular(20))),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              DottedLine(
+                                lineLength: 20,
+                                direction: Axis.vertical,
+                                dashLength: 3,
+                                dashGapLength: 1  ,
+                                dashColor: Theme.of(context).primaryColor,
+                              ),
+                              Container(
+                                height: 33,
+                                width: 33, alignment: Alignment.center,
+                                decoration: riderContainerDecoration,
+                                child: Icon(Icons.location_on_sharp,color: Theme.of(context).primaryColor,),
+                              ),
+                            ],
+                          ),
+                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: RideAddressInfo(
+                                  title: "Mirpur DOHS",
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity:true,
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 5),
+                                child: RideAddressInfo(
+                                  title: "Mirpur DOHS",
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity:true,
+                                ),
+                              ),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    Divider(color: Theme.of(context).primaryColor,),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    Row(
+                      children: [
+                        Container(
+                          height: 33,
+                          width: 33, alignment: Alignment.center,
+                          decoration: riderContainerDecoration,
+                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor,),
+                        ),
+                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('Now', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                  Text('20 August 2022, 09:00 am',
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                                ],
+                              ),
+                              Image.asset(
+                                Images.edit,
+                                width: 16.0,
+                                height: 16.0,),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    ///service card
+                    Row(
+                      children: [
+                        ServiceTypeCard(
+                          rentType: 'hourly'.tr,
+                          rentPrice: "45",
+                          isSelected: false,
+                        ),
+                        SizedBox(width: 8,),
+                        ServiceTypeCard(
+                          rentType: 'distance_wise'.tr,
+                          rentPrice: "35",
+                          isSelected: true,
+                        ),
+                      ],
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                child: CustomCheckBox(
+                    title: 'return_same_location'.tr,
+                    value: riderController.isReturnSameLocation,
+                    onClick: (){
+                      riderController.toggleIsReturnSameLocation(!riderController.isReturnSameLocation);
+                    }),
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                child: CustomButton(
+                  buttonText: 'confirm_and_search_car'.tr,
+                  onPressed: (){
+                    Get.toNamed(RouteHelper.getSelectCarScreenRoute());
+                  },
+                ),
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+            ],
+          ),
+
+        );
+      },
+    );
+  }
+}

@@ -11,7 +11,9 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 class LocationSearchDialog extends StatelessWidget {
   final GoogleMapController mapController;
   final bool isPickedUp;
-  LocationSearchDialog({@required this.mapController, this.isPickedUp});
+  final bool isRider;
+  final bool isFrom;
+  LocationSearchDialog({@required this.mapController, this.isPickedUp, this.isRider = false, this.isFrom = false});
 
   @override
   Widget build(BuildContext context) {
