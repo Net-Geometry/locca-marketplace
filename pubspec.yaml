@@ -52,12 +52,6 @@ dependencies:
   flutter_facebook_auth: ^5.0.1
   flutter_animarker: ^3.2.0
 
-dependency_overrides:
-  modal_bottom_sheet:
-    git:
-      url: https://github.com/danReynolds/modal_bottom_sheet.git
-      path: modal_bottom_sheet
-
 dev_dependencies:
   flutter_test:
     sdk: flutter
