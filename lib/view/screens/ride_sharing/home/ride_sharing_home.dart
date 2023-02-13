@@ -26,11 +26,17 @@ class RiderHomeScreen extends StatefulWidget {
 
 class _RiderHomeScreenState extends State<RiderHomeScreen> {
 
+  bool _isLoggedIn;
+
   @override
   void initState() {
     super.initState();
 
-    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    if(_isLoggedIn) {
+      Get.find<LocationController>().getAddressList();
+    }
+    if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
   }
@@ -124,7 +130,9 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                 ),
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
               AddAddressWidget(),
+
               Text('saved_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
               SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
               ///check saved address list length
@@ -189,8 +197,10 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                   );
                 },
               ) : SizedBox():
+
               Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: locationController.addressList == null),
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [

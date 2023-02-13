@@ -9,6 +9,7 @@ import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -42,7 +43,10 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
     return Scaffold(
       appBar:ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(
         title: 'location'.tr, leadingIcon: Images.module_icon,
-        onBackPressed: () => Get.find<SplashController>().setModule(null),
+        onBackPressed: () {
+          Get.find<SplashController>().setModule(null);
+          Get.toNamed(RouteHelper.getInitialRoute());
+        },
       ),
 
       body: GetBuilder<RiderController>(
