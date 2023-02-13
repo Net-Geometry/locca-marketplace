@@ -176,7 +176,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
           child: Padding(
             padding: const EdgeInsets.all(8.0),
             child: CustomButton(
-              onPressed: (){
+              onPressed: riderController.toAddress == null ? null : (){
                 riderController.setRideStatus(RiderType.availableCar);
               },
               buttonText: 'confirm'.tr,

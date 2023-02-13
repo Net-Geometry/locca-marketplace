@@ -11,6 +11,7 @@ import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/rider_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -36,6 +37,7 @@ class RiderController extends GetxController implements GetxService {
   double _carTime;
   int _riderRating = 0;
   bool _isReturnSameLocation = false;
+  String _tripDateTime;
 
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
@@ -58,6 +60,7 @@ class RiderController extends GetxController implements GetxService {
   int get riderRating => _riderRating;
   bool get isReturnSameLocation => _isReturnSameLocation;
   int get activeBanner => _activeBanner;
+  String get tripDateTime => _tripDateTime;
 
   List<String> cancelReasons = [
     'I don’t want to share',
@@ -66,6 +69,23 @@ class RiderController extends GetxController implements GetxService {
     'The price is not reasonable',
     'Pickup address is incorrect',
   ];
+
+  Future<void> setDateTime() async {
+    DateTime pickedDate = await showDatePicker(
+        context: Get.context,
+        initialDate: DateTime.now(),
+        firstDate: DateTime.now(),
+        lastDate: DateTime(2101)
+    );
+
+    if(pickedDate != null ){
+      print(pickedDate);
+      _tripDateTime = DateConverter.dateToDateAndTime(pickedDate);
+    }else{
+      print("Date is not selected");
+    }
+    update();
+  }
 
   void changeBanner(int index){
     _activeBanner = index;

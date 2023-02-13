@@ -125,10 +125,9 @@ class AvailableServiceInfo extends StatelessWidget {
                     Row(
                       children: [
                         Container(
-                          height: 33,
-                          width: 33, alignment: Alignment.center,
+                          height: 33, width: 33, alignment: Alignment.center,
                           decoration: riderContainerDecoration,
-                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor,),
+                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor),
                         ),
                         SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
 
@@ -140,14 +139,16 @@ class AvailableServiceInfo extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('Now', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                  Text('20 August 2022, 09:00 am',
+                                  Text(/*'20 August 2022, 09:00 am'*/ riderController.tripDateTime ?? 'not set yet',
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                                 ],
                               ),
-                              Image.asset(
-                                Images.edit,
-                                width: 16.0,
-                                height: 16.0,),
+                              InkWell(
+                                onTap: () {
+                                  riderController.setDateTime();
+                                },
+                                child: Image.asset(Images.edit, width: 16.0, height: 16.0),
+                              ),
                             ],
                           ),
                         )
