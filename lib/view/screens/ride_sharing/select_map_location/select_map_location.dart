@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -22,7 +23,8 @@ import 'widgets/car_will_arrived_info.dart';
 
 class SelectMapLocation extends StatefulWidget {
   final String riderType;
-  const SelectMapLocation({Key key,@required this.riderType}) : super(key: key);
+  final AddressModel address;
+  const SelectMapLocation({Key key,@required this.riderType, @required this.address}) : super(key: key);
 
   @override
   State<SelectMapLocation> createState() => _SelectMapLocationState();
@@ -33,7 +35,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
   void initState() {
     super.initState();
 
-    print('-------rider type : ${widget.riderType}');
+    print('-------rider type : ${widget.riderType}/ ${widget.address}');
 
     Get.find<RiderController>().initializeData(widget.riderType);
     Get.find<RiderController>().getInitialLocation();

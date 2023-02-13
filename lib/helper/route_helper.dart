@@ -249,9 +249,10 @@ class RouteHelper {
   static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
   static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
 
-  static String getSelectRideMapLocationRoute(String riderType) {
+  static String getSelectRideMapLocationRoute(String riderType, AddressModel addressModel) {
     String _riderType = base64Url.encode(utf8.encode(jsonEncode(riderType)));
-    return '$selectRideMapLocation?rider_type=$_riderType';
+    String _address = base64Url.encode(utf8.encode(jsonEncode(addressModel)));
+    return '$selectRideMapLocation?rider_type=$_riderType&address=$_address';
   }
   static String getSelectCarScreenRoute() => '$selectCarScreen';
   static String getCarDetailsScreen() => '$carDetailsScreen';
@@ -418,7 +419,10 @@ class RouteHelper {
     GetPage(name: deliveryManRegistration, page: () => DeliveryManRegistrationScreen()),
     GetPage(name: refund, page: () => RefundRequestScreen(orderId: Get.parameters['id'])),
 
-    GetPage(name: selectRideMapLocation, page: () => SelectMapLocation(riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type'].replaceAll(' ', '+')))),)),
+    GetPage(name: selectRideMapLocation, page: () => SelectMapLocation(
+      riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type'].replaceAll(' ', '+')))),
+      address: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['address'].replaceAll(' ', '+')))),
+    )),
     GetPage(name: selectCarScreen, page: () => CarSelectionScreen()),
     GetPage(name: carDetailsScreen, page: () => CarDetailsScreen()),
     GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen()),
