@@ -108,7 +108,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                 height: 50, width: Dimensions.WEB_MAX_WIDTH,
                 color: Theme.of(context).colorScheme.background,
                 child: InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial")),
+                  onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", null)),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                     decoration: BoxDecoration(
@@ -150,7 +150,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                   itemBuilder: (context, index) {
                     return InkWell(
                       onTap: (){
-                        Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial"));
+                        Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", locationController.addressList[index]));
                       },
                       child: Container(
                         padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),

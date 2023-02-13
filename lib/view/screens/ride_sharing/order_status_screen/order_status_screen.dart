@@ -71,7 +71,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                             fontSize: Dimensions.fontSizeSmall),),
                   ),),
                   Positioned.fill(child: RippleButton(onTap: () {
-                    Get.toNamed(RouteHelper.getSelectRideMapLocationRoute('willArrived'));
+                    Get.toNamed(RouteHelper.getSelectRideMapLocationRoute('willArrived', null));
                   }))
                 ],
               ),

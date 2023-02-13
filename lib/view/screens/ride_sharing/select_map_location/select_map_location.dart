@@ -6,11 +6,9 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -37,8 +35,8 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
 
     print('-------rider type : ${widget.riderType}/ ${widget.address}');
 
-    Get.find<RiderController>().initializeData(widget.riderType);
-    Get.find<RiderController>().getInitialLocation();
+    Get.find<RiderController>().initializeData(widget.riderType, widget.address);
+    Get.find<RiderController>().getInitialLocation(widget.address);
   }
 
   @override
@@ -66,7 +64,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                       initialCameraPosition: CameraPosition(target: riderController.initialPosition,zoom: 15),
                       onMapCreated: (controller) {
                         riderController.setMapController(controller);
-                        riderController.getInitialLocation();
+                        riderController.getInitialLocation(widget.address);
                       },
                       polylines: Set<Polyline>.of(riderController.polyLines.values ?? []),
                     ),
@@ -101,9 +99,9 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                             child: Icon(Icons.remove, size: 20,color:Theme.of(context).primaryColor),
                           ),
                         ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
                         InkWell(
-                          onTap: () => riderController.getInitialLocation(),
+                          onTap: () => riderController.getInitialLocation(null),
                           child: Container(
                             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                             decoration: BoxDecoration(

@@ -72,9 +72,9 @@ class RiderController extends GetxController implements GetxService {
     update();
   }
 
-  void initializeData(String riderType) {
+  void initializeData(String riderType, AddressModel address) {
     print("riderType_initializeData:$riderType");
-    _fromAddress = Get.find<LocationController>().getUserAddress();
+    _fromAddress = address ?? Get.find<LocationController>().getUserAddress();
     _toAddress = null;
     _markers = {};
     _polyLines = {};
@@ -90,12 +90,16 @@ class RiderController extends GetxController implements GetxService {
     _mapController = mapController;
   }
 
-  Future<Position> getInitialLocation() async {
+  Future<Position> getInitialLocation(AddressModel address) async {
     Position _position;
     try {
-      await Geolocator.requestPermission();
-      _position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
-      _initialPosition = LatLng(_position.latitude, _position.longitude);
+      if(address == null){
+        await Geolocator.requestPermission();
+        _position = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+        _initialPosition = LatLng(_position.latitude, _position.longitude);
+      }else{
+        _initialPosition = LatLng(double.parse(address.latitude), double.parse(address.longitude));
+      }
       _mapController?.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 16));
       _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
       final Uint8List _liveMarkerIcon = await Get.find<RiderController>().getBytesFromAsset(Images.live_marker, 70);
