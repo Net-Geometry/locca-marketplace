@@ -38,6 +38,7 @@ class RiderController extends GetxController implements GetxService {
   int _riderRating = 0;
   bool _isReturnSameLocation = false;
   String _tripDateTime;
+  int _carType = 0;
 
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
@@ -61,6 +62,7 @@ class RiderController extends GetxController implements GetxService {
   bool get isReturnSameLocation => _isReturnSameLocation;
   int get activeBanner => _activeBanner;
   String get tripDateTime => _tripDateTime;
+  int get carType => _carType;
 
   List<String> cancelReasons = [
     'I don’t want to share',
@@ -69,6 +71,11 @@ class RiderController extends GetxController implements GetxService {
     'The price is not reasonable',
     'Pickup address is incorrect',
   ];
+
+  void setCarType(int index) {
+    _carType = index;
+    update();
+  }
 
   Future<void> setDateTime() async {
     DateTime pickedDate = await showDatePicker(

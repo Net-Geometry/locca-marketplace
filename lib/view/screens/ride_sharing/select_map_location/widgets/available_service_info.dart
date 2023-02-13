@@ -161,13 +161,15 @@ class AvailableServiceInfo extends StatelessWidget {
                         ServiceTypeCard(
                           rentType: 'hourly'.tr,
                           rentPrice: "45",
-                          isSelected: false,
+                          isSelected: riderController.carType == 0,
+                          onTap: () => riderController.setCarType(0),
                         ),
                         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                         ServiceTypeCard(
                           rentType: 'distance_wise'.tr,
                           rentPrice: "35",
-                          isSelected: true,
+                          isSelected: riderController.carType == 1,
+                          onTap: () => riderController.setCarType(1),
                         ),
                       ],
                     ),
