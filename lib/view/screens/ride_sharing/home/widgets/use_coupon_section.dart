@@ -10,6 +10,12 @@ class UseCouponSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
+      decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], blurRadius: 5, spreadRadius: 1)]
+      ),
+      padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_DEFAULT),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
@@ -31,7 +37,6 @@ class UseCouponSection extends StatelessWidget {
             ],
           ),
           Image.asset(Images.rider_use_coupon),
-          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,)
         ],
       ),
     );

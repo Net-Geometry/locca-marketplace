@@ -236,14 +236,19 @@ class LocationController extends GetxController implements GetxService {
     }
   }
 
-  Future<ResponseModel> addAddress(AddressModel addressModel, bool fromCheckout, int storeZoneId) async {
+  Future<ResponseModel> addAddress(AddressModel addressModel, bool fromCheckout, bool fromRide, int storeZoneId) async {
     _isLoading = true;
     update();
     Response response = await locationRepo.addAddress(addressModel);
     _isLoading = false;
     ResponseModel responseModel;
     if (response.statusCode == 200) {
-      if(fromCheckout && !response.body['zone_ids'].contains(storeZoneId)) {
+      if(fromRide){
+        getAddressList();
+        String message = response.body["message"];
+        responseModel = ResponseModel(true, message);
+      }
+      else if(fromCheckout && !response.body['zone_ids'].contains(storeZoneId)) {
         responseModel = ResponseModel(false, Get.find<SplashController>().configModel.moduleConfig.module.showRestaurantText
             ? 'your_selected_location_is_from_different_zone'.tr : 'your_selected_location_is_from_different_zone_store'.tr);
       }else {

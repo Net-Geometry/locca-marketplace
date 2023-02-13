@@ -14,29 +14,27 @@ class TopRatedCars extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
         Text(
-            'top_rated_cars'.tr,
-            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL,),
+          'top_rated_cars'.tr,
+          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+        ),
+        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
         Container(
           height: 177,
           child: ListView.builder(
               scrollDirection: Axis.horizontal,
-              itemCount: 3,
+              itemCount: 5,
+              physics: const BouncingScrollPhysics(),
               itemBuilder: (context,index){
             return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 2),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: 5),
               child: Container(
                 width: Get.width / 2.6,
                 decoration: BoxDecoration(
                   color:Theme.of(context).cardColor, borderRadius: BorderRadius.circular(5),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
-                      offset: Offset(0, 3.75), blurRadius: 9.29,
-                    )
-                  ],
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], offset: Offset(0, 3.75), blurRadius: 9.29)],
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),

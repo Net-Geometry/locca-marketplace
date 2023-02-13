@@ -22,7 +22,7 @@ class AddressInputWidget extends StatelessWidget {
 
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-        logo != null ? Image.asset(logo, height: 10, width: 10, color: Theme.of(context).primaryColor)
+        logo != null ? Image.asset(logo, height: 16, width: 16)
             : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
         SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 

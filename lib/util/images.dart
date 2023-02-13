@@ -138,6 +138,7 @@ class Images {
   static const String driver_icon = 'assets/image/driver_icon.png';
   static const String trip_completed_car = 'assets/image/trip_completed_car.png';
   static const String cancellation_icon = 'assets/image/cancellation_icon.png';
+  static const String to_marker = 'assets/image/to_marker.png';
   static const String banner1 = 'assets/image/banner1.png';
   static const String banner2 = 'assets/image/banner2.png';
 }

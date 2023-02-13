@@ -89,6 +89,7 @@ class AppConstants {
   static const String DM_REGISTER_URI = '/api/v1/auth/delivery-man/store';
   static const String REFUND_REASONS_URI = '/api/v1/customer/order/refund-reasons';
   static const String REFUND_REQUEST_URI = '/api/v1/customer/order/refund-request';
+  static const String DIRECTION_URI = '/api/v1/config/direction-api';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';

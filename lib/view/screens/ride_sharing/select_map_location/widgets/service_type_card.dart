@@ -15,7 +15,7 @@ class ServiceTypeCard extends StatelessWidget {
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
-          color: isSelected ?  Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).backgroundColor.withOpacity(.5),
+          color: isSelected ?  Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).colorScheme.background.withOpacity(.5),
           borderRadius: BorderRadius.all(Radius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL)),
           border:isSelected ?  Border.all(color: Theme.of(context).primaryColor.withOpacity(.5)):null,
         ),
@@ -56,7 +56,7 @@ class ServiceTypeCard extends StatelessWidget {
                               TextSpan(
                                   text: '/hr',
                                   style: robotoBold.copyWith(
-                                      color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
+                                      color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
                                       fontSize: Dimensions.fontSizeSmall)),
                             ],
                           ),

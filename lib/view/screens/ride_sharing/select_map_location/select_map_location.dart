@@ -33,44 +33,41 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
   void initState() {
     super.initState();
 
+    print('-------rider type : ${widget.riderType}');
+
     Get.find<RiderController>().initializeData(widget.riderType);
-    Get.find<RiderController>().getCurrentLocation();
+    Get.find<RiderController>().getInitialLocation();
   }
 
   @override
   Widget build(BuildContext context) {
-    print("rider_type_here:${widget.riderType}");
     return Scaffold(
-      appBar:ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(
-        title: 'location'.tr, leadingIcon: Images.module_icon,
-        onBackPressed: () {
-          Get.find<SplashController>().setModule(null);
-          Get.toNamed(RouteHelper.getInitialRoute());
-        },
-      ),
-
+      appBar:ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'location'.tr),
       body: GetBuilder<RiderController>(
         builder: (riderController){
           Completer<GoogleMapController> _mapCompleter = Completer<GoogleMapController>();
           if(riderController.mapController != null){
             _mapCompleter.complete(riderController.mapController);
           }
-          print("check_ride_status");
-         print(riderController.rideStatus);
           return ExpandableBottomSheet(
               background: Stack(
                 children: [
                   Animarker(
                     curve: Curves.easeIn,
+                    rippleRadius: 0.2,
+                    useRotation: true,
+                    duration: Duration(milliseconds: 2300),
+                    mapId: _mapCompleter.future.then<int>((value) => value.mapId),
+                    markers: riderController.markers.values.toSet(),
                     child: GoogleMap(
                       mapType: MapType.normal,
                       initialCameraPosition: CameraPosition(target: riderController.initialPosition,zoom: 15),
                       onMapCreated: (controller) {
                         riderController.setMapController(controller);
-                        riderController.getCurrentLocation();
+                        riderController.getInitialLocation();
                       },
+                      polylines: Set<Polyline>.of(riderController.polyLines.values ?? []),
                     ),
-                    mapId: _mapCompleter.future.then<int>((value) => value.mapId),
                   ),
 
 
@@ -104,7 +101,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                         ),
                         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
                         InkWell(
-                          onTap: () => riderController.getCurrentLocation(),
+                          onTap: () => riderController.getInitialLocation(),
                           child: Container(
                             padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                             decoration: BoxDecoration(
@@ -130,7 +127,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                       Column(mainAxisSize: MainAxisSize.min, children: [
 
                         AddressInputWidget(
-                          logo: Images.from_location, title: 'from'.tr, address: riderController.fromAddress.address,
+                          logo: Images.live_marker, title: 'from'.tr, address: riderController.fromAddress.address,
                           onTap: () async {
                             await Get.dialog(LocationSearchDialog(mapController: null, isPickedUp: null, isRider: true, isFrom: true));
                           },
@@ -154,7 +151,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                 ],
               ),
             persistentContentHeight: 310,
-            expandableContent:expandableContent(riderController.rideStatus,riderController)
+            expandableContent: expandableContent(riderController.rideStatus, riderController)
           );
         },
       ),
@@ -162,9 +159,8 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
   }
 
 
-  Widget expandableContent(RiderType riderType,RiderController riderController){
-    print("rider_type_name");
-    print(riderType.name);
+  Widget expandableContent(RiderType riderType, RiderController riderController){
+    print("===----- rider type name : ${riderType.name}");
     switch (riderType) {
       case RiderType.availableCar:
         return AvailableServiceInfo();

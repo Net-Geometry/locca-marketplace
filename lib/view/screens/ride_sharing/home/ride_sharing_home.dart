@@ -108,7 +108,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                 height: 50, width: Dimensions.WEB_MAX_WIDTH,
                 color: Theme.of(context).colorScheme.background,
                 child: InkWell(
-                  onTap: () {},
+                  onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial")),
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                     decoration: BoxDecoration(
@@ -131,144 +131,149 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-              AddAddressWidget(),
+              AddAddressWidget(isLogin: _isLoggedIn),
 
-              Text('saved_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-              ///check saved address list length
-              1 > 0 ?1 > 0 ?
-              locationController.addressList != null && locationController.addressList.length > 0 ? GridView.builder(
-                controller: ScrollController(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
-                  crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-                ),
-                itemCount: locationController.addressList.length > 3 ? 3 : locationController.addressList.length,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: (){
-                      Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial"));
-                    },
-                    child: Container(
-                      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              _isLoggedIn ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('saved_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                locationController.addressList != null && locationController.addressList.length > 0 ? GridView.builder(
+                  controller: ScrollController(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                    childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
+                    crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                  ),
+                  itemCount: locationController.addressList.length > 3 ? 3 : locationController.addressList.length,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return InkWell(
+                      onTap: (){
+                        Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial"));
+                      },
+                      child: Container(
+                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        ),
+                        child: Row(children: [
+
+                          Container(
+                            height: 33, width: 32, alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                                color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
+                            child: Image.asset(
+                              locationController.addressList[index].addressType == 'others' ? Images.address_journey :
+                              locationController.addressList[index].addressType == 'home' ? Images.address_home:
+                              Images.address_office,
+                              height: 13,
+                            ),
+                          ),
+                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                            Text(locationController.addressList[index].addressType, style: robotoMedium),
+                            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            Text(
+                              locationController.addressList[index].address, maxLines: 2, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(
+                                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
+                                  fontSize: Dimensions.fontSizeSmall),
+                            ),
+                          ])),
+                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+                          Icon(
+                            Icons.arrow_forward,
+                            color: Theme.of(context).primaryColor,
+                            size: 16,
+                          ),
+
+                        ]),
                       ),
-                      child: Row(children: [
+                    );
+                  },
+                ) : SizedBox(),
+                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
-                        Container(
-                          height: 33, width: 32, alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
-                              color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
-                          child: Image.asset(
-                            locationController.addressList[index].addressType == 'others' ? Images.address_journey :
-                            locationController.addressList[index].addressType == 'home' ? Images.address_home:
-                            Images.address_office,
-                            height: 13,
-                          ),
-                        ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-
-                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(locationController.addressList[index].addressType, style: robotoMedium),
-                          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                          Text(
-                            locationController.addressList[index].address, maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(
-                                color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
-                                fontSize: Dimensions.fontSizeSmall),
-                          ),
-                        ])),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
-
-                        Icon(
-                          Icons.arrow_forward,
-                          color: Theme.of(context).primaryColor,
-                          size: 16,
-                        ),
-
-                      ]),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('trip_history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                    InkWell(
+                      onTap: (){},
+                      child: Text('view_all'.tr, style: robotoBold.copyWith(
+                        color: Theme.of(context).primaryColor,
+                        decoration: TextDecoration.underline,
+                      )),
                     ),
-                  );
-                },
-              ) : SizedBox():
-
-              Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: locationController.addressList == null),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('trip_history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                  Text('view_all'.tr, style: robotoBold.copyWith(
-                    color: Theme.of(context).primaryColor,
-                    decoration: TextDecoration.underline,
-                  )),
-                ],
-              ),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-              ///check saved address list length
-              1 > 0 ?1 > 0 ?
-              GridView.builder(
-                controller: ScrollController(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
-                  crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                  ],
                 ),
-                itemCount: 3,
-                shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: (){},
-                    child: Container(
-                      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                      ),
-                      child: Row(children: [
+                SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                        Container(
-                          height: 55, width: 55, alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
-                              color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
-                          child: CustomImage(
-                            image:  '',
-                            height: 30, width: 30,
-                          ),
+                ///Trip history..
+                GridView.builder(
+                  controller: ScrollController(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                    childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
+                    crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                  ),
+                  itemCount: 3,
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return InkWell(
+                      onTap: (){},
+                      child: Container(
+                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        child: Row(children: [
 
-                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text('Dhanmondi to Mirpur DOHS ', style: robotoMedium),
-                          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                          Text(
-                            '\$144', maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(
-                                color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
-                                fontSize: Dimensions.fontSizeSmall),
+                          Container(
+                            height: 55, width: 55, alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                                borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                                color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
+                            child: CustomImage(
+                              image:  '',
+                              height: 30, width: 30,
+                            ),
                           ),
-                        ])),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                        Text('16th \n August',style: robotoRegular,),
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                            Text('Dhanmondi to Mirpur DOHS ', style: robotoMedium),
+                            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            Text(
+                              '\$144', maxLines: 2, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(
+                                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
+                                  fontSize: Dimensions.fontSizeSmall),
+                            ),
+                          ])),
+                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                      ]),
-                    ),
-                  );
-                },
-              ):
-              Center(child: Text('no_history_found'.tr)) : ParcelShimmer(isEnabled: locationController.addressList == null),
+                          Text('16th \n August',style: robotoRegular,),
+
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+
+              ]) : SizedBox(),
+
+
               TopRatedCars(),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
               UseCouponSection(),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
 

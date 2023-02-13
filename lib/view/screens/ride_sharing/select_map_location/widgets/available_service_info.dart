@@ -42,10 +42,7 @@ class AvailableServiceInfo extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),),
-                        Image.asset(
-                          Images.edit,
-                          width: 16.0,
-                          height: 16.0,),
+                        Image.asset(Images.edit, width: 16.0, height: 16.0),
                       ],
                     ),
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
@@ -57,16 +54,14 @@ class AvailableServiceInfo extends StatelessWidget {
                           Column(
                             children: [
                               Container(
-                                height: 33,
-                                width: 33,
+                                height: 33, width: 33,
                                 alignment: Alignment.center,
                                 decoration: riderContainerDecoration,
                                 child: Stack(
                                   alignment: AlignmentDirectional.center,
                                   children: [
                                     Container(
-                                      height: 18,
-                                      width: 18,
+                                      height: 18, width: 18,
                                       decoration: BoxDecoration(
                                         color: Theme.of(context).primaryColor,
                                         borderRadius: BorderRadius.all(Radius.circular(2)),
@@ -76,8 +71,9 @@ class AvailableServiceInfo extends StatelessWidget {
                                       height: 4,
                                       width: 4,
                                       decoration: BoxDecoration(
-                                          color: Theme.of(context).cardColor,
-                                          borderRadius: BorderRadius.all(Radius.circular(20))),
+                                        color: Theme.of(context).cardColor,
+                                        borderRadius: BorderRadius.all(Radius.circular(20)),
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -100,11 +96,12 @@ class AvailableServiceInfo extends StatelessWidget {
                           SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Padding(
                                 padding: const EdgeInsets.only(top: 5),
                                 child: RideAddressInfo(
-                                  title: "Mirpur DOHS",
+                                  title: riderController.fromAddress.address,
                                   subTitle: 'Road 9/a,house-666,Dhaka',
                                   isInsideCity:true,
                                 ),
@@ -112,7 +109,7 @@ class AvailableServiceInfo extends StatelessWidget {
                               Padding(
                                 padding: const EdgeInsets.only(bottom: 5),
                                 child: RideAddressInfo(
-                                  title: "Mirpur DOHS",
+                                  title: riderController.toAddress.address,
                                   subTitle: 'Road 9/a,house-666,Dhaka',
                                   isInsideCity:true,
                                 ),
@@ -165,7 +162,7 @@ class AvailableServiceInfo extends StatelessWidget {
                           rentPrice: "45",
                           isSelected: false,
                         ),
-                        SizedBox(width: 8,),
+                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                         ServiceTypeCard(
                           rentType: 'distance_wise'.tr,
                           rentPrice: "35",

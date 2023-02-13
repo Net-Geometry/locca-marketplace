@@ -749,5 +749,8 @@
   "your_trip_has_been_complete": "Your trip has been complete \n with cash payment",
   "how_was_your_service": "How was your service ?",
   "give_us_your_valuable_review": "Give us your valuable review",
-  "Completed": "Completed"
+  "Completed": "Completed",
+  "please_login_first": "Please login first",
+  "from": "From",
+  "to": "To"
 }
