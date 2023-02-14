@@ -27,10 +27,6 @@ class _CarSelectionScreenState extends State<CarSelectionScreen> {
   final ScrollController scrollController = ScrollController();
   final bool _ltr = Get.find<LocalizationController>().isLtr;
 
-  @override
-  void initState() {
-    super.initState();
-  }
 
 
   @override
