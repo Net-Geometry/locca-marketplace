@@ -55,14 +55,14 @@ class CarInfo extends StatelessWidget {
                           child: Text('cost_variation'.tr,style: robotoBold.copyWith(color: Theme.of(context).primaryColor),),
                         ),
                       ),
-                      Positioned.fill(child: RippleButton(onTap: () {
-                        Get.dialog(CostVariationsDialog(
-                          onYesPressed: () {
-
-                          },
-                        ));
-
-                      }))
+                      Positioned.fill(child: RippleButton(
+                          onTap: () {
+                            Get.dialog(CostVariationsDialog(
+                              onYesPressed: () {
+                              },
+                            ));
+                          }),
+                      )
 
                     ],
                   )

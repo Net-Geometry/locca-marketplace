@@ -57,7 +57,7 @@ import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
 import 'package:sixam_mart/view/screens/refer_and_earn/refer_and_earn_screen.dart';
 import 'package:sixam_mart/view/screens/ride_sharing/booking_checkout_screen/booking_checkout_screen.dart';
 import 'package:sixam_mart/view/screens/ride_sharing/car_details_screen/car_details_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/car_selection_screen.dart';
+import 'package:sixam_mart/view/screens/ride_sharing/select_car_screen.dart';
 import 'package:sixam_mart/view/screens/ride_sharing/order_status_screen/order_status_screen.dart';
 import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/select_map_location.dart';
 import 'package:sixam_mart/view/screens/ride_sharing/trip_completed_confermation/trip_completed_confirmation_screen.dart';
@@ -433,7 +433,7 @@ class RouteHelper {
       ),
     );
     }),
-    GetPage(name: selectCarScreen, page: () => CarSelectionScreen()),
+    GetPage(name: selectCarScreen, page: () => SelectCarScreen()),
     GetPage(name: carDetailsScreen, page: () => CarDetailsScreen()),
     GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen()),
     GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),

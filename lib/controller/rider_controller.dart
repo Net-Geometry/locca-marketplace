@@ -128,7 +128,7 @@ class RiderController extends GetxController implements GetxService {
         _initialPosition = LatLng(double.parse(address.latitude), double.parse(address.longitude));
       }
       _mapController?.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 16));
-      _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
+      // _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
       final Uint8List _liveMarkerIcon = await Get.find<RiderController>().getBytesFromAsset(Images.live_marker, 70);
       Marker _marker = Marker(
         markerId: _myMarkerId,
@@ -207,7 +207,7 @@ class RiderController extends GetxController implements GetxService {
 
     final Uint8List _fromMarkerIcon = await getBytesFromAsset(Images.live_marker, 70);
     Marker _fromMarker = Marker(
-      markerId: _fromMarkerId, position: _from,
+      markerId: _fromMarkerId, position: _from, visible: true,
       icon: BitmapDescriptor.fromBytes(_fromMarkerIcon),
     );
     _markers[_fromMarkerId] = _fromMarker;
@@ -229,7 +229,7 @@ class RiderController extends GetxController implements GetxService {
     final Uint8List _toMarkerIcon = await getBytesFromAsset(Images.to_marker, 70);
 
     Marker _fromMarker = Marker(
-      markerId: _fromMarkerId, position: from,
+      markerId: _fromMarkerId, position: from, visible: true,
       icon: BitmapDescriptor.fromBytes(_fromMarkerIcon),
     );
     _markers[_fromMarkerId] = _fromMarker;
@@ -238,7 +238,7 @@ class RiderController extends GetxController implements GetxService {
       icon: BitmapDescriptor.fromBytes(_toMarkerIcon),
     );
     _markers[_toMarkerId] = _toMarker;
-    _mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 200));
+    _mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 100));
     generatePolyLines(from: from, to: to);
     update();
   }

@@ -3,17 +3,13 @@ import 'package:get/get.dart';
 enum PageState {orderDetails, payment, complete}
 
 enum PaymentMethodName  {digitalPayment, COS}
+
 class BookingCheckoutController extends GetxController implements GetxService{
   PageState currentPage = PageState.orderDetails;
 
   var selectedPaymentMethod = PaymentMethodName.COS;
   bool showCoupon = false;
   bool cancelPayment = false;
-
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
 
   void cancelPaymentOption(){

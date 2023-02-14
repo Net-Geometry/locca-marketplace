@@ -94,27 +94,29 @@ class AvailableServiceInfo extends StatelessWidget {
                             ],
                           ),
                           SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                          Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 5),
-                                child: RideAddressInfo(
-                                  title: riderController.fromAddress.address,
-                                  subTitle: 'Road 9/a,house-666,Dhaka',
-                                  isInsideCity:true,
+                          Expanded(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 5),
+                                  child: RideAddressInfo(
+                                    title: riderController.fromAddress.address,
+                                    subTitle: 'Road 9/a,house-666,Dhaka',
+                                    isInsideCity:true,
+                                  ),
                                 ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 5),
-                                child: RideAddressInfo(
-                                  title: riderController.toAddress.address,
-                                  subTitle: 'Road 9/a,house-666,Dhaka',
-                                  isInsideCity:true,
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 5),
+                                  child: RideAddressInfo(
+                                    title: riderController.toAddress.address,
+                                    subTitle: 'Road 9/a,house-666,Dhaka',
+                                    isInsideCity:true,
+                                  ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           )
                         ],
                       ),

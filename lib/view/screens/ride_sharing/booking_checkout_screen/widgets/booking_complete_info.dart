@@ -14,6 +14,7 @@ class BookingCompleteInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
       child: Column(
         children: [
           SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),

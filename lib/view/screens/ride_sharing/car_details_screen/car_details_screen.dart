@@ -39,9 +39,11 @@ class CarDetailsScreen extends StatelessWidget {
                 CarInfo(),
               ],
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
             CarCost(),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
             ProviderDetails(),
           ],
         ),

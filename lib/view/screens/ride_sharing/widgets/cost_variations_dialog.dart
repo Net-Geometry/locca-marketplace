@@ -52,18 +52,18 @@ class CostVariationsDialog extends StatelessWidget {
                           TextSpan(
                             style: robotoRegular.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
-                              color:Theme.of(Get.context).textTheme.bodyText1.color.withOpacity(.5),
+                              color:Theme.of(Get.context).textTheme.bodyLarge.color.withOpacity(.5),
                             ),
                             children: [
                               TextSpan(
                                   text: '\$',
                                   style: robotoRegular.copyWith(
-                                      color: Theme.of(Get.context).textTheme.bodyText1.color,
+                                      color: Theme.of(Get.context).textTheme.bodyLarge.color,
                                       fontSize: Dimensions.fontSizeSmall)),
                               TextSpan(
                                   text: '85',
                                   style: robotoBold.copyWith(
-                                      color: Theme.of(Get.context).textTheme.bodyText1.color,
+                                      color: Theme.of(Get.context).textTheme.bodyLarge.color,
                                       fontSize: Dimensions.fontSizeExtraLarge)),
                               TextSpan(
                                   text: '/hr',
@@ -79,7 +79,12 @@ class CostVariationsDialog extends StatelessWidget {
                         ),
 
                         if(index == 0)
-                        Image.asset( Images.selectedPayIcon,scale: 3,)
+                        Container(
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                          padding: EdgeInsets.all(2),
+                          child: Icon(Icons.check, size: 12, color: Colors.white),
+                        ),
+
                       ],
                     ),
                   ),),

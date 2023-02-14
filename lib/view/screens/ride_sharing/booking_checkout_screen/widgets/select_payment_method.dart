@@ -19,7 +19,7 @@ class SelectPaymentMethod extends StatelessWidget {
         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
 
 
-        Image.asset(Images.digitalPay,scale: 2,),
+        Image.asset(Images.digitalPay, scale: 2),
         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
 
         Column(
@@ -49,6 +49,7 @@ class SelectPaymentMethod extends StatelessWidget {
           itemCount: 3,
             physics: NeverScrollableScrollPhysics(),
             shrinkWrap: true,
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
             itemBuilder: (context,index){
           return Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
@@ -79,7 +80,11 @@ class SelectPaymentMethod extends StatelessWidget {
                       ],
                     ),
                     if(index == 1)
-                    Image.asset(Images.selectedPayIcon,scale: 3,)
+                    Container(
+                      decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                      padding: EdgeInsets.all(2),
+                      child: Icon(Icons.check, size: 14, color: Colors.white),
+                    )
 
                   ],
                 ),

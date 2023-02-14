@@ -14,36 +14,35 @@ class BookingDetailsInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
+      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
       child: Column(
         children: [
           Container(
+            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
               color: Theme.of(context).cardColor,
               boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Row(
-                children: [
-                  Image.asset(
-                    Images.demo_car,
-                    width: 48,
-                    height: 46,),
-                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                  Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text('Range Rover-2020',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                      Row(
-                        children: [
-                          Image.asset(Images.demo_brand_car),
-                          Text("ABC rent a car",style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
-                        ],
-                      )
-                    ],
-                  )
-                ],
-              ),
+            child: Row(
+              children: [
+                Image.asset(
+                  Images.demo_car,
+                  width: 48,
+                  height: 46,),
+                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('Range Rover-2020',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                    Row(
+                      children: [
+                        Image.asset(Images.demo_brand_car),
+                        Text("ABC rent a car",style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
+                      ],
+                    )
+                  ],
+                )
+              ],
             ),
 
           ),

@@ -24,41 +24,38 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
-    Get.find<BookingCheckoutController>().updateState(PageState.orderDetails,shouldUpdate: false);
     super.initState();
+
+    Get.find<BookingCheckoutController>().updateState(PageState.orderDetails, shouldUpdate: false);
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout',),
-      body: Padding(
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        child: Column(
-          children: [
-            SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-            ///payment status section
+      body: Column(
+        children: [
+          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          ///payment status section
 
-            GetBuilder<BookingCheckoutController>(
-                builder: (bookingCheckoutController){
-                  return BookingCheckoutStepper(pageState: bookingCheckoutController.currentPage.name,);
-                }
-            ),
+          GetBuilder<BookingCheckoutController>(
+              builder: (bookingCheckoutController){
+                return BookingCheckoutStepper(pageState: bookingCheckoutController.currentPage.name,);
+              }
+          ),
 
 
-            GetBuilder<BookingCheckoutController>(
-                builder: (bookingCheckoutController){
-                  if(Get.find<BookingCheckoutController>().currentPage.name == 'orderDetails')
-                  return Expanded(child: BookingDetailsInfo());
-                  if(Get.find<BookingCheckoutController>().currentPage.name == 'payment' )
-                    return SelectPaymentMethod();
-                  return Expanded(child: BookingCompleteInfo());
-                }
-            )
-          ],
+          GetBuilder<BookingCheckoutController>(
+              builder: (bookingCheckoutController){
+                if(Get.find<BookingCheckoutController>().currentPage.name == 'orderDetails')
+                return Expanded(child: BookingDetailsInfo());
+                if(Get.find<BookingCheckoutController>().currentPage.name == 'payment' )
+                  return SelectPaymentMethod();
+                return Expanded(child: BookingCompleteInfo());
+              }
+          )
+        ],
 
-        ),
       ),
       bottomSheet: GetBuilder<BookingCheckoutController>(
         builder: (bookingCheckoutController){

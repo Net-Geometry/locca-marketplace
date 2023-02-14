@@ -18,22 +18,9 @@ class RideAddressInfo extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text.rich(
-          TextSpan(
-            children: [
-              TextSpan(
-                  text: title,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-              TextSpan(
-                  text: isInsideCity ?  '(inside city)' : '(outside city)',
-                  style: robotoRegular.copyWith(
-                      color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
-                      fontSize: Dimensions.fontSizeSmall)),
-            ],
-          ),
-        ),
-        Text(subTitle,
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
+        Text(title, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 1, overflow: TextOverflow.ellipsis),
+
+        Text(subTitle, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
       ],
     );
   }
