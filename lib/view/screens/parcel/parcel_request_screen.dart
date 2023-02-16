@@ -136,7 +136,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     Text('delivery_fee'.tr, style: robotoRegular),
                     Text(
                       parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(_charge),
-                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                     ),
                   ]),
                 ]))

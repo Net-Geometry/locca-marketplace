@@ -402,7 +402,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 _parcel ? SizedBox() : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('item_price'.tr, style: robotoRegular),
-                    Text(PriceConverter.convertPrice(_itemsPrice), style: robotoRegular),
+                    Text(PriceConverter.convertPrice(_itemsPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                   ]),
                   SizedBox(height: 10),
 
@@ -410,7 +410,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('addons'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(_addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
                     ],
                   ) : SizedBox(),
 
@@ -422,14 +422,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('subtotal'.tr+ ' ${_taxIncluded ? 'tax_included'.tr : ''}', style: robotoMedium),
-                      Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                      Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
                     ],
                   ) : SizedBox(),
                   SizedBox(height: Get.find<SplashController>().getModuleConfig(_order.moduleType).addOn ? 10 : 0),
 
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('discount'.tr, style: robotoRegular),
-                    Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
+                    Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
                   ]),
                   SizedBox(height: 10),
 
@@ -437,14 +437,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     Text('coupon_discount'.tr, style: robotoRegular),
                     Text(
                       '(-) ${PriceConverter.convertPrice(_couponDiscount)}',
-                      style: robotoRegular,
+                      style: robotoRegular, textDirection: TextDirection.ltr,
                     ),
                   ]) : SizedBox(),
                   SizedBox(height: _couponDiscount > 0 ? 10 : 0),
 
                   !_taxIncluded ?  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('vat_tax'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular),
+                    Text('(+) ${PriceConverter.convertPrice(_tax)}', style: robotoRegular, textDirection: TextDirection.ltr),
                   ]) : SizedBox(),
                   SizedBox(height: _taxIncluded ? 0 : 10),
 
@@ -452,7 +452,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text('delivery_man_tips'.tr, style: robotoRegular),
-                      Text('(+) ${PriceConverter.convertPrice(_dmTips)}', style: robotoRegular),
+                      Text('(+) ${PriceConverter.convertPrice(_dmTips)}', style: robotoRegular, textDirection: TextDirection.ltr),
                     ],
                   ) : SizedBox(),
                   SizedBox(height: _dmTips > 0 ? 10 : 0),
@@ -460,7 +460,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     Text('delivery_fee'.tr, style: robotoRegular),
                     _deliveryCharge > 0 ? Text(
-                      '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular,
+                      '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
                     ) : Text('free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                   ]),
                 ]),
@@ -475,7 +475,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
                   )),
                   Text(
-                    PriceConverter.convertPrice(_total),
+                    PriceConverter.convertPrice(_total), textDirection: TextDirection.ltr,
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                   ),
                 ]),

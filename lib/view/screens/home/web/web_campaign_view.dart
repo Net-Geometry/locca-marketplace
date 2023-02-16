@@ -119,7 +119,7 @@ class WebCampaignView extends StatelessWidget {
                             Expanded(
                               child: Text(
                                 PriceConverter.convertPrice(campaignController.itemCampaignList[index].price),
-                                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                               ),
                             ),
                             Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),

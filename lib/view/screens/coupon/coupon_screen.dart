@@ -152,7 +152,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                 Text(
                                   PriceConverter.convertPrice(couponController.couponList[index].minPurchase),
                                   style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                                 ),
                               ]),
 
@@ -166,7 +166,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                 Text(
                                   PriceConverter.convertPrice(couponController.couponList[index].maxDiscount),
                                   style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                                 ),
                               ]),
 

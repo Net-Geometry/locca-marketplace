@@ -147,7 +147,7 @@ class ItemWidget extends StatelessWidget {
 
                     Text(
                       PriceConverter.convertPrice(item.price, discount: _discount, discountType: _discountType),
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                     ),
                     SizedBox(width: _discount > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
@@ -157,7 +157,7 @@ class ItemWidget extends StatelessWidget {
                         fontSize: Dimensions.fontSizeExtraSmall,
                         color: Theme.of(context).disabledColor,
                         decoration: TextDecoration.lineThrough,
-                      ),
+                      ), textDirection: TextDirection.ltr,
                     ) : SizedBox(),
 
                   ]),
