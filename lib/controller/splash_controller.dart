@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
@@ -101,11 +103,7 @@ class SplashController extends GetxController implements GetxService {
     _module = module;
     splashRepo.setModule(module);
     if(module != null) {
-      if(module.moduleType == 'ride_sharing'){
-        _configModel.moduleConfig.module = Module(isParcel: false, isRide: true);
-      }else{
-        _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
-      }
+      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
       splashRepo.setCacheModule(module);
       Get.find<CartController>().getCartData();
     }
@@ -133,7 +131,6 @@ class SplashController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _moduleList = [];
       response.body.forEach((storeCategory) => _moduleList.add(ModuleModel.fromJson(storeCategory)));
-      _moduleList.add(ModuleModel(id: 12, moduleType: 'ride_sharing', moduleName: 'Ride Sharing'));
     } else {
       ApiChecker.checkApi(response);
     }

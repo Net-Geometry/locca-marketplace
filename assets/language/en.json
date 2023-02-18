@@ -752,5 +752,9 @@
   "Completed": "Completed",
   "please_login_first": "Please login first",
   "from": "From",
-  "to": "To"
+  "to": "To",
+  "seat": "Seat",
+  "ac": "Ac",
+  "non_ac": "Non Ac",
+  "completed_trip": "Completed Trip"
 }

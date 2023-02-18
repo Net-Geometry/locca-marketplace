@@ -5,10 +5,14 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/rider_model.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -39,9 +43,11 @@ class RiderController extends GetxController implements GetxService {
   bool _isReturnSameLocation = false;
   String _tripDateTime;
   int _carType = 0;
+  double _distance = -1;
 
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
+  VehicleModel _vehicleModel;
 
   MarkerId _myMarkerId = MarkerId('my_marker');
   MarkerId _fromMarkerId = MarkerId('from_marker');
@@ -63,6 +69,8 @@ class RiderController extends GetxController implements GetxService {
   int get activeBanner => _activeBanner;
   String get tripDateTime => _tripDateTime;
   int get carType => _carType;
+  double get distance => _distance;
+  VehicleModel get vehicleModel => _vehicleModel;
 
   List<String> cancelReasons = [
     'I don’t want to share',
@@ -115,6 +123,26 @@ class RiderController extends GetxController implements GetxService {
 
   void setMapController(GoogleMapController mapController) {
     _mapController = mapController;
+  }
+
+  Future<void> getVehiclesList(TaxiVehicleFilterBody body, int offset, {bool isUpdate = false}) async{
+    if(offset == 1) {
+      _vehicleModel = null;
+      if(isUpdate) {
+        update();
+      }
+    }
+    Response response = await riderRepo.getVehiclesList(body, offset);
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _vehicleModel = VehicleModel.fromJson(response.body);
+      }else {
+        _vehicleModel = VehicleModel.fromJson(response.body);
+      }
+      update();
+    } else {
+      ApiChecker.checkApi(response);
+    }
   }
 
   Future<Position> getInitialLocation(AddressModel address) async {
@@ -239,7 +267,9 @@ class RiderController extends GetxController implements GetxService {
     );
     _markers[_toMarkerId] = _toMarker;
     _mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 100));
+
     generatePolyLines(from: from, to: to);
+    _distance = await Get.find<OrderController>().getDistanceInKM(from, to);
     update();
   }
 

@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -11,14 +15,17 @@ import 'widgets/car_info.dart';
 import 'widgets/provider_details.dart';
 
 class CarDetailsScreen extends StatelessWidget {
-  const CarDetailsScreen({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  final TaxiVehicleFilterBody filterBody;
+  const CarDetailsScreen({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
 
+    print('---------->> ${filterBody.fareCategory}');
     return Scaffold(
       appBar: CustomAppBar(title: 'car_details'.tr),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
         child: Column(
           children: [
@@ -32,19 +39,20 @@ class CarDetailsScreen extends StatelessWidget {
                         child: CustomImage(
                             height: 200,
                             width: double.infinity,
-                            image: 'https://images.pexels.com/photos/210019/pexels-photo-210019.jpeg?auto=compress&cs=tinysrgb&w=800')),
-                    SizedBox(height: 170,)
+                            image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${vehicle.carImages.isNotEmpty ? vehicle.carImages[0] : ''}')),
+                    SizedBox(height: 170)
                   ],
                 ),
-                CarInfo(),
+                CarInfo(vehicle: vehicle),
               ],
             ),
             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-            CarCost(),
+            CarCost(vehicle: vehicle, fareCategory: filterBody.fareCategory),
             SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-            ProviderDetails(),
+            ProviderDetails(vehicle: vehicle),
+            SizedBox(height: 100)
           ],
         ),
       ),
@@ -68,19 +76,19 @@ class CarDetailsScreen extends StatelessWidget {
                     Row(
                       children: [
                         Text(
-                          'total'.tr,
+                          'total'.tr + ': ',
                           style: robotoRegular.copyWith(
-                              color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.4),
+                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
                           ),),
                         Text(
-                          '(6.3 km)',
+                          '${filterBody.distance}km',
                           style: robotoRegular.copyWith(
-                              color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.4),
+                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
                           ),),
 
                       ],
                     ),
-                    Text('\$689.87',style: robotoMedium.copyWith(
+                    Text(PriceConverter.convertPrice(filterBody.distance * vehicle.insidePerKmCharge), style: robotoMedium.copyWith(
                       fontSize: Dimensions.fontSizeDefault,
                         color: Theme.of(context).primaryColor),)
                   ],

@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 
 class TripHistoryItem extends StatelessWidget {
   const TripHistoryItem({Key key}) : super(key: key);

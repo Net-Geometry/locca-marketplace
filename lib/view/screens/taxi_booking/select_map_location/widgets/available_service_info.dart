@@ -1,13 +1,16 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/service_type_card.dart';
 import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/service_type_card.dart';
 import 'dotted_line.dart';
 import 'pick_and_destination_address_info.dart';
 
@@ -161,14 +164,14 @@ class AvailableServiceInfo extends StatelessWidget {
                     Row(
                       children: [
                         ServiceTypeCard(
-                          rentType: 'hourly'.tr,
+                          rentType: 'hourly'.tr + '(hr)',
                           rentPrice: "45",
                           isSelected: riderController.carType == 0,
                           onTap: () => riderController.setCarType(0),
                         ),
                         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                         ServiceTypeCard(
-                          rentType: 'distance_wise'.tr,
+                          rentType: 'distance_wise'.tr + '(km)',
                           rentPrice: "35",
                           isSelected: riderController.carType == 1,
                           onTap: () => riderController.setCarType(1),
@@ -195,7 +198,12 @@ class AvailableServiceInfo extends StatelessWidget {
                 child: CustomButton(
                   buttonText: 'confirm_and_search_car'.tr,
                   onPressed: (){
-                    Get.toNamed(RouteHelper.getSelectCarScreenRoute());
+                    TaxiVehicleFilterBody _taxiBody = TaxiVehicleFilterBody(
+                      from: riderController.fromAddress, to: riderController.toAddress,
+                      fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
+                      distance: riderController.distance, filterType: 'top_rated',
+                    );
+                    Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
                   },
                 ),
               ),

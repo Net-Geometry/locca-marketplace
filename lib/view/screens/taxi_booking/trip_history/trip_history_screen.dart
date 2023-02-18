@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/widgets/trip_history_list.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/widgets/trip_history_list.dart';
 
 class TripHistoryScreen extends StatefulWidget {
   @override

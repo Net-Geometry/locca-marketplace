@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
 class RippleButton extends StatelessWidget {
-  const RippleButton({Key key, @required this.onTap}) : super(key: key);
+  const RippleButton({Key key, @required this.onTap, @required this.radius}) : super(key: key);
   final GestureTapCallback onTap;
+  final double radius;
 
   @override
   Widget build(BuildContext context) {
@@ -11,6 +12,7 @@ class RippleButton extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         hoverColor: Colors.transparent,
+        radius: radius,
       ),
     );
   }

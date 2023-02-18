@@ -2,7 +2,9 @@ import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
+import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -10,12 +12,13 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 import 'widgets/car_filter_widget.dart';
 import 'widgets/rider_car_list.dart';
 
 class SelectCarScreen extends StatefulWidget {
-  const SelectCarScreen({Key key}) : super(key: key);
+  final TaxiVehicleFilterBody filterBody;
+  const SelectCarScreen({Key key, @required this.filterBody}) : super(key: key);
 
   @override
   State<SelectCarScreen> createState() => _SelectCarScreenState();
@@ -25,6 +28,13 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
   final ScrollController scrollController = ScrollController();
 
 
+  @override
+  void initState() {
+    super.initState();
+
+    Get.find<RiderController>().getVehiclesList(widget.filterBody, 1);
+
+  }
 
   @override
   void dispose() {
@@ -66,55 +76,64 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                           child: Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              Row(
-                                children: [
-                                  Column(
-                                    children: [
-                                      Stack(
-                                        alignment: AlignmentDirectional.center,
-                                        children: [
-                                          Container(
-                                            height: 15,
-                                            width: 15,
-                                            decoration: BoxDecoration(
-                                              border: Border.all(color: Theme.of(context).primaryColor),
-                                              borderRadius: BorderRadius.all(Radius.circular(2)),
+                              Expanded(
+                                child: Row(
+                                  children: [
+                                    Column(
+                                      children: [
+                                        Stack(
+                                          alignment: AlignmentDirectional.center,
+                                          children: [
+                                            Container(
+                                              height: 15,
+                                              width: 15,
+                                              decoration: BoxDecoration(
+                                                border: Border.all(color: Theme.of(context).primaryColor),
+                                                borderRadius: BorderRadius.all(Radius.circular(2)),
+                                              ),
                                             ),
-                                          ),
-                                          Container(
-                                            height: 4,
-                                            width: 4,
-                                            decoration: BoxDecoration(
-                                                color: Theme.of(context).primaryColor,
-                                                borderRadius: BorderRadius.all(Radius.circular(20))),
+                                            Container(
+                                              height: 4,
+                                              width: 4,
+                                              decoration: BoxDecoration(
+                                                  color: Theme.of(context).primaryColor,
+                                                  borderRadius: BorderRadius.all(Radius.circular(20))),
+                                            ),
+                                          ],
+                                        ),
+                                        DottedLine(
+                                          lineLength: 12,
+                                          direction: Axis.vertical,
+                                          dashLength: 3,
+                                          dashGapLength: 1  ,
+                                          dashColor: Theme.of(context).primaryColor,
+                                        ),
+                                        Icon(Icons.location_on_outlined,color: Theme.of(context).primaryColor,),
+                                      ],
+                                    ),
+                                    SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
+                                    Expanded(
+                                      child: Column(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          Text("${widget.filterBody.from.address}",
+                                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
+                                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
+                                          ),),
+                                          SizedBox(height: 18),
+                                          Text("${widget.filterBody.to.address}",
+                                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
+                                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7),
+                                            ),
                                           ),
                                         ],
                                       ),
-                                      DottedLine(
-                                        lineLength: 12,
-                                        direction: Axis.vertical,
-                                        dashLength: 3,
-                                        dashGapLength: 1  ,
-                                        dashColor: Theme.of(context).primaryColor,
-                                      ),
-                                      Icon(Icons.location_on_outlined,color: Theme.of(context).primaryColor,),
-                                    ],
-                                  ),
-                                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                                  Column(
-                                    children: [
-                                      Text("Mirpur DOHS (inside city)",style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeSmall,
-                                          color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
-                                      ),),
-                                      SizedBox(height: 18,),
-                                      Text("Dhanmondi 32 (inside city)",style: robotoMedium.copyWith(
-                                          fontSize: Dimensions.fontSizeSmall,
-                                          color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
-                                      ),),
-                                    ],
-                                  ),
-                                ],
+                                    ),
+                                  ],
+                                ),
                               ),
                               Text('see_details'.tr,style: robotoMedium.copyWith(
                                 color: Theme.of(context).primaryColor,
@@ -152,18 +171,26 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
               ),
 
               Expanded(
-                child: Container(
-                  width: Dimensions.WEB_MAX_WIDTH,
-                  decoration: BoxDecoration(color: Theme.of(context).cardColor,),
-                  child: SingleChildScrollView(
-                    child: PaginatedListView(
-                      offset: 1,
-                      onPaginate: (int offset) => print("okay") ,
-                      scrollController: scrollController,
-                      totalSize: 10,
-                      itemView: RiderCarList(),
-                    ),
-                  ),
+                child: GetBuilder<RiderController>(
+                  builder: (riderController) {
+                    return riderController.vehicleModel != null ? RefreshIndicator(
+                      onRefresh: () async => await riderController.getVehiclesList(widget.filterBody, 1, isUpdate: true),
+                      child: Container(
+                        width: Dimensions.WEB_MAX_WIDTH,
+                        decoration: BoxDecoration(color: Theme.of(context).cardColor),
+                        child: SingleChildScrollView(
+                          controller: scrollController,
+                          child: PaginatedListView(
+                            offset: riderController.vehicleModel != null ? riderController.vehicleModel.offset : null,
+                            onPaginate: (int offset) async => await riderController.getVehiclesList(widget.filterBody, offset),
+                            scrollController: scrollController,
+                            totalSize: riderController.vehicleModel != null ? riderController.vehicleModel.totalSize : null,
+                            itemView: RiderCarList(vehicleModel: riderController.vehicleModel, filterBody: widget.filterBody),
+                          ),
+                        ),
+                      ),
+                    ) : Center(child: CircularProgressIndicator());
+                  }
                 ),
               )
 

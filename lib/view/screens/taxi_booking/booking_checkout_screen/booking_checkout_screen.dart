@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/payment_complete_dialog.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/booking_checkout_screen/widgets/booking_checkout_stepper.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/widgets/booking_checkout_stepper.dart';
 import 'widgets/booking_complete_info.dart';
 import 'widgets/booking_details_info.dart';
 import 'widgets/select_payment_method.dart';

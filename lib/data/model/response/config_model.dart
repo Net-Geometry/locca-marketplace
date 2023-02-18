@@ -300,6 +300,8 @@ class BaseUrls {
   String landingPageImageUrl;
   String businessLogoUrl;
   String refundImageUrl;
+  String vehicleImageUrl;
+  String vehicleBrandImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -320,6 +322,8 @@ class BaseUrls {
         this.landingPageImageUrl,
         this.businessLogoUrl,
         this.refundImageUrl,
+        this.vehicleImageUrl,
+        this.vehicleBrandImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -341,6 +345,8 @@ class BaseUrls {
     landingPageImageUrl = json['landing_page_image_url'];
     businessLogoUrl = json['business_logo_url'];
     refundImageUrl = json['refund_image_url'];
+    vehicleImageUrl = json['vehicle_image_url'];
+    vehicleBrandImageUrl = json['vehicle_brand_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -363,6 +369,8 @@ class BaseUrls {
     data['landing_page_image_url'] = this.landingPageImageUrl;
     data['business_logo_url'] = this.businessLogoUrl;
     data['refund_image_url'] = this.refundImageUrl;
+    data['vehicle_image_url'] = this.vehicleImageUrl;
+    data['vehicle_brand_image_url'] = this.vehicleBrandImageUrl;
     return data;
   }
 }
@@ -435,7 +443,7 @@ class Module {
   bool orderAttachment;
   bool showRestaurantText;
   bool isParcel;
-  bool isRide;
+  bool isTaxi;
   bool newVariation;
   String description;
 
@@ -449,7 +457,7 @@ class Module {
         this.orderAttachment,
         this.showRestaurantText,
         this.isParcel,
-        this.isRide,
+        this.isTaxi,
         this.newVariation,
         this.description,
       });
@@ -463,7 +471,7 @@ class Module {
     orderAttachment = json['order_attachment'];
     showRestaurantText = json['show_restaurant_text'];
     isParcel = json['is_parcel'];
-    isRide = json['is_ride'] ?? false;
+    isTaxi = json['is_taxi'];
     newVariation = json['new_variation'];
     description = json['description'];
   }
@@ -479,7 +487,7 @@ class Module {
     data['order_attachment'] = this.orderAttachment;
     data['show_restaurant_text'] = this.showRestaurantText;
     data['is_parcel'] = this.isParcel;
-    data['is_ride'] = this.isRide;
+    data['is_taxi'] = this.isTaxi;
     data['new_variation'] = this.newVariation;
     data['description'] = this.description;
     return data;

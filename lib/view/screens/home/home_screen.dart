@@ -30,7 +30,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/home/ride_sharing_home.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/home/ride_sharing_home.dart';
 
 class HomeScreen extends StatefulWidget {
 
@@ -95,14 +95,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return GetBuilder<SplashController>(builder: (splashController) {
       bool _showMobileModule = !ResponsiveHelper.isDesktop(context) && splashController.module == null && splashController.configModel.module == null;
       bool _isParcel = splashController.module != null && splashController.configModel.moduleConfig.module.isParcel;
-      bool _isRideSharing = splashController.module != null && splashController.configModel.moduleConfig.module.isRide;
+      bool _isTaxiBooking = splashController.module != null && splashController.configModel.moduleConfig.module.isTaxi;
 
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? WebMenuBar() : null,
         endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
             ? Theme.of(context).colorScheme.background : null,
-        body: _isRideSharing ? RiderHomeScreen() : _isParcel ? ParcelCategoryScreen() : SafeArea(
+        body: _isTaxiBooking ? RiderHomeScreen() : _isParcel ? ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
               if(Get.find<SplashController>().module != null) {

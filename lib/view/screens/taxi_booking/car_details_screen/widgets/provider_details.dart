@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class ProviderDetails extends StatelessWidget {
-  const ProviderDetails({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  const ProviderDetails({Key key, @required this.vehicle}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,15 +22,22 @@ class ProviderDetails extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('provider_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-            _providerDetailsItem("provider".tr,'ABC rent a car'),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-            _providerDetailsItem("name".tr,'Jone doe'),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-            _providerDetailsItem("contact".tr,'01701111111'),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-            _providerDetailsItem("address".tr,'House 666/668, Road 09 Dhaka, 1216')
+            Text('provider_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+            _providerDetailsItem("name".tr, vehicle.provider.name),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+            _providerDetailsItem("contact".tr, vehicle.provider.phone),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+            _providerDetailsItem("email".tr, vehicle.provider.email),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+            _providerDetailsItem("address".tr, vehicle.provider.address),
+            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+            _providerDetailsItem("completed_trip".tr, vehicle.provider.completedTrip.toString()),
           ],
         ),
       ),

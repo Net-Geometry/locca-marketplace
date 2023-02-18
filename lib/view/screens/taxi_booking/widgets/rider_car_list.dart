@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/ripple_button.dart';
 import 'rider_car_card.dart';
 
 class RiderCarList extends StatelessWidget {
-  const RiderCarList({Key key}) : super(key: key);
+  final VehicleModel vehicleModel;
+  final TaxiVehicleFilterBody filterBody;
+  const RiderCarList({Key key, @required this.vehicleModel, @required this.filterBody}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
       key: UniqueKey(),
       padding: EdgeInsets.zero,
-      gridDelegate:
-      SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ?
         Dimensions.PADDING_SIZE_LARGE : 3,
@@ -25,16 +25,9 @@ class RiderCarList extends StatelessWidget {
       ),
       physics: NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      itemCount: 3,
+      itemCount: vehicleModel.vehicles.length,
       itemBuilder: (context,index){
-        return Stack(
-          children: [
-            RiderCarCard(),
-            Positioned.fill(child: RippleButton(onTap: () {
-              Get.toNamed(RouteHelper.getCarDetailsScreen(),);
-            }))
-          ],
-        );
+        return RiderCarCard(vehicle: vehicleModel.vehicles[index], filterBody: filterBody);
       },
     );
   }

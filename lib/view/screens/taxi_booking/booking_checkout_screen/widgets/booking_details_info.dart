@@ -5,8 +5,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/dotted_line.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/widgets/pick_and_destination_address_info.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 
 class BookingDetailsInfo extends StatelessWidget {
   const BookingDetailsInfo({Key key}) : super(key: key);

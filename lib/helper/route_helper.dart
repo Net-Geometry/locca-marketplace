@@ -4,6 +4,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
@@ -11,6 +12,7 @@ import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/view/base/image_viewer_screen.dart';
@@ -55,13 +57,6 @@ import 'package:sixam_mart/view/screens/parcel/parcel_request_screen.dart';
 import 'package:sixam_mart/view/screens/profile/profile_screen.dart';
 import 'package:sixam_mart/view/screens/profile/update_profile_screen.dart';
 import 'package:sixam_mart/view/screens/refer_and_earn/refer_and_earn_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/booking_checkout_screen/booking_checkout_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/car_details_screen/car_details_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_car_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/order_status_screen/order_status_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/select_map_location/select_map_location.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/trip_completed_confermation/trip_completed_confirmation_screen.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/trip_history/trip_history_screen.dart';
 import 'package:sixam_mart/view/screens/store/all_store_screen.dart';
 import 'package:sixam_mart/view/screens/store/campaign_screen.dart';
 import 'package:sixam_mart/view/screens/store/store_item_search_screen.dart';
@@ -70,6 +65,13 @@ import 'package:sixam_mart/view/screens/store/review_screen.dart';
 import 'package:sixam_mart/view/screens/search/search_screen.dart';
 import 'package:sixam_mart/view/screens/splash/splash_screen.dart';
 import 'package:sixam_mart/view/screens/support/support_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/booking_checkout_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_details_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_car_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/select_map_location.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/trip_completed_confermation/trip_completed_confirmation_screen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/trip_history/trip_history_screen.dart';
 import 'package:sixam_mart/view/screens/update/update_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -257,8 +259,15 @@ class RouteHelper {
     }
     return '$selectRideMapLocation?rider_type=$_riderType&address=$_address';
   }
-  static String getSelectCarScreenRoute() => '$selectCarScreen';
-  static String getCarDetailsScreen() => '$carDetailsScreen';
+  static String getSelectCarScreenRoute(TaxiVehicleFilterBody filterBody){
+    String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
+    return '$selectCarScreen?body=$_body';
+  }
+  static String getCarDetailsScreen(Vehicles vehicle, TaxiVehicleFilterBody filterBody) {
+    String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
+    String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
+    return '$carDetailsScreen?vehicle=$_vehicle&body=$_body';
+  }
   static String getBookingCheckoutScreen() => '$bookingCheckoutScreen';
   static String getTripHistoryScreen() => '$tripHistoryScreen';
   static String getOrderStatusScreen() => '$orderStatusScreen';
@@ -433,8 +442,13 @@ class RouteHelper {
       ),
     );
     }),
-    GetPage(name: selectCarScreen, page: () => SelectCarScreen()),
-    GetPage(name: carDetailsScreen, page: () => CarDetailsScreen()),
+    GetPage(name: selectCarScreen, page: () => SelectCarScreen(
+        filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+')))))),
+    ),
+    GetPage(name: carDetailsScreen, page: () => CarDetailsScreen(
+      vehicle: Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+'))))),
+      filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
+    )),
     GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen()),
     GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),
     GetPage(name: orderStatusScreen, page: () => OrderStatusScreen()),

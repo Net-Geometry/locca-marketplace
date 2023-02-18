@@ -1,24 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/ripple_button.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/widgets/cost_variations_dialog.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/widgets/cost_variations_dialog.dart';
 
 
 class CarInfo extends StatelessWidget {
-  const CarInfo({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  const CarInfo({Key key, @required this.vehicle}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     List carFeatureList = [
-      {'icon': Images.rider_seat, 'name': 'Four'},
-      {'icon': Images.petrol_icon, 'name': 'Petrol'},
-      {'icon': Images.rider_km, 'name': '220km/h'},
-      {'icon': Images.car_hp, 'name': '4664cc'},
+      {'icon': Images.rider_seat, 'name': '${vehicle.seatingCapacity} ${'seat'.tr}'},
+      {'icon': Images.petrol_icon, 'name': '${vehicle.fuelType}'},
+      {'icon': Images.rider_km, 'name': '${vehicle.engineCapacity}${vehicle.mileageType}'},
+      {'icon': Images.car_hp, 'name': '${vehicle.engineCapacity}cc'},
       {'icon': Images.rider_seat, 'name': 'Auto'},
-      {'icon': Images.ac_icon, 'name': 'AC'},
+      {'icon': Images.ac_icon, 'name': '${vehicle.airCondition == 'yes' ? 'ac'.tr : 'non_ac'.tr}'},
     ];
 
     return Card(
@@ -38,7 +40,7 @@ class CarInfo extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text("Range Rover-2020",style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                  Text(vehicle.name, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
                   Stack(
                     children: [
                       Container(
@@ -56,6 +58,7 @@ class CarInfo extends StatelessWidget {
                         ),
                       ),
                       Positioned.fill(child: RippleButton(
+                        radius: Dimensions.RADIUS_DEFAULT,
                           onTap: () {
                             Get.dialog(CostVariationsDialog(
                               onYesPressed: () {
@@ -72,15 +75,16 @@ class CarInfo extends StatelessWidget {
                 children: [
                   Image.asset(Images.star_fill,height: 10,width: 10,),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL,),
-                  Text('5.0,',style: robotoRegular.copyWith(
+                  Text('${vehicle.avgRating},',style: robotoRegular.copyWith(
                     fontSize: Dimensions.fontSizeSmall,
                   ),),
                   Text(
-                    "(45 Review)",
+                    "(${vehicle.ratingCount} ${'review'.tr})",
                     style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeSmall,
-                      color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
-                    ),)
+                      color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
+                    ),
+                  ),
                 ],
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),

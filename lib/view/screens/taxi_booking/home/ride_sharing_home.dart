@@ -14,7 +14,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
-import 'package:sixam_mart/view/screens/ride_sharing/home/widgets/rider_app_bar.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/home/widgets/rider_app_bar.dart';
 import 'widgets/add_address_widget.dart';
 import 'widgets/top_rated_cars_widget.dart';
 import 'widgets/use_coupon_section.dart';
