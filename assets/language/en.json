@@ -756,5 +756,6 @@
   "seat": "Seat",
   "ac": "Ac",
   "non_ac": "Non Ac",
-  "completed_trip": "Completed Trip"
+  "completed_trip": "Completed Trip",
+  "taxi_coupon": "Taxi Coupon"
 }

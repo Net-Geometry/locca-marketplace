@@ -3,12 +3,14 @@ class ZoneResponseModel {
   List<int> _zoneIds;
   String _message;
   List<ZoneData> _zoneData;
-  ZoneResponseModel(this._isSuccess, this._message, this._zoneIds, this._zoneData);
+  List<int> _areaIds;
+  ZoneResponseModel(this._isSuccess, this._message, this._zoneIds, this._zoneData, this._areaIds);
 
   String get message => _message;
   List<int> get zoneIds => _zoneIds;
   bool get isSuccess => _isSuccess;
   List<ZoneData> get zoneData => _zoneData;
+  List<int> get areaIds => _areaIds;
 }
 
 class ZoneData {

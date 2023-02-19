@@ -11,6 +11,7 @@ class CouponController extends GetxController implements GetxService {
   CouponController({@required this.couponRepo});
 
   List<CouponModel> _couponList;
+  List<CouponModel> _taxiCouponList;
   CouponModel _coupon;
   double _discount = 0.0;
   bool _isLoading = false;
@@ -21,12 +22,24 @@ class CouponController extends GetxController implements GetxService {
   bool get isLoading => _isLoading;
   bool get freeDelivery => _freeDelivery;
   List<CouponModel> get couponList => _couponList;
+  List<CouponModel> get taxiCouponList => _taxiCouponList;
 
   Future<void> getCouponList() async {
     Response response = await couponRepo.getCouponList();
     if (response.statusCode == 200) {
       _couponList = [];
       response.body.forEach((category) => _couponList.add(CouponModel.fromJson(category)));
+      update();
+    } else {
+      ApiChecker.checkApi(response);
+    }
+  }
+
+  Future<void> getTaxiCouponList() async {
+    Response response = await couponRepo.getTaxiCouponList();
+    if (response.statusCode == 200) {
+      _taxiCouponList = [];
+      response.body.forEach((category) => _taxiCouponList.add(CouponModel.fromJson(category)));
       update();
     } else {
       ApiChecker.checkApi(response);

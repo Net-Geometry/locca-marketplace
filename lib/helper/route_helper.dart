@@ -70,6 +70,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_deta
 import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_car_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/select_map_location.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/taxi_coupon_screen/TaxiCouponScreen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_completed_confermation/trip_completed_confirmation_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_history/trip_history_screen.dart';
 import 'package:sixam_mart/view/screens/update/update_screen.dart';
@@ -140,6 +141,7 @@ class RouteHelper {
   static const String tripHistoryScreen = '/trip-history-screen';
   static const String orderStatusScreen = '/order-status-screen';
   static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
+  static const String taxiCouponScreen = '/taxi-coupon-screen';
 
 
   static String getInitialRoute() => '$initial';
@@ -272,6 +274,7 @@ class RouteHelper {
   static String getTripHistoryScreen() => '$tripHistoryScreen';
   static String getOrderStatusScreen() => '$orderStatusScreen';
   static String getTripCompletedConfirmationScreen() => '$tripCompletedConfirmationScreen';
+  static String getTaxiCouponScreen() => '$taxiCouponScreen';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0))),
@@ -453,6 +456,7 @@ class RouteHelper {
     GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),
     GetPage(name: orderStatusScreen, page: () => OrderStatusScreen()),
     GetPage(name: tripCompletedConfirmationScreen, page: () => TripCompletedConfirmationScreen()),
+    GetPage(name: taxiCouponScreen, page: () => TaxiCouponScreen()),
   ];
 
   static getRoute(Widget navigateTo) {

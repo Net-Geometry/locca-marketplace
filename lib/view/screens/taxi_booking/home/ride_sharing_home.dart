@@ -15,6 +15,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/home/widgets/rider_app_bar.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/home/widgets/taxi_banner_view.dart';
 import 'widgets/add_address_widget.dart';
 import 'widgets/top_rated_cars_widget.dart';
 import 'widgets/use_coupon_section.dart';
@@ -50,58 +51,59 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
           SingleChildScrollView(
             padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              GetBuilder<RiderController>(
-                builder: (riderController) {
-                  return Stack(
-                    children: [
-                      SizedBox(
-                        height: 110, width: context.width,
-                        child: CarouselSlider.builder(
-                          options: CarouselOptions(
-                            autoPlay: true,
-                            viewportFraction: 1,
-                            autoPlayInterval: Duration(seconds: 7),
-                            onPageChanged: (index, reason) {
-                              riderController.changeBanner(index);
-                            },
-                          ),
-                          itemCount: riderController.banners.length,
-                          itemBuilder: (context, index, _) {
-                            return InkWell(
-                              onTap: () async {},
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
-                                ),
-                                width: 500,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                                  child: Image.asset(riderController.banners[index], fit: BoxFit.fitWidth),
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-
-                      Positioned(bottom: 5, right: 0, left: 0, child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: riderController.banners.map((bnr) {
-                          int index = riderController.banners.indexOf(bnr);
-                          return TabPageSelectorIndicator(
-                            backgroundColor: index == riderController.activeBanner ? Theme.of(context).primaryColor
-                                : Theme.of(context).primaryColor.withOpacity(0.5),
-                            borderColor: Theme.of(context).colorScheme.background,
-                            size: index == riderController.activeBanner ? 10 : 7,
-                          );
-                        }).toList(),
-                      ),)
-                    ],
-                  );
-                }
-              ),
+              // GetBuilder<RiderController>(
+              //   builder: (riderController) {
+              //     return Stack(
+              //       children: [
+              //         SizedBox(
+              //           height: 110, width: context.width,
+              //           child: CarouselSlider.builder(
+              //             options: CarouselOptions(
+              //               autoPlay: true,
+              //               viewportFraction: 1,
+              //               autoPlayInterval: Duration(seconds: 7),
+              //               onPageChanged: (index, reason) {
+              //                 riderController.changeBanner(index);
+              //               },
+              //             ),
+              //             itemCount: riderController.banners.length,
+              //             itemBuilder: (context, index, _) {
+              //               return InkWell(
+              //                 onTap: () async {},
+              //                 child: Container(
+              //                   decoration: BoxDecoration(
+              //                     color: Theme.of(context).cardColor,
+              //                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              //                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
+              //                   ),
+              //                   width: 500,
+              //                   child: ClipRRect(
+              //                     borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              //                     child: Image.asset(riderController.banners[index], fit: BoxFit.fitWidth),
+              //                   ),
+              //                 ),
+              //               );
+              //             },
+              //           ),
+              //         ),
+              //
+              //         Positioned(bottom: 5, right: 0, left: 0, child: Row(
+              //           mainAxisAlignment: MainAxisAlignment.center,
+              //           children: riderController.banners.map((bnr) {
+              //             int index = riderController.banners.indexOf(bnr);
+              //             return TabPageSelectorIndicator(
+              //               backgroundColor: index == riderController.activeBanner ? Theme.of(context).primaryColor
+              //                   : Theme.of(context).primaryColor.withOpacity(0.5),
+              //               borderColor: Theme.of(context).colorScheme.background,
+              //               size: index == riderController.activeBanner ? 10 : 7,
+              //             );
+              //           }).toList(),
+              //         ),)
+              //       ],
+              //     );
+              //   }
+              // ),
+              TaxiBannerView(),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
               Container(
@@ -275,7 +277,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
               SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
               UseCouponSection(),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
             ]))),
           ),

@@ -91,6 +91,8 @@ class AppConstants {
   static const String REFUND_REQUEST_URI = '/api/v1/customer/order/refund-request';
   static const String DIRECTION_URI = '/api/v1/config/direction-api';
   static const String VEHICLES_LIST = '/api/v1/vehicles/list';
+  static const String TAXI_COUPON_URI = '/api/v1/coupon/list/taxi';
+  static const String TAXI_BANNER_URI = '/api/v1/banners/taxi';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';
@@ -115,6 +117,7 @@ class AppConstants {
 
   static const String TOPIC = 'all_zone_customer';
   static const String ZONE_ID = 'zoneId';
+  static const String OPERATION_AREA_ID = 'operationAreaId';
   static const String MODULE_ID = 'moduleId';
   static const String CACHE_MODULE_ID = 'cacheModuleId';
   static const String LOCALIZATION_KEY = 'X-localization';

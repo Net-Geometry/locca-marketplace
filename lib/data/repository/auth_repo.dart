@@ -103,7 +103,7 @@ class AuthRepo {
   Future<bool> saveUserToken(String token) async {
     apiClient.token = token;
     apiClient.updateHeader(
-      token, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
+      token, null, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
       Get.find<SplashController>().module != null ? Get.find<SplashController>().module.id : null,
       null, null
     );
@@ -127,7 +127,7 @@ class AuthRepo {
     sharedPreferences.setStringList(AppConstants.CART_LIST, []);
     sharedPreferences.remove(AppConstants.USER_ADDRESS);
     apiClient.token = null;
-    apiClient.updateHeader(null, null, null, null, null, null);
+    apiClient.updateHeader(null, null, null, null, null, null, null);
     return true;
   }
 
