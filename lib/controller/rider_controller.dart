@@ -47,7 +47,6 @@ class RiderController extends GetxController implements GetxService {
 
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
-  VehicleModel _vehicleModel;
   VehicleModel _topRatedVehicleModel;
 
   MarkerId _myMarkerId = MarkerId('my_marker');
@@ -71,7 +70,6 @@ class RiderController extends GetxController implements GetxService {
   String get tripDateTime => _tripDateTime;
   int get carType => _carType;
   double get distance => _distance;
-  VehicleModel get vehicleModel => _vehicleModel;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
 
   List<String> cancelReasons = [
@@ -140,26 +138,6 @@ class RiderController extends GetxController implements GetxService {
         _topRatedVehicleModel = VehicleModel.fromJson(response.body);
       }else {
         _topRatedVehicleModel = VehicleModel.fromJson(response.body);
-      }
-      update();
-    } else {
-      ApiChecker.checkApi(response);
-    }
-  }
-
-  Future<void> getVehiclesList(TaxiVehicleFilterBody body, int offset, {bool isUpdate = false}) async{
-    if(offset == 1) {
-      _vehicleModel = null;
-      if(isUpdate) {
-        update();
-      }
-    }
-    Response response = await riderRepo.getVehiclesList(body, offset);
-    if (response.statusCode == 200) {
-      if (offset == 1) {
-        _vehicleModel = VehicleModel.fromJson(response.body);
-      }else {
-        _vehicleModel = VehicleModel.fromJson(response.body);
       }
       update();
     } else {

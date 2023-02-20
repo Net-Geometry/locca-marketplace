@@ -26,9 +26,4 @@ class RiderRepo {
     return await apiClient.getData('${AppConstants.TOP_RATED_VEHICLES_LIST}?offset=$offset&limit=10');
   }
 
-  Future<Response> getVehiclesList(TaxiVehicleFilterBody body, int offset) async {
-    return await apiClient.getData('${AppConstants.VEHICLES_LIST}?offset=$offset&limit=10&start_latitude=${body.from.latitude}'
-        '&start_longitude=${body.from.longitude}&end_latitude=${body.to.latitude}&end_longitude=${body.to.longitude}'
-        '&fare_category=${body.fareCategory}&distance=${body.distance}&filter_type=${body.filterType}&search=');
-  }
 }

@@ -6,7 +6,7 @@ class AppConstants {
   static const String APP_NAME = '6amMart';
   static const double APP_VERSION = 2.0;
 
-  static const String BASE_URL = 'http://192.168.68.218/6amMart-Backend';
+  static const String BASE_URL = 'https://6amMart.6am.one/dev';
   static const String CATEGORY_URI = '/api/v1/categories';
   static const String BANNER_URI = '/api/v1/banners';
   static const String STORE_ITEM_URI = '/api/v1/items/latest';
@@ -94,6 +94,7 @@ class AppConstants {
   static const String TAXI_COUPON_URI = '/api/v1/coupon/list/taxi';
   static const String TAXI_BANNER_URI = '/api/v1/banners/taxi';
   static const String TOP_RATED_VEHICLES_LIST = '/api/v1/vehicles/top-rated/list';
+  static const String BRAND_LIST = '/api/v1/vehicles/brand/list';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';
