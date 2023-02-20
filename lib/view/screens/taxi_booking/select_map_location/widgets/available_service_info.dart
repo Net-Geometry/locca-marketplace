@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -15,7 +16,8 @@ import 'dotted_line.dart';
 import 'pick_and_destination_address_info.dart';
 
 class AvailableServiceInfo extends StatelessWidget {
-  const AvailableServiceInfo({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  const AvailableServiceInfo({Key key, @required this.vehicle}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -203,7 +205,11 @@ class AvailableServiceInfo extends StatelessWidget {
                       fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
                       distance: riderController.distance, filterType: 'top_rated',
                     );
-                    Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
+                    if(vehicle == null) {
+                      Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
+                    }else{
+                      Get.toNamed(RouteHelper.getCarDetailsScreen(vehicle, _taxiBody));
+                    }
                   },
                 ),
               ),

@@ -93,6 +93,7 @@ class AppConstants {
   static const String VEHICLES_LIST = '/api/v1/vehicles/list';
   static const String TAXI_COUPON_URI = '/api/v1/coupon/list/taxi';
   static const String TAXI_BANNER_URI = '/api/v1/banners/taxi';
+  static const String TOP_RATED_VEHICLES_LIST = '/api/v1/vehicles/top-rated/list';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';

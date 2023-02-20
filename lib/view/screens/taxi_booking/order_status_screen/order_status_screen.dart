@@ -52,7 +52,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                       ),]),
                     textAlign: TextAlign.center),
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
               Stack(
                 children: [
                   Container(
@@ -71,8 +71,8 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                             fontSize: Dimensions.fontSizeSmall),),
                   ),),
                   Positioned.fill(child: RippleButton(onTap: () {
-                    Get.toNamed(RouteHelper.getSelectRideMapLocationRoute('willArrived', null));
-                  }))
+                    Get.toNamed(RouteHelper.getSelectRideMapLocationRoute('willArrived', null, null));
+                  }, radius: Dimensions.RADIUS_DEFAULT))
                 ],
               ),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),

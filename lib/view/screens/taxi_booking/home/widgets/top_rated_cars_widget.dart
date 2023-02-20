@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -21,66 +24,80 @@ class TopRatedCars extends StatelessWidget {
         ),
         SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-        Container(
-          height: 177,
-          child: ListView.builder(
-              scrollDirection: Axis.horizontal,
-              itemCount: 5,
-              physics: const BouncingScrollPhysics(),
-              itemBuilder: (context,index){
-            return Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: 5),
-              child: Container(
-                width: Get.width / 2.6,
-                decoration: BoxDecoration(
-                  color:Theme.of(context).cardColor, borderRadius: BorderRadius.circular(5),
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], offset: Offset(0, 3.75), blurRadius: 9.29)],
-                ),
-                child: Padding(
-                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  child: Column(
-                      children: [
-                        Expanded(
-                          flex: 3,
-                          child: Stack(
+        GetBuilder<RiderController>(
+          builder: (riderController) {
+            return Container(
+              height: 177,
+              child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  itemCount: riderController.topRatedVehicleModel.vehicles.length,
+                  physics: const BouncingScrollPhysics(),
+                  itemBuilder: (context,index){
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: 5),
+                  child: InkWell(
+                    onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", null, riderController.topRatedVehicleModel.vehicles[index])),
+                    child: Container(
+                      width: Get.width / 2.6,
+                      decoration: BoxDecoration(
+                        color:Theme.of(context).cardColor, borderRadius: BorderRadius.circular(5),
+                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], offset: Offset(0, 3.75), blurRadius: 9.29)],
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        child: Column(
                             children: [
-                              Stack(
+                              Expanded(
+                                flex: 3,
+                                child: Stack(
+                                  children: [
+                                    Stack(
+                                      children: [
+                                        ClipRRect(
+                                          borderRadius: BorderRadius.all(Radius.circular(5)),
+                                          child: CustomImage(
+                                              image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${riderController.topRatedVehicleModel.vehicles[index].carImages.isNotEmpty
+                                                  ? riderController.topRatedVehicleModel.vehicles[index].carImages[0] : ''}',
+                                              height: 130,width: Get.width),
+                                        ),
+                                        ReviewStackTag(value: "${riderController.topRatedVehicleModel.vehicles[index].avgRating}, (${riderController.topRatedVehicleModel.vehicles[index].ratingCount} ${'review'.tr})")
+                                      ],
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: Text(
+                                    riderController.topRatedVehicleModel.vehicles[index].name,
+                                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                              ),
+                              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                              Row(
                                 children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.all(Radius.circular(5)),
-                                    child: Image.asset(
-                                      Images.demo_car,
-                                      height: 130,
-                                      fit: BoxFit.cover,
-                                    ),
+                                      borderRadius: BorderRadius.all(Radius.circular(3)),
+                                      child: CustomImage(height: 18, width: 18, image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/'
+                                          '${riderController.topRatedVehicleModel.vehicles[index].provider != null ? riderController.topRatedVehicleModel.vehicles[index].provider.logo : ''}'),
                                   ),
-                                  ReviewStackTag(value: "5.0, (45 Review)")
+                                  SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
+                                  Text(
+                                      riderController.topRatedVehicleModel.vehicles[index].provider != null ? riderController.topRatedVehicleModel.vehicles[index].provider.name : '',
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                  )
                                 ],
-                              ),
-                            ],
-                          ),
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL,),
-                        Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              "Range Rover -2020",
-                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),)),
-                        SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL,),
-                        Row(
-                          children: [
-                            ClipRRect(
-                                borderRadius: BorderRadius.all(Radius.circular(3)),
-                                child: CustomImage(height: 18, width: 18, image: 'image')),
-                            SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL,),
-                            Text("ABC rent a car",style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
-                          ],
-                        )
-                      ]),
-                ),
-              ),
+                              )
+                            ]),
+                      ),
+                    ),
+                  ),
+                );
+              }),
             );
-          }),
+          }
         )
 
 

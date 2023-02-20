@@ -253,15 +253,19 @@ class RouteHelper {
   static String getDeliverymanRegistrationRoute() => '$deliveryManRegistration';
   static String getRefundRequestRoute(String orderID) => '$refund?id=$orderID';
 
-  static String getSelectRideMapLocationRoute(String riderType, AddressModel addressModel) {
+  static String getSelectRideMapLocationRoute(String riderType, AddressModel addressModel, Vehicles vehicle) {
     String _riderType = base64Url.encode(utf8.encode(jsonEncode(riderType)));
     String _address = 'null';
+    String _vehicle = 'null';
     if(addressModel != null){
       _address = base64Url.encode(utf8.encode(jsonEncode(addressModel)));
     }
-    return '$selectRideMapLocation?rider_type=$_riderType&address=$_address';
+    if(vehicle != null){
+      _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
+    }
+    return '$selectRideMapLocation?rider_type=$_riderType&address=$_address&vehicle=$_vehicle';
   }
-  static String getSelectCarScreenRoute(TaxiVehicleFilterBody filterBody){
+  static String getSelectCarScreenRoute(TaxiVehicleFilterBody filterBody, ){
     String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
     return '$selectCarScreen?body=$_body';
   }
@@ -436,12 +440,16 @@ class RouteHelper {
 
     GetPage(name: selectRideMapLocation, page: () {
     AddressModel _addressModel;
+    Vehicles _vehicle;
     if(Get.parameters['address'] != 'null') {
       _addressModel = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['address'].replaceAll(' ', '+')))));
     }
+    if(Get.parameters['vehicle'] != 'null') {
+      _vehicle = Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+')))));
+    }
     return getRoute(SelectMapLocation(
         riderType: jsonDecode(utf8.decode(base64Url.decode(Get.parameters['rider_type'].replaceAll(' ', '+')))),
-        address: _addressModel,
+        address: _addressModel, vehicle: _vehicle,
       ),
     );
     }),

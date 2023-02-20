@@ -90,7 +90,8 @@ class CarDetailsScreen extends StatelessWidget {
                     ),
                     Text(PriceConverter.convertPrice(filterBody.distance * vehicle.insidePerKmCharge), style: robotoMedium.copyWith(
                       fontSize: Dimensions.fontSizeDefault,
-                        color: Theme.of(context).primaryColor),)
+                        color: Theme.of(context).primaryColor),
+                    )
                   ],
                 ),
               ),

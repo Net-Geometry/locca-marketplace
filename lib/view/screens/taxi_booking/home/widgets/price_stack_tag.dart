@@ -15,7 +15,6 @@ class ReviewStackTag extends StatelessWidget {
         child: Container(
           width: double.infinity,
           decoration: BoxDecoration(
-            //color: Theme.of(context).textTheme.bodyText1?.color?.withOpacity(0.4),
             borderRadius: BorderRadius.only(
               bottomLeft: Radius.circular(5), bottomRight: Radius.circular(5),
             ),

@@ -30,8 +30,7 @@ class TaxiBannerView extends StatelessWidget {
 
       return (bannerList != null && bannerList.length == 0) ? SizedBox() : Container(
         width: MediaQuery.of(context).size.width,
-        height: GetPlatform.isDesktop ? 500 : MediaQuery.of(context).size.width * 0.45,
-        padding: EdgeInsets.only(top: Dimensions.PADDING_SIZE_DEFAULT),
+        height: GetPlatform.isDesktop ? 500 : 110,
         child: bannerList != null ?
         Stack(
           children: [
@@ -43,7 +42,6 @@ class TaxiBannerView extends StatelessWidget {
                   viewportFraction: 1,
                   autoPlayInterval: Duration(seconds: 7),
                   onPageChanged: (index, reason) {
-                    // riderController.changeBanner(index);
                     bannerController.setCurrentIndex(index, true);
                   },
                 ),
@@ -88,98 +86,7 @@ class TaxiBannerView extends StatelessWidget {
               }).toList(),
             ),)
           ],
-        )/*Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Expanded(
-              child: CarouselSlider.builder(
-                options: CarouselOptions(
-                  autoPlay: true,
-                  enlargeCenterPage: true,
-                  disableCenter: true,
-                  viewportFraction: 0.8,
-                  autoPlayInterval: Duration(seconds: 7),
-                  onPageChanged: (index, reason) {
-                    bannerController.setCurrentIndex(index, true);
-                  },
-                ),
-                itemCount: bannerList.length == 0 ? 1 : bannerList.length,
-                itemBuilder: (context, index, _) {
-                  String _baseUrl = bannerDataList[index] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel.baseUrls.campaignImageUrl  : Get.find<SplashController>().configModel.baseUrls.bannerImageUrl;
-                  return InkWell(
-                    onTap: () async {
-                      // if(bannerDataList[index] is Item) {
-                      //   Item _item = bannerDataList[index];
-                      //   Get.find<ItemController>().navigateToItemPage(_item, context);
-                      // }else if(bannerDataList[index] is Store) {
-                      //   Store _store = bannerDataList[index];
-                      //   if(isFeatured && (Get.find<LocationController>().getUserAddress().zoneData != null && Get.find<LocationController>().getUserAddress().zoneData.length > 0)) {
-                      //     for(ModuleModel module in Get.find<SplashController>().moduleList) {
-                      //       if(module.id == _store.moduleId) {
-                      //         Get.find<SplashController>().setModule(module);
-                      //         break;
-                      //       }
-                      //     }
-                      //     ZoneData _zoneData = Get.find<LocationController>().getUserAddress().zoneData.firstWhere((data) => data.id == _store.zoneId);
-                      //
-                      //     Modules _module = _zoneData.modules.firstWhere((module) => module.id == _store.moduleId);
-                      //     Get.find<SplashController>().setModule(ModuleModel(id: _module.id, moduleName: _module.moduleName, moduleType: _module.moduleType, themeId: _module.themeId, storesCount: _module.storesCount));
-                      //   }
-                      //   Get.toNamed(
-                      //     RouteHelper.getStoreRoute(_store.id, isFeatured ? 'module' : 'banner'),
-                      //     arguments: StoreScreen(store: _store, fromModule: isFeatured),
-                      //   );
-                      // }else if(bannerDataList[index] is BasicCampaignModel) {
-                      //   BasicCampaignModel _campaign = bannerDataList[index];
-                      //   Get.toNamed(RouteHelper.getBasicCampaignRoute(_campaign));
-                      // }else {
-                      //   String url = bannerDataList[index];
-                      //   print('--------------url is: $url');
-                      //   if (await canLaunchUrlString(url)) {
-                      //     await launchUrlString(url, mode: LaunchMode.externalApplication);
-                      //   }else {
-                      //     showCustomSnackBar('unable_to_found_url'.tr);
-                      //   }
-                      // }
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-                        child: GetBuilder<SplashController>(builder: (splashController) {
-                          return CustomImage(
-                            image: '$_baseUrl/${bannerList[index]}',
-                            fit: BoxFit.cover,
-                          );
-                        }),
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-
-            SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: bannerList.map((bnr) {
-                int index = bannerList.indexOf(bnr);
-                return TabPageSelectorIndicator(
-                  backgroundColor: index == bannerController.currentIndex ? Theme.of(context).primaryColor
-                      : Theme.of(context).primaryColor.withOpacity(0.5),
-                  borderColor: Theme.of(context).colorScheme.background,
-                  size: index == bannerController.currentIndex ? 10 : 7,
-                );
-              }).toList(),
-            ),
-
-          ],
-        ) */: Shimmer(
+        ) : Shimmer(
           duration: Duration(seconds: 2),
           enabled: bannerList == null,
           child: Container(margin: EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(

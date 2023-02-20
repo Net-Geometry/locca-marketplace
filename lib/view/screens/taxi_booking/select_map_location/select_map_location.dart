@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -22,7 +23,8 @@ import 'widgets/car_will_arrived_info.dart';
 class SelectMapLocation extends StatefulWidget {
   final String riderType;
   final AddressModel address;
-  const SelectMapLocation({Key key,@required this.riderType, @required this.address}) : super(key: key);
+  final Vehicles vehicle;
+  const SelectMapLocation({Key key,@required this.riderType, @required this.address, this.vehicle}) : super(key: key);
 
   @override
   State<SelectMapLocation> createState() => _SelectMapLocationState();
@@ -151,7 +153,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                 ],
               ),
             persistentContentHeight: 310,
-            expandableContent: expandableContent(riderController.rideStatus, riderController)
+            expandableContent: expandableContent(riderController.rideStatus, riderController, widget.vehicle),
           );
         },
       ),
@@ -159,11 +161,11 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
   }
 
 
-  Widget expandableContent(RiderType riderType, RiderController riderController){
+  Widget expandableContent(RiderType riderType, RiderController riderController, Vehicles vehicle){
     print("===----- rider type name : ${riderType.name}");
     switch (riderType) {
       case RiderType.availableCar:
-        return AvailableServiceInfo();
+        return AvailableServiceInfo(vehicle: vehicle);
         break;
       case RiderType.willArrived:
         return CarWillArrivedInfo();
