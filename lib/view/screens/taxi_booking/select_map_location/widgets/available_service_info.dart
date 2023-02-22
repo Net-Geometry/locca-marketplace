@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/service_type_card.dart';
 import 'dotted_line.dart';
@@ -136,7 +137,7 @@ class AvailableServiceInfo extends StatelessWidget {
                           decoration: riderContainerDecoration,
                           child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor),
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                         Expanded(
                           child: Row(
@@ -200,15 +201,20 @@ class AvailableServiceInfo extends StatelessWidget {
                 child: CustomButton(
                   buttonText: 'confirm_and_search_car'.tr,
                   onPressed: (){
-                    TaxiVehicleFilterBody _taxiBody = TaxiVehicleFilterBody(
-                      from: riderController.fromAddress, to: riderController.toAddress,
-                      fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
-                      distance: riderController.distance, filterType: 'top_rated',
-                    );
-                    if(vehicle == null) {
-                      Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
+                    if(riderController.tripDateTime == null){
+                      showCustomSnackBar('please_set_your_rent_date_and_time');
                     }else{
-                      Get.toNamed(RouteHelper.getCarDetailsScreen(vehicle, _taxiBody));
+                      TaxiVehicleFilterBody _taxiBody = TaxiVehicleFilterBody(
+                        from: riderController.fromAddress, to: riderController.toAddress,
+                        fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
+                        distance: riderController.distance, filterType: 'top_rated',
+                        rentTime: riderController.tripDateTime,
+                      );
+                      if(vehicle == null) {
+                        Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
+                      }else{
+                        Get.toNamed(RouteHelper.getCarDetailsScreen(vehicle, _taxiBody));
+                      }
                     }
                   },
                 ),

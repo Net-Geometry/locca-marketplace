@@ -22,7 +22,6 @@ class CarDetailsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    print('---------->> ${filterBody.fareCategory}');
     return Scaffold(
       appBar: CustomAppBar(title: 'car_details'.tr),
       body: SingleChildScrollView(
@@ -82,13 +81,12 @@ class CarDetailsScreen extends StatelessWidget {
                           ),),
                         Text(
                           '${filterBody.distance}km',
-                          style: robotoRegular.copyWith(
-                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
-                          ),),
+                          style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4)),
+                        ),
 
                       ],
                     ),
-                    Text(PriceConverter.convertPrice(filterBody.distance * vehicle.insidePerKmCharge), style: robotoMedium.copyWith(
+                    Text(PriceConverter.convertPrice(filterBody.distance * (filterBody.fareCategory == 'hourly' ? vehicle.insidePerHourCharge : vehicle.insidePerKmCharge)), style: robotoMedium.copyWith(
                       fontSize: Dimensions.fontSizeDefault,
                         color: Theme.of(context).primaryColor),
                     )
@@ -98,7 +96,7 @@ class CarDetailsScreen extends StatelessWidget {
               CustomButton(
                 width: 140,
                 fontSize: Dimensions.fontSizeDefault,
-                onPressed: () => Get.toNamed(RouteHelper.getBookingCheckoutScreen()),
+                onPressed: () => Get.toNamed(RouteHelper.getBookingCheckoutScreen(vehicle, filterBody)),
                 buttonText: 'rent_this_car'.tr,
               ),
             ],

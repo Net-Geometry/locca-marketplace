@@ -9,8 +9,9 @@ class TaxiVehicleFilterBody{
   double minPrice;
   double maxPrice;
   int brandModelId;
+  String rentTime;
 
-  TaxiVehicleFilterBody({this.from, this.to, this.fareCategory, this.distance, this.filterType, this.minPrice, this.maxPrice, this.brandModelId});
+  TaxiVehicleFilterBody({this.from, this.to, this.fareCategory, this.distance, this.filterType, this.minPrice, this.maxPrice, this.brandModelId, this.rentTime});
 
   TaxiVehicleFilterBody.fromJson(Map<String, dynamic> json) {
     from = json['from'] != null ? new AddressModel.fromJson(json['from']) : null;
@@ -21,6 +22,7 @@ class TaxiVehicleFilterBody{
     minPrice = json['filter_min_price'];
     maxPrice = json['filter_max_price'];
     brandModelId = json['filter_brand'];
+    rentTime = json['rent_time'];
   }
 
   Map<String, dynamic> toJson() {
@@ -37,6 +39,7 @@ class TaxiVehicleFilterBody{
     data['filter_min_price'] = this.minPrice;
     data['filter_max_price'] = this.maxPrice;
     data['filter_brand'] = this.brandModelId;
+    data['rent_time'] = this.rentTime;
     return data;
   }
 }

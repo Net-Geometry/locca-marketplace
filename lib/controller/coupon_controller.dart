@@ -95,6 +95,33 @@ class CouponController extends GetxController implements GetxService {
     return _discount;
   }
 
+  Future<double> applyTaxiCoupon(String coupon, double orderAmount, int providerId) async {
+    _isLoading = true;
+    _discount = 0;
+    update();
+    Response response = await couponRepo.applyTaxiCoupon(coupon, providerId);
+    if (response.statusCode == 200) {
+      _coupon = CouponModel.fromJson(response.body);
+      if (_coupon.minPurchase != null && _coupon.minPurchase < orderAmount) {
+        if (_coupon.discountType == 'percent') {
+          if (_coupon.maxDiscount != null && _coupon.maxDiscount > 0) {
+            _discount = (_coupon.discount * orderAmount / 100) < _coupon.maxDiscount ? (_coupon.discount * orderAmount / 100) : _coupon.maxDiscount;
+          } else {
+            _discount = _coupon.discount * orderAmount / 100;
+          }
+        } else {
+          _discount = _coupon.discount;
+        }
+      } else {
+        _discount = 0.0;
+        ApiChecker.checkApi(response);
+      }
+    }
+    _isLoading = false;
+    update();
+    return _discount;
+  }
+
   void removeCouponData(bool notify) {
     _coupon = null;
     _isLoading = false;

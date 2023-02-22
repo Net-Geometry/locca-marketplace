@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -14,7 +16,9 @@ import 'widgets/booking_details_info.dart';
 import 'widgets/select_payment_method.dart';
 
 class BookingCheckoutScreen extends StatefulWidget {
-  const BookingCheckoutScreen({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  final TaxiVehicleFilterBody filterBody;
+  const BookingCheckoutScreen({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override
   State<BookingCheckoutScreen> createState() => _BookingCheckoutScreenState();
@@ -32,7 +36,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'checkout',),
+      appBar: CustomAppBar(title: 'checkout'),
       body: Column(
         children: [
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -48,7 +52,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
           GetBuilder<BookingCheckoutController>(
               builder: (bookingCheckoutController){
                 if(Get.find<BookingCheckoutController>().currentPage.name == 'orderDetails')
-                return Expanded(child: BookingDetailsInfo());
+                return Expanded(child: BookingDetailsInfo(vehicle: widget.vehicle, filterBody: widget.filterBody));
                 if(Get.find<BookingCheckoutController>().currentPage.name == 'payment' )
                   return SelectPaymentMethod();
                 return Expanded(child: BookingCompleteInfo());

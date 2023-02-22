@@ -52,6 +52,8 @@ class RiderController extends GetxController implements GetxService {
   MarkerId _myMarkerId = MarkerId('my_marker');
   MarkerId _fromMarkerId = MarkerId('from_marker');
   MarkerId _toMarkerId = MarkerId('to_marker');
+  bool _showCouponSection = false;
+  // double _discount = 0.0;
 
   LatLng get initialPosition => _initialPosition;
   GoogleMapController get mapController => _mapController;
@@ -71,14 +73,14 @@ class RiderController extends GetxController implements GetxService {
   int get carType => _carType;
   double get distance => _distance;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
+  bool get showCouponSection => _showCouponSection;
+  // double get discount => _discount;
 
-  List<String> cancelReasons = [
-    'I don’t want to share',
-    'Can\'t contact the driver',
-    'Driver is late',
-    'The price is not reasonable',
-    'Pickup address is incorrect',
-  ];
+
+  void showHideCoupon(){
+    _showCouponSection = !_showCouponSection;
+    update();
+  }
 
   void setCarType(int index) {
     _carType = index;

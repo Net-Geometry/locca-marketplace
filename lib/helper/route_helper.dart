@@ -274,7 +274,11 @@ class RouteHelper {
     String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
     return '$carDetailsScreen?vehicle=$_vehicle&body=$_body';
   }
-  static String getBookingCheckoutScreen() => '$bookingCheckoutScreen';
+  static String getBookingCheckoutScreen(Vehicles vehicle, TaxiVehicleFilterBody filterBody) {
+    String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
+    String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
+    return '$bookingCheckoutScreen?vehicle=$_vehicle&body=$_body';
+  }
   static String getTripHistoryScreen() => '$tripHistoryScreen';
   static String getOrderStatusScreen() => '$orderStatusScreen';
   static String getTripCompletedConfirmationScreen() => '$tripCompletedConfirmationScreen';
@@ -460,7 +464,10 @@ class RouteHelper {
       vehicle: Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+'))))),
       filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
     )),
-    GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen()),
+    GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen(
+      vehicle: Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+'))))),
+      filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
+    )),
     GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),
     GetPage(name: orderStatusScreen, page: () => OrderStatusScreen()),
     GetPage(name: tripCompletedConfirmationScreen, page: () => TripCompletedConfirmationScreen()),

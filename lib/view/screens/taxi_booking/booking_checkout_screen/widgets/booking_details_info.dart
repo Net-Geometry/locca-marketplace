@@ -1,18 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 
-class BookingDetailsInfo extends StatelessWidget {
-  const BookingDetailsInfo({Key key}) : super(key: key);
+class BookingDetailsInfo extends StatefulWidget {
+  final Vehicles vehicle;
+  final TaxiVehicleFilterBody filterBody;
+  const BookingDetailsInfo({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
+
+  @override
+  State<BookingDetailsInfo> createState() => _BookingDetailsInfoState();
+}
+
+class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
+  final TextEditingController _couponTextController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+
+  }
 
   @override
   Widget build(BuildContext context) {
+
     return SingleChildScrollView(
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
       child: Column(
@@ -25,19 +52,23 @@ class BookingDetailsInfo extends StatelessWidget {
               boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
             child: Row(
               children: [
-                Image.asset(
-                  Images.demo_car,
-                  width: 48,
-                  height: 46,),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                CustomImage(
+                  width: 48, height: 46,
+                  image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${widget.vehicle.carImages.isNotEmpty ? widget.vehicle.carImages[0] : ''}',
+                ),
+                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text('Range Rover-2020',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                    Text(widget.vehicle.name, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
                     Row(
                       children: [
-                        Image.asset(Images.demo_brand_car),
-                        Text("ABC rent a car",style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
+                        CustomImage(
+                          width: 20, height: 20,
+                          image: '${Get.find<SplashController>().configModel.baseUrls.vehicleBrandImageUrl}/${''}',
+                        ),
+                        Text(widget.vehicle.categoryName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
                       ],
                     )
                   ],
@@ -51,7 +82,7 @@ class BookingDetailsInfo extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
               color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1)]),
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: Column(
@@ -59,15 +90,14 @@ class BookingDetailsInfo extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                      Image.asset(
-                        Images.edit,
-                        width: 16,
-                        height: 16,),
+                      // Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                      Text(DateConverter.isoStringToLocalString(widget.filterBody.rentTime), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
+                      Image.asset(Images.edit, width: 16, height: 16),
                     ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Container(
                     height: 90,
                     child: Row(
@@ -115,32 +145,36 @@ class BookingDetailsInfo extends StatelessWidget {
                             ),
                           ],
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5),
-                              child: RideAddressInfo(
-                                title: "Mirpur DOHS",
-                                subTitle: 'Road 9/a,house-666,Dhaka',
-                                isInsideCity:true,
+                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: RideAddressInfo(
+                                  title: widget.filterBody.from.address,
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity:true,
+                                ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 5),
-                              child: RideAddressInfo(
-                                title: "Mirpur DOHS",
-                                subTitle: 'Road 9/a,house-666,Dhaka',
-                                isInsideCity:true,
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 5),
+                                child: RideAddressInfo(
+                                  title: widget.filterBody.to.address,
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity:true,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         )
                       ],
                     ),
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Row(
                     children: [
                       Container(
@@ -154,7 +188,7 @@ class BookingDetailsInfo extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text('rent_type'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
-                          Text('hourly'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          Text( widget.filterBody.filterType == 'hourly' ? 'hourly'.tr : 'per_km'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                         ],
                       )
                     ],
@@ -192,22 +226,116 @@ class BookingDetailsInfo extends StatelessWidget {
               boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Text('have_any_promo_code'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                  Text('add_promo_code'.tr,style: robotoBold.copyWith(
-                      color: Theme.of(context).primaryColor,
-                      decoration: TextDecoration.underline,
-                      fontSize: Dimensions.fontSizeDefault),),
-                ],
+              child: GetBuilder<CouponController>(
+                builder: (couponController) {
+                  return GetBuilder<RiderController>(
+                    builder: (riderController) {
+                      return Column(
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Text('have_any_promo_code'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                              InkWell(
+                                onTap: (){
+                                  if(!riderController.showCouponSection) {
+                                    riderController.showHideCoupon();
+                                  }
+                                },
+                                child: Text(
+                                  'add_promo_code'.tr,
+                                  style: robotoBold.copyWith(color: Theme.of(context).primaryColor, decoration: TextDecoration.underline,
+                                      fontSize: Dimensions.fontSizeDefault),
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                          riderController.showCouponSection ? Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                              border: Border.all(color: Theme.of(context).primaryColor),
+                            ),
+                            child: Row(children: [
+                              Expanded(
+                                child: SizedBox(
+                                  height: 50,
+                                  child: TextField(
+                                    controller: _couponTextController,
+                                    style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
+                                    decoration: InputDecoration(
+                                      hintText: 'enter_promo_code'.tr,
+                                      hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                                      isDense: true,
+                                      filled: true,
+                                      enabled: couponController.discount == 0,
+                                      fillColor: Theme.of(context).cardColor,
+                                      border: OutlineInputBorder(
+                                        borderRadius: BorderRadius.horizontal(
+                                          left: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
+                                          right: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
+                                        ),
+                                        borderSide: BorderSide.none,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  String _couponCode = _couponTextController.text.trim();
+                                  print('---------discount : ${couponController.discount}');
+                                  if(couponController.discount < 1) {
+                                    if(_couponCode.isNotEmpty && !couponController.isLoading) {
+                                      couponController.applyTaxiCoupon(_couponCode, widget.filterBody.distance * (widget.filterBody.fareCategory == 'hourly'
+                                          ? widget.vehicle.insidePerHourCharge : widget.vehicle.insidePerKmCharge), widget.vehicle.providerId).then((discount) {
+                                        if (discount > 0) {
+                                          showCustomSnackBar(
+                                            '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                                            isError: false,
+                                          );
+                                        }
+                                      });
+                                    } else if(_couponCode.isEmpty) {
+                                      showCustomSnackBar('enter_a_coupon_code'.tr);
+                                    }
+                                  } else {
+                                    couponController.removeCouponData(true);
+                                  }
+                                },
+                                child: Container(
+                                  height: 50, width: 100,
+                                  alignment: Alignment.center,
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).primaryColor,
+                                    // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
+                                    borderRadius: BorderRadius.horizontal(
+                                      left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
+                                      right: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
+                                    ),
+                                  ),
+                                  child: (couponController.discount <= 0) ? !couponController.isLoading ? Text(
+                                    'apply'.tr,
+                                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
+                                  ) : CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white))
+                                      : Icon(Icons.clear, color: Colors.white),
+                                ),
+                              ),
+                            ]),
+                          ) : SizedBox(),
+                        ],
+                      );
+                    }
+                  );
+                }
               ),
             ),
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
           Container(
             width: double.infinity,
-
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
               color: Theme.of(context).cardColor,
@@ -218,7 +346,8 @@ class BookingDetailsInfo extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('add_special_note'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Container(
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
