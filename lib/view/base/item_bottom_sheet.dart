@@ -62,7 +62,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
       child: GetBuilder<ItemController>(builder: (itemController) {
         double _startingPrice;
         double _endingPrice;
-        if (widget.item.choiceOptions.length != 0) {
+        if (widget.item.choiceOptions.length != 0 && widget.item.foodVariations.isEmpty) {
           List<double> _priceList = [];
           widget.item.variations.forEach((variation) => _priceList.add(variation.price));
           _priceList.sort((a, b) => a.compareTo(b));
