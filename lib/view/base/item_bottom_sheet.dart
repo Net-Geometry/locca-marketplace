@@ -197,11 +197,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         '${PriceConverter.convertPrice(_startingPrice, discount: _discount, discountType: _discountType)}'
                             '${_endingPrice != null ? ' - ${PriceConverter.convertPrice(_endingPrice, discount: _discount,
                             discountType: _discountType)}' : ''}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
                       ),
                       _price > priceWithDiscount ? Text(
                         '${PriceConverter.convertPrice(_startingPrice)}'
-                            '${_endingPrice != null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}',
+                            '${_endingPrice != null ? ' - ${PriceConverter.convertPrice(_endingPrice)}' : ''}', textDirection: TextDirection.ltr,
                         style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
                       ) : SizedBox(),
                     ]),
@@ -335,7 +335,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     style: robotoRegular.copyWith(
                                       color: itemController.addOnActiveList[index] ? Colors.white : Colors.black,
                                       fontSize: Dimensions.fontSizeExtraSmall,
-                                    ),
+                                    ), textDirection: TextDirection.ltr,
                                   ),
                                 ]),
                               ),
@@ -385,13 +385,13 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                       (_price * itemController.quantity) + addonsCost,
                       discount: _discount, discountType: _discountType,
                     ),
-                    style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                    style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                   ),
                   SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                   _discount > 0 ? Text(
                     PriceConverter.convertPrice(
                       (_price * itemController.quantity) + addonsCost,
-                    ),
+                    ), textDirection: TextDirection.ltr,
                     style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
                   ) : SizedBox(),
                 ]),
@@ -652,7 +652,7 @@ class NewVariationView extends StatelessWidget {
                   Text(
                     '${item.foodVariations[index].variationValues[i].optionPrice > 0 ? '+'
                         + PriceConverter.convertPrice(item.foodVariations[index].variationValues[i].optionPrice) : 'free'.tr}',
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                    maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                     style: itemController.selectedVariations[index][i] ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)
                         : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                   ),

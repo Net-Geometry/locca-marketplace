@@ -80,6 +80,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     super.initState();
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     if(_isLoggedIn) {
+
+      _streetNumberController.text = Get.find<LocationController>().getUserAddress().streetNumber ?? '';
+      _houseController.text = Get.find<LocationController>().getUserAddress().house ?? '';
+      _floorController.text = Get.find<LocationController>().getUserAddress().floor ?? '';
+
       Get.find<LocationController>().getZone(
           Get.find<LocationController>().getUserAddress().latitude,
           Get.find<LocationController>().getUserAddress().longitude, false, updateInAddress: true
@@ -355,30 +360,27 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               label: Text('add'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             ),
                           ]),
-                          Builder(
-                            builder: (context) {
+
+                          DropdownButton(
+                            value: orderController.addressIndex,
+                            items: _addressList,
+                            itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
+                            onChanged: (int index) {
+                              if(storeController.store.selfDeliverySystem == 0) {
+                                orderController.getDistanceInKM(
+                                  LatLng(
+                                    double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
+                                    double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
+                                  ),
+                                  LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
+                                );
+                              }
+                              orderController.setAddressIndex(index);
+
                               _streetNumberController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().streetNumber ?? '' : locationController.addressList[orderController.addressIndex].streetNumber ?? '';
                               _houseController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().house ?? '' : locationController.addressList[orderController.addressIndex].house ?? '';
                               _floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress().floor ?? '' : locationController.addressList[orderController.addressIndex].floor ?? '';
-
-                              return DropdownButton(
-                                value: orderController.addressIndex,
-                                items: _addressList,
-                                itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: SizedBox(),
-                                onChanged: (int index) {
-                                  if(storeController.store.selfDeliverySystem == 0) {
-                                    orderController.getDistanceInKM(
-                                      LatLng(
-                                        double.parse(index == -1 ? locationController.getUserAddress().latitude : locationController.addressList[index].latitude),
-                                        double.parse(index == -1 ? locationController.getUserAddress().longitude : locationController.addressList[index].longitude),
-                                      ),
-                                      LatLng(double.parse(storeController.store.latitude), double.parse(storeController.store.longitude)),
-                                    );
-                                  }
-                                  orderController.setAddressIndex(index);
-                                },
-                              );
-                            }
+                            },
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
@@ -709,13 +711,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text(_module.addOn ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
-                          Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium),
+                          Text(PriceConverter.convertPrice(_subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
                         ]) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
 
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('discount'.tr, style: robotoRegular),
-                          Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular),
+                          Text('(-) ${PriceConverter.convertPrice(_discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
                         ]) : SizedBox(),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
@@ -726,14 +728,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               'free_delivery'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
                             ) : Text(
                               '(-) ${PriceConverter.convertPrice(couponController.discount)}',
-                              style: robotoRegular,
+                              style: robotoRegular, textDirection: TextDirection.ltr,
                             ),
                           ]),
                           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                         ]) : SizedBox(),
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('vat_tax'.tr + ' ${_taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
-                          Text('${_taxIncluded ? '' : '(+) '}' + PriceConverter.convertPrice(_tax), style: robotoRegular),
+                          Text('${_taxIncluded ? '' : '(+) '}' + PriceConverter.convertPrice(_tax), style: robotoRegular, textDirection: TextDirection.ltr),
                         ]) : SizedBox(),
                         SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
 
@@ -741,7 +743,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
                             Text('delivery_man_tips'.tr, style: robotoRegular),
-                            Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular),
+                            Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
                           ],
                         ) : SizedBox.shrink(),
                         SizedBox(height: Get.find<SplashController>().configModel.dmTipsStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
@@ -753,7 +755,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ) : (_deliveryCharge == 0 || (couponController.coupon != null && couponController.coupon.couponType == 'free_delivery')) ? Text(
                             'free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
                           ) : Text(
-                            '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular,
+                            '(+) ${PriceConverter.convertPrice(_deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
                           ),
                         ]),
 
@@ -767,7 +769,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                           ),
                           Text(
-                            PriceConverter.convertPrice(_total),
+                            PriceConverter.convertPrice(_total), textDirection: TextDirection.ltr,
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                           ),
                         ]),
@@ -821,7 +823,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType, amount, maximumCodOrderAmount, _isCashOnDeliveryActive
+            orderID, Get.find<UserController>().userInfoModel.id, Get.find<OrderController>().orderType, amount, _isCashOnDeliveryActive
           ));
         }
       }else {

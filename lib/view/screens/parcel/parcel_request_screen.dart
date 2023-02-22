@@ -136,7 +136,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     Text('delivery_fee'.tr, style: robotoRegular),
                     Text(
                       parcelController.distance == -1 ? 'calculating'.tr : PriceConverter.convertPrice(_charge),
-                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                      style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                     ),
                   ]),
                 ]))
@@ -287,7 +287,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               .userInfoModel.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id, 'parcel', orderAmount, maxCodAmount, Get.find<SplashController>().configModel.cashOnDelivery));
+          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel.id, 'parcel', orderAmount, Get.find<SplashController>().configModel.cashOnDelivery));
         }
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, Get.find<SplashController>().configModel.cashOnDelivery));

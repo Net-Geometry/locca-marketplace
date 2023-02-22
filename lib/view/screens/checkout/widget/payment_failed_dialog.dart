@@ -55,7 +55,6 @@ class PaymentFailedDialog extends StatelessWidget {
               isCashOnDelivery ? CustomButton(
                 buttonText: 'switch_to_cash_on_delivery'.tr,
                 onPressed: () {
-                  print('-------orderAmount : $orderAmount----maxCodOrderAmount : $maxCodOrderAmount----orderType : $orderType');
                   if((orderAmount < maxCodOrderAmount && orderType != 'parcel') || orderType == 'parcel'){
                     orderController.switchToCOD(orderID);
                   }else{

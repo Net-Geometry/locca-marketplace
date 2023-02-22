@@ -91,7 +91,7 @@ class _CartScreenState extends State<CartScreen> {
                           // Total
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('item_price'.tr, style: robotoRegular),
-                            Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular),
+                            Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                           ]),
                           SizedBox(height: Get.find<SplashController>().configModel.moduleConfig.module.addOn ? 10 : 0),
 
@@ -99,7 +99,7 @@ class _CartScreenState extends State<CartScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('addons'.tr, style: robotoRegular),
-                              Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular),
+                              Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
                             ],
                           ) : SizedBox(),
 
@@ -112,7 +112,7 @@ class _CartScreenState extends State<CartScreen> {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('subtotal'.tr, style: robotoMedium),
-                              Text(PriceConverter.convertPrice(cartController.subTotal), style: robotoMedium),
+                              Text(PriceConverter.convertPrice(cartController.subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
                             ],
                           ) : SizedBox(),
 

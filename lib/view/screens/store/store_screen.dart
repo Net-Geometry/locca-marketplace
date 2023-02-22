@@ -166,22 +166,23 @@ class _StoreScreenState extends State<StoreScreen> {
                         _store.discount.discountType == 'percent' ? '${_store.discount.discount}% OFF'
                             : '${PriceConverter.convertPrice(_store.discount.discount)} OFF',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
+                          textDirection: TextDirection.ltr,
                       ),
                       Text(
                         _store.discount.discountType == 'percent'
                             ? '${'enjoy'.tr} ${_store.discount.discount}% ${'off_on_all_categories'.tr}'
                             : '${'enjoy'.tr} ${PriceConverter.convertPrice(_store.discount.discount)}'
                             ' ${'off_on_all_categories'.tr}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
                       ),
                       SizedBox(height: (_store.discount.minPurchase != 0 || _store.discount.maxDiscount != 0) ? 5 : 0),
                       _store.discount.minPurchase != 0 ? Text(
                         '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(_store.discount.minPurchase)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
                       ) : SizedBox(),
                       _store.discount.maxDiscount != 0 ? Text(
                         '[ ${'maximum_discount'.tr}: ${PriceConverter.convertPrice(_store.discount.maxDiscount)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
                       ) : SizedBox(),
                       Text(
                         '[ ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(_store.discount.startTime)} '

@@ -139,7 +139,7 @@ class CartItemWidget extends StatelessWidget {
                           SizedBox(height: 5),
                           Text(
                             PriceConverter.convertPrice(cart.discountedPrice+cart.discountAmount),
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                           ),
                         ]),
                       ),
