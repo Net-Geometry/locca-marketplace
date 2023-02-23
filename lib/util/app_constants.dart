@@ -96,6 +96,7 @@ class AppConstants {
   static const String TOP_RATED_VEHICLES_LIST = '/api/v1/vehicles/top-rated/list';
   static const String BRAND_LIST = '/api/v1/vehicles/brand/list';
   static const String TAXI_COUPON_APPLY_URI = '/api/v1/coupon/apply/taxi?code=';
+  static const String TRIP_PLACE_URI = '/api/v1/trip/place?start_latitude=23.54883975725127&start_longitude=90.32606060544217&fare_category=per_km&end_latitude=23.48587854187605&end_longitude=89.85090191403592&distance=10&filter_type=top_rated&search=Ivory&payment_method=cash_on_delivery&vehicle_id=1&provider_id=1';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';

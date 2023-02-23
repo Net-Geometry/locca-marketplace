@@ -107,7 +107,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ChatController(chatRepo: Get.find()));
   Get.lazyPut(() => RiderController(riderRepo: Get.find()));
   Get.lazyPut(() => CarSelectionController(carSelectionRepo: Get.find()));
-  Get.lazyPut(() => BookingCheckoutController());
+  Get.lazyPut(() => BookingCheckoutController(riderRepo: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> _languages = Map();

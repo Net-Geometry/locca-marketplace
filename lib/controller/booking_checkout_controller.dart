@@ -1,22 +1,40 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/data/repository/rider_repo.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 enum PageState {orderDetails, payment, complete}
 
 enum PaymentMethodName  {digitalPayment, COS}
 
 class BookingCheckoutController extends GetxController implements GetxService{
-  PageState currentPage = PageState.orderDetails;
+  final RiderRepo riderRepo;
+  BookingCheckoutController({@required this.riderRepo});
 
+  PageState currentPage = PageState.orderDetails;
+  bool _isLoading = false;
   var selectedPaymentMethod = PaymentMethodName.COS;
   bool showCoupon = false;
   bool cancelPayment = false;
 
   bool _showCouponSection = false;
   double _couponDiscount = 0;
+  int _paymentMethodIndex = 0;
 
   bool get showCouponSection => _showCouponSection;
+  bool get isLoading => _isLoading;
   double get couponDiscount => _couponDiscount;
+  int get paymentMethodIndex => _paymentMethodIndex;
 
+  void setPaymentMethod(int index, {bool isUpdate = true}) {
+    _paymentMethodIndex = index;
+    if(isUpdate){
+      update();
+    }
+  }
 
   void showHideCoupon(){
     _showCouponSection = !_showCouponSection;
@@ -34,6 +52,7 @@ class BookingCheckoutController extends GetxController implements GetxService{
   }
 
   void updateState(PageState _currentPage,{bool shouldUpdate = true}){
+    print('--------------$_currentPage');
     currentPage=_currentPage;
     if(shouldUpdate){
       update();
@@ -48,7 +67,36 @@ class BookingCheckoutController extends GetxController implements GetxService{
   }
 
 
+  Future<bool> placeTrip({@required TaxiVehicleFilterBody filterBody, @required Vehicles vehicle}) async {
+    print('------------>>> api call');
+    bool success = false;
+    _isLoading = true;
+    update();
+    Map<String, String> body = {
+      'start_latitude': filterBody.from.latitude,
+      'start_longitude': filterBody.from.longitude,
+      'end_latitude': filterBody.to.latitude,
+      'end_longitude': filterBody.to.longitude,
+      'fare_category': filterBody.fareCategory,
+      'distance': filterBody.distance.toString(),
+      'filter_type': filterBody.filterType,
+      'payment_method': _paymentMethodIndex == 0 ? 'cash_on_delivery' : _paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
+      'vehicle_id': vehicle.id.toString(),
+      'provider_id': vehicle.providerId.toString(),
+    };
 
+    print('-------------$body');
+    Response response = await riderRepo.placeTrip(body);
+    _isLoading = false;
+    if (response.statusCode == 200) {
+      success = true;
+      showCustomSnackBar(response.body['message']);
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+    return success;
+  }
 
 
 }

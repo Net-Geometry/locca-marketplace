@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 class RiderRepo {
@@ -24,6 +23,11 @@ class RiderRepo {
 
   Future<Response> getTopRatedVehiclesList(int offset) async {
     return await apiClient.getData('${AppConstants.TOP_RATED_VEHICLES_LIST}?offset=$offset&limit=10');
+  }
+
+  Future<Response> placeTrip(Map<String, String> data) async {
+    print('=======> $data');
+    return await apiClient.postData(AppConstants.TRIP_PLACE_URI, data);
   }
 
 }

@@ -82,9 +82,8 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   if(bookingCheckoutController.currentPage.name == 'orderDetails')
-                  Container(
-                    width: context.width / 2,
-                    child: Column(
+                    Container(width: context.width / 2,
+                      child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -102,28 +101,34 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                   ),
                   Expanded(
                     child: CustomButton(
-                      width:bookingCheckoutController.currentPage.name == 'orderDetails' ? 140 : Get.width,
+                      width: bookingCheckoutController.currentPage.name == 'orderDetails' ? 140 : Get.width,
                       fontSize: Dimensions.fontSizeDefault,
                       onPressed: () {
-                        if(Get.find<BookingCheckoutController>().currentPage.name == 'payment'){
-                          Get.dialog(PaymentCompleteDialog(
-                            icon: Images.complete_checked, title: 'booking_payment_is_done_successfully'.tr,
-                            description: 'to_know_others_information'.tr,
-                            shortDescription: 'please_call_or_chat_with_car_provider'.tr,
-                            onYesPressed: () {
-                              Get.back();
-                              bookingCheckoutController.updateState(PageState.complete,shouldUpdate: true);
-                            },
-                          ));
+                        if(bookingCheckoutController.currentPage.name == 'payment'){
+
+                          bookingCheckoutController.placeTrip(filterBody: widget.filterBody, vehicle: widget.vehicle).then((success) {
+                            if(success){
+                              Get.dialog(PaymentCompleteDialog(
+                                icon: Images.complete_checked, title: 'booking_payment_is_done_successfully'.tr,
+                                description: 'to_know_others_information'.tr,
+                                shortDescription: 'please_call_or_chat_with_car_provider'.tr,
+                                onYesPressed: () {
+                                  Get.back();
+                                  bookingCheckoutController.updateState(PageState.complete,shouldUpdate: true);
+                                },
+                              ));
+                            }
+                          });
+
                         }else if(bookingCheckoutController.currentPage.name == 'complete'){
                           Get.toNamed(RouteHelper.getOrderStatusScreen());
                         }
                         else{
-                          bookingCheckoutController.updateState(PageState.payment,shouldUpdate: true);
+                          bookingCheckoutController.updateState(PageState.payment, shouldUpdate: true);
                         }
                       },
-                      buttonText:bookingCheckoutController.currentPage.name == 'complete' ? 'check_order_status'.tr :
-                      bookingCheckoutController.currentPage.name == 'payment' ? 'confirm'.tr:'rent_this_car'.tr,
+                      buttonText: bookingCheckoutController.currentPage.name == 'complete' ? 'check_order_status'.tr
+                          : bookingCheckoutController.currentPage.name == 'payment' ? 'confirm'.tr : 'rent_this_car'.tr,
                     ),
                   ),
                 ],
