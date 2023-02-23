@@ -86,10 +86,10 @@ class CarDetailsScreen extends StatelessWidget {
 
                       ],
                     ),
-                    Text(PriceConverter.convertPrice(filterBody.distance * (filterBody.fareCategory == 'hourly' ? vehicle.insidePerHourCharge : vehicle.insidePerKmCharge)), style: robotoMedium.copyWith(
-                      fontSize: Dimensions.fontSizeDefault,
-                        color: Theme.of(context).primaryColor),
-                    )
+                    Text(
+                      PriceConverter.convertPrice(filterBody.distance * (filterBody.fareCategory == 'hourly' ? vehicle.insidePerHourCharge : vehicle.insidePerKmCharge)),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
+                    ),
                   ],
                 ),
               ),

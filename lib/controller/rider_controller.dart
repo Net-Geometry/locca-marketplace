@@ -53,8 +53,7 @@ class RiderController extends GetxController implements GetxService {
   MarkerId _myMarkerId = MarkerId('my_marker');
   MarkerId _fromMarkerId = MarkerId('from_marker');
   MarkerId _toMarkerId = MarkerId('to_marker');
-  bool _showCouponSection = false;
-  // double _discount = 0.0;
+
 
   LatLng get initialPosition => _initialPosition;
   GoogleMapController get mapController => _mapController;
@@ -75,14 +74,6 @@ class RiderController extends GetxController implements GetxService {
   double get distance => _distance;
   double get duration => _duration;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
-  bool get showCouponSection => _showCouponSection;
-  // double get discount => _discount;
-
-
-  void showHideCoupon(){
-    _showCouponSection = !_showCouponSection;
-    update();
-  }
 
   void setCarType(int index) {
     _carType = index;

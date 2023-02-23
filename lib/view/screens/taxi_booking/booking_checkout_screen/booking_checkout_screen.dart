@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -63,6 +64,12 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
       ),
       bottomSheet: GetBuilder<BookingCheckoutController>(
         builder: (bookingCheckoutController){
+
+          double _subTotalPrice = widget.filterBody.distance * (widget.filterBody.fareCategory == 'hourly' ? widget.vehicle.insidePerHourCharge : widget.vehicle.insidePerKmCharge);
+          double _vatTax = widget.vehicle.provider.tax.toDouble();
+          double _serviceFee = widget.vehicle.provider.comission.toDouble();
+
+          double _totalPrice = (_subTotalPrice - bookingCheckoutController.couponDiscount) + _vatTax + _serviceFee;
           return Container(
             height: 80,
             decoration: BoxDecoration(
@@ -86,9 +93,10 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                           style: robotoRegular.copyWith(
                             color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
                           ),),
-                        Text('\$689.87',style: robotoMedium.copyWith(
-                            fontSize: Dimensions.fontSizeDefault,
-                            color: Theme.of(context).primaryColor),)
+                        Text(
+                          PriceConverter.convertPrice(_totalPrice), style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
+                        ),
                       ],
                     ),
                   ),

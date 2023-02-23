@@ -129,10 +129,6 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                     buttonText: 'apply_filter'.tr,
                     onPressed: () {
                       print("tapped");
-                      print('-----------startingPrice :${carSelectionController.startingPrice} --endingPrice: ${carSelectionController.endingPrice}'
-                          '---model id: ${carSelectionController.brandModels[carSelectionController.selectedBrand].id}---'
-                          'sort by: ${carSelectionController.sortByIndex==0 ? 'top_rated' : 'km/h'}');
-
                       TaxiVehicleFilterBody filterBody = TaxiVehicleFilterBody(
                         from: widget.filterBody.from, to: widget.filterBody.to, fareCategory: widget.filterBody.fareCategory, distance: widget.filterBody.distance,
                         minPrice: carSelectionController.startingPrice, maxPrice: carSelectionController.endingPrice,

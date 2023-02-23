@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
@@ -43,194 +44,202 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-      child: Column(
-        children: [
-          Container(
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Row(
-              children: [
-                CustomImage(
-                  width: 48, height: 46,
-                  image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${widget.vehicle.carImages.isNotEmpty ? widget.vehicle.carImages[0] : ''}',
-                ),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+      child: GetBuilder<BookingCheckoutController>(
+        builder: (bookingCheckoutController) {
 
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+          double _subTotalPrice = widget.filterBody.distance * (widget.filterBody.fareCategory == 'hourly' ? widget.vehicle.insidePerHourCharge : widget.vehicle.insidePerKmCharge);
+          print('---------------$_subTotalPrice');
+          double _vatTax = widget.vehicle.provider.tax.toDouble();
+          double _serviceFee = widget.vehicle.provider.comission.toDouble();
+
+          double _totalPrice = (_subTotalPrice - bookingCheckoutController.couponDiscount) + _vatTax + _serviceFee;
+
+          return Column(
+            children: [
+              Container(
+                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                child: Row(
                   children: [
-                    Text(widget.vehicle.name, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                    Row(
+                    CustomImage(
+                      width: 48, height: 46,
+                      image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${widget.vehicle.carImages.isNotEmpty ? widget.vehicle.carImages[0] : ''}',
+                    ),
+                    SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        CustomImage(
-                          width: 20, height: 20,
-                          image: '${Get.find<SplashController>().configModel.baseUrls.vehicleBrandImageUrl}/${''}',
-                        ),
-                        Text(widget.vehicle.categoryName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
+                        Text(widget.vehicle.name, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                        Row(
+                          children: [
+                            CustomImage(
+                              width: 20, height: 20,
+                              image: '${Get.find<SplashController>().configModel.baseUrls.vehicleBrandImageUrl}/${''}',
+                            ),
+                            Text(widget.vehicle.categoryName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall))
+                          ],
+                        )
                       ],
                     )
                   ],
-                )
-              ],
-            ),
+                ),
 
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1)]),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1)]),
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  child: Column(
                     children: [
-                      // Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                      Text(DateConverter.isoStringToLocalString(widget.filterBody.rentTime), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          // Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                          Text(DateConverter.isoStringToLocalString(widget.filterBody.rentTime), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
-                      Image.asset(Images.edit, width: 16, height: 16),
-                    ],
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                          Image.asset(Images.edit, width: 16, height: 16),
+                        ],
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                  Container(
-                    height: 90,
-                    child: Row(
-                      children: [
-                        Column(
+                      Container(
+                        height: 90,
+                        child: Row(
                           children: [
-                            Container(
-                              height: 33,
-                              width: 33,
-                              alignment: Alignment.center,
-                              decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
-                              child: Stack(
-                                alignment: AlignmentDirectional.center,
+                            Column(
+                              children: [
+                                Container(
+                                  height: 33,
+                                  width: 33,
+                                  alignment: Alignment.center,
+                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                                  child: Stack(
+                                    alignment: AlignmentDirectional.center,
+                                    children: [
+                                      Container(
+                                        height: 18,
+                                        width: 18,
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).primaryColor,
+                                          borderRadius: BorderRadius.all(Radius.circular(2)),
+                                        ),
+                                      ),
+                                      Container(
+                                        height: 4,
+                                        width: 4,
+                                        decoration: BoxDecoration(
+                                            color: Theme.of(context).cardColor,
+                                            borderRadius: BorderRadius.all(Radius.circular(20))),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                DottedLine(
+                                  lineLength: 20,
+                                  direction: Axis.vertical,
+                                  dashLength: 3,
+                                  dashGapLength: 1  ,
+                                  dashColor: Theme.of(context).primaryColor,
+                                ),
+                                Container(
+                                  height: 33,
+                                  width: 33, alignment: Alignment.center,
+                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                                  child: Icon(Icons.location_on_sharp,color: Theme.of(context).primaryColor,),
+                                ),
+                              ],
+                            ),
+                            SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                            Expanded(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Container(
-                                    height: 18,
-                                    width: 18,
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).primaryColor,
-                                      borderRadius: BorderRadius.all(Radius.circular(2)),
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 5),
+                                    child: RideAddressInfo(
+                                      title: widget.filterBody.from.address,
+                                      subTitle: 'Road 9/a,house-666,Dhaka',
+                                      isInsideCity:true,
                                     ),
                                   ),
-                                  Container(
-                                    height: 4,
-                                    width: 4,
-                                    decoration: BoxDecoration(
-                                        color: Theme.of(context).cardColor,
-                                        borderRadius: BorderRadius.all(Radius.circular(20))),
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 5),
+                                    child: RideAddressInfo(
+                                      title: widget.filterBody.to.address,
+                                      subTitle: 'Road 9/a,house-666,Dhaka',
+                                      isInsideCity:true,
+                                    ),
                                   ),
                                 ],
                               ),
-                            ),
-                            DottedLine(
-                              lineLength: 20,
-                              direction: Axis.vertical,
-                              dashLength: 3,
-                              dashGapLength: 1  ,
-                              dashColor: Theme.of(context).primaryColor,
-                            ),
-                            Container(
-                              height: 33,
-                              width: 33, alignment: Alignment.center,
-                              decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
-                              child: Icon(Icons.location_on_sharp,color: Theme.of(context).primaryColor,),
-                            ),
+                            )
                           ],
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                      Row(
+                        children: [
+                          Container(
+                            height: 33,
+                            width: 33, alignment: Alignment.center,
+                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                            child: Image.asset(Images.hour_cost,width: 20,height: 20,),
+                          ),
+                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 5),
-                                child: RideAddressInfo(
-                                  title: widget.filterBody.from.address,
-                                  subTitle: 'Road 9/a,house-666,Dhaka',
-                                  isInsideCity:true,
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 5),
-                                child: RideAddressInfo(
-                                  title: widget.filterBody.to.address,
-                                  subTitle: 'Road 9/a,house-666,Dhaka',
-                                  isInsideCity:true,
-                                ),
-                              ),
+                              Text('rent_type'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
+                              Text( widget.filterBody.filterType == 'hourly' ? 'hourly'.tr : 'per_km'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                             ],
+                          )
+                        ],
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                      Row(
+                        children: [
+                          Container(
+                            height: 33,
+                            width: 33, alignment: Alignment.center,
+                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                            child: Image.asset(Images.ride_return,width: 20,height: 20,),
                           ),
-                        )
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-
-                  Row(
-                    children: [
-                      Container(
-                        height: 33,
-                        width: 33, alignment: Alignment.center,
-                        decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
-                        child: Image.asset(Images.hour_cost,width: 20,height: 20,),
-                      ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('rent_type'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
-                          Text( widget.filterBody.filterType == 'hourly' ? 'hourly'.tr : 'per_km'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text('return'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
+                              Text('N/A'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                            ],
+                          )
                         ],
-                      )
+                      ),
+
                     ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                  Row(
-                    children: [
-                      Container(
-                        height: 33,
-                        width: 33, alignment: Alignment.center,
-                        decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
-                        child: Image.asset(Images.ride_return,width: 20,height: 20,),
-                      ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('return'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
-                          Text('N/A'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-                        ],
-                      )
-                    ],
-                  ),
+                ),
 
-                ],
               ),
-            ),
-
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child: GetBuilder<CouponController>(
-                builder: (couponController) {
-                  return GetBuilder<RiderController>(
-                    builder: (riderController) {
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  child: GetBuilder<CouponController>(
+                    builder: (couponController) {
                       return Column(
                         children: [
                           Row(
@@ -239,8 +248,8 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                               Text('have_any_promo_code'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
                               InkWell(
                                 onTap: (){
-                                  if(!riderController.showCouponSection) {
-                                    riderController.showHideCoupon();
+                                  if(!bookingCheckoutController.showCouponSection) {
+                                    bookingCheckoutController.showHideCoupon();
                                   }
                                 },
                                 child: Text(
@@ -253,7 +262,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                           ),
                           SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                          riderController.showCouponSection ? Container(
+                          bookingCheckoutController.showCouponSection ? Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
                               border: Border.all(color: Theme.of(context).primaryColor),
@@ -292,10 +301,8 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                                       couponController.applyTaxiCoupon(_couponCode, widget.filterBody.distance * (widget.filterBody.fareCategory == 'hourly'
                                           ? widget.vehicle.insidePerHourCharge : widget.vehicle.insidePerKmCharge), widget.vehicle.providerId).then((discount) {
                                         if (discount > 0) {
-                                          showCustomSnackBar(
-                                            '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                            isError: false,
-                                          );
+                                          bookingCheckoutController.setCouponDiscount(discount);
+                                          showCustomSnackBar('${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}', isError: false,);
                                         }
                                       });
                                     } else if(_couponCode.isEmpty) {
@@ -328,154 +335,145 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                         ],
                       );
                     }
-                  );
-                }
-              ),
-            ),
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child:Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('add_special_note'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
-
-                  Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      border: Border.all(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.09))
-                    ),
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
-                      child: CustomTextField(
-                        controller: _noteTextController,
-                        hintText: 'type_here'.tr,
-                        inputType: TextInputType.emailAddress,
-                      ),
-                    ),
                   ),
-
-                ],
+                ),
               ),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-            ),
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
-              child:Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text('bill_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal:Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                        billDetailsItem('subtotal'.tr,"600.00"),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Text.rich(
-                              TextSpan(
-                                children: [
-                                  TextSpan(text: 'vat'.tr),
-                                  TextSpan(
-                                    text: ' (15%)',
-                                    style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5)),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Text('\$ 79%'),
-                          ],
-                        ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                        billDetailsItem('service_fee'.tr,"30.00"),
-                        SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                        billDetailsItem('advance_booking_fee'.tr,"30.00",isPrimary: true),
-                      ],
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-          Container(
-            width: double.infinity,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.all(Radius.circular(5)),
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
-              child: Column(
-                children: [
-                  Row(
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  child:Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Expanded(child: Text('advanced_booking_free_should_be_pay'.tr,style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeSmall,
-                        color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5)
-                      ),))
+                      Text('add_special_note'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                      Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                          border: Border.all(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.09))
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.all(Radius.circular(8)),
+                          child: CustomTextField(
+                            controller: _noteTextController,
+                            hintText: 'type_here'.tr,
+                            inputType: TextInputType.emailAddress,
+                          ),
+                        ),
+                      ),
+
                     ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                  Row(
+
+                ),
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  child:Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                      Text('bill_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            billDetailsItem('subtotal'.tr, PriceConverter.convertPrice(_subTotalPrice)),
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                            billDetailsItem('vat'.tr, '(+) ' + PriceConverter.convertPrice(_vatTax)),
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                            billDetailsItem('service_fee'.tr, '(+) ' + PriceConverter.convertPrice(_serviceFee)),
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                            billDetailsItem('coupon_discount'.tr, '(-) ' + PriceConverter.convertPrice(bookingCheckoutController.couponDiscount)),
+                            SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                            billDetailsItem('advance_booking_fee'.tr, '(+) ' + PriceConverter.convertPrice(30), isPrimary: true),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+              Container(
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                  child: Column(
+                    children: [
+                      Row(
                         children: [
-                          Text('by_placing_the_order_you'.tr,style: robotoRegular.copyWith(
+                          Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
+                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          Expanded(child: Text('advanced_booking_free_should_be_pay'.tr,style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeSmall,
                             color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5)
-                          ),),
-                          Row(
+                          ),))
+                        ],
+                      ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+                      Row(
+                        children: [
+                          Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
+                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              Text('terms_and_conditions'.tr,style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeSmall,
-                                  color: Theme.of(context).primaryColor),),
+                              Text('by_placing_the_order_you'.tr,style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeSmall,
+                                color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5)
+                              ),),
+                              Row(
+                                children: [
+                                  Text('terms_and_conditions'.tr,style: robotoRegular.copyWith(
+                                      fontSize: Dimensions.fontSizeSmall,
+                                      color: Theme.of(context).primaryColor),),
+                                ],
+                              ),
+
                             ],
                           ),
-
                         ],
                       ),
                     ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
-          SizedBox(height: 100),
-        ],
+              SizedBox(height: 100),
+            ],
+          );
+        }
       ),
     );
   }
 
-  Widget billDetailsItem(String billName,String price,{bool isPrimary = false}){
+  Widget billDetailsItem(String billName, String price, {bool isPrimary = false}){
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -483,13 +481,13 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
           billName,
           style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
+              color:isPrimary ? Theme.of(Get.context).primaryColor : Theme.of(Get.context).textTheme.bodyLarge.color),
         ),
         Text(
-          '\$ $price',
+          price,
           style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
+              color:isPrimary ? Theme.of(Get.context).primaryColor : Theme.of(Get.context).textTheme.bodyLarge.color),
         ),
       ],
     );
