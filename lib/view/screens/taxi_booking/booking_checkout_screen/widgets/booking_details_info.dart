@@ -30,6 +30,7 @@ class BookingDetailsInfo extends StatefulWidget {
 
 class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
   final TextEditingController _couponTextController = TextEditingController();
+  final TextEditingController _noteTextController = TextEditingController();
 
   @override
   void initState() {
@@ -356,6 +357,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                     child: ClipRRect(
                       borderRadius: BorderRadius.all(Radius.circular(8)),
                       child: CustomTextField(
+                        controller: _noteTextController,
                         hintText: 'type_here'.tr,
                         inputType: TextInputType.emailAddress,
                       ),
@@ -467,7 +469,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
               ),
             ),
           ),
-          SizedBox(height: 200),
+          SizedBox(height: 100),
         ],
       ),
     );

@@ -36,7 +36,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: CustomAppBar(title: 'checkout'),
+      appBar: CustomAppBar(title: 'checkout'.tr),
       body: Column(
         children: [
           SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -44,7 +44,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
 
           GetBuilder<BookingCheckoutController>(
               builder: (bookingCheckoutController){
-                return BookingCheckoutStepper(pageState: bookingCheckoutController.currentPage.name,);
+                return BookingCheckoutStepper(pageState: bookingCheckoutController.currentPage.name);
               }
           ),
 

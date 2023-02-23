@@ -44,6 +44,7 @@ class RiderController extends GetxController implements GetxService {
   String _tripDateTime;
   int _carType = 0;
   double _distance = -1;
+  double _duration = -1;
 
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
@@ -72,6 +73,7 @@ class RiderController extends GetxController implements GetxService {
   String get tripDateTime => _tripDateTime;
   int get carType => _carType;
   double get distance => _distance;
+  double get duration => _duration;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
   bool get showCouponSection => _showCouponSection;
   // double get discount => _discount;
@@ -272,6 +274,9 @@ class RiderController extends GetxController implements GetxService {
 
     generatePolyLines(from: from, to: to);
     _distance = await Get.find<OrderController>().getDistanceInKM(from, to);
+    _duration = await Get.find<OrderController>().getDistanceInKM(from, to, isDuration: true);
+    print('--------------distance------ : $_distance');
+    print('--------------duration------ : $_duration');
     update();
   }
 

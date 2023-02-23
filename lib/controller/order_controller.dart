@@ -483,21 +483,28 @@ class OrderController extends GetxController implements GetxService {
     return _isSuccess;
   }
 
-  Future<double> getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng) async {
+  Future<double> getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng, {bool isDuration = false, bool isRiding = false}) async {
     _distance = -1;
-    Response response = await orderRepo.getDistanceInMeter(originLatLng, destinationLatLng);
+    Response response = await orderRepo.getDistanceInMeter(originLatLng, destinationLatLng, isRiding);
     try {
       if (response.statusCode == 200 && response.body['status'] == 'OK') {
-        _distance = DistanceModel.fromJson(response.body).rows[0].elements[0].distance.value / 1000;
+        if(isDuration){
+          _distance = DistanceModel.fromJson(response.body).rows[0].elements[0].duration.value / 3600;
+        }else{
+          _distance = DistanceModel.fromJson(response.body).rows[0].elements[0].distance.value / 1000;
+        }
       } else {
-        _distance = Geolocator.distanceBetween(
-          originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
-        ) / 1000;
+        if(!isDuration) {
+          _distance = Geolocator.distanceBetween(
+            originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
+          ) / 1000;
+        }
       }
     } catch (e) {
-      _distance = Geolocator.distanceBetween(
-        originLatLng.latitude, originLatLng.longitude, destinationLatLng.latitude, destinationLatLng.longitude,
-      ) / 1000;
+      if(!isDuration) {
+        _distance = Geolocator.distanceBetween(originLatLng.latitude, originLatLng.longitude,
+          destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
+      }
     }
     update();
     return _distance;

@@ -12,7 +12,7 @@ class CarSelectionRepo {
   Future<Response> getVehiclesList(TaxiVehicleFilterBody body, int offset) async {
     return await apiClient.getData('${AppConstants.VEHICLES_LIST}?offset=$offset&limit=10&start_latitude=${body.from.latitude}'
         '&start_longitude=${body.from.longitude}&end_latitude=${body.to.latitude}&end_longitude=${body.to.longitude}'
-        '&fare_category=${body.fareCategory}&distance=${body.distance}&filter_type=${body.filterType}'
+        '&fare_category=${body.fareCategory}&distance=${body.distance}&duration=${body.duration}&filter_type=${body.filterType}'
         '&filter_min_price=${body.minPrice.toString() == 'null'?'': body.minPrice}'
         '&filter_max_price=${body.maxPrice.toString() == 'null'?'': body.maxPrice}&'
         'filter_brand=${body.brandModelId.toString() == 'null' ?'': body.brandModelId}&search=');

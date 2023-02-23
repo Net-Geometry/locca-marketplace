@@ -202,13 +202,13 @@ class AvailableServiceInfo extends StatelessWidget {
                   buttonText: 'confirm_and_search_car'.tr,
                   onPressed: (){
                     if(riderController.tripDateTime == null){
-                      showCustomSnackBar('please_set_your_rent_date_and_time');
+                      showCustomSnackBar('please_set_your_rent_date_and_time'.tr);
                     }else{
                       TaxiVehicleFilterBody _taxiBody = TaxiVehicleFilterBody(
                         from: riderController.fromAddress, to: riderController.toAddress,
                         fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
                         distance: riderController.distance, filterType: 'top_rated',
-                        rentTime: riderController.tripDateTime,
+                        rentTime: riderController.tripDateTime, duration: riderController.duration,
                       );
                       if(vehicle == null) {
                         Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
