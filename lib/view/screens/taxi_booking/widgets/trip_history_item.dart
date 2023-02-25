@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/trip_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -8,7 +10,8 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 
 class TripHistoryItem extends StatelessWidget {
-  const TripHistoryItem({Key key}) : super(key: key);
+  final Data trip;
+  const TripHistoryItem({Key key, @required this.trip}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +41,7 @@ class TripHistoryItem extends StatelessWidget {
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
               child: CustomImage(
                 height: 70, width: 70,
-                image: '',),
+                image: ''),
             ),
           ),
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
@@ -46,17 +49,13 @@ class TripHistoryItem extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Text(
-                  '${ 'order_id'.tr}:',
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                ),
+                Text('${ 'order_id'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                Text(
-                    '#${'7898790'}',
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-          ),
+
+                Text('#${trip.id}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
               ]),
               SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -101,11 +100,10 @@ class TripHistoryItem extends StatelessWidget {
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
-                          Text("Mirpur DOHS",style: robotoMedium.copyWith(
-                              fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
-                          ),),
-                          SizedBox(height: 12,),
+                          Text(trip.deliveryAddress?? '', style: robotoMedium.copyWith(
+                              fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)),
+                          ),
+                          SizedBox(height: 12),
                           Text("Dhanmondi 32",style: robotoMedium.copyWith(
                               fontSize: Dimensions.fontSizeSmall,
                               color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
@@ -122,13 +120,12 @@ class TripHistoryItem extends StatelessWidget {
           SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text('\$546.00', style: robotoMedium.copyWith(
+            Text(PriceConverter.convertPrice(trip.trip.estimatedFare), style: robotoMedium.copyWith(
               fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge.color,
             )),
             SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-            Text('completed'.tr, style: robotoMedium.copyWith(
-              fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor,
-            )),
+
+            Text(trip.trip.tripStatus, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
           ]),
 
         ]),

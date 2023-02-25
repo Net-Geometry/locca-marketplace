@@ -48,11 +48,10 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
         builder: (bookingCheckoutController) {
 
           double _subTotalPrice = widget.filterBody.distance * (widget.filterBody.fareCategory == 'hourly' ? widget.vehicle.insidePerHourCharge : widget.vehicle.insidePerKmCharge);
-          print('---------------$_subTotalPrice');
           double _vatTax = widget.vehicle.provider.tax.toDouble();
           double _serviceFee = widget.vehicle.provider.comission.toDouble();
 
-          double _totalPrice = (_subTotalPrice - bookingCheckoutController.couponDiscount) + _vatTax + _serviceFee;
+          // double _totalPrice = (_subTotalPrice - bookingCheckoutController.couponDiscount) + _vatTax + _serviceFee;
 
           return Column(
             children: [
@@ -89,7 +88,8 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                 ),
 
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -102,8 +102,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          // Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                          Text(DateConverter.isoStringToLocalString(widget.filterBody.rentTime), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                          Text(DateConverter.isoStringToReadableString(widget.filterBody.rentTime), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
 
                           Image.asset(Images.edit, width: 16, height: 16),
                         ],

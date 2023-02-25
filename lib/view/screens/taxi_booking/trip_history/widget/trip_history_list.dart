@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
@@ -6,7 +7,7 @@ import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'trip_history_item.dart';
+import '../../widgets/trip_history_item.dart';
 
 
 class TripHistoryList extends StatelessWidget {
@@ -15,17 +16,16 @@ class TripHistoryList extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    List<String> demoList = ['1','2','3'];
     final ScrollController scrollController = ScrollController();
 
     return Scaffold(
-      body: GetBuilder<OrderController>(builder: (orderController) {
+      body: GetBuilder<RiderController>(builder: (riderController) {
 
 
-        return demoList != null ? demoList.length > 0 ?
+        return riderController.runningTrip != null ? riderController.runningTrip.orders.data.length > 0 ?
         RefreshIndicator(
           onRefresh: () async {
-
+            await riderController.getRunningTripList(1, isUpdate: true);
           },
           child: Scrollbar(child: SingleChildScrollView(
             controller: scrollController,
@@ -35,30 +35,24 @@ class TripHistoryList extends StatelessWidget {
                 width: Dimensions.WEB_MAX_WIDTH,
                 child: PaginatedListView(
                   scrollController: scrollController,
-                  onPaginate: (int offset) {
-
-                  },
-                  totalSize: demoList != null ? demoList.length : null,
-                  offset: demoList != null ? demoList.length : null,
+                  onPaginate: (int offset) => Get.find<RiderController>().getRunningTripList(offset, isUpdate: true),
+                  totalSize: riderController.runningTrip != null ? riderController.runningTrip.totalSize : null,
+                  offset: riderController.runningTrip != null ? int.parse(riderController.runningTrip.offset) : null,
                   itemView: ListView.builder(
                     padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                    itemCount: 10,
+                    itemCount: riderController.runningTrip.orders.data.length,
                     physics: NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
                     itemBuilder: (context, index) {
 
-                      return InkWell(
-                        onTap: () {
-                        },
-                        child: TripHistoryItem(),
-                      );
+                      return TripHistoryItem(trip: riderController.runningTrip.orders.data[index]);
                     },
                   ),
                 ),
               ),
             ),
           )),
-        ) : NoDataScreen(text: 'no_order_found'.tr, showFooter: true) : OrderShimmer(orderController: orderController);
+        ) : NoDataScreen(text: 'no_trip_found'.tr, showFooter: true) : Center(child: CircularProgressIndicator());
       }),
     );
   }

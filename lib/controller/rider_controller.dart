@@ -8,10 +8,10 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/rider_model.dart';
+import 'package:sixam_mart/data/model/response/trip_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
@@ -50,6 +50,7 @@ class RiderController extends GetxController implements GetxService {
   List<String> banners = [Images.banner1, Images.banner2];
   int _activeBanner = 0;
   VehicleModel _topRatedVehicleModel;
+  TripModel _runningTrip;
 
   MarkerId _myMarkerId = MarkerId('my_marker');
   MarkerId _fromMarkerId = MarkerId('from_marker');
@@ -76,6 +77,12 @@ class RiderController extends GetxController implements GetxService {
   double get distance => _distance;
   double get duration => _duration;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
+  TripModel get runningTrip => _runningTrip;
+
+  void initSetup(){
+    _tripDate = null;
+    _tripTime = null;
+  }
 
   void setCarType(int index) {
     _carType = index;
@@ -138,6 +145,26 @@ class RiderController extends GetxController implements GetxService {
 
   void setMapController(GoogleMapController mapController) {
     _mapController = mapController;
+  }
+
+  Future<void> getRunningTripList(int offset, {bool isUpdate = false}) async{
+    if(offset == 1) {
+      _runningTrip = null;
+      if(isUpdate) {
+        update();
+      }
+    }
+    Response response = await riderRepo.getRunningTripList(offset);
+    if (response.statusCode == 200) {
+      if (offset == 1) {
+        _runningTrip = TripModel.fromJson(response.body);
+      }else {
+        _runningTrip = TripModel.fromJson(response.body);
+      }
+      update();
+    } else {
+      ApiChecker.checkApi(response);
+    }
   }
 
   Future<void> getTopRatedVehiclesList(int offset, {bool isUpdate = false}) async{

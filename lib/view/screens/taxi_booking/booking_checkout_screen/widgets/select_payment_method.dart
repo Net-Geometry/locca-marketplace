@@ -106,7 +106,7 @@ class SelectPaymentMethod extends StatelessWidget {
                     SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                     Text('faster_and_safer_way_to_send_money'.tr,style: robotoRegular.copyWith(
-                        color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.4),
+                        color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.4),
                         fontSize: Dimensions.fontSizeDefault),),
                   ],
                 ),
@@ -133,13 +133,13 @@ class SelectPaymentMethod extends StatelessWidget {
           billName,
           style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyText1.color),
+              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
         ),
         Text(
           '\$ $price',
           style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyText1.color),
+              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
         ),
       ],
     );

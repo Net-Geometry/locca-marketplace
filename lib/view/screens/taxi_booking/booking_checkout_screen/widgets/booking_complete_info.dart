@@ -1,15 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/booking_checkout_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 
 class BookingCompleteInfo extends StatelessWidget {
-  const BookingCompleteInfo({Key key}) : super(key: key);
+  final Vehicles vehicle;
+  final UserInformationBody filterBody;
+  const BookingCompleteInfo({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -23,8 +35,10 @@ class BookingCompleteInfo extends StatelessWidget {
                 print("tapped_inside_complete_screen");
                 Get.toNamed(RouteHelper.getTripHistoryScreen());
               },
-              child: Image.asset(Images.booking_complete_car,width: 109,height: 83,)),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              child: Image.asset(Images.booking_complete_car, width: 109, height: 83),
+          ),
+          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
           Container(
             width: Get.width * .6,
             child: RichText(text: TextSpan(children: [
@@ -43,7 +57,8 @@ class BookingCompleteInfo extends StatelessWidget {
               TextSpan(text: 'max'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge.color)),
             ]), textAlign: TextAlign.center),
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -55,72 +70,82 @@ class BookingCompleteInfo extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius:BorderRadius.all(Radius.circular(8)),
-                    child: Image.asset(
-                      Images.demo_car,
-                      width: 120,
-                      fit: BoxFit.fitHeight,
-                      height: 120,),
+                    child: CustomImage(
+                      width: 120, height: 120,
+                      image: '${Get.find<SplashController>().configModel.baseUrls.vehicleImageUrl}/${vehicle.carImages.isNotEmpty ? vehicle.carImages[0] : ''}',
+                    ),
                   ),
-                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Range Rover-2020',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
+                      Text('${vehicle.name}',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                      SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
                       Row(
                         children: [
-                          Image.asset(Images.demo_brand_car),
-                          Text("ABC rent a car",style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
+                          CustomImage(
+                            width: 20, height: 20,
+                            image: '${Get.find<SplashController>().configModel.baseUrls.vehicleBrandImageUrl}/${''}',
+                          ),
+                          Text(vehicle.brandName, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
                         ],
                       ),
+                      SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+
                       Row(
                         children: [
                           Text(
                             'car_number'.tr,
                             style:  robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),),
-                          Text('B 45 55 23',style:  robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),),
+                          Text(' ${vehicle.modelName}',style:  robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),),
                         ],
                       ),
-                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
-                      Text(
-                        'contact_with_provider'.tr,
-                        style:  robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, ),),
-                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
                       Row(
                         children: [
-                          Row(
-                            children: [
-                              Image.asset(Images.rider_call_icon,scale: 2.2,),
-                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
-                              Text('call_now'.tr,style: robotoRegular.copyWith(
-                                  color: Theme.of(context).primaryColor,
-                                fontSize: Dimensions.fontSizeSmall
-                              ),)
-                            ],
+                          TextButton.icon(
+                            onPressed: () async {
+                              if(await canLaunchUrlString('tel:${vehicle.provider.phone}')) {
+                                launchUrlString('tel:${vehicle.provider.phone}', mode: LaunchMode.externalApplication);
+                              }else {
+                                showCustomSnackBar('${'can_not_launch'.tr} ${vehicle.provider.phone}');
+                              }
+                            },
+                            icon: Icon(Icons.call, color: Theme.of(context).primaryColor, size: 20),
+                            label: Text(
+                              'call_now'.tr,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+                            ),
                           ),
-                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
+                          SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                          Row(
-                            children: [
-                              Image.asset(Images.rider_chat_icon,scale: 2.2,),
-                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
-                              Text('chat_now'.tr,style: robotoRegular.copyWith(
-                                  color: Theme.of(context).primaryColor,
-                                  fontSize: Dimensions.fontSizeSmall
-                              ),)
-                            ],
+                          TextButton.icon(
+                            onPressed: () async {
+                              await Get.toNamed(RouteHelper.getChatRoute(
+                                notificationBody: NotificationBody(orderId: Get.find<BookingCheckoutController>().tripId, restaurantId: vehicle.provider.vendorId),
+                                user: User(id: vehicle.provider.vendorId, fName: vehicle.provider.name, lName: '', image: vehicle.provider.logo),
+                              ));
+                            },
+                            icon: Icon(Icons.chat, color: Theme.of(context).primaryColor, size: 20),
+                            label: Text(
+                              'chat_now'.tr,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+                            ),
                           ),
                         ],
                       ),
-
 
                     ],
                   )
                 ],
               ),
             ),
-
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+          SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
           Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.all(Radius.circular(5)),
@@ -129,19 +154,13 @@ class BookingCompleteInfo extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: Column(
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Text('Tuesday, 16 Auust 2022, 10.45 am',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                      Image.asset(
-                        Images.edit,
-                        width: 16,
-                        height: 16,),
-
-                    ],
+                crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text(
+                    DateConverter.isoStringToReadableString(filterBody.rentTime),
+                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Container(
                     height: 90,
                     child: Row(
@@ -149,27 +168,25 @@ class BookingCompleteInfo extends StatelessWidget {
                         Column(
                           children: [
                             Container(
-                              height: 33,
-                              width: 33,
+                              height: 33, width: 33,
                               alignment: Alignment.center,
                               decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
                               child: Stack(
                                 alignment: AlignmentDirectional.center,
                                 children: [
                                   Container(
-                                    height: 18,
-                                    width: 18,
+                                    height: 18, width: 18,
                                     decoration: BoxDecoration(
                                       color: Theme.of(context).primaryColor,
                                       borderRadius: BorderRadius.all(Radius.circular(2)),
                                     ),
                                   ),
                                   Container(
-                                    height: 4,
-                                    width: 4,
+                                    height: 4, width: 4,
                                     decoration: BoxDecoration(
                                         color: Theme.of(context).cardColor,
-                                        borderRadius: BorderRadius.all(Radius.circular(20))),
+                                        borderRadius: BorderRadius.all(Radius.circular(20)),
+                                    ),
                                   ),
                                 ],
                               ),
@@ -182,39 +199,43 @@ class BookingCompleteInfo extends StatelessWidget {
                               dashColor: Theme.of(context).primaryColor,
                             ),
                             Container(
-                              height: 33,
-                              width: 33, alignment: Alignment.center,
+                              height: 33, width: 33, alignment: Alignment.center,
                               decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
-                              child: Icon(Icons.location_on_sharp,color: Theme.of(context).primaryColor,),
+                              child: Icon(Icons.location_on_sharp, color: Theme.of(context).primaryColor),
                             ),
                           ],
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 5),
-                              child: RideAddressInfo(
-                                title: "Mirpur DOHS",
-                                subTitle: 'Road 9/a,house-666,Dhaka',
-                                isInsideCity:true,
+                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 5),
+                                child: RideAddressInfo(
+                                  title: filterBody.from.address,
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity: true,
+                                ),
                               ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.only(bottom: 5),
-                              child: RideAddressInfo(
-                                title: "Mirpur DOHS",
-                                subTitle: 'Road 9/a,house-666,Dhaka',
-                                isInsideCity:true,
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 5),
+                                child: RideAddressInfo(
+                                  title: filterBody.to.address,
+                                  subTitle: 'Road 9/a,house-666,Dhaka',
+                                  isInsideCity: true,
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         )
                       ],
                     ),
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Row(
                     children: [
                       Container(
@@ -223,30 +244,31 @@ class BookingCompleteInfo extends StatelessWidget {
                         decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
                         child: Image.asset(Images.hour_cost,width: 20,height: 20,),
                       ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('rent_type'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
-                          Text('hourly'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          Text('rent_type'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                          Text(filterBody.filterType == 'hourly' ? 'hourly'.tr : 'per_km'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                         ],
                       )
                     ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                   Row(
                     children: [
                       Container(
-                        height: 33,
-                        width: 33, alignment: Alignment.center,
+                        height: 33, width: 33, alignment: Alignment.center,
                         decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
                         child: Image.asset(Images.ride_return,width: 20,height: 20,),
                       ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text('return'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,),),
+                          Text('return'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           Text('N/A'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                         ],
                       )
@@ -259,33 +281,10 @@ class BookingCompleteInfo extends StatelessWidget {
 
           ),
 
-          SizedBox(height: 200),
-
-
-
+          SizedBox(height: 100),
 
         ],
       ),
-    );
-  }
-
-  Widget billDetailsItem(String billName,String price,{bool isPrimary = false}){
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          billName,
-          style: robotoRegular.copyWith(
-              fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
-        ),
-        Text(
-          '\$ $price',
-          style: robotoRegular.copyWith(
-              fontSize: Dimensions.fontSizeDefault,
-              color:isPrimary ?Theme.of(Get.context).primaryColor:Theme.of(Get.context).textTheme.bodyLarge.color),
-        ),
-      ],
     );
   }
 }

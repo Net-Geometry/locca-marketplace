@@ -44,6 +44,10 @@ class DateConverter {
     return DateFormat('yyyy-MM-dd HH:mm:ss').format(DateTime.parse(dateTime).toLocal());
   }
 
+  static String isoStringToReadableString(String dateTime) {
+    return DateFormat('dd MMMM, yyyy HH:mm a').format(DateTime.parse(dateTime).toLocal());
+  }
+
   static String isoStringToDateTimeString(String dateTime) {
     return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(isoStringToLocalDate(dateTime));
   }

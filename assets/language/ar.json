@@ -763,5 +763,7 @@
   "per_km": "PerKm",
   "please_set_your_rent_date_and_time": "Please set your rent date & time",
   "date": "Date",
-  "time": "Time"
+  "time": "Time",
+  "outside_of_city": "Outside of city",
+  "no_trip_found": "No trip found"
 }

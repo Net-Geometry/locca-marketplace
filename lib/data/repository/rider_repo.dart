@@ -26,8 +26,11 @@ class RiderRepo {
   }
 
   Future<Response> placeTrip(Map<String, String> data) async {
-    print('=======> $data');
     return await apiClient.postData(AppConstants.TRIP_PLACE_URI, data);
+  }
+
+  Future<Response> getRunningTripList(int offset) async {
+    return await apiClient.getData('${AppConstants.RUNNING_TRIP_URI}?offset=$offset&limit=10');
   }
 
 }

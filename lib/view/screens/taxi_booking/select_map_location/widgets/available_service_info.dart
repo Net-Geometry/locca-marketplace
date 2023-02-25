@@ -15,9 +15,20 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 import 'dotted_line.dart';
 import 'pick_and_destination_address_info.dart';
 
-class AvailableServiceInfo extends StatelessWidget {
+class AvailableServiceInfo extends StatefulWidget {
   final Vehicles vehicle;
   const AvailableServiceInfo({Key key, @required this.vehicle}) : super(key: key);
+
+  @override
+  State<AvailableServiceInfo> createState() => _AvailableServiceInfoState();
+}
+
+class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
+  @override
+  void initState() {
+    super.initState();
+    Get.find<RiderController>().initSetup();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -149,9 +160,10 @@ class AvailableServiceInfo extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text('date'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                  Text( 
+                                  Text(
                                     riderController.tripDate ?? 'not set yet',
-                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
+                                        color: riderController.tripDate != null ? Theme.of(context).textTheme.bodyMedium.color : Colors.red),
                                   ),
                                 ],
                               ),
@@ -187,8 +199,8 @@ class AvailableServiceInfo extends StatelessWidget {
                                   Text('time'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                                   Text(
                                     riderController.tripTime != null ? DateConverter.convertTimeToTime(riderController.tripTime) : 'not set yet',
-                                    // riderController.selectedTime ?? 'not set yet',
-                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
+                                        color: riderController.tripTime != null ? Theme.of(context).textTheme.bodyMedium.color : Colors.red),
                                   ),
                                 ],
                               ),
@@ -252,10 +264,10 @@ class AvailableServiceInfo extends StatelessWidget {
                         distance: riderController.distance, filterType: 'top_rated',
                         rentTime: riderController.tripDate + ' ' + riderController.tripTime, duration: riderController.duration,
                       );
-                      if(vehicle == null) {
+                      if(widget.vehicle == null) {
                         Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
                       }else{
-                        Get.toNamed(RouteHelper.getCarDetailsScreen(vehicle, _taxiBody));
+                        Get.toNamed(RouteHelper.getCarDetailsScreen(widget.vehicle, _taxiBody));
                       }
                     }
                   },

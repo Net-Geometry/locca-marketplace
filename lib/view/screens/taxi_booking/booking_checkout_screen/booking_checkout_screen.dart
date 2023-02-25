@@ -56,7 +56,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                 return Expanded(child: BookingDetailsInfo(vehicle: widget.vehicle, filterBody: widget.filterBody));
                 if(Get.find<BookingCheckoutController>().currentPage.name == 'payment' )
                   return SelectPaymentMethod();
-                return Expanded(child: BookingCompleteInfo());
+                return Expanded(child: BookingCompleteInfo(vehicle: widget.vehicle, filterBody: widget.filterBody));
               }
           )
         ],
