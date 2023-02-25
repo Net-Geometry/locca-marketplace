@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -16,7 +16,7 @@ import 'widgets/provider_details.dart';
 
 class CarDetailsScreen extends StatelessWidget {
   final Vehicles vehicle;
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const CarDetailsScreen({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override

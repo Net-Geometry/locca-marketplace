@@ -2,7 +2,7 @@ import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -15,7 +15,7 @@ import 'widgets/car_filter_widget.dart';
 import 'widgets/rider_car_list.dart';
 
 class SelectCarScreen extends StatefulWidget {
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const SelectCarScreen({Key key, @required this.filterBody}) : super(key: key);
 
   @override
@@ -129,7 +129,7 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                     buttonText: 'apply_filter'.tr,
                     onPressed: () {
                       print("tapped");
-                      TaxiVehicleFilterBody filterBody = TaxiVehicleFilterBody(
+                      UserInformationBody filterBody = UserInformationBody(
                         from: widget.filterBody.from, to: widget.filterBody.to, fareCategory: widget.filterBody.fareCategory, distance: widget.filterBody.distance,
                         minPrice: carSelectionController.startingPrice, maxPrice: carSelectionController.endingPrice,
                         brandModelId: carSelectionController.brandModels[carSelectionController.selectedBrand].id,

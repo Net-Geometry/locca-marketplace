@@ -4,7 +4,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
@@ -265,16 +265,16 @@ class RouteHelper {
     }
     return '$selectRideMapLocation?rider_type=$_riderType&address=$_address&vehicle=$_vehicle';
   }
-  static String getSelectCarScreenRoute(TaxiVehicleFilterBody filterBody, ){
+  static String getSelectCarScreenRoute(UserInformationBody filterBody, ){
     String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
     return '$selectCarScreen?body=$_body';
   }
-  static String getCarDetailsScreen(Vehicles vehicle, TaxiVehicleFilterBody filterBody) {
+  static String getCarDetailsScreen(Vehicles vehicle, UserInformationBody filterBody) {
     String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
     String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
     return '$carDetailsScreen?vehicle=$_vehicle&body=$_body';
   }
-  static String getBookingCheckoutScreen(Vehicles vehicle, TaxiVehicleFilterBody filterBody) {
+  static String getBookingCheckoutScreen(Vehicles vehicle, UserInformationBody filterBody) {
     String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
     String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
     return '$bookingCheckoutScreen?vehicle=$_vehicle&body=$_body';
@@ -458,15 +458,15 @@ class RouteHelper {
     );
     }),
     GetPage(name: selectCarScreen, page: () => SelectCarScreen(
-        filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+')))))),
+        filterBody: UserInformationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+')))))),
     ),
     GetPage(name: carDetailsScreen, page: () => CarDetailsScreen(
       vehicle: Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+'))))),
-      filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
+      filterBody: UserInformationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
     )),
     GetPage(name: bookingCheckoutScreen, page: () => BookingCheckoutScreen(
       vehicle: Vehicles.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['vehicle'].replaceAll(' ', '+'))))),
-      filterBody: TaxiVehicleFilterBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
+      filterBody: UserInformationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['body'].replaceAll(' ', '+'))))),
     )),
     GetPage(name: tripHistoryScreen, page: () => TripHistoryScreen()),
     GetPage(name: orderStatusScreen, page: () => OrderStatusScreen()),

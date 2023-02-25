@@ -26,31 +26,31 @@ class SelectPaymentMethod extends StatelessWidget {
 
 
               Image.asset(Images.digitalPay, scale: 2),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-
-                  Text.rich(
-                    TextSpan(
-                      children: [
-                        TextSpan(text: 'you_have_to_pay_minimum'.tr),
-                        TextSpan(text: " ${'booking_fee'.tr}",style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
-                      ],
-                    ),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                  Text(
-                    '\$10',
-                    style: robotoBold.copyWith(
-                      fontSize: Dimensions.fontSizeExtraLarge,
-                      color: Theme.of(context).primaryColor),
-                  ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
-                ],
-              ),
+              // Column(
+              //   mainAxisAlignment: MainAxisAlignment.center,
+              //   crossAxisAlignment: CrossAxisAlignment.center,
+              //   children: [
+              //
+              //     Text.rich(
+              //       TextSpan(
+              //         children: [
+              //           TextSpan(text: 'you_have_to_pay_minimum'.tr),
+              //           TextSpan(text: " ${'booking_fee'.tr}",style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+              //         ],
+              //       ),
+              //     ),
+              //     SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              //     Text(
+              //       '\$10',
+              //       style: robotoBold.copyWith(
+              //         fontSize: Dimensions.fontSizeExtraLarge,
+              //         color: Theme.of(context).primaryColor),
+              //     ),
+              //     SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
+              //   ],
+              // ),
 
               TaxiPaymentButton(
                 icon: Images.cash_on_delivery,

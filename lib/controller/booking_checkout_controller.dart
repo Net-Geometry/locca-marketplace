@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -67,7 +67,7 @@ class BookingCheckoutController extends GetxController implements GetxService{
   }
 
 
-  Future<bool> placeTrip({@required TaxiVehicleFilterBody filterBody, @required Vehicles vehicle}) async {
+  Future<bool> placeTrip({@required UserInformationBody filterBody, @required Vehicles vehicle}) async {
     print('------------>>> api call');
     bool success = false;
     _isLoading = true;
@@ -83,6 +83,7 @@ class BookingCheckoutController extends GetxController implements GetxService{
       'payment_method': _paymentMethodIndex == 0 ? 'cash_on_delivery' : _paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
       'vehicle_id': vehicle.id.toString(),
       'provider_id': vehicle.providerId.toString(),
+      'schedule_at': filterBody.rentTime,
     };
 
     print('-------------$body');
@@ -90,7 +91,7 @@ class BookingCheckoutController extends GetxController implements GetxService{
     _isLoading = false;
     if (response.statusCode == 200) {
       success = true;
-      showCustomSnackBar(response.body['message']);
+      showCustomSnackBar(response.body['message'], isError: false);
     } else {
       ApiChecker.checkApi(response);
     }

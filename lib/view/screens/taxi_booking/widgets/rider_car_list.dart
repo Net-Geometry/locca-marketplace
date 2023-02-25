@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -7,7 +7,7 @@ import 'rider_car_card.dart';
 
 class RiderCarList extends StatelessWidget {
   final VehicleModel vehicleModel;
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const RiderCarList({Key key, @required this.vehicleModel, @required this.filterBody}) : super(key: key);
 
   @override

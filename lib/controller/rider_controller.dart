@@ -8,7 +8,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/rider_model.dart';
@@ -41,7 +41,8 @@ class RiderController extends GetxController implements GetxService {
   double _carTime;
   int _riderRating = 0;
   bool _isReturnSameLocation = false;
-  String _tripDateTime;
+  String _tripDate;
+  String _tripTime;
   int _carType = 0;
   double _distance = -1;
   double _duration = -1;
@@ -69,7 +70,8 @@ class RiderController extends GetxController implements GetxService {
   int get riderRating => _riderRating;
   bool get isReturnSameLocation => _isReturnSameLocation;
   int get activeBanner => _activeBanner;
-  String get tripDateTime => _tripDateTime;
+  String get tripDate => _tripDate;
+  String get tripTime => _tripTime;
   int get carType => _carType;
   double get distance => _distance;
   double get duration => _duration;
@@ -80,7 +82,7 @@ class RiderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> setDateTime() async {
+  Future<void> setDate() async {
     DateTime pickedDate = await showDatePicker(
         context: Get.context,
         initialDate: DateTime.now(),
@@ -90,9 +92,27 @@ class RiderController extends GetxController implements GetxService {
 
     if(pickedDate != null ){
       print(pickedDate);
-      _tripDateTime = DateConverter.dateToDateAndTime(pickedDate);
+      _tripDate = DateConverter.dateToDate(pickedDate);
     }else{
       print("Date is not selected");
+    }
+    update();
+  }
+
+  Future<void> setTime(BuildContext context) async {
+    TimeOfDay _time = await showTimePicker(
+      context: context, initialTime: TimeOfDay(hour: DateTime.now().hour, minute: DateTime.now().minute),
+      builder: (BuildContext context, Widget child) {
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            alwaysUse24HourFormat: Get.find<SplashController>().configModel.timeformat == '24',
+          ),
+          child: child,
+        );
+      },
+    );
+    if(_time != null) {
+      _tripTime = DateConverter.convertTimeToTimeDate(DateTime(DateTime.now().year, 1, 1, _time.hour, _time.minute));
     }
     update();
   }

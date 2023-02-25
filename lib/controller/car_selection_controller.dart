@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/brand_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
@@ -53,7 +53,7 @@ class CarSelectionController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVehiclesList(TaxiVehicleFilterBody body, int offset, {bool isUpdate = false}) async{
+  Future<void> getVehiclesList(UserInformationBody body, int offset, {bool isUpdate = false}) async{
     if(offset == 1) {
       _vehicleModel = null;
       if(isUpdate) {

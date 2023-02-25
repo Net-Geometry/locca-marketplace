@@ -6,7 +6,7 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -22,7 +22,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 
 class BookingDetailsInfo extends StatefulWidget {
   final Vehicles vehicle;
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const BookingDetailsInfo({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override

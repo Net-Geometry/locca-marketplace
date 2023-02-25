@@ -760,5 +760,7 @@
   "taxi_coupon": "Taxi Coupon",
   "no_vehicle_available": "No Vehicle Available",
   "per_km": "PerKm",
-  "please_set_your_rent_date_and_time": "Please set your rent date & time"
+  "please_set_your_rent_date_and_time": "Please set your rent date & time",
+  "date": "Date",
+  "time": "Time"
 }

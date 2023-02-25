@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -18,7 +18,7 @@ import 'widgets/select_payment_method.dart';
 
 class BookingCheckoutScreen extends StatefulWidget {
   final Vehicles vehicle;
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const BookingCheckoutScreen({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override
@@ -100,7 +100,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                     ),
                   ),
                   Expanded(
-                    child: CustomButton(
+                    child: !bookingCheckoutController.isLoading ? CustomButton(
                       width: bookingCheckoutController.currentPage.name == 'orderDetails' ? 140 : Get.width,
                       fontSize: Dimensions.fontSizeDefault,
                       onPressed: () {
@@ -129,7 +129,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                       },
                       buttonText: bookingCheckoutController.currentPage.name == 'complete' ? 'check_order_status'.tr
                           : bookingCheckoutController.currentPage.name == 'payment' ? 'confirm'.tr : 'rent_this_car'.tr,
-                    ),
+                    ) : Center(child: CircularProgressIndicator()),
                   ),
                 ],
               ),

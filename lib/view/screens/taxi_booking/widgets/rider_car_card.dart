@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,7 +13,7 @@ import 'package:sixam_mart/view/base/ripple_button.dart';
 
 class RiderCarCard extends StatelessWidget {
   final Vehicles vehicle;
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const RiderCarCard({Key key, @required this.vehicle, @required this.filterBody}) : super(key: key);
 
   @override

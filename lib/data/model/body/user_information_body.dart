@@ -1,6 +1,6 @@
 import 'package:sixam_mart/data/model/response/address_model.dart';
 
-class TaxiVehicleFilterBody{
+class UserInformationBody{
   AddressModel from;
   AddressModel to;
   String fareCategory;
@@ -12,9 +12,9 @@ class TaxiVehicleFilterBody{
   int brandModelId;
   String rentTime;
 
-  TaxiVehicleFilterBody({this.from, this.to, this.fareCategory, this.distance, this.duration, this.filterType, this.minPrice, this.maxPrice, this.brandModelId, this.rentTime});
+  UserInformationBody({this.from, this.to, this.fareCategory, this.distance, this.duration, this.filterType, this.minPrice, this.maxPrice, this.brandModelId, this.rentTime});
 
-  TaxiVehicleFilterBody.fromJson(Map<String, dynamic> json) {
+  UserInformationBody.fromJson(Map<String, dynamic> json) {
     from = json['from'] != null ? new AddressModel.fromJson(json['from']) : null;
     to = json['to'] != null ? new AddressModel.fromJson(json['to']) : null;
     fareCategory = json['fare_category'];

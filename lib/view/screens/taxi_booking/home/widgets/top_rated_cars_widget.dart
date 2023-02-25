@@ -26,7 +26,7 @@ class TopRatedCars extends StatelessWidget {
 
         GetBuilder<RiderController>(
           builder: (riderController) {
-            return Container(
+            return riderController.topRatedVehicleModel != null && riderController.topRatedVehicleModel.vehicles.isNotEmpty ? Container(
               height: 177,
               child: ListView.builder(
                   scrollDirection: Axis.horizontal,
@@ -96,7 +96,7 @@ class TopRatedCars extends StatelessWidget {
                   ),
                 );
               }),
-            );
+            ) : SizedBox();
           }
         )
 

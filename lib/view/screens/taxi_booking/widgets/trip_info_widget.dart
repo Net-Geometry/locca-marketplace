@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 class TripInfoWidget extends StatelessWidget {
-  final TaxiVehicleFilterBody filterBody;
+  final UserInformationBody filterBody;
   const TripInfoWidget({Key key, @required this.filterBody}) : super(key: key);
 
   @override

@@ -1,10 +1,9 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
-import 'package:sixam_mart/data/model/body/taxi_vehicles_filter_body.dart';
+import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -25,7 +24,7 @@ class AvailableServiceInfo extends StatelessWidget {
     return GetBuilder<RiderController>(
       builder: (riderController){
         return Container(
-          height: 500,
+          height: 550,
           color: Theme.of(context).cardColor,
           child: Column(
             children: [
@@ -48,7 +47,8 @@ class AvailableServiceInfo extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),),
-                        Image.asset(Images.edit, width: 16.0, height: 16.0),
+                        // Image.asset(Images.edit, width: 16.0, height: 16.0),
+                        SizedBox()
                       ],
                     ),
                     SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
@@ -127,9 +127,11 @@ class AvailableServiceInfo extends StatelessWidget {
                         ],
                       ),
                     ),
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                    Divider(color: Theme.of(context).primaryColor,),
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                    Divider(color: Theme.of(context).primaryColor),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                     Row(
                       children: [
                         Container(
@@ -146,14 +148,16 @@ class AvailableServiceInfo extends StatelessWidget {
                               Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  Text('Now', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                  Text(/*'20 August 2022, 09:00 am'*/ riderController.tripDateTime ?? 'not set yet',
-                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                                  Text('date'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                  Text( 
+                                    riderController.tripDate ?? 'not set yet',
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                  ),
                                 ],
                               ),
                               InkWell(
                                 onTap: () {
-                                  riderController.setDateTime();
+                                  riderController.setDate();
                                 },
                                 child: Image.asset(Images.edit, width: 16.0, height: 16.0),
                               ),
@@ -162,7 +166,45 @@ class AvailableServiceInfo extends StatelessWidget {
                         )
                       ],
                     ),
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
+                    Row(
+                      children: [
+                        Container(
+                          height: 33, width: 33, alignment: Alignment.center,
+                          decoration: riderContainerDecoration,
+                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor),
+                        ),
+                        SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('time'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                  Text(
+                                    riderController.tripTime != null ? DateConverter.convertTimeToTime(riderController.tripTime) : 'not set yet',
+                                    // riderController.selectedTime ?? 'not set yet',
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                  ),
+                                ],
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  riderController.setTime(context);
+                                },
+                                child: Image.asset(Images.edit, width: 16.0, height: 16.0),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
+                    ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
                     ///service card
                     Row(
                       children: [
@@ -201,14 +243,14 @@ class AvailableServiceInfo extends StatelessWidget {
                 child: CustomButton(
                   buttonText: 'confirm_and_search_car'.tr,
                   onPressed: (){
-                    if(riderController.tripDateTime == null){
+                    if(riderController.tripDate == null || riderController.tripTime == null){
                       showCustomSnackBar('please_set_your_rent_date_and_time'.tr);
                     }else{
-                      TaxiVehicleFilterBody _taxiBody = TaxiVehicleFilterBody(
+                      UserInformationBody _taxiBody = UserInformationBody(
                         from: riderController.fromAddress, to: riderController.toAddress,
                         fareCategory: riderController.carType == 0 ? 'hourly' : 'per_km',
                         distance: riderController.distance, filterType: 'top_rated',
-                        rentTime: riderController.tripDateTime, duration: riderController.duration,
+                        rentTime: riderController.tripDate + ' ' + riderController.tripTime, duration: riderController.duration,
                       );
                       if(vehicle == null) {
                         Get.toNamed(RouteHelper.getSelectCarScreenRoute(_taxiBody));
