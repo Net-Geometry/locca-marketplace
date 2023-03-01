@@ -98,6 +98,9 @@ class AppConstants {
   static const String TAXI_COUPON_APPLY_URI = '/api/v1/coupon/apply/taxi?code=';
   static const String TRIP_PLACE_URI = '/api/v1/trip/place';
   static const String RUNNING_TRIP_URI = '/api/v1/trip/list';
+  static const String VEHICLE_CHARGE_URI = '/api/v1/vehicle/extra_charge';
+  static const String VEHICLES_URI = '/api/v1/get-vehicles';
+  static const String STORE_RECOMMENDER_ITEM_URI = '/api/v1/items/recommended';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';

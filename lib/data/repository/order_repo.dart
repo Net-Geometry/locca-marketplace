@@ -75,5 +75,9 @@ class OrderRepo {
   Future<Response> submitRefundRequest(Map<String, String> body, XFile data) async {
     return apiClient.postMultipartData(AppConstants.REFUND_REQUEST_URI, body,  [MultipartBody('image[]', data)]);
   }
+  Future<Response> getExtraCharge(double distance) async {
+    return await apiClient.getData(AppConstants.VEHICLE_CHARGE_URI + '?distance=$distance');
+  }
+
 
 }

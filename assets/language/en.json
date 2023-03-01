@@ -764,5 +764,8 @@
   "date": "Date",
   "time": "Time",
   "outside_of_city": "Outside of city",
-  "no_trip_found": "No trip found"
+  "no_trip_found": "No trip found",
+  "recommended_items": "Recommended Items",
+  "please_select_vehicle_for_the_deliveryman": "Please select vehicle for the deliveryman",
+  "vehicle_type": "Vehicle Type"
 }

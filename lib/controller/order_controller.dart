@@ -53,6 +53,7 @@ class OrderController extends GetxController implements GetxService {
   int _selectedReasonIndex = 0;
   XFile _refundImage;
   bool _acceptTerms = true;
+  double _extraCharge;
 
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
@@ -80,7 +81,19 @@ class OrderController extends GetxController implements GetxService {
   XFile get refundImage => _refundImage;
   List<String> get refundReasons => _refundReasons;
   bool get acceptTerms => _acceptTerms;
+  double get extraCharge => _extraCharge;
 
+
+  Future<double> getExtraCharge(double distance) async {
+    _extraCharge = null;
+    Response response = await orderRepo.getExtraCharge(distance);
+    if (response.statusCode == 200) {
+      _extraCharge = double.parse(response.body.toString());
+    } else {
+      _extraCharge = 0;
+    }
+    return _extraCharge;
+  }
 
   void toggleTerms() {
     _acceptTerms = !_acceptTerms;
@@ -506,6 +519,8 @@ class OrderController extends GetxController implements GetxService {
           destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
       }
     }
+    await getExtraCharge(_distance);
+
     update();
     return _distance;
   }

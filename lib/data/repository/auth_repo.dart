@@ -204,4 +204,8 @@ class AuthRepo {
       },
     );
   }
+
+  Future<Response> getVehicleList() async {
+    return await apiClient.getData(AppConstants.VEHICLES_URI);
+  }
 }

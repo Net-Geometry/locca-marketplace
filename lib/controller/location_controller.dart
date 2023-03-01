@@ -130,13 +130,14 @@ class LocationController extends GetxController implements GetxService {
         _zoneData.add(ZoneData.fromJson(data));
       });
       List<int> _areaIds = [];
-      if(response.body['area_id'] != null){
-        jsonDecode(response.body['area_id']).forEach((areaId) {
-          _areaIds.add(int.parse(areaId.toString()));
-        });
-      }else{
-        showCustomSnackBar('outside_of_city'.tr);
-      }
+      ///for taxi booking
+      // if(response.body['area_id'] != null){
+      //   jsonDecode(response.body['area_id']).forEach((areaId) {
+      //     _areaIds.add(int.parse(areaId.toString()));
+      //   });
+      // }else{
+      //   showCustomSnackBar('outside_of_city'.tr);
+      // }
 
       _responseModel = ZoneResponseModel(true, '', _zoneIds, _zoneData, _areaIds);
       if(updateInAddress) {
