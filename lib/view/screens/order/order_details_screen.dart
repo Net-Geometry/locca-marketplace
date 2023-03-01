@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:photo_view/photo_view.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -8,6 +9,7 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -482,12 +484,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]),
 
                 SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
-                ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, _order, _parcel) : SizedBox(),
+                ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, _order, _parcel, _total) : SizedBox(),
 
               ]))),
             ))),
 
-            ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomView(orderController, _order, _parcel),
+            ResponsiveHelper.isDesktop(context) ? SizedBox() : _bottomView(orderController, _order, _parcel, _total),
 
           ]) : Center(child: CircularProgressIndicator());
         }),
@@ -522,13 +524,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     },
   );
 
-  Widget _bottomView(OrderController orderController, OrderModel order, bool parcel) {
+  Widget _bottomView(OrderController orderController, OrderModel order, bool parcel, double totalPrice) {
     return Column(children: [
       !orderController.showCancelled ? Center(
         child: SizedBox(
           width: Dimensions.WEB_MAX_WIDTH,
           child: Row(children: [
-            (order.orderStatus == 'pending' || order.orderStatus == 'accepted' || order.orderStatus == 'confirmed'
+            ((order.orderStatus == 'pending' && order.paymentMethod != 'digital_payment') || order.orderStatus == 'accepted' || order.orderStatus == 'confirmed'
                 || order.orderStatus == 'processing' || order.orderStatus == 'handover'|| order.orderStatus == 'picked_up') ? Expanded(
               child: CustomButton(
                 buttonText: parcel ? 'track_delivery'.tr : 'track_order'.tr,
@@ -540,6 +542,41 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 },
               ),
             ) : SizedBox(),
+
+            (order.orderStatus == 'pending' && order.paymentStatus == 'unpaid' && order.paymentMethod == 'digital_payment') ?
+            Expanded(
+              child: CustomButton(
+                buttonText: 'switch_to_cash_on_delivery'.tr,
+                margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                onPressed: () {
+                  Get.dialog(ConfirmationDialog(
+                      icon: Images.warning, description: 'are_you_sure_to_switch'.tr,
+                      onYesPressed: () {
+                        double _maxCodOrderAmount;
+
+                        for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
+                          for(Modules m in zData.modules) {
+                            if(m.id == Get.find<SplashController>().module.id) {
+                              _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
+                              break;
+                            }
+                          }
+                        }
+
+                        if((totalPrice < _maxCodOrderAmount && !parcel) || parcel){
+                          orderController.switchToCOD(order.id.toString());
+                        }else{
+                          if(Get.isDialogOpen) {
+                            Get.back();
+                          }
+                          showCustomSnackBar('you_cant_order_more_then'.tr + ' ${PriceConverter.convertPrice(_maxCodOrderAmount)} ' + 'in_cash_on_delivery'.tr);
+                        }
+                      }
+                  ));
+                },
+              ),
+            ): SizedBox(),
+
             order.orderStatus == 'pending' ? Expanded(child: Padding(
               padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: TextButton(
