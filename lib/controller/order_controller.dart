@@ -7,6 +7,7 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/distance_model.dart';
+import 'package:sixam_mart/data/model/response/order_cancellation_body.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/refund_model.dart';
@@ -54,7 +55,8 @@ class OrderController extends GetxController implements GetxService {
   XFile _refundImage;
   bool _acceptTerms = true;
   double _extraCharge;
-
+  String _cancelReason;
+  List<CancellationData> _orderCancelReasons;
 
   PaginatedOrderModel get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel get historyOrderModel => _historyOrderModel;
@@ -82,7 +84,30 @@ class OrderController extends GetxController implements GetxService {
   List<String> get refundReasons => _refundReasons;
   bool get acceptTerms => _acceptTerms;
   double get extraCharge => _extraCharge;
+  String get cancelReason => _cancelReason;
+  List<CancellationData> get orderCancelReasons => _orderCancelReasons;
 
+  Future<void> getOrderCancelReasons()async {
+    Response response = await orderRepo.getCancelReasons();
+    if (response.statusCode == 200) {
+      OrderCancellationBody orderCancellationBody = OrderCancellationBody.fromJson(response.body);
+      _orderCancelReasons = [];
+      if(orderCancellationBody != null && orderCancellationBody.reasons != null){
+        orderCancellationBody.reasons.forEach((element) {
+          _orderCancelReasons.add(element);
+        });
+      }
+
+    }else{
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  void setOrderCancelReason(String reason){
+    _cancelReason = reason;
+    update();
+  }
 
   Future<double> getExtraCharge(double distance) async {
     _extraCharge = null;
@@ -367,13 +392,15 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void cancelOrder(int orderID) async {
+  Future<bool> cancelOrder(int orderID, String cancelReason) async {
+    bool success = false;
     _isLoading = true;
     update();
-    Response response = await orderRepo.cancelOrder(orderID.toString());
+    Response response = await orderRepo.cancelOrder(orderID.toString(), cancelReason);
     _isLoading = false;
     Get.back();
     if (response.statusCode == 200) {
+      success = true;
       OrderModel orderModel;
       for(OrderModel order in _runningOrderModel.orders) {
         if(order.id == orderID) {
@@ -388,6 +415,7 @@ class OrderController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
+    return success;
   }
 
   void setOrderType(String type, {bool notify = true}) {

@@ -23,6 +23,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
+import 'package:sixam_mart/view/screens/order/widget/cancellation_dialogue.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
@@ -546,11 +547,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
                 )),
                 onPressed: () {
-                  Get.dialog(ConfirmationDialog(
-                    icon: Images.warning, description: 'are_you_sure_to_cancel'.tr, onYesPressed: () {
-                    orderController.cancelOrder(order.id);
-                  },
-                  ));
+                  orderController.setOrderCancelReason('');
+                  Get.dialog(CancellationDialogue(orderId: order.id));
                 },
                 child: Text(parcel ? 'cancel_delivery'.tr : 'cancel_order'.tr, style: robotoBold.copyWith(
                   color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeLarge,

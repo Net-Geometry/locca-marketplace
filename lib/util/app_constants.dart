@@ -101,6 +101,7 @@ class AppConstants {
   static const String VEHICLE_CHARGE_URI = '/api/v1/vehicle/extra_charge';
   static const String VEHICLES_URI = '/api/v1/get-vehicles';
   static const String STORE_RECOMMENDER_ITEM_URI = '/api/v1/items/recommended';
+  static const String ORDER_CANCELLATION_URI = '/api/v1/customer/order/cancellation-reasons';
 
   //MESSAGING
   static const String CONVERSATION_LIST_URI = '/api/v1/customer/message/list';
