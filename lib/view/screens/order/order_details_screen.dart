@@ -211,6 +211,21 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]),
                 ),
 
+                _order.orderStatus == 'canceled' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Divider(height: Dimensions.PADDING_SIZE_LARGE),
+                  Text('${'cancellation_note'.tr}:', style: robotoMedium),
+                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                  InkWell(
+                    onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: _order.cancellationReason), fromOrderDetails: true)),
+                    child: Text(
+                      '${_order.cancellationReason != null ? _order.cancellationReason : ''}', maxLines: 2, overflow: TextOverflow.ellipsis,
+                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                    ),
+                  ),
+
+                ]) : SizedBox(),
+
                 (_order.orderStatus == 'refund_requested' || _order.orderStatus == 'refund_request_canceled') ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Divider(height: Dimensions.PADDING_SIZE_LARGE),
 

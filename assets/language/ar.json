@@ -771,5 +771,6 @@
   "select_cancellation_reasons": "حدد أسباب الإلغاء",
   "no_reasons_available": "لا توجد أسباب متاحة",
   "you_did_not_select_select_any_reason": "أنت لم تحدد أي سبب",
-  "switch_to_cod": "قم بالتبديل إلى COD"
+  "switch_to_cod": "قم بالتبديل إلى COD",
+  "cancellation_note": "ملاحظة الإلغاء"
 }
