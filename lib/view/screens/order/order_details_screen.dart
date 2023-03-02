@@ -135,7 +135,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double _subTotal = _itemsPrice + _addOns;
           double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount + _dmTips;
 
-          return orderController.orderDetails != null ? Column(children: [
+          return orderController.orderDetails != null && _order != null ? Column(children: [
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: BouncingScrollPhysics(),
@@ -546,7 +546,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             (order.orderStatus == 'pending' && order.paymentStatus == 'unpaid' && order.paymentMethod == 'digital_payment') ?
             Expanded(
               child: CustomButton(
-                buttonText: 'switch_to_cash_on_delivery'.tr,
+                buttonText: 'switch_to_cod'.tr,
                 margin: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 onPressed: () {
                   Get.dialog(ConfirmationDialog(

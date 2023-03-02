@@ -92,7 +92,7 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       OrderCancellationBody orderCancellationBody = OrderCancellationBody.fromJson(response.body);
       _orderCancelReasons = [];
-      if(orderCancellationBody != null && orderCancellationBody.reasons != null){
+      if(orderCancellationBody != null){
         orderCancellationBody.reasons.forEach((element) {
           _orderCancelReasons.add(element);
         });

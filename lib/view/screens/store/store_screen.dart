@@ -193,13 +193,13 @@ class _StoreScreenState extends State<StoreScreen> {
                       ),
                     ]),
                   ) : SizedBox(),
-                  SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                   storeController.recommendedItemModel != null && storeController.recommendedItemModel.items.length > 0 ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('recommended_items'.tr, style: robotoMedium),
-                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
                       SizedBox(
                         height: ResponsiveHelper.isDesktop(context) ? 150 : 120,

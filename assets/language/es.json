@@ -758,9 +758,10 @@
   "time": "Time",
   "outside_of_city": "Outside of city",
   "no_trip_found": "No trip found",
-  "recommended_items": "Recommended Items",
-  "vehicle_type": "Vehicle Type",
-  "select_cancellation_reasons": "Select Cancellation Reasons",
-  "no_reasons_available": "No reasons available",
-  "you_did_not_select_select_any_reason": "You did not select select any reason"
+  "recommended_items": "Artículos recomendados",
+  "vehicle_type": "tipo de vehiculo",
+  "select_cancellation_reasons": "Seleccionar motivos de cancelación",
+  "no_reasons_available": "No hay razones disponibles",
+  "you_did_not_select_select_any_reason": "No seleccionó seleccionar ninguna razón",
+  "switch_to_cod": "Cambiar a COD"
 }

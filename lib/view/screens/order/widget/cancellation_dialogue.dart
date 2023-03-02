@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -18,6 +20,7 @@ class CancellationDialogue extends StatelessWidget {
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: GetBuilder<OrderController>(
         builder: (orderController) {
+          print('--------------${jsonEncode(orderController.orderCancelReasons)}');
           return SizedBox(
             width: 500, height: MediaQuery.of(context).size.height * 0.6,
             child: Column(children: [
@@ -40,6 +43,7 @@ class CancellationDialogue extends StatelessWidget {
                     itemCount: orderController.orderCancelReasons.length,
                     shrinkWrap: true,
                     itemBuilder: (context, index){
+
                       return Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                         child: ListTile(

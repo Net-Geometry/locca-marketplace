@@ -10,9 +10,9 @@ class OrderCancellationBody {
     totalSize = json['total_size'];
     limit = json['limit'];
     offset = json['offset'];
-    if (json['reasons'] != null) {
+    if (json['data'] != null) {
       reasons = <CancellationData>[];
-      json['reasons'].forEach((v) {
+      json['data'].forEach((v) {
         reasons.add(new CancellationData.fromJson(v));
       });
     }
@@ -24,7 +24,7 @@ class OrderCancellationBody {
     data['limit'] = this.limit;
     data['offset'] = this.offset;
     if (this.reasons != null) {
-      data['reasons'] = this.reasons.map((v) => v.toJson()).toList();
+      data['data'] = this.reasons.map((v) => v.toJson()).toList();
     }
     return data;
   }
