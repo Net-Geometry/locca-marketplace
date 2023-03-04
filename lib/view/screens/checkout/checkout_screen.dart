@@ -181,13 +181,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store.selfDeliverySystem == 1) {
                 _deliveryCharge = orderController.distance * storeController.store.perKmShippingCharge;
                 _charge = orderController.distance * storeController.store.perKmShippingCharge;
+                double _maximumCharge = storeController.store.maximumShippingCharge;
                 if(_deliveryCharge < storeController.store.minimumShippingCharge) {
                   _deliveryCharge = storeController.store.minimumShippingCharge;
                   _charge = storeController.store.minimumShippingCharge;
-                }/*else if(_maximumCharge != null && _deliveryCharge > _maximumCharge){
+                }else if(_maximumCharge != null && _deliveryCharge > _maximumCharge){
                   _deliveryCharge = _maximumCharge;
                   _charge = _maximumCharge;
-                }*/
+                }
               }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
                 _deliveryCharge = (orderController.distance * _moduleData.perKmShippingCharge) + (orderController.extraCharge != null ? orderController.extraCharge : 0);
                 _charge = (orderController.distance * _moduleData.perKmShippingCharge) + (orderController.extraCharge != null ? orderController.extraCharge : 0);
