@@ -133,7 +133,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             }
           }
           double _subTotal = _itemsPrice + _addOns;
-          double _total = _itemsPrice + _addOns - _discount + _tax + _deliveryCharge - _couponDiscount + _dmTips;
+          double _total = _itemsPrice + _addOns - _discount + (_taxIncluded ? 0 : _tax) + _deliveryCharge - _couponDiscount + _dmTips;
 
           return orderController.orderDetails != null && _order != null ? Column(children: [
 
