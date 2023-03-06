@@ -30,7 +30,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
-import 'package:sixam_mart/view/screens/taxi_booking/home/ride_sharing_home.dart';
 
 class HomeScreen extends StatefulWidget {
 
