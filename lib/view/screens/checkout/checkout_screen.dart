@@ -258,7 +258,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _deliveryCharge = 0;
               }
 
-              _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
+              if(_taxIncluded){
+                _tax = _orderAmount * _taxPercent /(100 + _taxPercent);
+              }else{
+                _tax = PriceConverter.calculation(_orderAmount, _taxPercent, 'percent', 1);
+              }
               double _total = _subTotal + _deliveryCharge - _discount - _couponDiscount + (_taxIncluded ? 0 : _tax) + orderController.tips;
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
