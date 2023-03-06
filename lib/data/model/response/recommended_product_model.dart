@@ -13,9 +13,9 @@ class RecommendedItemModel {
     totalSize = json['total_size'];
     limit = json['limit'];
     offset = json['offset'];
-    if (json['products'] != null) {
+    if (json['items'] != null) {
       items = <Item>[];
-      json['products'].forEach((v) {
+      json['items'].forEach((v) {
         items.add(new Item.fromJson(v));
       });
     }
