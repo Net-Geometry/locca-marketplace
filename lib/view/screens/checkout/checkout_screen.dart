@@ -182,6 +182,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 _deliveryCharge = orderController.distance * storeController.store.perKmShippingCharge;
                 _charge = orderController.distance * storeController.store.perKmShippingCharge;
                 double _maximumCharge = storeController.store.maximumShippingCharge;
+
                 if(_deliveryCharge < storeController.store.minimumShippingCharge) {
                   _deliveryCharge = storeController.store.minimumShippingCharge;
                   _charge = storeController.store.minimumShippingCharge;
@@ -190,8 +191,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _charge = _maximumCharge;
                 }
               }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
-                _deliveryCharge = (orderController.distance * _moduleData.perKmShippingCharge) + (orderController.extraCharge != null ? orderController.extraCharge : 0);
-                _charge = (orderController.distance * _moduleData.perKmShippingCharge) + (orderController.extraCharge != null ? orderController.extraCharge : 0);
+                _deliveryCharge = orderController.distance * _moduleData.perKmShippingCharge;
+                _charge = orderController.distance * _moduleData.perKmShippingCharge;
 
                 double _maximumCharge = _moduleData.maximumShippingCharge;
                 print('----_maximumCharge--------: $_maximumCharge');
@@ -204,6 +205,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   _charge = _maximumCharge;
                 }
               }
+
+              if(storeController.store.selfDeliverySystem == 0 && orderController.extraCharge != null){
+                _deliveryCharge = _deliveryCharge + orderController.extraCharge;
+                _charge = _charge + orderController.extraCharge;
+              }
+
               if(_moduleData != null) {
                 _maxCodOrderAmount = _moduleData.maximumCodOrderAmount;
               }
