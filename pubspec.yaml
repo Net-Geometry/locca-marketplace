@@ -24,7 +24,7 @@ dependencies:
   geolocator: ^9.0.2
   google_maps_flutter: ^2.1.5
   google_maps_flutter_web: ^0.4.0+5
-  flutter_typeahead: ^4.0.0
+  flutter_typeahead: ^4.3.7
   carousel_slider: ^4.0.0
   shimmer_animation: ^2.1.0+1
   image_picker: ^0.8.5+3
