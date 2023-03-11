@@ -20,70 +20,68 @@ class LocationSearchDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextEditingController _controller = TextEditingController();
 
-    return SingleChildScrollView(
-      child: Container(
-        margin: EdgeInsets.only(top: ResponsiveHelper.isWeb() ? 80 : 0),
-        padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        alignment: Alignment.topCenter,
-        child: Material(
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
-          child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: TypeAheadField(
-            textFieldConfiguration: TextFieldConfiguration(
-              controller: _controller,
-              textInputAction: TextInputAction.search,
-              autofocus: true,
-              textCapitalization: TextCapitalization.words,
-              keyboardType: TextInputType.streetAddress,
-              decoration: InputDecoration(
-                hintText: 'search_location'.tr,
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(10),
-                  borderSide: BorderSide(style: BorderStyle.none, width: 0),
-                ),
-                hintStyle: Theme.of(context).textTheme.displayMedium.copyWith(
-                  fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor,
-                ),
-                filled: true, fillColor: Theme.of(context).cardColor,
+    return Scrollable(viewportBuilder: (context,viewPortOffset) => Container(
+      margin: EdgeInsets.only(top: ResponsiveHelper.isWeb() ? 80 : 0),
+      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      alignment: Alignment.topCenter,
+      child: Material(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+        child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: TypeAheadField(
+          textFieldConfiguration: TextFieldConfiguration(
+            controller: _controller,
+            textInputAction: TextInputAction.search,
+            autofocus: true,
+            textCapitalization: TextCapitalization.words,
+            keyboardType: TextInputType.streetAddress,
+            decoration: InputDecoration(
+              hintText: 'search_location'.tr,
+              border: OutlineInputBorder(
+                borderRadius: BorderRadius.circular(10),
+                borderSide: BorderSide(style: BorderStyle.none, width: 0),
               ),
-              style: Theme.of(context).textTheme.displayMedium.copyWith(
-                color: Theme.of(context).textTheme.bodyLarge.color, fontSize: Dimensions.fontSizeLarge,
+              hintStyle: Theme.of(context).textTheme.displayMedium.copyWith(
+                fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor,
               ),
+              filled: true, fillColor: Theme.of(context).cardColor,
             ),
-            suggestionsCallback: (pattern) async {
-              if(pattern.isNotEmpty){
-                return await Get.find<LocationController>().searchLocation(context, pattern);
-              }else{
-                return null;
-              }
-            },
-            itemBuilder: (context, PredictionModel suggestion) {
-              return Padding(
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                child: Row(children: [
-                  Icon(Icons.location_on),
-                  Expanded(
-                    child: Text(suggestion.description, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.displayMedium.copyWith(
-                      color: Theme.of(context).textTheme.bodyLarge.color, fontSize: Dimensions.fontSizeLarge,
-                    )),
-                  ),
-                ]),
-              );
-            },
-            onSuggestionSelected: (PredictionModel suggestion) {
-              if(isRider){
+            style: Theme.of(context).textTheme.displayMedium.copyWith(
+              color: Theme.of(context).textTheme.bodyLarge.color, fontSize: Dimensions.fontSizeLarge,
+            ),
+          ),
+          suggestionsCallback: (pattern) async {
+            if(pattern.isNotEmpty){
+              return await Get.find<LocationController>().searchLocation(context, pattern);
+            }else{
+              return null;
+            }
+          },
+          itemBuilder: (context, PredictionModel suggestion) {
+            return Padding(
+              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              child: Row(children: [
+                Icon(Icons.location_on),
+                Expanded(
+                  child: Text(suggestion.description, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.displayMedium.copyWith(
+                    color: Theme.of(context).textTheme.bodyLarge.color, fontSize: Dimensions.fontSizeLarge,
+                  )),
+                ),
+              ]),
+            );
+          },
+          onSuggestionSelected: (PredictionModel suggestion) {
+            if(isRider){
               Get.find<RiderController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isFrom);
+            }else {
+              if(isPickedUp == null) {
+                Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
               }else {
-                if(isPickedUp == null) {
-                  Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
-                }else {
-                  Get.find<ParcelController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isPickedUp);
-                }
+                Get.find<ParcelController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isPickedUp);
               }
-              Get.back();
-            },
-          )),
-        ),
+            }
+            Get.back();
+          },
+        )),
       ),
-    );
+    ));
   }
 }
