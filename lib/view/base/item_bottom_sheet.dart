@@ -44,6 +44,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
   void initState() {
     super.initState();
 
+    if(Get.find<SplashController>().module == null){
+      if(Get.find<SplashController>().cacheModule != null){
+        Get.find<SplashController>().setCacheConfigModule(Get.find<SplashController>().cacheModule);
+      }
+    }
     _newVariation = Get.find<SplashController>().getModuleConfig(widget.item.moduleType).newVariation;
     Get.find<ItemController>().initData(widget.item, widget.cart);
   }

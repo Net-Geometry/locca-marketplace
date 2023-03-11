@@ -93,6 +93,12 @@ class _CartScreenState extends State<CartScreen> {
                             Text('item_price'.tr, style: robotoRegular),
                             Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                           ]),
+                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('discount'.tr, style: robotoRegular),
+                            Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                          ]),
                           SizedBox(height: Get.find<SplashController>().configModel.moduleConfig.module.addOn ? 10 : 0),
 
                           Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Row(

@@ -87,6 +87,10 @@ class SplashController extends GetxController implements GetxService {
     await setModule(_module, notify: false);
   }
 
+  void setCacheConfigModule(ModuleModel cacheModule){
+    _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][cacheModule.moduleType]);
+  }
+
   bool showIntro() {
     return splashRepo.showIntro();
   }
