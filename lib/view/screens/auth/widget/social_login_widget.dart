@@ -78,7 +78,11 @@ class SocialLoginWidget extends StatelessWidget {
               AppleIDAuthorizationScopes.email,
               AppleIDAuthorizationScopes.fullName,
             ]);
-            print('------${credential.authorizationCode}/${credential.identityToken}/${credential.userIdentifier}');
+            // print('---${credential.familyName}');
+            print('----apple--${credential.authorizationCode}/${credential.identityToken}/${credential.userIdentifier}/ ${credential.email}');
+            Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
+                email: credential.email, token: credential.authorizationCode, uniqueId: credential.authorizationCode, medium: 'apple',
+            ));
           },
           child: Container(
             height: 40, width: 40,
