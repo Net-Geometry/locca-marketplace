@@ -1,3 +1,4 @@
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
@@ -44,7 +45,7 @@ class SocialLoginWidget extends StatelessWidget {
           ),
         ) : SizedBox(),
         SizedBox(width: Get.find<SplashController>().configModel.socialLogin[0].status ? Dimensions.PADDING_SIZE_SMALL : 0),
-        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+        // SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
         Get.find<SplashController>().configModel.socialLogin[1].status ? InkWell(
           onTap: () async{
@@ -69,6 +70,27 @@ class SocialLoginWidget extends StatelessWidget {
             child: Image.asset(Images.facebook),
           ),
         ) : SizedBox(),
+        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+
+        InkWell(
+          onTap: () async {
+            final credential = await SignInWithApple.getAppleIDCredential(scopes: [
+              AppleIDAuthorizationScopes.email,
+              AppleIDAuthorizationScopes.fullName,
+            ]);
+            print('------${credential.authorizationCode}/${credential.identityToken}/${credential.userIdentifier}');
+          },
+          child: Container(
+            height: 40, width: 40,
+            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.all(Radius.circular(5)),
+              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300], spreadRadius: 1, blurRadius: 5)],
+            ),
+            child: Image.asset(Images.apple_logo),
+          ),
+        ),
 
       ]),
       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),

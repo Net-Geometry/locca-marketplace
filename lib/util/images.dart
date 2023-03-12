@@ -141,4 +141,5 @@ class Images {
   static const String to_marker = 'assets/image/to_marker.png';
   static const String banner1 = 'assets/image/banner1.png';
   static const String banner2 = 'assets/image/banner2.png';
+  static const String apple_logo = 'assets/image/apple_logo.png';
 }

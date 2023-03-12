@@ -51,6 +51,7 @@ dependencies:
   google_sign_in_web: ^0.10.2
   flutter_facebook_auth: ^5.0.1
   flutter_animarker: ^3.2.0
+  sign_in_with_apple: ^4.3.0
 
 dev_dependencies:
   flutter_test:
