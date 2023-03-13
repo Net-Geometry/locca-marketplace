@@ -14,7 +14,6 @@ import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/response/delivery_man_vehicles.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
-import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/model/response/zone_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/auth_repo.dart';
@@ -154,14 +153,6 @@ class AuthController extends GetxController implements GetxService {
           Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
         }
       }else {
-        if(socialLogInBody.medium == 'apple'){
-          String res = response.body['res'];
-          print('-----res======>> $res');
-          socialLogInBody = SocialLogInBody(
-            email: socialLogInBody.email, token: socialLogInBody.token, uniqueId: res,
-            medium: socialLogInBody.medium, phone: socialLogInBody.phone,
-          );
-        }
         Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
       }
     }else if(response.statusCode == 403 && response.body['errors'][0]['code'] == 'email'){

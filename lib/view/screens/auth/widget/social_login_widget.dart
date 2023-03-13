@@ -79,8 +79,8 @@ class SocialLoginWidget extends StatelessWidget {
               AppleIDAuthorizationScopes.fullName,
             ],
               webAuthenticationOptions: WebAuthenticationOptions(
-                clientId: 'com.sixamtech.sixamMart',
-                redirectUri: Uri.parse('https://developer.apple.com/account/resources/identifiers/list/serviceId'),
+                clientId: 'com.sixamtech.sixamMartApp',
+                redirectUri: Uri.parse('https://radical-foil-hortensia.glitch.me/callbacks/sign_in_with_apple'),
               ),
             );
             // print('---${credential.familyName}');
