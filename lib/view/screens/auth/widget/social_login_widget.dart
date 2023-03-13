@@ -77,7 +77,12 @@ class SocialLoginWidget extends StatelessWidget {
             final credential = await SignInWithApple.getAppleIDCredential(scopes: [
               AppleIDAuthorizationScopes.email,
               AppleIDAuthorizationScopes.fullName,
-            ]);
+            ],
+              webAuthenticationOptions: WebAuthenticationOptions(
+                clientId: 'com.sixamtech.sixamMart',
+                redirectUri: Uri.parse('https://developer.apple.com/account/resources/identifiers/list/serviceId'),
+              ),
+            );
             // print('---${credential.familyName}');
             print('----apple--${credential.authorizationCode}/${credential.identityToken}/${credential.userIdentifier}/ ${credential.email}');
             Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
