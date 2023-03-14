@@ -571,14 +571,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                         for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
                           for(Modules m in zData.modules) {
-                            if(m.id == Get.find<SplashController>().module.id) {
+                            if(m.id == order.store.moduleId) {
                               _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
                               break;
                             }
                           }
                         }
 
-                        if((totalPrice < _maxCodOrderAmount && !parcel) || parcel){
+                        if((((_maxCodOrderAmount != null && totalPrice < _maxCodOrderAmount) || _maxCodOrderAmount == null || _maxCodOrderAmount == 0) && !parcel) || parcel){
                           orderController.switchToCOD(order.id.toString());
                         }else{
                           if(Get.isDialogOpen) {

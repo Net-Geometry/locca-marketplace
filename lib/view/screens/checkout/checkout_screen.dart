@@ -206,7 +206,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                 }
               }
 
-              if(storeController.store.selfDeliverySystem == 0 && orderController.extraCharge != null){
+              if(storeController.store != null && storeController.store.selfDeliverySystem == 0 && orderController.extraCharge != null){
                 _deliveryCharge = _deliveryCharge + orderController.extraCharge;
                 _charge = _charge + orderController.extraCharge;
               }
@@ -849,7 +849,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           ));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, _isCashOnDeliveryActive));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);

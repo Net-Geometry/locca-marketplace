@@ -80,7 +80,7 @@ class SocialLoginWidget extends StatelessWidget {
             ],
               webAuthenticationOptions: WebAuthenticationOptions(
                 clientId: 'com.sixamtech.sixamMartApp',
-                redirectUri: Uri.parse('https://radical-foil-hortensia.glitch.me/callbacks/sign_in_with_apple'),
+                redirectUri: Uri.parse('https://6ammart-web.6amtech.com/apple'),
               ),
             );
             // print('---${credential.familyName}');
