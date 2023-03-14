@@ -72,7 +72,7 @@ class SocialLoginWidget extends StatelessWidget {
         ) : SizedBox(),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-        InkWell(
+        Get.find<SplashController>().configModel.appleLogin[0].status ? InkWell(
           onTap: () async {
             final credential = await SignInWithApple.getAppleIDCredential(scopes: [
               AppleIDAuthorizationScopes.email,
@@ -83,8 +83,6 @@ class SocialLoginWidget extends StatelessWidget {
                 redirectUri: Uri.parse('https://6ammart-web.6amtech.com/apple'),
               ),
             );
-            // print('---${credential.familyName}');
-            print('----apple--${credential.authorizationCode}/${credential.identityToken}/${credential.userIdentifier}/ ${credential.email}');
             Get.find<AuthController>().loginWithSocialMedia(SocialLogInBody(
                 email: credential.email, token: credential.authorizationCode, uniqueId: credential.authorizationCode, medium: 'apple',
             ));
@@ -99,7 +97,7 @@ class SocialLoginWidget extends StatelessWidget {
             ),
             child: Image.asset(Images.apple_logo),
           ),
-        ),
+        ) : SizedBox(),
 
       ]),
       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),

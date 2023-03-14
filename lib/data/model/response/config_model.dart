@@ -52,6 +52,7 @@ class ConfigModel {
   int refEarningStatus;
   double refEarningExchangeRate;
   List<SocialLogin> socialLogin;
+  List<SocialLogin> appleLogin;
   bool refundActiveStatus;
   int refundPolicyStatus;
   int cancellationPolicyStatus;
@@ -111,6 +112,7 @@ class ConfigModel {
         this.refEarningStatus,
         this.refEarningExchangeRate,
         this.socialLogin,
+        this.appleLogin,
         this.refundActiveStatus,
         this.refundPolicyStatus,
         this.cancellationPolicyStatus,
@@ -197,6 +199,12 @@ class ConfigModel {
         socialLogin.add(new SocialLogin.fromJson(v));
       });
     }
+    if (json['apple_login'] != null) {
+      appleLogin = <SocialLogin>[];
+      json['apple_login'].forEach((v) {
+        appleLogin.add(new SocialLogin.fromJson(v));
+      });
+    }
     refundPolicyStatus = json['refund_policy'];
     cancellationPolicyStatus = json['cancelation_policy'];
     shippingPolicyStatus = json['shipping_policy'];
@@ -275,6 +283,9 @@ class ConfigModel {
     data['refund_active_status'] = this.refundActiveStatus;
     if (this.socialLogin != null) {
       data['social_login'] = this.socialLogin.map((v) => v.toJson()).toList();
+    }
+    if (this.appleLogin != null) {
+      data['apple_login'] = this.appleLogin.map((v) => v.toJson()).toList();
     }
     data['tax_included'] = this.taxIncluded;
     return data;

@@ -60,10 +60,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
               for(Modules m in zData.modules) {
                 if(m.id == Get.find<SplashController>().module.id) {
-                  print('------in zone : $_maximumCodOrderAmount');
                   _maximumCodOrderAmount = m.pivot.maximumCodOrderAmount;
-                  print('------in zone : $_maximumCodOrderAmount');
-
                   break;
                 }
               }

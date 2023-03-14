@@ -69,7 +69,11 @@ class PaymentFailedDialog extends StatelessWidget {
               SizedBox(width: Get.find<SplashController>().configModel.cashOnDelivery ? Dimensions.PADDING_SIZE_LARGE : 0),
               TextButton(
                 onPressed: () {
-                  Get.offAllNamed(RouteHelper.getInitialRoute());
+                  Get.find<OrderController>().cancelOrder(int.parse(orderID),'Digital payment issue').then((success) {
+                    if(success){
+                      Get.offAllNamed(RouteHelper.getInitialRoute());
+                    }
+                  });
                 },
                 style: TextButton.styleFrom(
                   backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: Size(Dimensions.WEB_MAX_WIDTH, 40), padding: EdgeInsets.zero,
