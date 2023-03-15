@@ -91,7 +91,7 @@ class DetailsWebView extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        ItemTitleView(item: itemController.item),
+                        ItemTitleView(item: itemController.item, inStock: Get.find<SplashController>().configModel.moduleConfig.module.stock && stock <= 0),
                         SizedBox(height: 35),
                         ListView.builder(
                           shrinkWrap: true,

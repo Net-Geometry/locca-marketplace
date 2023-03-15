@@ -16,10 +16,13 @@ class ItemTitleView extends StatelessWidget {
   final Item item;
   final bool inStorePage;
   final bool isCampaign;
-  ItemTitleView({@required this.item,  this.inStorePage = false, this.isCampaign = false});
+  final bool inStock;
+  ItemTitleView({@required this.item,  this.inStorePage = false, this.isCampaign = false, @required this.inStock});
 
   @override
   Widget build(BuildContext context) {
+    print('-----------$inStock');
+    print(inStock ? 'out_of_stock'.tr : 'in_stock'.tr);
     final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     double _startingPrice;
     double _endingPrice;
@@ -86,9 +89,9 @@ class ItemTitleView extends StatelessWidget {
             Container(
               padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
               decoration: BoxDecoration(
-                color: item.stock == 0 ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
               ),
-              child: Text(item.stock == 0 ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
+              child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
                 color: Colors.white,
                 fontSize: Dimensions.fontSizeSmall,
               )),
@@ -192,9 +195,9 @@ class ItemTitleView extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                 decoration: BoxDecoration(
-                  color: item.stock == 0 ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                 ),
-                child: Text(item.stock == 0 ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
+                child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
                   color: Colors.white,
                   fontSize: Dimensions.fontSizeSmall,
                 )),
