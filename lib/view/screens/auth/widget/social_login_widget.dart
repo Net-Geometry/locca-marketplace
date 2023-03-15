@@ -79,7 +79,7 @@ class SocialLoginWidget extends StatelessWidget {
               AppleIDAuthorizationScopes.fullName,
             ],
               webAuthenticationOptions: WebAuthenticationOptions(
-                clientId: 'com.sixamtech.sixamMartApp',
+                clientId: Get.find<SplashController>().configModel.appleLogin[0].clientId,
                 redirectUri: Uri.parse('https://6ammart-web.6amtech.com/apple'),
               ),
             );

@@ -47,6 +47,8 @@ class OrderDetailsScreen extends StatefulWidget {
 
 class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Timer _timer;
+  double _maxCodOrderAmount;
+  bool _isCashOnDeliveryActive = true;
 
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
@@ -129,6 +131,18 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   _addOns = _addOns + (addOn.price * addOn.quantity);
                 }
                 _itemsPrice = _itemsPrice + (orderDetails.price * orderDetails.quantity);
+              }
+            }
+
+            for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
+              if(zData.id == _order.store.zoneId){
+                _isCashOnDeliveryActive = zData.cashOnDelivery;
+              }
+              for(Modules m in zData.modules) {
+                if(m.id == _order.store.moduleId) {
+                  _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
+                  break;
+                }
               }
             }
           }
@@ -558,7 +572,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               ),
             ) : SizedBox(),
 
-            (order.orderStatus == 'pending' && order.paymentStatus == 'unpaid' && order.paymentMethod == 'digital_payment') ?
+            (order.orderStatus == 'pending' && order.paymentStatus == 'unpaid' && order.paymentMethod == 'digital_payment' && _isCashOnDeliveryActive) ?
             Expanded(
               child: CustomButton(
                 buttonText: 'switch_to_cod'.tr,
@@ -567,16 +581,6 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Get.dialog(ConfirmationDialog(
                       icon: Images.warning, description: 'are_you_sure_to_switch'.tr,
                       onYesPressed: () {
-                        double _maxCodOrderAmount;
-
-                        for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
-                          for(Modules m in zData.modules) {
-                            if(m.id == order.store.moduleId) {
-                              _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
-                              break;
-                            }
-                          }
-                        }
 
                         if((((_maxCodOrderAmount != null && totalPrice < _maxCodOrderAmount) || _maxCodOrderAmount == null || _maxCodOrderAmount == 0) && !parcel) || parcel){
                           orderController.switchToCOD(order.id.toString());

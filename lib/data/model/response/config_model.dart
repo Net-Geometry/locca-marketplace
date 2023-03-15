@@ -603,18 +603,21 @@ class LandingPageLinks {
 class SocialLogin {
   String loginMedium;
   bool status;
+  String clientId;
 
-  SocialLogin({this.loginMedium, this.status});
+  SocialLogin({this.loginMedium, this.status, this.clientId});
 
   SocialLogin.fromJson(Map<String, dynamic> json) {
     loginMedium = json['login_medium'];
     status = json['status'];
+    clientId = json['client_id'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = new Map<String, dynamic>();
     data['login_medium'] = this.loginMedium;
     data['status'] = this.status;
+    data['client_id'] = this.clientId;
     return data;
   }
 }

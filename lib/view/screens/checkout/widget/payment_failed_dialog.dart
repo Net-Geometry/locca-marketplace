@@ -69,7 +69,7 @@ class PaymentFailedDialog extends StatelessWidget {
               SizedBox(width: Get.find<SplashController>().configModel.cashOnDelivery ? Dimensions.PADDING_SIZE_LARGE : 0),
               TextButton(
                 onPressed: () {
-                  Get.find<OrderController>().cancelOrder(int.parse(orderID),'Digital payment issue').then((success) {
+                  Get.find<OrderController>().cancelOrder(int.parse(orderID), 'Digital payment issue').then((success) {
                     if(success){
                       Get.offAllNamed(RouteHelper.getInitialRoute());
                     }

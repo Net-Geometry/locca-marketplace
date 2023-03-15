@@ -109,18 +109,18 @@ class _CartScreenState extends State<CartScreen> {
                             ],
                           ) : SizedBox(),
 
-                          Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Padding(
+                          Padding(
                             padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
                             child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-                          ) : SizedBox(),
+                          ),
 
-                          Get.find<SplashController>().configModel.moduleConfig.module.addOn ? Row(
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text('subtotal'.tr, style: robotoMedium),
                               Text(PriceConverter.convertPrice(cartController.subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
                             ],
-                          ) : SizedBox(),
+                          ),
 
                           ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : SizedBox.shrink(),
 

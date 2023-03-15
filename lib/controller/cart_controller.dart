@@ -6,6 +6,8 @@ import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class CartController extends GetxController implements GetxService {
@@ -84,7 +86,7 @@ class CartController extends GetxController implements GetxService {
             _cartList.add(cartItem);
           }
         }
-      }else{
+      }else if(!GetPlatform.isWeb){
         _cartList = [];
         _cartList.addAll(cartRepo.getCartList());
       }
