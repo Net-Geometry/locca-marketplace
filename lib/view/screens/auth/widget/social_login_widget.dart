@@ -72,7 +72,8 @@ class SocialLoginWidget extends StatelessWidget {
         ) : SizedBox(),
         SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-        Get.find<SplashController>().configModel.appleLogin[0].status && !GetPlatform.isAndroid && !GetPlatform.isWeb ? InkWell(
+        Get.find<SplashController>().configModel.appleLogin.isNotEmpty && Get.find<SplashController>().configModel.appleLogin[0].status
+        && !GetPlatform.isAndroid && !GetPlatform.isWeb ? InkWell(
           onTap: () async {
             final credential = await SignInWithApple.getAppleIDCredential(scopes: [
               AppleIDAuthorizationScopes.email,
