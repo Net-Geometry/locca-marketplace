@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';

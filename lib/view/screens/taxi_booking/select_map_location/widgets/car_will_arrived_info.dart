@@ -39,13 +39,13 @@ class CarWillArrivedInfo extends StatelessWidget {
                       SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                       Text('the_car_will_arrived_within'.tr,style: robotoRegular.copyWith(
                           fontSize: Dimensions.fontSizeDefault,
-                        color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
+                        color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
                       ),),
                       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
 
                       Text("15 - 20 mins",style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeExtraLarge,
-                        color: Theme.of(context).textTheme.bodyText1.color,
+                        color: Theme.of(context).textTheme.bodyLarge.color,
                       ),),
                       SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
 
@@ -58,7 +58,7 @@ class CarWillArrivedInfo extends StatelessWidget {
                         ],
                       ),
                       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Divider(color: Theme.of(context).textTheme.bodyText1.color,),
+                      Divider(color: Theme.of(context).textTheme.bodyLarge.color,),
                       Align(
                           alignment: Alignment.centerLeft,
                           child: Text('car_driver'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.PADDING_SIZE_SMALL),)),
@@ -154,7 +154,7 @@ class CarWillArrivedInfo extends StatelessWidget {
                               SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
 
                               Text('B 45 55 23'.tr,style: robotoMedium.copyWith(
-                                  color: Theme.of(context).textTheme.bodyText1.color,
+                                  color: Theme.of(context).textTheme.bodyLarge.color,
                                   fontSize: Dimensions.fontSizeSmall
                               ),),
                             ],

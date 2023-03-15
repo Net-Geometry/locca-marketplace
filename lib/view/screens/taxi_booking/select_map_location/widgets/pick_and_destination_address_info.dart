@@ -3,9 +3,9 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class RideAddressInfo extends StatelessWidget {
-  String title;
-  String subTitle;
-  bool isInsideCity;
+  final String title;
+  final String subTitle;
+  final bool isInsideCity;
 
   RideAddressInfo({
     Key key,

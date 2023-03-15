@@ -30,7 +30,7 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
               Image.asset(Images.trip_completed_car,scale: 3,),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
               Text('your_trip_has_been_complete'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
-                  color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
+                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
                   fontSize: Dimensions.fontSizeDefault,
               ),),
 
@@ -38,7 +38,7 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
               Text('how_was_your_service'.tr,style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge,color: Theme.of(context).primaryColor),),
               SizedBox(height: 4),
               Text('give_us_your_valuable_review'.tr,style: robotoRegular.copyWith(
-                  color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.5),
+                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
                   fontSize: Dimensions.fontSizeSmall),),
               SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
 
@@ -65,7 +65,7 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
               SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
               Container(
                 decoration: BoxDecoration(
-                  border: Border.all(color: Theme.of(context).textTheme.bodyText1.color.withOpacity(.1)),
+                  border: Border.all(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.1)),
                   borderRadius: BorderRadius.all(Radius.circular(8)),
                 ),
                 child: MyTextField(
