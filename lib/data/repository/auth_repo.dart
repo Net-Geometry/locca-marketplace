@@ -27,8 +27,8 @@ class AuthRepo {
     return await apiClient.postData(AppConstants.LOGIN_URI, {"phone": phone, "password": password});
   }
 
-  Future<Response> loginWithSocialMedia(SocialLogInBody socialLogInBody) async {
-    return await apiClient.postData(AppConstants.SOCIAL_LOGIN_URL, socialLogInBody.toJson());
+  Future<Response> loginWithSocialMedia(SocialLogInBody socialLogInBody, int timeout) async {
+    return await apiClient.postData(AppConstants.SOCIAL_LOGIN_URL, socialLogInBody.toJson(), timeout: timeout);
   }
 
   Future<Response> registerWithSocialMedia(SocialLogInBody socialLogInBody) async {
