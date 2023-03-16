@@ -82,7 +82,7 @@ class SplashController extends GetxController implements GetxService {
       _module = await splashRepo.initSharedData();
     }
     _cacheModule = splashRepo.getCacheModule();
-    await setModule(_module, notify: false);
+    setModule(_module, notify: false);
   }
 
   void setCacheConfigModule(ModuleModel cacheModule){
@@ -105,7 +105,9 @@ class SplashController extends GetxController implements GetxService {
     _module = module;
     splashRepo.setModule(module);
     if(module != null) {
-      _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
+      if(_configModel != null) {
+        _configModel.moduleConfig.module = Module.fromJson(_data['module_config'][module.moduleType]);
+      }
       splashRepo.setCacheModule(module);
       Get.find<CartController>().getCartData();
     }
