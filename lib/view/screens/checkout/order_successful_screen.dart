@@ -70,7 +70,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
             }
 
             print('----maximum : $_maximumCodOrderAmount / $success / ${orderController.trackModel.paymentStatus}');
-            if (!success && !Get.isDialogOpen) {
+            if (!success && !Get.isDialogOpen && orderController.trackModel.orderStatus != 'canceled') {
               Future.delayed(Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: _maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
               });
