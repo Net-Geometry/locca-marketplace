@@ -134,14 +134,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
               }
             }
 
-            for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
-              if(zData.id == _order.store.zoneId){
-                _isCashOnDeliveryActive = zData.cashOnDelivery;
-              }
-              for(Modules m in zData.modules) {
-                if(m.id == _order.store.moduleId) {
-                  _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
-                  break;
+            if(!_parcel){
+              for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
+                if(zData.id == _order.store.zoneId){
+                  _isCashOnDeliveryActive = zData.cashOnDelivery;
+                }
+                for(Modules m in zData.modules) {
+                  if(m.id == _order.store.moduleId) {
+                    _maxCodOrderAmount = m.pivot.maximumCodOrderAmount;
+                    break;
+                  }
                 }
               }
             }
