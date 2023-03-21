@@ -89,7 +89,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                 ),
                 SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                _isLoggedIn ? AddAddressWidget(isLogin: _isLoggedIn) : SizedBox(),
+                _isLoggedIn && locationController.addressList.isEmpty ? AddAddressWidget() : SizedBox(),
 
                 _isLoggedIn ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('saved_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),

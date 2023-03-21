@@ -7,8 +7,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class AddAddressWidget extends StatelessWidget {
-  final bool isLogin;
-  const AddAddressWidget({Key key, @required this.isLogin}) : super(key: key);
+  const AddAddressWidget({Key key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +17,8 @@ class AddAddressWidget extends StatelessWidget {
         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
         Align(
             alignment: Alignment.centerLeft,
-            child: Text('add_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault))),
+            child: Text('add_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+        ),
         SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         Container(
@@ -30,11 +30,7 @@ class AddAddressWidget extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
           child: InkWell(
             onTap: (){
-              if(isLogin){
-                Get.toNamed(RouteHelper.getAddAddressRoute(false, true, 0));
-              }else{
-                showCustomSnackBar('please_login_first'.tr);
-              }
+              Get.toNamed(RouteHelper.getAddAddressRoute(false, true, 0));
             },
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,

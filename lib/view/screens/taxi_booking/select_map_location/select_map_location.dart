@@ -2,11 +2,14 @@ import 'dart:async';
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animarker/widgets/animarker.dart';
+import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
@@ -16,6 +19,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/rider_address_input_field.dart';
 import 'widgets/address_input_widget.dart';
 import 'widgets/available_service_info.dart';
 import 'widgets/car_will_arrived_info.dart';
@@ -128,23 +132,11 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                       riderController.rideStatus == RiderType.initial ?
                       Column(mainAxisSize: MainAxisSize.min, children: [
 
-                        AddressInputWidget(
-                          logo: Images.live_marker, title: 'from'.tr, address: riderController.fromAddress.address,
-                          onTap: () async {
-                            await Get.dialog(LocationSearchDialog(mapController: null, isPickedUp: null, isRider: true, isFrom: true));
-                          },
-                        ),
+                        RiderAddressInputField(isFormAddress: true),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                        AddressInputWidget(
-                          title: 'to'.tr, address: riderController.toAddress != null ? riderController.toAddress.address : '',
-                          onTap: () async {
-                            if(Get.find<AuthController>().isLoggedIn()){
-                              await Get.dialog(LocationSearchDialog(mapController: null, isPickedUp: null, isRider: true, isFrom: false));
-                            }else{
-                              showCustomSnackBar('please_login_first'.tr);
-                            }
-                          },
-                        ),
+
+                        RiderAddressInputField(isFormAddress: false),
+
                       ]) :
                       SizedBox(),
 
@@ -172,18 +164,23 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
         break;
 
       default:
-        return Container(
-          height: 85,
-          color: Theme.of(context).cardColor,
-          child: Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: CustomButton(
-              onPressed: riderController.toAddress == null ? null : (){
-                riderController.setRideStatus(RiderType.availableCar);
-              },
-              buttonText: 'confirm'.tr,
-            ),
-          ),
+        return GetBuilder<RiderController>(
+          builder: (riderController) {
+            print('-----------= : ${riderController.toAddress == null} / ${riderController.toTextEditingController.text == ''}');
+            return Container(
+              height: 85,
+              color: Theme.of(context).cardColor,
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: CustomButton(
+                  onPressed: riderController.toAddress == null && riderController.toTextEditingController.text == '' ? null : (){
+                    riderController.setRideStatus(RiderType.availableCar);
+                  },
+                  buttonText: 'confirm'.tr,
+                ),
+              ),
+            );
+          }
         );
 
     }

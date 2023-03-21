@@ -53,7 +53,7 @@ class ApiClient extends GetxService {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.ZONE_ID: zoneIDs != null ? jsonEncode(zoneIDs) : null,
       ///this will add in ride module
-      // AppConstants.OPERATION_AREA_ID: operationIds != null ? jsonEncode(operationIds) : null,
+      AppConstants.OPERATION_AREA_ID: operationIds != null ? jsonEncode(operationIds) : null,
       AppConstants.LOCALIZATION_KEY: languageCode ?? AppConstants.languages[0].languageCode,
       AppConstants.LATITUDE: latitude != null ? jsonEncode(latitude) : null,
       AppConstants.LONGITUDE: longitude != null ? jsonEncode(longitude) : null,

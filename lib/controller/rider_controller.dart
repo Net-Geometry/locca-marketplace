@@ -55,6 +55,8 @@ class RiderController extends GetxController implements GetxService {
   MarkerId _myMarkerId = MarkerId('my_marker');
   MarkerId _fromMarkerId = MarkerId('from_marker');
   MarkerId _toMarkerId = MarkerId('to_marker');
+  TextEditingController _formTextEditingController = TextEditingController();
+  TextEditingController _toTextEditingController = TextEditingController();
 
 
   LatLng get initialPosition => _initialPosition;
@@ -78,6 +80,17 @@ class RiderController extends GetxController implements GetxService {
   double get duration => _duration;
   VehicleModel get topRatedVehicleModel => _topRatedVehicleModel;
   TripModel get runningTrip => _runningTrip;
+  TextEditingController get formTextEditingController => _formTextEditingController;
+  TextEditingController get toTextEditingController => _toTextEditingController;
+
+  void clearAddress(bool isFrom){
+    if(isFrom){
+      _formTextEditingController.text = '';
+    }else{
+      _toTextEditingController.text = '';
+    }
+    update();
+  }
 
   void initSetup(){
     _tripDate = null;
@@ -132,6 +145,7 @@ class RiderController extends GetxController implements GetxService {
   void initializeData(String riderType, AddressModel address) {
     print("riderType_initializeData:$riderType");
     _fromAddress = address ?? Get.find<LocationController>().getUserAddress();
+    _formTextEditingController.text = _fromAddress.address;
     _toAddress = null;
     _markers = {};
     _polyLines = {};
@@ -255,8 +269,10 @@ class RiderController extends GetxController implements GetxService {
             _address.zoneData = [];
             _address.zoneData.addAll(_response.zoneData);
             if(isFrom) {
+              _formTextEditingController.text = _address.address;
               setFromAddress(_address);
             }else {
+              _toTextEditingController.text = _address.address;
               setToAddress(_address);
             }
           }else {

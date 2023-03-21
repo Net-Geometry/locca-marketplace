@@ -772,5 +772,6 @@
   "no_reasons_available": "لا توجد أسباب متاحة",
   "you_did_not_select_select_any_reason": "أنت لم تحدد أي سبب",
   "switch_to_cod": "قم بالتبديل إلى COD",
-  "cancellation_note": "ملاحظة الإلغاء"
+  "cancellation_note": "ملاحظة الإلغاء",
+  "enter_pickup": "Enter pickup"
 }

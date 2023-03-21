@@ -764,5 +764,6 @@
   "no_reasons_available": "No hay razones disponibles",
   "you_did_not_select_select_any_reason": "No seleccionó seleccionar ninguna razón",
   "switch_to_cod": "Cambiar a COD",
-  "cancellation_note": "Nota de cancelación"
+  "cancellation_note": "Nota de cancelación",
+  "enter_pickup": "Enter pickup"
 }
