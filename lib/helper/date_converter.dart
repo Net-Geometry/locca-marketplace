@@ -24,6 +24,10 @@ class DateConverter {
     return DateFormat('yyyy-MM-dd').format(dateTime);
   }
 
+  static String dateToReadableDate(DateTime dateTime) {
+    return DateFormat('dd MMM, yyy').format(dateTime);
+  }
+
   static String dateTimeStringToDateTime(String dateTime) {
     return DateFormat('dd MMM yyyy  ${_timeFormatter()}').format(DateFormat('yyyy-MM-dd HH:mm:ss').parse(dateTime));
   }

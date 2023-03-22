@@ -93,8 +93,8 @@ class RiderController extends GetxController implements GetxService {
   }
 
   void initSetup(){
-    _tripDate = null;
-    _tripTime = null;
+    _tripDate = DateConverter.dateToReadableDate(DateTime.now());
+    _tripTime = DateConverter.convertTimeToTimeDate(DateTime.now());
   }
 
   void setCarType(int index) {
@@ -112,7 +112,7 @@ class RiderController extends GetxController implements GetxService {
 
     if(pickedDate != null ){
       print(pickedDate);
-      _tripDate = DateConverter.dateToDate(pickedDate);
+      _tripDate = DateConverter.dateToReadableDate(pickedDate);
     }else{
       print("Date is not selected");
     }
@@ -147,6 +147,7 @@ class RiderController extends GetxController implements GetxService {
     _fromAddress = address ?? Get.find<LocationController>().getUserAddress();
     _formTextEditingController.text = _fromAddress.address;
     _toAddress = null;
+    _toTextEditingController.text = '';
     _markers = {};
     _polyLines = {};
     _rideStatus = RiderType.values.where((element) => element.name == riderType).first;

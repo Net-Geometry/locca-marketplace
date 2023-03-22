@@ -35,7 +35,6 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
     return GetBuilder<RiderController>(
       builder: (riderController){
         return Container(
-          height: 550,
           color: Theme.of(context).cardColor,
           child: Column(
             children: [
@@ -120,7 +119,8 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                                   padding: const EdgeInsets.only(top: 5),
                                   child: RideAddressInfo(
                                     title: riderController.fromAddress.address,
-                                    subTitle: 'Road 9/a,house-666,Dhaka',
+                                    subTitle: '${riderController.fromAddress.streetNumber != null ? riderController.fromAddress.streetNumber + ', ' : '' }'
+                                        '${riderController.fromAddress.house != null ? riderController.fromAddress.house : ''}',
                                     isInsideCity:true,
                                   ),
                                 ),
@@ -128,7 +128,8 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                                   padding: const EdgeInsets.only(bottom: 5),
                                   child: RideAddressInfo(
                                     title: riderController.toAddress.address,
-                                    subTitle: 'Road 9/a,house-666,Dhaka',
+                                    subTitle: '${riderController.toAddress.streetNumber != null ? riderController.toAddress.streetNumber + ', ' : '' }'
+                                        '${riderController.toAddress.house != null ? riderController.toAddress.house : ''}',
                                     isInsideCity:true,
                                   ),
                                 ),
@@ -148,7 +149,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         Container(
                           height: 33, width: 33, alignment: Alignment.center,
                           decoration: riderContainerDecoration,
-                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor),
+                          child: Icon(Icons.calendar_month, color: Theme.of(context).primaryColor),
                         ),
                         SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
@@ -168,9 +169,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                                 ],
                               ),
                               InkWell(
-                                onTap: () {
-                                  riderController.setDate();
-                                },
+                                onTap: () => riderController.setDate(),
                                 child: Image.asset(Images.edit, width: 16.0, height: 16.0),
                               ),
                             ],
@@ -185,7 +184,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         Container(
                           height: 33, width: 33, alignment: Alignment.center,
                           decoration: riderContainerDecoration,
-                          child: Icon(Icons.calendar_month,color: Theme.of(context).primaryColor),
+                          child: Icon(Icons.access_time, color: Theme.of(context).primaryColor),
                         ),
                         SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
@@ -205,9 +204,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                                 ],
                               ),
                               InkWell(
-                                onTap: () {
-                                  riderController.setTime(context);
-                                },
+                                onTap: () => riderController.setTime(context),
                                 child: Image.asset(Images.edit, width: 16.0, height: 16.0),
                               ),
                             ],
@@ -235,9 +232,8 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         ),
                       ],
                     ),
-                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                  ],
-                ),
+                    SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  ]),
               ),
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
@@ -248,7 +244,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                       riderController.toggleIsReturnSameLocation(!riderController.isReturnSameLocation);
                     }),
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),

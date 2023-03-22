@@ -5,6 +5,7 @@ import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/widgets/see_details_widget.dart';
 class TripInfoWidget extends StatelessWidget {
   final UserInformationBody filterBody;
   const TripInfoWidget({Key key, @required this.filterBody}) : super(key: key);
@@ -12,8 +13,9 @@ class TripInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),),
+      Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
       SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+
       ///pick up and destination address
       Container(
         decoration: BoxDecoration(
@@ -86,10 +88,20 @@ class TripInfoWidget extends StatelessWidget {
                     ],
                   ),
                 ),
-                Text('see_details'.tr,style: robotoMedium.copyWith(
-                  color: Theme.of(context).primaryColor,
-                  decoration: TextDecoration.underline,
-                ),
+
+                InkWell(
+                  onTap: (){
+                    showModalBottomSheet(
+                      context: context,
+                      isScrollControlled: true,
+                      backgroundColor: Colors.transparent,
+                      builder: (con) => SeeDetailsWidget(),
+                    );
+                  },
+                  child: Text(
+                    'see_details'.tr,
+                    style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+                  ),
                 )
               ],
             ),
