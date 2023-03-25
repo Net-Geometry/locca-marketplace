@@ -270,8 +270,8 @@ class RouteHelper {
     return '$selectCarScreen?body=$_body';
   }
   static String getCarDetailsScreen(Vehicles vehicle, UserInformationBody filterBody) {
-    String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle)));
-    String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody)));
+    String _vehicle = base64Url.encode(utf8.encode(jsonEncode(vehicle.toJson())));
+    String _body = base64Url.encode(utf8.encode(jsonEncode(filterBody.toJson())));
     return '$carDetailsScreen?vehicle=$_vehicle&body=$_body';
   }
   static String getBookingCheckoutScreen(Vehicles vehicle, UserInformationBody filterBody) {
