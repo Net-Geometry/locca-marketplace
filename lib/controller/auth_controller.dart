@@ -433,7 +433,7 @@ class AuthController extends GetxController implements GetxService {
     update();
     Response response = await authRepo.registerStore(storeBody, _pickedLogo, _pickedCover);
     if(response.statusCode == 200) {
-      Get.offAllNamed(RouteHelper.getInitialRoute());
+      Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
       showCustomSnackBar('store_registration_successful'.tr, isError: false);
     }else {
       ApiChecker.checkApi(response);
