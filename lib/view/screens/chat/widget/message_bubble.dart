@@ -15,35 +15,35 @@ import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 
 class MessageBubble extends StatelessWidget {
   final Message message;
-  final User user;
+  final User? user;
   final UserType userType;
-  const MessageBubble({Key key, @required this.message, @required this.user, @required this.userType}) : super(key: key);
+  const MessageBubble({Key? key, required this.message, required this.user, required this.userType}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    BaseUrls _baseUrl = Get.find<SplashController>().configModel.baseUrls;
-    bool _isReply = message.senderId != Get.find<UserController>().userInfoModel.userInfo.id;
+    BaseUrls? baseUrl = Get.find<SplashController>().configModel!.baseUrls;
+    bool isReply = message.senderId != Get.find<UserController>().userInfoModel!.userInfo!.id;
 
-    return (message != null && _isReply) ? Container(
+    return (isReply) ? Container(
       margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
       padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text('${user.fName} ${user.lName}' ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        Text('${user!.fName} ${user!.lName}' ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
           ClipRRect(
+            borderRadius: BorderRadius.circular(20.0),
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == UserType.admin ? _baseUrl.businessLogoUrl : userType == UserType.vendor
-                  ? _baseUrl.storeImageUrl : _baseUrl.deliveryManImageUrl}/${user != null ? user.image : ''}',
+              image: '${userType == UserType.admin ? baseUrl!.businessLogoUrl : userType == UserType.vendor
+                  ? baseUrl!.storeImageUrl : baseUrl!.deliveryManImageUrl}/${user != null ? user!.image : ''}',
             ),
-            borderRadius: BorderRadius.circular(20.0),
           ),
-          SizedBox(width: 10),
+          const SizedBox(width: 10),
 
           Flexible(
             child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -52,7 +52,7 @@ class MessageBubble extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).secondaryHeaderColor,
-                    borderRadius: BorderRadius.only(
+                    borderRadius: const BorderRadius.only(
                       bottomRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
                       topRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
                       bottomLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
@@ -62,9 +62,9 @@ class MessageBubble extends StatelessWidget {
                   child: Text(message.message ?? ''),
                 ),
               ),
-              SizedBox(height: 8.0),
+              const SizedBox(height: 8.0),
 
-              (message.files != null && message.files.isNotEmpty) ? GridView.builder(
+              (message.files != null && message.files!.isNotEmpty) ? GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     childAspectRatio: 1,
                     crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
@@ -72,35 +72,35 @@ class MessageBubble extends StatelessWidget {
                     crossAxisSpacing: 5,
                   ),
                   shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: message.files.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: message.files!.length,
                   itemBuilder: (BuildContext context, index) {
-                    return  message.files.length > 0 ? Padding(
+                    return  message.files!.isNotEmpty ? Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: InkWell(
                         hoverColor: Colors.transparent,
                         onTap: () => showDialog(context: context, builder: (context) {
-                          return ImageDialog(imageUrl: '${_baseUrl.chatImageUrl}/${message.files[index]}');
+                          return ImageDialog(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}');
                         }),
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL),
                           child: CustomImage(
                             height: 100, width: 100, fit: BoxFit.cover,
-                            image: '${_baseUrl.chatImageUrl}/${message.files[index] ?? ''}',
+                            image: '${baseUrl.chatImageUrl}/${message.files![index] ?? ''}',
                           ),
                         ),
                       ),
-                    ) : SizedBox();
+                    ) : const SizedBox();
 
-                  }) : SizedBox(),
+                  }) : const SizedBox(),
 
             ]),
           ),
         ]),
-        SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
         Text(
-          DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt)),
+          DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt!)),
           style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
         ),
       ]),
@@ -113,22 +113,22 @@ class MessageBubble extends StatelessWidget {
         return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
           Text(
-            '${profileController.userInfoModel != null ? profileController.userInfoModel.fName ?? '' : ''} '
-                '${profileController.userInfoModel != null ? profileController.userInfoModel.lName ?? '' : ''}',
+            '${profileController.userInfoModel != null ? profileController.userInfoModel!.fName ?? '' : ''} '
+                '${profileController.userInfoModel != null ? profileController.userInfoModel!.lName ?? '' : ''}',
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
           Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
 
             Flexible(
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                (message.message != null && message.message.isNotEmpty) ? Flexible(
+                (message.message != null && message.message!.isNotEmpty) ? Flexible(
                   child: Container(
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor.withOpacity(0.5),
-                      borderRadius: BorderRadius.only(
+                      borderRadius: const BorderRadius.only(
                         topLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
                         bottomRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
                         bottomLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
@@ -139,9 +139,9 @@ class MessageBubble extends StatelessWidget {
                       child: Text(message.message ?? ''),
                     ),
                   ),
-                ) : SizedBox(),
+                ) : const SizedBox(),
 
-                (message.files != null && message.files.isNotEmpty) ? Directionality(
+                (message.files != null && message.files!.isNotEmpty) ? Directionality(
                   textDirection: TextDirection.rtl,
                   child: GridView.builder(
                       reverse: true,
@@ -153,38 +153,38 @@ class MessageBubble extends StatelessWidget {
                       ),
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: message.files.length,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemCount: message.files!.length,
                       itemBuilder: (BuildContext context, index){
-                        return  message.files.length > 0 ?
+                        return  message.files!.isNotEmpty ?
                         InkWell(
                           onTap: () => showDialog(context: context, builder: (context) {
-                            return ImageDialog(imageUrl: '${_baseUrl.chatImageUrl}/${message.files[index]}');
+                            return ImageDialog(imageUrl: '${baseUrl!.chatImageUrl}/${message.files![index]}');
                           }),
                           child: Padding(
                             padding: EdgeInsets.only(
                                 left: Dimensions.PADDING_SIZE_SMALL , right:  0,
-                                top: (message.message != null && message.message.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
+                                top: (message.message != null && message.message!.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                               child: CustomImage(
                                 height: 100, width: 100, fit: BoxFit.cover,
-                                image: '${_baseUrl.chatImageUrl}/${message.files[index] ?? ''}',
+                                image: '${baseUrl!.chatImageUrl}/${message.files![index] ?? ''}',
                               ),
                             ),
                           ),
-                        ) : SizedBox();
+                        ) : const SizedBox();
                       }),
-                ) : SizedBox(),
+                ) : const SizedBox(),
               ]),
             ),
-            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
             ClipRRect(
               borderRadius: BorderRadius.circular(20.0),
               child: CustomImage(
                 fit: BoxFit.cover, width: 40, height: 40,
-                image: profileController.userInfoModel != null ? '${_baseUrl.customerImageUrl}/${profileController.userInfoModel.image}' : '',
+                image: profileController.userInfoModel != null ? '${baseUrl!.customerImageUrl}/${profileController.userInfoModel!.image}' : '',
               ),
             ),
           ]),
@@ -194,13 +194,13 @@ class MessageBubble extends StatelessWidget {
             size: 12,
             color: message.isSeen == 1 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
           Text(
-            DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt)),
+            DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt!)),
             style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
           ),
-          SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
         ]);
       }),

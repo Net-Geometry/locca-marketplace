@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 
 class OrderStatusScreen extends StatefulWidget {
-  const OrderStatusScreen({Key key}) : super(key: key);
+  const OrderStatusScreen({Key? key}) : super(key: key);
 
   @override
   State<OrderStatusScreen> createState() => _OrderStatusScreenState();
@@ -28,15 +28,15 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
           padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
           child: Column(
             children: [
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
               InkWell(
                   onTap: (){
                     print("tapped_inside_complete_screen");
                     Get.toNamed(RouteHelper.getTripHistoryScreen());
                   },
                   child: Image.asset(Images.booking_complete_car,width: 109,height: 83,)),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-              Container(
+              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              SizedBox(
                 width: Get.width * .6,
                 child: RichText(text: TextSpan(
                     children: [
@@ -48,16 +48,16 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                       TextSpan(
                           text: 'min_left_to_reach'.tr,
                           style: robotoRegular.copyWith(
-                              color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5))
+                              color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5))
                       ),]),
                     textAlign: TextAlign.center),
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
               Stack(
                 children: [
                   Container(
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8)),
+                      borderRadius: const BorderRadius.all(Radius.circular(8)),
                       color: Theme.of(context).primaryColor.withOpacity(.1),
                     ),
                     child: Padding(
@@ -75,25 +75,25 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                   }, radius: Dimensions.RADIUS_DEFAULT))
                 ],
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  borderRadius: const BorderRadius.all(Radius.circular(5)),
                   color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
                   padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                   child: Row(
                     children: [
                       ClipRRect(
-                        borderRadius:BorderRadius.all(Radius.circular(8)),
+                        borderRadius:const BorderRadius.all(Radius.circular(8)),
                         child: Image.asset(
                           Images.demo_car,
                           width: 120,
                           fit: BoxFit.fitHeight,
                           height: 120,),
                       ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -112,17 +112,17 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                               Text('B 45 55 23',style:  robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),),
                             ],
                           ),
-                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
                           Text(
                             'contact_with_provider'.tr,
                             style:  robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, ),),
-                          SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
                           Row(
                             children: [
                               Row(
                                 children: [
                                   Image.asset(Images.rider_call_icon,scale: 2.2,),
-                                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
+                                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
                                   Text(
                                     'call_now'.tr,
                                     style: robotoRegular.copyWith(
@@ -132,11 +132,11 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                   ),)
                                 ],
                               ),
-                              SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
+                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
                               Row(
                                 children: [
                                   Image.asset(Images.rider_chat_icon,scale: 2.2,),
-                                  SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
+                                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
                                   Text(
                                     'chat_now'.tr,
                                     style: robotoRegular.copyWith(
@@ -154,12 +154,12 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.all(Radius.circular(5)),
+                  borderRadius: const BorderRadius.all(Radius.circular(5)),
                   color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],),
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
                   padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                   child: Column(
@@ -174,8 +174,8 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                             height: 16,),
                         ],
                       ),
-                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-                      Container(
+                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                      SizedBox(
                         height: 90,
                         child: Row(
                           children: [
@@ -185,7 +185,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                   height: 33,
                                   width: 33,
                                   alignment: Alignment.center,
-                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
                                   child: Stack(
                                     alignment: AlignmentDirectional.center,
                                     children: [
@@ -194,7 +194,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                         width: 18,
                                         decoration: BoxDecoration(
                                           color: Theme.of(context).primaryColor,
-                                          borderRadius: BorderRadius.all(Radius.circular(2)),
+                                          borderRadius: const BorderRadius.all(Radius.circular(2)),
                                         ),
                                       ),
                                       Container(
@@ -202,7 +202,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                         width: 4,
                                         decoration: BoxDecoration(
                                             color: Theme.of(context).cardColor,
-                                            borderRadius: BorderRadius.all(Radius.circular(20))),
+                                            borderRadius: const BorderRadius.all(Radius.circular(20))),
                                       ),
                                     ],
                                   ),
@@ -217,17 +217,17 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                 Container(
                                   height: 33,
                                   width: 33, alignment: Alignment.center,
-                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                                  decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
                                   child: Icon(Icons.location_on_sharp,color: Theme.of(context).primaryColor,),
                                 ),
                               ],
                             ),
-                            SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                            const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                             Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                              children: [
+                              children: const [
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 5),
+                                  padding: EdgeInsets.only(top: 5),
                                   child: RideAddressInfo(
                                     title: "Mirpur DOHS",
                                     subTitle: 'Road 9/a,house-666,Dhaka',
@@ -235,7 +235,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                                   ),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.only(bottom: 5),
+                                  padding: EdgeInsets.only(bottom: 5),
                                   child: RideAddressInfo(
                                     title: "Mirpur DOHS",
                                     subTitle: 'Road 9/a,house-666,Dhaka',
@@ -247,16 +247,16 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                           ],
                         ),
                       ),
-                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
                       Row(
                         children: [
                           Container(
                             height: 33,
                             width: 33, alignment: Alignment.center,
-                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
                             child: Image.asset(Images.hour_cost,width: 20,height: 20,),
                           ),
-                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -266,16 +266,16 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                           )
                         ],
                       ),
-                      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
                       Row(
                         children: [
                           Container(
                             height: 33,
                             width: 33, alignment: Alignment.center,
-                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.08)),
+                            decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
                             child: Image.asset(Images.ride_return,width: 20,height: 20,),
                           ),
-                          SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -289,17 +289,17 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                   ),
                 ),
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
               Stack(
                 children: [
                   Container(
-                    child: Center(child: Text('cancel_booking'.tr,style: robotoRegular.copyWith(color: Theme.of(context).cardColor),)),
                     width: 175,
                     height: 45,
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.all(Radius.circular(8.0)),
+                      borderRadius: const BorderRadius.all(Radius.circular(8.0)),
                       color: Theme.of(context).colorScheme.error.withOpacity(.5),
                     ),
+                    child: Center(child: Text('cancel_booking'.tr,style: robotoRegular.copyWith(color: Theme.of(context).cardColor),)),
                   ),
                   Positioned.fill(child: RippleButton(onTap: () {
                     Get.dialog(CancellationDialog(
@@ -314,7 +314,7 @@ class _OrderStatusScreenState extends State<OrderStatusScreen> {
                   }))
                 ],
               ),
-              SizedBox(height: 200),
+              const SizedBox(height: 200),
             ],
           ),
         ),

@@ -8,20 +8,20 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 import 'package:sixam_mart/view/screens/taxi_booking/widgets/see_details_widget.dart';
 class TripInfoWidget extends StatelessWidget {
   final UserInformationBody filterBody;
-  const TripInfoWidget({Key key, @required this.filterBody}) : super(key: key);
+  const TripInfoWidget({Key? key, required this.filterBody}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-      SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
       ///pick up and destination address
       Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300], blurRadius: 5, spreadRadius: 1,)],
-          borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+          boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],
+          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
         ),
         child: Center(
           child: Padding(
@@ -42,7 +42,7 @@ class TripInfoWidget extends StatelessWidget {
                                 width: 15,
                                 decoration: BoxDecoration(
                                   border: Border.all(color: Theme.of(context).primaryColor),
-                                  borderRadius: BorderRadius.all(Radius.circular(2)),
+                                  borderRadius: const BorderRadius.all(Radius.circular(2)),
                                 ),
                               ),
                               Container(
@@ -50,7 +50,7 @@ class TripInfoWidget extends StatelessWidget {
                                 width: 4,
                                 decoration: BoxDecoration(
                                     color: Theme.of(context).primaryColor,
-                                    borderRadius: BorderRadius.all(Radius.circular(20))),
+                                    borderRadius: const BorderRadius.all(Radius.circular(20))),
                               ),
                             ],
                           ),
@@ -64,22 +64,22 @@ class TripInfoWidget extends StatelessWidget {
                           Icon(Icons.location_on_outlined,color: Theme.of(context).primaryColor,),
                         ],
                       ),
-                      SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text("${filterBody.from.address}",
+                            Text("${filterBody.from!.address}",
                               maxLines: 1, overflow: TextOverflow.ellipsis,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
-                                  color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7)
+                                  color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.7)
                               ),),
-                            SizedBox(height: 18),
-                            Text("${filterBody.to.address}",
+                            const SizedBox(height: 18),
+                            Text("${filterBody.to!.address}",
                               maxLines: 1, overflow: TextOverflow.ellipsis,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
-                                color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.7),
+                                color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.7),
                               ),
                             ),
                           ],
@@ -95,7 +95,7 @@ class TripInfoWidget extends StatelessWidget {
                       context: context,
                       isScrollControlled: true,
                       backgroundColor: Colors.transparent,
-                      builder: (con) => SeeDetailsWidget(),
+                      builder: (con) => const SeeDetailsWidget(),
                     );
                   },
                   child: Text(

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -9,9 +8,9 @@ class RiderRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
 
-  RiderRepo({@required this.apiClient, @required this.sharedPreferences});
+  RiderRepo({required this.apiClient, required this.sharedPreferences});
 
-  Future<Response> getPlaceDetails(String placeID) async {
+  Future<Response> getPlaceDetails(String? placeID) async {
     return await apiClient.getData('${AppConstants.PLACE_DETAILS_URI}?placeid=$placeID');
   }
 
@@ -25,7 +24,7 @@ class RiderRepo {
     return await apiClient.getData('${AppConstants.TOP_RATED_VEHICLES_LIST}?offset=$offset&limit=10');
   }
 
-  Future<Response> placeTrip(Map<String, String> data) async {
+  Future<Response> placeTrip(Map<String, String?> data) async {
     return await apiClient.postData(AppConstants.TRIP_PLACE_URI, data);
   }
 

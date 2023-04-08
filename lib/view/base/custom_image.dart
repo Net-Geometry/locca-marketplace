@@ -4,11 +4,11 @@ import 'package:flutter/cupertino.dart';
 
 class CustomImage extends StatelessWidget {
   final String image;
-  final double height;
-  final double width;
-  final BoxFit fit;
+  final double? height;
+  final double? width;
+  final BoxFit? fit;
   final bool isNotification;
-  CustomImage({@required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false});
+  const CustomImage({Key? key, required this.image, this.height, this.width, this.fit = BoxFit.cover, this.isNotification = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

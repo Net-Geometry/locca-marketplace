@@ -15,7 +15,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class HtmlViewerScreen extends StatefulWidget {
   final HtmlType htmlType;
-  HtmlViewerScreen({@required this.htmlType});
+  const HtmlViewerScreen({Key? key, required this.htmlType}) : super(key: key);
 
   @override
   State<HtmlViewerScreen> createState() => _HtmlViewerScreenState();
@@ -38,15 +38,15 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
           ? 'privacy_policy'.tr : widget.htmlType == HtmlType.SHIPPING_POLICY ? 'shipping_policy'.tr
           : widget.htmlType == HtmlType.REFUND ? 'refund_policy'.tr :  widget.htmlType == HtmlType.CANCELATION
           ? 'cancellation_policy'.tr : 'no_data_found'.tr),
-      endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<SplashController>(builder: (splashController) {
         return Center(
           child: splashController.htmlText != null ? SingleChildScrollView(
-            physics: BouncingScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             child: FooterView(child: Ink(
               width: Dimensions.WEB_MAX_WIDTH,
               color: Theme.of(context).cardColor,
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                 ResponsiveHelper.isDesktop(context) ? Container(
@@ -58,9 +58,9 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                       ? 'cancellation_policy'.tr : 'no_data_found'.tr,
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black),
                   ),
-                ) : SizedBox(),
+                ) : const SizedBox(),
 
-                (splashController.htmlText.contains('<ol>') || splashController.htmlText.contains('<ul>')) ? HtmlWidget(
+                (splashController.htmlText!.contains('<ol>') || splashController.htmlText!.contains('<ul>')) ? HtmlWidget(
                   splashController.htmlText ?? '',
                   key: Key(widget.htmlType.toString()),
                   isSelectable: true,
@@ -69,9 +69,9 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   },
                 ) : SelectableHtml(
                   data: splashController.htmlText, shrinkWrap: true,
-                  onLinkTap: (String url, RenderContext context, Map<String, String> attributes, element) {
-                    if(url.startsWith('www.')) {
-                      url = 'https://' + url;
+                  onLinkTap: (String? url, RenderContext context, Map<String, String> attributes, element) {
+                    if(url!.startsWith('www.')) {
+                      url = 'https://$url';
                     }
                     print('Redirect to url: $url');
                     html.window.open(url, "_blank");
@@ -80,7 +80,7 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
 
               ]),
             )),
-          ) : CircularProgressIndicator(),
+          ) : const CircularProgressIndicator(),
         );
       }),
     );

@@ -5,18 +5,18 @@ import 'package:flutter/services.dart';
 
 class CustomTextField extends StatefulWidget {
   final String hintText;
-  final TextEditingController controller;
-  final FocusNode focusNode;
-  final FocusNode nextFocus;
+  final TextEditingController? controller;
+  final FocusNode? focusNode;
+  final FocusNode? nextFocus;
   final TextInputType inputType;
   final TextInputAction inputAction;
   final bool isPassword;
-  final Function onChanged;
-  final Function onSubmit;
+  final Function? onChanged;
+  final Function? onSubmit;
   final bool isEnabled;
   final int maxLines;
   final TextCapitalization capitalization;
-  final String prefixIcon;
+  final String? prefixIcon;
   final double prefixSize;
   final bool divider;
   final TextAlign textAlign;
@@ -24,8 +24,8 @@ class CustomTextField extends StatefulWidget {
   final bool isNumber;
   final bool showTitle;
 
-  CustomTextField(
-      {this.hintText = 'Write something...',
+  const CustomTextField(
+      {Key? key, this.hintText = 'Write something...',
       this.controller,
       this.focusNode,
       this.nextFocus,
@@ -44,7 +44,7 @@ class CustomTextField extends StatefulWidget {
       this.isAmount = false,
       this.isNumber = false,
       this.showTitle = false,
-      });
+      }) : super(key: key);
 
   @override
   _CustomTextFieldState createState() => _CustomTextFieldState();
@@ -59,7 +59,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
 
-        widget.showTitle ? Text(widget.hintText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : SizedBox(),
+        widget.showTitle ? Text(widget.hintText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
         SizedBox(height: widget.showTitle ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
 
         TextField(
@@ -80,7 +80,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-              borderSide: BorderSide(style: BorderStyle.none, width: 0),
+              borderSide: const BorderSide(style: BorderStyle.none, width: 0),
             ),
             isDense: true,
             hintText: widget.hintText,
@@ -89,7 +89,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             filled: true,
             prefixIcon: widget.prefixIcon != null ? Padding(
               padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
-              child: Image.asset(widget.prefixIcon, height: 20, width: 20),
+              child: Image.asset(widget.prefixIcon!, height: 20, width: 20),
             ) : null,
             suffixIcon: widget.isPassword ? IconButton(
               icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),
@@ -97,11 +97,11 @@ class _CustomTextFieldState extends State<CustomTextField> {
             ) : null,
           ),
           onSubmitted: (text) => widget.nextFocus != null ? FocusScope.of(context).requestFocus(widget.nextFocus)
-              : widget.onSubmit != null ? widget.onSubmit(text) : null,
-          onChanged: widget.onChanged,
+              : widget.onSubmit != null ? widget.onSubmit!(text) : null,
+          onChanged: widget.onChanged as void Function(String)?,
         ),
 
-        widget.divider ? Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE), child: Divider()) : SizedBox(),
+        widget.divider ? const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE), child: Divider()) : const SizedBox(),
       ],
     );
   }

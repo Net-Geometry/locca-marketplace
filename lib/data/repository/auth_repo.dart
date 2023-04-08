@@ -10,20 +10,19 @@ import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
-import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthRepo {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  AuthRepo({@required this.apiClient, @required this.sharedPreferences});
+  AuthRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> registration(SignUpBody signUpBody) async {
     return await apiClient.postData(AppConstants.REGISTER_URI, signUpBody.toJson());
   }
 
-  Future<Response> login({String phone, String password}) async {
+  Future<Response> login({String? phone, String? password}) async {
     return await apiClient.postData(AppConstants.LOGIN_URI, {"phone": phone, "password": password});
   }
 
@@ -36,7 +35,7 @@ class AuthRepo {
   }
 
   Future<Response> updateToken() async {
-    String _deviceToken;
+    String? deviceToken;
     if (GetPlatform.isIOS && !GetPlatform.isWeb) {
       FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
       NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
@@ -44,39 +43,39 @@ class AuthRepo {
         criticalAlert: false, provisional: false, sound: true,
       );
       if(settings.authorizationStatus == AuthorizationStatus.authorized) {
-        _deviceToken = await _saveDeviceToken();
+        deviceToken = await _saveDeviceToken();
       }
     }else {
-      _deviceToken = await _saveDeviceToken();
+      deviceToken = await _saveDeviceToken();
     }
     if(!GetPlatform.isWeb) {
       FirebaseMessaging.instance.subscribeToTopic(AppConstants.TOPIC);
     }
-    return await apiClient.postData(AppConstants.TOKEN_URI, {"_method": "put", "cm_firebase_token": _deviceToken});
+    return await apiClient.postData(AppConstants.TOKEN_URI, {"_method": "put", "cm_firebase_token": deviceToken});
   }
 
-  Future<String> _saveDeviceToken() async {
-    String _deviceToken = '@';
+  Future<String?> _saveDeviceToken() async {
+    String? deviceToken = '@';
     if(!GetPlatform.isWeb) {
       try {
-        _deviceToken = await FirebaseMessaging.instance.getToken();
+        deviceToken = (await FirebaseMessaging.instance.getToken())!;
       }catch(e) {}
     }
-    if (_deviceToken != null) {
-      print('--------Device Token---------- '+_deviceToken);
+    if (deviceToken != null) {
+      print('--------Device Token---------- $deviceToken');
     }
-    return _deviceToken;
+    return deviceToken;
   }
 
-  Future<Response> forgetPassword(String phone) async {
+  Future<Response> forgetPassword(String? phone) async {
     return await apiClient.postData(AppConstants.FORGET_PASSWORD_URI, {"phone": phone});
   }
 
-  Future<Response> verifyToken(String phone, String token) async {
+  Future<Response> verifyToken(String? phone, String token) async {
     return await apiClient.postData(AppConstants.VERIFY_TOKEN_URI, {"phone": phone, "reset_token": token});
   }
 
-  Future<Response> resetPassword(String resetToken, String number, String password, String confirmPassword) async {
+  Future<Response> resetPassword(String? resetToken, String number, String password, String confirmPassword) async {
     return await apiClient.postData(
       AppConstants.RESET_PASSWORD_URI,
       {"_method": "put", "reset_token": resetToken, "phone": number, "password": password, "confirm_password": confirmPassword},
@@ -95,7 +94,7 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.UPDATE_ZONE_URL);
   }
 
-  Future<Response> verifyPhone(String phone, String otp) async {
+  Future<Response> verifyPhone(String? phone, String otp) async {
     return await apiClient.postData(AppConstants.VERIFY_PHONE_URI, {"phone": phone, "otp": otp});
   }
 
@@ -104,7 +103,7 @@ class AuthRepo {
     apiClient.token = token;
     apiClient.updateHeader(
       token, null, null, sharedPreferences.getString(AppConstants.LANGUAGE_CODE),
-      Get.find<SplashController>().module != null ? Get.find<SplashController>().module.id : null,
+      Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
       null, null
     );
     return await sharedPreferences.setString(AppConstants.TOKEN, token);
@@ -143,7 +142,7 @@ class AuthRepo {
       await sharedPreferences.setString(AppConstants.USER_NUMBER, number);
       await sharedPreferences.setString(AppConstants.USER_COUNTRY_CODE, countryCode);
     } catch (e) {
-      throw e;
+      rethrow;
     }
   }
 
@@ -170,7 +169,7 @@ class AuthRepo {
       if(!GetPlatform.isWeb) {
         FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.TOPIC);
         if(isLoggedIn()) {
-          FirebaseMessaging.instance.unsubscribeFromTopic('zone_${Get.find<LocationController>().getUserAddress().zoneId}_customer');
+          FirebaseMessaging.instance.unsubscribeFromTopic('zone_${Get.find<LocationController>().getUserAddress()!.zoneId}_customer');
         }
       }
     }
@@ -187,7 +186,7 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.ZONE_LIST_URI);
   }
 
-  Future<Response> registerStore(StoreBody store, XFile logo, XFile cover) async {
+  Future<Response> registerStore(StoreBody store, XFile? logo, XFile? cover) async {
     return apiClient.postMultipartData(
       AppConstants.STORE_REGISTER_URI, store.toJson(), [MultipartBody('logo', logo), MultipartBody('cover_photo', cover)],
     );
@@ -197,7 +196,7 @@ class AuthRepo {
     return apiClient.postMultipartData(AppConstants.DM_REGISTER_URI, deliveryManBody.toJson(), multiParts);
   }
 
-  Future<Response> getModules(int zoneId) async {
+  Future<Response> getModules(int? zoneId) async {
     return await apiClient.getData('${AppConstants.MODULES_URI}?zone_id=$zoneId',
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',

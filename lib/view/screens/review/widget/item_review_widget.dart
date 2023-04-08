@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 
 class ItemReviewWidget extends StatefulWidget {
   final List<OrderDetailsModel> orderDetailsList;
-  ItemReviewWidget({@required this.orderDetailsList});
+  const ItemReviewWidget({Key? key, required this.orderDetailsList}) : super(key: key);
 
   @override
   State<ItemReviewWidget> createState() => _ItemReviewWidgetState();
@@ -26,18 +26,18 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
   Widget build(BuildContext context) {
     return GetBuilder<ItemController>(builder: (itemController) {
       return Scrollbar(child: SingleChildScrollView(
-        physics: BouncingScrollPhysics(),
+        physics: const BouncingScrollPhysics(),
         child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: ListView.builder(
           itemCount: widget.orderDetailsList.length,
-          physics: NeverScrollableScrollPhysics(),
+          physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
           itemBuilder: (context, index) {
             return Container(
-              padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              margin: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
               decoration: BoxDecoration(
-                boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 2, offset: Offset(0, 1))],
+                boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 2, offset: const Offset(0, 1))],
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL),
               ),
@@ -50,18 +50,18 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                       borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                       child: CustomImage(
                         height: 70, width: 85, fit: BoxFit.cover,
-                        image: '${Get.find<SplashController>().configModel.baseUrls.itemImageUrl}'
-                            '/${widget.orderDetailsList[index].itemDetails.image}',
+                        image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                            '/${widget.orderDetailsList[index].itemDetails!.image}',
                       ),
                     ),
-                    SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
                     Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(widget.orderDetailsList[index].itemDetails.name, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
-                        SizedBox(height: 10),
-                        Text(PriceConverter.convertPrice(widget.orderDetailsList[index].itemDetails.price), style: robotoBold, textDirection: TextDirection.ltr),
+                        Text(widget.orderDetailsList[index].itemDetails!.name!, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis),
+                        const SizedBox(height: 10),
+                        Text(PriceConverter.convertPrice(widget.orderDetailsList[index].itemDetails!.price), style: robotoBold, textDirection: TextDirection.ltr),
                       ],
                     )),
                     Row(children: [
@@ -77,14 +77,14 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                     ]),
                   ],
                 ),
-                Divider(height: 20),
+                const Divider(height: 20),
 
                 // Rate
                 Text(
                   'rate_the_item'.tr,
                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                 SizedBox(
                   height: 30,
                   child: ListView.builder(
@@ -108,12 +108,12 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                     },
                   ),
                 ),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                 Text(
                   'share_your_opinion'.tr,
                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), overflow: TextOverflow.ellipsis,
                 ),
-                SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
                 MyTextField(
                   maxLines: 3,
                   capitalization: TextCapitalization.sentences,
@@ -122,11 +122,11 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                   fillColor: Theme.of(context).disabledColor.withOpacity(0.05),
                   onChanged: (text) => itemController.setReview(index, text),
                 ),
-                SizedBox(height: 20),
+                const SizedBox(height: 20),
 
                 // Submit button
                 Padding(
-                  padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
                   child: !itemController.loadingList[index] ? CustomButton(
                     buttonText: itemController.submitList[index] ? 'submitted'.tr : 'submit'.tr,
                     onPressed: itemController.submitList[index] ? null : () {
@@ -141,7 +141,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                             currentFocus.unfocus();
                           }
                           ReviewBody reviewBody = ReviewBody(
-                            productId: widget.orderDetailsList[index].itemDetails.id.toString(),
+                            productId: widget.orderDetailsList[index].itemDetails!.id.toString(),
                             rating: itemController.ratingList[index].toString(),
                             comment: itemController.reviewList[index],
                             orderId: widget.orderDetailsList[index].orderId.toString(),
@@ -157,7 +157,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                         }
                       }
                     },
-                  ) : Center(child: CircularProgressIndicator()),
+                  ) : const Center(child: CircularProgressIndicator()),
                 ),
 
               ]),

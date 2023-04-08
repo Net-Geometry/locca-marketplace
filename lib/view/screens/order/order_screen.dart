@@ -11,13 +11,15 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderScreen extends StatefulWidget {
+  const OrderScreen({Key? key}) : super(key: key);
+
   @override
   _OrderScreenState createState() => _OrderScreenState();
 }
 
 class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin {
-  TabController _tabController;
-  bool _isLoggedIn;
+  TabController? _tabController;
+  late bool _isLoggedIn;
 
   @override
   void initState() {
@@ -35,7 +37,7 @@ class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'my_orders'.tr, backButton: ResponsiveHelper.isDesktop(context)),
-      endDrawer: MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: _isLoggedIn ? GetBuilder<OrderController>(
         builder: (orderController) {
           return Column(children: [
@@ -62,7 +64,7 @@ class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin
 
             Expanded(child: TabBarView(
               controller: _tabController,
-              children: [
+              children: const [
                 OrderView(isRunning: true),
                 OrderView(isRunning: false),
               ],
@@ -70,7 +72,7 @@ class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin
 
           ]);
         },
-      ) : NotLoggedInScreen(),
+      ) : const NotLoggedInScreen(),
     );
   }
 }

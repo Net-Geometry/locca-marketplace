@@ -1,12 +1,11 @@
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ItemRepo extends GetxService {
   final ApiClient apiClient;
-  ItemRepo({@required this.apiClient});
+  ItemRepo({required this.apiClient});
 
   Future<Response> getPopularItemList(String type) async {
     return await apiClient.getData('${AppConstants.POPULAR_ITEM_URI}?type=$type');
@@ -24,7 +23,7 @@ class ItemRepo extends GetxService {
     return await apiClient.postData(AppConstants.DELIVER_MAN_REVIEW_URI, reviewBody.toJson());
   }
 
-  Future<Response> getItemDetails(int itemID) async {
+  Future<Response> getItemDetails(int? itemID) async {
     return apiClient.getData('${AppConstants.ITEM_DETAILS_URI}$itemID');
   }
 

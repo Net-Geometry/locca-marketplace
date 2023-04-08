@@ -4,40 +4,40 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class AddressInputWidget extends StatelessWidget {
-  final String logo;
-  final String title;
-  final Function onTap;
-  final String address;
-  const AddressInputWidget({Key key, this.logo, this.title, this.onTap, this.address}) : super(key: key);
+  final String? logo;
+  final String? title;
+  final Function? onTap;
+  final String? address;
+  const AddressInputWidget({Key? key, this.logo, this.title, this.onTap, this.address}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
       ),
       child: Row(children: [
 
-        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-        logo != null ? Image.asset(logo, height: 16, width: 16)
+        logo != null ? Image.asset(logo!, height: 16, width: 16)
             : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
-        SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
         SizedBox(
           width: 50,
-          child: Text(title, style: robotoBold.copyWith(
+          child: Text(title!, style: robotoBold.copyWith(
               fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
           ),
         ),
 
         Expanded(
           child: InkWell(
-            onTap: onTap,
+            onTap: onTap as void Function()?,
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
               decoration: BoxDecoration(
                 color: Theme.of(context).colorScheme.background.withOpacity(0.5),
                 borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -46,14 +46,14 @@ class AddressInputWidget extends StatelessWidget {
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Expanded(
                   child: Text(
-                    address.isNotEmpty ? address : 'enter_destination'.tr, overflow: TextOverflow.ellipsis,
+                    address!.isNotEmpty ? address! : 'enter_destination'.tr, overflow: TextOverflow.ellipsis,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault,
-                      color: address.isNotEmpty ? Theme.of(context).textTheme.bodyLarge.color : Theme.of(context).hintColor,
+                      color: address!.isNotEmpty ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).hintColor,
                     ),
                   ),
                 ),
 
-                Icon(Icons.clear, size: 12),
+                const Icon(Icons.clear, size: 12),
               ]),
             ),
           ),

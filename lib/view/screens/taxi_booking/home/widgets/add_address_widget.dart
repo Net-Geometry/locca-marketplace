@@ -4,30 +4,29 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class AddAddressWidget extends StatelessWidget {
-  const AddAddressWidget({Key key}) : super(key: key);
+  const AddAddressWidget({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
 
     return Column(
       children: [
-        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
         Align(
             alignment: Alignment.centerLeft,
             child: Text('add_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
         ),
-        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
         Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
-            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200], blurRadius: 5, spreadRadius: 1)]
+            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, blurRadius: 5, spreadRadius: 1)]
           ),
-          padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
           child: InkWell(
             onTap: (){
               Get.toNamed(RouteHelper.getAddAddressRoute(false, true, 0));
@@ -37,14 +36,14 @@ class AddAddressWidget extends StatelessWidget {
               children: [
                 Row(children: [
                   Container(
-                    child: Icon(Icons.add,color: Theme.of(context).primaryColor,),
                     height: 33,
                     width: 32,
                     decoration: BoxDecoration(
-                        borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
                         color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
+                    child: Icon(Icons.add,color: Theme.of(context).primaryColor,),
                   ),
-                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                  const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -62,7 +61,7 @@ class AddAddressWidget extends StatelessWidget {
             ),
           ),
         ),
-        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
       ],
     );
   }

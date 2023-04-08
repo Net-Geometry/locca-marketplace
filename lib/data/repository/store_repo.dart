@@ -1,11 +1,10 @@
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:flutter/material.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 
 class StoreRepo {
   final ApiClient apiClient;
-  StoreRepo({@required this.apiClient});
+  StoreRepo({required this.apiClient});
 
   Future<Response> getStoreList(int offset, String filterBy) async {
     return await apiClient.getData('${AppConstants.STORE_URI}/$filterBy?offset=$offset&limit=10');
@@ -27,23 +26,23 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.STORE_DETAILS_URI}$storeID');
   }
 
-  Future<Response> getStoreItemList(int storeID, int offset, int categoryID, String type) async {
+  Future<Response> getStoreItemList(int? storeID, int offset, int? categoryID, String type) async {
     return await apiClient.getData(
       '${AppConstants.STORE_ITEM_URI}?store_id=$storeID&category_id=$categoryID&offset=$offset&limit=10&type=$type',
     );
   }
 
-  Future<Response> getStoreSearchItemList(String searchText, String storeID, int offset, String type) async {
+  Future<Response> getStoreSearchItemList(String searchText, String? storeID, int offset, String type) async {
     return await apiClient.getData(
       '${AppConstants.SEARCH_URI}items/search?store_id=$storeID&name=$searchText&offset=$offset&limit=10&type=$type',
     );
   }
 
-  Future<Response> getStoreReviewList(String storeID) async {
+  Future<Response> getStoreReviewList(String? storeID) async {
     return await apiClient.getData('${AppConstants.STORE_REVIEW_URI}?store_id=$storeID');
   }
   
-  Future<Response> getStoreRecommendedItemList(int storeId) async {
+  Future<Response> getStoreRecommendedItemList(int? storeId) async {
     return await apiClient.getData('${AppConstants.STORE_RECOMMENDER_ITEM_URI}?store_id=$storeId&offset=1&limit=50');
   }
 

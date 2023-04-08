@@ -7,8 +7,8 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 class NoDataScreen extends StatelessWidget {
   final bool isCart;
   final bool showFooter;
-  final String text;
-  NoDataScreen({@required this.text, this.isCart = false, this.showFooter = false});
+  final String? text;
+  const NoDataScreen({Key? key, required this.text, this.isCart = false, this.showFooter = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +24,7 @@ class NoDataScreen extends StatelessWidget {
           SizedBox(height: MediaQuery.of(context).size.height*0.03),
 
           Text(
-            isCart ? 'cart_is_empty'.tr : text,
+            isCart ? 'cart_is_empty'.tr : text!,
             style: robotoMedium.copyWith(fontSize: MediaQuery.of(context).size.height*0.0175, color: Theme.of(context).disabledColor),
             textAlign: TextAlign.center,
           ),

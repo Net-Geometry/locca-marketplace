@@ -13,7 +13,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 class SeeDetailsWidget extends StatefulWidget {
-  const SeeDetailsWidget({Key key}) : super(key: key);
+  const SeeDetailsWidget({Key? key}) : super(key: key);
 
   @override
   State<SeeDetailsWidget> createState() => _SeeDetailsWidgetState();
@@ -24,8 +24,8 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
   void initState() {
     super.initState();
     Get.find<RiderController>().setFromToMarker(
-      from: LatLng(double.parse(Get.find<RiderController>().fromAddress.latitude), double.parse(Get.find<RiderController>().fromAddress.longitude)),
-      to: LatLng(double.parse(Get.find<RiderController>().toAddress.latitude), double.parse(Get.find<RiderController>().toAddress.longitude)),
+      from: LatLng(double.parse(Get.find<RiderController>().fromAddress!.latitude!), double.parse(Get.find<RiderController>().fromAddress!.longitude!)),
+      to: LatLng(double.parse(Get.find<RiderController>().toAddress!.latitude!), double.parse(Get.find<RiderController>().toAddress!.longitude!)),
     );
   }
   @override
@@ -33,21 +33,21 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
     return Container(
       width: 550,
       margin: EdgeInsets.only(top: GetPlatform.isWeb ? 0 : 30),
-      padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: ResponsiveHelper.isMobile(context) ? BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
-            : BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
+            : const BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
       ),
       child: GetBuilder<RiderController>(
         builder: (riderController) {
-          Completer<GoogleMapController> _mapCompleter = Completer<GoogleMapController>();
+          Completer<GoogleMapController> mapCompleter = Completer<GoogleMapController>();
           if(riderController.mapController != null){
-            _mapCompleter.complete(riderController.mapController);
+            mapCompleter.complete(riderController.mapController);
           }
           return Column(mainAxisSize: MainAxisSize.min, children: [
 
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
             Center(
               child: Container(
                 height: 5, width: 50,
@@ -57,7 +57,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 ),
               ),
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Container(
               height: 200,
@@ -67,8 +67,8 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 curve: Curves.easeIn,
                 rippleRadius: 0.2,
                 useRotation: true,
-                duration: Duration(milliseconds: 2300),
-                mapId: _mapCompleter.future.then<int>((value) => value.mapId),
+                duration: const Duration(milliseconds: 2300),
+                mapId: mapCompleter.future.then<int>((value) => value.mapId),
                 markers: riderController.markers.values.toSet(),
                 child: GoogleMap(
                   mapType: MapType.normal,
@@ -81,19 +81,19 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 ),
               ),
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),),
                 // Image.asset(Images.edit, width: 16.0, height: 16.0),
-                SizedBox()
+                const SizedBox()
               ],
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
             ///pick up and destination address
-            Container(
+            SizedBox(
               height: 90,
               child: Row(
                 children: [
@@ -110,7 +110,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                               height: 18, width: 18,
                               decoration: BoxDecoration(
                                 color: Theme.of(context).primaryColor,
-                                borderRadius: BorderRadius.all(Radius.circular(2)),
+                                borderRadius: const BorderRadius.all(Radius.circular(2)),
                               ),
                             ),
                             Container(
@@ -118,7 +118,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                               width: 4,
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
-                                borderRadius: BorderRadius.all(Radius.circular(20)),
+                                borderRadius: const BorderRadius.all(Radius.circular(20)),
                               ),
                             ),
                           ],
@@ -139,7 +139,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                       ),
                     ],
                   ),
-                  SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                  const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -148,18 +148,18 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                         Padding(
                           padding: const EdgeInsets.only(top: 5),
                           child: RideAddressInfo(
-                            title: riderController.fromAddress.address,
-                            subTitle: '${riderController.fromAddress.streetNumber != null ? riderController.fromAddress.streetNumber + ', ' : '' }'
-                                '${riderController.fromAddress.house != null ? riderController.fromAddress.house : ''}',
+                            title: riderController.fromAddress!.address,
+                            subTitle: '${riderController.fromAddress!.streetNumber != null ? '${riderController.fromAddress!.streetNumber!}, ' : '' }'
+                                '${riderController.fromAddress!.house ?? ''}',
                             isInsideCity:true,
                           ),
                         ),
                         Padding(
                           padding: const EdgeInsets.only(bottom: 5),
                           child: RideAddressInfo(
-                            title: riderController.toAddress.address,
-                            subTitle: '${riderController.toAddress.streetNumber != null ? riderController.toAddress.streetNumber + ', ' : '' }'
-                                '${riderController.toAddress.house != null ? riderController.toAddress.house : ''}',
+                            title: riderController.toAddress!.address,
+                            subTitle: '${riderController.toAddress!.streetNumber != null ? '${riderController.toAddress!.streetNumber!}, ' : '' }'
+                                '${riderController.toAddress!.house ?? ''}',
                             isInsideCity:true,
                           ),
                         ),
@@ -169,7 +169,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 ],
               ),
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
             Row(
               children: [
@@ -178,7 +178,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.calendar_month, color: Theme.of(context).primaryColor),
                 ),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                 Expanded(
                   child: Row(
@@ -191,7 +191,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                           Text(
                             riderController.tripDate ?? 'not set yet',
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
-                                color: riderController.tripDate != null ? Theme.of(context).textTheme.bodyMedium.color : Colors.red),
+                                color: riderController.tripDate != null ? Theme.of(context).textTheme.bodyMedium!.color : Colors.red),
                           ),
                         ],
                       ),
@@ -205,7 +205,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
               ],
             ),
 
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Row(
               children: [
@@ -214,7 +214,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.access_time, color: Theme.of(context).primaryColor),
                 ),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                 Expanded(
                   child: Row(
@@ -225,9 +225,9 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                         children: [
                           Text('time'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           Text(
-                            riderController.tripTime != null ? DateConverter.convertTimeToTime(riderController.tripTime) : 'not set yet',
+                            riderController.tripTime != null ? DateConverter.convertTimeToTime(riderController.tripTime!) : 'not set yet',
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
-                                color: riderController.tripTime != null ? Theme.of(context).textTheme.bodyMedium.color : Colors.red),
+                                color: riderController.tripTime != null ? Theme.of(context).textTheme.bodyMedium!.color : Colors.red),
                           ),
                         ],
                       ),
@@ -240,7 +240,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Row(
               children: [
@@ -249,7 +249,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.timer, color: Theme.of(context).primaryColor),
                 ),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                 Expanded(
                   child: Row(
@@ -262,7 +262,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                           Text(
                               riderController.carType == 0 ? 'hourly'.tr : 'distance_wise'.tr,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
-                                color: riderController.tripTime != null ? Theme.of(context).textTheme.bodyMedium.color : Colors.red),
+                                color: riderController.tripTime != null ? Theme.of(context).textTheme.bodyMedium!.color : Colors.red),
                           ),
                         ],
                       ),
@@ -271,7 +271,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
             Row(
               children: [
@@ -280,7 +280,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.keyboard_return_rounded, color: Theme.of(context).primaryColor),
                 ),
-                SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
 
                 Expanded(
                   child: Row(
@@ -292,7 +292,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                           Text('return'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                           Text(
                               'N/A',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).textTheme.bodyMedium.color),
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
                           ),
                         ],
                       ),
@@ -301,7 +301,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
           ]);
         }
       ),

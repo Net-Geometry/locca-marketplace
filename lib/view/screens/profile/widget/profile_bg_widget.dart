@@ -8,7 +8,7 @@ class ProfileBgWidget extends StatelessWidget {
   final Widget circularImage;
   final Widget mainWidget;
   final bool backButton;
-  ProfileBgWidget({@required this.mainWidget, @required this.circularImage, @required this.backButton});
+  const ProfileBgWidget({Key? key, required this.mainWidget, required this.circularImage, required this.backButton}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class ProfileBgWidget extends StatelessWidget {
             child: Container(
               width: Dimensions.WEB_MAX_WIDTH,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
                 color: Theme.of(context).cardColor,
               ),
             ),
@@ -55,7 +55,7 @@ class ProfileBgWidget extends StatelessWidget {
             icon: Icon(Icons.arrow_back_ios, color: Theme.of(context).cardColor, size: 20),
             onPressed: () => Get.back(),
           ),
-        ) : SizedBox(),
+        ) : const SizedBox(),
 
         Positioned(
           top: 150, left: 0, right: 0,

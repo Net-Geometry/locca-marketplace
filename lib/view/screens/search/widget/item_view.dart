@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class ItemView extends StatelessWidget {
   final bool isItem;
-  ItemView({@required this.isItem});
+  const ItemView({Key? key, required this.isItem}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

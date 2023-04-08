@@ -17,19 +17,19 @@ import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.da
 class PaymentScreen extends StatefulWidget {
   final OrderModel orderModel;
   final bool isCashOnDelivery;
-  PaymentScreen({@required this.orderModel, @required this.isCashOnDelivery});
+  const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery}) : super(key: key);
 
   @override
   _PaymentScreenState createState() => _PaymentScreenState();
 }
 
 class _PaymentScreenState extends State<PaymentScreen> {
-  String selectedUrl;
+  late String selectedUrl;
   double value = 0.0;
-  bool _isLoading = true;
-  PullToRefreshController pullToRefreshController;
-  MyInAppBrowser browser;
-  double _maximumCodOrderAmount;
+  final bool _isLoading = true;
+  PullToRefreshController? pullToRefreshController;
+  late MyInAppBrowser browser;
+  double? _maximumCodOrderAmount;
 
   @override
   void initState() {
@@ -40,10 +40,10 @@ class _PaymentScreenState extends State<PaymentScreen> {
   }
 
   void _initData() async {
-    for(ZoneData zData in Get.find<LocationController>().getUserAddress().zoneData) {
-      for(Modules m in zData.modules) {
-        if(m.id == Get.find<SplashController>().module.id) {
-          _maximumCodOrderAmount = m.pivot.maximumCodOrderAmount;
+    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      for(Modules m in zData.modules!) {
+        if(m.id == Get.find<SplashController>().module!.id) {
+          _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
           break;
         }
       }
@@ -95,18 +95,18 @@ class _PaymentScreenState extends State<PaymentScreen> {
   @override
   Widget build(BuildContext context) {
     return WillPopScope(
-      onWillPop: () => _exitApp(),
+      onWillPop: (() => _exitApp().then((value) => value!)),
       child: Scaffold(
         backgroundColor: Theme.of(context).primaryColor,
         appBar: CustomAppBar(title: 'payment'.tr, onBackPressed: () => _exitApp()),
         body: Center(
-          child: Container(
+          child: SizedBox(
             width: Dimensions.WEB_MAX_WIDTH,
             child: Stack(
               children: [
                 _isLoading ? Center(
                   child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor)),
-                ) : SizedBox.shrink(),
+                ) : const SizedBox.shrink(),
               ],
             ),
           ),
@@ -115,7 +115,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
     );
   }
 
-  Future<bool> _exitApp() async {
+  Future<bool?> _exitApp() async {
     return Get.dialog(PaymentFailedDialog(orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType, isCashOnDelivery: widget.isCashOnDelivery));
   }
 
@@ -123,11 +123,11 @@ class _PaymentScreenState extends State<PaymentScreen> {
 
 class MyInAppBrowser extends InAppBrowser {
   final String orderID;
-  final String orderType;
-  final double orderAmount;
-  final double maxCodOrderAmount;
+  final String? orderType;
+  final double? orderAmount;
+  final double? maxCodOrderAmount;
   final bool isCashOnDelivery;
-  MyInAppBrowser({@required this.orderID, @required this.orderType, @required this.orderAmount, @required this.maxCodOrderAmount, @required this.isCashOnDelivery, int windowId, UnmodifiableListView<UserScript> initialUserScripts})
+  MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery, int? windowId, UnmodifiableListView<UserScript>? initialUserScripts})
       : super(windowId: windowId, initialUserScripts: initialUserScripts);
 
   bool _canRedirect = true;
@@ -180,7 +180,7 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onLoadResource(response) {
-    print("Started at: " + response.startTime.toString() + "ms ---> duration: " + response.duration.toString() + "ms " + (response.url ?? '').toString());
+    print("Started at: ${response.startTime}ms ---> duration: ${response.duration}ms ${response.url ?? ''}");
   }
 
   @override
@@ -194,16 +194,16 @@ class MyInAppBrowser extends InAppBrowser {
 
   void _redirect(String url) {
     if(_canRedirect) {
-      bool _isSuccess = url.contains('success') && url.contains(AppConstants.BASE_URL);
-      bool _isFailed = url.contains('fail') && url.contains(AppConstants.BASE_URL);
-      bool _isCancel = url.contains('cancel') && url.contains(AppConstants.BASE_URL);
-      if (_isSuccess || _isFailed || _isCancel) {
+      bool isSuccess = url.contains('success') && url.contains(AppConstants.BASE_URL);
+      bool isFailed = url.contains('fail') && url.contains(AppConstants.BASE_URL);
+      bool isCancel = url.contains('cancel') && url.contains(AppConstants.BASE_URL);
+      if (isSuccess || isFailed || isCancel) {
         _canRedirect = false;
         close();
       }
-      if (_isSuccess) {
+      if (isSuccess) {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-      } else if (_isFailed || _isCancel) {
+      } else if (isFailed || isCancel) {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
     }

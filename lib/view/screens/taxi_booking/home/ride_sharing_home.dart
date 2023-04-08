@@ -21,13 +21,15 @@ import 'widgets/top_rated_cars_widget.dart';
 import 'widgets/use_coupon_section.dart';
 
 class RiderHomeScreen extends StatefulWidget {
+  const RiderHomeScreen({Key? key}) : super(key: key);
+
   @override
   State<RiderHomeScreen> createState() => _RiderHomeScreenState();
 }
 
 class _RiderHomeScreenState extends State<RiderHomeScreen> {
 
-  bool _isLoggedIn;
+  late bool _isLoggedIn;
 
   @override
   void initState() {
@@ -46,7 +48,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: RiderAppBar(),
+      appBar: const RiderAppBar(),
       body: GetBuilder<LocationController>(builder: (locationController) {
         return Stack(clipBehavior: Clip.none, children: [
 
@@ -56,11 +58,11 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
               await Get.find<RiderController>().getTopRatedVehiclesList(1, isUpdate: true);
             },
             child: SingleChildScrollView(
-              padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
               child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                TaxiBannerView(),
-                SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const TaxiBannerView(),
+                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                 Container(
                   height: 50, width: Dimensions.WEB_MAX_WIDTH,
@@ -68,7 +70,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                   child: InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", null, null)),
                     child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         border: Border.all(color: Theme.of(context).primaryColor.withOpacity(.5)),
@@ -76,7 +78,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                       ),
                       child: Row(children: [
                         Image.asset(Images.rider_search,scale: 3,),
-                        SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                         Expanded(child: Text(
                           'where_to_go'.tr,
                           style: robotoRegular.copyWith(
@@ -87,31 +89,31 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                     ),
                   ),
                 ),
-                SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                _isLoggedIn && locationController.addressList.isEmpty ? AddAddressWidget() : SizedBox(),
+                _isLoggedIn && locationController.addressList!.isEmpty ? const AddAddressWidget() : const SizedBox(),
 
                 _isLoggedIn ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('saved_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                  locationController.addressList != null && locationController.addressList.length > 0 ? GridView.builder(
+                  locationController.addressList != null && locationController.addressList!.isNotEmpty ? GridView.builder(
                     controller: ScrollController(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
                       childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
                       crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                     ),
-                    itemCount: locationController.addressList.length > 3 ? 3 : locationController.addressList.length,
+                    itemCount: locationController.addressList!.length > 3 ? 3 : locationController.addressList!.length,
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: (){
-                          Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", locationController.addressList[index], null));
+                          Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", locationController.addressList![index], null));
                         },
                         child: Container(
-                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -121,28 +123,28 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                             Container(
                               height: 33, width: 32, alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
                                   color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
                               child: Image.asset(
-                                locationController.addressList[index].addressType == 'others' ? Images.address_journey :
-                                locationController.addressList[index].addressType == 'home' ? Images.address_home:
+                                locationController.addressList![index].addressType == 'others' ? Images.address_journey :
+                                locationController.addressList![index].addressType == 'home' ? Images.address_home:
                                 Images.address_office,
                                 height: 13,
                               ),
                             ),
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Text(locationController.addressList[index].addressType, style: robotoMedium),
-                              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              Text(locationController.addressList![index].addressType!, style: robotoMedium),
+                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                               Text(
-                                locationController.addressList[index].address, maxLines: 2, overflow: TextOverflow.ellipsis,
+                                locationController.addressList![index].address!, maxLines: 2, overflow: TextOverflow.ellipsis,
                                 style: robotoRegular.copyWith(
-                                    color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
+                                    color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5),
                                     fontSize: Dimensions.fontSizeSmall),
                               ),
                             ])),
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                             Icon(
                               Icons.arrow_forward,
@@ -154,8 +156,8 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                         ),
                       );
                     },
-                  ) : SizedBox(),
-                  SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  ) : const SizedBox(),
+                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -170,7 +172,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                       ),
                     ],
                   ),
-                  SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
                   ///Trip history..
                   GridView.builder(
@@ -182,12 +184,12 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                     ),
                     itemCount: 3,
                     shrinkWrap: true,
-                    physics: NeverScrollableScrollPhysics(),
+                    physics: const NeverScrollableScrollPhysics(),
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: (){},
                         child: Container(
-                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -197,26 +199,26 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                             Container(
                               height: 55, width: 55, alignment: Alignment.center,
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
                                   color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
-                              child: CustomImage(
+                              child: const CustomImage(
                                 image:  '',
                                 height: 30, width: 30,
                               ),
                             ),
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text('Dhanmondi to Mirpur DOHS ', style: robotoMedium),
-                              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                               Text(
                                 '\$144', maxLines: 2, overflow: TextOverflow.ellipsis,
                                 style: robotoRegular.copyWith(
-                                    color: Theme.of(context).textTheme.bodyLarge.color.withOpacity(.5),
+                                    color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5),
                                     fontSize: Dimensions.fontSizeSmall),
                               ),
                             ])),
-                            SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                             Text('16th \n August',style: robotoRegular,),
 
@@ -226,20 +228,20 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
                     },
                   ),
 
-                ]) : SizedBox(),
+                ]) : const SizedBox(),
 
 
-                TopRatedCars(),
-                SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                const TopRatedCars(),
+                const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
 
-                UseCouponSection(),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                const UseCouponSection(),
+                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
 
               ]))),
             ),
           ),
 
-          ResponsiveHelper.isDesktop(context) ? Positioned(top: 150, right: 0, child: ModuleWidget()) : SizedBox(),
+          ResponsiveHelper.isDesktop(context) ? const Positioned(top: 150, right: 0, child: ModuleWidget()) : const SizedBox(),
 
         ]);
       }),
@@ -249,7 +251,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
 
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
-  ParcelShimmer({@required this.isEnabled});
+  const ParcelShimmer({Key? key, required this.isEnabled}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -261,34 +263,34 @@ class ParcelShimmer extends StatelessWidget {
       ),
       itemCount: 10,
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
         return Container(
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           ),
           child: Shimmer(
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
             enabled: isEnabled,
             child: Row(children: [
 
               Container(
                 height: 50, width: 50, alignment: Alignment.center,
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 decoration: BoxDecoration(color: Colors.grey[300], shape: BoxShape.circle),
               ),
-              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(height: 15, width: 200, color: Colors.grey[300]),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                 Container(height: 15, width: 100, color: Colors.grey[300]),
               ])),
-              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-              Icon(Icons.keyboard_arrow_right),
+              const Icon(Icons.keyboard_arrow_right),
 
             ]),
           ),

@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class NotAvailableWidget extends StatelessWidget {
   final double fontSize;
   final bool isStore;
-  NotAvailableWidget({this.fontSize = 8, this.isStore = false});
+  const NotAvailableWidget({Key? key, this.fontSize = 8, this.isStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

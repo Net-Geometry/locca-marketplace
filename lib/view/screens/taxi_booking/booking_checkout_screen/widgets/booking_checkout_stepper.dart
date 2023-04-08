@@ -10,11 +10,11 @@ import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/wid
 
 class BookingCheckoutStepper extends StatelessWidget {
   final String pageState;
-  const BookingCheckoutStepper({Key key,@required this.pageState}) : super(key: key);
+  const BookingCheckoutStepper({Key? key,required this.pageState}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: 426,
       child: GetBuilder<BookingCheckoutController>(
         builder: (controller){
@@ -22,10 +22,10 @@ class BookingCheckoutStepper extends StatelessWidget {
           return Column(
             children: [
               Padding(
-                padding:  EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
+                padding:  const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
                 child:  Stack(
                   children: [
-                    Container(
+                    SizedBox(
                       height: 55,
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -34,7 +34,7 @@ class BookingCheckoutStepper extends StatelessWidget {
                             onTap: (){
                               controller.updateState(PageState.payment,shouldUpdate: true);
                             },
-                            child: CustomHeaderIcon(
+                            child: const CustomHeaderIcon(
                               assetIconUnSelected: Images.booking_details_unselected,
                             ),
                           ),
@@ -67,7 +67,7 @@ class BookingCheckoutStepper extends StatelessWidget {
                               onTap: (){
                                 controller.updateState(PageState.complete,shouldUpdate: true);
                               },
-                              child: CustomHeaderIcon(assetIconUnSelected: Images.complete_unselected,)),
+                              child: const CustomHeaderIcon(assetIconUnSelected: Images.complete_unselected,)),
                         ],),),
 
                     if(controller.currentPage == PageState.orderDetails  && PageState.orderDetails.name == pageState)
@@ -86,7 +86,7 @@ class BookingCheckoutStepper extends StatelessWidget {
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                                   borderRadius: BorderRadius.circular(50),
-                                  image: DecorationImage(
+                                  image: const DecorationImage(
                                       fit: BoxFit.fill,
                                       image: AssetImage( Images.booking_details_selected,))),
                             )),),
@@ -102,7 +102,7 @@ class BookingCheckoutStepper extends StatelessWidget {
                                 height: 55,
                                 width: 55,
                                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(50),
-                                    image: DecorationImage(
+                                    image: const DecorationImage(
                                         fit: BoxFit.fill,
                                         image: AssetImage( Images.payment_selected,))),
                               )),
@@ -123,13 +123,13 @@ class BookingCheckoutStepper extends StatelessWidget {
                               decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
                                   borderRadius: BorderRadius.circular(50),
-                                  image: DecorationImage(
+                                  image: const DecorationImage(
                                       fit: BoxFit.fill,
                                       image: AssetImage( Images.complete_selected,))),)),),],
                 ),),
               Container(
                 child: Padding(
-                  padding: EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_DEFAULT,left: 20.0,right: 20.0),
+                  padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_DEFAULT,left: 20.0,right: 20.0),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     crossAxisAlignment: CrossAxisAlignment.center,

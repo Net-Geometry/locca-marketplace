@@ -9,7 +9,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class RegistrationCard extends StatelessWidget {
   final bool isStore;
-  const RegistrationCard({@required this.isStore});
+  const RegistrationCard({Key? key, required this.isStore}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -34,20 +34,20 @@ class RegistrationCard extends StatelessWidget {
                 isStore ? 'become_a_seller'.tr : 'join_as_a_delivery_man'.tr,
                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textAlign: TextAlign.center,
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
               Text(
                 isStore ? 'register_as_seller_and_open_shop_in'.tr + AppConstants.APP_NAME + 'to_start_your_business'.tr
                     : 'register_as_delivery_man_and_earn_money'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall), textAlign: TextAlign.center,
               ),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
               CustomButton(
                 buttonText: 'register'.tr, fontSize: Dimensions.fontSizeSmall,
                 width: 100, height: 40,
                 onPressed: () async {
-                  String _url = isStore ? '${AppConstants.BASE_URL}/store/apply' : '${AppConstants.BASE_URL}/deliveryman/apply';
-                  if(await canLaunchUrlString(_url)) {
-                    launchUrlString(_url);
+                  String url = isStore ? '${AppConstants.BASE_URL}/store/apply' : '${AppConstants.BASE_URL}/deliveryman/apply';
+                  if(await canLaunchUrlString(url)) {
+                    launchUrlString(url);
                   }
                 },
               ),

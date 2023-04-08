@@ -16,6 +16,8 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
+  const ParcelCategoryScreen({Key? key}) : super(key: key);
+
   @override
   State<ParcelCategoryScreen> createState() => _ParcelCategoryScreenState();
 }
@@ -41,37 +43,37 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
         return Stack(clipBehavior: Clip.none, children: [
 
           SingleChildScrollView(
-            padding: ResponsiveHelper.isDesktop(context) ? null : EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
             child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Center(child: Image.asset(Images.parcel, height: 200)),
-              SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
               Center(child: Text('instant_same_day_delivery'.tr, style: robotoMedium)),
               Center(child: Text(
                 'send_things_to_your_destination_instantly_and_safely'.tr,
                 style: robotoRegular, textAlign: TextAlign.center,
               )),
-              SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
 
               Text('what_are_you_sending'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
 
-              parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList.length > 0 ? GridView.builder(
+              parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
                 controller: ScrollController(),
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
                   childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
                   crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
                 ),
-                itemCount: parcelController.parcelCategoryList.length,
+                itemCount: parcelController.parcelCategoryList!.length,
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return InkWell(
-                    onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList[index])),
+                    onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
                     child: Container(
-                      padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
@@ -84,25 +86,25 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
                             child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel.baseUrls.parcelCategoryImageUrl}'
-                                  '/${parcelController.parcelCategoryList[index].image}',
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
+                                  '/${parcelController.parcelCategoryList![index].image}',
                               height: 30, width: 30,
                             ),
                           ),
                         ),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(parcelController.parcelCategoryList[index].name, style: robotoMedium),
-                          SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          Text(parcelController.parcelCategoryList![index].name!, style: robotoMedium),
+                          const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                           Text(
-                            parcelController.parcelCategoryList[index].description, maxLines: 2, overflow: TextOverflow.ellipsis,
+                            parcelController.parcelCategoryList![index].description!, maxLines: 2, overflow: TextOverflow.ellipsis,
                             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                           ),
                         ])),
-                        SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-                        Icon(Icons.keyboard_arrow_right),
+                        const Icon(Icons.keyboard_arrow_right),
 
                       ]),
                     ),
@@ -113,7 +115,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
             ]))),
           ),
 
-          ResponsiveHelper.isDesktop(context) ? Positioned(top: 150, right: 0, child: ModuleWidget()) : SizedBox(),
+          ResponsiveHelper.isDesktop(context) ? const Positioned(top: 150, right: 0, child: ModuleWidget()) : const SizedBox(),
 
         ]);
       }),
@@ -123,7 +125,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
-  ParcelShimmer({@required this.isEnabled});
+  const ParcelShimmer({Key? key, required this.isEnabled}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -135,34 +137,34 @@ class ParcelShimmer extends StatelessWidget {
       ),
       itemCount: 10,
       shrinkWrap: true,
-      physics: NeverScrollableScrollPhysics(),
+      physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
         return Container(
-          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
           ),
           child: Shimmer(
-            duration: Duration(seconds: 2),
+            duration: const Duration(seconds: 2),
             enabled: isEnabled,
             child: Row(children: [
 
               Container(
                 height: 50, width: 50, alignment: Alignment.center,
-                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                 decoration: BoxDecoration(color: Colors.grey[300], shape: BoxShape.circle),
               ),
-              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                 Container(height: 15, width: 200, color: Colors.grey[300]),
-                SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
                 Container(height: 15, width: 100, color: Colors.grey[300]),
               ])),
-              SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
-              Icon(Icons.keyboard_arrow_right),
+              const Icon(Icons.keyboard_arrow_right),
 
             ]),
           ),

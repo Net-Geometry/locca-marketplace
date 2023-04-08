@@ -17,10 +17,10 @@ import 'widgets/available_service_info.dart';
 import 'widgets/car_will_arrived_info.dart';
 
 class SelectMapLocation extends StatefulWidget {
-  final String riderType;
-  final AddressModel address;
-  final Vehicles vehicle;
-  const SelectMapLocation({Key key,@required this.riderType, @required this.address, this.vehicle}) : super(key: key);
+  final String? riderType;
+  final AddressModel? address;
+  final Vehicles? vehicle;
+  const SelectMapLocation({Key? key,required this.riderType, required this.address, this.vehicle}) : super(key: key);
 
   @override
   State<SelectMapLocation> createState() => _SelectMapLocationState();
@@ -43,9 +43,9 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
       appBar:ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(title: 'location'.tr),
       body: GetBuilder<RiderController>(
         builder: (riderController){
-          Completer<GoogleMapController> _mapCompleter = Completer<GoogleMapController>();
+          Completer<GoogleMapController> mapCompleter = Completer<GoogleMapController>();
           if(riderController.mapController != null){
-            _mapCompleter.complete(riderController.mapController);
+            mapCompleter.complete(riderController.mapController);
           }
           return ExpandableBottomSheet(
               background: Stack(
@@ -54,8 +54,8 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                     curve: Curves.easeIn,
                     rippleRadius: 0.2,
                     useRotation: true,
-                    duration: Duration(milliseconds: 2300),
-                    mapId: _mapCompleter.future.then<int>((value) => value.mapId),
+                    duration: const Duration(milliseconds: 2300),
+                    mapId: mapCompleter.future.then<int>((value) => value.mapId),
                     markers: riderController.markers.values.toSet(),
                     child: GoogleMap(
                       mapType: MapType.normal,
@@ -64,7 +64,7 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                         riderController.setMapController(controller);
                         riderController.getInitialLocation(widget.address);
                       },
-                      polylines: Set<Polyline>.of(riderController.polyLines.values ?? []),
+                      polylines: Set<Polyline>.of(riderController.polyLines.values),
                     ),
                   ),
 
@@ -81,11 +81,11 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                             color: Theme.of(context).cardColor,
                           ),
                           child: InkWell(
-                            onTap: () => riderController.mapController.animateCamera(CameraUpdate.zoomIn()),
+                            onTap: () => riderController.mapController!.animateCamera(CameraUpdate.zoomIn()),
                             child: Icon(Icons.add, size: 20,color: Theme.of(context).primaryColor,),
                           ),
                         ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
                         Container(
                           height: 30, width: 30,
                           decoration: BoxDecoration(
@@ -93,18 +93,18 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                             color: Theme.of(context).cardColor,
                           ),
                           child: InkWell(
-                            onTap: () => riderController.mapController.animateCamera(CameraUpdate.zoomOut()),
+                            onTap: () => riderController.mapController!.animateCamera(CameraUpdate.zoomOut()),
                             child: Icon(Icons.remove, size: 20,color:Theme.of(context).primaryColor),
                           ),
                         ),
-                        SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
                         InkWell(
                           onTap: () => riderController.getInitialLocation(null),
                           child: Container(
-                            padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
                             decoration: BoxDecoration(
                               shape: BoxShape.circle, color: Theme.of(context).cardColor,
-                              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10, offset: Offset(0, 5))],
+                              boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.5), blurRadius: 10, offset: const Offset(0, 5))],
                             ),
                             child: Icon(Icons.my_location, size: 28, color: Theme.of(context).primaryColor),
                           ),
@@ -112,17 +112,17 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                       ],
                     ),
                   ) :
-                  SizedBox(),
+                  const SizedBox(),
 
                   Positioned(
                     top: Dimensions.PADDING_SIZE_SMALL,
                     left: Dimensions.PADDING_SIZE_LARGE,
                     right: Dimensions.PADDING_SIZE_LARGE,
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
 
                       riderController.rideStatus == RiderType.initial ?
-                      Column(mainAxisSize: MainAxisSize.min, children: [
+                      Column(mainAxisSize: MainAxisSize.min, children: const [
 
                         RiderAddressInputField(isFormAddress: true),
                         SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -130,14 +130,14 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
                         RiderAddressInputField(isFormAddress: false),
 
                       ]) :
-                      SizedBox(),
+                      const SizedBox(),
 
                     ]),
                   ),
                 ],
               ),
             persistentContentHeight: 310,
-            expandableContent: riderController.rideStatus.isBlank ? null : expandableContent(riderController.rideStatus, riderController, widget.vehicle),
+            expandableContent: riderController.rideStatus.isBlank! ? const SizedBox() : expandableContent(riderController.rideStatus!, riderController, widget.vehicle),
           );
         },
       ),
@@ -145,15 +145,13 @@ class _SelectMapLocationState extends State<SelectMapLocation> {
   }
 
 
-  Widget expandableContent(RiderType riderType, RiderController riderController, Vehicles vehicle){
+  Widget expandableContent(RiderType riderType, RiderController riderController, Vehicles? vehicle){
     print("===----- rider type name : ${riderType.name}");
     switch (riderType) {
       case RiderType.availableCar:
         return AvailableServiceInfo(vehicle: vehicle);
-        break;
       case RiderType.willArrived:
-        return CarWillArrivedInfo();
-        break;
+        return const CarWillArrivedInfo();
 
       default:
         return GetBuilder<RiderController>(
