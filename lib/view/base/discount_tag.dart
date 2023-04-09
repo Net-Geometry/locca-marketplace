@@ -26,8 +26,8 @@ class DiscountTag extends StatelessWidget {
         decoration: BoxDecoration(
           color: Colors.green,
           borderRadius: BorderRadius.horizontal(
-            right: Radius.circular(inLeft ? Dimensions.RADIUS_SMALL : 0),
-            left: Radius.circular(inLeft ? 0 : Dimensions.RADIUS_SMALL),
+            right: Radius.circular(inLeft ? Dimensions.radiusSmall : 0),
+            left: Radius.circular(inLeft ? 0 : Dimensions.radiusSmall),
           ),
         ),
         child: Text(

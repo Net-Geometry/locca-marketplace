@@ -28,17 +28,17 @@ class ItemCampaignView1 extends StatelessWidget {
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
               itemCount: campaignController.itemCampaignList!.length > 10 ? 10 : campaignController.itemCampaignList!.length,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
                   child: InkWell(
                     onTap: () {
                       Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
                     },
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
                             '/${campaignController.itemCampaignList![index].image}',
@@ -66,18 +66,18 @@ class ItemCampaignShimmer extends StatelessWidget {
       shrinkWrap: true,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Padding(
-          padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: campaignController.itemCampaignList == null,
             child: Container(
               height: 150, width: 150,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Colors.grey[300],
               ),
             ),

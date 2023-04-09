@@ -20,10 +20,10 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key, required this.body}) : super(key: key);
 
   @override
-  _SplashScreenState createState() => _SplashScreenState();
+  SplashScreenState createState() => SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class SplashScreenState extends State<SplashScreen> {
   final GlobalKey<ScaffoldState> _globalKey = GlobalKey();
   late StreamSubscription<ConnectivityResult> _onConnectivityChanged;
 
@@ -74,8 +74,8 @@ class _SplashScreenState extends State<SplashScreen> {
           }else if(GetPlatform.isIOS) {
             minimumVersion = Get.find<SplashController>().configModel!.appMinimumVersionIos;
           }
-          if(AppConstants.APP_VERSION < minimumVersion! || Get.find<SplashController>().configModel!.maintenanceMode!) {
-            Get.offNamed(RouteHelper.getUpdateRoute(AppConstants.APP_VERSION < minimumVersion));
+          if(AppConstants.appVersion < minimumVersion! || Get.find<SplashController>().configModel!.maintenanceMode!) {
+            Get.offNamed(RouteHelper.getUpdateRoute(AppConstants.appVersion < minimumVersion));
           }else {
             if(widget.body != null) {
               if (widget.body!.notificationType == NotificationType.order) {
@@ -127,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Image.asset(Images.logo, width: 200),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
               // Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: 25)),
             ],
           ) : NoInternetScreen(child: SplashScreen(body: widget.body)),

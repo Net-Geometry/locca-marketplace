@@ -56,7 +56,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         _senderNameController.text = Get.find<UserController>().userInfoModel != null ? '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' : '';
         _senderPhoneController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '';
       }else{
-        _senderNameController.text = '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' ?? '';
+        _senderNameController.text = '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}';
         _senderPhoneController.text = Get.find<UserController>().userInfoModel!.phone ?? '';
       }
     }
@@ -99,8 +99,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
             Center(
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                width: Dimensions.WEB_MAX_WIDTH,
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                width: Dimensions.webMaxWidth,
                 color: Theme.of(context).cardColor,
                 child: Column(
                   children: [
@@ -108,7 +108,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                       controller: _tabController,
                       indicatorColor: Theme.of(context).primaryColor,
                       indicatorWeight: 0,
-                      indicator: BoxDecoration(borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.RADIUS_SMALL), topRight: Radius.circular(Dimensions.RADIUS_SMALL)), color: Theme.of(context).primaryColor,),
+                      indicator: BoxDecoration(borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)), color: Theme.of(context).primaryColor,),
                       labelColor: Theme.of(context).primaryColor,
                       unselectedLabelColor: Colors.black,
                       onTap: (int index) {
@@ -123,18 +123,18 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                           padding: const EdgeInsets.symmetric(vertical: 5.0),
                           child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                             Image.asset(Images.sender, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                            const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Text('sender'.tr, style: robotoMedium.copyWith(color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
                           ]),
                         ),
                         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                           Image.asset(Images.sender, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                           Text('receiver'.tr, style: robotoMedium.copyWith(color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
                         ]),
                       ],
                     ),
-                    Container(height: 3, width: Dimensions.WEB_MAX_WIDTH, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
+                    Container(height: 3, width: Dimensions.webMaxWidth, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
                   ],
                 ),
               ),
@@ -167,7 +167,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     return GetBuilder<ParcelController>(
       builder: (parcelController) {
         return CustomButton(
-          margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           buttonText: parcelController.isSender ? 'continue'.tr : 'save_and_continue'.tr,
           onPressed: () {
             if( _tabController!.index == 0 ) {

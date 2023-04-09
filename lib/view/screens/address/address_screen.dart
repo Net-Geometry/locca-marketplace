@@ -57,12 +57,12 @@ class _AddressScreenState extends State<AddressScreen> {
             physics: const AlwaysScrollableScrollPhysics(),
             child: Center(child: FooterView(
               child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 child: Column(
                   children: [
 
                     ResponsiveHelper.isDesktop(context) ? Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
                         Text('address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                         TextButton.icon(
@@ -73,7 +73,7 @@ class _AddressScreenState extends State<AddressScreen> {
                     ) : const SizedBox.shrink(),
 
                     locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
-                      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       itemCount: locationController.addressList!.length,
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,

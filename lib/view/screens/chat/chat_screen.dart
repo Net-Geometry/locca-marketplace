@@ -10,7 +10,7 @@ import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/helper/user_type.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -123,7 +123,7 @@ class _ChatScreenState extends State<ChatScreen> {
           body: _isLoggedIn ? SafeArea(
             child: Center(
               child: SizedBox(
-                width: ResponsiveHelper.isDesktop(context) ? Dimensions.WEB_MAX_WIDTH : MediaQuery.of(context).size.width,
+                width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth : MediaQuery.of(context).size.width,
                 child: Column(children: [
 
                   GetBuilder<ChatController>(builder: (chatController) {
@@ -147,8 +147,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             return MessageBubble(
                               message: chatController.messageModel!.messages![index],
                               user: chatController.messageModel!.conversation!.receiver,
-                              userType: widget.notificationBody!.adminId != null ? UserType.admin
-                                  : widget.notificationBody!.deliverymanId != null ? UserType.delivery_man : UserType.vendor,
+                              userType: widget.notificationBody!.adminId != null ? AppConstants.admin
+                                  : widget.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
                             );
                           },
                         ),
@@ -174,7 +174,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                     Container(width: 100, height: 100,
                                       decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
                                       child: ClipRRect(
-                                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.PADDING_SIZE_DEFAULT)),
+                                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
                                         child: Image.memory(
                                           chatController.chatRawImage[index], width: 100, height: 100, fit: BoxFit.cover,
                                         ),
@@ -187,7 +187,7 @@ class _ChatScreenState extends State<ChatScreen> {
                                         child: Container(
                                           decoration: const BoxDecoration(
                                               color: Colors.white,
-                                              borderRadius: BorderRadius.all(Radius.circular(Dimensions.PADDING_SIZE_DEFAULT))
+                                              borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
                                           ),
                                           child: const Padding(
                                             padding: EdgeInsets.all(4.0),
@@ -209,7 +209,7 @@ class _ChatScreenState extends State<ChatScreen> {
                             Get.find<ChatController>().pickImage(false);
                           },
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                             child: Image.asset(Images.image, width: 25, height: 25, color: Theme.of(context).hintColor),
                           ),
                         ),
@@ -218,11 +218,11 @@ class _ChatScreenState extends State<ChatScreen> {
                           height: 25,
                           child: VerticalDivider(width: 0, thickness: 1, color: Theme.of(context).hintColor),
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
                         Expanded(
                           child: TextField(
-                            inputFormatters: [LengthLimitingTextInputFormatter(Dimensions.MESSAGE_INPUT_LENGTH)],
+                            inputFormatters: [LengthLimitingTextInputFormatter(Dimensions.messageInputLength)],
                             controller: _inputMessageController,
                             textCapitalization: TextCapitalization.sentences,
                             style: robotoRegular,
@@ -252,7 +252,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
                         GetBuilder<ChatController>(builder: (chatController) {
                           return chatController.isLoading ? const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                             child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
                           ) : InkWell(
                             onTap: () async {
@@ -267,7 +267,7 @@ class _ChatScreenState extends State<ChatScreen> {
                               }
                             },
                             child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                               child: Image.asset(
                                 Images.send, width: 25, height: 25,
                                 color: chatController.isSendButtonActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,

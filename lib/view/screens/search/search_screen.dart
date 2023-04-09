@@ -24,10 +24,10 @@ class SearchScreen extends StatefulWidget {
   const SearchScreen({Key? key, required this.queryText}) : super(key: key);
 
   @override
-  _SearchScreenState createState() => _SearchScreenState();
+  SearchScreenState createState() => SearchScreenState();
 }
 
-class _SearchScreenState extends State<SearchScreen> {
+class SearchScreenState extends State<SearchScreen> {
   final TextEditingController _searchController = TextEditingController();
   late bool _isLoggedIn;
 
@@ -60,13 +60,13 @@ class _SearchScreenState extends State<SearchScreen> {
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Padding(
-          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: GetBuilder<SearchController>(builder: (searchController) {
             _searchController.text = searchController.searchText!;
             return Column(children: [
 
-              widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(children: [
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Row(children: [
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: SearchField(
                   controller: _searchController,
                   hint: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
@@ -85,16 +85,16 @@ class _SearchScreenState extends State<SearchScreen> {
 
               Expanded(child: searchController.isSearchMode ? SingleChildScrollView(
                 physics: const BouncingScrollPhysics(),
-                padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                 child: FooterView(
-                  child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                     searchController.historyList.isNotEmpty ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                       InkWell(
                         onTap: () => searchController.clearSearchAddress(),
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: 4),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 4),
                           child: Text('clear_all'.tr, style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
                           )),
@@ -113,7 +113,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               child: InkWell(
                                 onTap: () => searchController.searchData(searchController.historyList[index], false),
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                   child: Text(
                                     searchController.historyList[index]!,
                                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
@@ -125,7 +125,7 @@ class _SearchScreenState extends State<SearchScreen> {
                             InkWell(
                               onTap: () => searchController.removeHistory(index),
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                 child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
                               ),
                             )
@@ -134,16 +134,16 @@ class _SearchScreenState extends State<SearchScreen> {
                         ]);
                       },
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     (_isLoggedIn && searchController.suggestedItemList != null) ? Text(
                       'suggestions'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                     ) : const SizedBox(),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
                     (_isLoggedIn && searchController.suggestedItemList != null) ? searchController.suggestedItemList!.isNotEmpty ?  GridView.builder(
                       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 4, childAspectRatio: (1/ 0.4),
-                        mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL, crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                        mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
                       ),
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
@@ -156,19 +156,19 @@ class _SearchScreenState extends State<SearchScreen> {
                           child: Container(
                             decoration: BoxDecoration(
                               color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             ),
                             child: Row(children: [
-                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 child: CustomImage(
                                   image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
                                       '/${searchController.suggestedItemList![index].image}',
                                   width: 45, height: 45, fit: BoxFit.cover,
                                 ),
                               ),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
                               Expanded(child: Text(
                                 searchController.suggestedItemList![index].name!,
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),

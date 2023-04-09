@@ -7,18 +7,18 @@ class CouponRepo {
   CouponRepo({required this.apiClient});
 
   Future<Response> getCouponList() async {
-    return await apiClient.getData(AppConstants.COUPON_URI);
+    return await apiClient.getData(AppConstants.couponUri);
   }
 
   Future<Response> getTaxiCouponList() async {
-    return await apiClient.getData(AppConstants.TAXI_COUPON_URI);
+    return await apiClient.getData(AppConstants.taxiCouponUri);
   }
 
   Future<Response> applyCoupon(String couponCode, int? storeID) async {
-    return await apiClient.getData('${AppConstants.COUPON_APPLY_URI}$couponCode&store_id=$storeID');
+    return await apiClient.getData('${AppConstants.couponApplyUri}$couponCode&store_id=$storeID');
   }
 
   Future<Response> applyTaxiCoupon(String couponCode, int? providerId) async {
-    return await apiClient.getData('${AppConstants.TAXI_COUPON_APPLY_URI}$couponCode&provider_id=$providerId');
+    return await apiClient.getData('${AppConstants.taxiCouponApplyUri}$couponCode&provider_id=$providerId');
   }
 }

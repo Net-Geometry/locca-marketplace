@@ -42,9 +42,7 @@ Future<void> main() async {
     ));
   }
   await Firebase.initializeApp();
-  print('================111');
   Map<String, Map<String, String>> languages = await di.init();
-  print('================222');
 
   NotificationBody? body;
   try {
@@ -56,7 +54,7 @@ Future<void> main() async {
       await NotificationHelper.initialize(flutterLocalNotificationsPlugin);
       FirebaseMessaging.onBackgroundMessage(myBackgroundMessageHandler);
     }
-  }catch(e) {}
+  }catch(_) {}
 
   if (ResponsiveHelper.isWeb()) {
     await FacebookAuth.instance.webAndDesktopInitialize(
@@ -112,7 +110,7 @@ class _MyAppState extends State<MyApp> {
       return GetBuilder<LocalizationController>(builder: (localizeController) {
         return GetBuilder<SplashController>(builder: (splashController) {
           return (GetPlatform.isWeb && splashController.configModel == null) ? const SizedBox() : GetMaterialApp(
-            title: AppConstants.APP_NAME,
+            title: AppConstants.appName,
             debugShowCheckedModeBanner: false,
             navigatorKey: Get.key,
             scrollBehavior: const MaterialScrollBehavior().copyWith(

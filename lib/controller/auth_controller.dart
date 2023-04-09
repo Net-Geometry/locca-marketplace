@@ -340,15 +340,15 @@ class AuthController extends GetxController implements GetxService {
   }
 
   String getUserNumber() {
-    return authRepo.getUserNumber() ?? "";
+    return authRepo.getUserNumber();
   }
 
   String getUserCountryCode() {
-    return authRepo.getUserCountryCode() ?? "";
+    return authRepo.getUserCountryCode();
   }
 
   String getUserPassword() {
-    return authRepo.getUserPassword() ?? "";
+    return authRepo.getUserPassword();
   }
 
   Future<bool> clearUserNumberAndPassword() async {

@@ -17,7 +17,7 @@ class ServiceTypeCard extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
           color: isSelected ?  Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).colorScheme.background.withOpacity(.5),
-          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL)),
+          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeExtraSmall)),
           border:isSelected ?  Border.all(color: Theme.of(context).primaryColor.withOpacity(.5)):null,
         ),
         child: Padding(
@@ -40,11 +40,11 @@ class ServiceTypeCard extends StatelessWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Image.asset(Images.car_icon,width: 54,height: 38,),
+                      Image.asset(Images.carIcon,width: 54,height: 38,),
                       Column(
                         children: [
                           Text.rich(

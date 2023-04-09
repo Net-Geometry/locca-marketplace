@@ -46,7 +46,7 @@ class AddressModel {
     latitude = json['latitude'];
     longitude = json['longitude'];
     zoneId = json['zone_id'];
-    zoneIds = json['zone_ids'] != null ? json['zone_ids'].cast<int>() : null;
+    zoneIds = json['zone_ids']?.cast<int>();
     method = json['_method'];
     contactPersonName = json['contact_person_name'];
     streetNumber = json['road'];
@@ -58,7 +58,7 @@ class AddressModel {
         zoneData!.add(ZoneData.fromJson(v));
       });
     }
-    areaIds = json['area_ids'] != null ? json['area_ids'].cast<int>() : null;
+    areaIds = json['area_ids']?.cast<int>();
   }
 
   Map<String, dynamic> toJson() {

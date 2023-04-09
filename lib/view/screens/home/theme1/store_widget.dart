@@ -38,9 +38,9 @@ class StoreWidget extends StatelessWidget {
         }
       },
       child: Container(
-        margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+        margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(
             color: Colors.grey[Get.isDarkMode ? 800 : 300]!, spreadRadius: 1, blurRadius: 5,
@@ -50,10 +50,10 @@ class StoreWidget extends StatelessWidget {
 
           Stack(children: [
             ClipRRect(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
               child: CustomImage(
                 image: '${baseUrls.storeCoverPhotoUrl}/${store!.coverPhoto}',
-                height: context.width * 0.3, width: Dimensions.WEB_MAX_WIDTH, fit: BoxFit.cover,
+                height: context.width * 0.3, width: Dimensions.webMaxWidth, fit: BoxFit.cover,
               )
             ),
             DiscountTag(
@@ -65,7 +65,7 @@ class StoreWidget extends StatelessWidget {
           ]),
 
           Expanded(child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             child: Row(children: [
 
               Expanded(
@@ -95,7 +95,7 @@ class StoreWidget extends StatelessWidget {
 
                 ]),
               ),
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
               GetBuilder<WishListController>(builder: (wishController) {
                 bool isWished = wishController.wishStoreIdList.contains(store!.id);
@@ -109,7 +109,7 @@ class StoreWidget extends StatelessWidget {
                     }
                   },
                   child: Padding(
-                    padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.PADDING_SIZE_SMALL : 0),
+                    padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
                     child: Icon(
                       isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
                       color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
@@ -134,9 +134,9 @@ class StoreShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(
           color: Colors.grey[Get.isDarkMode ? 800 : 300]!, spreadRadius: 1, blurRadius: 5,
@@ -148,31 +148,31 @@ class StoreShimmer extends StatelessWidget {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Container(
-            height: context.width * 0.3, width: Dimensions.WEB_MAX_WIDTH,
+            height: context.width * 0.3, width: Dimensions.webMaxWidth,
             decoration: BoxDecoration(
-              borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+              borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
               color: Colors.grey[300],
             ),
           ),
 
           Expanded(child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             child: Row(children: [
 
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                   Container(height: 15, width: 150, color: Colors.grey[300]),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   Container(height: 10, width: 50, color: Colors.grey[300]),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   const RatingBar(rating: 0, size: 12, ratingCount: 0),
 
                 ]),
               ),
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Icon(Icons.favorite_border,  size: 25, color: Theme.of(context).disabledColor),
 

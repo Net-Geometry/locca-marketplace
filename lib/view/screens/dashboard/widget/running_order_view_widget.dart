@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
-import 'package:sixam_mart/helper/order_status_type.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -21,19 +21,19 @@ class RunningOrderViewWidget extends StatelessWidget {
           decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius : const BorderRadius.only(
-                topLeft: Radius.circular(Dimensions.PADDING_SIZE_EXTRA_LARGE),
-                topRight : Radius.circular(Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
+                topRight : Radius.circular(Dimensions.paddingSizeExtraLarge),
               ),
               boxShadow: [BoxShadow(color: Colors.grey[200]!, offset: const Offset(0, -5), blurRadius: 10)]),
          child: Column(children: [
 
            Center(
             child: Container(
-              margin: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_DEFAULT),
+              margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
               height: 3, width: 40,
               decoration: BoxDecoration(
                   color: Theme.of(context).highlightColor,
-                  borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL)
+                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)
               ),
             ),
            ),
@@ -47,14 +47,14 @@ class RunningOrderViewWidget extends StatelessWidget {
 
               bool isFirstOrder =  index == 0;
 
-              String? orderStatus = reversOrder != null ? reversOrder[index].orderStatus : '';
+              String? orderStatus = reversOrder[index].orderStatus;
               int status = 0;
 
-              if(orderStatus == OrderStatusType.pending.name){
+              if(orderStatus == AppConstants.pending){
                 status = 1;
-              }else if(orderStatus == OrderStatusType.accepted.name || orderStatus == OrderStatusType.processing.name || orderStatus == OrderStatusType.confirmed.name){
+              }else if(orderStatus == AppConstants.accepted || orderStatus == AppConstants.processing || orderStatus == AppConstants.confirmed){
                 status = 2;
-              }else if(orderStatus == OrderStatusType.handover.name || orderStatus == OrderStatusType.picked_up.name){
+              }else if(orderStatus == AppConstants.handover || orderStatus == AppConstants.pickedUp){
                 status = 3;
               }
 
@@ -69,30 +69,29 @@ class RunningOrderViewWidget extends StatelessWidget {
                   );
                   if(orderController.showBottomSheet){
                     orderController.showRunningOrders();
-                    print(orderController.showBottomSheet);
                   }
                 },
                 child: Container(
-                  margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_EXTRA_SMALL, top: Dimensions.PADDING_SIZE_SMALL),
+                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall, top: Dimensions.paddingSizeSmall),
 
                   child:  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                     child: Row( crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                       Center(
                         child: SizedBox(
-                          height: orderStatus == OrderStatusType.pending.name ? 50 : 60, width: orderStatus == OrderStatusType.pending.name ? 50 : 60,
+                          height: orderStatus == AppConstants.pending ? 50 : 60, width: orderStatus == AppConstants.pending ? 50 : 60,
                           child: Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: Image.asset( status == 2 ? orderStatus == OrderStatusType.confirmed.name || orderStatus == OrderStatusType.accepted.name ? Images.confirmed_gif
-                                : Images.processing_gif : status == 3
-                                ? orderStatus == OrderStatusType.handover.name ? Images.handover_gif : Images.on_the_way_gif : Images.pending_gif,
+                            child: Image.asset( status == 2 ? orderStatus == AppConstants.confirmed || orderStatus == AppConstants.accepted ? Images.confirmedGif
+                                : Images.processingGif : status == 3
+                                ? orderStatus == AppConstants.handover ? Images.handoverGif : Images.onTheWayGif : Images.pendingGif,
                         height: 60, width: 60, fit: BoxFit.fill),
                           ),
                         ),
                       ),
 
-                      SizedBox(width: isFirstOrder ? 0 : Dimensions.PADDING_SIZE_SMALL),
+                      SizedBox(width: isFirstOrder ? 0 : Dimensions.paddingSizeSmall),
 
                       Expanded(
                         child: Column(mainAxisAlignment: isFirstOrder ? MainAxisAlignment.center : MainAxisAlignment.start,
@@ -102,7 +101,7 @@ class RunningOrderViewWidget extends StatelessWidget {
                                 Text('${'your_order_is'.tr} ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                                 Text(reversOrder[index].orderStatus!.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
                               ]) ,
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Text(
                                 '${'order'.tr} #${reversOrder[index].id}',
@@ -111,17 +110,17 @@ class RunningOrderViewWidget extends StatelessWidget {
 
                               isFirstOrder ? SizedBox(
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT,
-                                      vertical: Dimensions.PADDING_SIZE_SMALL),
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault,
+                                      vertical: Dimensions.paddingSizeSmall),
                                   child: Row(children: [
                                     Expanded(child: trackView(context, status: status >= 1 ? true : false)),
-                                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                     Expanded(child: trackView(context, status: status >= 2 ? true : false)),
-                                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                     Expanded(child: trackView(context, status: status >= 3 ? true : false)),
-                                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                     Expanded(child: trackView(context, status: status >= 4 ? true : false)),
                                   ]),
@@ -132,7 +131,7 @@ class RunningOrderViewWidget extends StatelessWidget {
                       ),
 
                       Container(
-                        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.circle),
                         child: isFirstOrder ? !(reversOrder.length < 2) ? InkWell(
                           onTap: () => Get.toNamed(RouteHelper.getOrderRoute()),
@@ -156,6 +155,6 @@ class RunningOrderViewWidget extends StatelessWidget {
 
   Widget trackView(BuildContext context, {required bool status}) {
     return Container(height: 5, decoration: BoxDecoration(color: status ? Theme.of(context).primaryColor
-        : Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)));
+        : Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)));
   }
 }

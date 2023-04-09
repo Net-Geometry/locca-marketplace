@@ -19,11 +19,10 @@ class MyTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final Color? fillColor;
   final bool autoFocus;
-  @override
-  final GlobalKey<FormFieldState<String>>? key;
 
-  const MyTextField(
-      {this.hintText = '',
+  const MyTextField({
+        Key? key,
+        this.hintText = '',
         this.controller,
         this.focusNode,
         this.nextFocus,
@@ -38,14 +37,13 @@ class MyTextField extends StatefulWidget {
         this.fillColor,
         this.isPassword = false,
         this.autoFocus = false,
-        this.key,
       }) : super(key: key);
 
   @override
-  _MyTextFieldState createState() => _MyTextFieldState();
+  MyTextFieldState createState() => MyTextFieldState();
 }
 
-class _MyTextFieldState extends State<MyTextField> {
+class MyTextFieldState extends State<MyTextField> {
   bool _obscureText = true;
 
   @override
@@ -70,7 +68,7 @@ class _MyTextFieldState extends State<MyTextField> {
         isDense: true,
         filled: true,
         fillColor: widget.fillColor ?? Theme.of(context).cardColor,
-        border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), borderSide: BorderSide.none),
+        border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
         hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
         suffixIcon: widget.isPassword ? IconButton(
           icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),

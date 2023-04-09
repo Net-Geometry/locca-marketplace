@@ -39,10 +39,10 @@ class _NewPassScreenState extends State<NewPassScreen> {
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
-          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
-          margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+          margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: context.width > 700 ? BoxDecoration(
-            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
           ) : null,
           child: Column(children: [
@@ -52,7 +52,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
 
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).cardColor,
                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
               ),

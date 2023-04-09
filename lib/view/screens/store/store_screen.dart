@@ -98,22 +98,22 @@ class _StoreScreenState extends State<StoreScreen> {
               ResponsiveHelper.isDesktop(context) ? SliverToBoxAdapter(
                 child: Container(
                   color: const Color(0xFF171A29),
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                   alignment: Alignment.center,
-                  child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                  child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: Row(children: [
 
                       Expanded(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(
                             fit: BoxFit.cover, height: 220,
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${store!.coverPhoto}',
                           ),
                         ),
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+                      const SizedBox(width: Dimensions.paddingSizeLarge),
 
                       Expanded(child: StoreDescriptionView(store: store)),
 
@@ -153,16 +153,16 @@ class _StoreScreenState extends State<StoreScreen> {
               ),
 
               SliverToBoxAdapter(child: Center(child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                width: Dimensions.webMaxWidth,
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : StoreDescriptionView(store: store),
                   store.discount != null ? Container(
                     width: context.width,
-                    margin: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).primaryColor),
-                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
                         store.discount!.discountType == 'percent' ? '${store.discount!.discount}% OFF'
@@ -193,13 +193,13 @@ class _StoreScreenState extends State<StoreScreen> {
                       ),
                     ]),
                   ) : const SizedBox(),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('recommended_items'.tr, style: robotoMedium),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       SizedBox(
                         height: ResponsiveHelper.isDesktop(context) ? 150 : 120,
@@ -213,13 +213,13 @@ class _StoreScreenState extends State<StoreScreen> {
                               child: Container(
                                 width: ResponsiveHelper.isDesktop(context) ? 500 : 300,
                                 decoration: ResponsiveHelper.isDesktop(context) ? null : BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                     color: Theme.of(context).cardColor,
                                     border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
                                     boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5)]
                                 ),
-                                padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                                margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                                padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
+                                margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                 child: ItemWidget(
                                   isStore: false, item: storeController.recommendedItemModel!.items![index],
                                   store: null, index: index, length: null, isCampaign: false, inStore: true,
@@ -237,31 +237,31 @@ class _StoreScreenState extends State<StoreScreen> {
               (storeController.categoryList!.isNotEmpty) ? SliverPersistentHeader(
                 pinned: true,
                 delegate: SliverDelegate(child: Center(child: Container(
-                  height: 50, width: Dimensions.WEB_MAX_WIDTH, color: Theme.of(context).cardColor,
-                  padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  height: 50, width: Dimensions.webMaxWidth, color: Theme.of(context).cardColor,
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     itemCount: storeController.categoryList!.length,
-                    padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                     physics: const BouncingScrollPhysics(),
                     itemBuilder: (context, index) {
                       return InkWell(
                         onTap: () => storeController.setCategoryIndex(index),
                         child: Container(
                           padding: EdgeInsets.only(
-                            left: index == 0 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
-                            right: index == storeController.categoryList!.length-1 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
-                            top: Dimensions.PADDING_SIZE_SMALL,
+                            left: index == 0 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                            right: index == storeController.categoryList!.length-1 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                            top: Dimensions.paddingSizeSmall,
                           ),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.horizontal(
                               left: Radius.circular(
-                                _ltr ? index == 0 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == storeController.categoryList!.length-1
-                                    ? Dimensions.RADIUS_EXTRA_LARGE : 0,
+                                _ltr ? index == 0 ? Dimensions.radiusExtraLarge : 0 : index == storeController.categoryList!.length-1
+                                    ? Dimensions.radiusExtraLarge : 0,
                               ),
                               right: Radius.circular(
-                                _ltr ? index == storeController.categoryList!.length-1 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == 0
-                                    ? Dimensions.RADIUS_EXTRA_LARGE : 0,
+                                _ltr ? index == storeController.categoryList!.length-1 ? Dimensions.radiusExtraLarge : 0 : index == 0
+                                    ? Dimensions.radiusExtraLarge : 0,
                               ),
                             ),
                             color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -286,7 +286,7 @@ class _StoreScreenState extends State<StoreScreen> {
               ) : const SliverToBoxAdapter(child: SizedBox()),
 
               SliverToBoxAdapter(child: FooterView(child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                 ),
@@ -303,8 +303,8 @@ class _StoreScreenState extends State<StoreScreen> {
                     storeController.getStoreItemList(storeController.store!.id, 1, type, true);
                   },
                     padding: EdgeInsets.symmetric(
-                      horizontal: Dimensions.PADDING_SIZE_SMALL,
-                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
+                      horizontal: Dimensions.paddingSizeSmall,
+                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
                     ),
                   ),
                 ),
@@ -328,7 +328,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 curve: Curves.linear,
                 decoration: BoxDecoration(
                   color: Theme.of(context).textTheme.bodyLarge!.color,
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
                 child: storeController.currentState ? Center(
                   child: Text(
@@ -337,7 +337,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                 ) : const SizedBox(),
               ),
-              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
               FloatingActionButton(
                 onPressed: () => Get.toNamed(

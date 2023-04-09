@@ -54,21 +54,21 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
   Widget build(BuildContext context) {
     return Container(
       width: 550,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       decoration: BoxDecoration(
         color: Theme.of(context).colorScheme.background,
-        borderRadius: ResponsiveHelper.isDesktop(context) ? const BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
-            : const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+        borderRadius: ResponsiveHelper.isDesktop(context) ? const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge))
+            : const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
       ),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Center(child: Text('receiver_details'.tr, style: robotoMedium)),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               color: Theme.of(context).cardColor,
               boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
             ),
@@ -81,7 +81,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
               capitalization: TextCapitalization.words,
             ),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           MyTextField(
             hintText: 'receiver_phone_number'.tr,
@@ -90,7 +90,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
             nextFocus: _streetNode,
             controller: _phoneController,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           MyTextField(
             hintText: "${'street_number'.tr} (${'optional'.tr})",
@@ -99,7 +99,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
             nextFocus: _houseNode,
             controller: _streetNumberController,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           MyTextField(
             hintText: "${'house'.tr} (${'optional'.tr})",
@@ -108,7 +108,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
             nextFocus: _floorNode,
             controller: _houseController,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           MyTextField(
             hintText: "${'floor'.tr} (${'optional'.tr})",
@@ -117,7 +117,7 @@ class _ReceiverDetailsBottomSheetState extends State<ReceiverDetailsBottomSheet>
             inputAction: TextInputAction.done,
             controller: _floorController,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
           CustomButton(
             buttonText: 'confirm_receiver_details'.tr,

@@ -69,7 +69,6 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
               }
             }
 
-            print('----maximum : $maximumCodOrderAmount / $success / ${orderController.trackModel!.paymentStatus}');
             if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
               Future.delayed(const Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
@@ -79,20 +78,20 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
           return orderController.trackModel != null ? Center(
             child: SingleChildScrollView(
-              child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+              child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                 Image.asset(success ? Images.checked : Images.warning, width: 100, height: 100),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Text(
                   success ? parcel ? 'you_placed_the_parcel_request_successfully'.tr
                       : 'you_placed_the_order_successfully'.tr : 'your_order_is_failed_to_place'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                   child: Text(
                     success ? parcel ? 'your_parcel_request_is_placed_successfully'.tr
                         : 'your_order_is_placed_successfully'.tr : 'your_order_is_failed_to_place_because'.tr,
@@ -103,13 +102,13 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
                 (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 )  ? Column(children: [
 
-                  Image.asset(Get.find<ThemeController>().darkTheme ? Images.gift_box1 : Images.gift_box, width: 150, height: 150),
+                  Image.asset(Get.find<ThemeController>().darkTheme ? Images.giftBox1 : Images.giftBox, width: 150, height: 150),
 
                   Text('congratulations'.tr , style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                     child: Text(
                       '${'you_have_earned'.tr} ${total.floor().toString()} ${'points_it_will_add_to'.tr}',
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge,color: Theme.of(context).disabledColor),
@@ -121,7 +120,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 const SizedBox(height: 30),
 
                 Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: CustomButton(buttonText: 'back_to_home'.tr, onPressed: () => Get.offAllNamed(RouteHelper.getInitialRoute())),
                 ),
               ]))),

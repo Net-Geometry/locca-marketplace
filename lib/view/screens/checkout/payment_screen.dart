@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:collection';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -20,10 +21,10 @@ class PaymentScreen extends StatefulWidget {
   const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery}) : super(key: key);
 
   @override
-  _PaymentScreenState createState() => _PaymentScreenState();
+  PaymentScreenState createState() => PaymentScreenState();
 }
 
-class _PaymentScreenState extends State<PaymentScreen> {
+class PaymentScreenState extends State<PaymentScreen> {
   late String selectedUrl;
   double value = 0.0;
   final bool _isLoading = true;
@@ -34,7 +35,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
-    selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
+    selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
 
     _initData();
   }
@@ -101,7 +102,7 @@ class _PaymentScreenState extends State<PaymentScreen> {
         appBar: CustomAppBar(title: 'payment'.tr, onBackPressed: () => _exitApp()),
         body: Center(
           child: SizedBox(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             child: Stack(
               children: [
                 _isLoading ? Center(
@@ -134,26 +135,34 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   Future onBrowserCreated() async {
-    print("\n\nBrowser Created!\n\n");
+    if (kDebugMode) {
+      print("\n\nBrowser Created!\n\n");
+    }
   }
 
   @override
   Future onLoadStart(url) async {
-    print("\n\nStarted: $url\n\n");
+    if (kDebugMode) {
+      print("\n\nStarted: $url\n\n");
+    }
     _redirect(url.toString());
   }
 
   @override
   Future onLoadStop(url) async {
     pullToRefreshController?.endRefreshing();
-    print("\n\nStopped: $url\n\n");
+    if (kDebugMode) {
+      print("\n\nStopped: $url\n\n");
+    }
     _redirect(url.toString());
   }
 
   @override
   void onLoadError(url, code, message) {
     pullToRefreshController?.endRefreshing();
-    print("Can't load [$url] Error: $message");
+    if (kDebugMode) {
+      print("Can't load [$url] Error: $message");
+    }
   }
 
   @override
@@ -161,7 +170,9 @@ class MyInAppBrowser extends InAppBrowser {
     if (progress == 100) {
       pullToRefreshController?.endRefreshing();
     }
-    print("Progress: $progress");
+    if (kDebugMode) {
+      print("Progress: $progress");
+    }
   }
 
   @override
@@ -169,34 +180,42 @@ class MyInAppBrowser extends InAppBrowser {
     if(_canRedirect) {
       Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
     }
-    print("\n\nBrowser closed!\n\n");
+    if (kDebugMode) {
+      print("\n\nBrowser closed!\n\n");
+    }
   }
 
   @override
   Future<NavigationActionPolicy> shouldOverrideUrlLoading(navigationAction) async {
-    print("\n\nOverride ${navigationAction.request.url}\n\n");
+    if (kDebugMode) {
+      print("\n\nOverride ${navigationAction.request.url}\n\n");
+    }
     return NavigationActionPolicy.ALLOW;
   }
 
   @override
-  void onLoadResource(response) {
-    print("Started at: ${response.startTime}ms ---> duration: ${response.duration}ms ${response.url ?? ''}");
+  void onLoadResource(resource) {
+    if (kDebugMode) {
+      print("Started at: ${resource.startTime}ms ---> duration: ${resource.duration}ms ${resource.url ?? ''}");
+    }
   }
 
   @override
   void onConsoleMessage(consoleMessage) {
-    print("""
+    if (kDebugMode) {
+      print("""
     console output:
       message: ${consoleMessage.message}
       messageLevel: ${consoleMessage.messageLevel.toValue()}
    """);
+    }
   }
 
   void _redirect(String url) {
     if(_canRedirect) {
-      bool isSuccess = url.contains('success') && url.contains(AppConstants.BASE_URL);
-      bool isFailed = url.contains('fail') && url.contains(AppConstants.BASE_URL);
-      bool isCancel = url.contains('cancel') && url.contains(AppConstants.BASE_URL);
+      bool isSuccess = url.contains('success') && url.contains(AppConstants.baseUrl);
+      bool isFailed = url.contains('fail') && url.contains(AppConstants.baseUrl);
+      bool isCancel = url.contains('cancel') && url.contains(AppConstants.baseUrl);
       if (isSuccess || isFailed || isCancel) {
         _canRedirect = false;
         close();

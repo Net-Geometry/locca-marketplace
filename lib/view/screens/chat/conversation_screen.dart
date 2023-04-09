@@ -10,7 +10,7 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/helper/user_type.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -73,13 +73,13 @@ class _ConversationScreenState extends State<ConversationScreen> {
           ))),
         ) : null,
         body: Padding(
-          padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.PADDING_SIZE_SMALL),
+          padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
           child: Column(children: [
 
-            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.PADDING_SIZE_LARGE) : const SizedBox(),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
             (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
-            && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: SearchField(
+            && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: SearchField(
               controller: _searchController,
               hint: 'search'.tr,
               suffixIcon: chatController.searchConversationModel != null ? Icons.close : Icons.search,
@@ -104,7 +104,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
               },
             ))) : const SizedBox(),
             SizedBox(height: (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
-                && chatController.conversationModel!.conversations!.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
+                && chatController.conversationModel!.conversations!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
 
             Expanded(child: Get.find<AuthController>().isLoggedIn() ? (conversation != null && conversation.conversations != null)
             ? conversation.conversations!.isNotEmpty ? RefreshIndicator(
@@ -115,7 +115,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 controller: _scrollController,
                 padding: EdgeInsets.zero,
                 child: FooterView(
-                  child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: PaginatedListView(
+                  child: SizedBox(width: Dimensions.webMaxWidth, child: PaginatedListView(
                     scrollController: _scrollController,
                     onPaginate: (int? offset) => chatController.getConversationList(offset!),
                     totalSize: conversation.totalSize,
@@ -129,8 +129,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       itemBuilder: (context, index) {
                         User? user;
                         String? type;
-                        if(conversation!.conversations![index]!.senderType == UserType.user.name
-                            || conversation.conversations![index]!.senderType == UserType.customer.name) {
+                        if(conversation!.conversations![index]!.senderType == AppConstants.user
+                            || conversation.conversations![index]!.senderType == AppConstants.customer) {
                           user = conversation.conversations![index]!.receiver;
                           type = conversation.conversations![index]!.receiverType;
                         }else {
@@ -139,19 +139,19 @@ class _ConversationScreenState extends State<ConversationScreen> {
                         }
 
                         String? baseUrl = '';
-                        if(type == UserType.vendor.name) {
+                        if(type == AppConstants.vendor) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-                        }else if(type == UserType.delivery_man.name) {
+                        }else if(type == AppConstants.deliveryMan) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
-                        }else if(type == UserType.admin.name){
+                        }else if(type == AppConstants.admin){
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
                         }
 
                         return Container(
-                          margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
 
                           decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                           ),
                           child: CustomInkWell(
@@ -161,9 +161,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   notificationBody: NotificationBody(
                                     type: conversation!.conversations![index]!.senderType,
                                     notificationType: NotificationType.message,
-                                    adminId: type == UserType.admin.name ? 0 : null,
-                                    restaurantId: type == UserType.vendor.name ? user.id : null,
-                                    deliverymanId: type == UserType.delivery_man.name ? user.id : null,
+                                    adminId: type == AppConstants.admin ? 0 : null,
+                                    restaurantId: type == AppConstants.vendor ? user.id : null,
+                                    deliverymanId: type == AppConstants.deliveryMan ? user.id : null,
                                   ),
                                   conversationID: conversation.conversations![index]!.id,
                                   index: index,
@@ -173,23 +173,23 @@ class _ConversationScreenState extends State<ConversationScreen> {
                               }
                             },
                             highlightColor: Theme.of(context).colorScheme.background.withOpacity(0.1),
-                            radius: Dimensions.RADIUS_SMALL,
+                            radius: Dimensions.radiusSmall,
                             child: Stack(children: [
                               Padding(
-                                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                                 child: Row(children: [
                                   ClipOval(child: CustomImage(
                                     height: 50, width: 50,
-                                    image: '$baseUrl/${user != null ? user.image : ''}'?? '',
+                                    image: '$baseUrl/${user != null ? user.image : ''}',
                                   )),
-                                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                   Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                     user != null ? Text(
                                       '${user.fName} ${user.lName}', style: robotoMedium,
                                     ) : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
-                                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                     user != null ? Text(
                                       type!.tr,
@@ -214,7 +214,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                     && conversation.conversations![index]!.unreadMessageCount! > 0) ? Positioned(
                                   right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
                                   child: Container(
-                                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                     decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
                                     child: Text(
                                       conversation.conversations![index]!.unreadMessageCount.toString(),

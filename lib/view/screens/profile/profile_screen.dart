@@ -65,8 +65,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
           ),
           mainWidget: SingleChildScrollView(physics: const BouncingScrollPhysics(), child: FooterView(minHeight:_isLoggedIn ? 0.6 : 0.35,
             child: Center(child: Container(
-              width: Dimensions.WEB_MAX_WIDTH, height: context.height, color: Theme.of(context).cardColor,
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              width: Dimensions.webMaxWidth, height: context.height, color: Theme.of(context).cardColor,
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(children: [
 
                 Text(
@@ -77,18 +77,18 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                 _isLoggedIn ? Row(children: [
                   ProfileCard(title: 'since_joining'.tr, data: '${userController.userInfoModel!.memberSinceDays} ${'days'.tr}'),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   ProfileCard(title: 'total_order'.tr, data: userController.userInfoModel!.orderCount.toString()),
                 ]) : const SizedBox(),
 
-                SizedBox(height: showWalletCard ? Dimensions.PADDING_SIZE_SMALL : 0),
+                SizedBox(height: showWalletCard ? Dimensions.paddingSizeSmall : 0),
                 (showWalletCard && _isLoggedIn) ? Row(children: [
                   Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? ProfileCard(
                     title: 'wallet_amount'.tr,
                     data: PriceConverter.convertPrice(userController.userInfoModel!.walletBalance),
                   ) : const SizedBox.shrink(),
                   SizedBox(width: Get.find<SplashController>().configModel!.customerWalletStatus == 1
-                      && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+                      && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
                   Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? ProfileCard(
                     title: 'loyalty_points'.tr,
                     data: userController.userInfoModel!.loyaltyPoint != null ? userController.userInfoModel!.loyaltyPoint.toString() : '0',
@@ -100,7 +100,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ProfileButton(icon: Icons.dark_mode, title: 'dark_mode'.tr, isButtonActive: Get.isDarkMode, onTap: () {
                   Get.find<ThemeController>().toggleTheme();
                 }),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 _isLoggedIn ? GetBuilder<AuthController>(builder: (authController) {
                   return ProfileButton(
@@ -110,17 +110,17 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   },
                   );
                 }) : const SizedBox(),
-                SizedBox(height: _isLoggedIn ? Dimensions.PADDING_SIZE_SMALL : 0),
+                SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeSmall : 0),
 
                 _isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButton(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
                   Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
                 }) : const SizedBox() : const SizedBox(),
-                SizedBox(height: _isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.PADDING_SIZE_SMALL : 0 : 0),
+                SizedBox(height: _isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
 
                 ProfileButton(icon: Icons.edit, title: 'edit_profile'.tr, onTap: () {
                   Get.toNamed(RouteHelper.getUpdateProfileRoute());
                 }),
-                SizedBox(height: _isLoggedIn ? Dimensions.PADDING_SIZE_SMALL : Dimensions.PADDING_SIZE_LARGE),
+                SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeSmall : Dimensions.paddingSizeLarge),
 
                 _isLoggedIn ? ProfileButton(
                   icon: Icons.delete, title: 'delete_account'.tr,
@@ -132,12 +132,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
                     ), useSafeArea: false);
                   },
                 ) : const SizedBox(),
-                SizedBox(height: _isLoggedIn ? Dimensions.PADDING_SIZE_LARGE : 0),
+                SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Text('${'version'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-                  Text(AppConstants.APP_VERSION.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  Text(AppConstants.appVersion.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                 ]),
 
               ]),

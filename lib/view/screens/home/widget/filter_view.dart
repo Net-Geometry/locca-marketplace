@@ -27,9 +27,9 @@ class FilterView extends StatelessWidget {
             ), child: Text('delivery'.tr)),
           ];
         },
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
         child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+          padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
           child: Icon(Icons.filter_list),
         ),
         onSelected: (dynamic value) => storeController.setStoreType(value),

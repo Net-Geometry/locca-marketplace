@@ -13,7 +13,7 @@ class NotificationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL))),
+      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusSmall))),
       insetPadding: const EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child:  SizedBox(
@@ -33,10 +33,10 @@ class NotificationDialog extends StatelessWidget {
 
               (notificationModel.data!.image != null && notificationModel.data!.image!.isNotEmpty) ? Container(
                 width: MediaQuery.of(context).size.width,
-                margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).primaryColor.withOpacity(0.20)),
+                margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor.withOpacity(0.20)),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     isNotification: true,
                     image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}/${notificationModel.data!.image}',
@@ -45,10 +45,10 @@ class NotificationDialog extends StatelessWidget {
                 ),
               ) : const SizedBox(),
               SizedBox(height: (notificationModel.data!.image != null && notificationModel.data!.image!.isNotEmpty)
-                  ? Dimensions.PADDING_SIZE_LARGE : 0),
+                  ? Dimensions.paddingSizeLarge : 0),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Text(
                   notificationModel.data!.title!,
                   textAlign: TextAlign.center,

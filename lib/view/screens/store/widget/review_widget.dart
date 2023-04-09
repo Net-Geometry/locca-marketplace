@@ -28,7 +28,7 @@ class ReviewWidget extends StatelessWidget {
               height: 60, width: 60, fit: BoxFit.cover,
             ),
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Expanded(child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 

@@ -39,20 +39,20 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                 child: Column(
                   children: [
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                    const SizedBox(height: Dimensions.paddingSizeDefault,),
                     Center(
                       child: Container(
                         height: 5, width: 50,
                         decoration: BoxDecoration(
                           color: Theme.of(context).highlightColor,
-                          borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                         ),
                       ),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
@@ -61,7 +61,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         const SizedBox()
                       ],
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
+                    const SizedBox(height: Dimensions.paddingSizeLarge,),
                     ///pick up and destination address
                     SizedBox(
                       height: 90,
@@ -109,7 +109,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                               ),
                             ],
                           ),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.paddingSizeDefault,),
                           Expanded(
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -139,10 +139,10 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         ],
                       ),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     Divider(color: Theme.of(context).primaryColor),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     Row(
                       children: [
@@ -151,7 +151,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                           decoration: riderContainerDecoration,
                           child: Icon(Icons.calendar_month, color: Theme.of(context).primaryColor),
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
                         Expanded(
                           child: Row(
@@ -177,7 +177,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         )
                       ],
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     Row(
                       children: [
@@ -186,7 +186,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                           decoration: riderContainerDecoration,
                           child: Icon(Icons.access_time, color: Theme.of(context).primaryColor),
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
                         Expanded(
                           child: Row(
@@ -212,7 +212,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         )
                       ],
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     ///service card
                     Row(
@@ -223,7 +223,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                           isSelected: riderController.carType == 0,
                           onTap: () => riderController.setCarType(0),
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
                         ServiceTypeCard(
                           rentType: '${'distance_wise'.tr}(km)',
                           rentPrice: "35",
@@ -232,11 +232,11 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                         ),
                       ],
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
                   ]),
               ),
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                 child: CustomCheckBox(
                     title: 'return_same_location'.tr,
                     value: riderController.isReturnSameLocation,
@@ -244,10 +244,10 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                       riderController.toggleIsReturnSameLocation(!riderController.isReturnSameLocation);
                     }),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                 child: CustomButton(
                   buttonText: 'confirm_and_search_car'.tr,
                   onPressed: (){
@@ -269,7 +269,7 @@ class _AvailableServiceInfoState extends State<AvailableServiceInfo> {
                   },
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.paddingSizeExtraLarge,),
             ],
           ),
 

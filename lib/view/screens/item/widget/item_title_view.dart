@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
@@ -21,8 +22,9 @@ class ItemTitleView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('-----------$inStock');
-    print(inStock ? 'out_of_stock'.tr : 'in_stock'.tr);
+    if (kDebugMode) {
+      print(inStock ? 'out_of_stock'.tr : 'in_stock'.tr);
+    }
     final bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     double? startingPrice;
     double? endingPrice;
@@ -49,7 +51,7 @@ class ItemTitleView extends StatelessWidget {
             style: robotoMedium.copyWith(fontSize: 30),
             maxLines: 2, overflow: TextOverflow.ellipsis,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           InkWell(
             onTap: () {
@@ -67,10 +69,10 @@ class ItemTitleView extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           RatingBar(rating: item!.avgRating, ratingCount: item!.ratingCount, size: 21),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Row(children: [
             Text(
@@ -87,11 +89,11 @@ class ItemTitleView extends StatelessWidget {
                 style: robotoRegular.copyWith(color: Colors.red, decoration: TextDecoration.lineThrough,fontSize: Dimensions.fontSizeLarge),
               ),
             ) : const SizedBox(),
-            const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(width: Dimensions.paddingSizeLarge),
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
               decoration: BoxDecoration(
-                color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
               child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
                 color: Colors.white,
@@ -103,7 +105,7 @@ class ItemTitleView extends StatelessWidget {
         ],);
     }) : Container(
       color: Theme.of(context).cardColor,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       child: GetBuilder<ItemController>(
         builder: (itemController) {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -166,7 +168,7 @@ class ItemTitleView extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -197,9 +199,9 @@ class ItemTitleView extends StatelessWidget {
               ])),
 
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                 decoration: BoxDecoration(
-                  color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
                 child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
                   color: Colors.white,

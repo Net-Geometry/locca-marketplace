@@ -8,23 +8,23 @@ class ItemRepo extends GetxService {
   ItemRepo({required this.apiClient});
 
   Future<Response> getPopularItemList(String type) async {
-    return await apiClient.getData('${AppConstants.POPULAR_ITEM_URI}?type=$type');
+    return await apiClient.getData('${AppConstants.popularItemUri}?type=$type');
   }
 
   Future<Response> getReviewedItemList(String type) async {
-    return await apiClient.getData('${AppConstants.REVIEWED_ITEM_URI}?type=$type');
+    return await apiClient.getData('${AppConstants.reviewedItemUri}?type=$type');
   }
 
   Future<Response> submitReview(ReviewBody reviewBody) async {
-    return await apiClient.postData(AppConstants.REVIEW_URI, reviewBody.toJson());
+    return await apiClient.postData(AppConstants.reviewUri, reviewBody.toJson());
   }
 
   Future<Response> submitDeliveryManReview(ReviewBody reviewBody) async {
-    return await apiClient.postData(AppConstants.DELIVER_MAN_REVIEW_URI, reviewBody.toJson());
+    return await apiClient.postData(AppConstants.deliveryManReviewUri, reviewBody.toJson());
   }
 
   Future<Response> getItemDetails(int? itemID) async {
-    return apiClient.getData('${AppConstants.ITEM_DETAILS_URI}$itemID');
+    return apiClient.getData('${AppConstants.itemDetailsUri}$itemID');
   }
 
   

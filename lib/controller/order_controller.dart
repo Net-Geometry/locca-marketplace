@@ -1,5 +1,4 @@
-import 'dart:typed_data';
-
+import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -329,7 +328,9 @@ class OrderController extends GetxController implements GetxService {
       callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount);
       _orderAttachment = null;
       _rawAttachment = null;
-      print('-------- Order placed successfully $orderID ----------');
+      if (kDebugMode) {
+        print('-------- Order placed successfully $orderID ----------');
+      }
     } else {
       callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount);
     }
@@ -353,7 +354,9 @@ class OrderController extends GetxController implements GetxService {
       callback(true, message, orderID, zoneID, orderAmount, maxCodAmount);
       _orderAttachment = null;
       _rawAttachment = null;
-      print('-------- Order placed successfully $orderID ----------');
+      if (kDebugMode) {
+        print('-------- Order placed successfully $orderID ----------');
+      }
     } else {
       callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount);
     }

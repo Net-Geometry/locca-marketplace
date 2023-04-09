@@ -11,17 +11,17 @@ class CameraButtonSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: 500,
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_DEFAULT),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
         color: Theme.of(context).cardColor,
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Container(
           height: 4, width: 50,
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT), color: Theme.of(context).disabledColor),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: Theme.of(context).disabledColor),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+        const SizedBox(height: Dimensions.paddingSizeLarge),
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
           InkWell(
@@ -33,11 +33,11 @@ class CameraButtonSheet extends StatelessWidget {
             },
             child: Column(children: [
               Container(
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor.withOpacity(0.2)),
                 child: Icon(Icons.camera_alt_outlined, size: 45, color: Theme.of(context).primaryColor),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text('from_camera'.tr, style: robotoMedium)
             ]),
@@ -52,11 +52,11 @@ class CameraButtonSheet extends StatelessWidget {
             },
             child: Column(children: [
               Container(
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor.withOpacity(0.2)),
                 child: Icon(Icons.photo_library_outlined, size: 45, color: Theme.of(context).primaryColor),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text('from_gallery'.tr, style: robotoMedium),
             ]),

@@ -11,12 +11,12 @@ class OrderShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return ListView.builder(
       itemCount: 10,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       physics: const BouncingScrollPhysics(),
       itemBuilder: (context, index) {
         return Center(
           child: SizedBox(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             child: Shimmer(
               duration: const Duration(seconds: 2),
               enabled: orderController.runningOrderModel == null,
@@ -25,27 +25,27 @@ class OrderShimmer extends StatelessWidget {
                 Row(children: [
                   Container(
                     height: 60, width: 60,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.grey[300]),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Container(height: 15, width: 100, color: Colors.grey[300]),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
                     Container(height: 15, width: 150, color: Colors.grey[300]),
                   ])),
                   Column(children: [
                     Container(
                       height: 20, width: 50,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: Colors.grey[300],
                       ),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
                     Container(
                       height: 20, width: 70,
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: Colors.grey[300],
                       ),
                     )
@@ -53,7 +53,7 @@ class OrderShimmer extends StatelessWidget {
                 ]),
 
                 Divider(
-                  color: Theme.of(context).disabledColor, height: Dimensions.PADDING_SIZE_LARGE,
+                  color: Theme.of(context).disabledColor, height: Dimensions.paddingSizeLarge,
                 ),
 
               ]),

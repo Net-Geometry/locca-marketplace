@@ -16,16 +16,16 @@ class RiderAddressInputField extends StatelessWidget {
       builder: (riderController) {
         return Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             color: Theme.of(context).cardColor,
           ),
           child: Row(
             children: [
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              isFormAddress ? Image.asset(Images.live_marker, height: 16, width: 16, color: Theme.of(context).primaryColor)
+              isFormAddress ? Image.asset(Images.liveMarker, height: 16, width: 16, color: Theme.of(context).primaryColor)
                   : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
-              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
               Expanded(
                 child: TypeAheadField(
@@ -55,11 +55,11 @@ class RiderAddressInputField extends StatelessWidget {
                   },
                   itemBuilder: (context, PredictionModel suggestion) {
                     return Padding(
-                      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: Row(children: [
-                        isFormAddress ? Image.asset(Images.live_marker, height: 16, width: 16, color: Theme.of(context).primaryColor)
+                        isFormAddress ? Image.asset(Images.liveMarker, height: 16, width: 16, color: Theme.of(context).primaryColor)
                             : Icon(Icons.location_on_rounded, size: 16, color: Theme.of(context).primaryColor),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                         Expanded(
                           child: Text(suggestion.description!, maxLines: 1, overflow: TextOverflow.ellipsis, style: Theme.of(context).textTheme.displayMedium!.copyWith(

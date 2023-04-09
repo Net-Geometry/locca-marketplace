@@ -30,14 +30,14 @@ class TripHistoryList extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(
               child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 child: PaginatedListView(
                   scrollController: scrollController,
                   onPaginate: (int? offset) => Get.find<RiderController>().getRunningTripList(offset!, isUpdate: true),
                   totalSize: riderController.runningTrip != null ? riderController.runningTrip!.totalSize : null,
                   offset: riderController.runningTrip != null ? int.parse(riderController.runningTrip!.offset!) : null,
                   itemView: ListView.builder(
-                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     itemCount: riderController.runningTrip!.orders!.data!.length,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,

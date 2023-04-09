@@ -31,21 +31,21 @@ class TrackDetailsView extends StatelessWidget {
     }
 
     return Container(
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         color: Theme.of(context).cardColor,
       ),
       alignment: Alignment.center,
       child: (!takeAway && track.deliveryMan == null) ? Padding(
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Text(
           'delivery_man_not_assigned'.tr, style: robotoMedium, textAlign: TextAlign.center,
         ),
       ) : Column(children: [
 
         Text('trip_route'.tr, style: robotoMedium),
-        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+        const SizedBox(height: Dimensions.paddingSizeLarge),
 
         Row(children: [
 
@@ -54,12 +54,12 @@ class TrackDetailsView extends StatelessWidget {
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             maxLines: 5, overflow: TextOverflow.ellipsis,
           )),
-          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
           SizedBox(width: 80, child: CustomDivider(color: Theme.of(context).primaryColor, height: 2)),
 
           Container(height: 10, width: 10, decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor)),
-          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
           Expanded(
             flex: 5,
@@ -69,7 +69,7 @@ class TrackDetailsView extends StatelessWidget {
                 : AddressDetails(addressDetails: track.deliveryAddress),
           ),
         ]),
-        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
 
         takeAway ? InkWell(
           onTap: () async {
@@ -87,7 +87,7 @@ class TrackDetailsView extends StatelessWidget {
               'direction'.tr,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
           ]),
         ) : Column(children: [
           Image.asset(Images.route, height: 20, width: 20, color: Theme.of(context).primaryColor),
@@ -95,7 +95,7 @@ class TrackDetailsView extends StatelessWidget {
             '${distance.toStringAsFixed(2)} ${'km'.tr}',
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
         ]),
 
         Align(alignment: Alignment.centerLeft, child: Text(
@@ -103,7 +103,7 @@ class TrackDetailsView extends StatelessWidget {
               ? 'store'.tr : 'store'.tr : 'delivery_man'.tr,
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
         )),
-        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         Row(children: [
           ClipOval(child: CustomImage(
@@ -112,7 +112,7 @@ class TrackDetailsView extends StatelessWidget {
                 : track.deliveryMan!.image}',
             height: 35, width: 35, fit: BoxFit.cover,
           )),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
           Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(
               takeAway ? track.store != null ? track.store!.name! : '' : '${track.deliveryMan!.fName} ${track.deliveryMan!.lName}',
@@ -133,9 +133,9 @@ class TrackDetailsView extends StatelessWidget {
               }
             },
             child: Container(
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Colors.green,
               ),
               child: Text(
@@ -144,14 +144,14 @@ class TrackDetailsView extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
 
           InkWell(
             onTap: callback as void Function()?,
             child: Container(
-              padding: EdgeInsets.symmetric(vertical: Get.context!.width >= 1300 ? 7 : Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+              padding: EdgeInsets.symmetric(vertical: Get.context!.width >= 1300 ? 7 : Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Colors.green,
               ),
               child: Icon(Icons.chat, size: 12, color: Theme.of(context).cardColor),

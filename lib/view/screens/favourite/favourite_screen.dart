@@ -14,10 +14,10 @@ class FavouriteScreen extends StatefulWidget {
   const FavouriteScreen({Key? key}) : super(key: key);
 
   @override
-  _FavouriteScreenState createState() => _FavouriteScreenState();
+  FavouriteScreenState createState() => FavouriteScreenState();
 }
 
-class _FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProviderStateMixin {
+class FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProviderStateMixin {
   TabController? _tabController;
 
   @override
@@ -36,7 +36,7 @@ class _FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProv
       body: Get.find<AuthController>().isLoggedIn() ? SafeArea(child: Column(children: [
 
         Container(
-          width: Dimensions.WEB_MAX_WIDTH,
+          width: Dimensions.webMaxWidth,
           color: Theme.of(context).cardColor,
           child: TabBar(
             controller: _tabController,

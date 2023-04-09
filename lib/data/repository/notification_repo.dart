@@ -9,15 +9,15 @@ class NotificationRepo {
   NotificationRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> getNotificationList() async {
-    return await apiClient.getData(AppConstants.NOTIFICATION_URI);
+    return await apiClient.getData(AppConstants.notificationUri);
   }
 
   void saveSeenNotificationCount(int count) {
-    sharedPreferences.setInt(AppConstants.NOTIFICATION_COUNT, count);
+    sharedPreferences.setInt(AppConstants.notificationCount, count);
   }
 
   int? getSeenNotificationCount() {
-    return sharedPreferences.getInt(AppConstants.NOTIFICATION_COUNT);
+    return sharedPreferences.getInt(AppConstants.notificationCount);
   }
 
 }

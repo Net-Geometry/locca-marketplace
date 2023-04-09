@@ -50,7 +50,7 @@ class OrderItemWidget extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
         ClipRRect(
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           child: CustomImage(
             height: 50, width: 50, fit: BoxFit.cover,
             image: '${orderDetails.itemCampaignId != null ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
@@ -58,7 +58,7 @@ class OrderItemWidget extends StatelessWidget {
                 '${orderDetails.itemDetails!.image}',
           ),
         ),
-        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(width: Dimensions.paddingSizeSmall),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
@@ -73,7 +73,7 @@ class OrderItemWidget extends StatelessWidget {
                 style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
               ),
             ]),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
             Row(children: [
               Expanded(child: Text(
                 PriceConverter.convertPrice(orderDetails.price),
@@ -81,9 +81,9 @@ class OrderItemWidget extends StatelessWidget {
               )),
               ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && orderDetails.itemDetails!.unitType != null)
               || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   color: Theme.of(context).primaryColor.withOpacity(0.1),
                 ),
                 child: Text(
@@ -99,7 +99,7 @@ class OrderItemWidget extends StatelessWidget {
       ]),
 
       (Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! && addOnText.isNotEmpty) ? Padding(
-        padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
         child: Row(children: [
           const SizedBox(width: 60),
           Text('${'addons'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -111,7 +111,7 @@ class OrderItemWidget extends StatelessWidget {
       ) : const SizedBox(),
 
       variationText!.isNotEmpty ? Padding(
-        padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
         child: Row(children: [
           const SizedBox(width: 60),
           Text('${'variations'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -122,8 +122,8 @@ class OrderItemWidget extends StatelessWidget {
         ]),
       ) : const SizedBox(),
 
-      const Divider(height: Dimensions.PADDING_SIZE_LARGE),
-      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+      const Divider(height: Dimensions.paddingSizeLarge),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
     ]);
   }
 }

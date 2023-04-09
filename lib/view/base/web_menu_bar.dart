@@ -22,7 +22,7 @@ class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {
   State<WebMenuBar> createState() => _WebMenuBarState();
 
   @override
-  Size get preferredSize => const Size(Dimensions.WEB_MAX_WIDTH, 70);
+  Size get preferredSize => const Size(Dimensions.webMaxWidth, 70);
 }
 
 class _WebMenuBarState extends State<WebMenuBar> {
@@ -31,10 +31,10 @@ class _WebMenuBarState extends State<WebMenuBar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Dimensions.WEB_MAX_WIDTH,
+      width: Dimensions.webMaxWidth,
       color: Theme.of(context).cardColor,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-      child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(children: [
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+      child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Row(children: [
 
         InkWell(
           onTap: () => Get.toNamed(RouteHelper.getInitialRoute()),
@@ -44,7 +44,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
         Get.find<LocationController>().getUserAddress() != null ? Expanded(child: InkWell(
           onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
           child: Padding(
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: GetBuilder<LocationController>(builder: (locationController) {
               return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
                 children: [
@@ -53,7 +53,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
                         : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
                     size: 20, color: Theme.of(context).textTheme.bodyLarge!.color,
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Flexible(
                     child: Text(
                       locationController.getUserAddress()!.address!,
@@ -113,7 +113,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
               child: TextHover(builder: (hovered) {
                 return Row(children: [
                   Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Theme.of(context).primaryColor : null)),
                 ]);
               }),
@@ -145,14 +145,14 @@ class _WebMenuBarState extends State<WebMenuBar> {
             },
             child: Container(
               height: 40,
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).primaryColor,
               ),
               child: Row(children: [
                 Icon(authController.isLoggedIn() ? Icons.person_pin_rounded : Icons.lock, size: 20, color: Colors.white),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Text(authController.isLoggedIn() ? 'profile'.tr : 'sign_in'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.white)),
               ]),
             ),

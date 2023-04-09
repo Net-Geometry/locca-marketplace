@@ -38,7 +38,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
           ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-          ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
+          ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}'),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: RefreshIndicator(
         onRefresh: () async {
@@ -55,7 +55,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
           }
         },
         child: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
-          width: Dimensions.WEB_MAX_WIDTH,
+          width: Dimensions.webMaxWidth,
           child: GetBuilder<StoreController>(builder: (storeController) {
             return ItemsView(
               isStore: true, items: null, isFeatured: widget.isFeatured,

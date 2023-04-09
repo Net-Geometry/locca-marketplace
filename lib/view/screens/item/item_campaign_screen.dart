@@ -29,7 +29,7 @@ class _ItemCampaignScreenState extends State<ItemCampaignScreen> {
       appBar: CustomAppBar(title: 'campaigns'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
-        width: Dimensions.WEB_MAX_WIDTH,
+        width: Dimensions.webMaxWidth,
         child: GetBuilder<CampaignController>(builder: (campController) {
           return ItemsView(
             isStore: false, items: campController.itemCampaignList, stores: null,

@@ -25,17 +25,16 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
 
   @override
   Widget build(BuildContext context) {
-    print(widget.fromWallet);
 
     int? exchangePointRate = Get.find<SplashController>().configModel!.loyaltyPointExchangeRate;
     int? minimumExchangePoint = Get.find<SplashController>().configModel!.minimumPointToTransfer;
 
     return Container(
       width: 550,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_LARGE)),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
       ),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -43,14 +42,14 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
           Text('your_loyalty_point_will_convert_to_currency_and_transfer_to_your_wallet'.tr,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
               maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Text('$exchangePointRate ${'points'.tr}= ${PriceConverter.convertPrice(1)}', textDirection: TextDirection.ltr,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
-          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
           Container(
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), border: Border.all(color: Theme.of(context).primaryColor,width: 0.3)),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border: Border.all(color: Theme.of(context).primaryColor,width: 0.3)),
             child: CustomTextField(
               hintText: '0',
               controller: _amountController,
@@ -60,7 +59,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
             ),
           ),
 
-          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
           GetBuilder<WalletController>(
               builder: (walletController) {

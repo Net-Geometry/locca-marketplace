@@ -10,8 +10,8 @@ class CartRepo{
 
   List<CartModel> getCartList() {
     List<String>? carts = [];
-    if(sharedPreferences.containsKey(AppConstants.CART_LIST)) {
-      carts = sharedPreferences.getStringList(AppConstants.CART_LIST);
+    if(sharedPreferences.containsKey(AppConstants.cartList)) {
+      carts = sharedPreferences.getStringList(AppConstants.cartList);
     }
     List<CartModel> cartList = [];
     for (var cart in carts!) {
@@ -25,7 +25,7 @@ class CartRepo{
     for (var cartModel in cartProductList) {
       carts.add(jsonEncode(cartModel));
     }
-    await sharedPreferences.setStringList(AppConstants.CART_LIST, carts);
+    await sharedPreferences.setStringList(AppConstants.cartList, carts);
   }
 
 }

@@ -23,19 +23,19 @@ class ProviderDetails extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('provider_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             _providerDetailsItem("name".tr, vehicle.provider!.name!),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             _providerDetailsItem("contact".tr, vehicle.provider!.phone!),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             _providerDetailsItem("email".tr, vehicle.provider!.email!),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             _providerDetailsItem("address".tr, vehicle.provider!.address!),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             _providerDetailsItem("completed_trip".tr, vehicle.provider!.completedTrip.toString()),
           ],

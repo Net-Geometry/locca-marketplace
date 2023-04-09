@@ -18,12 +18,12 @@ class NoInternetScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(Images.no_internet, width: 150, height: 150),
+            Image.asset(Images.noInternet, width: 150, height: 150),
             Text('oops'.tr, style: robotoBold.copyWith(
               fontSize: 30,
               color: Theme.of(context).textTheme.bodyLarge!.color,
             )),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
             Text(
               'no_internet_connection'.tr,
               textAlign: TextAlign.center,
@@ -36,7 +36,7 @@ class NoInternetScreen extends StatelessWidget {
               child: CustomButton(
                 onPressed: () async {
                   if(await Connectivity().checkConnectivity() != ConnectivityResult.none) {
-                    Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => child!));
+                    Get.off((_) => child!);
                   }
                 },
                 buttonText: 'retry'.tr,

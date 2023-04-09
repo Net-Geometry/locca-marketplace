@@ -22,7 +22,7 @@ class CheckoutCondition extends StatelessWidget {
           onChanged: (bool? isChecked) => orderController.toggleTerms(),
         ),
       ),
-      const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+      const SizedBox(width: Dimensions.paddingSizeSmall),
 
       Expanded(
         child: RichText(text: TextSpan(children: [

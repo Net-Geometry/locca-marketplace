@@ -37,16 +37,16 @@ class _InterestScreenState extends State<InterestScreen> {
         child: GetBuilder<CategoryController>(builder: (categoryController) {
           return categoryController.categoryList != null ? categoryController.categoryList!.isNotEmpty ? Center(
             child: Container(
-              width: Dimensions.WEB_MAX_WIDTH,
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              width: Dimensions.webMaxWidth,
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Text('choose_your_interests'.tr, style: robotoMedium.copyWith(fontSize: 22)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text('get_personalized_recommendations'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Expanded(
                   child: GridView.builder(
@@ -60,14 +60,14 @@ class _InterestScreenState extends State<InterestScreen> {
                       return InkWell(
                         onTap: () => categoryController.addInterestSelection(index),
                         child: Container(
-                          margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                           padding: const EdgeInsets.symmetric(
-                            vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL,
+                            vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall,
                           ),
                           decoration: BoxDecoration(
                             color: categoryController.interestSelectedList![index] ? Theme.of(context).primaryColor
                                 : Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
                           ),
                           alignment: Alignment.center,
@@ -77,7 +77,7 @@ class _InterestScreenState extends State<InterestScreen> {
                                   '/${categoryController.categoryList![index].image}',
                               height: 30, width: 30,
                             ),
-                            const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Flexible(child: Text(
                               categoryController.categoryList![index].name!,
                               style: robotoMedium.copyWith(

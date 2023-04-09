@@ -71,16 +71,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Center(child: FooterView(
                 minHeight: 0.45,
-                child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   Text(
                     'first_name'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   MyTextField(
                     hintText: 'first_name'.tr,
                     controller: _firstNameController,
@@ -89,13 +89,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     inputType: TextInputType.name,
                     capitalization: TextCapitalization.words,
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Text(
                     'last_name'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   MyTextField(
                     hintText: 'last_name'.tr,
                     controller: _lastNameController,
@@ -104,13 +104,13 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     inputType: TextInputType.name,
                     capitalization: TextCapitalization.words,
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Text(
                     'email'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   MyTextField(
                     hintText: 'email'.tr,
                     controller: _emailController,
@@ -118,19 +118,19 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                     inputAction: TextInputAction.done,
                     inputType: TextInputType.emailAddress,
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Row(children: [
                     Text(
                       'phone'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                     Text('(${'non_changeable'.tr})', style: robotoRegular.copyWith(
                       fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).colorScheme.error,
                     )),
                   ]),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   MyTextField(
                     hintText: 'phone'.tr,
                     controller: _phoneController,
@@ -141,7 +141,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
                   //
                   ResponsiveHelper.isDesktop(context) ? Padding(
-                    padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                     child: UpdateProfileButton(isLoading: userController.isLoading, onPressed: () {
                       return _updateProfile(userController);
                     }),
@@ -201,7 +201,7 @@ class UpdateProfileButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return !isLoading ? CustomButton(
       onPressed: onPressed,
-      margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       buttonText: 'update'.tr,
     ) : const Center(child: CircularProgressIndicator());
   }

@@ -30,7 +30,7 @@ class BannerView1 extends StatelessWidget {
       return (bannerList != null && bannerList.isEmpty) ? const SizedBox() : Container(
         width: MediaQuery.of(context).size.width,
         height: GetPlatform.isDesktop ? 500 : MediaQuery.of(context).size.width * 0.45,
-        padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_DEFAULT),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         child: bannerList != null ? Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -84,11 +84,11 @@ class BannerView1 extends StatelessWidget {
                     child: Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                       ),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: GetBuilder<SplashController>(builder: (splashController) {
                           return CustomImage(
                             image: '$baseUrl/${bannerList[index]}',
@@ -102,7 +102,7 @@ class BannerView1 extends StatelessWidget {
               ),
             ),
 
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: bannerList.map((bnr) {
@@ -121,7 +121,7 @@ class BannerView1 extends StatelessWidget {
           duration: const Duration(seconds: 2),
           enabled: bannerList == null,
           child: Container(margin: const EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             color: Colors.grey[300],
           )),
         ),

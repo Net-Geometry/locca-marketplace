@@ -17,10 +17,10 @@ class RateReviewScreen extends StatefulWidget {
   const RateReviewScreen({Key? key, required this.orderDetailsList, required this.deliveryMan, required this.orderID}) : super(key: key);
 
   @override
-  _RateReviewScreenState createState() => _RateReviewScreenState();
+  RateReviewScreenState createState() => RateReviewScreenState();
 }
 
-class _RateReviewScreenState extends State<RateReviewScreen> with TickerProviderStateMixin {
+class RateReviewScreenState extends State<RateReviewScreen> with TickerProviderStateMixin {
   TabController? _tabController;
 
   @override
@@ -38,7 +38,7 @@ class _RateReviewScreenState extends State<RateReviewScreen> with TickerProvider
       body: Column(children: [
         Center(
           child: Container(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             color: Theme.of(context).cardColor,
             child: TabBar(
               controller: _tabController,

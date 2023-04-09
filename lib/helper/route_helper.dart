@@ -70,7 +70,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_deta
 import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_car_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/select_map_location.dart';
-import 'package:sixam_mart/view/screens/taxi_booking/taxi_coupon_screen/TaxiCouponScreen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/taxi_coupon/taxi_coupon_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_completed_confermation/trip_completed_confirmation_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_history/trip_history_screen.dart';
 import 'package:sixam_mart/view/screens/update/update_screen.dart';
@@ -376,11 +376,11 @@ class RouteHelper {
       return getRoute(CampaignScreen(campaign: data));
     }),
     GetPage(name: html, page: () => HtmlViewerScreen(
-      htmlType: Get.parameters['page'] == 'terms-and-condition' ? HtmlType.TERMS_AND_CONDITION
-          : Get.parameters['page'] == 'privacy-policy' ? HtmlType.PRIVACY_POLICY
-          : Get.parameters['page'] == 'shipping-policy' ? HtmlType.SHIPPING_POLICY
-          : Get.parameters['page'] == 'cancellation-policy' ? HtmlType.CANCELATION
-          : Get.parameters['page'] == 'refund-policy' ? HtmlType.REFUND : HtmlType.ABOUT_US,
+      htmlType: Get.parameters['page'] == 'terms-and-condition' ? HtmlType.termsAndCondition
+          : Get.parameters['page'] == 'privacy-policy' ? HtmlType.privacyPolicy
+          : Get.parameters['page'] == 'shipping-policy' ? HtmlType.shippingPolicy
+          : Get.parameters['page'] == 'cancellation-policy' ? HtmlType.cancellation
+          : Get.parameters['page'] == 'refund-policy' ? HtmlType.refund : HtmlType.aboutUs,
     )),
     GetPage(name: categories, page: () => getRoute(const CategoryScreen())),
     GetPage(name: categoryItem, page: () {
@@ -480,7 +480,7 @@ class RouteHelper {
     }else if(GetPlatform.isIOS) {
       minimumVersion = Get.find<SplashController>().configModel!.appMinimumVersionIos;
     }
-    return AppConstants.APP_VERSION < minimumVersion! ? const UpdateScreen(isUpdate: true)
+    return AppConstants.appVersion < minimumVersion! ? const UpdateScreen(isUpdate: true)
         : Get.find<SplashController>().configModel!.maintenanceMode! ? const UpdateScreen(isUpdate: false)
         : Get.find<LocationController>().getUserAddress() == null
         ? AccessLocationScreen(fromSignUp: false, fromHome: false, route: Get.currentRoute) : navigateTo;

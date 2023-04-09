@@ -42,7 +42,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
   Widget build(BuildContext context) {
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       child: GetBuilder<BookingCheckoutController>(
         builder: (bookingCheckoutController) {
 
@@ -55,7 +55,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
           return Column(
             children: [
               Container(
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(5)),
                   color: Theme.of(context).cardColor,
@@ -66,7 +66,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                       width: 48, height: 46,
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/${widget.vehicle.carImages!.isNotEmpty ? widget.vehicle.carImages![0] : ''}',
                     ),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                    const SizedBox(width: Dimensions.paddingSizeDefault),
 
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,7 +87,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                 ),
 
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Container(
                 decoration: BoxDecoration(
@@ -95,7 +95,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1)]),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(
                     children: [
                       Row(
@@ -106,7 +106,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                           Image.asset(Images.edit, width: 16, height: 16),
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       SizedBox(
                         height: 90,
@@ -155,7 +155,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                                 ),
                               ],
                             ),
-                            const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                            const SizedBox(width: Dimensions.paddingSizeDefault),
                             Expanded(
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -183,7 +183,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                           ],
                         ),
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       Row(
                         children: [
@@ -191,9 +191,9 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                             height: 33,
                             width: 33, alignment: Alignment.center,
                             decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
-                            child: Image.asset(Images.hour_cost,width: 20,height: 20,),
+                            child: Image.asset(Images.hourCost,width: 20,height: 20,),
                           ),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.paddingSizeDefault,),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -203,16 +203,16 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                           )
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+                      const SizedBox(height: Dimensions.paddingSizeDefault,),
                       Row(
                         children: [
                           Container(
                             height: 33,
                             width: 33, alignment: Alignment.center,
                             decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
-                            child: Image.asset(Images.ride_return,width: 20,height: 20,),
+                            child: Image.asset(Images.rideReturn,width: 20,height: 20,),
                           ),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.paddingSizeDefault,),
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
@@ -228,14 +228,14 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                 ),
 
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              const SizedBox(height: Dimensions.paddingSizeDefault,),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: const BorderRadius.all(Radius.circular(5)),
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                   child: GetBuilder<CouponController>(
                     builder: (couponController) {
                       return Column(
@@ -258,11 +258,11 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
 
                           bookingCheckoutController.showCouponSection ? Container(
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               border: Border.all(color: Theme.of(context).primaryColor),
                             ),
                             child: Row(children: [
@@ -293,7 +293,6 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                               InkWell(
                                 onTap: () {
                                   String couponCode = _couponTextController.text.trim();
-                                  print('---------discount : ${couponController.discount}');
                                   if(couponController.discount! < 1) {
                                     if(couponCode.isNotEmpty && !couponController.isLoading) {
                                       couponController.applyTaxiCoupon(couponCode, widget.filterBody.distance! * (widget.filterBody.fareCategory == 'hourly'
@@ -336,7 +335,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   ),
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Container(
                 width: double.infinity,
@@ -345,12 +344,12 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                   child:Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('add_special_note'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       Container(
                         decoration: BoxDecoration(
@@ -372,7 +371,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
 
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              const SizedBox(height: Dimensions.paddingSizeDefault,),
               Container(
                 width: double.infinity,
                 decoration: BoxDecoration(
@@ -380,29 +379,29 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                   child:Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('bill_details'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
                             billDetailsItem('subtotal'.tr, PriceConverter.convertPrice(subTotalPrice)),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             billDetailsItem('vat'.tr, '(+) ${PriceConverter.convertPrice(vatTax)}'),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             billDetailsItem('service_fee'.tr, '(+) ${PriceConverter.convertPrice(serviceFee)}'),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             billDetailsItem('coupon_discount'.tr, '(-) ${PriceConverter.convertPrice(bookingCheckoutController.couponDiscount)}'),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             billDetailsItem('advance_booking_fee'.tr, '(+) ${PriceConverter.convertPrice(30)}', isPrimary: true),
                           ],
@@ -412,7 +411,7 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   ),
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Container(
                 width: double.infinity,
@@ -421,24 +420,24 @@ class _BookingDetailsInfoState extends State<BookingDetailsInfo> {
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
                   child: Column(
                     children: [
                       Row(
                         children: [
                           Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.paddingSizeDefault,),
                           Expanded(child: Text('advanced_booking_free_should_be_pay'.tr,style: robotoRegular.copyWith(
                             fontSize: Dimensions.fontSizeSmall,
                             color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5)
                           ),))
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL,),
+                      const SizedBox(height: Dimensions.paddingSizeSmall,),
                       Row(
                         children: [
                           Icon(Icons.star,color: Theme.of(context).primaryColor,size: 8,),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                          const SizedBox(width: Dimensions.paddingSizeDefault,),
                           Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,

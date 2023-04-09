@@ -15,10 +15,10 @@ class TripHistoryScreen extends StatefulWidget {
   const TripHistoryScreen({Key? key}) : super(key: key);
 
   @override
-  _TripHistoryScreenState createState() => _TripHistoryScreenState();
+  TripHistoryScreenState createState() => TripHistoryScreenState();
 }
 
-class _TripHistoryScreenState extends State<TripHistoryScreen> with TickerProviderStateMixin {
+class TripHistoryScreenState extends State<TripHistoryScreen> with TickerProviderStateMixin {
   TabController? _tabController;
   late bool _isLoggedIn;
 
@@ -44,7 +44,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> with TickerProvid
 
             Center(
               child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 child: TabBar(
                   padding: const EdgeInsets.symmetric(horizontal: 30),
                   controller: _tabController,
@@ -67,7 +67,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> with TickerProvid
                 ),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+            const SizedBox(height: Dimensions.paddingSizeDefault,),
             Expanded(child: TabBarView(
               controller: _tabController,
               children: const [

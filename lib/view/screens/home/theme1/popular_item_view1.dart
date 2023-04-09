@@ -40,21 +40,21 @@ class PopularItemView1 extends StatelessWidget {
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
               itemCount: itemList.length > 10 ? 10 : itemList.length,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: const EdgeInsets.fromLTRB(2, 2, Dimensions.PADDING_SIZE_SMALL, 2),
+                  padding: const EdgeInsets.fromLTRB(2, 2, Dimensions.paddingSizeSmall, 2),
                   child: InkWell(
                     onTap: () {
                       Get.find<ItemController>().navigateToItemPage(itemList[index], context);
                     },
                     child: Container(
                       height: 90, width: 250,
-                      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(
                           color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!,
                           blurRadius: 5, spreadRadius: 1,
@@ -64,7 +64,7 @@ class PopularItemView1 extends StatelessWidget {
 
                         Stack(children: [
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
                                   '/${itemList[index].image}',
@@ -80,14 +80,14 @@ class PopularItemView1 extends StatelessWidget {
 
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text(
                                 itemList[index].name!,
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Text(
                                 itemList[index].storeName!,
@@ -110,7 +110,7 @@ class PopularItemView1 extends StatelessWidget {
                                         decoration: TextDecoration.lineThrough,
                                       ), textDirection: TextDirection.ltr,
                                     )) : const SizedBox(),
-                                    SizedBox(width: itemList[index].discount! > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                                    SizedBox(width: itemList[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
                                     Text(
                                       PriceConverter.convertPrice(
                                         itemController.getStartingPrice(itemList[index]), discount: itemList[index].discount,
@@ -156,17 +156,17 @@ class PopularItemShimmer extends StatelessWidget {
       shrinkWrap: true,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Padding(
-          padding: const EdgeInsets.fromLTRB(2, 2, Dimensions.PADDING_SIZE_SMALL, 2),
+          padding: const EdgeInsets.fromLTRB(2, 2, Dimensions.paddingSizeSmall, 2),
           child: Container(
             height: 90, width: 250,
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(
                 color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                 blurRadius: 5, spreadRadius: 1,
@@ -181,14 +181,14 @@ class PopularItemShimmer extends StatelessWidget {
                 Container(
                   height: 80, width: 80,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Colors.grey[300],
                   ),
                 ),
 
                 Expanded(
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                       Container(height: 15, width: 100, color: Colors.grey[300]),
                       const SizedBox(height: 5),
@@ -201,7 +201,7 @@ class PopularItemShimmer extends StatelessWidget {
                       Row(children: [
                         Expanded(
                           child: Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                            const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Container(height: 10, width: 40, color: Colors.grey[300]),
                             Container(height: 15, width: 40, color: Colors.grey[300]),
                           ]),

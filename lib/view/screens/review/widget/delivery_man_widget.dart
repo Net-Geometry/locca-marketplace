@@ -14,10 +14,10 @@ class DeliveryManWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         boxShadow: [BoxShadow(
           color: Colors.grey[Get.isDarkMode ? 700 : 300]!,
           blurRadius: 5, spreadRadius: 1,

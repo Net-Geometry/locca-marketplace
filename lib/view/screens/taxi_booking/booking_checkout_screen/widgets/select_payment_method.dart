@@ -15,18 +15,18 @@ class SelectPaymentMethod extends StatelessWidget {
     return GetBuilder<BookingCheckoutController>(
       builder: (bookingCheckoutController) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisAlignment: MainAxisAlignment.center,
 
             children: [
 
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              const SizedBox(height: Dimensions.paddingSizeDefault,),
 
 
               Image.asset(Images.digitalPay, scale: 2),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
               // Column(
               //   mainAxisAlignment: MainAxisAlignment.center,
@@ -53,7 +53,7 @@ class SelectPaymentMethod extends StatelessWidget {
               // ),
 
               TaxiPaymentButton(
-                icon: Images.cash_on_delivery,
+                icon: Images.cashOnDelivery,
                 title: 'cash_on_delivery'.tr,
                 subtitle: 'pay_your_payment_after_getting_item'.tr,
                 isSelected: bookingCheckoutController.paymentMethodIndex == 0,
@@ -61,7 +61,7 @@ class SelectPaymentMethod extends StatelessWidget {
               ),
 
               TaxiPaymentButton(
-                icon: Images.digital_payment,
+                icon: Images.digitalPayment,
                 title: 'digital_payment'.tr,
                 subtitle: 'faster_and_safe_way'.tr,
                 isSelected: bookingCheckoutController.paymentMethodIndex == 1,
@@ -75,7 +75,7 @@ class SelectPaymentMethod extends StatelessWidget {
                 isSelected: bookingCheckoutController.paymentMethodIndex == 2,
                 onTap: () => bookingCheckoutController.setPaymentMethod(2),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
             ],
           ),
@@ -91,19 +91,19 @@ class SelectPaymentMethod extends StatelessWidget {
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
       child: Padding(
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Row(
               children: [
                 Image.asset(Images.paypal,width: 15,height: 18.30),
-                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                const SizedBox(width: Dimensions.paddingSizeExtraLarge),
                 Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('paypal'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     Text('faster_and_safer_way_to_send_money'.tr,style: robotoRegular.copyWith(
                         color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.4),

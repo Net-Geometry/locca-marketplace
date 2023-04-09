@@ -16,12 +16,12 @@ class TopRatedCars extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
         Text(
           'top_rated_cars'.tr,
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         GetBuilder<RiderController>(
           builder: (riderController) {
@@ -33,7 +33,7 @@ class TopRatedCars extends StatelessWidget {
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context,index){
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: 5),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 5),
                   child: InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getSelectRideMapLocationRoute("initial", null, riderController.topRatedVehicleModel!.vehicles![index])),
                     child: Container(
@@ -43,7 +43,7 @@ class TopRatedCars extends StatelessWidget {
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, offset: const Offset(0, 3.75), blurRadius: 9.29)],
                       ),
                       child: Padding(
-                        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                         child: Column(
                             children: [
                               Expanded(
@@ -65,14 +65,14 @@ class TopRatedCars extends StatelessWidget {
                                   ],
                                 ),
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                               Align(
                                   alignment: Alignment.centerLeft,
                                   child: Text(
                                     riderController.topRatedVehicleModel!.vehicles![index].name!,
                                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Row(
                                 children: [
@@ -81,7 +81,7 @@ class TopRatedCars extends StatelessWidget {
                                       child: CustomImage(height: 18, width: 18, image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/'
                                           '${riderController.topRatedVehicleModel!.vehicles![index].provider != null ? riderController.topRatedVehicleModel!.vehicles![index].provider!.logo : ''}'),
                                   ),
-                                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                   Text(
                                       riderController.topRatedVehicleModel!.vehicles![index].provider != null ? riderController.topRatedVehicleModel!.vehicles![index].provider!.name! : '',

@@ -30,10 +30,10 @@ class ModuleView extends StatelessWidget {
 
       splashController.moduleList != null ? splashController.moduleList!.isNotEmpty ? GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 3, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-          crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, childAspectRatio: (1/1),
+          crossAxisCount: 3, mainAxisSpacing: Dimensions.paddingSizeSmall,
+          crossAxisSpacing: Dimensions.paddingSizeSmall, childAspectRatio: (1/1),
         ),
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         itemCount: splashController.moduleList!.length,
         shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
@@ -41,20 +41,20 @@ class ModuleView extends StatelessWidget {
             onTap: () => splashController.switchModule(index, true),
             child: Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 color: Theme.of(context).cardColor,
                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, spreadRadius: 1, blurRadius: 5)],
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
                     height: 50, width: 50,
                   ),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Center(child: Text(
                   splashController.moduleList![index].moduleName!,
@@ -67,15 +67,15 @@ class ModuleView extends StatelessWidget {
           );
         },
       ) : Center(child: Padding(
-        padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_SMALL), child: Text('no_module_found'.tr),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall), child: Text('no_module_found'.tr),
       )) : ModuleShimmer(isEnabled: splashController.moduleList == null),
-      const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+      const SizedBox(height: Dimensions.paddingSizeLarge),
 
       Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         child: TitleWidget(title: 'deliver_to'.tr),
       ),
-      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
       GetBuilder<LocationController>(builder: (locationController) {
         List<AddressModel?> addressList = [];
         if(Get.find<AuthController>().isLoggedIn() && locationController.addressList != null) {
@@ -102,11 +102,11 @@ class ModuleView extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             itemCount: addressList.length,
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             itemBuilder: (context, index) {
               return Container(
                 width: 300,
-                padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                 child: AddressWidget(
                   address: addressList[index],
                   fromAddress: false,
@@ -141,16 +141,16 @@ class ModuleShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3, mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
-        crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL, childAspectRatio: (1/1),
+        crossAxisCount: 3, mainAxisSpacing: Dimensions.paddingSizeSmall,
+        crossAxisSpacing: Dimensions.paddingSizeSmall, childAspectRatio: (1/1),
       ),
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       itemCount: 6,
       shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
         return Container(
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             color: Theme.of(context).cardColor,
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),
@@ -161,9 +161,9 @@ class ModuleShimmer extends StatelessWidget {
 
               Container(
                 height: 50, width: 50,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.grey[300]),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Center(child: Container(height: 15, width: 50, color: Colors.grey[300])),
 
@@ -187,17 +187,17 @@ class AddressShimmer extends StatelessWidget {
         physics: const BouncingScrollPhysics(),
         itemCount: 5,
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         itemBuilder: (context, index) {
           return Container(
             width: 300,
-            padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
             child: Container(
-              padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_DEFAULT
-                  : Dimensions.PADDING_SIZE_SMALL),
+              padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault
+                  : Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
               ),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -205,14 +205,14 @@ class AddressShimmer extends StatelessWidget {
                   Icons.location_on,
                   size: ResponsiveHelper.isDesktop(context) ? 50 : 40, color: Theme.of(context).primaryColor,
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(
                   child: Shimmer(
                     duration: const Duration(seconds: 2),
                     enabled: isEnabled,
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                       Container(height: 15, width: 100, color: Colors.grey[300]),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Container(height: 10, width: 150, color: Colors.grey[300]),
                     ]),
                   ),

@@ -26,7 +26,7 @@ class ItemsView extends StatefulWidget {
   final bool showTheme1Store;
   final Function(String type)? onVegFilterTap;
   const ItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
-    this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL), this.noDataText,
+    this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
     this.isCampaign = false, this.inStorePage = false, this.type, this.onVegFilterTap, this.isFeatured = false, this.showTheme1Store = false}) : super(key: key);
 
   @override
@@ -57,8 +57,8 @@ class _ItemsViewState extends State<ItemsView> {
       !isNull ? length > 0 ? GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
+          crossAxisSpacing: Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
           childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : widget.showTheme1Store ? 1.9 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),
@@ -79,8 +79,8 @@ class _ItemsViewState extends State<ItemsView> {
       ) : GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
+          crossAxisSpacing: Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
           childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : widget.showTheme1Store ? 1.9 : 4,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
         ),

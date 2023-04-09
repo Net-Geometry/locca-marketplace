@@ -17,7 +17,7 @@ class ModuleWidget extends StatelessWidget {
         width: 70,
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.RADIUS_DEFAULT)),
+          borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.radiusDefault)),
           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, spreadRadius: 0.5, blurRadius: 5)],
         ),
         child: SingleChildScrollView(
@@ -25,16 +25,16 @@ class ModuleWidget extends StatelessWidget {
           child: ListView.builder(
             shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
             itemCount: splashController.moduleList!.length,
-            padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
             itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: Tooltip(
                   message: splashController.moduleList![index].moduleName,
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
-                    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                   ),
                   textStyle: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
                   preferBelow: false,
@@ -46,7 +46,7 @@ class ModuleWidget extends StatelessWidget {
                       backgroundColor: Theme.of(context).primaryColor.withAlpha((splashController.module != null
                           && splashController.moduleList![index].id == splashController.module!.id) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
                       child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
                           image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
                           height: 30, width: 30,

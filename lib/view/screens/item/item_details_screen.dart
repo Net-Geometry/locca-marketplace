@@ -111,9 +111,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons,
           ) : Column(children: [
             Expanded(child: Scrollbar(child: SingleChildScrollView(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               physics: const BouncingScrollPhysics(),
-              child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(
+              child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ItemImageView(item: itemController.item),
@@ -121,7 +121,6 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
 
                   Builder(
                     builder: (context) {
-                      print('~~~~~~~1${(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)}');
                       return ItemTitleView(
                         item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item!.availableDateStarts != null,
                         inStock: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0),
@@ -138,7 +137,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     itemBuilder: (context, index) {
                       return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(itemController.item!.choiceOptions![index].title!, style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                         GridView.builder(
                           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 3,
@@ -156,7 +155,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               },
                               child: Container(
                                 alignment: Alignment.center,
-                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                                 decoration: BoxDecoration(
                                   color: itemController.variationIndex![index] != i ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
                                   borderRadius: BorderRadius.circular(5),
@@ -172,11 +171,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             );
                           },
                         ),
-                        SizedBox(height: index != itemController.item!.choiceOptions!.length-1 ? Dimensions.PADDING_SIZE_LARGE : 0),
+                        SizedBox(height: index != itemController.item!.choiceOptions!.length-1 ? Dimensions.paddingSizeLarge : 0),
                       ]);
                     },
                   ),
-                  itemController.item!.choiceOptions!.isNotEmpty ? const SizedBox(height: Dimensions.PADDING_SIZE_LARGE) : const SizedBox(),
+                  itemController.item!.choiceOptions!.isNotEmpty ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
                   // Quantity
                   Row(children: [
@@ -198,7 +197,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             }
                           },
                           child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                             child: Icon(Icons.remove, size: 20),
                           ),
                         ),
@@ -212,34 +211,34 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         InkWell(
                           onTap: () => itemController.cartIndex != -1 ? Get.find<CartController>().setQuantity(true, itemController.cartIndex, stock) :  itemController.setQuantity(true, stock),
                           child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                             child: Icon(Icons.add, size: 20),
                           ),
                         ),
                       ]),
                     ),
                   ]),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   GetBuilder<CartController>(builder: (cartController) {
                     return Row(children: [
                       Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ? (cartController.cartList[itemController.cartIndex].discountedPrice! * cartController.cartList[itemController.cartIndex].quantity!)
-                          : priceWithAddons ?? 0.0), textDirection: TextDirection.ltr, style:robotoBold.copyWith(
+                          : priceWithAddons), textDirection: TextDirection.ltr, style:robotoBold.copyWith(
                         color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                       )),
                     ]);
                   }),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                   (itemController.item!.description != null && itemController.item!.description!.isNotEmpty) ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('description'.tr, style: robotoMedium),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Text(itemController.item!.description!, style: robotoRegular),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
                     ],
                   ) : const SizedBox(),
                 ],
@@ -248,10 +247,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
 
             Builder(
               builder: (context) {
-                print('~~~~~~~~~${(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)}');
                 return Container(
                   width: 1170,
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: CustomButton(
                     buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
                         : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,

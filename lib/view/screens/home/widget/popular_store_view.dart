@@ -37,7 +37,7 @@ class PopularStoreView extends StatelessWidget {
             padding: EdgeInsets.fromLTRB(10, isPopular ? 2 : 15, 10, 10),
             child: TitleWidget(
               title: isFeatured ? 'featured_stores'.tr : isPopular ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                  ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}',
+                  ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}',
               onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isFeatured ? 'featured' : isPopular ? 'popular' : 'latest')),
             ),
           ),
@@ -48,11 +48,11 @@ class PopularStoreView extends StatelessWidget {
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
               itemCount: storeList.length > 10 ? 10 : storeList.length,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
                   child: InkWell(
                     onTap: () {
                       if(isFeatured && Get.find<SplashController>().moduleList != null) {
@@ -73,7 +73,7 @@ class PopularStoreView extends StatelessWidget {
                       width: 200,
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(
                           color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!,
                           blurRadius: 5, spreadRadius: 1,
@@ -83,7 +83,7 @@ class PopularStoreView extends StatelessWidget {
 
                         Stack(children: [
                           ClipRRect(
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
                                   '/${storeList[index].coverPhoto}',
@@ -97,7 +97,7 @@ class PopularStoreView extends StatelessWidget {
                           ),
                           storeController.isOpenNow(storeList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
                           Positioned(
-                            top: Dimensions.PADDING_SIZE_EXTRA_SMALL, right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+                            top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
                             child: GetBuilder<WishListController>(builder: (wishController) {
                               bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
                               return InkWell(
@@ -110,9 +110,9 @@ class PopularStoreView extends StatelessWidget {
                                   }
                                 },
                                 child: Container(
-                                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
-                                    color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   ),
                                   child: Icon(
                                     isWished ? Icons.favorite : Icons.favorite_border,  size: 15,
@@ -126,7 +126,7 @@ class PopularStoreView extends StatelessWidget {
 
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text(
                                 storeList[index].name ?? '',
@@ -172,16 +172,16 @@ class PopularStoreShimmer extends StatelessWidget {
       shrinkWrap: true,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Container(
           height: 150,
           width: 200,
-          margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
           decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)]
           ),
           child: Shimmer(
@@ -191,14 +191,14 @@ class PopularStoreShimmer extends StatelessWidget {
               Container(
                 height: 90, width: 200,
                 decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                     color: Colors.grey[300]
                 ),
               ),
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     Container(height: 10, width: 100, color: Colors.grey[300]),
                     const SizedBox(height: 5),

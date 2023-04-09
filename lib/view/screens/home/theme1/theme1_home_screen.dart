@@ -39,20 +39,20 @@ class Theme1HomeScreen extends StatelessWidget {
           floating: true, elevation: 0, automaticallyImplyLeading: false,
           backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
           title: Center(child: Container(
-            width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).colorScheme.background,
+            width: Dimensions.webMaxWidth, height: 50, color: Theme.of(context).colorScheme.background,
             child: Row(children: [
               (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                 onTap: () => splashController.removeModule(),
-                child: Image.asset(Images.module_icon, height: 22, width: 22),
+                child: Image.asset(Images.moduleIcon, height: 22, width: 22),
               ) : const SizedBox(),
               SizedBox(width: (splashController.module != null && splashController.configModel!.module
-                  == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  == null) ? Dimensions.paddingSizeExtraSmall : 0),
               Expanded(child: InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    vertical: Dimensions.PADDING_SIZE_SMALL,
-                    horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
+                    vertical: Dimensions.paddingSizeSmall,
+                    horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
                   ),
                   child: GetBuilder<LocationController>(builder: (locationController) {
                     return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
@@ -101,25 +101,25 @@ class Theme1HomeScreen extends StatelessWidget {
         !showMobileModule ? SliverPersistentHeader(
           pinned: true,
           delegate: SliverDelegate(child: Center(child: Container(
-            height: 50, width: Dimensions.WEB_MAX_WIDTH,
+            height: 50, width: Dimensions.webMaxWidth,
             color: Theme.of(context).colorScheme.background,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
             child: InkWell(
               onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(25),
                   boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                 ),
                 child: Row(children: [
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Icon(
                     Icons.search, size: 25,
                     color: Theme.of(context).hintColor,
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Expanded(child: Text(
                     Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                         ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
@@ -135,7 +135,7 @@ class Theme1HomeScreen extends StatelessWidget {
 
         SliverToBoxAdapter(
           child: Center(child: SizedBox(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               const BannerView1(isFeatured: false),
@@ -168,8 +168,8 @@ class Theme1HomeScreen extends StatelessWidget {
                     isStore: true, items: null, showTheme1Store: true,
                     stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
                     padding: EdgeInsets.symmetric(
-                      horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,
-                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0,
+                      horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
                     ),
                   ),
                 );

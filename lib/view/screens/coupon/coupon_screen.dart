@@ -52,16 +52,16 @@ class _CouponScreenState extends State<CouponScreen> {
           child: Scrollbar(child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Center(child: FooterView(
-              child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: GridView.builder(
+              child: SizedBox(width: Dimensions.webMaxWidth, child: GridView.builder(
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  mainAxisSpacing: Dimensions.PADDING_SIZE_SMALL, crossAxisSpacing: Dimensions.PADDING_SIZE_SMALL,
+                  mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
                   childAspectRatio: ResponsiveHelper.isMobile(context) ? 2.6 : 2.4,
                 ),
                 itemCount: couponController.couponList!.length,
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 itemBuilder: (context, index) {
                   return InkWell(
                     onTap: () {
@@ -75,11 +75,11 @@ class _CouponScreenState extends State<CouponScreen> {
                     child: Stack(children: [
 
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: Transform.rotate(
                           angle: Get.find<LocalizationController>().isLtr ? 0 : pi,
                           child: Image.asset(
-                            Images.coupon_bg,
+                            Images.couponBg,
                             height: ResponsiveHelper.isMobilePhone() ? 130 : 140, width: MediaQuery.of(context).size.width,
                             color: Theme.of(context).primaryColor, fit: BoxFit.cover,
                           ),
@@ -104,14 +104,14 @@ class _CouponScreenState extends State<CouponScreen> {
                                 style: robotoRegular.copyWith(color: Theme.of(context).cardColor),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Text(
                                 '${couponController.couponList![index].discount}${couponController.couponList![index].discountType == 'percent' ? '%'
                                     : Get.find<SplashController>().configModel!.currencySymbol} off',
                                 style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Row(children: [
                                 Text(
@@ -119,7 +119,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                   style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 Text(
                                   couponController.couponList![index].expireDate!,
                                   style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
@@ -133,7 +133,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                   style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 couponController.couponList![index].store == null ?  Flexible(child: Text(
                                   '${couponController.couponList![index].couponType!.tr}${couponController.couponList![index].couponType
                                       == 'store_wise' ? ' (${couponController.couponList![index].data})' : ''}',
@@ -154,7 +154,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                   style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 Text(
                                   PriceConverter.convertPrice(couponController.couponList![index].minPurchase),
                                   style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
@@ -168,7 +168,7 @@ class _CouponScreenState extends State<CouponScreen> {
                                   style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 Text(
                                   PriceConverter.convertPrice(couponController.couponList![index].maxDiscount),
                                   style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),

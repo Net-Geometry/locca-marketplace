@@ -33,27 +33,27 @@ class WebPopularStoreView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(10, 15, 10, 10),
           child: TitleWidget(title: isPopular ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-              ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.APP_NAME}'),
+              ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}'),
         ),
 
         storeList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, childAspectRatio: (1/0.7),
-            crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+            crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           itemCount: storeList.length > 5 ? 6 : storeList.length,
           itemBuilder: (context, index){
             if(index == 5) {
               return InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
                 child: Container(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     boxShadow: [BoxShadow(
                       color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                       blurRadius: 5, spreadRadius: 1,
@@ -79,7 +79,7 @@ class WebPopularStoreView extends StatelessWidget {
                 width: 500,
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   boxShadow: [BoxShadow(
                     color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                     blurRadius: 5, spreadRadius: 1,
@@ -89,7 +89,7 @@ class WebPopularStoreView extends StatelessWidget {
 
                   Stack(children: [
                     ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
                             '/${storeList[index].coverPhoto}',
@@ -103,7 +103,7 @@ class WebPopularStoreView extends StatelessWidget {
                     ),
                     storeController.isOpenNow(storeList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
                     Positioned(
-                      top: Dimensions.PADDING_SIZE_EXTRA_SMALL, right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+                      top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
                       child: GetBuilder<WishListController>(builder: (wishController) {
                         bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
                         return InkWell(
@@ -116,9 +116,9 @@ class WebPopularStoreView extends StatelessWidget {
                             }
                           },
                           child: Container(
-                            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             ),
                             child: Icon(
                               isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
@@ -132,21 +132,21 @@ class WebPopularStoreView extends StatelessWidget {
 
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text(
                           storeList[index].name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Text(
                           storeList[index].address!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         RatingBar(
                           rating: storeList[index].avgRating,
@@ -176,18 +176,18 @@ class PopularStoreShimmer extends StatelessWidget {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3, childAspectRatio: (1/0.7),
-        crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+        crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
       ),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
       itemCount: 6,
       itemBuilder: (context, index){
         return Container(
           width: 500,
           decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)]
           ),
           child: Shimmer(
@@ -197,14 +197,14 @@ class PopularStoreShimmer extends StatelessWidget {
               Container(
                 height: 120, width: 500,
                 decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                     color: Colors.grey[300]
                 ),
               ),
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     Container(height: 15, width: 100, color: Colors.grey[300]),
                     const SizedBox(height: 5),

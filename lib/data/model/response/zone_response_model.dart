@@ -140,10 +140,10 @@ class Pivot {
   Pivot.fromJson(Map<String, dynamic> json) {
     zoneId = json['zone_id'];
     moduleId = json['module_id'];
-    perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : null;
-    minimumShippingCharge = json['minimum_shipping_charge'] != null ? json['minimum_shipping_charge'].toDouble() : null;
-    maximumShippingCharge = json['maximum_shipping_charge'] != null ? json['maximum_shipping_charge'].toDouble() : null;
-    maximumCodOrderAmount = json['maximum_cod_order_amount'] != null ? json['maximum_cod_order_amount'].toDouble() : null;
+    perKmShippingCharge = json['per_km_shipping_charge']?.toDouble();
+    minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
+    maximumShippingCharge = json['maximum_shipping_charge']?.toDouble();
+    maximumCodOrderAmount = json['maximum_cod_order_amount']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {

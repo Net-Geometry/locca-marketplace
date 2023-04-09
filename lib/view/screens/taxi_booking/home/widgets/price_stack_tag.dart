@@ -25,11 +25,11 @@ class ReviewStackTag extends StatelessWidget {
           ),
 
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL,vertical:Dimensions.PADDING_SIZE_EXTRA_SMALL ),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall,vertical:Dimensions.paddingSizeExtraSmall ),
             child: Row(
               children: [
                 Image.asset(
-                  Images.star_fill,
+                  Images.starFill,
                   width: 10,
                   height: 10,
                 ),

@@ -22,11 +22,11 @@ class LocationSearchDialog extends StatelessWidget {
 
     return Scrollable(viewportBuilder: (context,viewPortOffset) => Container(
       margin: EdgeInsets.only(top: ResponsiveHelper.isWeb() ? 80 : 0),
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       alignment: Alignment.topCenter,
       child: Material(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
-        child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: TypeAheadField(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+        child: SizedBox(width: Dimensions.webMaxWidth, child: TypeAheadField(
           textFieldConfiguration: TextFieldConfiguration(
             controller: controller,
             textInputAction: TextInputAction.search,
@@ -53,7 +53,7 @@ class LocationSearchDialog extends StatelessWidget {
           },
           itemBuilder: (context, PredictionModel suggestion) {
             return Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Row(children: [
                 const Icon(Icons.location_on),
                 Expanded(

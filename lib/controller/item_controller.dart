@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -152,12 +153,18 @@ class ItemController extends GetxController implements GetxService {
       }else {
         for (var element in item.choiceOptions!) {
           _variationIndex!.add(0);
+          if (kDebugMode) {
+            print(element);
+          }
         }
       }
       _quantity = 1;
       for (var addOn in item.addOns!) {
         _addOnActiveList.add(false);
         _addOnQtyList.add(1);
+        if (kDebugMode) {
+          print(addOn);
+        }
       }
       setExistInCart(item, notify: false);
     }
@@ -302,6 +309,9 @@ class ItemController extends GetxController implements GetxService {
       _reviewList.add('');
       _loadingList.add(false);
       _submitList.add(false);
+      if (kDebugMode) {
+        print(orderDetails);
+      }
     }
   }
 

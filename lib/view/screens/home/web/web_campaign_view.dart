@@ -26,18 +26,18 @@ class WebCampaignView extends StatelessWidget {
       children: [
 
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: Text('campaigns'.tr, style: robotoMedium.copyWith(fontSize: 24)),
         ),
 
         campaignController.itemCampaignList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 4, childAspectRatio: (1/1.1),
-            mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE, crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+            mainAxisSpacing: Dimensions.paddingSizeLarge, crossAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           itemCount: campaignController.itemCampaignList!.length > 3 ? 4 : campaignController.itemCampaignList!.length,
           itemBuilder: (context, index){
             if(index == 3) {
@@ -46,7 +46,7 @@ class WebCampaignView extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     boxShadow: [BoxShadow(
                       color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                       blurRadius: 5, spreadRadius: 1,
@@ -68,7 +68,7 @@ class WebCampaignView extends StatelessWidget {
               child: Container(
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   boxShadow: [BoxShadow(
                     color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                     blurRadius: 5, spreadRadius: 1,
@@ -78,7 +78,7 @@ class WebCampaignView extends StatelessWidget {
 
                   Stack(children: [
                     ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
                             '/${campaignController.itemCampaignList![index].image}',
@@ -91,7 +91,7 @@ class WebCampaignView extends StatelessWidget {
                           : campaignController.itemCampaignList![index].discount,
                       discountType: campaignController.itemCampaignList![index].storeDiscount! > 0 ? 'percent'
                           : campaignController.itemCampaignList![index].discountType,
-                      fromTop: Dimensions.PADDING_SIZE_LARGE, fontSize: Dimensions.fontSizeExtraSmall,
+                      fromTop: Dimensions.paddingSizeLarge, fontSize: Dimensions.fontSizeExtraSmall,
                     ),
                     Get.find<ItemController>().isAvailable(campaignController.itemCampaignList![index])
                         ? const SizedBox() : const NotAvailableWidget(),
@@ -99,21 +99,21 @@ class WebCampaignView extends StatelessWidget {
 
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text(
                           campaignController.itemCampaignList![index].name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                           maxLines: 2, overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Text(
                           campaignController.itemCampaignList![index].storeName!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Row( mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
@@ -154,17 +154,17 @@ class WebPopularItemShimmer extends StatelessWidget {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 4, childAspectRatio: (1/1.1),
-        mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE, crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+        mainAxisSpacing: Dimensions.paddingSizeLarge, crossAxisSpacing: Dimensions.paddingSizeLarge,
       ),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
       itemCount: 8,
       itemBuilder: (context, index){
         return Container(
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)],
           ),
           child: Shimmer(
@@ -175,14 +175,14 @@ class WebPopularItemShimmer extends StatelessWidget {
               Container(
                 height: 135,
                 decoration: BoxDecoration(
-                  borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                  borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                   color: Colors.grey[300],
                 ),
               ),
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     Container(height: 15, width: 100, color: Colors.grey[300]),
                     const SizedBox(height: 5),

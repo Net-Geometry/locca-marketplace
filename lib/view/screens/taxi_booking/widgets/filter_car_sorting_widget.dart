@@ -37,7 +37,7 @@ class FilterCarSortingWidget extends StatelessWidget {
 
   Widget _myRadioButton({required String title, int? value, Function? onChanged, required CarSelectionController carSelectionController}) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
       child: InkWell(
         onTap: onChanged as void Function()?,
         child: Row(

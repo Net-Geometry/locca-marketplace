@@ -16,9 +16,9 @@ class RiderCarList extends StatelessWidget {
       key: UniqueKey(),
       padding: EdgeInsets.zero,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+        crossAxisSpacing: Dimensions.paddingSizeLarge,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ?
-        Dimensions.PADDING_SIZE_LARGE : 3,
+        Dimensions.paddingSizeLarge : 3,
         childAspectRatio: ResponsiveHelper.isMobile(context) ?  1.6 : 6,
         crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 :2,
         mainAxisExtent:ResponsiveHelper.isMobile(context) ? 245 : 125,

@@ -7,11 +7,11 @@ class ParcelRepo {
   ParcelRepo({required this.apiClient});
 
   Future<Response> getParcelCategory() {
-    return apiClient.getData(AppConstants.PARCEL_CATEGORY_URI);
+    return apiClient.getData(AppConstants.parcelCategoryUri);
   }
 
   Future<Response> getPlaceDetails(String? placeID) async {
-    return await apiClient.getData('${AppConstants.PLACE_DETAILS_URI}?placeid=$placeID');
+    return await apiClient.getData('${AppConstants.placeDetailsUri}?placeid=$placeID');
   }
 
 }

@@ -44,7 +44,7 @@ class OrderView extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(
               child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 child: PaginatedListView(
                   scrollController: scrollController,
                   onPaginate: (int? offset) {
@@ -57,7 +57,7 @@ class OrderView extends StatelessWidget {
                   totalSize: paginatedOrderModel.totalSize,
                   offset: paginatedOrderModel.offset,
                   itemView: ListView.builder(
-                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     itemCount: paginatedOrderModel.orders!.length,
                     physics: const NeverScrollableScrollPhysics(),
                     shrinkWrap: true,
@@ -76,10 +76,10 @@ class OrderView extends StatelessWidget {
                           );
                         },
                         child: Container(
-                          padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL) : null,
-                          margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL) : null,
+                          padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
+                          margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall) : null,
                           decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
-                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
                           ) : null,
                           child: Column(children: [
@@ -90,11 +90,11 @@ class OrderView extends StatelessWidget {
                                 Container(
                                   height: 60, width: 60, alignment: Alignment.center,
                                   decoration: isParcel ? BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     color: Theme.of(context).primaryColor.withOpacity(0.2),
                                   ) : null,
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     child: CustomImage(
                                       image: isParcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
                                           '/${paginatedOrderModel.orders![index].parcelCategory != null ? paginatedOrderModel.orders![index].parcelCategory!.image : ''}'
@@ -105,9 +105,9 @@ class OrderView extends StatelessWidget {
                                   ),
                                 ),
                                 isParcel ? Positioned(left: 0, top: 10, child: Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
-                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.RADIUS_SMALL)),
+                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusSmall)),
                                     color: Theme.of(context).primaryColor,
                                   ),
                                   child: Text('parcel'.tr, style: robotoMedium.copyWith(
@@ -118,7 +118,7 @@ class OrderView extends StatelessWidget {
                                 isPrescription ? Positioned(left: 0, top: 10, child: Container(
                                   padding: const EdgeInsets.symmetric(horizontal: 2),
                                   decoration: BoxDecoration(
-                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.RADIUS_SMALL)),
+                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusSmall)),
                                     color: Theme.of(context).primaryColor,
                                   ),
                                   child: Text('prescription'.tr, style: robotoMedium.copyWith(
@@ -126,7 +126,7 @@ class OrderView extends StatelessWidget {
                                   )),
                                 )) : const SizedBox(),
                               ]),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
 
                               Expanded(
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -135,41 +135,41 @@ class OrderView extends StatelessWidget {
                                       '${isParcel ? 'delivery_id'.tr : 'order_id'.tr}:',
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                                     ),
-                                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                     Text('#${paginatedOrderModel.orders![index].id}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                                   ]),
-                                  const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                  const SizedBox(height: Dimensions.paddingSizeSmall),
                                   Text(
                                     DateConverter.dateTimeStringToDateTime(paginatedOrderModel.orders![index].createdAt!),
                                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                                   ),
                                 ]),
                               ),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
 
                               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                                 Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     color: Theme.of(context).primaryColor.withOpacity(0.1),
                                   ),
                                   child: Text(paginatedOrderModel.orders![index].orderStatus!.tr, style: robotoMedium.copyWith(
                                     fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
                                   )),
                                 ),
-                                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
                                 isRunning ? InkWell(
                                   onTap: () => Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id)),
                                   child: Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       border: Border.all(width: 1, color: Theme.of(context).primaryColor),
                                     ),
                                     child: Row(children: [
                                       Image.asset(Images.tracking, height: 15, width: 15, color: Theme.of(context).primaryColor),
-                                      const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                       Text(isParcel ? 'track_delivery'.tr : 'track_order'.tr, style: robotoMedium.copyWith(
                                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor,
                                       )),
@@ -186,7 +186,7 @@ class OrderView extends StatelessWidget {
                             (index == paginatedOrderModel.orders!.length-1 || ResponsiveHelper.isDesktop(context)) ? const SizedBox() : Padding(
                               padding: const EdgeInsets.only(left: 70),
                               child: Divider(
-                                color: Theme.of(context).disabledColor, height: Dimensions.PADDING_SIZE_LARGE,
+                                color: Theme.of(context).disabledColor, height: Dimensions.paddingSizeLarge,
                               ),
                             ),
 

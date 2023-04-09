@@ -25,7 +25,7 @@ class CarDetailsScreen extends StatelessWidget {
     return Scaffold(
       appBar: CustomAppBar(title: 'car_details'.tr),
       body: SingleChildScrollView(
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Column(
           children: [
             Stack(
@@ -34,7 +34,7 @@ class CarDetailsScreen extends StatelessWidget {
                 Column(
                   children: [
                     ClipRRect(
-                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.PADDING_SIZE_SMALL)),
+                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeSmall)),
                         child: CustomImage(
                             height: 200,
                             width: double.infinity,
@@ -45,10 +45,10 @@ class CarDetailsScreen extends StatelessWidget {
                 CarInfo(vehicle: vehicle),
               ],
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             CarCost(vehicle: vehicle, fareCategory: filterBody.fareCategory),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             ProviderDetails(vehicle: vehicle),
             const SizedBox(height: 100)
@@ -62,7 +62,7 @@ class CarDetailsScreen extends StatelessWidget {
           boxShadow: kElevationToShadow[4],
         ),
         child: Padding(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [

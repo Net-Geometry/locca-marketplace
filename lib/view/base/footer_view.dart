@@ -39,35 +39,35 @@ class _FooterViewState extends State<FooterView> {
       (widget.visibility && ResponsiveHelper.isDesktop(context)) ? Container(
         color: const Color(0xFF42514A),
         width: context.width,
-        margin: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+        margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
         child: Center(child: Column(children: [
 
           SizedBox(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(flex: 4, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
+                const SizedBox(height: Dimensions.paddingSizeLarge * 2),
 
                 Row(mainAxisAlignment: MainAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                   Text(
-                    AppConstants.APP_NAME,
+                    AppConstants.appName,
                     style: robotoBold.copyWith(fontSize: 40, color: _color),
                   ),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Text('news_letter'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Container(
                   width: 400,
                   decoration: BoxDecoration(
                     color: Colors.white,
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
                   ),
                   child: Row(children: [
@@ -100,47 +100,47 @@ class _FooterViewState extends State<FooterView> {
                         },
                         child: Container(
                           margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
-                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)),
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
                           padding: const EdgeInsets.symmetric(horizontal: 15,vertical: 10),
                           child: Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
                         ),
                       ) : const Center(child: Padding(
-                        padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                        padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         child: CircularProgressIndicator(),
                       ));
                     }),
                   ]),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
 
               ])),
 
               Expanded(flex: 4, child: Column(children: [
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
+                const SizedBox(height: Dimensions.paddingSizeLarge * 2),
 
                 (_config!.landingPageLinks!.appUrlAndroidStatus == '1' || _config!.landingPageLinks!.appUrlIosStatus == '1') ? Text(
                   'download_our_apps'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraLarge),
                 ) : const SizedBox(),
                 SizedBox(height: (_config!.landingPageLinks!.appUrlAndroidStatus == '1' || _config!.landingPageLinks!.appUrlIosStatus == '1')
-                    ? Dimensions.PADDING_SIZE_LARGE : 0),
+                    ? Dimensions.paddingSizeLarge : 0),
 
                 Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   _config!.landingPageLinks!.appUrlAndroidStatus == '1' ? InkWell(
                     onTap: () => _launchURL(_config!.landingPageLinks!.appUrlAndroid ?? ''),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                      child: Image.asset(Images.landing_google_play, height: 40, fit: BoxFit.contain),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                      child: Image.asset(Images.landingGooglePlay, height: 40, fit: BoxFit.contain),
                     ),
                   ) : const SizedBox(),
                   _config!.landingPageLinks!.appUrlIosStatus == '1' ? InkWell(
                     onTap: () => _launchURL(_config!.landingPageLinks!.appUrlIos ?? ''),
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                      child: Image.asset(Images.landing_app_store, height: 40, fit: BoxFit.contain),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                      child: Image.asset(Images.landingAppStore, height: 40, fit: BoxFit.contain),
                     ),
                   ) : const SizedBox(),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 if(_config!.socialMedia!.isNotEmpty)  GetBuilder<SplashController>(builder: (splashController) {
                   return Column(children: [
@@ -149,7 +149,7 @@ class _FooterViewState extends State<FooterView> {
                       'follow_us_on'.tr,
                       style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     SizedBox(height: 50, child: ListView.builder(
                       scrollDirection: Axis.horizontal,
@@ -174,7 +174,7 @@ class _FooterViewState extends State<FooterView> {
                           icon = Images.pinterest;
                         }
                         return  Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                           child: InkWell(
                             onTap: () async {
                               String url = splashController.configModel!.socialMedia![index].link!;
@@ -198,55 +198,55 @@ class _FooterViewState extends State<FooterView> {
               ])) ,
 
               Expanded(flex: 2, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
+                const SizedBox(height: Dimensions.paddingSizeLarge * 2),
 
                 Text('my_account'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 FooterButton(title: 'profile'.tr, route: RouteHelper.getProfileRoute()),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 FooterButton(title: 'address'.tr, route: RouteHelper.getAddressRoute()),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 FooterButton(title: 'my_orders'.tr, route: RouteHelper.getOrderRoute()),
 
-                SizedBox(height: _config!.toggleStoreRegistration! ? Dimensions.PADDING_SIZE_SMALL : 0),
+                SizedBox(height: _config!.toggleStoreRegistration! ? Dimensions.paddingSizeSmall : 0),
                 _config!.toggleStoreRegistration! ? FooterButton(
-                  title: 'become_a_seller'.tr, url: true, route: '${AppConstants.BASE_URL}/store/apply',
+                  title: 'become_a_seller'.tr, url: true, route: '${AppConstants.baseUrl}/store/apply',
                 ) : const SizedBox(),
 
-                SizedBox(height: _config!.toggleDmRegistration! ? Dimensions.PADDING_SIZE_SMALL : 0),
+                SizedBox(height: _config!.toggleDmRegistration! ? Dimensions.paddingSizeSmall : 0),
                 _config!.toggleDmRegistration! ? FooterButton(
-                  title: 'become_a_delivery_man'.tr, url: true, route: '${AppConstants.BASE_URL}/deliveryman/apply',
+                  title: 'become_a_delivery_man'.tr, url: true, route: '${AppConstants.baseUrl}/deliveryman/apply',
                 ) : const SizedBox(),
 
               ])),
 
               Expanded(flex: 2,child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE * 2),
+                const SizedBox(height: Dimensions.paddingSizeLarge * 2),
 
                 Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 FooterButton(title: 'contact_us'.tr, route: RouteHelper.getSupportRoute()),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 _config!.refundPolicyStatus == 1 ? FooterButton(title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : const SizedBox(),
-                SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+                SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
                 _config!.cancellationPolicyStatus == 1 ? FooterButton(title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')) : const SizedBox(),
-                SizedBox(height: _config!.cancellationPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+                SizedBox(height: _config!.cancellationPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
                 _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping_policy'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')) : const SizedBox(),
-                SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+                SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
                 FooterButton(title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
 
@@ -260,7 +260,7 @@ class _FooterViewState extends State<FooterView> {
             _config!.footerText ?? '',
             style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
         ])),
       ) : const SizedBox.shrink(),

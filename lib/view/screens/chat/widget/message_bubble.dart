@@ -7,7 +7,7 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/user_type.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -16,7 +16,7 @@ import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 class MessageBubble extends StatelessWidget {
   final Message message;
   final User? user;
-  final UserType userType;
+  final String userType;
   const MessageBubble({Key? key, required this.message, required this.user, required this.userType}) : super(key: key);
 
   @override
@@ -25,13 +25,13 @@ class MessageBubble extends StatelessWidget {
     bool isReply = message.senderId != Get.find<UserController>().userInfoModel!.userInfo!.id;
 
     return (isReply) ? Container(
-      margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+      margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Text('${user!.fName} ${user!.lName}' ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        Text('${user!.fName} ${user!.lName}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
 
         Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
@@ -39,7 +39,7 @@ class MessageBubble extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == UserType.admin ? baseUrl!.businessLogoUrl : userType == UserType.vendor
+              image: '${userType == AppConstants.admin ? baseUrl!.businessLogoUrl : userType == AppConstants.vendor
                   ? baseUrl!.storeImageUrl : baseUrl!.deliveryManImageUrl}/${user != null ? user!.image : ''}',
             ),
           ),
@@ -53,12 +53,12 @@ class MessageBubble extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).secondaryHeaderColor,
                     borderRadius: const BorderRadius.only(
-                      bottomRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
-                      topRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
-                      bottomLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
+                      bottomRight: Radius.circular(Dimensions.radiusDefault),
+                      topRight: Radius.circular(Dimensions.radiusDefault),
+                      bottomLeft: Radius.circular(Dimensions.radiusDefault),
                     ),
                   ),
-                  padding: EdgeInsets.all(message.message != null ? Dimensions.PADDING_SIZE_DEFAULT : 0),
+                  padding: EdgeInsets.all(message.message != null ? Dimensions.paddingSizeDefault : 0),
                   child: Text(message.message ?? ''),
                 ),
               ),
@@ -83,10 +83,10 @@ class MessageBubble extends StatelessWidget {
                           return ImageDialog(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}');
                         }),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
                           child: CustomImage(
                             height: 100, width: 100, fit: BoxFit.cover,
-                            image: '${baseUrl.chatImageUrl}/${message.files![index] ?? ''}',
+                            image: '${baseUrl.chatImageUrl}/${message.files![index]}',
                           ),
                         ),
                       ),
@@ -97,7 +97,7 @@ class MessageBubble extends StatelessWidget {
             ]),
           ),
         ]),
-        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
 
         Text(
           DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt!)),
@@ -105,9 +105,9 @@ class MessageBubble extends StatelessWidget {
         ),
       ]),
     ) : Container(
-      padding: const EdgeInsets.symmetric(horizontal:Dimensions.PADDING_SIZE_DEFAULT),
-      margin: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_DEFAULT),
-      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL)),
+      padding: const EdgeInsets.symmetric(horizontal:Dimensions.paddingSizeDefault),
+      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)),
       child: GetBuilder<UserController>(builder: (profileController) {
 
         return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
@@ -117,7 +117,7 @@ class MessageBubble extends StatelessWidget {
                 '${profileController.userInfoModel != null ? profileController.userInfoModel!.lName ?? '' : ''}',
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Row(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.end, children: [
 
@@ -129,13 +129,13 @@ class MessageBubble extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).primaryColor.withOpacity(0.5),
                       borderRadius: const BorderRadius.only(
-                        topLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
-                        bottomRight: Radius.circular(Dimensions.RADIUS_DEFAULT),
-                        bottomLeft: Radius.circular(Dimensions.RADIUS_DEFAULT),
+                        topLeft: Radius.circular(Dimensions.radiusDefault),
+                        bottomRight: Radius.circular(Dimensions.radiusDefault),
+                        bottomLeft: Radius.circular(Dimensions.radiusDefault),
                       ),
                     ),
                     child: Container(
-                      padding: EdgeInsets.all(message.message != null ? Dimensions.PADDING_SIZE_DEFAULT : 0),
+                      padding: EdgeInsets.all(message.message != null ? Dimensions.paddingSizeDefault : 0),
                       child: Text(message.message ?? ''),
                     ),
                   ),
@@ -163,13 +163,13 @@ class MessageBubble extends StatelessWidget {
                           }),
                           child: Padding(
                             padding: EdgeInsets.only(
-                                left: Dimensions.PADDING_SIZE_SMALL , right:  0,
-                                top: (message.message != null && message.message!.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
+                                left: Dimensions.paddingSizeSmall , right:  0,
+                                top: (message.message != null && message.message!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
                             child: ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               child: CustomImage(
                                 height: 100, width: 100, fit: BoxFit.cover,
-                                image: '${baseUrl!.chatImageUrl}/${message.files![index] ?? ''}',
+                                image: '${baseUrl!.chatImageUrl}/${message.files![index]}',
                               ),
                             ),
                           ),
@@ -178,7 +178,7 @@ class MessageBubble extends StatelessWidget {
                 ) : const SizedBox(),
               ]),
             ),
-            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
 
             ClipRRect(
               borderRadius: BorderRadius.circular(20.0),
@@ -194,13 +194,13 @@ class MessageBubble extends StatelessWidget {
             size: 12,
             color: message.isSeen == 1 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Text(
             DateConverter.localDateToIsoStringAMPM(DateTime.parse(message.createdAt!)),
             style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
 
         ]);
       }),

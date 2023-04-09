@@ -16,10 +16,10 @@ class TripHistoryItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL) : null,
-      margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL) : null,
+      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
+      margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall) : null,
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
-        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
       ) : null,
       child: Column(
@@ -34,27 +34,27 @@ class TripHistoryItem extends StatelessWidget {
           Container(
             height: 70, width: 70, alignment: Alignment.center,
             decoration:  BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               border: Border.all(color: Theme.of(context).primaryColor)
             ) ,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: const CustomImage(
                 height: 70, width: 70,
                 image: ''),
             ),
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
                 Text('${ 'order_id'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                 Text('#${trip.id}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -96,7 +96,7 @@ class TripHistoryItem extends StatelessWidget {
                             color: Theme.of(context).primaryColor,),
                         ],
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                      const SizedBox(width: Dimensions.paddingSizeDefault,),
                       Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         children: [
@@ -117,19 +117,19 @@ class TripHistoryItem extends StatelessWidget {
 
             ]),
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(PriceConverter.convertPrice(trip.trip!.estimatedFare), style: robotoMedium.copyWith(
               fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color,
             )),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Text(trip.trip!.tripStatus!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
           ]),
 
         ]),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+        const SizedBox(height: Dimensions.paddingSizeDefault,),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -144,7 +144,7 @@ class TripHistoryItem extends StatelessWidget {
               children: [
                 TextButton(
                   style: TextButton.styleFrom(minimumSize: const Size(1, 28), shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall), side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
                   )),
                   onPressed: () {
 
@@ -153,7 +153,7 @@ class TripHistoryItem extends StatelessWidget {
                     color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault,
                   )),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL,),
+                const SizedBox(width: Dimensions.paddingSizeSmall,),
                 CustomButton(
                     width: 90,
                     height: 30,
@@ -166,11 +166,11 @@ class TripHistoryItem extends StatelessWidget {
             )
           ],
         ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+          const SizedBox(height: Dimensions.paddingSizeDefault,),
           Divider(
             height: 1,
             color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.4)),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+          const SizedBox(height: Dimensions.paddingSizeDefault,),
         ],
       ),
     );

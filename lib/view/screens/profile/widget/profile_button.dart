@@ -16,17 +16,17 @@ class ProfileButton extends StatelessWidget {
       onTap: onTap as void Function()?,
       child: Container(
         padding: EdgeInsets.symmetric(
-          horizontal: Dimensions.PADDING_SIZE_SMALL,
-          vertical: isButtonActive != null ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_DEFAULT,
+          horizontal: Dimensions.paddingSizeSmall,
+          vertical: isButtonActive != null ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
         ),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
         ),
         child: Row(children: [
           Icon(icon, size: 25),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
           Expanded(child: Text(title, style: robotoRegular)),
           isButtonActive != null ? Switch(
             value: isButtonActive!,

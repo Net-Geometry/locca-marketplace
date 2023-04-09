@@ -11,25 +11,25 @@ class RiderRepo {
   RiderRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> getPlaceDetails(String? placeID) async {
-    return await apiClient.getData('${AppConstants.PLACE_DETAILS_URI}?placeid=$placeID');
+    return await apiClient.getData('${AppConstants.placeDetailsUri}?placeid=$placeID');
   }
 
   Future<Response> getRouteBetweenCoordinates(LatLng origin, LatLng destination) async {
-    return await apiClient.getData('${AppConstants.DIRECTION_URI}'
+    return await apiClient.getData('${AppConstants.directionUri}'
         '?origin_lat=${origin.latitude}&origin_lng=${origin.longitude}'
         '&destination_lat=${destination.latitude}&destination_lng=${destination.longitude}');
   }
 
   Future<Response> getTopRatedVehiclesList(int offset) async {
-    return await apiClient.getData('${AppConstants.TOP_RATED_VEHICLES_LIST}?offset=$offset&limit=10');
+    return await apiClient.getData('${AppConstants.topRatedVehiclesListUri}?offset=$offset&limit=10');
   }
 
   Future<Response> placeTrip(Map<String, String?> data) async {
-    return await apiClient.postData(AppConstants.TRIP_PLACE_URI, data);
+    return await apiClient.postData(AppConstants.tripPlaceUri, data);
   }
 
   Future<Response> getRunningTripList(int offset) async {
-    return await apiClient.getData('${AppConstants.RUNNING_TRIP_URI}?offset=$offset&limit=10');
+    return await apiClient.getData('${AppConstants.runningTripUri}?offset=$offset&limit=10');
   }
 
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -146,7 +147,9 @@ class CartController extends GetxController implements GetxService {
 
   int isExistInCart(int? itemID, String variationType, bool isUpdate, int? cartIndex) {
     for(int index=0; index<_cartList.length; index++) {
-      print('======${_cartList[index].toJson()}');
+      if (kDebugMode) {
+        print('======${_cartList[index].toJson()}');
+      }
       if(_cartList[index].item!.id == itemID && (_cartList[index].variation!.isNotEmpty ? _cartList[index].variation![0].type
           == variationType : true)) {
         if((isUpdate && index == cartIndex)) {

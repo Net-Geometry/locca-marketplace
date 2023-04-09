@@ -18,8 +18,8 @@ class UserInformationBody{
     from = json['from'] != null ? AddressModel.fromJson(json['from']) : null;
     to = json['to'] != null ? AddressModel.fromJson(json['to']) : null;
     fareCategory = json['fare_category'];
-    distance = json['distance'] != null ? json['distance'].toDouble() : null;
-    duration = json['duration'] != null ? json['duration'].toDouble() : null;
+    distance = json['distance']?.toDouble();
+    duration = json['duration'].toDouble();
     filterType = json['filter_type'];
     minPrice = json['filter_min_price'];
     maxPrice = json['filter_max_price'];

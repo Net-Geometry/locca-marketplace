@@ -14,10 +14,10 @@ class OrderScreen extends StatefulWidget {
   const OrderScreen({Key? key}) : super(key: key);
 
   @override
-  _OrderScreenState createState() => _OrderScreenState();
+  OrderScreenState createState() => OrderScreenState();
 }
 
-class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin {
+class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin {
   TabController? _tabController;
   late bool _isLoggedIn;
 
@@ -44,7 +44,7 @@ class _OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin
 
             Center(
               child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 color: Theme.of(context).cardColor,
                 child: TabBar(
                   controller: _tabController,

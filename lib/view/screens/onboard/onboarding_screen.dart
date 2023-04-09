@@ -32,7 +32,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       body: GetBuilder<OnBoardingController>(
         builder: (onBoardingController) => onBoardingController.onBoardingList.isNotEmpty ? SafeArea(
-          child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(children: [
+          child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
 
             Expanded(child: PageView.builder(
               itemCount: onBoardingController.onBoardingList.length,
@@ -54,7 +54,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   SizedBox(height: context.height*0.025),
 
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                     child: Text(
                       onBoardingController.onBoardingList[index].description,
                       style: robotoRegular.copyWith(fontSize: context.height*0.015, color: Theme.of(context).disabledColor),
@@ -76,7 +76,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             SizedBox(height: context.height*0.05),
 
             Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Row(children: [
                 onBoardingController.selectedIndex == 2 ? const SizedBox() : Expanded(
                   child: CustomButton(

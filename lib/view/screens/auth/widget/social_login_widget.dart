@@ -21,7 +21,7 @@ class SocialLoginWidget extends StatelessWidget {
     || Get.find<SplashController>().configModel!.socialLogin![1].status!) ? Column(children: [
 
       Center(child: Text('social_login'.tr, style: robotoMedium)),
-      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
 
       Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -35,7 +35,7 @@ class SocialLoginWidget extends StatelessWidget {
           },
           child: Container(
             height: 40,width: 40,
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: const BorderRadius.all(Radius.circular(5)),
@@ -44,7 +44,7 @@ class SocialLoginWidget extends StatelessWidget {
             child: Image.asset(Images.google),
           ),
         ) : const SizedBox(),
-        SizedBox(width: Get.find<SplashController>().configModel!.socialLogin![0].status! ? Dimensions.PADDING_SIZE_SMALL : 0),
+        SizedBox(width: Get.find<SplashController>().configModel!.socialLogin![0].status! ? Dimensions.paddingSizeSmall : 0),
         // SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
 
         Get.find<SplashController>().configModel!.socialLogin![1].status! ? InkWell(
@@ -59,7 +59,7 @@ class SocialLoginWidget extends StatelessWidget {
           },
           child: Container(
             height: 40, width: 40,
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: const BorderRadius.all(Radius.circular(5)),
@@ -68,7 +68,7 @@ class SocialLoginWidget extends StatelessWidget {
             child: Image.asset(Images.facebook),
           ),
         ) : const SizedBox(),
-        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(width: Dimensions.paddingSizeSmall),
 
         Get.find<SplashController>().configModel!.appleLogin!.isNotEmpty && Get.find<SplashController>().configModel!.appleLogin![0].status!
         && !GetPlatform.isAndroid && !GetPlatform.isWeb ? InkWell(
@@ -88,18 +88,18 @@ class SocialLoginWidget extends StatelessWidget {
           },
           child: Container(
             height: 40, width: 40,
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: const BorderRadius.all(Radius.circular(5)),
               boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
             ),
-            child: Image.asset(Images.apple_logo),
+            child: Image.asset(Images.appleLogo),
           ),
         ) : const SizedBox(),
 
       ]),
-      const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+      const SizedBox(height: Dimensions.paddingSizeLarge),
 
     ]) : const SizedBox();
   }

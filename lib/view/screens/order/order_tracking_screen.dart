@@ -28,10 +28,10 @@ class OrderTrackingScreen extends StatefulWidget {
   const OrderTrackingScreen({Key? key, required this.orderID}) : super(key: key);
 
   @override
-  _OrderTrackingScreenState createState() => _OrderTrackingScreenState();
+  OrderTrackingScreenState createState() => OrderTrackingScreenState();
 }
 
-class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
+class OrderTrackingScreenState extends State<OrderTrackingScreen> {
   GoogleMapController? _controller;
   bool _isLoading = true;
   Set<Marker> _markers = HashSet<Marker>();
@@ -89,7 +89,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           }*/
         }
 
-        return track != null ? Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Stack(children: [
+        return track != null ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
 
           GoogleMap(
             initialCameraPosition: CameraPosition(target: LatLng(
@@ -116,12 +116,12 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
           _isLoading ? const Center(child: CircularProgressIndicator()) : const SizedBox(),
 
           Positioned(
-            top: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
+            top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
             child: TrackingStepperWidget(status: track.orderStatus, takeAway: track.orderType == 'take_away'),
           ),
 
           Positioned(
-            bottom: Dimensions.PADDING_SIZE_SMALL, left: Dimensions.PADDING_SIZE_SMALL, right: Dimensions.PADDING_SIZE_SMALL,
+            bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
             child: TrackDetailsView(status: track.orderStatus, track: track, callback: () async{
               _timer?.cancel();
               await Get.toNamed(RouteHelper.getChatRoute(
@@ -139,10 +139,10 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
   void setMarker(Store? store, DeliveryMan? deliveryMan, AddressModel? addressModel, bool takeAway, bool parcel) async {
     try {
-      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.user_marker : Images.restaurant_marker, width: 100);
-      Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.delivery_man_marker, width: 100);
+      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker : Images.restaurantMarker, width: 100);
+      Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.deliveryManMarker, width: 100);
       Uint8List destinationImageData = await convertAssetToUnit8List(
-        takeAway ? Images.my_location_marker : Images.user_marker,
+        takeAway ? Images.myLocationMarker : Images.userMarker,
         width: takeAway ? 50 : 100,
       );
 
@@ -208,7 +208,7 @@ class _OrderTrackingScreenState extends State<OrderTrackingScreen> {
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(deliveryBoyImageData),
       )) : const SizedBox();
 
-    }catch(e) {}
+    }catch(_) {}
     setState(() {});
   }
 

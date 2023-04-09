@@ -75,9 +75,9 @@ class _NotificationScreenState extends State<NotificationScreen> {
             child: Scrollbar(child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               child: FooterView(
-                child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: ListView.builder(
+                child: SizedBox(width: Dimensions.webMaxWidth, child: ListView.builder(
                   itemCount: notificationController.notificationList!.length,
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   physics: const NeverScrollableScrollPhysics(),
                   shrinkWrap: true,
                   itemBuilder: (context, index) {
@@ -91,7 +91,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       addTitle ? Padding(
-                        padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
                         child: Text(DateConverter.dateTimeStringToDateOnly(notificationController.notificationList![index].createdAt!)),
                       ) : const SizedBox(),
 
@@ -102,7 +102,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                           });
                         },
                         child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                           child: Row(children: [
 
                             ClipOval(child: CustomImage(
@@ -111,7 +111,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.notificationImageUrl}'
                                   '/${notificationController.notificationList![index].data!.image}',
                             )),
-                            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
 
                             Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(

@@ -6,15 +6,15 @@ class BannerRepo {
   BannerRepo({required this.apiClient});
 
   Future<Response> getBannerList() async {
-    return await apiClient.getData(AppConstants.BANNER_URI);
+    return await apiClient.getData(AppConstants.bannerUri);
   }
 
   Future<Response> getTaxiBannerList() async {
-    return await apiClient.getData(AppConstants.TAXI_BANNER_URI);
+    return await apiClient.getData(AppConstants.taxiBannerUri);
   }
 
   Future<Response> getFeaturedBannerList() async {
-    return await apiClient.getData('${AppConstants.BANNER_URI}?featured=1');
+    return await apiClient.getData('${AppConstants.bannerUri}?featured=1');
   }
 
 }

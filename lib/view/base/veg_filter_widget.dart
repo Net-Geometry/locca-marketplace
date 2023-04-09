@@ -18,9 +18,9 @@ class VegFilterWidget extends StatelessWidget {
     return (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg!
     && Get.find<SplashController>().configModel!.toggleVegNonVeg!) ? Align(alignment: Alignment.center, child: Container(
       height: 30,
-      margin: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+      margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
-        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
         border: Border.all(color: Theme.of(context).primaryColor),
       ),
       child: ListView.builder(
@@ -32,19 +32,19 @@ class VegFilterWidget extends StatelessWidget {
           return InkWell(
             onTap: () => onSelected!(Get.find<ItemController>().itemTypeList[index]),
             child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.horizontal(
                   left: Radius.circular(
-                    ltr ? index == 0 ? Dimensions.RADIUS_SMALL : 0
+                    ltr ? index == 0 ? Dimensions.radiusSmall : 0
                         : index == Get.find<ItemController>().itemTypeList.length-1
-                        ? Dimensions.RADIUS_SMALL : 0,
+                        ? Dimensions.radiusSmall : 0,
                   ),
                   right: Radius.circular(
                     ltr ? index == Get.find<ItemController>().itemTypeList.length-1
-                        ? Dimensions.RADIUS_SMALL : 0 : index == 0
-                        ? Dimensions.RADIUS_SMALL : 0,
+                        ? Dimensions.radiusSmall : 0 : index == 0
+                        ? Dimensions.radiusSmall : 0,
                   ),
                 ),
                 color: Get.find<ItemController>().itemTypeList[index] == type ? Theme.of(context).primaryColor

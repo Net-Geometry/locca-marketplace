@@ -27,7 +27,7 @@ class DeliveryOptionButton extends StatelessWidget {
                 onChanged: (String? value) => orderController.setOrderType(value),
                 activeColor: Theme.of(context).primaryColor,
               ),
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Text(title, style: robotoRegular),
               const SizedBox(width: 5),

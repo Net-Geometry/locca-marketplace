@@ -15,7 +15,7 @@ class BottomCartWidget extends StatelessWidget {
     return GetBuilder<CartController>(builder: (cartController) {
         return Container(
           height: 70, width: Get.width,
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_LARGE,/* vertical: Dimensions.PADDING_SIZE_SMALL*/),
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge,/* vertical: Dimensions.PADDING_SIZE_SMALL*/),
           decoration: BoxDecoration(
               color: Theme.of(context).cardColor, boxShadow: [BoxShadow(color: const Color(0xFF2A2A2A).withOpacity(0.1), blurRadius: 10, offset: const Offset(0, -5))],
           ),
@@ -23,7 +23,7 @@ class BottomCartWidget extends StatelessWidget {
 
             Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Text('${'item'.tr}: ${cartController.cartList.length}', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               Text(
                 '${'total'.tr}: ${PriceConverter.convertPrice(cartController.calculationCart())}',

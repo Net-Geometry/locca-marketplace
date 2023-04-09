@@ -33,11 +33,11 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
     return Container(
       width: 550,
       margin: EdgeInsets.only(top: GetPlatform.isWeb ? 0 : 30),
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
-            : const BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge))
+            : const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
       ),
       child: GetBuilder<RiderController>(
         builder: (riderController) {
@@ -47,17 +47,17 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
           }
           return Column(mainAxisSize: MainAxisSize.min, children: [
 
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
             Center(
               child: Container(
                 height: 5, width: 50,
                 decoration: BoxDecoration(
                   color: Theme.of(context).highlightColor,
-                  borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                 ),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Container(
               height: 200,
@@ -77,11 +77,11 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   onMapCreated: (controller) {
                     riderController.setMapController(controller);
                   },
-                  polylines: Set<Polyline>.of(riderController.polyLines.values ?? []),
+                  polylines: Set<Polyline>.of(riderController.polyLines.values),
                 ),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -91,7 +91,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 const SizedBox()
               ],
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
             ///pick up and destination address
             SizedBox(
               height: 90,
@@ -139,7 +139,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                       ),
                     ],
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                  const SizedBox(width: Dimensions.paddingSizeDefault,),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -169,7 +169,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 ],
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             Row(
               children: [
@@ -178,7 +178,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.calendar_month, color: Theme.of(context).primaryColor),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Expanded(
                   child: Row(
@@ -205,7 +205,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
               ],
             ),
 
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Row(
               children: [
@@ -214,7 +214,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.access_time, color: Theme.of(context).primaryColor),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Expanded(
                   child: Row(
@@ -240,7 +240,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Row(
               children: [
@@ -249,7 +249,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.timer, color: Theme.of(context).primaryColor),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Expanded(
                   child: Row(
@@ -271,7 +271,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             Row(
               children: [
@@ -280,7 +280,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                   decoration: riderContainerDecoration,
                   child: Icon(Icons.keyboard_return_rounded, color: Theme.of(context).primaryColor),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Expanded(
                   child: Row(
@@ -301,7 +301,7 @@ class _SeeDetailsWidgetState extends State<SeeDetailsWidget> {
                 )
               ],
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
           ]);
         }
       ),

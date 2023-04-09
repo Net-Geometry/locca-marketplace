@@ -20,12 +20,12 @@ class CarCost extends StatelessWidget {
         borderRadius: const BorderRadius.all(Radius.circular(8)),
         boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],
       ),
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_DEFAULT),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeDefault),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          _carInfoItem('per_hour_cost'.tr, Images.hour_cost, fareCategory == 'hourly', vehicle.insidePerHourCharge!, vehicle.insidePerKmCharge!),
-          _carInfoItem('per_kilometer_cost'.tr, Images.km_cost, fareCategory == 'per_km', vehicle.outsidePerHourCharge!, vehicle.outsidePerKmCharge!),
+          _carInfoItem('per_hour_cost'.tr, Images.hourCost, fareCategory == 'hourly', vehicle.insidePerHourCharge!, vehicle.insidePerKmCharge!),
+          _carInfoItem('per_kilometer_cost'.tr, Images.kmCost, fareCategory == 'per_km', vehicle.outsidePerHourCharge!, vehicle.outsidePerKmCharge!),
         ],
       ),
     );
@@ -38,11 +38,11 @@ class CarCost extends StatelessWidget {
         Row(
           children: [
             Text(title,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-            const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(width: Dimensions.paddingSizeDefault),
             Image.asset(iconPath, height: 12, width: 12),
           ],
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
 
         Text.rich(
           TextSpan(
@@ -73,7 +73,7 @@ class CarCost extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+        const SizedBox(height: Dimensions.paddingSizeDefault,),
 
         Text.rich(
           TextSpan(

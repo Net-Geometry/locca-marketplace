@@ -128,12 +128,12 @@ class Store {
     takeAway = json['take_away'];
     scheduleOrder = json['schedule_order'];
     avgRating = json['avg_rating'].toDouble();
-    tax = json['tax'] != null ? json['tax'].toDouble() : null;
+    tax = json['tax']?.toDouble();
     ratingCount = json['rating_count'];
     selfDeliverySystem = json['self_delivery_system'];
     posSystem = json['pos_system'];
     minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
-    maximumShippingCharge = json['maximum_shipping_charge'] != null ? json['maximum_shipping_charge'].toDouble() : null;
+    maximumShippingCharge = json['maximum_shipping_charge']?.toDouble();
     perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0;
     open = json['open'];
     active = json['active'];
@@ -235,8 +235,8 @@ class Discount {
     id = json['id'];
     startDate = json['start_date'];
     endDate = json['end_date'];
-    startTime = json['start_time'] != null ? json['start_time'].substring(0, 5) : null;
-    endTime = json['end_time'] != null ? json['end_time'].substring(0, 5) : null;
+    startTime = json['start_time']?.substring(0, 5);
+    endTime = json['end_time']?.substring(0, 5);
     minPurchase = json['min_purchase'].toDouble();
     maxDiscount = json['max_discount'].toDouble();
     discount = json['discount'].toDouble();

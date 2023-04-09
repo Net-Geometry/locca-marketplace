@@ -18,7 +18,7 @@ class CustomCheckBox extends StatelessWidget {
           onChanged: (bool? isActive) => onClick(),
           materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
           activeColor: Theme.of(context).primaryColor,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide.none),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), side: BorderSide.none),
         ),
         Text(title, style: robotoRegular),
       ]),

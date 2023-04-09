@@ -21,24 +21,24 @@ class CustomButton extends StatelessWidget {
     final ButtonStyle flatButtonStyle = TextButton.styleFrom(
       backgroundColor: onPressed == null ? Theme.of(context).disabledColor : transparent
           ? Colors.transparent : color ?? Theme.of(context).primaryColor,
-      minimumSize: Size(width != null ? width! : Dimensions.WEB_MAX_WIDTH, height != null ? height! : 50),
+      minimumSize: Size(width != null ? width! : Dimensions.webMaxWidth, height != null ? height! : 50),
       padding: EdgeInsets.zero,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(radius),
       ),
     );
 
-    return Center(child: SizedBox(width: width ?? Dimensions.WEB_MAX_WIDTH, child: Padding(
+    return Center(child: SizedBox(width: width ?? Dimensions.webMaxWidth, child: Padding(
       padding: margin == null ? const EdgeInsets.all(0) : margin!,
       child: TextButton(
         onPressed: onPressed as void Function()?,
         style: flatButtonStyle,
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           icon != null ? Padding(
-            padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
           ) : const SizedBox(),
-          Text(buttonText ??'', textAlign: TextAlign.center, style: robotoBold.copyWith(
+          Text(buttonText, textAlign: TextAlign.center, style: robotoBold.copyWith(
             color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           )),

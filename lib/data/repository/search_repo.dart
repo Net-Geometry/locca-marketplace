@@ -9,22 +9,22 @@ class SearchRepo {
   SearchRepo({required this.apiClient, required this.sharedPreferences});
 
   Future<Response> getSearchData(String? query, bool isStore) async {
-    return await apiClient.getData('${AppConstants.SEARCH_URI}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
+    return await apiClient.getData('${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
   }
 
   Future<Response> getSuggestedItems() async {
-    return await apiClient.getData(AppConstants.SUGGESTED_ITEM_URI);
+    return await apiClient.getData(AppConstants.suggestedItemUri);
   }
 
   Future<bool> saveSearchHistory(List<String?> searchHistories) async {
-    return await sharedPreferences.setStringList(AppConstants.SEARCH_HISTORY, searchHistories as List<String>);
+    return await sharedPreferences.setStringList(AppConstants.searchHistory, searchHistories as List<String>);
   }
 
   List<String> getSearchAddress() {
-    return sharedPreferences.getStringList(AppConstants.SEARCH_HISTORY) ?? [];
+    return sharedPreferences.getStringList(AppConstants.searchHistory) ?? [];
   }
 
   Future<bool> clearSearchHistory() async {
-    return sharedPreferences.setStringList(AppConstants.SEARCH_HISTORY, []);
+    return sharedPreferences.setStringList(AppConstants.searchHistory, []);
   }
 }

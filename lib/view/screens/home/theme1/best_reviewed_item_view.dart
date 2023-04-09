@@ -38,12 +38,12 @@ class BestReviewedItemView extends StatelessWidget {
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
               itemCount: itemList.length > 10 ? 10 : itemList.length,
               itemBuilder: (context, index){
 
                 return Padding(
-                  padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
                   child: InkWell(
                     onTap: () {
                       Get.find<ItemController>().navigateToItemPage(itemList[index], context);
@@ -51,10 +51,10 @@ class BestReviewedItemView extends StatelessWidget {
                     child: Container(
                       height: 220,
                       width: 180,
-                      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(
                           color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!,
                           blurRadius: 5, spreadRadius: 1,
@@ -64,7 +64,7 @@ class BestReviewedItemView extends StatelessWidget {
 
                         Stack(children: [
                           ClipRRect(
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${itemList[index].image}',
                               height: 125, width: 170, fit: BoxFit.cover,
@@ -76,16 +76,16 @@ class BestReviewedItemView extends StatelessWidget {
                           ),
                           itemController.isAvailable(itemList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
                           Positioned(
-                            top: Dimensions.PADDING_SIZE_EXTRA_SMALL, left: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+                            top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall,
                             child: Container(
-                              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.paddingSizeExtraSmall),
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor.withOpacity(0.8),
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               ),
                               child: Row(children: [
                                 Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
-                                const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 Text(itemList[index].avgRating!.toStringAsFixed(1), style: robotoRegular),
                               ]),
                             ),
@@ -95,7 +95,7 @@ class BestReviewedItemView extends StatelessWidget {
                         Expanded(
                           child: Stack(children: [
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                                 Text(
                                   itemList[index].name ?? '', textAlign: TextAlign.center,
@@ -109,7 +109,7 @@ class BestReviewedItemView extends StatelessWidget {
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                 Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                                   itemController.getDiscount(itemList[index])! > 0  ? Flexible(child: Text(
@@ -119,7 +119,7 @@ class BestReviewedItemView extends StatelessWidget {
                                       decoration: TextDecoration.lineThrough,
                                     ),
                                   )) : const SizedBox(),
-                                  SizedBox(width: itemList[index].discount! > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                                  SizedBox(width: itemList[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
                                   Text(
                                     PriceConverter.convertPrice(
                                       itemController.getStartingPrice(itemList[index]), discount: itemController.getDiscount(itemList[index]),
@@ -164,17 +164,17 @@ class BestReviewedItemShimmer extends StatelessWidget {
       shrinkWrap: true,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Padding(
-          padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
           child: Container(
             height: 220, width: 180,
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(
                 color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                 blurRadius: 5, spreadRadius: 1,
@@ -189,21 +189,21 @@ class BestReviewedItemShimmer extends StatelessWidget {
                   Container(
                     height: 125, width: 170,
                     decoration: BoxDecoration(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                       color: Colors.grey[300],
                     ),
                   ),
                   Positioned(
-                    top: Dimensions.PADDING_SIZE_EXTRA_SMALL, left: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+                    top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall,
                     child: Container(
-                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor.withOpacity(0.8),
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       ),
                       child: Row(children: [
                         Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                         Text('0.0', style: robotoRegular),
                       ]),
                     ),
@@ -213,17 +213,17 @@ class BestReviewedItemShimmer extends StatelessWidget {
                 Expanded(
                   child: Stack(children: [
                     Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                         Container(height: 15, width: 100, color: Colors.grey[300]),
                         const SizedBox(height: 2),
 
                         Container(height: 10, width: 70, color: Colors.grey[300]),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                           Container(height: 10, width: 40, color: Colors.grey[300]),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                         Container(height: 15, width: 40, color: Colors.grey[300]),
                         ]),
                       ]),

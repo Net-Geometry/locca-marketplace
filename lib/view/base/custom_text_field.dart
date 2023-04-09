@@ -38,7 +38,7 @@ class CustomTextField extends StatefulWidget {
       this.prefixIcon,
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
-      this.prefixSize = Dimensions.PADDING_SIZE_SMALL,
+      this.prefixSize = Dimensions.paddingSizeSmall,
       this.divider = false,
       this.textAlign = TextAlign.start,
       this.isAmount = false,
@@ -47,10 +47,10 @@ class CustomTextField extends StatefulWidget {
       }) : super(key: key);
 
   @override
-  _CustomTextFieldState createState() => _CustomTextFieldState();
+  CustomTextFieldState createState() => CustomTextFieldState();
 }
 
-class _CustomTextFieldState extends State<CustomTextField> {
+class CustomTextFieldState extends State<CustomTextField> {
   bool _obscureText = true;
 
   @override
@@ -60,7 +60,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
 
         widget.showTitle ? Text(widget.hintText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
-        SizedBox(height: widget.showTitle ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+        SizedBox(height: widget.showTitle ? Dimensions.paddingSizeExtraSmall : 0),
 
         TextField(
           maxLines: widget.maxLines,
@@ -79,7 +79,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               : widget.isAmount ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))] : widget.isNumber ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))] : null,
           decoration: InputDecoration(
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               borderSide: const BorderSide(style: BorderStyle.none, width: 0),
             ),
             isDense: true,
@@ -101,7 +101,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           onChanged: widget.onChanged as void Function(String)?,
         ),
 
-        widget.divider ? const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE), child: Divider()) : const SizedBox(),
+        widget.divider ? const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge), child: Divider()) : const SizedBox(),
       ],
     );
   }

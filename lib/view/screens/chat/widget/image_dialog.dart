@@ -24,7 +24,7 @@ class ImageDialog extends StatelessWidget {
             ),
 
             Container(
-              margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+              margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               decoration: BoxDecoration(borderRadius: BorderRadius.circular(10), color: Theme.of(context).primaryColor.withOpacity(0.20)),
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(10),
@@ -33,7 +33,7 @@ class ImageDialog extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
           ],
         ),

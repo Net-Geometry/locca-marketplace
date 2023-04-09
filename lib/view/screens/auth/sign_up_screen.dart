@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:country_code_picker/country_code.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -16,7 +15,6 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/auth/widget/code_picker_widget.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/auth/widget/guest_button.dart';
 import 'package:flutter/material.dart';
@@ -27,10 +25,10 @@ class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
 
   @override
-  _SignUpScreenState createState() => _SignUpScreenState();
+  SignUpScreenState createState() => SignUpScreenState();
 }
 
-class _SignUpScreenState extends State<SignUpScreen> {
+class SignUpScreenState extends State<SignUpScreen> {
   final FocusNode _firstNameFocus = FocusNode();
   final FocusNode _lastNameFocus = FocusNode();
   final FocusNode _emailFocus = FocusNode();
@@ -62,16 +60,16 @@ class _SignUpScreenState extends State<SignUpScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: SafeArea(child: Scrollbar(
         child: SingleChildScrollView(
-          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           physics: const BouncingScrollPhysics(),
           child: FooterView(
             child: Center(
               child: Container(
                 width: context.width > 700 ? 700 : context.width,
-                padding: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
-                margin: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
+                padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+                margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
                 decoration: context.width > 700 ? BoxDecoration(
-                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
                 ) : null,
                 child: GetBuilder<AuthController>(builder: (authController) {
@@ -81,14 +79,14 @@ class _SignUpScreenState extends State<SignUpScreen> {
                     Image.asset(Images.logo, width: 200),
                     // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                     // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                     Text('sign_up'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
                     const SizedBox(height: 50),
 
                     Container(
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: Theme.of(context).cardColor,
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                       ),
@@ -150,7 +148,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             divider: false,
                           )),
                         ]),
-                        const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE), child: Divider(height: 1)),
+                        const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge), child: Divider(height: 1)),
 
                         CustomTextField(
                           hintText: 'password'.tr,
@@ -182,17 +180,17 @@ class _SignUpScreenState extends State<SignUpScreen> {
                           inputAction: TextInputAction.done,
                           inputType: TextInputType.text,
                           capitalization: TextCapitalization.words,
-                          prefixIcon: Images.refer_code,
+                          prefixIcon: Images.referCode,
                           divider: false,
                           prefixSize: 14,
                         ) : const SizedBox(),
 
                       ]),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     ConditionCheckBox(authController: authController),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     !authController.isLoading ? Row(children: [
                       Expanded(child: CustomButton(
@@ -237,7 +235,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
         isValid = true;
-      } catch (e) {}
+      } catch (_) {}
     }
 
     if (firstName.isEmpty) {

@@ -1,4 +1,3 @@
-import 'package:country_code_picker/country_code.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -13,7 +12,6 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/screens/auth/widget/code_picker_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
@@ -40,10 +38,10 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
-          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
-          margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+          margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: context.width > 700 ? BoxDecoration(
-            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
           ) : null,
           child: Column(children: [
@@ -57,7 +55,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).cardColor,
               ),
               child: Row(children: [
@@ -84,7 +82,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                 )),
               ]),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
 
             GetBuilder<AuthController>(builder: (authController) {
               return !authController.isLoading ? CustomButton(
@@ -109,7 +107,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
         isValid = true;
-      } catch (e) {}
+      } catch (_) {}
     }
 
     if (phone.isEmpty) {

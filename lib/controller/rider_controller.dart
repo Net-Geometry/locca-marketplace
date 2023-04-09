@@ -1,4 +1,5 @@
 import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
@@ -111,10 +112,9 @@ class RiderController extends GetxController implements GetxService {
     );
 
     if(pickedDate != null ){
-      print(pickedDate);
       _tripDate = DateConverter.dateToReadableDate(pickedDate);
     }else{
-      print("Date is not selected");
+      debugPrint("Date is not selected");
     }
     update();
   }
@@ -143,7 +143,9 @@ class RiderController extends GetxController implements GetxService {
   }
 
   void initializeData(String? riderType, AddressModel? address) {
-    print("riderType_initializeData:$riderType");
+    if (kDebugMode) {
+      print("riderType_initializeData:$riderType");
+    }
     _fromAddress = address ?? Get.find<LocationController>().getUserAddress();
     _formTextEditingController.text = _fromAddress!.address!;
     _toAddress = null;
@@ -214,7 +216,7 @@ class RiderController extends GetxController implements GetxService {
       }
       _mapController?.animateCamera(CameraUpdate.newLatLngZoom(_initialPosition, 16));
       // _markers[_fromMarkerId] = Marker(markerId: _fromMarkerId, visible: false, position: _initialPosition);
-      final Uint8List liveMarkerIcon = await Get.find<RiderController>().getBytesFromAsset(Images.live_marker, 70);
+      final Uint8List liveMarkerIcon = await Get.find<RiderController>().getBytesFromAsset(Images.liveMarker, 70);
       Marker marker = Marker(
         markerId: _myMarkerId,
         position: _initialPosition,
@@ -222,13 +224,16 @@ class RiderController extends GetxController implements GetxService {
       );
       _markers[_myMarkerId] = marker;
       update();
-    }catch(e){}
+    }catch(_){}
     return position;
   }
 
   void clearRideData() {
     _markers.clear();
     _polyLines.clear();
+    Future.delayed(const Duration(seconds: 2),(){
+
+    });
   }
 
   void setRideStatus(RiderType rideStatus,{bool shouldUpdate = true}) {
@@ -292,7 +297,7 @@ class RiderController extends GetxController implements GetxService {
     LatLng from = LatLng(double.parse(_fromAddress!.latitude!), double.parse(_fromAddress!.longitude!));
     _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
 
-    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.live_marker, 70);
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.liveMarker, 70);
     Marker fromMarker = Marker(
       markerId: _fromMarkerId, position: from, visible: true,
       icon: BitmapDescriptor.fromBytes(fromMarkerIcon),
@@ -312,8 +317,8 @@ class RiderController extends GetxController implements GetxService {
 
   void setFromToMarker({required LatLng from, required LatLng to}) async {
     _markers[_myMarkerId] = Marker(markerId: _myMarkerId, visible: false, position: from);
-    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.live_marker, 70);
-    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.to_marker, 70);
+    final Uint8List fromMarkerIcon = await getBytesFromAsset(Images.liveMarker, 70);
+    final Uint8List toMarkerIcon = await getBytesFromAsset(Images.toMarker, 70);
 
     Marker fromMarker = Marker(
       markerId: _fromMarkerId, position: from, visible: true,
@@ -330,8 +335,10 @@ class RiderController extends GetxController implements GetxService {
     generatePolyLines(from: from, to: to);
     _distance = await Get.find<OrderController>().getDistanceInKM(from, to);
     _duration = await Get.find<OrderController>().getDistanceInKM(from, to, isDuration: true);
-    print('--------------distance------ : $_distance');
-    print('--------------duration------ : $_duration');
+    if (kDebugMode) {
+      print('--------------distance------ : $_distance');
+      print('--------------duration------ : $_duration');
+    }
     update();
   }
 

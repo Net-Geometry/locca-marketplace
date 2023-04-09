@@ -33,7 +33,7 @@ class CategoryView extends StatelessWidget {
                   child: categoryController.categoryList != null ? ListView.builder(
                     controller: scrollController,
                     itemCount: categoryController.categoryList!.length > 15 ? 15 : categoryController.categoryList!.length,
-                    padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                     physics: const BouncingScrollPhysics(),
                     scrollDirection: Axis.horizontal,
                     itemBuilder: (context, index) {
@@ -49,12 +49,12 @@ class CategoryView extends StatelessWidget {
                               Container(
                                 height: 50, width: 50,
                                 margin: EdgeInsets.only(
-                                  left: index == 0 ? 0 : Dimensions.PADDING_SIZE_EXTRA_SMALL,
-                                  right: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+                                  left: index == 0 ? 0 : Dimensions.paddingSizeExtraSmall,
+                                  right: Dimensions.paddingSizeExtraSmall,
                                 ),
                                 child: Stack(children: [
                                   ClipRRect(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     child: CustomImage(
                                       image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
                                       height: 50, width: 50, fit: BoxFit.cover,
@@ -62,10 +62,10 @@ class CategoryView extends StatelessWidget {
                                   ),
                                 ]),
                               ),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Padding(
-                                padding: EdgeInsets.only(right: index == 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                                padding: EdgeInsets.only(right: index == 0 ? Dimensions.paddingSizeExtraSmall : 0),
                                 child: Text(
                                   categoryController.categoryList![index].name!,
                                   style: robotoMedium.copyWith(fontSize: 11),
@@ -91,11 +91,11 @@ class CategoryView extends StatelessWidget {
                       ))));
                     },
                     child: Padding(
-                      padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                       child: CircleAvatar(
                         radius: 35,
                         backgroundColor: Theme.of(context).primaryColor,
-                        child: Text('view_all'.tr, style: TextStyle(fontSize: Dimensions.PADDING_SIZE_DEFAULT, color: Theme.of(context).cardColor)),
+                        child: Text('view_all'.tr, style: TextStyle(fontSize: Dimensions.paddingSizeDefault, color: Theme.of(context).cardColor)),
                       ),
                     ),
                   ),
@@ -121,13 +121,13 @@ class CategoryShimmer extends StatelessWidget {
       height: 75,
       child: ListView.builder(
         itemCount: 14,
-        padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
         shrinkWrap: true,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           return Padding(
-            padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
             child: Shimmer(
               duration: const Duration(seconds: 2),
               enabled: categoryController.categoryList == null,
@@ -136,7 +136,7 @@ class CategoryShimmer extends StatelessWidget {
                   height: 50, width: 50,
                   decoration: BoxDecoration(
                     color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
                 ),
                 const SizedBox(height: 5),
@@ -159,7 +159,7 @@ class CategoryAllShimmer extends StatelessWidget {
     return SizedBox(
       height: 75,
       child: Padding(
-        padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
         child: Shimmer(
           duration: const Duration(seconds: 2),
           enabled: categoryController.categoryList == null,
@@ -168,7 +168,7 @@ class CategoryAllShimmer extends StatelessWidget {
               height: 50, width: 50,
               decoration: BoxDecoration(
                 color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
             ),
             const SizedBox(height: 5),

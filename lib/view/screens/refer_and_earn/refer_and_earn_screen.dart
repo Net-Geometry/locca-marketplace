@@ -48,15 +48,15 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
         child: _isLoggedIn ? SingleChildScrollView(
           child: FooterView(
             child: SizedBox(
-              width: Dimensions.WEB_MAX_WIDTH,
+              width: Dimensions.webMaxWidth,
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: GetBuilder<UserController>(builder: (userController) {
                     return Column( children: [
-                      const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       Text('earn_money_on_every_referral'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Text(
                           '${'one_referral'.tr}= ${PriceConverter.convertPrice(Get.find<SplashController>().configModel != null
@@ -69,7 +69,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                         child: Row(mainAxisSize: MainAxisSize.min, children: [
                           Column(children: [
 
-                            Image.asset(Images.refer_image, width: ResponsiveHelper.isDesktop(context) ? 200 : 100,
+                            Image.asset(Images.referImage, width: ResponsiveHelper.isDesktop(context) ? 200 : 100,
                                 height: ResponsiveHelper.isDesktop(context) ? 250 : 150, fit: BoxFit.contain),
                             SizedBox(width: 120,
                                 child: Text('refer_your_code_to_your_friend'.tr , style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
@@ -78,7 +78,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           SizedBox(width: ResponsiveHelper.isDesktop(context) ? 150 : 50),
 
                           Column(children: [
-                            Image.asset(Images.earn_money, width: ResponsiveHelper.isDesktop(context) ? 200 : 100,
+                            Image.asset(Images.earnMoney, width: ResponsiveHelper.isDesktop(context) ? 200 : 100,
                                 height: ResponsiveHelper.isDesktop(context) ? 250 : 150, fit: BoxFit.contain),
                             SizedBox(width: 120, child: Text(
                                 '${'get'.tr} ${PriceConverter.convertPrice(Get.find<SplashController>().configModel != null ? Get.find<SplashController>().configModel!.refEarningExchangeRate!.toDouble() : 0.0)} ${'on_joining'.tr}' , style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center, textDirection: TextDirection.ltr),
@@ -86,12 +86,12 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           ]),
                         ]),
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         Text('your_referral_code'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeDefault)),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         DottedBorder(
                           color: Theme.of(context).primaryColor,
@@ -100,10 +100,10 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           dashPattern: const [8, 5],
                           padding: const EdgeInsets.all(0),
                           borderType: BorderType.RRect,
-                          radius: const Radius.circular(Dimensions.RADIUS_SMALL),
+                          radius: const Radius.circular(Dimensions.radiusSmall),
                           child: Container(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
-                            height: 50, decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                            height: 50, decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                             child: (userController.userInfoModel != null) ? Row(children: [
                               Expanded(
                                 child: Text(
@@ -124,7 +124,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           ),
                         ),
                       ]),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       CustomButton(buttonText: 'share'.tr,icon: Icons.share, onPressed: () => Share.share('${'this_is_my_refer_code'.tr}: ${userController.userInfoModel!.refCode}')),
 

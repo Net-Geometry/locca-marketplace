@@ -1,6 +1,5 @@
 import 'dart:io';
 
-import 'package:country_code_picker/country_code.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -19,7 +18,6 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/screens/auth/widget/code_picker_widget.dart';
 
 class DeliveryManRegistrationScreen extends StatefulWidget {
   const DeliveryManRegistrationScreen({Key? key}) : super(key: key);
@@ -71,19 +69,19 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         return Column(children: [
 
           Expanded(child: SingleChildScrollView(
-            padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.PADDING_SIZE_SMALL),
+            padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
             physics: const BouncingScrollPhysics(),
             child: FooterView(
-              child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Align(alignment: Alignment.center, child: Text(
                   'delivery_man_image'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                 )),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
                 Align(alignment: Alignment.center, child: Stack(children: [
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     child: authController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
                       authController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
                     ) : Image.file(
@@ -98,7 +96,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       onTap: () => authController.pickDmImage(true, false),
                       child: Container(
                         decoration: BoxDecoration(
-                          color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           border: Border.all(width: 1, color: Theme.of(context).primaryColor),
                         ),
                         child: Container(
@@ -113,7 +111,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     ),
                   ),
                 ])),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
                   Expanded(child: CustomTextField(
@@ -125,7 +123,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     nextFocus: _lNameNode,
                     showTitle: true,
                   )),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Expanded(child: CustomTextField(
                     hintText: 'last_name'.tr,
@@ -137,7 +135,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     showTitle: true,
                   )),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
                   hintText: 'email'.tr,
@@ -147,14 +145,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   inputType: TextInputType.emailAddress,
                   showTitle: true,
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
                   Container(
                     height: 50,
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5, offset: Offset(0, 5))],
                     ),
                     child: CountryCodePicker(
@@ -172,7 +170,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       ),
                     ),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Expanded(flex: 1, child: CustomTextField(
                     hintText: 'phone'.tr,
                     controller: _phoneController,
@@ -181,7 +179,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     inputType: TextInputType.phone,
                   )),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
                   hintText: 'password'.tr,
@@ -192,7 +190,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   isPassword: true,
                   showTitle: true,
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -200,11 +198,11 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       'delivery_man_type'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
                       ),
                       child: DropdownButton<String>(
@@ -223,17 +221,17 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       ),
                     ),
                   ])),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(
                       'zone'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                     authController.zoneList != null ? Container(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
                       ),
                       child: DropdownButton<int>(
@@ -253,7 +251,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     ) : const Center(child: CircularProgressIndicator()),
                   ])),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
 
@@ -262,11 +260,11 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       'identity_type'.tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
                       ),
                       child: DropdownButton<String>(
@@ -285,7 +283,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       ),
                     ),
                   ])),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Expanded(child: CustomTextField(
                     hintText: 'identity_number'.tr,
@@ -296,18 +294,18 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   )),
 
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 authController.vehicleIds != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
                     'vehicle_type'.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 2, blurRadius: 5, offset: Offset(0, 5))],
                     ),
                     child: DropdownButton<int>(
@@ -326,13 +324,13 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     ),
                   ),
                 ]) : const CircularProgressIndicator(),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Text(
                   'identity_images'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 SizedBox(
                   height: 120,
                   child: ListView.builder(
@@ -346,11 +344,11 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           onTap: () => authController.pickDmImage(false, false),
                           child: Container(
                             height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             border: Border.all(color: Theme.of(context).primaryColor, width: 2),
                           ),
                             child: Container(
-                              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                               decoration: BoxDecoration(
                                 border: Border.all(width: 2, color: Theme.of(context).primaryColor),
                                 shape: BoxShape.circle,
@@ -361,14 +359,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         );
                       }
                       return Container(
-                        margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                        margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
                           border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         ),
                         child: Stack(children: [
                           ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             child: GetPlatform.isWeb ? Image.network(
                               file!.path, width: 150, height: 120, fit: BoxFit.cover,
                             ) : Image.file(
@@ -380,7 +378,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             child: InkWell(
                               onTap: () => authController.removeIdentityImage(index),
                               child: const Padding(
-                                padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                                padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                                 child: Icon(Icons.delete_forever, color: Colors.red),
                               ),
                             ),
@@ -391,7 +389,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                   ),
                 ),
 
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? buttonView() : const SizedBox() ,
 
@@ -410,7 +408,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     return GetBuilder<AuthController>(builder: (authController) {
         return !authController.isLoading ? CustomButton(
           buttonText: 'submit'.tr,
-          margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.PADDING_SIZE_SMALL),
+          margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
           height: 50,
           onPressed: () => _addDeliveryMan(authController),
         ) : const Center(child: CircularProgressIndicator());
@@ -432,7 +430,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
         isValid = true;
-      } catch (e) {}
+      } catch (_) {}
     }
     if(fName.isEmpty) {
       showCustomSnackBar('enter_delivery_man_first_name'.tr);

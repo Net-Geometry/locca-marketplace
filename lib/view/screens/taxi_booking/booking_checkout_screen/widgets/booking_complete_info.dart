@@ -26,18 +26,17 @@ class BookingCompleteInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SingleChildScrollView(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
       child: Column(
         children: [
-          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
+          const SizedBox(height: Dimensions.paddingSizeLarge,),
           InkWell(
               onTap: (){
-                print("tapped_inside_complete_screen");
                 Get.toNamed(RouteHelper.getTripHistoryScreen());
               },
-              child: Image.asset(Images.booking_complete_car, width: 109, height: 83),
+              child: Image.asset(Images.bookingCompleteCar, width: 109, height: 83),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           SizedBox(
             width: Get.width * .6,
@@ -45,19 +44,19 @@ class BookingCompleteInfo extends StatelessWidget {
               TextSpan(
                   text: 'the_driver_will_arrive_at_pick_location_within'.tr,
                   style: robotoRegular.copyWith(
-                    fontSize: Dimensions.PADDING_SIZE_DEFAULT,
+                    fontSize: Dimensions.paddingSizeDefault,
                       color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5)
                   )),
               TextSpan(text: ' ${'30'}', style: robotoMedium.copyWith(
-                  fontSize:Dimensions.PADDING_SIZE_DEFAULT,
+                  fontSize:Dimensions.paddingSizeDefault,
                   color: Theme.of(context).primaryColor)),
               TextSpan(text: 'minutes'.tr, style: robotoMedium.copyWith(
-                  fontSize:Dimensions.PADDING_SIZE_DEFAULT,
+                  fontSize:Dimensions.paddingSizeDefault,
                   color: Theme.of(context).primaryColor)),
               TextSpan(text: 'max'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
             ]), textAlign: TextAlign.center),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
           Container(
             decoration: BoxDecoration(
@@ -65,7 +64,7 @@ class BookingCompleteInfo extends StatelessWidget {
               color: Theme.of(context).cardColor,
               boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
             child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Row(
                 children: [
                   ClipRRect(
@@ -75,13 +74,13 @@ class BookingCompleteInfo extends StatelessWidget {
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.vehicleImageUrl}/${vehicle.carImages!.isNotEmpty ? vehicle.carImages![0] : ''}',
                     ),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(width: Dimensions.paddingSizeDefault),
 
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${vehicle.name}',style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Row(
                         children: [
@@ -92,7 +91,7 @@ class BookingCompleteInfo extends StatelessWidget {
                           Text(vehicle.brandName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),)
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Row(
                         children: [
@@ -102,7 +101,7 @@ class BookingCompleteInfo extends StatelessWidget {
                           Text(' ${vehicle.modelName}',style:  robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),),
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Row(
                         children: [
@@ -120,7 +119,7 @@ class BookingCompleteInfo extends StatelessWidget {
                               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
                             ),
                           ),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
                           TextButton.icon(
                             onPressed: () async {
@@ -144,7 +143,7 @@ class BookingCompleteInfo extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
           Container(
             decoration: BoxDecoration(
@@ -152,14 +151,14 @@ class BookingCompleteInfo extends StatelessWidget {
               color: Theme.of(context).cardColor,
               boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],),
             child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(
                     DateConverter.isoStringToReadableString(filterBody.rentTime!),
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   SizedBox(
                     height: 90,
@@ -205,7 +204,7 @@ class BookingCompleteInfo extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(width: Dimensions.paddingSizeDefault),
 
                         Expanded(
                           child: Column(
@@ -234,7 +233,7 @@ class BookingCompleteInfo extends StatelessWidget {
                       ],
                     ),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   Row(
                     children: [
@@ -242,9 +241,9 @@ class BookingCompleteInfo extends StatelessWidget {
                         height: 33,
                         width: 33, alignment: Alignment.center,
                         decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
-                        child: Image.asset(Images.hour_cost,width: 20,height: 20,),
+                        child: Image.asset(Images.hourCost,width: 20,height: 20,),
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -254,16 +253,16 @@ class BookingCompleteInfo extends StatelessWidget {
                       )
                     ],
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   Row(
                     children: [
                       Container(
                         height: 33, width: 33, alignment: Alignment.center,
                         decoration: riderContainerDecoration.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.08)),
-                        child: Image.asset(Images.ride_return,width: 20,height: 20,),
+                        child: Image.asset(Images.rideReturn,width: 20,height: 20,),
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,

@@ -27,19 +27,19 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
     return GetBuilder<ItemController>(builder: (itemController) {
       return Scrollbar(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
-        child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: ListView.builder(
+        child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: ListView.builder(
           itemCount: widget.orderDetailsList.length,
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           itemBuilder: (context, index) {
             return Container(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
                 boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 2, offset: const Offset(0, 1))],
                 color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.PADDING_SIZE_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall),
               ),
               child: Column(children: [
 
@@ -47,14 +47,14 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                 Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         height: 70, width: 85, fit: BoxFit.cover,
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
                             '/${widget.orderDetailsList[index].itemDetails!.image}',
                       ),
                     ),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
                     Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -84,7 +84,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                   'rate_the_item'.tr,
                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
                 SizedBox(
                   height: 30,
                   child: ListView.builder(
@@ -108,12 +108,12 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                     },
                   ),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
                 Text(
                   'share_your_opinion'.tr,
                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), overflow: TextOverflow.ellipsis,
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
                 MyTextField(
                   maxLines: 3,
                   capitalization: TextCapitalization.sentences,
@@ -126,7 +126,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
 
                 // Submit button
                 Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                   child: !itemController.loadingList[index] ? CustomButton(
                     buttonText: itemController.submitList[index] ? 'submitted'.tr : 'submit'.tr,
                     onPressed: itemController.submitList[index] ? null : () {

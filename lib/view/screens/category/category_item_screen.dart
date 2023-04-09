@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -21,10 +22,10 @@ class CategoryItemScreen extends StatefulWidget {
   const CategoryItemScreen({Key? key, required this.categoryID, required this.categoryName}) : super(key: key);
 
   @override
-  _CategoryItemScreenState createState() => _CategoryItemScreenState();
+  CategoryItemScreenState createState() => CategoryItemScreenState();
 }
 
-class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProviderStateMixin {
+class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProviderStateMixin {
   final ScrollController scrollController = ScrollController();
   final ScrollController storeScrollController = ScrollController();
   final bool _ltr = Get.find<LocalizationController>().isLtr;
@@ -42,7 +43,9 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
           && !Get.find<CategoryController>().isLoading) {
         int pageSize = (Get.find<CategoryController>().pageSize! / 10).ceil();
         if (Get.find<CategoryController>().offset < pageSize) {
-          print('end of the page');
+          if (kDebugMode) {
+            print('end of the page');
+          }
           Get.find<CategoryController>().showBottomLoader();
           Get.find<CategoryController>().getCategoryItemList(
             Get.find<CategoryController>().subCategoryIndex == 0 ? widget.categoryID
@@ -58,7 +61,9 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
           && !Get.find<CategoryController>().isLoading) {
         int pageSize = (Get.find<CategoryController>().restPageSize! / 10).ceil();
         if (Get.find<CategoryController>().offset < pageSize) {
-          print('end of the page');
+          if (kDebugMode) {
+            print('end of the page');
+          }
           Get.find<CategoryController>().showBottomLoader();
           Get.find<CategoryController>().getCategoryStoreList(
             Get.find<CategoryController>().subCategoryIndex == 0 ? widget.categoryID
@@ -112,7 +117,6 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               ),
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge),
               onSubmitted: (String query) {
-                print('searching------------');
                 catController.searchData(
                   query, catController.subCategoryIndex == 0 ? widget.categoryID
                     : catController.subCategoryList![catController.subCategoryIndex].id.toString(),
@@ -152,35 +156,35 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
           )) as PreferredSizeWidget?,
           endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
           body: Center(child: SizedBox(
-            width: Dimensions.WEB_MAX_WIDTH,
+            width: Dimensions.webMaxWidth,
             child: Column(children: [
 
               (catController.subCategoryList != null && !catController.isSearching) ? Center(child: Container(
-                height: 50, width: Dimensions.WEB_MAX_WIDTH, color: Theme.of(context).cardColor,
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                height: 50, width: Dimensions.webMaxWidth, color: Theme.of(context).cardColor,
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: catController.subCategoryList!.length,
-                  padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
                   physics: const BouncingScrollPhysics(),
                   itemBuilder: (context, index) {
                     return InkWell(
                       onTap: () => catController.setSubCategoryIndex(index, widget.categoryID),
                       child: Container(
                         padding: EdgeInsets.only(
-                          left: index == 0 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
-                          right: index == catController.subCategoryList!.length-1 ? Dimensions.PADDING_SIZE_LARGE : Dimensions.PADDING_SIZE_SMALL,
-                          top: Dimensions.PADDING_SIZE_SMALL,
+                          left: index == 0 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                          right: index == catController.subCategoryList!.length-1 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                          top: Dimensions.paddingSizeSmall,
                         ),
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.horizontal(
                             left: Radius.circular(
-                              _ltr ? index == 0 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == catController.subCategoryList!.length-1
-                                  ? Dimensions.RADIUS_EXTRA_LARGE : 0,
+                              _ltr ? index == 0 ? Dimensions.radiusExtraLarge : 0 : index == catController.subCategoryList!.length-1
+                                  ? Dimensions.radiusExtraLarge : 0,
                             ),
                             right: Radius.circular(
-                              _ltr ? index == catController.subCategoryList!.length-1 ? Dimensions.RADIUS_EXTRA_LARGE : 0 : index == 0
-                                  ? Dimensions.RADIUS_EXTRA_LARGE : 0,
+                              _ltr ? index == catController.subCategoryList!.length-1 ? Dimensions.radiusExtraLarge : 0 : index == 0
+                                  ? Dimensions.radiusExtraLarge : 0,
                             ),
                           ),
                           color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -205,7 +209,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               )) : const SizedBox(),
 
               Center(child: Container(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 color: Theme.of(context).cardColor,
                 child: TabBar(
                   controller: _tabController,
@@ -295,7 +299,7 @@ class _CategoryItemScreenState extends State<CategoryItemScreen> with TickerProv
               )),
 
               catController.isLoading ? Center(child: Padding(
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor)),
               )) : const SizedBox(),
 

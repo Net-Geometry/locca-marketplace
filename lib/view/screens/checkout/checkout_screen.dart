@@ -54,10 +54,10 @@ class CheckoutScreen extends StatefulWidget {
   const CheckoutScreen({Key? key, required this.fromCart, required this.cartList, required this.storeId}) : super(key: key);
 
   @override
-  _CheckoutScreenState createState() => _CheckoutScreenState();
+  CheckoutScreenState createState() => CheckoutScreenState();
 }
 
-class _CheckoutScreenState extends State<CheckoutScreen> {
+class CheckoutScreenState extends State<CheckoutScreen> {
   final TextEditingController _couponController = TextEditingController();
   final TextEditingController _noteController = TextEditingController();
   final TextEditingController _streetNumberController = TextEditingController();
@@ -131,7 +131,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownMenuItem<int>> addressList = [];
           addressList.add(DropdownMenuItem<int>(value: -1, child: SizedBox(
-            width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
+            width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
             child: AddressWidget(
               address: Get.find<LocationController>().getUserAddress(),
               fromAddress: false, fromCheckout: true,
@@ -141,7 +141,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
             for(int index=0; index<locationController.addressList!.length; index++) {
               if(locationController.addressList![index].zoneIds!.contains(storeController.store!.zoneId)) {
                 addressList.add(DropdownMenuItem<int>(value: index, child: SizedBox(
-                  width: context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH-50 : context.width-50,
+                  width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
                   child: AddressWidget(
                     address: locationController.addressList![index],
                     fromAddress: false, fromCheckout: true,
@@ -274,14 +274,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
 
                   Expanded(child: Scrollbar(child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.PADDING_SIZE_SMALL),
+                    padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.paddingSizeSmall),
                     child: FooterView(child: SizedBox(
-                      width: Dimensions.WEB_MAX_WIDTH,
+                      width: Dimensions.webMaxWidth,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         widget.storeId != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('your_prescription'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           SizedBox(
                             height: 120,
@@ -296,11 +296,11 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     onTap: () => Get.bottomSheet(const CameraButtonSheet()),
                                     child: Container(
                                       height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       border: Border.all(color: Theme.of(context).primaryColor, width: 2),
                                     ),
                                       child: Container(
-                                        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                                         decoration: BoxDecoration(
                                           border: Border.all(width: 2, color: Theme.of(context).primaryColor),
                                           shape: BoxShape.circle,
@@ -311,14 +311,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   );
                                 }
                                 return Container(
-                                  margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                   decoration: BoxDecoration(
                                     border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   ),
                                   child: Stack(children: [
                                     ClipRRect(
-                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: GetPlatform.isWeb ? Image.network(
                                         file!.path, width: 150, height: 120, fit: BoxFit.cover,
                                       ) : Image.file(
@@ -330,7 +330,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                       child: InkWell(
                                         onTap: () => storeController.removePrescriptionImage(index),
                                         child: const Padding(
-                                          padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                                          padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                                           child: Icon(Icons.delete_forever, color: Colors.red),
                                         ),
                                       ),
@@ -341,7 +341,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             ),
                           ),
                         ]) : const SizedBox(),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         // Order type
                         Text('delivery_option'.tr, style: robotoMedium),
@@ -355,7 +355,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,
                           ) : const SizedBox(),
                         ]),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         orderController.orderType != 'take_away' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -401,13 +401,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               _floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.floor ?? '' : locationController.addressList![orderController.addressIndex!].floor ?? '';
                             },
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           Text(
                             'street_number'.tr,
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           MyTextField(
                             hintText: 'street_number'.tr,
@@ -416,13 +416,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             nextFocus: _houseNode,
                             controller: _streetNumberController,
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           Text(
                             '${'house'.tr} / ${'floor'.tr} ${'number'.tr}',
                             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           Row(
                             children: [
@@ -435,7 +435,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   controller: _houseController,
                                 ),
                               ),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
 
                               Expanded(
                                 child: MyTextField(
@@ -448,13 +448,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               ),
                             ],
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
                         ]) : const SizedBox(),
 
                         // Time Slot
                         widget.storeId == null && storeController.store!.scheduleOrder! ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('preference_time'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
                           SizedBox(
                             height: 50,
                             child: ListView.builder(
@@ -471,7 +471,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               },
                             ),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
                           SizedBox(
                             height: 50,
                             child: ((orderController.selectedDateSlot == 0 && todayClosed)
@@ -496,7 +496,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               },
                             ) : Center(child: Text('no_slot_available'.tr)) : const Center(child: CircularProgressIndicator()),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
                         ]) : const SizedBox(),
 
                         // Coupon
@@ -504,7 +504,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           builder: (couponController) {
                             return Container(
                               color: Theme.of(context).cardColor,
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                               child: Column(children: [
 
                                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -517,17 +517,17 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                       padding: const EdgeInsets.all(10.0),
                                       child: Row(children: [
                                         Text('add_voucher'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
-                                        const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                         Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
                                       ]),
                                     ),
                                   )
                                 ]),
-                                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                 Container(
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                     border: Border.all(color: Theme.of(context).primaryColor),
                                   ),
                                   child: Row(children: [
@@ -596,28 +596,28 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                     ),
                                   ]),
                                 ),
-                                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                               ]),
                             );
                           },
                         ) : const SizedBox(),
-                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_LARGE : 0),
+                        SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeLarge : 0),
 
                         ( widget.storeId == null && orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
                         Container(
                           color: Theme.of(context).cardColor,
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE, horizontal: Dimensions.PADDING_SIZE_SMALL),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                             Text('delivery_man_tips'.tr, style: robotoMedium),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             Container(
                               height: 50,
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 border: Border.all(color: Theme.of(context).primaryColor),
                               ),
                               child: TextField(
@@ -636,13 +636,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                   hintText: 'enter_amount'.tr,
                                   counterText: '',
                                   border: OutlineInputBorder(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     borderSide: BorderSide.none,
                                   ),
                                 ),
                               ),
                             ),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                            const SizedBox(height: Dimensions.paddingSizeDefault),
 
                             SizedBox(
                               height: 55,
@@ -667,20 +667,20 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ]),
                         ) : const SizedBox.shrink(),
                         SizedBox(height: (orderController.orderType != 'take_away'
-                            && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                            && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeExtraSmall : 0),
 
 
                         Text('choose_payment_method'.tr, style: robotoMedium),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
                         _isCashOnDeliveryActive! ? PaymentButton(
-                          icon: Images.cash_on_delivery,
+                          icon: Images.cashOnDelivery,
                           title: 'cash_on_delivery'.tr,
                           subtitle: 'pay_your_payment_after_getting_item'.tr,
                           isSelected: orderController.paymentMethodIndex == 0,
                           onTap: () => orderController.setPaymentMethod(0),
                         ) : const SizedBox(),
                         widget.storeId == null && _isDigitalPaymentActive! ? PaymentButton(
-                          icon: Images.digital_payment,
+                          icon: Images.digitalPayment,
                           title: 'digital_payment'.tr,
                           subtitle: 'faster_and_safe_way'.tr,
                           isSelected: orderController.paymentMethodIndex == 1,
@@ -694,7 +694,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           onTap: () => orderController.setPaymentMethod(2),
                         ) : const SizedBox(),
 
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         CustomTextField(
                           controller: _noteController,
@@ -704,14 +704,14 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           inputAction: TextInputAction.newline,
                           capitalization: TextCapitalization.sentences,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         widget.storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Row(children: [
                               Text('prescription'.tr, style: robotoMedium),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                               Text(
                                 '(${'max_size_2_mb'.tr})',
                                 style: robotoRegular.copyWith(
@@ -720,7 +720,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                               ),
                             ]),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
                             ImagePickerWidget(
                               image: '', rawFile: orderController.rawAttachment,
                               onTap: () => orderController.pickImage(),
@@ -732,13 +732,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Text(module!.addOn! ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
                           Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
                         ]) : const SizedBox(),
-                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
+                        SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('discount'.tr, style: robotoRegular),
                           Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
                         ]) : const SizedBox(),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         (couponController.discount! > 0 || couponController.freeDelivery) ? Column(children: [
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -750,13 +750,13 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                               style: robotoRegular, textDirection: TextDirection.ltr,
                             ),
                           ]),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
                         ]) : const SizedBox(),
                         widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
                           Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
                         ]) : const SizedBox(),
-                        SizedBox(height: widget.storeId == null ? Dimensions.PADDING_SIZE_SMALL : 0),
+                        SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
                         (widget.storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -765,7 +765,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                             Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
                           ],
                         ) : const SizedBox.shrink(),
-                        SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.PADDING_SIZE_SMALL : 0.0),
+                        SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                           Text('delivery_fee'.tr, style: robotoRegular),
@@ -779,7 +779,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         ]),
 
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                           child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
                         ),
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -793,12 +793,12 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           ),
                         ]),
 
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         CheckoutCondition(orderController: orderController),
 
                         ResponsiveHelper.isDesktop(context) ? Padding(
-                          padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                           child: _orderPlaceButton(
                             orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
                           ),
@@ -836,7 +836,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
           Get.back();
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
-          String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
               .userInfoModel!.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
@@ -858,9 +858,9 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
   Widget _orderPlaceButton(OrderController orderController, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
       double orderAmount, double? deliveryCharge, double tax, double? discount, double total, double? maxCodOrderAmount) {
     return Container(
-      width: Dimensions.WEB_MAX_WIDTH,
+      width: Dimensions.webMaxWidth,
       alignment: Alignment.center,
-      padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
       child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: orderController.acceptTerms ? () {
         bool isAvailable = true;
         DateTime scheduleStartDate = DateTime.now();
@@ -965,7 +965,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
               contactPersonName: address.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                   '${Get.find<UserController>().userInfoModel!.lName}',
               contactPersonNumber: address.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
-              streetNumber: _streetNumberController.text.trim() ?? '', house: _houseController.text.trim(), floor: _floorController.text.trim(),
+              streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
               chargePayer: null, dmTips: _tipController.text.trim(),
             ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);

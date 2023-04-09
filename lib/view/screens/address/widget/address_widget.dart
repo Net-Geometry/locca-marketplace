@@ -18,15 +18,15 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
       child: InkWell(
         onTap: onTap as void Function()?,
         child: Container(
-          padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_DEFAULT
-              : Dimensions.PADDING_SIZE_SMALL),
+          padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault
+              : Dimensions.paddingSizeSmall),
           decoration: BoxDecoration(
             color: fromCheckout ? null : Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             border: fromCheckout ? Border.all(color: Theme.of(context).disabledColor, width: 1) : null,
             boxShadow: fromCheckout ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
           ),
@@ -36,14 +36,14 @@ class AddressWidget extends StatelessWidget {
                   ? Icons.work : Icons.location_on,
               size: ResponsiveHelper.isDesktop(context) ? 50 : 40, color: Theme.of(context).primaryColor,
             ),
-            const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(
                   address!.addressType!.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 Text(
                   address!.address!,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),

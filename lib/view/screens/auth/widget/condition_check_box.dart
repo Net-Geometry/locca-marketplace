@@ -21,7 +21,7 @@ class ConditionCheckBox extends StatelessWidget {
       InkWell(
         onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),
         child: Padding(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           child: Text('terms_conditions'.tr, style: robotoMedium.copyWith(color: Colors.blue)),
         ),
       ),

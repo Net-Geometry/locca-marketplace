@@ -14,18 +14,18 @@ class TripInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text('trip_info'.tr,style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+      const SizedBox(height: Dimensions.paddingSizeDefault),
 
       ///pick up and destination address
       Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!, blurRadius: 5, spreadRadius: 1,)],
-          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
         ),
         child: Center(
           child: Padding(
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -64,7 +64,7 @@ class TripInfoWidget extends StatelessWidget {
                           Icon(Icons.location_on_outlined,color: Theme.of(context).primaryColor,),
                         ],
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(width: Dimensions.paddingSizeDefault),
 
                       Expanded(
                         child: Column(

@@ -95,17 +95,17 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         return _isLoggedIn ? Column(children: [
 
           Expanded(child: SingleChildScrollView(
-            padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-            child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               CardWidget(child: Row(children: [
 
                 Container(
                   height: 50, width: 50, alignment: Alignment.center,
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.3), shape: BoxShape.circle),
                   child: ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     child: CustomImage(
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
                           '/${widget.parcelCategory.image}',
@@ -113,7 +113,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     ),
                   ),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(widget.parcelCategory.name!, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
@@ -124,19 +124,19 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 ])),
 
               ])),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CardWidget(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                 DetailsWidget(title: 'sender_details'.tr, address: widget.pickedUpAddress),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
                 DetailsWidget(title: 'receiver_details'.tr, address: widget.destinationAddress),
               ])),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CardWidget(child: Row(children: [
                 Expanded(child: Row(children: [
                   Image.asset(Images.distance, height: 30, width: 30),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('distance'.tr, style: robotoRegular),
                     Text(
@@ -147,7 +147,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 ])),
                 Expanded(child: Row(children: [
                   Image.asset(Images.delivery, height: 30, width: 30),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('delivery_fee'.tr, style: robotoRegular),
                     Text(
@@ -157,23 +157,23 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   ]),
                 ]))
               ])),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
               GetBuilder<OrderController>(builder: (orderController) {
                   return Container(
                     color: Theme.of(context).cardColor,
-                    padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE, horizontal: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       Text('delivery_man_tips'.tr, style: robotoMedium),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Container(
                         height: 50,
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           border: Border.all(color: Theme.of(context).primaryColor),
                         ),
                         child: TextField(
@@ -192,13 +192,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                             hintText: 'enter_amount'.tr,
                             counterText: '',
                             border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               borderSide: BorderSide.none,
                             ),
                           ),
                         ),
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       SizedBox(
                         height: 55,
@@ -224,10 +224,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   );
                 }
               ) : const SizedBox.shrink(),
-              SizedBox(height: (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+              SizedBox(height: (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeExtraSmall : 0),
 
               Text('charge_pay_by'.tr, style: robotoMedium),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
               Row(children: [
                 Expanded(child: InkWell(
                   onTap: () => parcelController.setPayerIndex(0, true),
@@ -254,17 +254,17 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   ]),
                 )) : const SizedBox(),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               _isCashOnDeliveryActive! ? PaymentButton(
-                icon: Images.cash_on_delivery,
+                icon: Images.cashOnDelivery,
                 title: 'cash_on_delivery'.tr,
                 subtitle: 'pay_your_payment_after_getting_item'.tr,
                 isSelected: parcelController.paymentIndex == 0,
                 onTap: () => parcelController.setPaymentIndex(0, true),
               ) : const SizedBox(),
               (_isDigitalPaymentActive! && parcelController.payerIndex == 0) ? PaymentButton(
-                icon: Images.digital_payment,
+                icon: Images.digitalPayment,
                 title: 'digital_payment'.tr,
                 subtitle: 'faster_and_safe_way'.tr,
                 isSelected: parcelController.paymentIndex == 1,
@@ -278,7 +278,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 onTap: () => parcelController.setPaymentIndex(2, true),
               ) : const SizedBox(),
 
-              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
               ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, charge) : const SizedBox(),
 
             ]))),
@@ -299,7 +299,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           Get.back();
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
-          String selectedUrl = '${AppConstants.BASE_URL}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
               .userInfoModel!.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
@@ -317,7 +317,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   Widget _bottomButton(ParcelController parcelController, double charge) {
     return !parcelController.isLoading ? CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
-      margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
       onPressed: () {
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);

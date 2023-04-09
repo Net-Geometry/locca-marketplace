@@ -23,7 +23,7 @@ class WebBannerView extends StatelessWidget {
     final PageController pageController = PageController();
     return Container(
       color: const Color(0xFF171A29),
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       alignment: Alignment.center,
       child: SizedBox(width: 1210, height: 220, child: bannerController.bannerImageList != null ? Stack(
         clipBehavior: Clip.none,
@@ -31,7 +31,7 @@ class WebBannerView extends StatelessWidget {
         children: [
 
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
             child: PageView.builder(
               controller: pageController,
               itemCount: (bannerController.bannerImageList!.length/2).ceil(),
@@ -48,19 +48,19 @@ class WebBannerView extends StatelessWidget {
                   Expanded(child: InkWell(
                     onTap: () => _onTap(index1, context),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         image: '$baseUrl1/${bannerController.bannerImageList![index1]}', fit: BoxFit.cover, height: 220,
                       ),
                     ),
                   )),
 
-                  const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(width: Dimensions.paddingSizeLarge),
 
                   Expanded(child: hasSecond ? InkWell(
                     onTap: () => _onTap(index2, context),
                     child: ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         image: '$baseUrl2/${bannerController.bannerImageList![index2]}', fit: BoxFit.cover, height: 220,
                       ),
@@ -140,19 +140,19 @@ class WebBannerShimmer extends StatelessWidget {
       duration: const Duration(seconds: 2),
       enabled: bannerController.bannerImageList == null,
       child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
         child: Row(children: [
 
           Expanded(child: Container(
             height: 220,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.grey[300]),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
           )),
 
-          const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+          const SizedBox(width: Dimensions.paddingSizeLarge),
 
           Expanded(child: Container(
             height: 220,
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.grey[300]),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
           )),
 
         ]),

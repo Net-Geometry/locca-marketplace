@@ -40,7 +40,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
       appBar: CustomAppBar(title: 'checkout'.tr),
       body: Column(
         children: [
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
           ///payment status section
 
           GetBuilder<BookingCheckoutController>(
@@ -79,7 +79,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
               boxShadow: kElevationToShadow[4],
             ),
             child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -111,7 +111,7 @@ class _BookingCheckoutScreenState extends State<BookingCheckoutScreen> {
                           bookingCheckoutController.placeTrip(filterBody: widget.filterBody, vehicle: widget.vehicle).then((success) {
                             if(success){
                               Get.dialog(PaymentCompleteDialog(
-                                icon: Images.complete_checked, title: 'booking_payment_is_done_successfully'.tr,
+                                icon: Images.completeChecked, title: 'booking_payment_is_done_successfully'.tr,
                                 description: 'to_know_others_information'.tr,
                                 shortDescription: 'please_call_or_chat_with_car_provider'.tr,
                                 onYesPressed: () {

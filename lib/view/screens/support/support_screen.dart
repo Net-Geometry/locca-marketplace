@@ -25,17 +25,17 @@ class _SupportScreenState extends State<SupportScreen> {
       appBar: CustomAppBar(title: 'help_support'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Scrollbar(child: SingleChildScrollView(
-        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
         child: Center(child: FooterView(
-          child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(children: [
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          child: SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Image.asset(Images.support_image, height: 120),
+            Image.asset(Images.supportImage, height: 120),
             const SizedBox(height: 30),
 
             Image.asset(Images.logo, width: 200),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
             /*Text(AppConstants.APP_NAME, style: robotoBold.copyWith(
               fontSize: 20, color: Theme.of(context).primaryColor,
             )),*/
@@ -46,7 +46,7 @@ class _SupportScreenState extends State<SupportScreen> {
               info: Get.find<SplashController>().configModel!.address,
               onTap: () {},
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             SupportButton(
               icon: Icons.call, title: 'call'.tr, color: Colors.red,
@@ -59,7 +59,7 @@ class _SupportScreenState extends State<SupportScreen> {
                 }
               },
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             SupportButton(
               icon: Icons.mail_outline, title: 'email_us'.tr, color: Colors.green,

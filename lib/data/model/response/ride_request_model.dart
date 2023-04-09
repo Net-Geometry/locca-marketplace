@@ -98,10 +98,10 @@ class RideRequestModel {
     estimatedTime = json['estimated_time'].toDouble();
     estimatedFare = json['estimated_fare'].toDouble();
     estimatedDistance = json['estimated_distance'].toDouble();
-    actualTime = json['actual_time'] != null ? json['actual_time'].toDouble() : null;
-    actualFare = json['actual_fare'] != null ? json['actual_fare'].toDouble() : null;
-    actualDistance = json['actual_distance'] != null ? json['actual_distance'].toDouble() : null;
-    totalFare = json['total_fare'] != null ? json['total_fare'].toDouble() : null;
+    actualTime = json['actual_time']?.toDouble();
+    actualFare = json['actual_fare']?.toDouble();
+    actualDistance = json['actual_distance']?.toDouble();
+    totalFare = json['total_fare']?.toDouble();
     tax = json['tax'].toDouble();
     customerName = json['customer_name'];
     customerImage = json['customer_image'];
@@ -268,7 +268,7 @@ class Rider {
     vehicleOwnerNoc = json['vehicle_owner_noc'];
     rideZoneId = json['ride_zone_id'];
     rideCategoryId = json['ride_category_id'];
-    avgRating = json['avg_rating'] != null ? json['avg_rating'].toDouble() : null;
+    avgRating = json['avg_rating']?.toDouble();
     ratingCount = json['rating_count'];
     lat = json['lat'];
     lng = json['lng'];

@@ -42,7 +42,7 @@ class DetailsWebView extends StatelessWidget {
           constraints: BoxConstraints(minHeight: MediaQuery.of(context).size.height -560),
           child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
             const SizedBox(height: 20),
-            Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(
+            Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Expanded(flex: 4,child: SingleChildScrollView(
@@ -63,13 +63,13 @@ class DetailsWebView extends StatelessWidget {
                           scrollDirection: Axis.horizontal,
                           itemBuilder: (context,index){
                             return Padding(
-                              padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL),
+                              padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                               child: InkWell(
                                 onTap: () => itemController.setSelect(index,true),
                                 child: Container(
                                   width: 70,
                                   decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     border: Border.all(color: index == itemController.productSelect ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                                         width: index == itemController.productSelect ? 2 : 1),
                                   ),
@@ -101,7 +101,7 @@ class DetailsWebView extends StatelessWidget {
                           itemBuilder: (context, index) {
                             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(itemController.item!.choiceOptions![index].title!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                               GridView.builder(
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 3,
@@ -119,7 +119,7 @@ class DetailsWebView extends StatelessWidget {
                                     },
                                     child: Container(
                                       alignment: Alignment.center,
-                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                                       decoration: BoxDecoration(
                                         color: itemController.variationIndex![index] != i ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
                                         borderRadius: BorderRadius.circular(5),
@@ -135,7 +135,7 @@ class DetailsWebView extends StatelessWidget {
                                   );
                                 },
                               ),
-                              SizedBox(height: index != itemController.item!.choiceOptions!.length-1 ? Dimensions.PADDING_SIZE_LARGE : 0),
+                              SizedBox(height: index != itemController.item!.choiceOptions!.length-1 ? Dimensions.paddingSizeLarge : 0),
                             ]);
                           },
                         ),
@@ -169,10 +169,10 @@ class DetailsWebView extends StatelessWidget {
                           builder: (cartController) {
                             return Row(children: [
                               Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                               Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ?
                               (cartController.cartList[itemController.cartIndex].discountedPrice! * cartController.cartList[itemController.cartIndex].quantity!)
-                                  : priceWithAddOns ?? 0.0), textDirection: TextDirection.ltr, style: robotoBold.copyWith(
+                                  : priceWithAddOns), textDirection: TextDirection.ltr, style: robotoBold.copyWith(
                                 color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                               )),
                             ]);
@@ -181,44 +181,42 @@ class DetailsWebView extends StatelessWidget {
                         const SizedBox(height: 30),
 
                         SizedBox(width: 400, child: Row(children: [
-                          Expanded(flex:5, child: Container(
-                            child: CustomButton(
-                              buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
-                                  : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                              onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () {
-                                if(itemController.item!.availableDateStarts != null) {
-                                  Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                                    storeId: null, fromCart: false, cartList: [cartModel],
-                                  ));
-                                }else if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module!.id)) {
-                                  Get.dialog(ConfirmationDialog(
-                                    icon: Images.warning,
-                                    title: 'are_you_sure_to_reset'.tr,
-                                    description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                        ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
-                                    onYesPressed: () {
-                                      Get.back();
-                                      Get.find<CartController>().removeAllAndAddToCart(cartModel!);
-                                      showCustomSnackBar('item_added_to_cart'.tr, isError: false);
-                                    },
-                                  ), barrierDismissible: false);
-                                } else {
-                                  if(itemController.cartIndex == -1) {
-                                    Get.find<CartController>().addToCart(cartModel!, itemController.cartIndex);
-                                  }
-                                  showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                          Expanded(flex:5, child: CustomButton(
+                            buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
+                                : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                            onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () {
+                              if(itemController.item!.availableDateStarts != null) {
+                                Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                                  storeId: null, fromCart: false, cartList: [cartModel],
+                                ));
+                              }else if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module!.id)) {
+                                Get.dialog(ConfirmationDialog(
+                                  icon: Images.warning,
+                                  title: 'are_you_sure_to_reset'.tr,
+                                  description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                                      ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                  onYesPressed: () {
+                                    Get.back();
+                                    Get.find<CartController>().removeAllAndAddToCart(cartModel!);
+                                    showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                                  },
+                                ), barrierDismissible: false);
+                              } else {
+                                if(itemController.cartIndex == -1) {
+                                  Get.find<CartController>().addToCart(cartModel!, itemController.cartIndex);
                                 }
-                              } : null,
-                            ),
+                                showCustomSnackBar('item_added_to_cart'.tr, isError: false);
+                              }
+                            } : null,
                           )),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(width: Dimensions.paddingSizeLarge),
                           Expanded(
                             flex:1,
                             child: Container(
                               padding: const EdgeInsets.all(8), alignment: Alignment.center,
                               decoration: BoxDecoration(
                                 color: Theme.of(context).primaryColor,
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               ),
                               child: GetBuilder<WishListController>(
                                   builder: (wishController) {
@@ -248,11 +246,11 @@ class DetailsWebView extends StatelessWidget {
                         (itemController.item!.description != null && itemController.item!.description!.isNotEmpty) ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
                             Text('description'.tr, style: robotoMedium),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                             Text(itemController.item!.description!, style: robotoRegular),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
                           ],
                         ) : const SizedBox(),
 

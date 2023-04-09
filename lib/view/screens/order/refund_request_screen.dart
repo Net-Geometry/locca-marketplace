@@ -37,7 +37,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
             return Center(
               child: (orderController.refundReasons != null && orderController.refundReasons!.isNotEmpty) ? Container(
                 width: context.width > 700 ? 700 : context.width,
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                 alignment: Alignment.center,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -45,12 +45,12 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                     child: SingleChildScrollView(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('what_is_wrong_with_this_order'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
 
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               border: Border.all(color: Theme.of(context).disabledColor)),
                           child: DropdownButton<String>(
                             value: orderController.refundReasons![orderController.selectedReasonIndex],
@@ -70,14 +70,14 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             underline: const SizedBox(),
                           ),
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         orderController.selectedReasonIndex != 0 ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text('additional_note'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
 
                           Container(
-                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), border: Border.all(color: Theme.of(context).disabledColor)),
+                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border: Border.all(color: Theme.of(context).disabledColor)),
                             child: CustomTextField(
                               controller: _noteController,
                               hintText: 'ex_please_provide_any_note'.tr,
@@ -88,7 +88,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             ),
                           ),
 
-                          const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           DottedBorder(
                             color: Theme.of(context).disabledColor,
@@ -97,10 +97,10 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             dashPattern: const [8, 5],
                             padding: const EdgeInsets.all(0),
                             borderType: BorderType.RRect,
-                            radius: const Radius.circular(Dimensions.RADIUS_SMALL),
+                            radius: const Radius.circular(Dimensions.radiusSmall),
                             child: Stack(children: [
                               ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                 child: orderController.refundImage != null ? GetPlatform.isWeb ? Image.network(
                                   orderController.refundImage!.path, width: context.width, height: 150, fit: BoxFit.cover,
                                 ) : Image.file(
@@ -112,7 +112,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                                       Icon(Icons.cloud_download_rounded, size: 34, color: Theme.of(context).disabledColor),
-                                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                       Text('upload_image'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).disabledColor)),
                                     ]),
@@ -125,7 +125,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                                   onTap: () => orderController.pickRefundImage(false),
                                   child: Container(
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                     ),
                                     child: Container(
                                       margin: const EdgeInsets.all(25),

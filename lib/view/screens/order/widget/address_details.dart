@@ -10,7 +10,6 @@ class AddressDetails extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('-------${addressDetails!.toJson()}');
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(
         addressDetails!.address!,

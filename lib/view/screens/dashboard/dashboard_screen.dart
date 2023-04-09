@@ -24,10 +24,10 @@ class DashboardScreen extends StatefulWidget {
   const DashboardScreen({Key? key, required this.pageIndex}) : super(key: key);
 
   @override
-  _DashboardScreenState createState() => _DashboardScreenState();
+  DashboardScreenState createState() => DashboardScreenState();
 }
 
-class _DashboardScreenState extends State<DashboardScreen> {
+class DashboardScreenState extends State<DashboardScreen> {
   PageController? _pageController;
   int _pageIndex = 0;
   late List<Widget> _screens;
@@ -89,7 +89,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 behavior: SnackBarBehavior.floating,
                 backgroundColor: Colors.green,
                 duration: const Duration(seconds: 2),
-                margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               ));
               _canExit = true;
               Timer(const Duration(seconds: 2), () {
@@ -132,7 +132,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                   shape: const CircularNotchedRectangle(),
 
                   child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                     child: Row(children: [
                       BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
                       BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
@@ -198,7 +198,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
 
   Widget trackView(BuildContext context, {required bool status}) {
     return Container(height: 3, decoration: BoxDecoration(color: status ? Theme.of(context).primaryColor
-        : Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT)));
+        : Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)));
   }
 }
 

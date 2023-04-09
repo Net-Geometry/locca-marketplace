@@ -18,7 +18,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CartScreen extends StatefulWidget {
-  final fromNav;
+  final bool fromNav;
   const CartScreen({Key? key, required this.fromNav}) : super(key: key);
 
   @override
@@ -66,12 +66,12 @@ class _CartScreenState extends State<CartScreen> {
                 child: Scrollbar(
                   child: SingleChildScrollView(
                     padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
-                      top: Dimensions.PADDING_SIZE_SMALL,
-                    ) : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                      top: Dimensions.paddingSizeSmall,
+                    ) : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     physics: const BouncingScrollPhysics(),
                     child: FooterView(
                       child: SizedBox(
-                        width: Dimensions.WEB_MAX_WIDTH,
+                        width: Dimensions.webMaxWidth,
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                           // Product
@@ -86,14 +86,14 @@ class _CartScreenState extends State<CartScreen> {
                               },
                             ),
                           ),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           // Total
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('item_price'.tr, style: robotoRegular),
                             Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                           ]),
-                          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text('discount'.tr, style: robotoRegular),
@@ -110,7 +110,7 @@ class _CartScreenState extends State<CartScreen> {
                           ) : const SizedBox(),
 
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                             child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
                           ),
 
@@ -151,8 +151,8 @@ class CheckoutButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Dimensions.WEB_MAX_WIDTH,
-      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_LARGE) : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      width: Dimensions.webMaxWidth,
+      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge) : const EdgeInsets.all(Dimensions.paddingSizeSmall),
       child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
         /*if(Get.find<SplashController>().module == null) {
           showCustomSnackBar('choose_a_module_first'.tr);

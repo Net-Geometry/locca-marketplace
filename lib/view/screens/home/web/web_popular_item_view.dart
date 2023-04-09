@@ -26,31 +26,31 @@ class WebPopularItemView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
 
         Padding(
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: Text(isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, style: robotoMedium.copyWith(fontSize: 24)),
         ),
 
         itemList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 3, childAspectRatio: (1/0.35),
-            crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+            crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           itemCount: itemList.length > 5 ? 6 : itemList.length,
           itemBuilder: (context, index){
             if(index == 5) {
               return InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular)),
                 child: Container(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     boxShadow: [BoxShadow(
                       color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                       blurRadius: 5, spreadRadius: 1,
@@ -70,10 +70,10 @@ class WebPopularItemView extends StatelessWidget {
                 Get.find<ItemController>().navigateToItemPage(itemList[index], context);
               },
               child: Container(
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   boxShadow: [BoxShadow(
                     color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
                     blurRadius: 5, spreadRadius: 1,
@@ -83,7 +83,7 @@ class WebPopularItemView extends StatelessWidget {
 
                   Stack(children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
                             '/${itemList[index].image}',
@@ -99,14 +99,14 @@ class WebPopularItemView extends StatelessWidget {
 
                   Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text(
                           itemList[index].name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Text(
                           itemList[index].storeName!,
@@ -127,7 +127,7 @@ class WebPopularItemView extends StatelessWidget {
                               ), textDirection: TextDirection.ltr,
                               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                             ),
-                            SizedBox(width: itemList[index].discount! > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                            SizedBox(width: itemList[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
                             itemList[index].discount! > 0 ? Expanded(child: Text(
                               PriceConverter.convertPrice(itemController.getStartingPrice(itemList[index])),
                               style: robotoRegular.copyWith(
@@ -161,18 +161,18 @@ class WebCampaignShimmer extends StatelessWidget {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 3, childAspectRatio: (1/0.35),
-        crossAxisSpacing: Dimensions.PADDING_SIZE_LARGE, mainAxisSpacing: Dimensions.PADDING_SIZE_LARGE,
+        crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
       ),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
       itemCount: 6,
       itemBuilder: (context, index){
         return Container(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           decoration: BoxDecoration(
             color: Colors.white,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)],
           ),
           child: Shimmer(
@@ -182,12 +182,12 @@ class WebCampaignShimmer extends StatelessWidget {
 
               Container(
                 height: 90, width: 90,
-                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.grey[300]),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.grey[300]),
               ),
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     Container(height: 15, width: 100, color: Colors.grey[300]),
                     const SizedBox(height: 5),

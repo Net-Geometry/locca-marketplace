@@ -19,25 +19,10 @@ class CustomNavigationDrawer extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  CustomNavigationDrawerState createState() {
-    return CustomNavigationDrawerState(
-      selectedColor: selectedColor, backgroundColor: backgroundColor,
-      defaultTextStyle: defaultTextStyle, selectedTextStyle: selectedTextStyle, child: child,
-    );
-  }
+  CustomNavigationDrawerState createState() => CustomNavigationDrawerState();
 }
 
-class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
-    with SingleTickerProviderStateMixin {
-  final Color selectedColor;
-  final Color? backgroundColor;
-  final TextStyle defaultTextStyle;
-  final TextStyle selectedTextStyle;
-  final Widget child;
-  CustomNavigationDrawerState({
-    required this.selectedColor, required this.backgroundColor,
-    required this.selectedTextStyle, required this.defaultTextStyle, required this.child,
-  });
+class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with SingleTickerProviderStateMixin {
 
   double maxWidth = 200;
   double minWidth = 45;
@@ -63,12 +48,12 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
   Widget build(BuildContext context) {
     return GetBuilder<SplashController>(builder: (splashController) {
       return Stack(children: [
-        child,
+        widget.child,
         splashController.moduleList != null ? Positioned(
           top: 100, right: 0,
           child: AnimatedBuilder(
             animation: _animationController!,
-            builder: (context, widget) => getWidget(context, widget, backgroundColor, splashController),
+            builder: (context, widget1) => getWidget(context, widget1, widget.backgroundColor, splashController),
           ),
         ) : const SizedBox(),
       ]);
@@ -96,9 +81,9 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
           width: widthAnimation.value,
           decoration: BoxDecoration(
             color: backgroundColor ?? Theme.of(context).primaryColor,
-            borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.RADIUS_DEFAULT)),
+            borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.radiusDefault)),
           ),
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: <Widget>[
@@ -114,9 +99,9 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer>
                     title: splashController.moduleList![counter].moduleName,
                     icon: splashController.moduleList![counter].icon,
                     animationController: _animationController,
-                    selectedColor: selectedColor,
-                    defaultTextStyle: defaultTextStyle,
-                    selectedTextStyle: selectedTextStyle,
+                    selectedColor: widget.selectedColor,
+                    defaultTextStyle: widget.defaultTextStyle,
+                    selectedTextStyle: widget.selectedTextStyle,
                   );
                 },
                 itemCount: splashController.moduleList!.length,
@@ -169,10 +154,10 @@ class CollapsingListTile extends StatefulWidget {
         this.onTap}) : super(key: key);
 
   @override
-  _CollapsingListTileState createState() => _CollapsingListTileState();
+  CollapsingListTileState createState() => CollapsingListTileState();
 }
 
-class _CollapsingListTileState extends State<CollapsingListTile> {
+class CollapsingListTileState extends State<CollapsingListTile> {
   late Animation<double> widthAnimation, sizedBoxAnimation;
 
   @override
@@ -194,12 +179,12 @@ class _CollapsingListTileState extends State<CollapsingListTile> {
               : Colors.transparent,
         ),
         width: widthAnimation.value,
-        margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
         child: Row(
           children: <Widget>[
             ClipRRect(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
                 image: '${Get.find<SplashController>().configModel!.baseUrls!.moduleImageUrl}/${widget.icon}',
                 // color: widget.isSelected ? widget.selectedColor : Colors.white30,

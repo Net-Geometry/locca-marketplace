@@ -22,7 +22,7 @@ class FavItemView extends StatelessWidget {
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(
               child: SizedBox(
-                width: Dimensions.WEB_MAX_WIDTH,
+                width: Dimensions.webMaxWidth,
                 child: ItemsView(
                   isStore: isStore, items: wishController.wishItemList, stores: wishController.wishStoreList,
                   noDataText: 'no_wish_data_found'.tr, isFeatured: true,

@@ -62,9 +62,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
       appBar: CustomAppBar(title: 'store_registration'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: SingleChildScrollView(
-        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL, horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
         child: FooterView(
-          child: Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: GetBuilder<AuthController>(builder: (authController) {
+          child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<AuthController>(builder: (authController) {
             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               CustomTextField(
@@ -76,7 +76,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 capitalization: TextCapitalization.words,
                 showTitle: true,
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CustomTextField(
                 hintText: 'store_address'.tr,
@@ -88,7 +88,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 maxLines: 3,
                 showTitle: true,
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CustomTextField(
                 hintText: 'vat_tax'.tr,
@@ -99,7 +99,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 isAmount: true,
                 showTitle: true,
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Row(children: [
                 Expanded(child: CustomTextField(
@@ -111,7 +111,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   isNumber: true,
                   showTitle: true,
                 )),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: CustomTextField(
                   hintText: 'maximum_delivery_time'.tr,
                   controller: _maxTimeController,
@@ -122,7 +122,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   showTitle: true,
                 )),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Row(children: [
                   Expanded(
@@ -131,11 +131,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                         'delivery_time_type'.tr,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
                         ),
                         child: DropdownButton<String>(
@@ -160,16 +160,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   Expanded(child: ModuleViewWidget()),*/
                 ],
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Text(
                 'logo'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
               Align(alignment: Alignment.center, child: Stack(children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: authController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
                     authController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
                   ) : Image.file(
@@ -184,7 +184,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                     onTap: () => authController.pickImage(true, false),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         border: Border.all(width: 1, color: Theme.of(context).primaryColor),
                       ),
                       child: Container(
@@ -199,16 +199,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   ),
                 ),
               ])),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(
                 'cover_photo'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
               Stack(children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: authController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
                     authController.pickedCover!.path, width: context.width, height: 170, fit: BoxFit.cover,
                   ) : Image.file(
@@ -223,7 +223,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                     onTap: () => authController.pickImage(false, false),
                     child: Container(
                       decoration: BoxDecoration(
-                        color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        color: Colors.black.withOpacity(0.3), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         border: Border.all(width: 1, color: Theme.of(context).primaryColor),
                       ),
                       child: Container(
@@ -238,19 +238,19 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   ),
                 ),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               authController.zoneList != null ? const SelectLocationView(fromView: true) : const Center(child: CircularProgressIndicator()),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
-              SizedBox(height: authController.moduleList != null ? Dimensions.PADDING_SIZE_LARGE : 0),
+              SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
 
               Center(child: Text(
                 'owner_information'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
               )),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Row(children: [
                 Expanded(child: CustomTextField(
@@ -262,7 +262,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   capitalization: TextCapitalization.words,
                   showTitle: true,
                 )),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: CustomTextField(
                   hintText: 'last_name'.tr,
                   controller: _lNameController,
@@ -273,7 +273,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   showTitle: true,
                 )),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CustomTextField(
                 hintText: 'phone'.tr,
@@ -283,13 +283,13 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 inputType: TextInputType.phone,
                 showTitle: true,
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Center(child: Text(
                 'login_information'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
               )),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               CustomTextField(
                 hintText: 'email'.tr,
@@ -299,7 +299,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 inputType: TextInputType.emailAddress,
                 showTitle: true,
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Row(children: [
                 Expanded(child: CustomTextField(
@@ -311,7 +311,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   isPassword: true,
                   showTitle: true,
                 )),
-                const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
                 Expanded(child: CustomTextField(
                   hintText: 'confirm_password'.tr,
                   controller: _confirmPasswordController,
@@ -321,7 +321,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                   showTitle: true,
                 )),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               !authController.isLoading ? CustomButton(
                 buttonText: 'submit'.tr,

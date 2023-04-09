@@ -18,10 +18,10 @@ class MapScreen extends StatefulWidget {
   const MapScreen({Key? key, required this.address, this.fromStore = false}) : super(key: key);
 
   @override
-  _MapScreenState createState() => _MapScreenState();
+  MapScreenState createState() => MapScreenState();
 }
 
-class _MapScreenState extends State<MapScreen> {
+class MapScreenState extends State<MapScreen> {
   late LatLng _latLng;
   Set<Marker> _markers = {};
   GoogleMapController? _mapController;
@@ -41,7 +41,7 @@ class _MapScreenState extends State<MapScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Center(
         child: SizedBox(
-          width: Dimensions.WEB_MAX_WIDTH,
+          width: Dimensions.webMaxWidth,
           child: Stack(children: [
             GoogleMap(
               initialCameraPosition: CameraPosition(target: _latLng, zoom: 16),
@@ -54,7 +54,7 @@ class _MapScreenState extends State<MapScreen> {
               onMapCreated: (controller) => _mapController = controller,
             ),
             Positioned(
-              left: Dimensions.PADDING_SIZE_LARGE, right: Dimensions.PADDING_SIZE_LARGE, bottom: Dimensions.PADDING_SIZE_LARGE,
+              left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeLarge,
               child: InkWell(
                 onTap: () {
                   if(_mapController != null) {
@@ -62,9 +62,9 @@ class _MapScreenState extends State<MapScreen> {
                   }
                 },
                 child: Container(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Colors.grey[300]!, spreadRadius: 3, blurRadius: 10)],
                   ),
@@ -81,7 +81,7 @@ class _MapScreenState extends State<MapScreen> {
                               ? Icons.work_outline : Icons.location_on,
                           size: 30, color: Theme.of(context).primaryColor,
                         ),
-                        const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -89,14 +89,14 @@ class _MapScreenState extends State<MapScreen> {
                             Text(widget.address.addressType!.tr, style: robotoRegular.copyWith(
                               fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
                             )),
-                            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                             AddressDetails(addressDetails: widget.address),
 
                           ]),
                         ),
                       ]),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Text('- ${widget.address.contactPersonName}', style: robotoMedium.copyWith(
                         color: Theme.of(context).primaryColor,
@@ -118,7 +118,7 @@ class _MapScreenState extends State<MapScreen> {
 
   void _setMarker() async {
     Uint8List destinationImageData = await convertAssetToUnit8List(
-      widget.fromStore ? Images.restaurant_marker : Images.location_marker, width: 120,
+      widget.fromStore ? Images.restaurantMarker : Images.locationMarker, width: 120,
     );
 
     _markers = <Marker>{};

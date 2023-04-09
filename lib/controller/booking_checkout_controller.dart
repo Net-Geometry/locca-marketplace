@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';
@@ -7,7 +8,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 enum PageState {orderDetails, payment, complete}
 
-enum PaymentMethodName  {digitalPayment, COS}
+enum PaymentMethodName  {digitalPayment, cod}
 
 class BookingCheckoutController extends GetxController implements GetxService{
   final RiderRepo riderRepo;
@@ -15,7 +16,7 @@ class BookingCheckoutController extends GetxController implements GetxService{
 
   PageState currentPage = PageState.orderDetails;
   bool _isLoading = false;
-  var selectedPaymentMethod = PaymentMethodName.COS;
+  var selectedPaymentMethod = PaymentMethodName.cod;
   bool showCoupon = false;
   bool cancelPayment = false;
 
@@ -53,7 +54,9 @@ class BookingCheckoutController extends GetxController implements GetxService{
   }
 
   void updateState(PageState currentPage,{bool shouldUpdate = true}){
-    print('--------------$currentPage');
+    if (kDebugMode) {
+      print('--------------$currentPage');
+    }
     currentPage=currentPage;
     if(shouldUpdate){
       update();
@@ -92,7 +95,6 @@ class BookingCheckoutController extends GetxController implements GetxService{
     if (response.statusCode == 200) {
       success = true;
       showCustomSnackBar(response.body['message'], isError: false);
-      print('-------------${response.body}');
       _tripId = response.body['trip_id'];
     } else {
       ApiChecker.checkApi(response);

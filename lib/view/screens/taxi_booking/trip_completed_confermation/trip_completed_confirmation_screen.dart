@@ -17,18 +17,18 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
       appBar: CustomAppBar(title: 'trip_completed'.tr,),
       body: Center(
         child: Padding(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
+              const SizedBox(height: Dimensions.paddingSizeDefault,),
               Text('trip_completed'.tr,style: robotoBold.copyWith(
                   fontSize: Dimensions.fontSizeExtraLarge,
                 color: Theme.of(context).primaryColor,
               ),),
-              const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,),
-              Image.asset(Images.trip_completed_car,scale: 3,),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.paddingSizeDefault,),
+              Image.asset(Images.tripCompletedCar,scale: 3,),
+              const SizedBox(height: Dimensions.paddingSizeExtraLarge,),
               Text('your_trip_has_been_complete'.tr,textAlign: TextAlign.center,style: robotoRegular.copyWith(
                   color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5),
                   fontSize: Dimensions.fontSizeDefault,
@@ -40,7 +40,7 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
               Text('give_us_your_valuable_review'.tr,style: robotoRegular.copyWith(
                   color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.5),
                   fontSize: Dimensions.fontSizeSmall),),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_LARGE,),
+              const SizedBox(height: Dimensions.paddingSizeExtraLarge,),
 
               SizedBox(
                 height: 30,
@@ -62,7 +62,7 @@ class TripCompletedConfirmationScreen extends StatelessWidget {
                   },
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE,),
+              const SizedBox(height: Dimensions.paddingSizeLarge,),
               Container(
                 decoration: BoxDecoration(
                   border: Border.all(color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.1)),

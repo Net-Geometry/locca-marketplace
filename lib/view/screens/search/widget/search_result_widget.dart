@@ -12,10 +12,10 @@ class SearchResultWidget extends StatefulWidget {
   const SearchResultWidget({Key? key, required this.searchText}) : super(key: key);
 
   @override
-  _SearchResultWidgetState createState() => _SearchResultWidgetState();
+  SearchResultWidgetState createState() => SearchResultWidgetState();
 }
 
-class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProviderStateMixin {
+class SearchResultWidgetState extends State<SearchResultWidget> with TickerProviderStateMixin {
   TabController? _tabController;
 
   @override
@@ -43,14 +43,14 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
             length = searchController.searchItemList!.length;
           }
         }
-        return isNull ? const SizedBox() : Center(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        return isNull ? const SizedBox() : Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Row(children: [
             Text(
               length.toString(),
               style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
             ),
-            const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
             Expanded(child: Text(
               'results_found'.tr,
               style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
@@ -74,7 +74,7 @@ class _SearchResultWidgetState extends State<SearchResultWidget> with TickerProv
       }),
 
       Center(child: Container(
-        width: Dimensions.WEB_MAX_WIDTH,
+        width: Dimensions.webMaxWidth,
         color: Theme.of(context).cardColor,
         child: TabBar(
           controller: _tabController,

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -15,26 +13,25 @@ class CancellationDialogue extends StatelessWidget {
   Widget build(BuildContext context) {
     Get.find<OrderController>().getOrderCancelReasons();
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: GetBuilder<OrderController>(
         builder: (orderController) {
-          print('--------------${jsonEncode(orderController.orderCancelReasons)}');
           return SizedBox(
             width: 500, height: MediaQuery.of(context).size.height * 0.6,
             child: Column(children: [
 
               Container(
                 width: 500,
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                 ),
                 child: Column(children: [
                   Text('select_cancellation_reasons'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge)),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                 ]),
               ),
 
@@ -45,7 +42,7 @@ class CancellationDialogue extends StatelessWidget {
                     itemBuilder: (context, index){
 
                       return Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         child: ListTile(
                           onTap: (){
                             orderController.setOrderCancelReason(orderController.orderCancelReasons![index].reason);
@@ -53,7 +50,7 @@ class CancellationDialogue extends StatelessWidget {
                           title: Row(
                             children: [
                               Icon(orderController.orderCancelReasons![index].reason == orderController.cancelReason ? Icons.radio_button_checked : Icons.radio_button_off, color: Theme.of(context).primaryColor, size: 18),
-                              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                               Flexible(child: Text(orderController.orderCancelReasons![index].reason!, style: robotoRegular, maxLines: 3, overflow: TextOverflow.ellipsis)),
                             ],
@@ -62,16 +59,16 @@ class CancellationDialogue extends StatelessWidget {
                       );
                     }) : Center(child: Text('no_reasons_available'.tr)) : const Center(child: CircularProgressIndicator()),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: Dimensions.fontSizeDefault, vertical: Dimensions.PADDING_SIZE_SMALL),
+                padding: EdgeInsets.symmetric(horizontal: Dimensions.fontSizeDefault, vertical: Dimensions.paddingSizeSmall),
                 child: !orderController.isLoading ? Row(children: [
                   Expanded(child: CustomButton(
                     buttonText: 'cancel'.tr, color: Theme.of(context).disabledColor, radius: 50,
                     onPressed: () => Get.back(),
                   )),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
                   Expanded(child: CustomButton(
                     buttonText: 'submit'.tr,  radius: 50,

@@ -40,7 +40,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: GridView.builder(
+            child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: GridView.builder(
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
                 childAspectRatio: (1/0.2), crossAxisSpacing: 10, mainAxisSpacing: 10,
@@ -48,7 +48,7 @@ class _ReviewScreenState extends State<ReviewScreen> {
               itemCount: storeController.storeReviewList!.length,
               physics: const NeverScrollableScrollPhysics(),
               shrinkWrap: true,
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               itemBuilder: (context, index) {
                 return ReviewWidget(
                   review: storeController.storeReviewList![index],

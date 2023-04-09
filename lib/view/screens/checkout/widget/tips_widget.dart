@@ -12,7 +12,7 @@ class TipsWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, top: Dimensions.PADDING_SIZE_EXTRA_SMALL, bottom:  Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeExtraSmall, bottom:  Dimensions.paddingSizeExtraSmall),
       child: InkWell(
         onTap: onTap as void Function()?,
         child: Container(
@@ -20,7 +20,7 @@ class TipsWidget extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [ BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 0.5, blurRadius: 0.5)],),
           child: Text(
             title,

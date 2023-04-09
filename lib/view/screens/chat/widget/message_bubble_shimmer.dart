@@ -24,10 +24,10 @@ Widget build(BuildContext context) {
               height: 30, width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.only(
-                  topLeft: const Radius.circular(Dimensions.RADIUS_DEFAULT),
-                  bottomLeft: isMe ? const Radius.circular(Dimensions.RADIUS_DEFAULT) : const Radius.circular(0),
-                  bottomRight: isMe ? const Radius.circular(0) : const Radius.circular(Dimensions.RADIUS_DEFAULT),
-                  topRight: const Radius.circular(Dimensions.RADIUS_DEFAULT),
+                  topLeft: const Radius.circular(Dimensions.radiusDefault),
+                  bottomLeft: isMe ? const Radius.circular(Dimensions.radiusDefault) : const Radius.circular(0),
+                  bottomRight: isMe ? const Radius.circular(0) : const Radius.circular(Dimensions.radiusDefault),
+                  topRight: const Radius.circular(Dimensions.radiusDefault),
                 ),
                 color: isMe ? Theme.of(context).hintColor : Theme.of(context).disabledColor,
               ),

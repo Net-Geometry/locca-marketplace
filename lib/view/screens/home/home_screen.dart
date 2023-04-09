@@ -30,7 +30,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
-import 'package:sixam_mart/view/screens/taxi_booking/home/ride_sharing_home.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
@@ -97,14 +96,14 @@ class _HomeScreenState extends State<HomeScreen> {
     return GetBuilder<SplashController>(builder: (splashController) {
       bool showMobileModule = !ResponsiveHelper.isDesktop(context) && splashController.module == null && splashController.configModel!.module == null;
       bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
-      bool isTaxiBooking = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isTaxi!;
+      // bool isTaxiBooking = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isTaxi!;
 
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
             ? Theme.of(context).colorScheme.background : null,
-        body: isTaxiBooking ? const RiderHomeScreen() : isParcel ? const ParcelCategoryScreen() : SafeArea(
+        body: /*isTaxiBooking ? const RiderHomeScreen() :*/ isParcel ? const ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
               if(Get.find<SplashController>().module != null) {
@@ -144,20 +143,20 @@ class _HomeScreenState extends State<HomeScreen> {
                   floating: true, elevation: 0, automaticallyImplyLeading: false,
                   backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
                   title: Center(child: Container(
-                    width: Dimensions.WEB_MAX_WIDTH, height: 50, color: Theme.of(context).colorScheme.background,
+                    width: Dimensions.webMaxWidth, height: 50, color: Theme.of(context).colorScheme.background,
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                         onTap: () => splashController.removeModule(),
-                        child: Image.asset(Images.module_icon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyLarge!.color),
+                        child: Image.asset(Images.moduleIcon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyLarge!.color),
                       ) : const SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel!.module
-                          == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                          == null) ? Dimensions.paddingSizeExtraSmall : 0),
                       Expanded(child: InkWell(
                         onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
                         child: Padding(
                           padding: EdgeInsets.symmetric(
-                            vertical: Dimensions.PADDING_SIZE_SMALL,
-                            horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
+                            vertical: Dimensions.paddingSizeSmall,
+                            horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
                           ),
                           child: GetBuilder<LocationController>(builder: (locationController) {
                             return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
@@ -206,16 +205,16 @@ class _HomeScreenState extends State<HomeScreen> {
                 !showMobileModule ? SliverPersistentHeader(
                   pinned: true,
                   delegate: SliverDelegate(child: Center(child: Container(
-                    height: 50, width: Dimensions.WEB_MAX_WIDTH,
+                    height: 50, width: Dimensions.webMaxWidth,
                     color: Theme.of(context).colorScheme.background,
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: InkWell(
                       onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
                       child: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                         ),
                         child: Row(children: [
@@ -223,7 +222,7 @@ class _HomeScreenState extends State<HomeScreen> {
                             Icons.search, size: 25,
                             color: Theme.of(context).primaryColor,
                           ),
-                          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                           Expanded(child: Text(
                             Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                                 ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
@@ -239,7 +238,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
                 SliverToBoxAdapter(
                   child: Center(child: SizedBox(
-                    width: Dimensions.WEB_MAX_WIDTH,
+                    width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       const BannerView(isFeatured: false),
@@ -272,8 +271,8 @@ class _HomeScreenState extends State<HomeScreen> {
                             isStore: true, items: null,
                             stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
                             padding: EdgeInsets.symmetric(
-                              horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,
-                              vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0,
+                              horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                              vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
                             ),
                           ),
                         );

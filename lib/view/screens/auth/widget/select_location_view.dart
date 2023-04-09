@@ -42,8 +42,8 @@ class _SelectLocationViewState extends State<SelectLocationView> {
         }
       }
 
-      return SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
-        padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.PADDING_SIZE_SMALL),
+      return SizedBox(width: Dimensions.webMaxWidth, child: Padding(
+        padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
         child: SingleChildScrollView(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -53,7 +53,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),
             ) : const SizedBox(),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             InkWell(
               onTap: () async {
@@ -69,11 +69,11 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               },
               child: Container(
                 height: 50,
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
-                decoration: BoxDecoration(color: Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                decoration: BoxDecoration(color: Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                 child: Row(children: [
                   Icon(Icons.location_on, size: 25, color: Theme.of(context).primaryColor),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Expanded(
                     child: GetBuilder<LocationController>(builder: (locationController) {
                       return Text(
@@ -82,22 +82,22 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                       );
                     }),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Icon(Icons.search, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                 ]),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             authController.zoneList!.isNotEmpty ? Container(
               height: widget.fromView ? 200 : (context.height * 0.55),
               width: MediaQuery.of(context).size.width,
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 border: Border.all(width: 2, color: Theme.of(context).primaryColor),
               ),
               child: ClipRRect(
-                borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 child: Stack(clipBehavior: Clip.none, children: [
                   GoogleMap(
                     initialCameraPosition: CameraPosition(
@@ -129,7 +129,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                       }
                     },
                   ),
-                  Center(child: Image.asset(Images.pick_marker, height: 50, width: 50)),
+                  Center(child: Image.asset(Images.pickMarker, height: 50, width: 50)),
                   widget.fromView ? Positioned(
                     top: 10, right: 0,
                     child: InkWell(
@@ -141,8 +141,8 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                       },
                       child: Container(
                         width: 30, height: 30,
-                        margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_LARGE),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Colors.white),
+                        margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
                         child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
                       ),
                     ),
@@ -150,7 +150,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 ]),
               ),
             ) : const SizedBox(),
-            SizedBox(height: authController.zoneList!.isNotEmpty ? Dimensions.PADDING_SIZE_SMALL : 0),
+            SizedBox(height: authController.zoneList!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
             authController.zoneList!.isNotEmpty ? Row(children: [
               Expanded(child: CustomTextField(
                 hintText: 'latitude'.tr,
@@ -160,7 +160,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 isEnabled: false,
                 showTitle: true,
               )),
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
               Expanded(child: CustomTextField(
                 hintText: 'longitude'.tr,
                 controller: TextEditingController(
@@ -170,7 +170,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 showTitle: true,
               )),
             ]) : const SizedBox(),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Center(
               child: Text(
@@ -178,12 +178,12 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
               ),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             authController.zoneIds != null ? Container(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
-                color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
               ),
               child: DropdownButton<int>(
@@ -210,7 +210,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 underline: const SizedBox(),
               ),
             ) : Center(child: Text('service_not_available_in_this_area'.tr)),
-            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             !widget.fromView ? CustomButton(
               buttonText: 'set_location'.tr,

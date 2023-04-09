@@ -32,7 +32,7 @@ class _MenuScreenState extends State<MenuScreen> {
       MenuModel(icon: Images.coupon, title: 'coupon'.tr, route: RouteHelper.getCouponRoute()),
       MenuModel(icon: Images.support, title: 'help_support'.tr, route: RouteHelper.getSupportRoute()),
       MenuModel(icon: Images.policy, title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
-      MenuModel(icon: Images.about_us, title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+      MenuModel(icon: Images.aboutUs, title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
       MenuModel(icon: Images.terms, title: 'terms_conditions'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
       MenuModel(icon: Images.chat, title: 'live_chat'.tr, route: RouteHelper.getConversationRoute()),
       ///only for taxi module.. will come soon.
@@ -43,13 +43,13 @@ class _MenuScreenState extends State<MenuScreen> {
       _menuList.add(MenuModel(icon: Images.refund, title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy')));
     }
     if(Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1 ){
-      _menuList.add(MenuModel(icon: Images.cancelation, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')));
+      _menuList.add(MenuModel(icon: Images.cancellation, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')));
     }
     if(Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ){
-      _menuList.add(MenuModel(icon: Images.shipping_policy, title: 'shipping_policy'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')));
+      _menuList.add(MenuModel(icon: Images.shippingPolicy, title: 'shipping_policy'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')));
     }
     if(Get.find<SplashController>().configModel!.refEarningStatus == 1 ){
-      _menuList.add(MenuModel(icon: Images.refer_code, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute()));
+      _menuList.add(MenuModel(icon: Images.referCode, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute()));
     }
     if(Get.find<SplashController>().configModel!.customerWalletStatus == 1 ){
       _menuList.add(MenuModel(icon: Images.wallet, title: 'wallet'.tr, route: RouteHelper.getWalletRoute(true)));
@@ -59,23 +59,23 @@ class _MenuScreenState extends State<MenuScreen> {
     }
     if(Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) {
       _menuList.add(MenuModel(
-        icon: Images.delivery_man_join, title: 'join_as_a_delivery_man'.tr,
+        icon: Images.deliveryManJoin, title: 'join_as_a_delivery_man'.tr,
         route: RouteHelper.getDeliverymanRegistrationRoute(),
       ));
     }
     if(Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) {
       _menuList.add(MenuModel(
-        icon: Images.restaurant_join, title: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+        icon: Images.restaurantJoin, title: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
           ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr,
         route: RouteHelper.getRestaurantRegistrationRoute(),
       ));
     }
-    _menuList.add(MenuModel(icon: Images.log_out, title: isLoggedIn ? 'logout'.tr : 'sign_in'.tr, route: ''));
+    _menuList.add(MenuModel(icon: Images.logOut, title: isLoggedIn ? 'logout'.tr : 'sign_in'.tr, route: ''));
 
     return PointerInterceptor(
       child: Container(
-        width: Dimensions.WEB_MAX_WIDTH,
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+        width: Dimensions.webMaxWidth,
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
           borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
           color: Theme.of(context).cardColor,
@@ -86,7 +86,7 @@ class _MenuScreenState extends State<MenuScreen> {
             onTap: () => Get.back(),
             child: const Icon(Icons.keyboard_arrow_down_rounded, size: 30),
           ),
-          const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           GridView.builder(
             physics: const NeverScrollableScrollPhysics(),
@@ -94,14 +94,14 @@ class _MenuScreenState extends State<MenuScreen> {
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : ResponsiveHelper.isTab(context) ? 6 : 4,
               childAspectRatio: (1/_ratio),
-              crossAxisSpacing: Dimensions.PADDING_SIZE_EXTRA_SMALL, mainAxisSpacing: Dimensions.PADDING_SIZE_EXTRA_SMALL,
+              crossAxisSpacing: Dimensions.paddingSizeExtraSmall, mainAxisSpacing: Dimensions.paddingSizeExtraSmall,
             ),
             itemCount: _menuList.length,
             itemBuilder: (context, index) {
               return MenuButton(menu: _menuList[index], isProfile: index == 0, isLogout: index == _menuList.length-1);
             },
           ),
-          SizedBox(height: ResponsiveHelper.isMobile(context) ? Dimensions.PADDING_SIZE_SMALL : 0),
+          SizedBox(height: ResponsiveHelper.isMobile(context) ? Dimensions.paddingSizeSmall : 0),
 
         ]),
       ),

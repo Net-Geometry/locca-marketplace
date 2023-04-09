@@ -26,11 +26,11 @@ class HistoryItem extends StatelessWidget {
               Text(data![index].transactionType == 'point_to_wallet'? data![index].debit!.toStringAsFixed(0)
                   : data![index].credit!.toStringAsFixed(0),
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis),
-              const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
               Text('points'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).disabledColor),
               )]),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(data![index].transactionType!.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).disabledColor),
@@ -40,7 +40,7 @@ class HistoryItem extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
             Text(DateConverter.dateToDateAndTimeAm(data![index].createdAt!),style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).disabledColor),
                 maxLines: 1, overflow: TextOverflow.ellipsis),
-            const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text( fromWallet ? data![index].transactionType == 'order_place' ? 'debit'.tr : 'credit'.tr : data![index].transactionType == 'point_to_wallet' ? 'debit'.tr : 'credit'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: fromWallet ? data![index].transactionType == 'order_place'
@@ -51,7 +51,7 @@ class HistoryItem extends StatelessWidget {
         ]),
 
       Padding(
-        padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_DEFAULT),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         child: Divider(color: Theme.of(context).disabledColor),
       ),
     ]);

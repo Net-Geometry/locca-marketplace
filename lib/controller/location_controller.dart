@@ -196,7 +196,7 @@ class LocationController extends GetxController implements GetxService {
         } else {
           _changeAddress = true;
         }
-      } catch (e) {}
+      } catch (_) {}
       _loading = false;
       update();
     }else {
@@ -301,7 +301,7 @@ class LocationController extends GetxController implements GetxService {
     AddressModel? addressModel;
     try {
       addressModel = AddressModel.fromJson(jsonDecode(locationRepo.getUserAddress()!));
-    }catch(e) {}
+    }catch(_) {}
     return addressModel;
   }
 
@@ -352,7 +352,7 @@ class LocationController extends GetxController implements GetxService {
       List<int>? zoneIds = address!.zoneIds;
       Map<String, String> header = {
         'Content-Type': 'application/json; charset=UTF-8',
-        AppConstants.ZONE_ID: zoneIds != null ? jsonEncode(zoneIds) : '',
+        AppConstants.zoneId: zoneIds != null ? jsonEncode(zoneIds) : '',
       };
 
       Get.find<SplashController>().getModules(headers: header);

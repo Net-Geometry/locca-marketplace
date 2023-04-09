@@ -33,14 +33,14 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: PreferredSize(
-        preferredSize: const Size(Dimensions.WEB_MAX_WIDTH, 60),
+        preferredSize: const Size(Dimensions.webMaxWidth, 60),
         child: Container(
-          height: 60 + context.mediaQueryPadding.top, width: Dimensions.WEB_MAX_WIDTH,
+          height: 60 + context.mediaQueryPadding.top, width: Dimensions.webMaxWidth,
           padding: EdgeInsets.only(top: context.mediaQueryPadding.top),
           color: Theme.of(context).cardColor,
           alignment: Alignment.center,
-          child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE, vertical: Dimensions.PADDING_SIZE_SMALL),
+          child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Row(children: [
 
               IconButton(
@@ -58,13 +58,13 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
                   hintText: 'search_item_in_store'.tr,
                   hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
                   isDense: true,
-                  contentPadding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  contentPadding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
                   ),
                   enabledBorder: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     borderSide: BorderSide(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 1),
                   ),
                   suffixIcon: IconButton(
@@ -87,8 +87,8 @@ class _StoreItemSearchScreenState extends State<StoreItemSearchScreen> {
       body: GetBuilder<StoreController>(builder: (storeController) {
         return SingleChildScrollView(
           controller: _scrollController,
-          padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-          child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: PaginatedListView(
+          padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: PaginatedListView(
             scrollController: _scrollController,
             onPaginate: (int? offset) => storeController.getStoreSearchItemList(
               storeController.searchText, widget.storeID, offset!, storeController.searchType,

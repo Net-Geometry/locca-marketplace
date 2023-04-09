@@ -12,7 +12,7 @@ class QuantityButton extends StatelessWidget {
       onTap: onTap as void Function()?,
       child: Container(
         height: 22, width: 22,
-        margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+        margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
           border: Border.all(width: 1, color: isIncrement ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),

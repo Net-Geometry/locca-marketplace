@@ -16,12 +16,12 @@ class FilterWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: Container(
         width: 600,
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: GetBuilder<SearchController>(builder: (searchController) {
           return SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -30,7 +30,7 @@ class FilterWidget extends StatelessWidget {
                 InkWell(
                   onTap: () => Navigator.of(context).pop(),
                   child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                     child: Icon(Icons.close, color: Theme.of(context).disabledColor),
                   ),
                 ),
@@ -42,10 +42,10 @@ class FilterWidget extends StatelessWidget {
                   buttonText: 'reset'.tr, transparent: true, width: 65,
                 ),
               ]),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Text('sort_by'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
               GridView.builder(
                 itemCount: searchController.sortList.length,
                 physics: const NeverScrollableScrollPhysics(),
@@ -64,7 +64,7 @@ class FilterWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         border: Border.all(color: searchController.sortIndex == index ? Colors.transparent
                             : Theme.of(context).disabledColor),
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: searchController.sortIndex == index ? Theme.of(context).primaryColor
                             : Theme.of(context).disabledColor.withOpacity(0.1),
                       ),
@@ -81,10 +81,10 @@ class FilterWidget extends StatelessWidget {
                   );
                 },
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Text('filter_by'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
               (Get.find<SplashController>().configModel!.toggleVegNonVeg!
               && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg!) ? CustomCheckBox(
                 title: 'veg'.tr,
@@ -113,7 +113,7 @@ class FilterWidget extends StatelessWidget {
                   searchController.toggleDiscountedItems();
                 },
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               isStore ? const SizedBox() : Column(children: [
                 Text('price'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
@@ -129,7 +129,7 @@ class FilterWidget extends StatelessWidget {
                     searchController.setLowerAndUpperValue(rangeValues.start, rangeValues.end);
                   },
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
               ]),
 
               Text('rating'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -46,7 +47,9 @@ class _WalletScreenState extends State<WalletScreen> {
           int pageSize = (Get.find<WalletController>().popularPageSize! / 10).ceil();
           if (Get.find<WalletController>().offset < pageSize) {
             Get.find<WalletController>().setOffset(Get.find<WalletController>().offset + 1);
-            print('end of the page');
+            if (kDebugMode) {
+              print('end of the page');
+            }
             Get.find<WalletController>().showBottomLoader();
             Get.find<WalletController>().getWalletTransactionList(Get.find<WalletController>().offset.toString(), false, widget.fromWallet);
           }
@@ -79,10 +82,10 @@ class _WalletScreenState extends State<WalletScreen> {
                 },
                 child: SingleChildScrollView(
                   controller: scrollController,
-                  padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.PADDING_SIZE_DEFAULT),
+                  padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.paddingSizeDefault),
                   child: FooterView(
                     child: SizedBox(
-                      width: Dimensions.WEB_MAX_WIDTH,
+                      width: Dimensions.webMaxWidth,
                       child: GetBuilder<WalletController>(
                           builder: (walletController) {
                             return Column(children: [
@@ -90,21 +93,21 @@ class _WalletScreenState extends State<WalletScreen> {
                               Stack(
                                 children: [
                                   Container(
-                                    padding: widget.fromWallet ? const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE)
-                                        : const EdgeInsets.only(top: 40, left: Dimensions.PADDING_SIZE_EXTRA_LARGE, right: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                                    padding: widget.fromWallet ? const EdgeInsets.all(Dimensions.paddingSizeExtraLarge)
+                                        : const EdgeInsets.only(top: 40, left: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeExtraLarge),
                                     decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                       color: widget.fromWallet ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                                     ),
                                     child:  Row(mainAxisAlignment: widget.fromWallet ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
 
                                       Image.asset( widget.fromWallet ? Images.wallet : Images.loyal , height: 60, width: 60, color: widget.fromWallet ? Theme.of(context).cardColor : null),
-                                      const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                                      const SizedBox(width: Dimensions.paddingSizeExtraLarge),
 
                                       widget.fromWallet ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Text('wallet_amount'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
-                                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                             Text(
                                               PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
@@ -121,7 +124,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                               '${'loyalty_points'.tr} !',
                                               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
                                             ),
-                                            const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                                            const SizedBox(height: Dimensions.paddingSizeSmall),
                                       ])
                                     ]),
                                   ),
@@ -155,14 +158,14 @@ class _WalletScreenState extends State<WalletScreen> {
                               Column(children: [
 
                                 Padding(
-                                  padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_EXTRA_LARGE),
+                                  padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
                                   child: TitleWidget(title: 'transaction_history'.tr),
                                 ),
                                 walletController.transactionList != null ? walletController.transactionList!.isNotEmpty ? GridView.builder(
                                   key: UniqueKey(),
                                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisSpacing: 50,
-                                    mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
+                                    mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
                                     childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.45,
                                     crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
                                   ),
@@ -176,7 +179,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                 ) : NoDataScreen(text: 'no_data_found'.tr) : WalletShimmer(walletController: walletController),
 
                                 walletController.isLoading ? const Center(child: Padding(
-                                  padding: EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                                  padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                                   child: CircularProgressIndicator(),
                                 )) : const SizedBox(),
                               ])
@@ -203,7 +206,7 @@ class WalletShimmer extends StatelessWidget {
       key: UniqueKey(),
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: 50,
-        mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0.01,
+        mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
         childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.45,
         crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
       ),
@@ -213,7 +216,7 @@ class WalletShimmer extends StatelessWidget {
       padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? 28 : 25),
       itemBuilder: (context, index) {
         return Padding(
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: walletController.transactionList == null,
@@ -232,7 +235,7 @@ class WalletShimmer extends StatelessWidget {
                   ]),
                 ],
               ),
-              Padding(padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE), child: Divider(color: Theme.of(context).disabledColor)),
+              Padding(padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge), child: Divider(color: Theme.of(context).disabledColor)),
             ],
             ),
           ),

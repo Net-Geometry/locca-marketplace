@@ -11,15 +11,15 @@ class LandingCard extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       height: 150, alignment: Alignment.center,
-      padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.RADIUS_DEFAULT),
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         color: Theme.of(context).primaryColor.withOpacity(0.05),
       ),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
         Image.asset(icon, width: 45, height: 45),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
 
         Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
 

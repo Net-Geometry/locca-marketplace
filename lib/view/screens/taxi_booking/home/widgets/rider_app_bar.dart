@@ -15,25 +15,25 @@ class RiderAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : Container(
-      width: Dimensions.WEB_MAX_WIDTH, height: 70, color: Theme.of(context).colorScheme.background,
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+      width: Dimensions.webMaxWidth, height: 70, color: Theme.of(context).colorScheme.background,
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
       child: GetBuilder<SplashController>(
         builder: (splashController) {
           return Padding(
-            padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
             child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
               (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                 onTap: () => splashController.removeModule(),
-                child: Image.asset(Images.module_icon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyLarge!.color),
+                child: Image.asset(Images.moduleIcon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyLarge!.color),
               ) : const SizedBox(),
               SizedBox(width: (splashController.module != null && splashController.configModel!.module
-                  == null) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  == null) ? Dimensions.paddingSizeExtraSmall : 0),
               Expanded(child: InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
                 child: Padding(
                   padding: EdgeInsets.symmetric(
-                    vertical: Dimensions.PADDING_SIZE_SMALL,
-                    horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_SMALL : 0,
+                    vertical: Dimensions.paddingSizeSmall,
+                    horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
                   ),
                   child: GetBuilder<LocationController>(builder: (locationController) {
                     return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,

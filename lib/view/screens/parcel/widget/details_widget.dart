@@ -14,7 +14,7 @@ class DetailsWidget extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
       Text(title, style: robotoMedium),
-      const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
       Text(
         address!.contactPersonName ?? '',

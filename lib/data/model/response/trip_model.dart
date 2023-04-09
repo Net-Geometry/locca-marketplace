@@ -596,11 +596,11 @@ class Trip {
     operationAreaId = json['operation_area_id'];
     vehicleCategory = json['vehicle_category'];
     tripAmount = double.parse(json['trip_amount'].toString());
-    couponDiscountAmount = json['coupon_discount_amount'] != null ? json['coupon_discount_amount'].toDouble() : null;
+    couponDiscountAmount = json['coupon_discount_amount']?.toDouble();
     couponDiscountTitle = json['coupon_discount_title'];
     paymentStatus = json['payment_status'];
     tripStatus = json['trip_status'];
-    totalTaxAmount = json['total_tax_amount'] != null ? json['total_tax_amount'].toDouble() : null;
+    totalTaxAmount = json['total_tax_amount']?.toDouble();
     paymentMethod = json['payment_method'];
     transactionReference = json['transaction_reference'];
     couponCode = json['coupon_code'];
@@ -608,12 +608,12 @@ class Trip {
     checked = json['checked'];
     additionalCharge = json['additional_charge'];
     cancelationFare = json['cancelation_fare'];
-    estimatedFare = json['estimated_fare'] != null ? json['estimated_fare'].toDouble() : null;
-    estimatedTime = json['estimated_time'] != null ? json['estimated_time'].toDouble() : null;
-    estimatedDistance = json['estimated_distance'] != null ? json['estimated_distance'].toDouble() : null;
-    actualFare = json['actual_fare'] != null ? json['actual_fare'].toDouble() : null;
-    actualTime = json['actual_time'] != null ? json['actual_time'].toDouble() : null;
-    actualDistance = json['actual_distance'] != null ? json['actual_distance'].toDouble() : null;
+    estimatedFare = json['estimated_fare']?.toDouble();
+    estimatedTime = json['estimated_time']?.toDouble();
+    estimatedDistance = json['estimated_distance']?.toDouble();
+    actualFare = json['actual_fare']?.toDouble();
+    actualTime = json['actual_time']?.toDouble();
+    actualDistance = json['actual_distance']?.toDouble();
     scheduleAt = json['schedule_at'];
     scheduled = json['scheduled'];
     otp = json['otp'];
@@ -627,7 +627,7 @@ class Trip {
     canceled = json['canceled'];
     rejected = json['rejected'];
     failed = json['failed'];
-    providerDiscountAmount = json['provider_discount_amount'] != null ? json['provider_discount_amount'].toDouble() : null;
+    providerDiscountAmount = json['provider_discount_amount']?.toDouble();
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
   }

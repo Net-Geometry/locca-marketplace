@@ -11,7 +11,7 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/data/repository/chat_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/helper/user_type.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class ChatController extends GetxController implements GetxService {
@@ -63,11 +63,11 @@ class ChatController extends GetxController implements GetxService {
       int index0 = -1;
       late bool sender;
       for(int index=0; index<_conversationModel!.conversations!.length; index++) {
-        if(_conversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
+        if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
           index0 = index;
           sender = false;
           break;
-        }else if(_conversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
+        }else if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
           index0 = index;
           sender = true;
           break;
@@ -105,11 +105,11 @@ class ChatController extends GetxController implements GetxService {
       int index0 = -1;
       late bool sender;
       for(int index=0; index<_searchConversationModel!.conversations!.length; index++) {
-        if(_searchConversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
+        if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
           index0 = index;
           sender = false;
           break;
-        }else if(_searchConversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
+        }else if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
           index0 = index;
           sender = true;
           break;
@@ -149,11 +149,11 @@ class ChatController extends GetxController implements GetxService {
       _isLoading = false;
     }
     if(notificationBody == null || notificationBody.adminId != null) {
-      response = await chatRepo.getMessages(offset, 0, UserType.admin, null);
+      response = await chatRepo.getMessages(offset, 0, AppConstants.admin, null);
     } else if(notificationBody.restaurantId != null) {
-      response = await chatRepo.getMessages(offset, notificationBody.restaurantId, UserType.vendor, conversationID);
+      response = await chatRepo.getMessages(offset, notificationBody.restaurantId, AppConstants.vendor, conversationID);
     } else if(notificationBody.deliverymanId != null) {
-      response = await chatRepo.getMessages(offset, notificationBody.deliverymanId, UserType.delivery_man, conversationID);
+      response = await chatRepo.getMessages(offset, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
     }
 
     if (response != null && response.body['messages'] != {} && response.statusCode == 200) {
@@ -242,11 +242,11 @@ class ChatController extends GetxController implements GetxService {
     }
 
     if(notificationBody == null || notificationBody.adminId != null) {
-      response = await chatRepo.sendMessage(message, myImages, 0, UserType.admin, null);
+      response = await chatRepo.sendMessage(message, myImages, 0, AppConstants.admin, null);
     } else if(notificationBody.restaurantId != null) {
-      response = await chatRepo.sendMessage(message, myImages, notificationBody.restaurantId, UserType.vendor, conversationID);
+      response = await chatRepo.sendMessage(message, myImages, notificationBody.restaurantId, AppConstants.vendor, conversationID);
     } else if(notificationBody.deliverymanId != null) {
-      response = await chatRepo.sendMessage(message, myImages, notificationBody.deliverymanId, UserType.delivery_man, conversationID);
+      response = await chatRepo.sendMessage(message, myImages, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
     }
     if (response!.statusCode == 200) {
       _chatImage = [];
@@ -259,7 +259,7 @@ class ChatController extends GetxController implements GetxService {
       }else if(index != null && _conversationModel != null) {
         _conversationModel!.conversations![index]!.lastMessageTime = DateConverter.isoStringToLocalString(_messageModel!.messages![0].createdAt!);
       }
-      if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == UserType.admin.name || _messageModel!.conversation!.receiverType == UserType.admin.name)) {
+      if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == AppConstants.admin || _messageModel!.conversation!.receiverType == AppConstants.admin)) {
         _conversationModel!.conversations!.add(_messageModel!.conversation);
         _hasAdmin = true;
       }
@@ -276,8 +276,8 @@ class ChatController extends GetxController implements GetxService {
   }
 
   void _sortMessage(int? adminId) {
-    if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == UserType.user.name
-        || _messageModel!.conversation!.receiverType == UserType.customer.name)) {
+    if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == AppConstants.user
+        || _messageModel!.conversation!.receiverType == AppConstants.customer)) {
       User? receiver = _messageModel!.conversation!.receiver;
       _messageModel!.conversation!.receiver = _messageModel!.conversation!.sender;
       _messageModel!.conversation!.sender = receiver;

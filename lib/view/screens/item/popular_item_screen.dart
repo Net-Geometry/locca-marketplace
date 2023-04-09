@@ -34,7 +34,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
       appBar: CustomAppBar(title: widget.isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, showCart: true),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
-        width: Dimensions.WEB_MAX_WIDTH,
+        width: Dimensions.webMaxWidth,
         child: GetBuilder<ItemController>(builder: (itemController) {
           return ItemsView(
             isStore: false, stores: null, type: widget.isPopular ? itemController.popularType : itemController.reviewType,

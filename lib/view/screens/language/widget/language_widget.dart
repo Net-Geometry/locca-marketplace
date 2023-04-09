@@ -23,11 +23,11 @@ class LanguageWidget extends StatelessWidget {
         localizationController.setSelectIndex(index);
       },
       child: Container(
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-        margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+        margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
         ),
         child: Stack(children: [
@@ -37,7 +37,7 @@ class LanguageWidget extends StatelessWidget {
               Container(
                 height: 65, width: 65,
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   border: Border.all(color: Theme.of(context).textTheme.bodyLarge!.color!, width: 1),
                 ),
                 alignment: Alignment.center,
@@ -47,7 +47,7 @@ class LanguageWidget extends StatelessWidget {
                       ? Theme.of(context).textTheme.bodyLarge!.color : null,
                 ),
               ),
-              const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
               Text(languageModel.languageName!, style: robotoRegular),
             ]),
           ),

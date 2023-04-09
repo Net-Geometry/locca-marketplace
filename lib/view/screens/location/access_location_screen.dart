@@ -55,7 +55,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
       appBar: CustomAppBar(title: 'set_location'.tr, backButton: widget.fromHome),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: SafeArea(child: Padding(
-        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: GetBuilder<LocationController>(builder: (locationController) {
           return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
             fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
@@ -81,7 +81,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
                     )));
                   },
                 ) : NoDataScreen(text: 'no_saved_address_found'.tr) : const Center(child: CircularProgressIndicator()),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 ResponsiveHelper.isDesktop(context) ? BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route) : const SizedBox(),
 
@@ -92,16 +92,16 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
             physics: const BouncingScrollPhysics(),
             child: FooterView(child: SizedBox( width: 700,
                 child: Column(mainAxisAlignment: MainAxisAlignment.center,children: [
-                  Image.asset(Images.delivery_location, height: 220),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  Image.asset(Images.deliveryLocation, height: 220),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Text('find_stores_and_items'.tr.toUpperCase(), textAlign: TextAlign.center, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-                  Padding(padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                  Padding(padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                     child: Text('by_allowing_location_access'.tr, textAlign: TextAlign.center,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
             ]))),
@@ -134,7 +134,7 @@ class BottomButton extends StatelessWidget {
             ZoneResponseModel response = await locationController.getZone(address.latitude, address.longitude, false);
             if(response.isSuccess) {
               locationController.saveAddressAndNavigate(
-                address, fromSignUp, route, route != null, ResponsiveHelper.isDesktop(context),
+                address, fromSignUp, route, route != null, ResponsiveHelper.isDesktop(Get.context),
               );
             }else {
               Get.back();
@@ -145,15 +145,15 @@ class BottomButton extends StatelessWidget {
         },
         icon: Icons.my_location,
       ),
-      const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
 
       TextButton(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
             side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           ),
-          minimumSize: const Size(Dimensions.WEB_MAX_WIDTH, 50),
+          minimumSize: const Size(Dimensions.webMaxWidth, 50),
           padding: EdgeInsets.zero,
         ),
         onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute(
@@ -161,7 +161,7 @@ class BottomButton extends StatelessWidget {
         )),
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Padding(
-            padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
             child: Icon(Icons.map, color: Theme.of(context).primaryColor),
           ),
           Text('set_from_map'.tr, textAlign: TextAlign.center, style: robotoBold.copyWith(

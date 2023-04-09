@@ -16,7 +16,6 @@ class ItemImageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('=========${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}');
     List<String?> imageList = [];
     imageList.add(item!.image);
     imageList.addAll(item!.images!);
@@ -25,7 +24,6 @@ class ItemImageView extends StatelessWidget {
       builder: (itemController) {
         String? baseUrl = item!.availableDateStarts == null ? Get.find<SplashController>().
             configModel!.baseUrls!.itemImageUrl : Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl;
-        print('-----------$baseUrl');
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -41,7 +39,6 @@ class ItemImageView extends StatelessWidget {
                     controller: _controller,
                     itemCount: imageList.length,
                     itemBuilder: (context, index) {
-                      print('>>>>>>>>>>$baseUrl/${imageList[index]}');
                       return ClipRRect(
                         borderRadius: BorderRadius.circular(10),
                         child: CustomImage(
@@ -59,7 +56,7 @@ class ItemImageView extends StatelessWidget {
                 Positioned(
                   left: 0, right: 0, bottom: 0,
                   child: Padding(
-                    padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: _indicators(context, itemController, imageList),

@@ -36,10 +36,10 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
               child: Scrollbar(
                 child: SingleChildScrollView(
                   physics: const BouncingScrollPhysics(),
-                  padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Center(child: FooterView(minHeight: 0.615,
                     child: SizedBox(
-                      width: Dimensions.WEB_MAX_WIDTH,
+                      width: Dimensions.webMaxWidth,
                       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         Center(child: Image.asset(Images.logo, width: 200)),
@@ -47,10 +47,10 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
                         const SizedBox(height: 30),
 
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                           child: Text('select_language'.tr, style: robotoMedium),
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         GridView.builder(
                           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -65,14 +65,14 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
                             localizationController: localizationController, index: index,
                           ),
                         ),
-                        const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         Text('you_can_change_language'.tr, style: robotoRegular.copyWith(
                           fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
                         )),
 
                         ResponsiveHelper.isDesktop(context) ? Padding(
-                          padding: const EdgeInsets.only(top: Dimensions.PADDING_SIZE_LARGE),
+                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                           child: LanguageSaveButton(localizationController: localizationController, fromMenu: widget.fromMenu),
                         ) : const SizedBox.shrink() ,
 
@@ -100,7 +100,7 @@ class LanguageSaveButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return CustomButton(
       buttonText: 'save'.tr,
-      margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+      margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       onPressed: () {
         if(localizationController.languages.isNotEmpty && localizationController.selectedIndex != -1) {
           localizationController.setLanguage(Locale(

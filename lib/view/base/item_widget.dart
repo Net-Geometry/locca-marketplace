@@ -82,9 +82,9 @@ class ItemWidget extends StatelessWidget {
         }
       },
       child: Container(
-        padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL) : null,
+        padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : null,
           boxShadow: ResponsiveHelper.isDesktop(context) ? [BoxShadow(
             color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5,
@@ -93,12 +93,12 @@ class ItemWidget extends StatelessWidget {
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
           Expanded(child: Padding(
-            padding: EdgeInsets.symmetric(vertical: desktop ? 0 : Dimensions.PADDING_SIZE_EXTRA_SMALL),
+            padding: EdgeInsets.symmetric(vertical: desktop ? 0 : Dimensions.paddingSizeExtraSmall),
             child: Row(children: [
 
               Stack(children: [
                 ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
                         : baseUrls!.itemImageUrl}'
@@ -112,7 +112,7 @@ class ItemWidget extends StatelessWidget {
                 ),
                 isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
               ]),
-              const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -122,7 +122,7 @@ class ItemWidget extends StatelessWidget {
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                     maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
                   ),
-                  SizedBox(height: isStore ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
 
                   (isStore ? store!.address != null : item!.storeName != null) ? Text(
                     isStore ? store!.address ?? '' : item!.storeName ?? '',
@@ -138,7 +138,7 @@ class ItemWidget extends StatelessWidget {
                     rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
                     ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
                   ) : const SizedBox(),
-                  SizedBox(height: (!isStore && desktop) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                  SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
 
                   isStore ? RatingBar(
                     rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
@@ -149,7 +149,7 @@ class ItemWidget extends StatelessWidget {
                       PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                     ),
-                    SizedBox(width: discount! > 0 ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+                    SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
                     discount > 0 ? Text(
                       PriceConverter.convertPrice(item!.price),
@@ -168,7 +168,7 @@ class ItemWidget extends StatelessWidget {
               Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
 
                 !isStore ? Padding(
-                  padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.PADDING_SIZE_SMALL : 0),
+                  padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
                   child: Icon(Icons.add, size: desktop ? 30 : 25),
                 ) : const SizedBox(),
 
@@ -185,7 +185,7 @@ class ItemWidget extends StatelessWidget {
                       }
                     } : null,
                     child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.PADDING_SIZE_SMALL : 0),
+                      padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
                       child: Icon(
                         isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
                         color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,

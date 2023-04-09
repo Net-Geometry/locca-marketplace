@@ -10,7 +10,7 @@ class UserRepo {
   UserRepo({required this.apiClient});
 
   Future<Response> getUserInfo() async {
-    return await apiClient.getData(AppConstants.CUSTOMER_INFO_URI);
+    return await apiClient.getData(AppConstants.customerInfoUri);
   }
 
   Future<Response> updateProfile(UserInfoModel userInfoModel, XFile? data, String token) async {
@@ -18,16 +18,16 @@ class UserRepo {
     body.addAll(<String, String>{
       'f_name': userInfoModel.fName!, 'l_name': userInfoModel.lName!, 'email': userInfoModel.email!
     });
-    return await apiClient.postMultipartData(AppConstants.UPDATE_PROFILE_URI, body, [MultipartBody('image', data)]);
+    return await apiClient.postMultipartData(AppConstants.updateProfileUri, body, [MultipartBody('image', data)]);
   }
 
   Future<Response> changePassword(UserInfoModel userInfoModel) async {
-    return await apiClient.postData(AppConstants.UPDATE_PROFILE_URI, {'f_name': userInfoModel.fName, 'l_name': userInfoModel.lName,
+    return await apiClient.postData(AppConstants.updateProfileUri, {'f_name': userInfoModel.fName, 'l_name': userInfoModel.lName,
       'email': userInfoModel.email, 'password': userInfoModel.password});
   }
 
   Future<Response> deleteUser() async {
-    return await apiClient.deleteData(AppConstants.CUSTOMER_REMOVE);
+    return await apiClient.deleteData(AppConstants.customerRemoveUri);
   }
 
 }

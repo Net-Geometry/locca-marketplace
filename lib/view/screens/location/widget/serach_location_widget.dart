@@ -25,10 +25,10 @@ class SearchLocationWidget extends StatelessWidget {
       },
       child: Container(
         height: 50,
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           border: isEnabled != null ? Border.all(
             color: isEnabled! ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: isEnabled! ? 2 : 1,
           ) : null,
@@ -38,7 +38,7 @@ class SearchLocationWidget extends StatelessWidget {
             Icons.location_on, size: 25,
             color: (isEnabled == null || isEnabled!) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
           Expanded(
             child: (pickedAddress != null && pickedAddress!.isNotEmpty) ? Text(
               pickedAddress!,
@@ -49,7 +49,7 @@ class SearchLocationWidget extends StatelessWidget {
               maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
           ),
-          const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
           Icon(Icons.search, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
         ]),
       ),

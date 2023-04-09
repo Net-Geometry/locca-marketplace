@@ -1,4 +1,5 @@
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
@@ -49,8 +50,10 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
       ),
       body: GetBuilder<CarSelectionController>(
         builder: (carSelectionController){
-          print("isCarFilterActive");
-          print(carSelectionController.isCarFilterActive);
+          if (kDebugMode) {
+            print("isCarFilterActive");
+            print(carSelectionController.isCarFilterActive);
+          }
           return ExpandableBottomSheet(
             background: GestureDetector(
               onTap: (){
@@ -61,14 +64,14 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
               child: Column(children: [
                 Container(
                   color: Theme.of(context).canvasColor,
-                  margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_DEFAULT),
+                  margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
 
                       TripInfoWidget(filterBody: widget.filterBody),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -82,12 +85,12 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                                   color: Theme.of(context).primaryColor,
                                   borderRadius: const BorderRadius.all(Radius.circular(4)),
                               ),
-                              child: Image.asset(Images.car_filter,scale: 2.5),
+                              child: Image.asset(Images.carFilter,scale: 2.5),
                             ),
                           ),
                         ],
                       ),
-                      const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT,)
+                      const SizedBox(height: Dimensions.paddingSizeDefault,)
                     ],
                   ),
                 ),
@@ -96,7 +99,7 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                   child: carSelectionController.vehicleModel != null ? carSelectionController.vehicleModel!.vehicles!.isNotEmpty ? RefreshIndicator(
                     onRefresh: () async => await carSelectionController.getVehiclesList(widget.filterBody, 1, isUpdate: true),
                     child: Container(
-                      width: Dimensions.WEB_MAX_WIDTH,
+                      width: Dimensions.webMaxWidth,
                       decoration: BoxDecoration(color: Theme.of(context).cardColor),
                       child: SingleChildScrollView(
                         controller: scrollController,
@@ -124,11 +127,10 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                   boxShadow: kElevationToShadow[4],
                 ),
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: CustomButton(
                     buttonText: 'apply_filter'.tr,
                     onPressed: () {
-                      print("tapped");
                       UserInformationBody filterBody = UserInformationBody(
                         from: widget.filterBody.from, to: widget.filterBody.to, fareCategory: widget.filterBody.fareCategory, distance: widget.filterBody.distance,
                         minPrice: carSelectionController.startingPrice, maxPrice: carSelectionController.endingPrice,

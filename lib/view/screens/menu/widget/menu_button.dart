@@ -24,7 +24,7 @@ class MenuButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     int count = ResponsiveHelper.isDesktop(context) ? 8 : ResponsiveHelper.isTab(context) ? 6 : 4;
-    double size = ((context.width > Dimensions.WEB_MAX_WIDTH ? Dimensions.WEB_MAX_WIDTH : context.width)/count)-Dimensions.PADDING_SIZE_DEFAULT;
+    double size = ((context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth : context.width)/count)-Dimensions.paddingSizeDefault;
 
     return InkWell(
       onTap: () async {
@@ -54,17 +54,17 @@ class MenuButton extends StatelessWidget {
 
         Container(
           height: size-(size*0.2),
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
-          margin: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+          margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             color: isLogout ? Get.find<AuthController>().isLoggedIn() ? Colors.red : Colors.green : Theme.of(context).primaryColor,
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),
           alignment: Alignment.center,
           child: isProfile ? ProfileImageWidget(size: size) : Image.asset(menu.icon, width: size, height: size, color: Colors.white),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         Text(menu.title, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
 

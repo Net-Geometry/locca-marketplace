@@ -13,20 +13,20 @@ class AddAddressWidget extends StatelessWidget {
 
     return Column(
       children: [
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
         Align(
             alignment: Alignment.centerLeft,
             child: Text('add_address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
 
         Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, blurRadius: 5, spreadRadius: 1)]
           ),
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
           child: InkWell(
             onTap: (){
               Get.toNamed(RouteHelper.getAddAddressRoute(false, true, 0));
@@ -39,11 +39,11 @@ class AddAddressWidget extends StatelessWidget {
                     height: 33,
                     width: 32,
                     decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+                        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                         color: Theme.of(context).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle),
                     child: Icon(Icons.add,color: Theme.of(context).primaryColor,),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_DEFAULT,),
+                  const SizedBox(width: Dimensions.paddingSizeDefault,),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -54,14 +54,14 @@ class AddAddressWidget extends StatelessWidget {
                   ),
                 ],),
                 Padding(
-                  padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_DEFAULT),
-                  child: Image.asset(Images.rider_add_address,height: 95,width: 70,),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                  child: Image.asset(Images.riderAddAddress,height: 95,width: 70,),
                 ),
               ],
             ),
           ),
         ),
-        const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
       ],
     );
   }

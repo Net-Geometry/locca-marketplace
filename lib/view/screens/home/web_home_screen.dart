@@ -42,13 +42,13 @@ class WebHomeScreen extends StatelessWidget {
                   : bannerController.bannerImageList!.isEmpty ? const SizedBox() : WebBannerView(bannerController: bannerController);
             }),
 
-            FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               GetBuilder<CategoryController>(builder: (categoryController) {
                 return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)
                     : categoryController.categoryList!.isEmpty ? const SizedBox() : WebCategoryView(categoryController: categoryController);
               }),
-              const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+              const SizedBox(width: Dimensions.paddingSizeLarge),
 
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -104,9 +104,9 @@ class WebHomeScreen extends StatelessWidget {
                               ), child: Text('delivery'.tr)),
                             ];
                           },
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                           child: const Padding(
-                            padding: EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL),
+                            padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                             child: Icon(Icons.filter_list),
                           ),
                           onSelected: (dynamic value) => storeController.setStoreType(value),
@@ -125,8 +125,8 @@ class WebHomeScreen extends StatelessWidget {
                         isStore: true, items: null,
                         stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
                         padding: EdgeInsets.symmetric(
-                          horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : Dimensions.PADDING_SIZE_SMALL,
-                          vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0,
+                          horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                          vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
                         ),
                       ),
                     );

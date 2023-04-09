@@ -25,10 +25,10 @@ class VerificationScreen extends StatefulWidget {
     required this.token}) : super(key: key);
 
   @override
-  _VerificationScreenState createState() => _VerificationScreenState();
+  VerificationScreenState createState() => VerificationScreenState();
 }
 
-class _VerificationScreenState extends State<VerificationScreen> {
+class VerificationScreenState extends State<VerificationScreen> {
   String? _number;
   Timer? _timer;
   int _seconds = 0;
@@ -69,10 +69,10 @@ class _VerificationScreenState extends State<VerificationScreen> {
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
-          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
-          margin: context.width > 700 ? const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT) : null,
+          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+          margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
           decoration: context.width > 700 ? BoxDecoration(
-            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
           ) : null,
           child: GetBuilder<AuthController>(builder: (authController) {
@@ -97,7 +97,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
                     fieldHeight: 60,
                     fieldWidth: 60,
                     borderWidth: 1,
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     selectedColor: Theme.of(context).primaryColor.withOpacity(0.2),
                     selectedFillColor: Colors.white,
                     inactiveFillColor: Theme.of(context).disabledColor.withOpacity(0.2),
@@ -145,7 +145,7 @@ class _VerificationScreenState extends State<VerificationScreen> {
               ]) : const SizedBox(),
 
               authController.verificationCode.length == 4 ? !authController.isLoading ? Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: CustomButton(
                   buttonText: 'verify'.tr,
                   onPressed: () {
@@ -155,11 +155,11 @@ class _VerificationScreenState extends State<VerificationScreen> {
                           showAnimatedDialog(context, Center(
                             child: Container(
                               width: 300,
-                              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_LARGE),
-                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
                               child: Column(mainAxisSize: MainAxisSize.min, children: [
                                 Image.asset(Images.checked, width: 100, height: 100),
-                                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                                const SizedBox(height: Dimensions.paddingSizeLarge),
                                 Text('verified'.tr, style: robotoBold.copyWith(
                                   fontSize: 30, color: Theme.of(context).textTheme.bodyLarge!.color,
                                   decoration: TextDecoration.none,

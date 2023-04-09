@@ -34,11 +34,11 @@ class ItemCampaignView extends StatelessWidget {
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
               itemCount: campaignController.itemCampaignList!.length > 10 ? 10 : campaignController.itemCampaignList!.length,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
                   child: InkWell(
                     onTap: () {
                       Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
@@ -48,7 +48,7 @@ class ItemCampaignView extends StatelessWidget {
                       width: 130,
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         boxShadow: [BoxShadow(
                           color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!,
                           blurRadius: 5, spreadRadius: 1,
@@ -58,7 +58,7 @@ class ItemCampaignView extends StatelessWidget {
 
                         Stack(children: [
                           ClipRRect(
-                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                             child: CustomImage(
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
                                   '/${campaignController.itemCampaignList![index].image}',
@@ -78,7 +78,7 @@ class ItemCampaignView extends StatelessWidget {
 
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text(
                                 campaignController.itemCampaignList![index].name!,
@@ -136,16 +136,16 @@ class ItemCampaignShimmer extends StatelessWidget {
       shrinkWrap: true,
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_SMALL),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Container(
           height: 150,
           width: 130,
-          margin: const EdgeInsets.only(right: Dimensions.PADDING_SIZE_SMALL, bottom: 5),
+          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
           decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)]
           ),
           child: Shimmer(
@@ -156,14 +156,14 @@ class ItemCampaignShimmer extends StatelessWidget {
               Container(
                 height: 90, width: 130,
                 decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_SMALL)),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
                     color: Colors.grey[300]
                 ),
               ),
 
               Expanded(
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                     Container(height: 10, width: 100, color: Colors.grey[300]),
                     const SizedBox(height: 5),

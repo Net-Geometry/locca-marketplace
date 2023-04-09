@@ -21,22 +21,22 @@ class CancellationDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(30),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: PointerInterceptor(
         child: SizedBox(width: 500, child: Padding(
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
 
             Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
               child: Image.asset(icon, width: 50, height: 50,),
             ),
-            const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
             title != null ? Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_LARGE),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               child: Text(
                 title!, textAlign: TextAlign.center,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, ),
@@ -53,13 +53,13 @@ class CancellationDialog extends StatelessWidget {
                   onPressed: () =>  onNoPressed != null ? onNoPressed!() : Get.back(),
                   style: TextButton.styleFrom(
                     backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: const Size(80, 50), padding: EdgeInsets.zero,
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                   ),
                   child: Text( 'no'.tr, textAlign: TextAlign.center,
                     style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color),
                   ),
                 ),
-                const SizedBox(width: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(width: Dimensions.paddingSizeLarge),
 
                 Container(
                   height: 50,

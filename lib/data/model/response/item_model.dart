@@ -139,7 +139,7 @@ class Item {
       });
     }
     price = json['price'].toDouble();
-    tax = json['tax'] != null ? json['tax'].toDouble() : null;
+    tax = json['tax']?.toDouble();
     discount = json['discount'].toDouble();
     discountType = json['discount_type'];
     availableTimeStarts = json['available_time_starts'];

@@ -7,15 +7,15 @@ class CampaignRepo {
   CampaignRepo({required this.apiClient});
 
   Future<Response> getBasicCampaignList() async {
-    return await apiClient.getData(AppConstants.BASIC_CAMPAIGN_URI);
+    return await apiClient.getData(AppConstants.basicCampaignUri);
   }
 
   Future<Response> getCampaignDetails(String campaignID) async {
-    return await apiClient.getData('${AppConstants.BASIC_CAMPAIGN_DETAILS_URI}$campaignID');
+    return await apiClient.getData('${AppConstants.basicCampaignDetailsUri}$campaignID');
   }
 
   Future<Response> getItemCampaignList() async {
-    return await apiClient.getData(AppConstants.ITEM_CAMPAIGN_URI);
+    return await apiClient.getData(AppConstants.itemCampaignUri);
   }
 
 }

@@ -43,10 +43,10 @@ class _CampaignScreenState extends State<CampaignScreen> {
             ResponsiveHelper.isDesktop(context) ? SliverToBoxAdapter(
               child: Container(
                 color: const Color(0xFF171A29),
-                padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_LARGE),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 alignment: Alignment.center,
                 child: ClipRRect(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: CustomImage(
                     fit: BoxFit.cover, height: 220, width: 1150,
                     image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${widget.campaign.image}',
@@ -73,11 +73,11 @@ class _CampaignScreenState extends State<CampaignScreen> {
             ),
 
             SliverToBoxAdapter(child: FooterView(child: Container(
-              width: Dimensions.WEB_MAX_WIDTH,
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              width: Dimensions.webMaxWidth,
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
               ),
               child: Column(children: [
 
@@ -86,13 +86,13 @@ class _CampaignScreenState extends State<CampaignScreen> {
 
                     Row(children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
                           image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${campaignController.campaign!.image}',
                           height: 40, width: 50, fit: BoxFit.cover,
                         ),
                       ),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(
                           campaignController.campaign!.title!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
@@ -104,33 +104,33 @@ class _CampaignScreenState extends State<CampaignScreen> {
                         ),
                       ])),
                     ]),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     campaignController.campaign!.startTime != null ? Row(children: [
                       Text('campaign_schedule'.tr, style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Text(
                         '${DateConverter.stringToLocalDateOnly(campaignController.campaign!.availableDateStarts!)}'
                             ' - ${DateConverter.stringToLocalDateOnly(campaignController.campaign!.availableDateEnds!)}',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                       ),
                     ]) : const SizedBox(),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     campaignController.campaign!.startTime != null ? Row(children: [
                       Text('daily_time'.tr, style: robotoRegular.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                       )),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                       Text(
                         '${DateConverter.convertTimeToTime(campaignController.campaign!.startTime!)}'
                             ' - ${DateConverter.convertTimeToTime(campaignController.campaign!.endTime!)}',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                       ),
                     ]) : const SizedBox(),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   ],
                 ) : const SizedBox(),

@@ -42,10 +42,10 @@ class OrderDetailsScreen extends StatefulWidget {
   const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false}) : super(key: key);
 
   @override
-  _OrderDetailsScreenState createState() => _OrderDetailsScreenState();
+  OrderDetailsScreenState createState() => OrderDetailsScreenState();
 }
 
-class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
+class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Timer? _timer;
   double? _maxCodOrderAmount;
   bool? _isCashOnDeliveryActive = true;
@@ -155,34 +155,34 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-              child: FooterView(child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Row(children: [
                   Text('${parcel ? 'delivery_id'.tr : 'order_id'.tr}:', style: robotoRegular),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(order.id.toString(), style: robotoMedium),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   const Expanded(child: SizedBox()),
                   const Icon(Icons.watch_later, size: 17),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(
                     DateConverter.dateTimeStringToDateTime(order.createdAt!),
                     style: robotoRegular,
                   ),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 order.scheduled == 1 ? Row(children: [
                   Text('${'scheduled_at'.tr}:', style: robotoRegular),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(DateConverter.dateTimeStringToDateTime(order.scheduleAt!), style: robotoMedium),
                 ]) : const SizedBox(),
-                SizedBox(height: order.scheduled == 1 ? Dimensions.PADDING_SIZE_SMALL : 0),
+                SizedBox(height: order.scheduled == 1 ? Dimensions.paddingSizeSmall : 0),
 
                 Get.find<SplashController>().configModel!.orderDeliveryVerification! ? Row(children: [
                   Text('${'delivery_verification_code'.tr}:', style: robotoRegular),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(order.otp!, style: robotoMedium),
                 ]) : const SizedBox(),
                 SizedBox(height: Get.find<SplashController>().configModel!.orderDeliveryVerification! ? 10 : 0),
@@ -191,9 +191,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Text(order.orderType!.tr, style: robotoMedium),
                   const Expanded(child: SizedBox()),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_SMALL, vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                      color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     ),
                     child: Text(
                       order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : order.paymentMethod == 'wallet' ? 'wallet_payment'.tr : 'digital_payment'.tr,
@@ -201,13 +201,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ),
                   ),
                 ]),
-                const Divider(height: Dimensions.PADDING_SIZE_LARGE),
+                const Divider(height: Dimensions.paddingSizeLarge),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                   child: Row(children: [
                     Text('${parcel ? 'charge_pay_by'.tr : 'item'.tr}:', style: robotoRegular),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                     Text(
                       parcel ? order.chargePayer!.tr : orderController.orderDetails!.length.toString(),
                       style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
@@ -218,7 +218,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ? Colors.red : order.orderStatus == 'refund_requested' ? Colors.yellow : Colors.green,
                       shape: BoxShape.circle,
                     )),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                     Text(
                       order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(order.delivered!)}'
                           : order.orderStatus!.tr,
@@ -228,9 +228,9 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ),
 
                 order.orderStatus == 'canceled' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Divider(height: Dimensions.PADDING_SIZE_LARGE),
+                  const Divider(height: Dimensions.paddingSizeLarge),
                   Text('${'cancellation_note'.tr}:', style: robotoMedium),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   InkWell(
                     onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.cancellationReason), fromOrderDetails: true)),
@@ -243,7 +243,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]) : const SizedBox(),
 
                 (order.orderStatus == 'refund_requested' || order.orderStatus == 'refund_request_canceled') ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Divider(height: Dimensions.PADDING_SIZE_LARGE),
+                  const Divider(height: Dimensions.paddingSizeLarge),
 
                   order.orderStatus == 'refund_requested' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -251,7 +251,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       TextSpan(text: '${'refund_note'.tr}:', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
                       TextSpan(text: '(${(order.refund != null) ? order.refund!.customerReason : ''})', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
                     ])),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     (order.refund != null && order.refund!.customerNote != null) ? InkWell(
                       onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.refund!.customerNote), fromOrderDetails: true)),
@@ -260,7 +260,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                       ),
                     ) : const SizedBox(),
-                    SizedBox(height: (order.refund != null && order.refund!.image != null) ? Dimensions.PADDING_SIZE_SMALL : 0),
+                    SizedBox(height: (order.refund != null && order.refund!.image != null) ? Dimensions.paddingSizeSmall : 0),
 
                     (order.refund != null && order.refund!.image != null && order.refund!.image!.isNotEmpty) ? InkWell(
                       onTap: () => showDialog(context: context, builder: (context) {
@@ -273,7 +273,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : const SizedBox(),
                   ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('${'refund_cancellation_note'.tr}:', style: robotoMedium),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     InkWell(
                       onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.refund!.adminNote), fromOrderDetails: true)),
@@ -286,12 +286,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ]),
                 ]) : const SizedBox(),
 
-                const Divider(height: Dimensions.PADDING_SIZE_LARGE),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const Divider(height: Dimensions.paddingSizeLarge),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 parcel ? CardWidget(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
                   DetailsWidget(title: 'sender_details'.tr, address: order.deliveryAddress),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
                   DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
                 ])) : ListView.builder(
                   shrinkWrap: true,
@@ -302,12 +302,12 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     return OrderItemWidget(order: order, orderDetails: orderController.orderDetails![index]);
                   },
                 ),
-                SizedBox(height: parcel ? Dimensions.PADDING_SIZE_LARGE : 0),
+                SizedBox(height: parcel ? Dimensions.paddingSizeLarge : 0),
 
                 (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
                   && order.orderAttachment!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('prescription'.tr, style: robotoRegular),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     SizedBox(
                       child: GridView.builder(
@@ -326,7 +326,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               child: InkWell(
                                 onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
                                 child: Center(child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   child: CustomImage(
                                     image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
                                     width: 100, height: 100,
@@ -337,14 +337,14 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           }),
                     ),
 
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
                   ]) : const SizedBox(),
                   SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
-                      && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.PADDING_SIZE_SMALL : 0),
+                      && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
 
                   (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('additional_note'.tr, style: robotoRegular),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     InkWell(
                       onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.orderNote), fromOrderDetails: true)),
@@ -353,16 +353,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                       ),
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
                   ]) : const SizedBox(),
 
                 CardWidget(showCard: parcel, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText!
                       ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   (parcel && order.parcelCategory == null) ? Text(
                     'no_parcel_category_data_found'.tr, style: robotoMedium
-                  ) : (!parcel && order.store == null) ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                  ) : (!parcel && order.store == null) ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                     child: Text('no_restaurant_data_found'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                   )) : Row(children: [
@@ -372,7 +372,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${order.store!.logo}',
                       height: 35, width: 35, fit: BoxFit.cover,
                     )),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(
@@ -421,16 +421,16 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       child: Container(
                         decoration: BoxDecoration(
                           border: Border.all(color: Theme.of(context).primaryColor, width: 1),
-                          borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         ),
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.PADDING_SIZE_EXTRA_SMALL, vertical: Dimensions.PADDING_SIZE_SMALL),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: Dimensions.paddingSizeSmall),
                         child: Text('refund_this_order'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                       ),
                     ) : const SizedBox(),
 
                   ]),
                 ])),
-                SizedBox(height: parcel ? 0 : Dimensions.PADDING_SIZE_LARGE),
+                SizedBox(height: parcel ? 0 : Dimensions.paddingSizeLarge),
 
                 // Total
                 parcel ? const SizedBox() : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -500,7 +500,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 ]),
 
                 Padding(
-                  padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                   child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
                 ),
 
@@ -514,7 +514,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                 ]),
 
-                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.PADDING_SIZE_LARGE : 0),
+                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
                 ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, order, parcel, total) : const SizedBox(),
 
               ]))),
@@ -532,11 +532,11 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     context: context,
     builder: (BuildContext context) {
       return Dialog(
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_LARGE)),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusLarge)),
         child: Stack(children: [
 
           ClipRRect(
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_LARGE),
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
             child: PhotoView(
               tightMode: true,
               imageProvider: NetworkImage(imageUrl),
@@ -559,13 +559,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
     return Column(children: [
       !orderController.showCancelled ? Center(
         child: SizedBox(
-          width: Dimensions.WEB_MAX_WIDTH,
+          width: Dimensions.webMaxWidth,
           child: Row(children: [
             ((order.orderStatus == 'pending' && order.paymentMethod != 'digital_payment') || order.orderStatus == 'accepted' || order.orderStatus == 'confirmed'
                 || order.orderStatus == 'processing' || order.orderStatus == 'handover'|| order.orderStatus == 'picked_up') ? Expanded(
               child: CustomButton(
                 buttonText: parcel ? 'track_delivery'.tr : 'track_order'.tr,
-                margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
                   _timer?.cancel();
                   await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
@@ -578,7 +578,7 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             Expanded(
               child: CustomButton(
                 buttonText: 'switch_to_cod'.tr,
-                margin: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+                margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () {
                   Get.dialog(ConfirmationDialog(
                       icon: Images.warning, description: 'are_you_sure_to_switch'.tr,
@@ -599,10 +599,10 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
             ): const SizedBox(),
 
             order.orderStatus == 'pending' ? Expanded(child: Padding(
-              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+              padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: TextButton(
                 style: TextButton.styleFrom(minimumSize: const Size(1, 50), shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall), side: BorderSide(width: 2, color: Theme.of(context).disabledColor),
                 )),
                 onPressed: () {
                   orderController.setOrderCancelReason('');
@@ -618,13 +618,13 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
         ),
       ) : Center(
         child: Container(
-          width: Dimensions.WEB_MAX_WIDTH,
+          width: Dimensions.webMaxWidth,
           height: 50,
-          margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             border: Border.all(width: 2, color: Theme.of(context).primaryColor),
-            borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           ),
           child: Text('order_cancelled'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
         ),
@@ -632,8 +632,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
       (order.orderStatus == 'delivered' && (parcel ? order.deliveryMan != null : (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? Center(
         child: Container(
-          width: Dimensions.WEB_MAX_WIDTH,
-          padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          width: Dimensions.webMaxWidth,
+          padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: CustomButton(
             buttonText: 'review'.tr,
             onPressed: () {
@@ -655,8 +655,8 @@ class _OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
       (order.orderStatus == 'failed' && Get.find<SplashController>().configModel!.cashOnDelivery!) ? Center(
         child: Container(
-          width: Dimensions.WEB_MAX_WIDTH,
-          padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+          width: Dimensions.webMaxWidth,
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: CustomButton(
             buttonText: 'switch_to_cash_on_delivery'.tr,
             onPressed: () {

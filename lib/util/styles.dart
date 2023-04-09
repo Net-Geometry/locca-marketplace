@@ -28,6 +28,6 @@ final robotoBlack = TextStyle(
 
 
 final BoxDecoration riderContainerDecoration = BoxDecoration(
-    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.RADIUS_SMALL)),
+    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
     color: Theme.of(Get.context!).primaryColor.withOpacity(0.1), shape: BoxShape.rectangle,
 );

@@ -16,13 +16,13 @@ class PaymentButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(builder: (orderController) {
       return Padding(
-        padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
         child: InkWell(
           onTap: onTap as void Function()?,
           child: Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
             ),
             child: ListTile(

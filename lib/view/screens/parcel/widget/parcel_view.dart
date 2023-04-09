@@ -49,15 +49,15 @@ class _ParcelViewState extends State<ParcelView> {
   }
   @override
   Widget build(BuildContext context) {
-    return SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: GetBuilder<ParcelController>(builder: (parcelController) {
+    return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<ParcelController>(builder: (parcelController) {
 
         return SingleChildScrollView(
           controller: ScrollController(),
           child: Center(child: FooterView(
-            child: SizedBox(width: Dimensions.WEB_MAX_WIDTH, child: Padding(
-              padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+            child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(children: [
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 SearchLocationWidget(
                   mapController: null,
@@ -66,7 +66,7 @@ class _ParcelViewState extends State<ParcelView> {
                   isPickedUp: parcelController.isSender,
                   hint: parcelController.isSender ? 'pick_up'.tr : 'destination'.tr,
                 ),
-                const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(children: [
                   Expanded(flex: 4,
@@ -83,7 +83,7 @@ class _ParcelViewState extends State<ParcelView> {
                       )),
                     ),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Expanded(flex: 6,
                       child: InkWell(
                         onTap: (){
@@ -99,19 +99,19 @@ class _ParcelViewState extends State<ParcelView> {
                         },
                         child: Container(
                           height: ResponsiveHelper.isDesktop(context) ? 44 : 50,
-                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), border: Border.all(color: Theme.of(context).primaryColor, width: 1)),
+                          decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border: Border.all(color: Theme.of(context).primaryColor, width: 1)),
                           child: Center(child: Text('set_from_saved_address'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge))),
                         ),
                       )
                   ),
                 ]),
 
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Column(children: [
 
                   Center(child: Text(parcelController.isSender ? 'sender_information'.tr : 'receiver_information'.tr, style: robotoMedium)),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   TextFieldShadow(
                     child: MyTextField(
@@ -123,7 +123,7 @@ class _ParcelViewState extends State<ParcelView> {
                       capitalization: TextCapitalization.words,
                     ),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   TextFieldShadow(
                     child: MyTextField(
@@ -134,13 +134,13 @@ class _ParcelViewState extends State<ParcelView> {
                       controller: widget.phoneController,
                     ),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
                 ]),
 
                 Column(children: [
 
                   Center(child: Text(parcelController.isSender ? 'pickup_information'.tr : 'destination_information'.tr, style: robotoMedium)),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   TextFieldShadow(
                     child: MyTextField(
@@ -151,7 +151,7 @@ class _ParcelViewState extends State<ParcelView> {
                       controller: widget.streetController,
                     ),
                   ),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_DEFAULT),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   Row(children: [
                     Expanded(
@@ -165,7 +165,7 @@ class _ParcelViewState extends State<ParcelView> {
                         ),
                       ),
                     ),
-                    const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Expanded(
                       child: TextFieldShadow(
@@ -179,7 +179,7 @@ class _ParcelViewState extends State<ParcelView> {
                       ),
                     ),
                   ]),
-                  const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 ]),
 

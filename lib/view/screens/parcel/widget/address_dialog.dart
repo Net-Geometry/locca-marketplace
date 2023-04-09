@@ -15,12 +15,12 @@ class AddressDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(20),
       clipBehavior: Clip.antiAliasWithSaveLayer,
       child: Container(
         width: context.width * 0.8, height: context.height * 0.7,
-        padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Column(children: [
           Align(alignment: Alignment.topRight, child: IconButton(icon: const Icon(Icons.clear), onPressed: () => Get.back())),
 

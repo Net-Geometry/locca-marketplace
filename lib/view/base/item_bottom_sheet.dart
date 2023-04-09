@@ -58,11 +58,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
     return Container(
       width: 550,
       margin: EdgeInsets.only(top: GetPlatform.isWeb ? 0 : 30),
-      padding: const EdgeInsets.only(left: Dimensions.PADDING_SIZE_DEFAULT, bottom: Dimensions.PADDING_SIZE_DEFAULT),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.RADIUS_EXTRA_LARGE))
-            : const BorderRadius.all(Radius.circular(Dimensions.RADIUS_EXTRA_LARGE)),
+        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge))
+            : const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
       ),
       child: GetBuilder<ItemController>(builder: (itemController) {
         double? startingPrice;
@@ -142,13 +142,13 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
               child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
             InkWell(onTap: () => Get.back(), child: const Padding(
-              padding:  EdgeInsets.only(right: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+              padding:  EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
               child: Icon(Icons.close),
             )),
 
             Padding(
               padding: EdgeInsets.only(
-                right: Dimensions.PADDING_SIZE_DEFAULT, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.PADDING_SIZE_DEFAULT,
+                right: Dimensions.paddingSizeDefault, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -163,7 +163,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     },
                     child: Stack(children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
                           image: '${widget.isCampaign ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
                               : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${widget.item!.image}',
@@ -217,9 +217,9 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                   Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
                     || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                      padding: const EdgeInsets.symmetric(vertical: Dimensions.PADDING_SIZE_EXTRA_SMALL, horizontal: Dimensions.PADDING_SIZE_SMALL),
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                       decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         color: Theme.of(context).primaryColor,
                       ),
                       child: Text(
@@ -250,15 +250,15 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
                 ]),
 
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 (widget.item!.description != null && widget.item!.description!.isNotEmpty) ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('description'.tr, style: robotoMedium),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                     Text(widget.item!.description!, style: robotoRegular),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
                   ],
                 ) : const SizedBox(),
 
@@ -289,14 +289,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     ),
                   ]),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 // Addons
                 (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && widget.item!.addOns!.isNotEmpty) ? Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text('addons'.tr, style: robotoMedium),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                     GridView.builder(
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 4,
@@ -320,7 +320,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             margin: EdgeInsets.only(bottom: itemController.addOnActiveList[index] ? 2 : 20),
                             decoration: BoxDecoration(
                               color: itemController.addOnActiveList[index] ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.background,
-                              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               border: itemController.addOnActiveList[index] ? null : Border.all(color: Theme.of(context).disabledColor, width: 2),
                               boxShadow: itemController.addOnActiveList[index]
                                   ? [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)] : null,
@@ -348,7 +348,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                               ),
                               itemController.addOnActiveList[index] ? Container(
                                 height: 25,
-                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), color: Theme.of(context).cardColor),
+                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).cardColor),
                                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                                   Expanded(
                                     child: InkWell(
@@ -380,13 +380,13 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         );
                       },
                     ),
-                    const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                   ],
                 ) : const SizedBox(),
 
                 Row(children: [
                   Text('${'total_amount'.tr}:', style: robotoMedium),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   Text(
                     PriceConverter.convertPrice(
                       (price * itemController.quantity!) + addonsCost,
@@ -394,7 +394,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     ),
                     style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                   discount! > 0 ? Text(
                     PriceConverter.convertPrice(
                       (price * itemController.quantity!) + addonsCost,
@@ -402,16 +402,16 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
                   ) : const SizedBox(),
                 ]),
-                const SizedBox(height: Dimensions.PADDING_SIZE_LARGE),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 //Add to cart Button
 
                 isAvailable ? const SizedBox() : Container(
                   alignment: Alignment.center,
-                  padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_SMALL),
-                  margin: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_SMALL),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     color: Theme.of(context).primaryColor.withOpacity(0.1),
                   ),
                   child: Column(children: [
@@ -430,7 +430,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                   ElevatedButton(
                     style: ElevatedButton.styleFrom(
                       minimumSize: const Size(50, 50), backgroundColor: Theme.of(context).cardColor, shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL), side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall), side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
                     ),
                     ),
                     onPressed: () {
@@ -442,7 +442,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     },
                     child: Image.asset(Images.house, color: Theme.of(context).primaryColor, height: 30, width: 30),
                   ),
-                  const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
                   Expanded(child: CustomButton(
                     width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
                     /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
@@ -528,17 +528,17 @@ class VariationView extends StatelessWidget {
       shrinkWrap: true,
       itemCount: item!.choiceOptions!.length,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.only(bottom: item!.choiceOptions!.isNotEmpty ? Dimensions.PADDING_SIZE_LARGE : 0),
+      padding: EdgeInsets.only(bottom: item!.choiceOptions!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
       itemBuilder: (context, index) {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(item!.choiceOptions![index].title!, style: robotoMedium),
-          const SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               color: Theme.of(context).cardColor,
             ),
-            padding: const EdgeInsets.all(Dimensions.PADDING_SIZE_DEFAULT),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             child: ListView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
@@ -546,7 +546,7 @@ class VariationView extends StatelessWidget {
               itemCount: item!.choiceOptions![index].options!.length,
               itemBuilder: (context, i) {
                 return Padding(
-                  padding: const EdgeInsets.only(bottom: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
                   child: InkWell(
                     onTap: () {
                       itemController.setCartVariationIndex(index, i, item);
@@ -558,7 +558,7 @@ class VariationView extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: robotoRegular,
                       )),
-                      const SizedBox(width: Dimensions.PADDING_SIZE_SMALL),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
                       Radio<int>(
                         value: i,
                         groupValue: itemController.variationIndex![index],
@@ -572,7 +572,7 @@ class VariationView extends StatelessWidget {
               },
             ),
           ),
-          SizedBox(height: index != item!.choiceOptions!.length - 1 ? Dimensions.PADDING_SIZE_LARGE : 0),
+          SizedBox(height: index != item!.choiceOptions!.length - 1 ? Dimensions.paddingSizeLarge : 0),
         ]);
       },
     );
@@ -590,7 +590,7 @@ class NewVariationView extends StatelessWidget {
       shrinkWrap: true,
       itemCount: item!.foodVariations!.length,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.only(bottom: (item!.foodVariations != null && item!.foodVariations!.isNotEmpty) ? Dimensions.PADDING_SIZE_LARGE : 0),
+      padding: EdgeInsets.only(bottom: (item!.foodVariations != null && item!.foodVariations!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
       itemBuilder: (context, index) {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -602,7 +602,7 @@ class NewVariationView extends StatelessWidget {
               style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall),
             ),
           ]),
-          const SizedBox(height: Dimensions.PADDING_SIZE_EXTRA_SMALL),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           Row(children: [
             item!.foodVariations![index].multiSelect! ? Text(
@@ -611,7 +611,7 @@ class NewVariationView extends StatelessWidget {
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
             ) : const SizedBox(),
           ]),
-          SizedBox(height: item!.foodVariations![index].multiSelect! ? Dimensions.PADDING_SIZE_EXTRA_SMALL : 0),
+          SizedBox(height: item!.foodVariations![index].multiSelect! ? Dimensions.paddingSizeExtraSmall : 0),
 
           ListView.builder(
             shrinkWrap: true,
@@ -630,7 +630,7 @@ class NewVariationView extends StatelessWidget {
                     item!.foodVariations![index].multiSelect! ? Checkbox(
                       value: itemController.selectedVariations[index][i],
                       activeColor: Theme.of(context).primaryColor,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.RADIUS_SMALL)),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                       onChanged:(bool? newValue) {
                         itemController.setNewCartVariationIndex(index, i, item!);
                       },
@@ -668,7 +668,7 @@ class NewVariationView extends StatelessWidget {
             },
           ),
 
-          SizedBox(height: index != item!.foodVariations!.length - 1 ? Dimensions.PADDING_SIZE_LARGE : 0),
+          SizedBox(height: index != item!.foodVariations!.length - 1 ? Dimensions.paddingSizeLarge : 0),
         ]);
       },
     ) : const SizedBox();
