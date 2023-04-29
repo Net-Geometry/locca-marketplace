@@ -51,11 +51,11 @@ class CampaignController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _itemCampaignList = [];
         List<Item> campaign = [];
-        response.body.forEach((campaign) => campaign.add(Item.fromJson(campaign)));
-        for (var campaign in campaign) {
-          if(!Get.find<SplashController>().getModuleConfig(campaign.moduleType).newVariation!
-              || campaign.variations!.isEmpty || campaign.foodVariations!.isNotEmpty) {
-            _itemCampaignList!.add(campaign);
+        response.body.forEach((camp) => campaign.add(Item.fromJson(camp)));
+        for (var c in campaign) {
+          if(!Get.find<SplashController>().getModuleConfig(c.moduleType).newVariation!
+              || c.variations!.isEmpty || c.foodVariations!.isNotEmpty) {
+            _itemCampaignList!.add(c);
           }
         }
       } else {

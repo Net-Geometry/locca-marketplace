@@ -69,11 +69,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
           double? price = itemController.item!.price;
           Variation? variation;
           stock = itemController.item!.stock ?? 0;
-          for (Variation variation in itemController.item!.variations!) {
-            if (variation.type == variationType) {
-              price = variation.price;
-              variation = variation;
-              stock = variation.stock;
+          for (Variation v in itemController.item!.variations!) {
+            if (v.type == variationType) {
+              price = v.price;
+              variation = v;
+              stock = v.stock;
               break;
             }
           }

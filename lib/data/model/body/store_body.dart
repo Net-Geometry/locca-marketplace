@@ -51,23 +51,23 @@ class StoreBody {
     deliveryTimeType = json['delivery_time_type'];
   }
 
-  Map<String, String?> toJson() {
-    final Map<String, String?> data = <String, String?>{};
-    data['name'] = storeName;
-    data['address'] = storeAddress;
-    data['tax'] = tax;
-    data['minimum_delivery_time'] = minDeliveryTime;
-    data['maximum_delivery_time'] = maxDeliveryTime;
-    data['latitude'] = lat;
-    data['longitude'] = lng;
-    data['f_name'] = fName;
-    data['l_name'] = lName;
-    data['phone'] = phone;
-    data['email'] = email;
-    data['password'] = password;
-    data['zone_id'] = zoneId;
-    data['module_id'] = moduleId;
-    data['delivery_time_type'] = deliveryTimeType;
+  Map<String, String> toJson() {
+    final Map<String, String> data = <String, String>{};
+    data['name'] = storeName!;
+    data['address'] = storeAddress!;
+    data['tax'] = tax!;
+    data['minimum_delivery_time'] = minDeliveryTime!;
+    data['maximum_delivery_time'] = maxDeliveryTime!;
+    data['latitude'] = lat!;
+    data['longitude'] = lng!;
+    data['f_name'] = fName!;
+    data['l_name'] = lName!;
+    data['phone'] = phone!;
+    data['email'] = email!;
+    data['password'] = password!;
+    data['zone_id'] = zoneId!;
+    data['module_id'] = moduleId!;
+    data['delivery_time_type'] = deliveryTimeType!;
     return data;
   }
 }
