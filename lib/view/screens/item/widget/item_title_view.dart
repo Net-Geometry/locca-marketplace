@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -90,15 +91,35 @@ class ItemTitleView extends StatelessWidget {
               ),
             ) : const SizedBox(),
             const SizedBox(width: Dimensions.paddingSizeLarge),
-            Container(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-              decoration: BoxDecoration(
-                color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              ),
-              child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
-                color: Colors.white,
-                fontSize: Dimensions.fontSizeSmall,
-              )),
+            Column(
+              children: [
+
+                ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null)
+                || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    color: Theme.of(context).primaryColor,
+                  ),
+                  child: Text(
+                    Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
+                        : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                  ),
+                ) : const SizedBox(),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                  decoration: BoxDecoration(
+                    color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
+                    color: Colors.white,
+                    fontSize: Dimensions.fontSizeSmall,
+                  )),
+                ),
+              ],
             ),
           ]),
 
@@ -198,16 +219,34 @@ class ItemTitleView extends StatelessWidget {
                 ]) : const SizedBox(),
               ])),
 
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                decoration: BoxDecoration(
-                  color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              Column(children: [
+
+                ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null)
+                || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    color: Theme.of(context).primaryColor,
+                  ),
+                  child: Text(
+                    Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
+                        : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                  ),
+                ) : const SizedBox(),
+                const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                  decoration: BoxDecoration(
+                    color: inStock ? Colors.red : Colors.green, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  ),
+                  child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
+                    color: Colors.white,
+                    fontSize: Dimensions.fontSizeSmall,
+                  )),
                 ),
-                child: Text(inStock ? 'out_of_stock'.tr : 'in_stock'.tr, style: robotoRegular.copyWith(
-                  color: Colors.white,
-                  fontSize: Dimensions.fontSizeSmall,
-                )),
-              ),
+              ]),
 
             ]),
 
