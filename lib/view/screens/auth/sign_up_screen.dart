@@ -229,8 +229,8 @@ class SignUpScreenState extends State<SignUpScreen> {
     String referCode = _referCodeController.text.trim();
 
     String numberWithCountryCode = countryCode+number;
-    bool isValid = GetPlatform.isWeb ? true : false;
-    if(!GetPlatform.isWeb) {
+    bool isValid = GetPlatform.isAndroid ? false : true;
+    if(GetPlatform.isAndroid) {
       try {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';

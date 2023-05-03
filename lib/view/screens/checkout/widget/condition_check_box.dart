@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -8,7 +9,9 @@ import 'package:get/get.dart';
 
 class CheckoutCondition extends StatelessWidget {
   final OrderController orderController;
-  const CheckoutCondition({Key? key, required this.orderController}) : super(key: key);
+  final ParcelController parcelController;
+  final bool isParcel;
+  const CheckoutCondition({Key? key, required this.orderController, this.isParcel = false, required this.parcelController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +21,8 @@ class CheckoutCondition extends StatelessWidget {
         height: 24.0,
         child: Checkbox(
           activeColor: Theme.of(context).primaryColor,
-          value: orderController.acceptTerms,
-          onChanged: (bool? isChecked) => orderController.toggleTerms(),
+          value: isParcel ? parcelController.acceptTerms : orderController.acceptTerms,
+          onChanged: (bool? isChecked) => isParcel ? parcelController.toggleTerms() : orderController.toggleTerms(),
         ),
       ),
       const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -35,8 +38,11 @@ class CheckoutCondition extends StatelessWidget {
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('privacy-policy')),
           ),
-          TextSpan(
+          !isParcel ? TextSpan(
             text: ', ',
+            style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
+          ) : TextSpan(
+            text: ' ${'and'.tr} ',
             style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
           ),
           TextSpan(
@@ -44,13 +50,13 @@ class CheckoutCondition extends StatelessWidget {
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),
           ),
-          TextSpan(text: ' ${'and'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)),
+          !isParcel ? TextSpan(text: ' ${'and'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)) : const TextSpan(),
 
-          TextSpan(
+          !isParcel ? TextSpan(
             text: 'refund_policy'.tr, style: robotoMedium.copyWith(color: Colors.blue),
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('refund-policy')),
-          ),
+          ) : const TextSpan(),
         ]), textAlign: TextAlign.start, maxLines: 3),
       ),
     ]);

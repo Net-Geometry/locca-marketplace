@@ -424,8 +424,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
 
     String numberWithCountryCode = _countryDialCode!+phone;
-    bool isValid = GetPlatform.isWeb ? true : false;
-    if(!GetPlatform.isWeb) {
+    bool isValid = GetPlatform.isAndroid ? false : true;
+    if(GetPlatform.isAndroid) {
       try {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';

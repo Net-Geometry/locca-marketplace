@@ -25,6 +25,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
@@ -277,6 +278,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 isSelected: parcelController.paymentIndex == 2,
                 onTap: () => parcelController.setPaymentIndex(2, true),
               ) : const SizedBox(),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              CheckoutCondition(orderController: Get.find<OrderController>(), parcelController: parcelController, isParcel: true),
 
               SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
               ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, charge) : const SizedBox(),
@@ -318,7 +322,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     return !parcelController.isLoading ? CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
       margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
-      onPressed: () {
+      onPressed: parcelController.acceptTerms ? () {
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
         }else {
@@ -337,7 +341,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
           ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
         }
-      },
+      } : null,
     ) : const Center(child: CircularProgressIndicator());
   }
 

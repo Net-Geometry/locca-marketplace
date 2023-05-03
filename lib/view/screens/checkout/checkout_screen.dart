@@ -8,6 +8,7 @@ import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -795,7 +796,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        CheckoutCondition(orderController: orderController),
+                        CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),
 
                         ResponsiveHelper.isDesktop(context) ? Padding(
                           padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),

@@ -223,8 +223,8 @@ class SignInScreenState extends State<SignInScreen> {
     String phone = _phoneController.text.trim();
     String password = _passwordController.text.trim();
     String numberWithCountryCode = countryDialCode+phone;
-    bool isValid = GetPlatform.isWeb ? true : false;
-    if(!GetPlatform.isWeb) {
+    bool isValid = GetPlatform.isAndroid ? false : true;
+    if(GetPlatform.isAndroid) {
       try {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
         numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';

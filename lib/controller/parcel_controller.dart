@@ -25,6 +25,7 @@ class ParcelController extends GetxController implements GetxService {
   final List<String> _payerTypes = ['sender', 'receiver'];
   int _payerIndex = 0;
   int _paymentIndex = 0;
+  bool _acceptTerms = true;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -36,6 +37,12 @@ class ParcelController extends GetxController implements GetxService {
   int get payerIndex => _payerIndex;
   List<String> get payerTypes => _payerTypes;
   int get paymentIndex => _paymentIndex;
+  bool get acceptTerms => _acceptTerms;
+
+  void toggleTerms() {
+    _acceptTerms = !_acceptTerms;
+    update();
+  }
 
   Future<void> getParcelCategoryList() async {
     Response response = await parcelRepo.getParcelCategory();
