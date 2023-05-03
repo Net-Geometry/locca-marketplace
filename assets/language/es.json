@@ -27,7 +27,7 @@
   "enter_email_address": "Ingrese su dirección de correo electrónico",
   "enter_a_valid_email_address": "Introduzca una dirección de correo electrónico válida",
   "enter_phone_number": "Ingrese su número telefónico",
-  "invalid_phone_number": "Numero de telefono invalido. Ingrese su número de teléfono sin código de país",
+  "invalid_phone_number": "Numero de telefono invalido.",
   "enter_password": "Ingresa tu contraseña",
   "confirm_password_does_not_matched": "La contraseña confirmada no coincide",
   "password_should_be": "La contraseña debe ser mayor de 6 caracteres",
