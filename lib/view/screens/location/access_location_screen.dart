@@ -103,7 +103,10 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                  Padding(
+                    padding: ResponsiveHelper.isWeb() ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                    child: BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                  ),
             ]))),
           ));
         }),
@@ -125,9 +128,6 @@ class BottomButton extends StatelessWidget {
       CustomButton(
         buttonText: 'user_current_location'.tr,
         onPressed: () async {
-          // String _color = '0xFFAA6843';
-          // String _color1 = '0xFFc7794c';
-          // Get.find<ThemeController>().changeTheme(Color(int.parse(_color)), Color(int.parse(_color1)));
           Get.find<LocationController>().checkPermission(() async {
             Get.dialog(const CustomLoader(), barrierDismissible: false);
             AddressModel address = await Get.find<LocationController>().getCurrentLocation(true);
@@ -150,8 +150,8 @@ class BottomButton extends StatelessWidget {
       TextButton(
         style: TextButton.styleFrom(
           shape: RoundedRectangleBorder(
-            side: BorderSide(width: 2, color: Theme.of(context).primaryColor),
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            side: BorderSide(width: 1, color: Theme.of(context).primaryColor),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
           minimumSize: const Size(Dimensions.webMaxWidth, 50),
           padding: EdgeInsets.zero,

@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/gestures.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
@@ -38,7 +39,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
-          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+          padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
           margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: context.width > 700 ? BoxDecoration(
             color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -55,8 +56,9 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
             Container(
               decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
               ),
               child: Row(children: [
                 CountryCodePicker(
@@ -78,11 +80,12 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                   inputType: TextInputType.phone,
                   inputAction: TextInputAction.done,
                   hintText: 'phone'.tr,
+                  showBorder: false,
                   onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
                 )),
               ]),
             ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             GetBuilder<AuthController>(builder: (authController) {
               return !authController.isLoading ? CustomButton(
@@ -90,6 +93,19 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                 onPressed: () => _forgetPass(_countryDialCode!),
               ) : const Center(child: CircularProgressIndicator());
             }),
+            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+            RichText(text: TextSpan(children: [
+              TextSpan(
+                text: '${'if_you_have_any_queries_feel_free_to_contact_with_our'.tr} ',
+                style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
+              ),
+              TextSpan(
+                text: 'help_and_support'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault),
+                recognizer: TapGestureRecognizer()
+                  ..onTap = () => Get.toNamed(RouteHelper.getSupportRoute()),
+              ),
+            ]), textAlign: TextAlign.center, maxLines: 3),
 
           ]),
         )),

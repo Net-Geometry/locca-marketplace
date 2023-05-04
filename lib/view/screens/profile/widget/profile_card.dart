@@ -4,23 +4,28 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ProfileCard extends StatelessWidget {
+  final String image;
   final String title;
   final String data;
-  const ProfileCard({Key? key, required this.data, required this.title}) : super(key: key);
+  const ProfileCard({Key? key, required this.data, required this.title, required this.image}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Expanded(child: Container(
-      height: 100,
+      height: 112,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
       ),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(data, style: robotoMedium.copyWith(
-          fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).primaryColor,
-        )),
+        Image.asset(image, height: 30, width: 30),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+        Text(
+          data, textDirection: TextDirection.ltr,
+          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+        ),
         const SizedBox(height: Dimensions.paddingSizeSmall),
         Text(title, style: robotoRegular.copyWith(
           fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,

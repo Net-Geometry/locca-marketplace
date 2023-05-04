@@ -18,11 +18,11 @@ class CustomTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final String? prefixIcon;
   final double prefixSize;
-  final bool divider;
   final TextAlign textAlign;
   final bool isAmount;
   final bool isNumber;
   final bool showTitle;
+  final bool showBorder;
 
   const CustomTextField(
       {Key? key, this.hintText = 'Write something...',
@@ -39,11 +39,11 @@ class CustomTextField extends StatefulWidget {
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
       this.prefixSize = Dimensions.paddingSizeSmall,
-      this.divider = false,
       this.textAlign = TextAlign.start,
       this.isAmount = false,
       this.isNumber = false,
       this.showTitle = false,
+      this.showBorder = true,
       }) : super(key: key);
 
   @override
@@ -78,9 +78,17 @@ class CustomTextFieldState extends State<CustomTextField> {
           inputFormatters: widget.inputType == TextInputType.phone ? <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp('[0-9]'))]
               : widget.isAmount ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))] : widget.isNumber ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))] : null,
           decoration: InputDecoration(
+            enabledBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.5, color: Theme.of(context).primaryColor),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 1, color: Theme.of(context).primaryColor),
+            ),
             border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              borderSide: const BorderSide(style: BorderStyle.none, width: 0),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.5, color: Theme.of(context).primaryColor),
             ),
             isDense: true,
             hintText: widget.hintText,
@@ -101,7 +109,6 @@ class CustomTextFieldState extends State<CustomTextField> {
           onChanged: widget.onChanged as void Function(String)?,
         ),
 
-        widget.divider ? const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge), child: Divider()) : const SizedBox(),
       ],
     );
   }

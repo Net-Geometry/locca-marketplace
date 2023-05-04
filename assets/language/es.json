@@ -313,7 +313,7 @@
   "update_now": "Actualizar ahora",
   "your_app_is_deprecated": "La aplicación que usa está en desuso. Una versión más nueva de esta aplicación está disponible. Actualice su aplicación.",
   "can_not_launch": "No se puede lanzar",
-  "i_agree_with": "estoy de acuerdo con",
+  "by_login_i_agree_with_all_the": "Al iniciar sesión Estoy de acuerdo con todas las",
   "service_not_available_in_this_area": "Servicio no disponible en esta área",
   "you_have_to_allow": "Debe permitir el permiso de ubicación para usar su ubicación",
   "you_denied_location_permission": "Negó el permiso de ubicación para siempre. Permita el permiso de ubicación de la configuración de su aplicación y reciba una entrega más precisa.",

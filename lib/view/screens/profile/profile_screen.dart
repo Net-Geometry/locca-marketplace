@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
@@ -45,11 +46,150 @@ class _ProfileScreenState extends State<ProfileScreen> {
         || Get.find<SplashController>().configModel!.loyaltyPointStatus == 1;
 
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
-      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : CustomAppBar(title: 'profile'.tr),
+      endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       backgroundColor: Theme.of(context).cardColor,
+      key: UniqueKey(),
       body: GetBuilder<UserController>(builder: (userController) {
-        return (_isLoggedIn && userController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) : ProfileBgWidget(
+        return (_isLoggedIn && userController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) :
+
+            SingleChildScrollView(
+              child: FooterView(
+                minHeight:_isLoggedIn ? 0.6 : 0.35,
+                child: Container(
+                  color: Theme.of(context).primaryColor.withOpacity(0.2),
+                  width: Dimensions.webMaxWidth, height: context.height,
+                  child: Center(
+                    child: Column(children: [
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge, vertical: Dimensions.paddingSizeExtremeLarge),
+                        child: Row(children: [
+
+                          ClipOval(child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
+                                '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                            height: 70, width: 70, fit: BoxFit.cover,
+                          )),
+                          const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(
+                                _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
+                                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                              ),
+                              _isLoggedIn ? Text(
+                                '${userController.userInfoModel!.memberSinceDays} ${'days'.tr} ago',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                              ) : const SizedBox(),
+
+                            ]),
+                          ),
+
+                          InkWell(
+                            onTap: ()=> Get.toNamed(RouteHelper.getUpdateProfileRoute()),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Theme.of(context).cardColor,
+                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)]
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: const Icon(Icons.edit, size: 24),
+                            ),
+                          )
+
+                        ]),
+                      ),
+
+                      Expanded(
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
+                            color: Theme.of(context).cardColor
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
+                          child: Column(children: [
+
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                            (showWalletCard && _isLoggedIn) ? Row(children: [
+
+                              Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Expanded(child: ProfileCard(
+                                image: Images.loyaltyIcon,
+                                data: userController.userInfoModel!.loyaltyPoint != null ? userController.userInfoModel!.loyaltyPoint.toString() : '0',
+                                title: 'loyalty_points'.tr,
+                              )) : const SizedBox(),
+
+                              SizedBox(width: Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Dimensions.paddingSizeSmall : 0),
+
+                              _isLoggedIn ?  Expanded(child: ProfileCard(
+                                image: Images.shoppingBagIcon,
+                                data: userController.userInfoModel!.orderCount.toString(),
+                                title: 'total_order'.tr,
+                              )) : const SizedBox(),
+
+                              SizedBox(width: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Dimensions.paddingSizeSmall : 0),
+
+                              Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Expanded(child: ProfileCard(
+                                image: Images.walletIcon,
+                                data: PriceConverter.convertPrice(userController.userInfoModel!.walletBalance),
+                                title: 'wallet_balance'.tr,
+                              )) : const SizedBox(),
+
+                            ]) : const SizedBox(),
+
+                            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                            ProfileButton(icon: Icons.dark_mode, title: 'dark_mode'.tr, isButtonActive: Get.isDarkMode, onTap: () {
+                              Get.find<ThemeController>().toggleTheme();
+                            }),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            _isLoggedIn ? GetBuilder<AuthController>(builder: (authController) {
+                              return ProfileButton(
+                                icon: Icons.notifications, title: 'notification'.tr,
+                                isButtonActive: authController.notification, onTap: () {
+                                authController.setNotificationActive(!authController.notification);
+                              },
+                              );
+                            }) : const SizedBox(),
+                            SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeSmall : 0),
+
+                            _isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButton(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
+                              Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
+                            }) : const SizedBox() : const SizedBox(),
+                            SizedBox(height: _isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
+
+                            _isLoggedIn ? ProfileButton(
+                              icon: Icons.delete, title: 'delete_account'.tr,
+                              onTap: () {
+                                Get.dialog(ConfirmationDialog(icon: Images.support,
+                                  title: 'are_you_sure_to_delete_account'.tr,
+                                  description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
+                                  onYesPressed: () => userController.removeUser(),
+                                ), useSafeArea: false);
+                              },
+                            ) : const SizedBox(),
+                            SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeLarge : 0),
+
+                            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Text('${'version'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                              Text(AppConstants.appVersion.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                            ]),
+                          ]),
+                        ),
+                      )
+
+
+                    ]),
+                  ),
+                ),
+              ),
+            )
+
+        /*ProfileBgWidget(
           backButton: true,
           circularImage: Container(
             decoration: BoxDecoration(
@@ -143,7 +283,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
               ]),
             )),
           )),
-        );
+        )*/;
       }),
     );
   }

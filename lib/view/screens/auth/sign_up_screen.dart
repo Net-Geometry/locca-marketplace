@@ -66,7 +66,7 @@ class SignUpScreenState extends State<SignUpScreen> {
             child: Center(
               child: Container(
                 width: context.width > 700 ? 700 : context.width,
-                padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+                padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
                 margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
                 decoration: context.width > 700 ? BoxDecoration(
                   color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -76,23 +76,20 @@ class SignUpScreenState extends State<SignUpScreen> {
 
                   return Column(children: [
 
-                    Image.asset(Images.logo, width: 200),
+                    Image.asset(Images.logo, width: 125),
                     // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
                     // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    Text('sign_up'.tr.toUpperCase(), style: robotoBlack.copyWith(fontSize: 30)),
-                    const SizedBox(height: 50),
+                    Align(
+                      alignment: Alignment.topLeft,
+                      child: Text('sign_up'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                      ),
-                      child: Column(children: [
-
-                        CustomTextField(
+                    Row(children: [
+                      Expanded(
+                        child: CustomTextField(
                           hintText: 'first_name'.tr,
                           controller: _firstNameController,
                           focusNode: _firstNameFocus,
@@ -100,114 +97,124 @@ class SignUpScreenState extends State<SignUpScreen> {
                           inputType: TextInputType.name,
                           capitalization: TextCapitalization.words,
                           prefixIcon: Images.user,
-                          divider: true,
                         ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                        CustomTextField(
+                      Expanded(
+                        child: CustomTextField(
                           hintText: 'last_name'.tr,
                           controller: _lastNameController,
                           focusNode: _lastNameFocus,
-                          nextFocus: _emailFocus,
+                          nextFocus: _phoneFocus,
                           inputType: TextInputType.name,
                           capitalization: TextCapitalization.words,
                           prefixIcon: Images.user,
-                          divider: true,
                         ),
+                      )
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        CustomTextField(
-                          hintText: 'email'.tr,
-                          controller: _emailController,
-                          focusNode: _emailFocus,
-                          nextFocus: _phoneFocus,
-                          inputType: TextInputType.emailAddress,
-                          prefixIcon: Images.mail,
-                          divider: true,
-                        ),
-
-                        Row(children: [
-                          CountryCodePicker(
-                            onChanged: (CountryCode countryCode) {
-                              _countryDialCode = countryCode.dialCode;
-                            },
-                            initialSelection: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
-                            favorite: [CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code!],
-                            showDropDownButton: true,
-                            padding: EdgeInsets.zero,
-                            showFlagMain: true,
-                            dialogBackgroundColor: Theme.of(context).cardColor,
-                            textStyle: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                            ),
+                    Container(
+                      decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                      ),
+                      child: Row(children: [
+                        CountryCodePicker(
+                          onChanged: (CountryCode countryCode) {
+                            _countryDialCode = countryCode.dialCode;
+                          },
+                          initialSelection: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
+                          favorite: [CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code!],
+                          showDropDownButton: true,
+                          padding: EdgeInsets.zero,
+                          showFlagMain: true,
+                          dialogBackgroundColor: Theme.of(context).cardColor,
+                          textStyle: robotoRegular.copyWith(
+                            fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
                           ),
-                          Expanded(child: CustomTextField(
-                            hintText: 'phone'.tr,
-                            controller: _phoneController,
-                            focusNode: _phoneFocus,
-                            nextFocus: _passwordFocus,
-                            inputType: TextInputType.phone,
-                            divider: false,
-                          )),
-                        ]),
-                        const Padding(padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge), child: Divider(height: 1)),
-
-                        CustomTextField(
-                          hintText: 'password'.tr,
-                          controller: _passwordController,
-                          focusNode: _passwordFocus,
-                          nextFocus: _confirmPasswordFocus,
-                          inputType: TextInputType.visiblePassword,
-                          prefixIcon: Images.lock,
-                          isPassword: true,
-                          divider: true,
                         ),
-
-                        CustomTextField(
-                          hintText: 'confirm_password'.tr,
-                          controller: _confirmPasswordController,
-                          focusNode: _confirmPasswordFocus,
-                          nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
-                          inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          prefixIcon: Images.lock,
-                          isPassword: true,
-                          onSubmit: (text) => (GetPlatform.isWeb && authController.acceptTerms) ? _register(authController, _countryDialCode!) : null,
-                        ),
-
-                        (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? CustomTextField(
-                          hintText: 'refer_code'.tr,
-                          controller: _referCodeController,
-                          focusNode: _referCodeFocus,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.text,
-                          capitalization: TextCapitalization.words,
-                          prefixIcon: Images.referCode,
-                          divider: false,
-                          prefixSize: 14,
-                        ) : const SizedBox(),
-
+                        Expanded(child: CustomTextField(
+                          hintText: 'phone'.tr,
+                          controller: _phoneController,
+                          focusNode: _phoneFocus,
+                          nextFocus: _emailFocus,
+                          inputType: TextInputType.phone,
+                          showBorder: false,
+                        )),
                       ]),
                     ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    ConditionCheckBox(authController: authController),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                    CustomTextField(
+                      hintText: 'email'.tr,
+                      controller: _emailController,
+                      focusNode: _emailFocus,
+                      nextFocus: _passwordFocus,
+                      inputType: TextInputType.emailAddress,
+                      prefixIcon: Images.mail,
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    !authController.isLoading ? Row(children: [
-                      Expanded(child: CustomButton(
-                        buttonText: 'sign_in'.tr,
-                        transparent: true,
-                        onPressed: () =>Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp)),
-                      )),
-                      Expanded(child: CustomButton(
-                        buttonText: 'sign_up'.tr,
-                        onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
-                      )),
-                    ]) : const Center(child: CircularProgressIndicator()),
-                    const SizedBox(height: 30),
+                    CustomTextField(
+                      hintText: 'password'.tr,
+                      controller: _passwordController,
+                      focusNode: _passwordFocus,
+                      nextFocus: _confirmPasswordFocus,
+                      inputType: TextInputType.visiblePassword,
+                      prefixIcon: Images.lock,
+                      isPassword: true,
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    // SocialLoginWidget(),
+                    CustomTextField(
+                      hintText: 'confirm_password'.tr,
+                      controller: _confirmPasswordController,
+                      focusNode: _confirmPasswordFocus,
+                      nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
+                      inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
+                      inputType: TextInputType.visiblePassword,
+                      prefixIcon: Images.lock,
+                      isPassword: true,
+                      onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    const GuestButton(),
+                    (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? CustomTextField(
+                      hintText: 'refer_code'.tr,
+                      controller: _referCodeController,
+                      focusNode: _referCodeFocus,
+                      inputAction: TextInputAction.done,
+                      inputType: TextInputType.text,
+                      capitalization: TextCapitalization.words,
+                      prefixIcon: Images.referCode,
+                      prefixSize: 14,
+                    ) : const SizedBox(),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                    ConditionCheckBox(authController: authController, fromSignUp: true),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                    !authController.isLoading ? CustomButton(
+                      buttonText: 'sign_up'.tr,
+                      onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
+                    ) : const Center(child: CircularProgressIndicator()),
+
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Text('already_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                      InkWell(
+                        onTap: () => Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp)),
+                        child: Padding(
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          child: Text('sign_in'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                        ),
+                      ),
+                    ]),
 
                   ]);
                 }),

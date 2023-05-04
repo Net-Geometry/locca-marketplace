@@ -313,7 +313,7 @@
   "update_now": "Update Now",
   "your_app_is_deprecated": "The app you using is deprecated. A newer version of this app is available. Please update your app.",
   "can_not_launch": "Can't launch",
-  "i_agree_with": "I agree with",
+  "by_login_i_agree_with_all_the": "By login I Agree with all the",
   "service_not_available_in_this_area": "Service not available in this area",
   "you_have_to_allow": "You have to allow location permission to use your location",
   "you_denied_location_permission": "You denied location permission forever. Please allow location permission from your app settings and receive more accurate delivery.",
@@ -773,5 +773,11 @@
   "you_did_not_select_select_any_reason": "You did not select select any reason",
   "switch_to_cod": "Switch to COD",
   "cancellation_note": "Cancellation Note",
-  "enter_pickup": "Enter pickup"
+  "enter_pickup": "Enter pickup",
+
+  "do_not_have_account": "Don't have account?",
+  "already_have_account": "Already have account?",
+  "if_you_have_any_queries_feel_free_to_contact_with_our": "If you have any queries feel free to contact with our",
+  "help_and_support": "Help & Support",
+  "wallet_balance": "Wallet Balance"
 }

@@ -142,4 +142,9 @@ class Images {
   static const String banner1 = 'assets/image/banner1.png';
   static const String banner2 = 'assets/image/banner2.png';
   static const String appleLogo = 'assets/image/apple_logo.png';
+
+  static const String forgetIcon = 'assets/image/forget_icon.png';
+  static const String loyaltyIcon = 'assets/image/loyalty_icon.png';
+  static const String shoppingBagIcon = 'assets/image/shopping_bag_icon.png';
+  static const String walletIcon = 'assets/image/wallet_icon.png';
 }
