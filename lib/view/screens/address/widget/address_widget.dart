@@ -30,36 +30,40 @@ class AddressWidget extends StatelessWidget {
             border: fromCheckout ? Border.all(color: Theme.of(context).disabledColor, width: 1) : null,
             boxShadow: fromCheckout ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
           ),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(
-              address!.addressType == 'home' ? Icons.home_filled : address!.addressType == 'office'
-                  ? Icons.work : Icons.location_on,
-              size: ResponsiveHelper.isDesktop(context) ? 50 : 40, color: Theme.of(context).primaryColor,
-            ),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-            Expanded(
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                Text(
-                  address!.addressType!.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                Text(
-                  address!.address!,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                  maxLines: 1, overflow: TextOverflow.ellipsis,
-                ),
-              ]),
-            ),
-            // fromAddress ? IconButton(
-            //   icon: Icon(Icons.edit, color: Colors.blue, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
-            //   onPressed: onEditPressed,
-            // ) : SizedBox(),
-            fromAddress ? IconButton(
-              icon: Icon(Icons.delete, color: Colors.red, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
-              onPressed: onRemovePressed as void Function()?,
-            ) : const SizedBox(),
-          ]),
+          child: Row(mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Row(mainAxisSize: MainAxisSize.min, children: [
+                    Icon(
+                      address!.addressType == 'home' ? Icons.home : address!.addressType == 'office'
+                          ? Icons.work : Icons.location_on,
+                      size: ResponsiveHelper.isDesktop(context) ? 50 : 14, color: Theme.of(context).primaryColor,
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    Text(
+                      address!.addressType!.tr,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    ),
+                  ]),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                  Text(
+                    address!.address!,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                  ),
+                ]),
+              ),
+
+
+              fromAddress ? IconButton(
+                icon: Icon(Icons.delete, color: Colors.red, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
+                onPressed: onRemovePressed as void Function()?,
+              ) : const SizedBox(),
+            ],
+          ),
         ),
       ),
     );

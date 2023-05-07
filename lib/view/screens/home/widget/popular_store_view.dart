@@ -43,7 +43,7 @@ class PopularStoreView extends StatelessWidget {
           ),
 
           SizedBox(
-            height: 150,
+            height: 160,
             child: storeList != null ? ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
@@ -69,8 +69,9 @@ class PopularStoreView extends StatelessWidget {
                       );
                     },
                     child: Container(
-                      height: 150,
+                      // height: 150,
                       width: 200,
+                      margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -133,12 +134,14 @@ class PopularStoreView extends StatelessWidget {
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Text(
                                 storeList[index].address ?? '',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               RatingBar(
                                 rating: storeList[index].avgRating,

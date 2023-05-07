@@ -43,7 +43,8 @@ class ModuleView extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 color: Theme.of(context).cardColor,
-                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                border: Border.all(color: Theme.of(context).primaryColor, width: 0.15),
+                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
               ),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
