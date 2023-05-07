@@ -1,13 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/screens/menu/widget/portion_widget.dart';
 class MenuScreenNew extends StatefulWidget {
@@ -205,9 +208,37 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
               )
             ]),
 
-            // Row(children: [
-            //   Icon(Icons.logout)
-            // ]),
+            InkWell(
+              onTap: (){
+                if(Get.find<AuthController>().isLoggedIn()) {
+                  Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
+                    Get.find<AuthController>().clearSharedData();
+                    Get.find<AuthController>().socialLogout();
+                    Get.find<CartController>().clearCartList();
+                    Get.find<WishListController>().removeWishes();
+                    Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                  }), useSafeArea: false);
+                }else {
+                  Get.find<WishListController>().removeWishes();
+                  Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+                }
+              },
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red),
+                    child: Icon(Icons.power_settings_new_sharp, size: 14, color: Theme.of(context).cardColor),
+                  ),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                  Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium)
+                ]),
+              ),
+            ),
+
+            const SizedBox(height: 50)
 
           ]),
         )),

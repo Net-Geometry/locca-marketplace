@@ -72,10 +72,13 @@ class _InterestScreenState extends State<InterestScreen> {
                           ),
                           alignment: Alignment.center,
                           child: Row(children: [
-                            CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}'
-                                  '/${categoryController.categoryList![index].image}',
-                              height: 30, width: 30,
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              child: CustomImage(
+                                image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}'
+                                    '/${categoryController.categoryList![index].image}',
+                                height: 30, width: 30,
+                              ),
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Flexible(child: Text(
@@ -85,7 +88,7 @@ class _InterestScreenState extends State<InterestScreen> {
                                 color: categoryController.interestSelectedList![index] ? Theme.of(context).cardColor
                                     : Theme.of(context).textTheme.bodyLarge!.color,
                               ),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                              maxLines: 2, overflow: TextOverflow.ellipsis,
                             )),
                           ]),
                         ),
