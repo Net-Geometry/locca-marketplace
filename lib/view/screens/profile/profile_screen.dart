@@ -15,7 +15,6 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/profile/widget/profile_bg_widget.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_button.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';

@@ -148,4 +148,20 @@ class Images {
   static const String walletIcon = 'assets/image/wallet_icon.png';
   static const String creditIcon = 'assets/image/credit.png';
   static const String debitIcon = 'assets/image/debit.png';
+  static const String profileIcon = 'assets/image/profile_icon.png';
+  static const String addressIcon = 'assets/image/address_icon.png';
+  static const String languageIcon = 'assets/image/language_icon.png';
+  static const String couponIcon = 'assets/image/coupon_icon.png';
+  static const String pointIcon = 'assets/image/point_icon.png';
+  static const String referIcon = 'assets/image/refer_icon.png';
+  static const String dmIcon = 'assets/image/dm_icon.png';
+  static const String storeIcon = 'assets/image/store_icon.png';
+  static const String chatIcon = 'assets/image/chat_icon.png';
+  static const String helpIcon = 'assets/image/help_icon.png';
+  static const String aboutIcon = 'assets/image/about_icon.png';
+  static const String termsIcon = 'assets/image/terms_icon.png';
+  static const String privacyIcon = 'assets/image/privacy_icon.png';
+  static const String refundIcon = 'assets/image/refund_icon.png';
+  static const String cancelationIcon = 'assets/image/cancelation_icon.png';
+  static const String shippingIcon = 'assets/image/shipping_icon.png';
 }

@@ -787,5 +787,10 @@
   "invite_friends_and_business": "Invite friends & businesses",
   "copy_your_code_share_it_with_your_friends": "Copy your code, share it with your friends",
   "copy": "Copy",
-  "your_personal_code": "Your personal code"
+  "your_personal_code": "Your personal code",
+  "general": "General",
+  "promotional_activity": "Promotional Activity",
+  "my_wallet": "My Wallet",
+  "earnings": "Earnings",
+  "open_store": "Open Store"
 }

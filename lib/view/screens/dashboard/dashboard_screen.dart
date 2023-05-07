@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/bottom_nav_item.dart';
 import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
-import 'package:sixam_mart/view/screens/menu/menu_screen.dart';
+import 'package:sixam_mart/view/screens/menu/menu_screen_new.dart';
 import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -57,7 +57,8 @@ class DashboardScreenState extends State<DashboardScreen> {
       const FavouriteScreen(),
       const CartScreen(fromNav: true),
       const OrderScreen(),
-      Container(),
+      // Container(),
+      const MenuScreenNew()
     ];
 
     Future.delayed(const Duration(seconds: 1), () {
@@ -138,9 +139,10 @@ class DashboardScreenState extends State<DashboardScreen> {
                       BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
                       const Expanded(child: SizedBox()),
                       BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-                        Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
-                      }),
+                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                      // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
+                      //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+                      // }),
                     ]),
                   ),
                 ),
