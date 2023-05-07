@@ -147,4 +147,6 @@ class Images {
   static const String loyaltyIcon = 'assets/image/loyalty_icon.png';
   static const String shoppingBagIcon = 'assets/image/shopping_bag_icon.png';
   static const String walletIcon = 'assets/image/wallet_icon.png';
+  static const String creditIcon = 'assets/image/credit.png';
+  static const String debitIcon = 'assets/image/debit.png';
 }

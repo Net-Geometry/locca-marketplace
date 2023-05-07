@@ -72,6 +72,18 @@ class _WalletScreenState extends State<WalletScreen> {
       backgroundColor: Theme.of(context).cardColor,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr, backButton: true),
+      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
+      floatingActionButton: !widget.fromWallet ? FloatingActionButton.extended(
+        backgroundColor: Theme.of(context).primaryColor,
+        label: Text('convert_to_wallet_money'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeDefault)),
+        onPressed: (){
+          Get.dialog(
+            Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
+                fromWallet: widget.fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+            )),
+          );
+        },
+      ) : null,
       body: GetBuilder<UserController>(
           builder: (userController) {
             return _isLoggedIn ? userController.userInfoModel != null ? SafeArea(
@@ -90,76 +102,45 @@ class _WalletScreenState extends State<WalletScreen> {
                           builder: (walletController) {
                             return Column(children: [
 
-                              Stack(
-                                children: [
-                                  Container(
-                                    padding: widget.fromWallet ? const EdgeInsets.all(Dimensions.paddingSizeExtraLarge)
-                                        : const EdgeInsets.only(top: 40, left: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeExtraLarge),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      color: widget.fromWallet ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                              Container(
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: widget.fromWallet ? Theme.of(context).primaryColor : Theme.of(context).primaryColor.withOpacity(0.2),
+                                ),
+                                child:  Row(mainAxisAlignment: widget.fromWallet ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+
+                                  Image.asset( widget.fromWallet ? Images.wallet : Images.loyal , height: 60, width: 60, color: widget.fromWallet ? Theme.of(context).cardColor : null),
+                                  const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+
+                                  widget.fromWallet ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                                    Text('wallet_amount'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
+                                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                    Text(
+                                      PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
+                                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor),
                                     ),
-                                    child:  Row(mainAxisAlignment: widget.fromWallet ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+                                  ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                      Image.asset( widget.fromWallet ? Images.wallet : Images.loyal , height: 60, width: 60, color: widget.fromWallet ? Theme.of(context).cardColor : null),
-                                      const SizedBox(width: Dimensions.paddingSizeExtraLarge),
-
-                                      widget.fromWallet ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min,
-                                          children: [
-                                            Text('wallet_amount'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
-                                            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                                            Text(
-                                              PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
-                                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor),
-                                            ),
-                                          ])
-                                          : Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.end, children: [
-
-                                            Text(
-                                              userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
-                                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
-                                            ),
-                                            Text(
-                                              '${'loyalty_points'.tr} !',
-                                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
-                                            ),
-                                            const SizedBox(height: Dimensions.paddingSizeSmall),
-                                      ])
-                                    ]),
-                                  ),
-
-                                  widget.fromWallet ? const SizedBox.shrink() : Positioned(
-                                    top: 10,right: 10,
-                                    child: InkWell(
-                                      onTap: (){
-                                        ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
-                                            WalletBottomSheet(fromWallet: widget.fromWallet)
-                                        ) : Get.dialog(
-                                          Dialog(child: WalletBottomSheet(fromWallet: widget.fromWallet)),
-                                        );
-                                      },
-                                      child: Row(
-                                        children: [
-                                          Text(
-                                            'convert_to_currency'.tr , style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,
-                                              color: widget.fromWallet ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyLarge!.color),
-                                          ),
-                                          Icon(Icons.keyboard_arrow_down_outlined,size: 16, color: widget.fromWallet ? Theme.of(context).cardColor
-                                              : Theme.of(context).textTheme.bodyLarge!.color)
-                                        ],
-                                      ),
+                                    Text(
+                                      userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
+                                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
                                     ),
-                                  )
-                                ],
-                              ) ,
-
+                                    Text(
+                                      '${'loyalty_points'.tr} !',
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
+                                    ),
+                                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                                  ])
+                                ]),
+                              ),
 
                               Column(children: [
 
                                 Padding(
                                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
-                                  child: TitleWidget(title: 'transaction_history'.tr),
+                                  child: TitleWidget(title: widget.fromWallet ? 'wallet_history'.tr : 'point_history'.tr),
                                 ),
                                 walletController.transactionList != null ? walletController.transactionList!.isNotEmpty ? GridView.builder(
                                   key: UniqueKey(),
@@ -207,7 +188,7 @@ class WalletShimmer extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: 50,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-        childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.45,
+        childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.43,
         crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
       ),
       physics:  const NeverScrollableScrollPhysics(),

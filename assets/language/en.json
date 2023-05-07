@@ -779,5 +779,9 @@
   "already_have_account": "Already have account?",
   "if_you_have_any_queries_feel_free_to_contact_with_our": "If you have any queries feel free to contact with our",
   "help_and_support": "Help & Support",
-  "wallet_balance": "Wallet Balance"
+  "wallet_balance": "Wallet Balance",
+  "wallet_history": "Wallet History",
+  "point_history": "Point History",
+  "convert_to_wallet_money": "Convert to Wallet Money",
+  "amount_can_be_convert_into_wallet_money": "Amount can be convert into wallet money"
 }
