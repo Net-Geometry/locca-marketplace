@@ -783,5 +783,9 @@
   "wallet_history": "Wallet History",
   "point_history": "Point History",
   "convert_to_wallet_money": "Convert to Wallet Money",
-  "amount_can_be_convert_into_wallet_money": "Amount can be convert into wallet money"
+  "amount_can_be_convert_into_wallet_money": "Amount can be convert into wallet money",
+  "invite_friends_and_business": "Invite friends & businesses",
+  "copy_your_code_share_it_with_your_friends": "Copy your code, share it with your friends",
+  "copy": "Copy",
+  "your_personal_code": "Your personal code"
 }
