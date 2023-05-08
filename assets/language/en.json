@@ -807,5 +807,7 @@
   "provide_store_information_to_proceed_next": "Provide store information to proceed next",
   "upload_store_logo": "Upload Store Logo",
   "upload_store_cover": "Upload Store Cover",
-  "provide_owner_information_to_confirm": "Provide owner information to confirm!"
+  "provide_owner_information_to_confirm": "Provide owner information to confirm!",
+  "please_add_your_address_for_your_better_experience": "Please add your address for your\nbetter experience",
+  "level_name": "Level Name"
 }

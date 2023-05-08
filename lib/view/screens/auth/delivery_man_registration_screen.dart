@@ -229,6 +229,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         controller: _passwordController,
                         focusNode: _passwordNode,
                         nextFocus: _identityNumberNode,
+                        inputAction: TextInputAction.done,
                         inputType: TextInputType.visiblePassword,
                         isPassword: true,
                         prefixIcon: Icons.lock,

@@ -56,6 +56,7 @@ class AuthController extends GetxController implements GetxService {
   bool _lowercaseCheck = false;
   bool _spatialCheck = false;
   double _storeStatus = 0.4;
+  String? _storeAddress;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -86,16 +87,15 @@ class AuthController extends GetxController implements GetxService {
   bool get lowercaseCheck => _lowercaseCheck;
   bool get spatialCheck => _spatialCheck;
   double get storeStatus => _storeStatus;
+  String? get storeAddress => _storeAddress;
 
   void validPassCheck(String pass, {bool isUpdate = true}){
+    _lengthCheck = false;
+    _numberCheck = false;
+    _uppercaseCheck = false;
+    _lowercaseCheck = false;
+    _spatialCheck = false;
 
-    if(pass.isEmpty){
-      _lengthCheck = false;
-      _numberCheck = false;
-      _uppercaseCheck = false;
-      _lowercaseCheck = false;
-      _spatialCheck = false;
-    }
     if(pass.length > 8){
       _lengthCheck = true;
     }
@@ -469,6 +469,7 @@ class AuthController extends GetxController implements GetxService {
     ZoneResponseModel response = await Get.find<LocationController>().getZone(
       location.latitude.toString(), location.longitude.toString(), false,
     );
+    _storeAddress = await Get.find<LocationController>().getAddressFromGeocode(LatLng(location.latitude, location.longitude));
     if(response.isSuccess && response.zoneIds.isNotEmpty) {
       _restaurantLocation = location;
       _zoneIds = response.zoneIds;

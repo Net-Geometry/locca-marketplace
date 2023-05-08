@@ -97,7 +97,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             ),
 
             Positioned(
-              bottom: 80, right: Dimensions.paddingSizeSmall,
+              bottom: 80, right: Dimensions.paddingSizeLarge,
               child: FloatingActionButton(
                 mini: true, backgroundColor: Theme.of(context).cardColor,
                 onPressed: () => Get.find<LocationController>().checkPermission(() {
@@ -108,7 +108,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
             ),
 
             Positioned(
-              bottom: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
+              bottom: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge,
               child: !locationController.isLoading ? CustomButton(
                 buttonText: locationController.inZone ? widget.fromAddAddress ? 'pick_address'.tr : 'pick_location'.tr
                     : 'service_not_available_in_this_area'.tr,

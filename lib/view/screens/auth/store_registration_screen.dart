@@ -67,7 +67,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: (){
-        if(Get.find<AuthController>().dmStatus != 0.4){
+        if(Get.find<AuthController>().dmStatus == 0.4){
           Get.find<AuthController>().storeStatusChange(0.4);
         }else{
           Get.back();
@@ -75,8 +75,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
       }),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<AuthController>(builder: (authController) {
-        if(authController.restaurantLocation != null){
-          _addressController.text = authController.restaurantLocation!.latitude.toString();
+        if(authController.storeAddress != null){
+          _addressController.text = authController.storeAddress.toString();
         }
 
           return Column(children: [
@@ -292,11 +292,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                               underline: const SizedBox(),
                             ),
                           ),
-                          // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                         ]),
                       ),
-                      // const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Visibility(
                         visible: authController.storeStatus != 0.4,

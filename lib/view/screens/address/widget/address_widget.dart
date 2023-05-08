@@ -1,6 +1,7 @@
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,16 +36,15 @@ class AddressWidget extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(
-                      address!.addressType == 'home' ? Icons.home : address!.addressType == 'office'
-                          ? Icons.work : Icons.location_on,
-                      size: ResponsiveHelper.isDesktop(context) ? 50 : 14, color: Theme.of(context).primaryColor,
+                    Image.asset(
+                      address!.addressType == 'home' ? Images.homeIcon : address!.addressType == 'office' ? Images.workIcon : Images.otherIcon,
+                      color: Theme.of(context).primaryColor, height: ResponsiveHelper.isDesktop(context) ? 40 : 20, width: ResponsiveHelper.isDesktop(context) ? 40 : 20,
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Text(
                       address!.addressType!.tr,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
                     ),
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -59,7 +59,7 @@ class AddressWidget extends StatelessWidget {
 
 
               fromAddress ? IconButton(
-                icon: Icon(Icons.delete, color: Colors.red, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
+                icon: Icon(Icons.delete_outline, color: Colors.red, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
                 onPressed: onRemovePressed as void Function()?,
               ) : const SizedBox(),
             ],

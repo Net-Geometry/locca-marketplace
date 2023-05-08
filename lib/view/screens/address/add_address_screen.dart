@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
@@ -31,6 +32,7 @@ class AddAddressScreen extends StatefulWidget {
 }
 
 class _AddAddressScreenState extends State<AddAddressScreen> {
+  final TextEditingController _levelController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _contactPersonNameController = TextEditingController();
   final TextEditingController _contactPersonNumberController = TextEditingController();
@@ -38,6 +40,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController _houseController = TextEditingController();
   final TextEditingController _floorController = TextEditingController();
   final FocusNode _addressNode = FocusNode();
+  final FocusNode _levelNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
   final FocusNode _numberNode = FocusNode();
   final FocusNode _streetNode = FocusNode();
@@ -46,6 +49,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   late bool _isLoggedIn;
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
+  bool _otherSelect = false;
 
   @override
   void initState() {
@@ -94,7 +98,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
               child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Container(
@@ -184,63 +188,63 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                 Text(
                   'label_as'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
                 SizedBox(height: 50, child: ListView.builder(
                   shrinkWrap: true,
                   scrollDirection: Axis.horizontal,
                   itemCount: locationController.addressTypeList.length,
-                  itemBuilder: (context, index) => InkWell(
-                    onTap: () {
-                      locationController.setAddressTypeIndex(index);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                      margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                  itemBuilder: (context, index) => Padding(
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                    child: InkWell(
+                      onTap: () {
+                        _otherSelect = index == 2;
+                        locationController.setAddressTypeIndex(index);
+                      },
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: locationController.addressTypeIndex == index
+                            ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
+                          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                          border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
+                        ),
+                        child: SizedBox(
+                          height: 24, width: 24,
+                          child: Image.asset(
+                            index == 0 ? Images.homeIcon : index == 1 ? Images.workIcon : Images.otherIcon,
+                            color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                          ),
+                        ),
                       ),
-                      child: Row(children: [
-                        Icon(
-                          index == 0 ? Icons.home_filled : index == 1 ? Icons.work : Icons.location_on,
-                          color: locationController.addressTypeIndex == index
-                              ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Text(
-                          locationController.addressTypeList[index]!.tr,
-                          style: robotoRegular.copyWith(color: locationController.addressTypeIndex == index
-                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor),
-                        ),
-                      ]),
                     ),
                   ),
                 )),
+                SizedBox(height: _otherSelect ? Dimensions.paddingSizeLarge : 0),
+
+                _otherSelect ? CustomTextField(
+                  hintText: '${'level_name'.tr}(${'optional'.tr})',
+                  inputType: TextInputType.text,
+                  controller: _levelController,
+                  focusNode: _levelNode,
+                  nextFocus: _addressNode,
+                  capitalization: TextCapitalization.words,
+                ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  'delivery_address'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
+                CustomTextField(
                   hintText: 'delivery_address'.tr,
                   inputType: TextInputType.streetAddress,
+                  controller: _addressController,
                   focusNode: _addressNode,
                   nextFocus: _nameNode,
-                  controller: _addressController,
                   onChanged: (text) => locationController.setPlaceMark(text),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  'contact_person_name'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
+                CustomTextField(
                   hintText: 'contact_person_name'.tr,
                   inputType: TextInputType.name,
                   controller: _contactPersonNameController,
@@ -250,12 +254,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  'contact_person_number'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
+                CustomTextField(
                   hintText: 'contact_person_number'.tr,
                   inputType: TextInputType.phone,
                   focusNode: _numberNode,
@@ -264,13 +263,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  "${'street_number'.tr} (${'optional'.tr})",
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
-                  hintText: 'street_number'.tr,
+                CustomTextField(
+                  hintText: '${'street_number'.tr} (${'optional'.tr})',
                   inputType: TextInputType.streetAddress,
                   focusNode: _streetNode,
                   nextFocus: _houseNode,
@@ -278,32 +272,29 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                Text(
-                  "${'house'.tr} (${'optional'.tr})",
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
-                  hintText: 'house'.tr,
-                  inputType: TextInputType.text,
-                  focusNode: _houseNode,
-                  nextFocus: _floorNode,
-                  controller: _houseController,
-                ),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
+                Row(children: [
+                  Expanded(
+                    child: CustomTextField(
+                      hintText: '${'house'.tr} (${'optional'.tr})',
+                      inputType: TextInputType.text,
+                      focusNode: _houseNode,
+                      nextFocus: _floorNode,
+                      controller: _houseController,
+                    ),
+                  ),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                Text(
-                  "${'floor'.tr} (${'optional'.tr})",
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                MyTextField(
-                  hintText: 'floor'.tr,
-                  inputType: TextInputType.text,
-                  focusNode: _floorNode,
-                  inputAction: TextInputAction.done,
-                  controller: _floorController,
-                ),
+                  Expanded(
+                    child: CustomTextField(
+                      hintText: "${'floor'.tr} (${'optional'.tr})",
+                      inputType: TextInputType.text,
+                      focusNode: _floorNode,
+                      inputAction: TextInputAction.done,
+                      controller: _floorController,
+                    ),
+                  ),
+                ]),
+
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
               ]))),
