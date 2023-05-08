@@ -159,7 +159,7 @@ class SignInScreenState extends State<SignInScreen> {
                         focusNode: _passwordFocus,
                         inputAction: TextInputAction.done,
                         inputType: TextInputType.visiblePassword,
-                        prefixIcon: Images.lock,
+                        prefixImage: Images.lock,
                         isPassword: true,
                         onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
                       ),

@@ -164,4 +164,6 @@ class Images {
   static const String refundIcon = 'assets/image/refund_icon.png';
   static const String cancelationIcon = 'assets/image/cancelation_icon.png';
   static const String shippingIcon = 'assets/image/shipping_icon.png';
+  static const String emailIcon = 'assets/image/email_icon.png';
+  static const String passwordIcon = 'assets/image/password_icon.png';
 }

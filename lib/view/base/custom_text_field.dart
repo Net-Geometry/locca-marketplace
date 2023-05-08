@@ -16,13 +16,15 @@ class CustomTextField extends StatefulWidget {
   final bool isEnabled;
   final int maxLines;
   final TextCapitalization capitalization;
-  final String? prefixIcon;
+  final String? prefixImage;
+  final IconData? prefixIcon;
   final double prefixSize;
   final TextAlign textAlign;
   final bool isAmount;
   final bool isNumber;
   final bool showTitle;
   final bool showBorder;
+  final double iconSize;
 
   const CustomTextField(
       {Key? key, this.hintText = 'Write something...',
@@ -35,6 +37,7 @@ class CustomTextField extends StatefulWidget {
       this.maxLines = 1,
       this.onSubmit,
       this.onChanged,
+      this.prefixImage,
       this.prefixIcon,
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
@@ -44,6 +47,7 @@ class CustomTextField extends StatefulWidget {
       this.isNumber = false,
       this.showTitle = false,
       this.showBorder = true,
+      this.iconSize = 18,
       }) : super(key: key);
 
   @override
@@ -95,10 +99,10 @@ class CustomTextFieldState extends State<CustomTextField> {
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,
-            prefixIcon: widget.prefixIcon != null ? Padding(
+            prefixIcon: widget.prefixImage != null && widget.prefixIcon == null ? Padding(
               padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
-              child: Image.asset(widget.prefixIcon!, height: 20, width: 20),
-            ) : null,
+              child: Image.asset(widget.prefixImage!, height: 20, width: 20),
+            ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize) : null,
             suffixIcon: widget.isPassword ? IconButton(
               icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),
               onPressed: _toggle,
