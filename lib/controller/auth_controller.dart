@@ -55,6 +55,7 @@ class AuthController extends GetxController implements GetxService {
   bool _uppercaseCheck = false;
   bool _lowercaseCheck = false;
   bool _spatialCheck = false;
+  double _storeStatus = 0.4;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -84,6 +85,7 @@ class AuthController extends GetxController implements GetxService {
   bool get uppercaseCheck => _uppercaseCheck;
   bool get lowercaseCheck => _lowercaseCheck;
   bool get spatialCheck => _spatialCheck;
+  double get storeStatus => _storeStatus;
 
   void validPassCheck(String pass, {bool isUpdate = true}){
 
@@ -117,6 +119,13 @@ class AuthController extends GetxController implements GetxService {
 
   void dmStatusChange(double value, {bool isUpdate = true}){
     _dmStatus = value;
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void storeStatusChange(double value, {bool isUpdate = true}){
+    _storeStatus = value;
     if(isUpdate) {
       update();
     }

@@ -17,36 +17,28 @@ class ModuleViewWidget extends StatelessWidget {
           }
         }
       }
-      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-        Text(
-          'select_module'.tr,
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+      return authController.moduleList != null ? Container(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
         ),
-        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-        authController.moduleList != null ? Container(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 2, blurRadius: 5, offset: const Offset(0, 5))],
-          ),
-          child: DropdownButton<int>(
-            value: authController.selectedModuleIndex,
-            items: moduleIndexList.map((int value) {
-              return DropdownMenuItem<int>(
-                value: value,
-                child: Text(authController.moduleList![value].moduleName!),
-              );
-            }).toList(),
-            onChanged: (value) {
-              authController.selectModuleIndex(value);
-            },
-            isExpanded: true,
-            underline: const SizedBox(),
-          ),
-        ) : Center(child: Text('not_available_module'.tr)),
-      ]);
+        child: DropdownButton<int>(
+          value: authController.selectedModuleIndex,
+          items: moduleIndexList.map((int value) {
+            return DropdownMenuItem<int>(
+              value: value,
+              child: Text(authController.moduleList![value].moduleName!),
+            );
+          }).toList(),
+          onChanged: (value) {
+            authController.selectModuleIndex(value);
+          },
+          isExpanded: true,
+          underline: const SizedBox(),
+        ),
+      ) : Center(child: Text('not_available_module'.tr));
     });
   }
 }

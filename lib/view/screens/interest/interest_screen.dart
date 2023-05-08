@@ -67,7 +67,7 @@ class _InterestScreenState extends State<InterestScreen> {
                           decoration: BoxDecoration(
                             color: categoryController.interestSelectedList![index] ? Theme.of(context).primaryColor
                                 : Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
                           ),
                           alignment: Alignment.center,

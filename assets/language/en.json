@@ -803,5 +803,9 @@
   "1_lower_case": "1 lower case",
   "1_special_character": "1 special character",
   "provide_valid_password": "Provide valid password",
-  "pick_delivery_man_profile_image": "Pick delivery man profile image"
+  "pick_delivery_man_profile_image": "Pick delivery man profile image",
+  "provide_store_information_to_proceed_next": "Provide store information to proceed next",
+  "upload_store_logo": "Upload Store Logo",
+  "upload_store_cover": "Upload Store Cover",
+  "provide_owner_information_to_confirm": "Provide owner information to confirm!"
 }
