@@ -815,5 +815,11 @@
   "you_want_to_delete_this_location": "You want to delete this location?",
   "and_up_to": "& Up to",
   "view": "View",
-  "more_option": "more"
+  "more_option": "more",
+  "add_more_items": "Add More Items",
+  "you_may_also_like": "You May Also Like!",
+  "add_cutlery": "Add Cutlery",
+  "do_not_have_cutlery": "Don’t have cutlery? Restaurant will provide you.",
+  "if_any_product_is_not_available": "Don’t have cutlery? Restaurant will provide your",
+  "more_for_free_delivery": "more for free delivery"
 }

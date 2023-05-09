@@ -5,7 +5,8 @@ class QuantityButton extends StatelessWidget {
   final bool isIncrement;
   final Function onTap;
   final bool fromSheet;
-  const QuantityButton({Key? key, required this.isIncrement, required this.onTap, this.fromSheet = false}) : super(key: key);
+  final bool showRemoveIcon;
+  const QuantityButton({Key? key, required this.isIncrement, required this.onTap, this.fromSheet = false, this.showRemoveIcon = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -16,14 +17,14 @@ class QuantityButton extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(width: 1, color: isIncrement ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
-          color: isIncrement ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.2),
+          border: Border.all(width: 1, color: showRemoveIcon ? Theme.of(context).colorScheme.error : isIncrement ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+          color: showRemoveIcon ? Theme.of(context).cardColor : isIncrement ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.2),
         ),
         alignment: Alignment.center,
         child: Icon(
-          isIncrement ? Icons.add : Icons.remove,
+          showRemoveIcon ? Icons.delete_outline_outlined : isIncrement ? Icons.add : Icons.remove,
           size: 15,
-          color: isIncrement ? Theme.of(context).cardColor : Theme.of(context).disabledColor,
+          color: showRemoveIcon ? Theme.of(context).colorScheme.error : isIncrement ? Theme.of(context).cardColor : Theme.of(context).disabledColor,
         ),
       ),
     );

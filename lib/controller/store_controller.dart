@@ -96,12 +96,12 @@ class StoreController extends GetxController implements GetxService {
   }
 
 
-  Future<void> getRestaurantRecommendedItemList(int? storeId, bool reload) async {
+  Future<void> getRestaurantRecommendedItemList(int? storeId, bool reload, {bool fromCart = false}) async {
     if(reload) {
       _storeModel = null;
       update();
     }
-    Response response = await storeRepo.getStoreRecommendedItemList(storeId);
+    Response response = await storeRepo.getStoreRecommendedItemList(storeId, fromCart);
     if (response.statusCode == 200) {
       _recommendedItemModel = RecommendedItemModel.fromJson(response.body);
 
@@ -223,14 +223,14 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
-  Future<Store?> getStoreDetails(Store store, bool fromModule) async {
+  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false}) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
     }else {
       _isLoading = true;
       _store = null;
-      Response response = await storeRepo.getStoreDetails(store.id.toString());
+      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);

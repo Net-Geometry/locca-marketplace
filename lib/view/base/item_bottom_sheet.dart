@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -191,6 +192,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 if(widget.inStorePage) {
                                   Get.back();
                                 }else {
+                                  Get.back();
+                                  Get.find<CartController>().forcefullySetModule(widget.item!.moduleId!);
+                                  Get.toNamed(
+                                    RouteHelper.getStoreRoute(widget.item!.storeId, 'item'),
+                                  );
                                   Get.offNamed(RouteHelper.getStoreRoute(widget.item!.storeId, 'item'));
                                 }
                               },
@@ -398,7 +404,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 storeId: null, fromCart: false, cartList: [cartModel],
                               ));
                             }else {
-                              if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module!.id)) {
+                              if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
                                 Get.dialog(ConfirmationDialog(
                                   icon: Images.warning,
                                   title: 'are_you_sure_to_reset'.tr,

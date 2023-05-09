@@ -85,7 +85,10 @@ class CartItemWidget extends StatelessWidget {
           child: Stack(children: [
             const Positioned(
               top: 0, bottom: 0, right: 0, left: 0,
-              child: Icon(Icons.delete, color: Colors.white, size: 50),
+              child: Padding(
+                padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                child: Icon(Icons.delete_outline_outlined, color: Colors.white, size: 50),
+              ),
             ),
             Dismissible(
               key: UniqueKey(),
@@ -96,7 +99,7 @@ class CartItemWidget extends StatelessWidget {
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   boxShadow: [BoxShadow(
-                    color: Colors.grey[Get.isDarkMode ? 800 : 200]!,
+                    color: Theme.of(context).primaryColor.withOpacity(0.2),
                     blurRadius: 5, spreadRadius: 1,
                   )],
                 ),
@@ -160,15 +163,16 @@ class CartItemWidget extends StatelessWidget {
                           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            color: Theme.of(context).primaryColor,
+                            color: Theme.of(context).primaryColor.withOpacity(0.2),
                           ),
                           child: Text(
                             Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? cart.item!.unitType ?? ''
                                 : cart.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                           ),
                         ) : const SizedBox(),
-                        SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? Dimensions.paddingSizeExtraSmall : 0),
+                        SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? Dimensions.paddingSizeSmall : 0),
+
                         Row(children: [
                           QuantityButton(
                             onTap: () {
@@ -179,8 +183,10 @@ class CartItemWidget extends StatelessWidget {
                               }
                             },
                             isIncrement: false,
+                            showRemoveIcon: cart.quantity! == 1,
                           ),
                           Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+
                           QuantityButton(
                             onTap: () => Get.find<CartController>().setQuantity(true, cartIndex, cart.stock),
                             isIncrement: true,

@@ -42,7 +42,7 @@ class ApiClient extends GetxService {
     );
   }
 
-  void updateHeader(String? token, List<int>? zoneIDs, List<int>? operationIds, String? languageCode, int? moduleID, String? latitude, String? longitude) {
+  Map<String, String> updateHeader(String? token, List<int>? zoneIDs, List<int>? operationIds, String? languageCode, int? moduleID, String? latitude, String? longitude, {bool setHeader = true}) {
     Map<String, String> header = {};
     if(moduleID != null) {
       header.addAll({AppConstants.moduleId: moduleID.toString()});
@@ -51,13 +51,16 @@ class ApiClient extends GetxService {
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.zoneId: zoneIDs != null ? jsonEncode(zoneIDs) : '',
       ///this will add in ride module
-      AppConstants.operationAreaId: operationIds != null ? jsonEncode(operationIds) : '',
+      // AppConstants.operationAreaId: operationIds != null ? jsonEncode(operationIds) : '',
       AppConstants.localizationKey: languageCode ?? AppConstants.languages[0].languageCode!,
       AppConstants.latitude: latitude != null ? jsonEncode(latitude) : '',
       AppConstants.longitude: longitude != null ? jsonEncode(longitude) : '',
       'Authorization': 'Bearer $token'
     });
-    _mainHeaders = header;
+    if(setHeader) {
+      _mainHeaders = header;
+    }
+    return header;
   }
 
   Future<Response> getData(String uri, {Map<String, dynamic>? query, Map<String, String>? headers}) async {

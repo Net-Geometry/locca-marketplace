@@ -172,4 +172,6 @@ class Images {
   static const String homeIcon = 'assets/image/home_icon.png';
   static const String otherIcon = 'assets/image/other_icon.png';
   static const String locationConfirm = 'assets/image/location_confirm.png';
+  static const String cutlery = 'assets/image/cutlery.png';
+  static const String percentTag = 'assets/image/percent_tag.png';
 }

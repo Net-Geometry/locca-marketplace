@@ -1,8 +1,12 @@
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -23,6 +27,7 @@ class CartController extends GetxController implements GetxService {
   double _addOns = 0;
   List<List<AddOns>> _addOnsList = [];
   List<bool> _availableList = [];
+  List<String> notAvailableList = ['Remove it from my cart', 'Cancel entire order', 'Call Me'];
 
   double get subTotal => _subTotal;
   double get itemPrice => _itemPrice;
@@ -30,6 +35,19 @@ class CartController extends GetxController implements GetxService {
   double get addOns => _addOns;
   List<List<AddOns>> get addOnsList => _addOnsList;
   List<bool> get availableList => _availableList;
+
+  void forcefullySetModule(int moduleId){
+    if(Get.find<SplashController>().module == null){
+      if(Get.find<SplashController>().moduleList != null) {
+        for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+          if(module.id == moduleId) {
+            Get.find<SplashController>().setModule(module);
+            break;
+          }
+        }
+      }
+    }
+  }
 
   double calculationCart() {
     _addOnsList = [];

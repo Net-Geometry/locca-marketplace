@@ -180,7 +180,7 @@ class ItemController extends GetxController implements GetxService {
 
   int setExistInCart(Item? item, {bool notify = false}) {
     String variationType = '';
-    if(!Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module!.moduleType).newVariation!){
+    if(!Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!){
       List<String> variationList = [];
       for (int index = 0; index < item!.choiceOptions!.length; index++) {
         variationList.add(item.choiceOptions![index].options![_variationIndex![index]].replaceAll(' ', ''));
@@ -195,7 +195,7 @@ class ItemController extends GetxController implements GetxService {
         }
       }
     }
-    if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module!.moduleType).newVariation!) {
+    if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!) {
       _cartIndex = -1;
     }else {
       _cartIndex = Get.find<CartController>().isExistInCart(item!.id, variationType, false, null);
