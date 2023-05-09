@@ -171,4 +171,5 @@ class Images {
   static const String workIcon = 'assets/image/work_icon.png';
   static const String homeIcon = 'assets/image/home_icon.png';
   static const String otherIcon = 'assets/image/other_icon.png';
+  static const String locationConfirm = 'assets/image/location_confirm.png';
 }

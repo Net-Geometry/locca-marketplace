@@ -13,8 +13,9 @@ class CustomButton extends StatelessWidget {
   final double radius;
   final IconData? icon;
   final Color? color;
+  final Color? textColor;
   const CustomButton({Key? key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.radius = 10, this.icon, this.color}) : super(key: key);
+    this.fontSize, this.radius = 10, this.icon, this.color, this.textColor}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -39,7 +40,7 @@ class CustomButton extends StatelessWidget {
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
           ) : const SizedBox(),
           Text(buttonText, textAlign: TextAlign.center, style: robotoBold.copyWith(
-            color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+            color: textColor ?? (transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           )),
         ]),

@@ -205,6 +205,8 @@ class LocationController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel> deleteUserAddressByID(int? id, int index) async {
+    _isLoading = true;
+    update();
     Response response = await locationRepo.removeAddressByID(id);
     ResponseModel responseModel;
     if (response.statusCode == 200) {
@@ -213,6 +215,7 @@ class LocationController extends GetxController implements GetxService {
     } else {
       responseModel = ResponseModel(false, response.statusText);
     }
+    _isLoading = false;
     update();
     return responseModel;
   }

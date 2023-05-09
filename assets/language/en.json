@@ -809,5 +809,8 @@
   "upload_store_cover": "Upload Store Cover",
   "provide_owner_information_to_confirm": "Provide owner information to confirm!",
   "please_add_your_address_for_your_better_experience": "Please add your address for your\nbetter experience",
-  "level_name": "Level Name"
+  "level_name": "Level Name",
+  "delete": "Delete",
+  "are_you_sure": "Are you sure?",
+  "you_want_to_delete_this_location": "You want to delete this location?"
 }

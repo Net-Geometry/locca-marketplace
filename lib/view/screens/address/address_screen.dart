@@ -13,6 +13,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/screens/address/widget/address_confirmation_dialogue.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -105,14 +106,17 @@ class _AddressScreenState extends State<AddressScreen> {
                                 if(Get.isSnackbarOpen) {
                                   Get.back();
                                 }
-                                Get.dialog(ConfirmationDialog(icon: Images.warning, description: 'are_you_sure_want_to_delete_address'.tr, onYesPressed: () {
-                                  Get.back();
-                                  Get.dialog(const CustomLoader(), barrierDismissible: false);
-                                  locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
-                                    Get.back();
-                                    showCustomSnackBar(response.message, isError: !response.isSuccess);
-                                  });
-                                }));
+                                Get.dialog(AddressConfirmDialogue(
+                                    icon: Images.locationConfirm,
+                                    title: 'are_you_sure'.tr,
+                                    description: 'you_want_to_delete_this_location'.tr,
+                                    onYesPressed: () {
+                                      locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
+                                        Get.back();
+                                        showCustomSnackBar(response.message, isError: !response.isSuccess);
+                                      });
+                                    }),
+                                );
                               },
                             ),
                           );
