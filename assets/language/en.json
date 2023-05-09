@@ -640,7 +640,7 @@
   "minimum": "Min",
   "maximum": "Max",
   "and": "and",
-  "you_need_to_select_minimum": "You need to select minimum",
+  "select_minimum": "Select minimum",
   "to_maximum": "to maximum",
   "options": "options",
   "option": "option",
@@ -812,5 +812,8 @@
   "level_name": "Level Name",
   "delete": "Delete",
   "are_you_sure": "Are you sure?",
-  "you_want_to_delete_this_location": "You want to delete this location?"
+  "you_want_to_delete_this_location": "You want to delete this location?",
+  "and_up_to": "& Up to",
+  "view": "View",
+  "more_option": "more"
 }

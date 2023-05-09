@@ -641,7 +641,7 @@
   "minimum": "دقيقة",
   "maximum": "الأعلى",
   "and": "و",
-  "you_need_to_select_minimum": "تحتاج إلى تحديد الحد الأدنى",
+  "select_minimum": " تحديد الحد الأدنى",
   "to_maximum": "إلى أقصى حد",
   "options": "والخيارات",
   "option": "مندوحة",

@@ -38,6 +38,7 @@ class ItemController extends GetxController implements GetxService {
   Item? _item;
   int _productSelect = 0;
   int _imageSliderIndex = 0;
+  List<bool> _collapsVariation = [];
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
@@ -55,6 +56,7 @@ class ItemController extends GetxController implements GetxService {
   Item? get item => _item;
   int get productSelect => _productSelect;
   int get imageSliderIndex => _imageSliderIndex;
+  List<bool> get collapsVariation => _collapsVariation;
 
   Future<void> getPopularItemList(bool reload, String type, bool notify) async {
     _popularType = type;
@@ -108,6 +110,7 @@ class ItemController extends GetxController implements GetxService {
     _addOnQtyList = [];
     _addOnActiveList = [];
     _selectedVariations = [];
+    _collapsVariation = [];
     if(cart != null) {
       _quantity = cart.quantity;
       List<int?> addOnIdList = [];
@@ -126,6 +129,9 @@ class ItemController extends GetxController implements GetxService {
 
       if(Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!) {
         _selectedVariations.addAll(cart.foodVariations!);
+        for(int index=0; index<item.foodVariations!.length; index++){
+          _collapsVariation.add(true);
+        }
       }else {
         List<String> variationTypes = [];
         if(cart.variation!.isNotEmpty && cart.variation![0].type != null) {
@@ -146,6 +152,7 @@ class ItemController extends GetxController implements GetxService {
       if(Get.find<SplashController>().getModuleConfig(item!.moduleType).newVariation!) {
         for(int index=0; index<item.foodVariations!.length; index++) {
           _selectedVariations.add([]);
+          _collapsVariation.add(true);
           for(int i=0; i < item.foodVariations![index].variationValues!.length; i++) {
             _selectedVariations[index].add(false);
           }
@@ -168,6 +175,7 @@ class ItemController extends GetxController implements GetxService {
       }
       setExistInCart(item, notify: false);
     }
+
   }
 
   int setExistInCart(Item? item, {bool notify = false}) {
@@ -245,6 +253,10 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
+  void showMoreSpecificSection(int index){
+    _collapsVariation[index] = !_collapsVariation[index];
+    update();
+  }
   void setNewCartVariationIndex(int index, int i, Item item) {
     if(!item.foodVariations![index].multiSelect!) {
       for(int j = 0; j < _selectedVariations[index].length; j++) {

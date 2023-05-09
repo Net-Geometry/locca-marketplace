@@ -18,11 +18,13 @@ class NoDataScreen extends StatelessWidget {
     return SingleChildScrollView(
       child: FooterView(
         visibility: showFooter,
-        child: Column(mainAxisAlignment: MainAxisAlignment.center/*, crossAxisAlignment: CrossAxisAlignment.stretch*/, children: [
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-          Image.asset(
-            fromAddress ? Images.address : isCart ? Images.emptyCart : Images.noDataFound,
-            width: MediaQuery.of(context).size.height*0.15, height: MediaQuery.of(context).size.height*0.15,
+          Center(
+            child: Image.asset(
+              fromAddress ? Images.address : isCart ? Images.emptyCart : Images.noDataFound,
+              width: MediaQuery.of(context).size.height*0.15, height: MediaQuery.of(context).size.height*0.15,
+            ),
           ),
           SizedBox(height: MediaQuery.of(context).size.height*0.03),
 
