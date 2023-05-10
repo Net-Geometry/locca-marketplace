@@ -34,7 +34,7 @@ class CheckoutCondition extends StatelessWidget {
             style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
           ),
           TextSpan(
-            text: 'privacy_policy'.tr, style: robotoMedium.copyWith(color: Colors.blue),
+            text: 'privacy_policy'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('privacy-policy')),
           ),
@@ -46,14 +46,14 @@ class CheckoutCondition extends StatelessWidget {
             style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
           ),
           TextSpan(
-            text: 'terms_conditions'.tr, style: robotoMedium.copyWith(color: Colors.blue),
+            text: 'terms_conditions'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),
           ),
           !isParcel ? TextSpan(text: ' ${'and'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color)) : const TextSpan(),
 
           !isParcel ? TextSpan(
-            text: 'refund_policy'.tr, style: robotoMedium.copyWith(color: Colors.blue),
+            text: 'refund_policy'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
             recognizer: TapGestureRecognizer()
               ..onTap = () => Get.toNamed(RouteHelper.getHtmlRoute('refund-policy')),
           ) : const TextSpan(),

@@ -58,6 +58,7 @@ class OrderController extends GetxController implements GetxService {
   List<CancellationData>? _orderCancelReasons;
   int _deliverySelectIndex = 0;
   bool _isDmTipSave = false;
+  String _preferableTime = '';
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -89,6 +90,12 @@ class OrderController extends GetxController implements GetxService {
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
   int get deliverySelectIndex => _deliverySelectIndex;
   bool get isDmTipSave => _isDmTipSave;
+  String get preferableTime => _preferableTime;
+
+  void setPreferenceTimeForView(String time){
+    _preferableTime = time;
+    update();
+  }
 
   Future<void> getOrderCancelReasons()async {
     Response response = await orderRepo.getCancelReasons();

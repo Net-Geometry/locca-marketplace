@@ -45,6 +45,7 @@ import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sh
 import 'package:sixam_mart/view/screens/checkout/widget/slot_widget.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/time_slot_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
@@ -354,8 +355,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         ]) : const SizedBox(),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        // Order type
-
+                        // delivery option
                         Container(
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
@@ -512,8 +512,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                                 items: addressList,
                                 child: Text('hekllo'),
-                                // child: /*addressList[orderController.addressIndex!],*/
-                                // AddressWidget(
+                                // child: AddressWidget(
                                 //   address: address[orderController.addressIndex!],
                                 //   fromAddress: false, fromCheckout: true,
                                 // ),
@@ -582,53 +581,49 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
 
                         // Time Slot
-                        widget.storeId == null && storeController.store!.scheduleOrder! ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('preference_time'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.paddingSizeSmall),
-                          SizedBox(
-                            height: 50,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: 2,
-                              itemBuilder: (context, index) {
-                                return SlotWidget(
-                                  title: index == 0 ? 'today'.tr : 'tomorrow'.tr,
-                                  isSelected: orderController.selectedDateSlot == index,
-                                  onTap: () => orderController.updateDateSlot(index, storeController.store!.orderPlaceToScheduleInterval),
-                                );
-                              },
-                            ),
+                        widget.storeId == null && storeController.store!.scheduleOrder! ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
                           ),
-                          const SizedBox(height: Dimensions.paddingSizeSmall),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Row(children: [
+                              Text('preference_time'.tr, style: robotoMedium),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                          SizedBox(
-                            height: 50,
-                            child: ((orderController.selectedDateSlot == 0 && todayClosed)
-                            || (orderController.selectedDateSlot == 1 && tomorrowClosed))
-                            ? Center(child: Text(module!.showRestaurantText!
-                            ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr)) : orderController.timeSlots != null
-                            ? orderController.timeSlots!.isNotEmpty ? ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              shrinkWrap: true,
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: orderController.timeSlots!.length,
-                              itemBuilder: (context, index) {
-                                return SlotWidget(
-                                  title: (index == 0 && orderController.selectedDateSlot == 0
-                                      && storeController.isStoreOpenNow(storeController.store!.active!, storeController.store!.schedules)
-                                      && (module!.orderPlaceToScheduleInterval! ? storeController.store!.orderPlaceToScheduleInterval == 0 : true))
-                                      ? 'now'.tr : '${DateConverter.dateToTimeOnly(orderController.timeSlots![index].startTime!)} '
-                                      '- ${DateConverter.dateToTimeOnly(orderController.timeSlots![index].endTime!)}',
-                                  isSelected: orderController.selectedTimeSlot == index,
-                                  onTap: () => orderController.updateTimeSlot(index),
+                              const Icon(Icons.info_outline, size: 18),
+                            ]),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            InkWell(
+                              onTap: (){
+                                showModalBottomSheet(
+                                  context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                                  builder: (con) => TimeSlotBottomSheet(
+                                    tomorrowClosed: tomorrowClosed,
+                                    todayClosed: todayClosed, module: module,
+                                  ),
                                 );
                               },
-                            ) : Center(child: Text('no_slot_available'.tr)) : const Center(child: CircularProgressIndicator()),
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-                        ]) : const SizedBox(),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault)
+                                ),
+                                height: 50,
+                                child: Row(children: [
+                                  const SizedBox(width: Dimensions.paddingSizeLarge),
+                                  Expanded(child: Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'ASAP')),
+                                  Icon(Icons.more_time, color: Theme.of(context).primaryColor),
+                                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                ]),
+                              ),
+                            ),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                          ]),
+                        ) : const SizedBox(),
+                        SizedBox(height: widget.storeId == null && storeController.store!.scheduleOrder! ? Dimensions.paddingSizeSmall : 0),
 
                         // Coupon
                         widget.storeId == null ? GetBuilder<CouponController>(
@@ -839,7 +834,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                       isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                                       isWalletActive: _isWalletActive, storeId: widget.storeId,
                                     ),
-                                  ).then((value) {});
+                                  );
                                 },
                                 child: Image.asset(Images.paymentSelect, height: 24, width: 24),
                               ),
@@ -872,7 +867,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           ]),
                         ),
 
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Container(
                           decoration: BoxDecoration(
