@@ -261,6 +261,8 @@ class CheckoutButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double percentage = 0;
+
     return Container(
       width: Dimensions.webMaxWidth,
       padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge) : const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -268,57 +270,71 @@ class CheckoutButton extends StatelessWidget {
         color: Theme.of(context).cardColor,
         boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 10)]
       ),
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Row(children: [
-            Image.asset(Images.percentTag, height: 20, width: 20),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+      child: GetBuilder<StoreController>(
+        builder: (storeController) {
+          if(Get.find<StoreController>().store != null && !Get.find<StoreController>().store!.freeDelivery! && Get.find<StoreController>().store!.selfDeliverySystem == 0 && Get.find<SplashController>().configModel!.freeDeliveryOver != null){
+            percentage = cartController.subTotal/Get.find<SplashController>().configModel!.freeDeliveryOver!;
+          }
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              (storeController.store != null && !storeController.store!.freeDelivery! && storeController.store!.selfDeliverySystem == 0
+                  && Get.find<SplashController>().configModel!.freeDeliveryOver != null && percentage < 1)
+              ? Column(children: [
+                  Row(children: [
+                    Image.asset(Images.percentTag, height: 20, width: 20),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-            Text(PriceConverter.convertPrice(124), style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-            Text('more_for_free_delivery'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
-          ]),
-          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                    Text(PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver), style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-          LinearProgressIndicator(
-            backgroundColor: Theme.of(context).primaryColor.withOpacity(0.2),
-            value: 0.4,
-          ),
+                    Text('more_for_free_delivery'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
+                  ]),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('subtotal'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                Text(
-                  PriceConverter.convertPrice(cartController.subTotal),
-                  style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                LinearProgressIndicator(
+                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.2),
+                  value: percentage,
                 ),
-              ],
-            ),
-          ),
+              ]) : const SizedBox(),
 
-          CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
-            
-            if(!cartController.cartList.first.item!.scheduleOrder! && availableList.contains(false)) {
-              showCustomSnackBar('one_or_more_product_unavailable'.tr);
-            } else {
-              if(Get.find<SplashController>().module == null) {
-                int i = 0;
-                for(i = 0; i < Get.find<SplashController>().moduleList!.length; i++){
-                  if(cartController.cartList[0].item!.moduleId == Get.find<SplashController>().moduleList![i].id){
-                    break;
+
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('subtotal'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    Text(
+                      PriceConverter.convertPrice(cartController.subTotal),
+                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                    ),
+                  ],
+                ),
+              ),
+
+              CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
+
+                if(!cartController.cartList.first.item!.scheduleOrder! && availableList.contains(false)) {
+                  showCustomSnackBar('one_or_more_product_unavailable'.tr);
+                } else {
+                  if(Get.find<SplashController>().module == null) {
+                    int i = 0;
+                    for(i = 0; i < Get.find<SplashController>().moduleList!.length; i++){
+                      if(cartController.cartList[0].item!.moduleId == Get.find<SplashController>().moduleList![i].id){
+                        break;
+                      }
+                    }
+                    Get.find<SplashController>().setModule(Get.find<SplashController>().moduleList![i]);
                   }
-                }
-                Get.find<SplashController>().setModule(Get.find<SplashController>().moduleList![i]);
-              }
-              Get.find<CouponController>().removeCouponData(false);
+                  Get.find<CouponController>().removeCouponData(false);
 
-              Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
-            }
-          }),
-        ],
+                  Get.toNamed(RouteHelper.getCheckoutRoute('cart'));
+                }
+              }),
+            ],
+          );
+        }
       ),
     );
   }

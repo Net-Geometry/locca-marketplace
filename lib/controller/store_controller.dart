@@ -234,13 +234,15 @@ class StoreController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);
-        Get.find<OrderController>().getDistanceInKM(
-          LatLng(
-            double.parse(Get.find<LocationController>().getUserAddress()!.latitude!),
-            double.parse(Get.find<LocationController>().getUserAddress()!.longitude!),
-          ),
-          LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)),
-        );
+        if(!fromCart){
+          Get.find<OrderController>().getDistanceInKM(
+            LatLng(
+              double.parse(Get.find<LocationController>().getUserAddress()!.latitude!),
+              double.parse(Get.find<LocationController>().getUserAddress()!.longitude!),
+            ),
+            LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)),
+          );
+        }
         if(fromModule) {
           HomeScreen.loadData(true);
         }else {
