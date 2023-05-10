@@ -179,7 +179,7 @@ class RouteHelper {
   }
   static String getProfileRoute() => profile;
   static String getUpdateProfileRoute() => updateProfile;
-  static String getCouponRoute({bool fromCheckout = false}) => '$coupon?fromCheckout=${fromCheckout ? 'true' : 'false'}';
+  static String getCouponRoute() => coupon;
   static String getNotificationRoute({bool? fromNotification}) => '$notification?from=${fromNotification.toString()}';
   static String getMapRoute(AddressModel addressModel, String page) {
     List<int> encoded = utf8.encode(jsonEncode(addressModel.toJson()));
@@ -348,7 +348,7 @@ class RouteHelper {
     }),
     GetPage(name: profile, page: () => getRoute(const ProfileScreen())),
     GetPage(name: updateProfile, page: () => getRoute(const UpdateProfileScreen())),
-    GetPage(name: coupon, page: () => getRoute(CouponScreen(fromCheckout: Get.parameters['fromCheckout'] == 'true'))),
+    GetPage(name: coupon, page: () => getRoute(const CouponScreen())),
     GetPage(name: notification, page: () => getRoute(NotificationScreen(fromNotification: Get.parameters['from'] == 'true'))),
     GetPage(name: map, page: () {
       List<int> decode = base64Decode(Get.parameters['address']!.replaceAll(' ', '+'));

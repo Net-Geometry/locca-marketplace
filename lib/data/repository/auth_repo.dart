@@ -112,6 +112,14 @@ class AuthRepo {
     return await sharedPreferences.setString(AppConstants.token, token);
   }
 
+  Future<bool> saveDmTipIndex(String index) async {
+    return await sharedPreferences.setString(AppConstants.dmTipIndex, index);
+  }
+
+  String getDmTipIndex() {
+    return sharedPreferences.getString(AppConstants.dmTipIndex) ?? "";
+  }
+
   String getUserToken() {
     return sharedPreferences.getString(AppConstants.token) ?? "";
   }

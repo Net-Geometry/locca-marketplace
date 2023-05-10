@@ -123,6 +123,7 @@ class AppConstants {
   static const String searchHistory = '6ammart_search_history';
   static const String intro = '6ammart_intro';
   static const String notificationCount = '6ammart_notification_count';
+  static const String dmTipIndex = '6ammart_dm_tip_index';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';
@@ -135,7 +136,8 @@ class AppConstants {
 
 
   /// Delivery Tips
-  static List<int> tips = [0, 5, 10, 15, 20, 30, 50];
+  // static List<int> tips = [0, 5, 10, 15, 20, 30, 50];
+  static List<String> tips = ['Not Now' ,'15', '10', '20', '40', 'Custom'];
 
   static List<ChooseUsModel> whyChooseUsList = [
     ChooseUsModel(icon: Images.landingTrusted, title: 'trusted_by_customers_and_store_owners'),

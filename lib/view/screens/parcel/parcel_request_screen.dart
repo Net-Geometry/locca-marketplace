@@ -22,6 +22,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
@@ -70,7 +71,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       if (Get.find<UserController>().userInfoModel == null) {
         Get.find<UserController>().getUserInfo();
       }
-      Get.find<OrderController>().updateTips(-1, notify: false);
+      Get.find<OrderController>().updateTips(
+        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
+      );
     }
   }
 
@@ -170,39 +173,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       Text('delivery_man_tips'.tr, style: robotoMedium),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      Container(
-                        height: 50,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          border: Border.all(color: Theme.of(context).primaryColor),
-                        ),
-                        child: TextField(
-                          controller: _tipController,
-                          onChanged: (String value) {
-                            if(value.isNotEmpty){
-                              orderController.addTips(double.parse(value));
-                            }else{
-                              orderController.addTips(0.0);
-                            }
-                          },
-                          maxLength: 10,
-                          keyboardType: TextInputType.number,
-                          inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))],
-                          decoration: InputDecoration(
-                            hintText: 'enter_amount'.tr,
-                            counterText: '',
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              borderSide: BorderSide.none,
-                            ),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
                       SizedBox(
-                        height: 55,
+                        height: 40,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           shrinkWrap: true,
@@ -214,13 +186,54 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                               isSelected: orderController.selectedTips == index,
                               onTap: () {
                                 orderController.updateTips(index);
-                                orderController.addTips(AppConstants.tips[index].toDouble());
+                                if(orderController.selectedTips != 0 && orderController.selectedTips != 5){
+                                  orderController.addTips(double.parse(AppConstants.tips[index]));
+                                }
                                 _tipController.text = orderController.tips.toString();
                               },
                             );
                           },
                         ),
                       ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                      ListTile(
+                        onTap: () => orderController.toggleDmTipSave(),
+                        leading: Checkbox(
+                          visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                          activeColor: Theme.of(context).primaryColor,
+                          value: orderController.isDmTipSave,
+                          onChanged: (bool? isChecked) => orderController.toggleDmTipSave(),
+                        ),
+                        title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                        contentPadding: EdgeInsets.zero,
+                        visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+                        dense: true,
+                        horizontalTitleGap: 0,
+                      ),
+                      SizedBox(height: orderController.selectedTips == 5 ? Dimensions.paddingSizeDefault : 0),
+
+                      orderController.selectedTips == 5 ? CustomTextField(
+                        hintText: 'enter_amount'.tr,
+                        controller: _tipController,
+                        inputAction: TextInputAction.done,
+                        inputType: TextInputType.number,
+                        onSubmit: (value) {
+                          if(value.isNotEmpty){
+                            orderController.addTips(double.parse(value));
+                          }else{
+                            orderController.addTips(0.0);
+                          }
+                        },
+                        onChanged: (String value) {
+                          if(value.isNotEmpty){
+                            orderController.addTips(double.parse(value));
+                          }else{
+                            orderController.addTips(0.0);
+                          }
+                        },
+                      ) : const SizedBox(),
+
                     ]),
                   );
                 }
@@ -298,6 +311,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   void orderCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount) {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
+      if(Get.find<OrderController>().isDmTipSave){
+        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
+      }
       if(Get.find<ParcelController>().paymentIndex == 1) {
         if(GetPlatform.isWeb) {
           Get.back();

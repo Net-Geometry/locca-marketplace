@@ -81,32 +81,34 @@ class _CartScreenState extends State<CartScreen> {
                                   },
                                 ),
 
+                              Padding(
+                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                                child: TextButton.icon(
+                                  onPressed: (){
+                                    cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
+                                    Get.toNamed(
+                                      RouteHelper.getStoreRoute(cartController.cartList[0].item!.storeId, 'item'),
+                                      arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
+                                    );
+                                  },
+                                  icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
+                                  label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
+                                ),
+                              ),
+
                               Container(
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
-                                  boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 10)]
+                                  boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)]
                                 ),
                                 width: double.infinity,
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                  Padding(
-                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                                    child: TextButton.icon(
-                                      onPressed: (){
-                                        cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
-                                        Get.toNamed(
-                                          RouteHelper.getStoreRoute(cartController.cartList[0].item!.storeId, 'item'),
-                                          arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
-                                        );
-                                      },
-                                      icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
-                                      label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
-                                    ),
-                                  ),
 
                                   GetBuilder<StoreController>(builder: (storeController) {
                                     return storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty ? Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
+                                        const SizedBox(height: Dimensions.paddingSizeSmall),
                                         Padding(
                                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraSmall),
                                           child: Text('you_may_also_like'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),

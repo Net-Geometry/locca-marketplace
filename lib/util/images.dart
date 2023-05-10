@@ -177,4 +177,7 @@ class Images {
   static const String percentCouponOffer = 'assets/image/percent_offer.png';
   static const String freeDelivery = 'assets/image/free_delivery.png';
   static const String money = 'assets/image/money.png';
+  static const String noCoupon = 'assets/image/no_coupon.png';
+  static const String paymentSelect = 'assets/image/payment_select.png';
+  static const String codIcon = 'assets/image/cod_icon.png';
 }

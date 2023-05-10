@@ -10,34 +10,52 @@ class DeliveryOptionButton extends StatelessWidget {
   final String title;
   final double? charge;
   final bool? isFree;
-  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree}) : super(key: key);
+  final int index;
+  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree, required this.index}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(
       builder: (orderController) {
+        bool select = orderController.deliverySelectIndex == index;
         return InkWell(
-          onTap: () => orderController.setOrderType(value),
-          child: Row(
-            children: [
-              Radio(
-                value: value,
-                groupValue: orderController.orderType,
-                materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                onChanged: (String? value) => orderController.setOrderType(value),
-                activeColor: Theme.of(context).primaryColor,
-              ),
-              const SizedBox(width: Dimensions.paddingSizeSmall),
+          onTap: () {
+            orderController.setOrderType(value);
+            orderController.selectDelivery(index);
+          },
+          child: Container(
+            decoration: BoxDecoration(
+              color: select ? Theme.of(context).cardColor : Colors.transparent,
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              border: Border.all(color: select ? Theme.of(context).primaryColor : Colors.transparent),
+              boxShadow: [BoxShadow(color: select ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent, blurRadius: 10)]
+            ),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+            child: Row(
+              children: [
+                Radio(
+                  value: value,
+                  groupValue: orderController.orderType,
+                  materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                  onChanged: (String? value) {
+                    orderController.setOrderType(value);
+                    orderController.selectDelivery(index);
+                  },
+                  activeColor: Theme.of(context).primaryColor,
+                  visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              Text(title, style: robotoRegular),
-              const SizedBox(width: 5),
+                Text(title, style: robotoMedium.copyWith(color: select ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color)),
+                const SizedBox(width: 5),
 
-              Text(
-                '(${(value == 'take_away' || isFree!) ? 'free'.tr : charge != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr})',
-                style: robotoMedium,
-              ),
+                // Text(
+                //   '(${(value == 'take_away' || isFree!) ? 'free'.tr : charge != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr})',
+                //   style: robotoMedium,
+                // ),
 
-            ],
+              ],
+            ),
           ),
         );
       },

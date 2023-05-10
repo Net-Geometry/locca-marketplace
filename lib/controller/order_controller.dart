@@ -18,6 +18,7 @@ import 'package:sixam_mart/data/repository/order_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
@@ -41,11 +42,11 @@ class OrderController extends GetxController implements GetxService {
   int _selectedDateSlot = 0;
   int _selectedTimeSlot = 0;
   double? _distance;
-  int? _addressIndex = -1;
+  int? _addressIndex = 0;
   XFile? _orderAttachment;
   Uint8List? _rawAttachment;
   double _tips = 0.0;
-  int _selectedTips = -1;
+  int _selectedTips = 0;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;
   List<String?>? _refundReasons;
@@ -55,6 +56,8 @@ class OrderController extends GetxController implements GetxService {
   double? _extraCharge;
   String? _cancelReason;
   List<CancellationData>? _orderCancelReasons;
+  int _deliverySelectIndex = 0;
+  bool _isDmTipSave = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -84,6 +87,8 @@ class OrderController extends GetxController implements GetxService {
   double? get extraCharge => _extraCharge;
   String? get cancelReason => _cancelReason;
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
+  int get deliverySelectIndex => _deliverySelectIndex;
+  bool get isDmTipSave => _isDmTipSave;
 
   Future<void> getOrderCancelReasons()async {
     Response response = await orderRepo.getCancelReasons();
@@ -363,13 +368,18 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
+  void selectDelivery(int index){
+    _deliverySelectIndex = index;
+    update();
+  }
+
   void stopLoader() {
     _isLoading = false;
     update();
   }
 
   void clearPrevData(int? zoneID) {
-    _addressIndex = -1;
+    _addressIndex = 0;
     _acceptTerms = true;
     try {
       ZoneData zoneData = Get.find<LocationController>().getUserAddress()!.zoneData!.firstWhere((element) => element.id == zoneID);
@@ -564,12 +574,19 @@ class OrderController extends GetxController implements GetxService {
 
   void updateTips(int index, {bool notify = true}) {
     _selectedTips = index;
-    if(_selectedTips == -1) {
+    if(_selectedTips == 0 || _selectedTips == 5) {
       _tips = 0;
+    }else{
+      _tips = double.parse(AppConstants.tips[index]);
     }
     if(notify) {
       update();
     }
+  }
+
+  void toggleDmTipSave() {
+    _isDmTipSave = !_isDmTipSave;
+    update();
   }
 
 }

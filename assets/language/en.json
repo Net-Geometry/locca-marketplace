@@ -823,5 +823,9 @@
   "if_any_product_is_not_available": "Don’t have cutlery? Restaurant will provide your",
   "more_for_free_delivery": "more for free delivery",
   "on": "On",
-  "on_all_store": "On all store!"
+  "on_all_store": "On all store!",
+  "available_promo": "Available Promo",
+  "no_promo_available": "No Promo Available",
+  "please_add_manually_or_collect_promo_from": "Please add manually or collect promo from",
+  "save_for_later": "Save for later"
 }

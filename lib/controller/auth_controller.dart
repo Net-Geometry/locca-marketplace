@@ -417,6 +417,14 @@ class AuthController extends GetxController implements GetxService {
     return authRepo.getUserToken();
   }
 
+  void saveDmTipIndex(String i){
+    authRepo.saveDmTipIndex(i);
+  }
+
+  String getDmTipIndex() {
+    return authRepo.getDmTipIndex();
+  }
+
   bool setNotificationActive(bool isActive) {
     _notification = isActive;
     authRepo.setNotificationActive(isActive);
