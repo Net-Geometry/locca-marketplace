@@ -52,6 +52,7 @@ dependencies:
   flutter_animarker: ^3.2.0
   sign_in_with_apple: ^4.3.0
   intl: ^0.17.0
+  just_the_tooltip: ^0.0.12
 
 dependency_overrides:
   modal_bottom_sheet: ^3.0.0-pre

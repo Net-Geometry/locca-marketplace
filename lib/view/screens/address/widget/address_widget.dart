@@ -19,17 +19,16 @@ class AddressWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+      padding: EdgeInsets.only(bottom: fromCheckout ? 0 : Dimensions.paddingSizeSmall),
       child: InkWell(
         onTap: onTap as void Function()?,
         child: Container(
           padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault
               : Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(
-            color: fromCheckout ? null : Theme.of(context).cardColor,
+          decoration: fromCheckout ? const BoxDecoration() : BoxDecoration(
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            border: fromCheckout ? Border.all(color: Theme.of(context).disabledColor, width: 1) : null,
-            boxShadow: fromCheckout ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
+            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.start,
             children: [

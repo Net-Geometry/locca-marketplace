@@ -1,7 +1,9 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -428,120 +430,52 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               ),
                             ]),
 
-                            // Container(
-                            //   height: 80, width: context.width,
-                            //   margin: ResponsiveHelper.isMobile(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                            //   decoration: BoxDecoration(
-                            //     color: Theme.of(context).colorScheme.primary.withOpacity(0.2),
-                            //     border: Border.all(width: 1, color: Theme.of(context).colorScheme.primary),
-                            //     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            //   ),
-                            //   child: DropdownButton<int>(
-                            //     isExpanded: true,
-                            //     icon: const Icon(Icons.expand_more),
-                            //     underline: const SizedBox(),
-                            //     value: orderController.addressIndex,
-                            //     items: address.map((newItem) {
-                            //
-                            //       return DropdownMenuItem<int>(
-                            //         value: address.indexOf(newItem),
-                            //         child: Container(
-                            //           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                            //           width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
-                            //           child: AddressWidget(
-                            //             address: Get.find<LocationController>().getUserAddress(),
-                            //             fromAddress: false, fromCheckout: true,
-                            //           ),
-                            //         ),
-                            //       );
-                            //     }).toList(),
-                            //     onChanged: (int? index) {
-                            //       print('===========> :   $index');
-                            //       if(storeController.store!.selfDeliverySystem == 0) {
-                            //         orderController.getDistanceInKM(
-                            //           LatLng(
-                            //             double.parse(/*index == -1 ? locationController.getUserAddress()!.latitude! : */locationController.addressList![index!].latitude!),
-                            //             double.parse(/*index == -1 ? locationController.getUserAddress()!.longitude! : */locationController.addressList![index!].longitude!),
-                            //           ),
-                            //           LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                            //         );
-                            //       }
-                            //       orderController.setAddressIndex(index);
-                            //
-                            //       /*_streetNumberController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.streetNumber ?? '' :*/ locationController.addressList![orderController.addressIndex!].streetNumber ?? '';
-                            //       /*_houseController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.house ?? '' :*/ locationController.addressList![orderController.addressIndex!].house ?? '';
-                            //       /*_floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.floor ?? '' :*/ locationController.addressList![orderController.addressIndex!].floor ?? '';
-                            //
-                            //     },
-                            //   ),
-                            // ),
-
 
                             Container(
-                              height: 45,
+                              constraints: const BoxConstraints(minHeight: 75),
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).primaryColor.withOpacity(0.1),
                               ),
                               child: CustomDropdown<int>(
                                 onChange: (int? value, int index) {
+                                  print('======>>>>>> : $index');
+                                  print('======>>>>>> : ${jsonEncode(address[orderController.addressIndex!])}');
                                   if(storeController.store!.selfDeliverySystem == 0) {
                                     orderController.getDistanceInKM(
                                       LatLng(
-                                        double.parse(index == -1 ? locationController.getUserAddress()!.latitude! : locationController.addressList![index].latitude!),
-                                        double.parse(index == -1 ? locationController.getUserAddress()!.longitude! : locationController.addressList![index].longitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : locationController.addressList![index].latitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : locationController.addressList![index].longitude!),
                                       ),
                                       LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                                     );
                                   }
                                   orderController.setAddressIndex(index);
 
-                                  _streetNumberController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.streetNumber ?? '' : locationController.addressList![orderController.addressIndex!].streetNumber ?? '';
-                                  _houseController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.house ?? '' : locationController.addressList![orderController.addressIndex!].house ?? '';
-                                  _floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.floor ?? '' : locationController.addressList![orderController.addressIndex!].floor ?? '';
+                                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : locationController.addressList![orderController.addressIndex!].streetNumber ?? '';
+                                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : locationController.addressList![orderController.addressIndex!].house ?? '';
+                                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : locationController.addressList![orderController.addressIndex!].floor ?? '';
 
                                 },
                                 dropdownButtonStyle: DropdownButtonStyle(
                                   height: 45,
                                   padding: const EdgeInsets.symmetric(
-                                    vertical: Dimensions.paddingSizeSmall,
+                                    vertical: Dimensions.paddingSizeExtraSmall,
                                     horizontal: Dimensions.paddingSizeExtraSmall,
                                   ),
                                   primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
                                 ),
                                 dropdownStyle: DropdownStyle(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                 ),
                                 items: addressList,
-                                child: Text('hekllo'),
-                                // child: AddressWidget(
-                                //   address: address[orderController.addressIndex!],
-                                //   fromAddress: false, fromCheckout: true,
-                                // ),
+                                child: AddressWidget(
+                                  address: address[orderController.addressIndex!],
+                                  fromAddress: false, fromCheckout: true,
+                                ),
                               ),
                             ),
-
-                            // DropdownButton(
-                            //   value: orderController.addressIndex,
-                            //   items: addressList,
-                            //   itemHeight: ResponsiveHelper.isMobile(context) ? 70 : 85, elevation: 0, iconSize: 30, underline: const SizedBox(),
-                            //   onChanged: (int? index) {
-                            //     if(storeController.store!.selfDeliverySystem == 0) {
-                            //       orderController.getDistanceInKM(
-                            //         LatLng(
-                            //           double.parse(index == -1 ? locationController.getUserAddress()!.latitude! : locationController.addressList![index!].latitude!),
-                            //           double.parse(index == -1 ? locationController.getUserAddress()!.longitude! : locationController.addressList![index!].longitude!),
-                            //         ),
-                            //         LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                            //       );
-                            //     }
-                            //     orderController.setAddressIndex(index);
-                            //
-                            //     _streetNumberController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.streetNumber ?? '' : locationController.addressList![orderController.addressIndex!].streetNumber ?? '';
-                            //     _houseController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.house ?? '' : locationController.addressList![orderController.addressIndex!].house ?? '';
-                            //     _floorController.text = orderController.addressIndex == -1 ? locationController.getUserAddress()!.floor ?? '' : locationController.addressList![orderController.addressIndex!].floor ?? '';
-                            //   },
-                            // ),
                             const SizedBox(height: Dimensions.paddingSizeLarge),
 
                             CustomTextField(
@@ -583,7 +517,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
 
                         //delivery instruction
-                        DeliveryInstructionView(),
+                        const DeliveryInstructionView(),
 
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -599,7 +533,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               Text('preference_time'.tr, style: robotoMedium),
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                              const Icon(Icons.info_outline, size: 18),
+                              JustTheTooltip(
+                                content: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('schedule_time_tool_tip'.tr,),
+                                ),
+                                child: const Icon(Icons.info_outline),
+                              ),
                             ]),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -753,7 +693,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                             Row(children: [
                               Text('delivery_man_tips'.tr, style: robotoMedium),
-                              const Icon(Icons.info_outline)
+
+                              JustTheTooltip(
+                                content: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,),
+                                ),
+                                child: const Icon(Icons.info_outline),
+                              ),
+
                             ]),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
