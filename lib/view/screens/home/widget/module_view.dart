@@ -70,13 +70,7 @@ class ModuleView extends StatelessWidget {
       ) : Center(child: Padding(
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall), child: Text('no_module_found'.tr),
       )) : ModuleShimmer(isEnabled: splashController.moduleList == null),
-      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-      Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-        child: TitleWidget(title: 'deliver_to'.tr),
-      ),
-      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
       GetBuilder<LocationController>(builder: (locationController) {
         List<AddressModel?> addressList = [];
         if(Get.find<AuthController>().isLoggedIn() && locationController.addressList != null) {
@@ -94,36 +88,47 @@ class ModuleView extends StatelessWidget {
             addressList.add(Get.find<LocationController>().getUserAddress());
           }
           addressList.addAll(locationController.addressList!);
-        }else {
-          addressList.add(Get.find<LocationController>().getUserAddress());
         }
-        return (!Get.find<AuthController>().isLoggedIn() || locationController.addressList != null) ? SizedBox(
-          height: 70,
-          child: ListView.builder(
-            physics: const BouncingScrollPhysics(),
-            itemCount: addressList.length,
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-            itemBuilder: (context, index) {
-              return Container(
-                width: 300,
-                padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                child: AddressWidget(
-                  address: addressList[index],
-                  fromAddress: false,
-                  onTap: () {
-                    if(locationController.getUserAddress()!.id != addressList[index]!.id) {
-                      Get.dialog(const CustomLoader(), barrierDismissible: false);
-                      locationController.saveAddressAndNavigate(
-                        addressList[index], false, null, false, ResponsiveHelper.isDesktop(context),
-                      );
-                    }
-                  },
-                ),
-              );
-            },
-          ),
-        ) : AddressShimmer(isEnabled: Get.find<AuthController>().isLoggedIn() && locationController.addressList == null);
+        return (!Get.find<AuthController>().isLoggedIn() || locationController.addressList != null) ? addressList.isNotEmpty ? Column(
+          children: [
+
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+              child: TitleWidget(title: 'deliver_to'.tr),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+            SizedBox(
+              height: 70,
+              child: ListView.builder(
+                physics: const BouncingScrollPhysics(),
+                itemCount: addressList.length,
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                itemBuilder: (context, index) {
+                  return Container(
+                    width: 300,
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                    child: AddressWidget(
+                      address: addressList[index],
+                      fromAddress: false,
+                      onTap: () {
+                        if(locationController.getUserAddress()!.id != addressList[index]!.id) {
+                          Get.dialog(const CustomLoader(), barrierDismissible: false);
+                          locationController.saveAddressAndNavigate(
+                            addressList[index], false, null, false, ResponsiveHelper.isDesktop(context),
+                          );
+                        }
+                      },
+                    ),
+                  );
+                },
+              ),
+            ),
+          ],
+        ) : const SizedBox() : AddressShimmer(isEnabled: Get.find<AuthController>().isLoggedIn() && locationController.addressList == null);
       }),
 
       const PopularStoreView(isPopular: false, isFeatured: true),
