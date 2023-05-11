@@ -40,6 +40,7 @@ import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/slot_widget.dart';
@@ -115,6 +116,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
+      Get.find<OrderController>().clearInstructions();
     }
   }
 
@@ -579,6 +581,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           ]),
                         ) : const SizedBox(),
                         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
+
+                        //delivery instruction
+                        DeliveryInstructionView(),
+
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         // Time Slot
                         widget.storeId == null && storeController.store!.scheduleOrder! ? Container(

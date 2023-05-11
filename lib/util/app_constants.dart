@@ -136,8 +136,12 @@ class AppConstants {
 
 
   /// Delivery Tips
-  // static List<int> tips = [0, 5, 10, 15, 20, 30, 50];
   static List<String> tips = ['Not Now' ,'15', '10', '20', '40', 'Custom'];
+  static List<String> deliveryInstructionList = [
+    'Leave at the door',
+    'Avoid Calling Phone',
+    'come with no sound',
+  ];
 
   static List<ChooseUsModel> whyChooseUsList = [
     ChooseUsModel(icon: Images.landingTrusted, title: 'trusted_by_customers_and_store_owners'),

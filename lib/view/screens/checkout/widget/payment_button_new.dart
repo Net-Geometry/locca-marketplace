@@ -39,22 +39,7 @@ class PaymentButtonNew extends StatelessWidget {
                 ),
               ),
             ]),
-            /*child: ListTile(
-              leading: Image.asset(
-                icon, width: 40, height: 40,
-                color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-              ),
-              title: Text(
-                title,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-              ),
-              subtitle: Text(
-                subtitle,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                maxLines: 1, overflow: TextOverflow.ellipsis,
-              ),
-              trailing: isSelected ? Icon(Icons.check_circle, color: Theme.of(context).primaryColor) : null,
-            ),*/
+
           ),
         ),
       );
