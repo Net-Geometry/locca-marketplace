@@ -144,7 +144,7 @@ class RouteHelper {
   static const String taxiCouponScreen = '/taxi-coupon-screen';
 
 
-  static String getInitialRoute() => initial;
+  static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
   static String getSplashRoute(NotificationBody? body) {
     String data = 'null';
     if(body != null) {
@@ -285,7 +285,7 @@ class RouteHelper {
   static String getTaxiCouponScreen() => taxiCouponScreen;
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => getRoute(const DashboardScreen(pageIndex: 0))),
+    GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
     GetPage(name: splash, page: () {
       NotificationBody? data;
       if(Get.parameters['data'] != 'null') {

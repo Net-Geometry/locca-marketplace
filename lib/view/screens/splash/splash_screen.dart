@@ -90,7 +90,7 @@ class SplashScreenState extends State<SplashScreen> {
                 Get.find<AuthController>().updateToken();
                 await Get.find<WishListController>().getWishList();
                 if (Get.find<LocationController>().getUserAddress() != null) {
-                  Get.offNamed(RouteHelper.getInitialRoute());
+                  Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
                 } else {
                   Get.offNamed(RouteHelper.getAccessLocationRoute('splash'));
                 }

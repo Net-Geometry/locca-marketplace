@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
+import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/bottom_nav_item.dart';
 import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
@@ -21,7 +23,8 @@ import 'widget/running_order_view_widget.dart';
 
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
-  const DashboardScreen({Key? key, required this.pageIndex}) : super(key: key);
+  final bool fromSplash;
+  const DashboardScreen({Key? key, required this.pageIndex, this.fromSplash = false}) : super(key: key);
 
   @override
   DashboardScreenState createState() => DashboardScreenState();
@@ -42,9 +45,11 @@ class DashboardScreenState extends State<DashboardScreen> {
   void initState() {
     super.initState();
 
+    print('------------from splash------------> ${widget.fromSplash}');
     _isLogin = Get.find<AuthController>().isLoggedIn();
 
     if(_isLogin){
+      suggestAddressBottomSheet();
       Get.find<OrderController>().getRunningOrders(1);
     }
 
@@ -68,6 +73,23 @@ class DashboardScreenState extends State<DashboardScreen> {
     /*if(GetPlatform.isMobile) {
       NetworkInfo.checkConnectivity(_scaffoldKey.currentContext);
     }*/
+
+  }
+
+  Future<void> suggestAddressBottomSheet() async {
+
+    bool active = await Get.find<LocationController>().checkLocationActive();
+    if(widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active){
+      Future.delayed(const Duration(seconds: 1), () {
+        showModalBottomSheet(
+          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+          builder: (con) => const AddressBottomSheet(),
+        ).then((value) {
+          Get.find<LocationController>().hideSuggestedLocation();
+          setState(() {});
+        });
+      });
+    }
   }
 
   @override
@@ -110,22 +132,19 @@ class DashboardScreenState extends State<DashboardScreen> {
           return Scaffold(
             key: _scaffoldKey,
 
-            floatingActionButton: ResponsiveHelper.isDesktop(context) ? null :
-            (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : FloatingActionButton(
+            floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion) ? null
+                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty)
+                ? const SizedBox() : FloatingActionButton(
                   elevation: 5,
                   backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                   onPressed: () {
-                    // if(Get.find<SplashController>().module != null) {
                       _setPage(2);
-                    // }else{
-                    //   showCustomSnackBar('please_select_any_module'.tr);
-                    // }
                   },
                   child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
                 ),
             floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
 
-            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? const SizedBox()
+            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion) ? const SizedBox()
                 : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() :  BottomAppBar(
                   elevation: 5,
                   notchMargin: 5,
@@ -156,7 +175,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                   },
                 ),
 
-              persistentContentHeight: 100 ,
+              persistentContentHeight:  (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion) ? 0 : 100 ,
 
               onIsContractedCallback: () {
                 if(!orderController.showOneOrder) {
@@ -171,7 +190,8 @@ class DashboardScreenState extends State<DashboardScreen> {
 
               enableToggle: true,
 
-              expandableContent: (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
+              expandableContent: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && !ResponsiveHelper.isDesktop(context)) ?  const SizedBox()
+                  : (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
                   || orderController.runningOrderModel!.orders!.isEmpty || !orderController.showBottomSheet) ? const SizedBox()
                   : Dismissible(
                       key: UniqueKey(),

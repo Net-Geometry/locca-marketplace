@@ -564,7 +564,7 @@ class OrderController extends GetxController implements GetxService {
     return isSuccess;
   }
 
-  Future<double?> getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng, {bool isDuration = false, bool isRiding = false}) async {
+  Future<double?> getDistanceInKM(LatLng originLatLng, LatLng destinationLatLng, {bool isDuration = false, bool isRiding = false, bool fromDashboard = false}) async {
     _distance = -1;
     Response response = await orderRepo.getDistanceInMeter(originLatLng, destinationLatLng, isRiding);
     try {
@@ -587,7 +587,9 @@ class OrderController extends GetxController implements GetxService {
           destinationLatLng.latitude, destinationLatLng.longitude) / 1000;
       }
     }
-    await getExtraCharge(_distance);
+    if(!fromDashboard) {
+      await getExtraCharge(_distance);
+    }
 
     update();
     return _distance;

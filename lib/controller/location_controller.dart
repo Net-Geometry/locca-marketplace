@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -48,6 +49,7 @@ class LocationController extends GetxController implements GetxService {
   GoogleMapController? _mapController;
   List<PredictionModel> _predictionList = [];
   bool _updateAddAddressData = true;
+  bool _showLocationSuggestion = true;
 
 
   List<PredictionModel> get predictionList => _predictionList;
@@ -64,7 +66,12 @@ class LocationController extends GetxController implements GetxService {
   bool get inZone => _inZone;
   int get zoneID => _zoneID;
   bool get buttonDisabled => _buttonDisabled;
+  bool get showLocationSuggestion => _showLocationSuggestion;
   GoogleMapController? get mapController => _mapController;
+
+  void hideSuggestedLocation(){
+    _showLocationSuggestion = !_showLocationSuggestion;
+  }
 
   Future<AddressModel> getCurrentLocation(bool fromAddress, {GoogleMapController? mapController, LatLng? defaultLatLng, bool notify = true}) async {
     _loading = true;
@@ -511,6 +518,31 @@ class LocationController extends GetxController implements GetxService {
       Get.dialog(const PermissionDialog());
     }else {
       onTap();
+    }
+  }
+
+  Future<bool> checkLocationActive() async {
+    bool isActiveLocation = await Geolocator.isLocationServiceEnabled();
+
+    if(isActiveLocation) {
+      AddressModel currentAddress = await getCurrentLocation(true);
+      AddressModel? selectedAddress = getUserAddress();
+
+      double? distance = await Get.find<OrderController>().getDistanceInKM(
+        LatLng(double.parse(currentAddress.latitude!), double.parse(currentAddress.longitude!)),
+        LatLng(double.parse(selectedAddress!.latitude!), double.parse(selectedAddress.longitude!)),
+        fromDashboard: true,
+      );
+      if (kDebugMode) {
+        print('======== distance is : $distance');
+      }
+      if(distance! > 1){
+        return true;
+      }else{
+        return false;
+      }
+    }else{
+      return false;
     }
   }
 
