@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
@@ -291,68 +292,103 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       width: Dimensions.webMaxWidth,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        widget.storeId != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Text('your_prescription'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.paddingSizeSmall),
+                        widget.storeId != null ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                          SizedBox(
-                            height: 120,
-                            child: ListView.builder(
-                              scrollDirection: Axis.horizontal,
-                              physics: const BouncingScrollPhysics(),
-                              itemCount: storeController.pickedPrescriptions.length+1,
-                              itemBuilder: (context, index) {
-                                XFile? file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
-                                if(index == storeController.pickedPrescriptions.length) {
-                                  return InkWell(
-                                    onTap: () => Get.bottomSheet(const CameraButtonSheet()),
-                                    child: Container(
-                                      height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                      border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                                    ),
-                                      child: Container(
-                                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                                        decoration: BoxDecoration(
-                                          border: Border.all(width: 2, color: Theme.of(context).primaryColor),
-                                          shape: BoxShape.circle,
+                            Row(children: [
+                              Text('your_prescription'.tr, style: robotoMedium),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                              JustTheTooltip(
+                                backgroundColor: Colors.black87,
+                                content: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Text('prescription_tool_tip'.tr, style: robotoRegular.copyWith(color: Colors.white)),
+                                ),
+                                child: const Icon(Icons.info_outline),
+                              ),
+                            ]),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            SizedBox(
+                              height: 120,
+                              child: ListView.builder(
+                                scrollDirection: Axis.horizontal,
+                                physics: const BouncingScrollPhysics(),
+                                itemCount: storeController.pickedPrescriptions.length+1,
+                                itemBuilder: (context, index) {
+                                  XFile? file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
+                                  if(index == storeController.pickedPrescriptions.length) {
+                                    return InkWell(
+                                      onTap: () => Get.bottomSheet(const CameraButtonSheet()),
+                                      child: DottedBorder(
+                                        color: Theme.of(context).primaryColor,
+                                        strokeWidth: 1,
+                                        strokeCap: StrokeCap.butt,
+                                        dashPattern: const [5, 5],
+                                        padding: const EdgeInsets.all(0),
+                                        borderType: BorderType.RRect,
+                                        radius: const Radius.circular(Dimensions.radiusDefault),
+                                        child: Container(
+                                          height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                         ),
-                                        child: Icon(Icons.camera_alt, color: Theme.of(context).primaryColor),
+                                          child:  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                            Icon(Icons.cloud_upload, color: Theme.of(context).disabledColor, size: 38),
+                                            Text('upload_your_prescription'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,),
+                                          ]),
+                                        ),
+                                      ),
+                                    );
+                                  }
+                                  return Container(
+                                    margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    ),
+                                    child: DottedBorder(
+                                      color: Theme.of(context).primaryColor,
+                                      strokeWidth: 1,
+                                      strokeCap: StrokeCap.butt,
+                                      dashPattern: const [5, 5],
+                                      padding: const EdgeInsets.all(0),
+                                      borderType: BorderType.RRect,
+                                      radius: const Radius.circular(Dimensions.radiusDefault),
+                                      child: Padding(
+                                        padding: const EdgeInsets.all(5.0),
+                                        child: Stack(children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                            child: GetPlatform.isWeb ? Image.network(
+                                              file!.path, width: 150, height: 120, fit: BoxFit.cover,
+                                            ) : Image.file(
+                                              File(file!.path), width: 150, height: 120, fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                          Positioned(
+                                            right: 0, top: 0,
+                                            child: InkWell(
+                                              onTap: () => storeController.removePrescriptionImage(index),
+                                              child: const Padding(
+                                                padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                                child: Icon(Icons.delete_forever, color: Colors.red),
+                                              ),
+                                            ),
+                                          ),
+                                        ]),
                                       ),
                                     ),
                                   );
-                                }
-                                return Container(
-                                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  ),
-                                  child: Stack(children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                      child: GetPlatform.isWeb ? Image.network(
-                                        file!.path, width: 150, height: 120, fit: BoxFit.cover,
-                                      ) : Image.file(
-                                        File(file!.path), width: 150, height: 120, fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                    Positioned(
-                                      right: 0, top: 0,
-                                      child: InkWell(
-                                        onTap: () => storeController.removePrescriptionImage(index),
-                                        child: const Padding(
-                                          padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                          child: Icon(Icons.delete_forever, color: Colors.red),
-                                        ),
-                                      ),
-                                    ),
-                                  ]),
-                                );
-                              },
+                                },
+                              ),
                             ),
-                          ),
-                        ]) : const SizedBox(),
+                          ]),
+                        ) : const SizedBox(),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         // delivery option
@@ -530,9 +566,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                               JustTheTooltip(
+                                backgroundColor: Colors.black87,
                                 content: Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: Text('schedule_time_tool_tip'.tr,),
+                                  child: Text('schedule_time_tool_tip'.tr,style: robotoRegular.copyWith(color: Colors.white)),
                                 ),
                                 child: const Icon(Icons.info_outline),
                               ),
@@ -691,9 +728,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               Text('delivery_man_tips'.tr, style: robotoMedium),
 
                               JustTheTooltip(
+                                backgroundColor: Colors.black87,
                                 content: Padding(
                                   padding: const EdgeInsets.all(8.0),
-                                  child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,),
+                                  child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,style: robotoRegular.copyWith(color: Colors.white)),
                                 ),
                                 child: const Icon(Icons.info_outline),
                               ),
@@ -764,7 +802,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                           ]),
                         ) : const SizedBox.shrink(),
-                        SizedBox(height: (orderController.orderType != 'take_away'
+                        SizedBox(height: (orderController.orderType != 'take_away' && widget.storeId == null
                             && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeSmall : 0),
 
 

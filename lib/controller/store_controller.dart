@@ -36,7 +36,7 @@ class StoreController extends GetxController implements GetxService {
   String _type = 'all';
   String _searchType = 'all';
   String _searchText = '';
-  bool _currentState = false;
+  bool _currentState = true;
   bool _showFavButton = true;
   List<XFile> _pickedPrescriptions = [];
   RecommendedItemModel? _recommendedItemModel;
@@ -89,7 +89,7 @@ class StoreController extends GetxController implements GetxService {
   }
 
   void showButtonAnimation(){
-    Future.delayed(const Duration(milliseconds: 600), () {
+    Future.delayed(const Duration(seconds: 3), () {
       _currentState = true;
       update();
     });

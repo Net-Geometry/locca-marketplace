@@ -181,4 +181,5 @@ class Images {
   static const String paymentSelect = 'assets/image/payment_select.png';
   static const String codIcon = 'assets/image/cod_icon.png';
   static const String animateDeliveryMan = 'assets/image/delivery-man.gif';
+  static const String prescriptionIcon = 'assets/image/predcription_icon.png';
 }

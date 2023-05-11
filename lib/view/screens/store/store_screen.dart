@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
@@ -319,34 +320,44 @@ class _StoreScreenState extends State<StoreScreen> {
           return Visibility(
             visible: storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
                 && (storeController.store != null && storeController.store!.prescriptionOrder!) && Get.find<SplashController>().configModel!.prescriptionStatus!,
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
+            child: Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.5), blurRadius: 10, offset: const Offset(2, 2))],
+              ),
+              child: Row(mainAxisSize: MainAxisSize.min, children: [
 
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 800),
-                width: storeController.currentState == false ? 0 : ResponsiveHelper.isDesktop(context) ? 180 : 150,
-                height: 30,
-                curve: Curves.linear,
-                decoration: BoxDecoration(
-                  color: Theme.of(context).textTheme.bodyLarge!.color,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                ),
-                child: storeController.currentState ? Center(
-                  child: Text(
-                    'prescription_order'.tr, textAlign: TextAlign.center,
-                    style: robotoMedium.copyWith(color: Theme.of(context).cardColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+                AnimatedContainer(
+                  duration: const Duration(milliseconds: 800),
+                  width: storeController.currentState == true ? 0 : ResponsiveHelper.isDesktop(context) ? 180 : 150,
+                  height: 30,
+                  curve: Curves.linear,
+                  child:  Center(
+                    child: Text(
+                      'prescription_order'.tr, textAlign: TextAlign.center,
+                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                ) : const SizedBox(),
-              ),
-              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-              FloatingActionButton(
-                onPressed: () => Get.toNamed(
-                  RouteHelper.getCheckoutRoute('prescription', storeId: storeController.store!.id),
-                  arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeController.store!.id),
                 ),
-                child: Icon(Icons.assignment_outlined, size: 20, color: Theme.of(context).cardColor),
-              ),
-            ]),
+
+                InkWell(
+                  onTap: () => Get.toNamed(
+                    RouteHelper.getCheckoutRoute('prescription', storeId: storeController.store!.id),
+                    arguments: CheckoutScreen(fromCart: false, cartList: null, storeId: storeController.store!.id),
+                  ),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    ),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    child: Image.asset(Images.prescriptionIcon, height: 25, width: 25),
+                  ),
+                ),
+
+              ]),
+            ),
           );
         }
       ),

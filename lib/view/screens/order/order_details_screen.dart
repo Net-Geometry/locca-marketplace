@@ -336,7 +336,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Container(
+                parcel || orderController.orderDetails!.isNotEmpty ? Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -361,8 +361,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       },
                     ),
                   ]),
-                ),
-                SizedBox(height: parcel ? Dimensions.paddingSizeLarge : 0),
+                ) : const SizedBox(),
+                SizedBox(height: parcel &&  orderController.orderDetails!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
 
                 (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
                 && order.orderAttachment!.isNotEmpty) ? Container(
