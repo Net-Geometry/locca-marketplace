@@ -137,4 +137,25 @@ class DateConverter {
     return DateFormat('${_timeFormatter()} | d-MMM-yyyy ').format(dateTime.toLocal());
   }
 
+  static bool isBeforeTime(String? dateTime) {
+    if(dateTime == null) {
+      return false;
+    }
+    DateTime scheduleTime = dateTimeStringToDate(dateTime);
+    return scheduleTime.isBefore(DateTime.now());
+  }
+
+  static int differenceInMinute(String? deliveryTime, String? orderTime, int? processingTime, String? scheduleAt) {
+    // 'min', 'hours', 'days'
+    int minTime = processingTime ?? 0;
+    if(deliveryTime != null && deliveryTime.isNotEmpty && processingTime == null) {
+      try {
+        List<String> timeList = deliveryTime.split('-'); // ['15', '20']
+        minTime = int.parse(timeList[0]);
+      }catch(_) {}
+    }
+    DateTime deliveryTime0 = dateTimeStringToDate(scheduleAt ?? orderTime!).add(Duration(minutes: minTime));
+    return deliveryTime0.difference(DateTime.now()).inMinutes;
+  }
+
 }
