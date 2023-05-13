@@ -323,6 +323,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                     Row(children: [
+                      discount! > 0 ? Text(
+                        PriceConverter.convertPrice(
+                          (price * itemController.quantity!) + addonsCost,
+                        ), textDirection: TextDirection.ltr,
+                        style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
+                      ) : const SizedBox(),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                       Text(
                           PriceConverter.convertPrice(
                             (price * itemController.quantity!) + addonsCost,
@@ -330,14 +338,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                           ),
                           style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                         ),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      discount! > 0 ? Text(
-                        PriceConverter.convertPrice(
-                          (price * itemController.quantity!) + addonsCost,
-                        ), textDirection: TextDirection.ltr,
-                        style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
-                      ) : const SizedBox(),
                     ]),
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeSmall),

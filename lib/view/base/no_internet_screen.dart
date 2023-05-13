@@ -31,7 +31,7 @@ class NoInternetScreen extends StatelessWidget {
             ),
             const SizedBox(height: 40),
 
-            InkWell(
+            GestureDetector(
               onTap: () async {
                 if(await Connectivity().checkConnectivity() != ConnectivityResult.none) {
                 Get.off((_) => child!);
@@ -43,7 +43,9 @@ class NoInternetScreen extends StatelessWidget {
                   color: Theme.of(context).primaryColor,
                 ),
                 padding: const EdgeInsets.all(10),
-                child: Center(child: Icon(Icons.refresh, size: 34, color: Theme.of(context).cardColor)),
+                child: InkWell(
+                  child: Center(child: Icon(Icons.refresh, size: 34, color: Theme.of(context).cardColor)),
+                ),
               ),
             ),
 

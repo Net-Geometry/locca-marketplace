@@ -17,6 +17,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/auth/widget/guest_button.dart';
 import 'package:flutter/material.dart';
@@ -84,27 +85,36 @@ class SignInScreenState extends State<SignInScreen> {
         }
       },
       child: Scaffold(
-        appBar: (ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : !widget.exitFromApp ? AppBar(leading: IconButton(
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
+        appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
           onPressed: () => Get.back(),
           icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
-        ), elevation: 0, backgroundColor: Colors.transparent) : null) as PreferredSizeWidget?,
+        ), elevation: 0, backgroundColor: Colors.transparent) : null),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Center(
           child: Scrollbar(
             child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
-              child: FooterView(child: Center(
+              child: Center(
                 child: Container(
-                  width: context.width > 700 ? 700 : context.width,
-                  padding: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+                  width: context.width > 700 ? 500 : context.width,
+                  padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
                   margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
                   decoration: context.width > 700 ? BoxDecoration(
                     color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+                    boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
                   ) : null,
                   child: GetBuilder<AuthController>(builder: (authController) {
 
                     return Column(children: [
+
+                      ResponsiveHelper.isDesktop(context) ? Align(
+                        alignment: Alignment.topRight,
+                        child: IconButton(
+                          onPressed: () => Get.back(),
+                          icon: const Icon(Icons.clear),
+                        ),
+                      ) : const SizedBox(),
 
                       Image.asset(Images.logo, width: 125),
                       // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
@@ -202,7 +212,14 @@ class SignInScreenState extends State<SignInScreen> {
                         Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
                         InkWell(
-                          onTap: () => Get.toNamed(RouteHelper.getSignUpRoute()),
+                          onTap: () {
+                            if(ResponsiveHelper.isDesktop(context)){
+                              Get.back();
+                              Get.dialog(const SignUpScreen());
+                            }else{
+                              Get.toNamed(RouteHelper.getSignUpRoute());
+                            }
+                          },
                           child: Padding(
                             padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
@@ -218,7 +235,7 @@ class SignInScreenState extends State<SignInScreen> {
                     ]);
                   }),
                 ),
-              )),
+              ),
             ),
           ),
         )),

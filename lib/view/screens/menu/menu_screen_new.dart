@@ -128,7 +128,8 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ) ? PortionWidget(
                       icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
-                    suffix: '${Get.find<UserController>().userInfoModel!.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
+                    hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
+                    suffix: '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
                   ) : const SizedBox(),
 
                   (Get.find<SplashController>().configModel!.customerWalletStatus == 1 ) ? PortionWidget(

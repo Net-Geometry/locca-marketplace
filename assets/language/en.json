@@ -842,5 +842,9 @@
   "upload_your_prescription": "Upload Your Prescription",
   "prescription_tool_tip": "Note : Please upload a doctor verified prescription and you can upload jpg, Png or PDF",
   "visit_loyalty_points": "Visit Loyalty Points",
-  "points_after_completing_this_order": "points after completing this order"
+  "points_after_completing_this_order": "points after completing this order",
+  "driving_license_number": "Driving license number",
+  "nid_number": "NID number",
+  "estimated_delivery_time": "Estimated Delivery Time",
+  "this_item_will_be_shown_in_the_user_app_website": "This item will be shown in the user app & website"
 }

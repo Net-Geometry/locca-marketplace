@@ -44,11 +44,14 @@ class CouponBottomSheet extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: couponController.couponList!.length,
                 itemBuilder: (context, index){
-                  return InkWell(
-                    onTap: () {
-                      Get.back(result: couponController.couponList![index].code);
-                    },
-                    child: CouponCard(couponController: couponController, index: index),
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: InkWell(
+                      onTap: () {
+                        Get.back(result: couponController.couponList![index].code);
+                      },
+                      child: CouponCard(couponController: couponController, index: index),
+                    ),
                   );
                 }) : Column(
                   children: [

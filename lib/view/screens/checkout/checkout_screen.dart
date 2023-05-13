@@ -80,6 +80,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   List<CartModel?>? _cartList;
   late bool _isWalletActive;
 
+  List<AddressModel> _address = [];
+
   @override
   void initState() {
     super.initState();
@@ -139,7 +141,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = [];
-          List<AddressModel> address = [];
+          
           addressList.add(DropdownItem<int>(value: 0, child: SizedBox(
             width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
             child: AddressWidget(
@@ -147,12 +149,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               fromAddress: false, fromCheckout: true,
             ),
           )));
-          address.add(locationController.getUserAddress()!);
+          _address.add(locationController.getUserAddress()!);
           if(locationController.addressList != null && storeController.store != null) {
             for(int index=0; index<locationController.addressList!.length; index++) {
               if(locationController.addressList![index].zoneIds!.contains(storeController.store!.zoneId)) {
 
-                address.add(locationController.addressList![index]);
+                _address.add(locationController.addressList![index]);
 
                 addressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
                   width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
@@ -475,17 +477,17 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                   if(storeController.store!.selfDeliverySystem == 0) {
                                     orderController.getDistanceInKM(
                                       LatLng(
-                                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : address[index].latitude!),
-                                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : address[index].longitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : _address[index].latitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : _address[index].longitude!),
                                       ),
                                       LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                                     );
                                   }
                                   orderController.setAddressIndex(index);
 
-                                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : address[orderController.addressIndex!].streetNumber ?? '';
-                                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : address[orderController.addressIndex!].house ?? '';
-                                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : address[orderController.addressIndex!].floor ?? '';
+                                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : _address[orderController.addressIndex!].streetNumber ?? '';
+                                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : _address[orderController.addressIndex!].house ?? '';
+                                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : _address[orderController.addressIndex!].floor ?? '';
 
                                 },
                                 dropdownButtonStyle: DropdownButtonStyle(
@@ -503,7 +505,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                                 items: addressList,
                                 child: AddressWidget(
-                                  address: address[orderController.addressIndex!],
+                                  address: _address[orderController.addressIndex!],
                                   fromAddress: false, fromCheckout: true,
                                 ),
                               ),
@@ -1120,8 +1122,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
         else {
 
-          AddressModel? address = orderController.addressIndex == -1 ? Get.find<LocationController>().getUserAddress()
-              : locationController.addressList![orderController.addressIndex!];
+          AddressModel? address = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
+              : _address[orderController.addressIndex!];
 
           if(widget.storeId == null){
             List<Cart> carts = [];

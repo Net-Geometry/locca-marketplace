@@ -16,6 +16,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/screens/auth/widget/custom_time_picker.dart';
 import 'package:sixam_mart/view/screens/auth/widget/select_location_view.dart';
 
 class StoreRegistrationScreen extends StatefulWidget {
@@ -50,6 +51,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final FocusNode _confirmPasswordFocus = FocusNode();
 
   String? _countryDialCode;
+  bool firstTime = true;
 
   @override
   void initState() {
@@ -65,9 +67,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: (){
-        if(Get.find<AuthController>().dmStatus == 0.4){
+        if(Get.find<AuthController>().dmStatus == 0.4 && firstTime){
           Get.find<AuthController>().storeStatusChange(0.4);
+          firstTime = false;
+          print('mmmmmmmmm');
         }else{
+          print('isdihgfh');
           Get.back();
         }
       }),
@@ -83,7 +88,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  authController.storeStatus == 0.4 ? 'provide_store_information_to_proceed_next'.tr : 'provide_owner_information_to_confirm!'.tr,
+                  authController.storeStatus == 0.4 ? 'provide_store_information_to_proceed_next'.tr : 'provide_owner_information_to_confirm'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                 ),
 
@@ -100,7 +105,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               child: SingleChildScrollView(
                   padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
                   child: FooterView(
-                    child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    child: SizedBox(width: Dimensions.webMaxWidth, child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                       Visibility(
                         visible: authController.storeStatus == 0.4,
@@ -108,24 +113,27 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
                           Row(children: [
                             Expanded(flex: 4, child:  Align(alignment: Alignment.center, child: Stack(children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                child: authController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
-                                  authController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
-                                ) : Image.file(
-                                  File(authController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
-                                ) : SizedBox(
-                                  width: 150, height: 120,
-                                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Padding(
+                                padding: const EdgeInsets.all(5.0),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  child: authController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
+                                    authController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
+                                  ) : Image.file(
+                                    File(authController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
+                                  ) : SizedBox(
+                                    width: 150, height: 120,
+                                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                    Icon(Icons.camera_alt, size: 38, color: Theme.of(context).disabledColor),
-                                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                                      Icon(Icons.camera_alt, size: 38, color: Theme.of(context).disabledColor),
+                                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                    Text(
-                                      'upload_store_logo'.tr,
-                                      style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,
-                                    ),
-                                  ]),
+                                      Text(
+                                        'upload_store_logo'.tr,
+                                        style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,
+                                      ),
+                                    ]),
+                                  ),
                                 ),
                               ),
                               Positioned(
@@ -160,24 +168,27 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 
                             Expanded(flex: 6, child: Stack(children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                child: authController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
-                                  authController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
-                                ) : Image.file(
-                                  File(authController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
-                                ) : SizedBox(
-                                  width: context.width, height: 120,
-                                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Padding(
+                                padding: const EdgeInsets.all(5.0),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  child: authController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
+                                    authController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
+                                  ) : Image.file(
+                                    File(authController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
+                                  ) : SizedBox(
+                                    width: context.width, height: 120,
+                                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                    Icon(Icons.camera_alt, size: 38, color: Theme.of(context).disabledColor),
-                                    const SizedBox(height: Dimensions.paddingSizeSmall),
+                                      Icon(Icons.camera_alt, size: 38, color: Theme.of(context).disabledColor),
+                                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                    Text(
-                                      'upload_store_cover'.tr,
-                                      style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,
-                                    ),
-                                  ]),
+                                      Text(
+                                        'upload_store_cover'.tr,
+                                        style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,
+                                      ),
+                                    ]),
+                                  ),
                                 ),
                               ),
                               Positioned(
@@ -245,6 +256,17 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             isAmount: true,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          // CustomButton(
+                          //   buttonText: 'test',
+                          //   onPressed: (){
+                          //     Get.dialog(CustomTimePicker(
+                          //       minTimeController: _minTimeController, maxTimeController: _maxTimeController, minTimeFocus: _minTimeFocus,
+                          //       maxTimeFocus: _maxTimeFocus,
+                          //     ));
+                          //   },
+                          // ),
+
 
                           Row(children: [
                             Expanded(child: CustomTextField(
@@ -370,7 +392,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             nextFocus: _confirmPasswordFocus,
                             inputType: TextInputType.visiblePassword,
                             isPassword: true,
-                            showTitle: true,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -380,7 +401,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             focusNode: _confirmPasswordFocus,
                             inputType: TextInputType.visiblePassword,
                             isPassword: true,
-                            showTitle: true,
                           ),
 
                         ]),
@@ -388,7 +408,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    ]))),
+                    ])),
                   ),
                 ),
             ),
@@ -439,6 +459,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               showCustomSnackBar('set_store_location'.tr);
             }else{
               authController.storeStatusChange(0.8);
+              firstTime = true;
             }
           }else{
             if(fName.isEmpty) {

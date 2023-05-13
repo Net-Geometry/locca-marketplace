@@ -22,7 +22,7 @@ class ConditionCheckBox extends StatelessWidget {
       ) : const SizedBox(),
 
       fromSignUp ? const SizedBox() : Text( '*', style: robotoRegular),
-      Text('by_login_i_agree_with_all_the'.tr, style: robotoRegular),
+      Text('by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
       InkWell(
         onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),

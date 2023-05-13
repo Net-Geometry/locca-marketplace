@@ -98,7 +98,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
             padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
             physics: const BouncingScrollPhysics(),
             child: FooterView(
-              child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
 
                 Column(children: [
@@ -245,7 +245,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                   Visibility(
                     visible: authController.dmStatus != 0.4,
-                    child: Column(children: [
+                    child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, children: [
 
                       Row(children: [
                         Expanded(child: Container(
@@ -347,7 +347,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        hintText: 'identity_number'.tr,
+                        hintText: authController.identityTypeIndex == 0 ? 'identity_number'.tr
+                            : authController.identityTypeIndex == 1 ? 'driving_license_number'.tr : 'nid_number'.tr,
                         controller: _identityNumberController,
                         focusNode: _identityNumberNode,
                         inputAction: TextInputAction.done,
@@ -369,7 +370,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                                 strokeWidth: 1,
                                 strokeCap: StrokeCap.butt,
                                 dashPattern: const [5, 5],
-                                padding: const EdgeInsets.all(0),
+                                padding: const EdgeInsets.all(5),
                                 borderType: BorderType.RRect,
                                 radius: const Radius.circular(Dimensions.radiusDefault),
                                 child: SizedBox(
@@ -382,32 +383,37 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               ),
                             );
                           }
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                            decoration: BoxDecoration(
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            ),
-                            child: Stack(children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                child: GetPlatform.isWeb ? Image.network(
-                                  file!.path, width: double.infinity, height: 120, fit: BoxFit.cover,
-                                ) : Image.file(
-                                  File(file!.path), width: double.infinity, height: 120, fit: BoxFit.cover,
-                                ),
-                              ),
-                              Positioned(
-                                right: 0, top: 0,
-                                child: InkWell(
-                                  onTap: () => authController.removeIdentityImage(index),
-                                  child: const Padding(
-                                    padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                    child: Icon(Icons.delete_forever, color: Colors.red),
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                            child: DottedBorder(
+                              color: Theme.of(context).primaryColor,
+                              strokeWidth: 1,
+                              strokeCap: StrokeCap.butt,
+                              dashPattern: const [5, 5],
+                              padding: const EdgeInsets.all(5),
+                              borderType: BorderType.RRect,
+                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              child: Stack(children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  child: GetPlatform.isWeb ? Image.network(
+                                    file!.path, width: double.infinity, height: 120, fit: BoxFit.cover,
+                                  ) : Image.file(
+                                    File(file!.path), width: double.infinity, height: 120, fit: BoxFit.cover,
                                   ),
                                 ),
-                              ),
-                            ]),
+                                Positioned(
+                                  right: 0, top: 0,
+                                  child: InkWell(
+                                    onTap: () => authController.removeIdentityImage(index),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                      child: Icon(Icons.delete_forever, color: Colors.red),
+                                    ),
+                                  ),
+                                ),
+                              ]),
+                            ),
                           );
                         },
                       ),
@@ -421,7 +427,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                 (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? buttonView() : const SizedBox() ,
 
-              ]))),
+              ])),
             ),
           )),
 
@@ -471,7 +477,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 showCustomSnackBar('enter_a_valid_phone_number'.tr);
               }else if(password.isEmpty) {
                 showCustomSnackBar('enter_password_for_delivery_man'.tr);
-              }else if(!authController.spatialCheck && !authController.lowercaseCheck && !authController.uppercaseCheck && !authController.numberCheck && !authController.lengthCheck) {
+              }else if(!authController.spatialCheck || !authController.lowercaseCheck || !authController.uppercaseCheck || !authController.numberCheck || !authController.lengthCheck) {
                 showCustomSnackBar('provide_valid_password'.tr);
               }else {
                 authController.dmStatusChange(0.8);
