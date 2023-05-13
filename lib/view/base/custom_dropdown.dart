@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../util/dimensions.dart';
+
 class CustomDropdown<T> extends StatefulWidget {
   /// the child widget for the button, this will be ignored if text is supplied
   final Widget child;
@@ -51,8 +53,7 @@ class CustomDropdownState<T> extends State<CustomDropdown<T?>>
   void initState() {
     super.initState();
 
-    _animationController =
-        AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 200));
     _expandAnimation = CurvedAnimation(
       parent: _animationController,
       curve: Curves.easeInOut,
@@ -72,33 +73,29 @@ class CustomDropdownState<T> extends State<CustomDropdown<T?>>
       child: SizedBox(
         width: style.width,
         height: style.height,
-        child: OutlinedButton(
-          style: OutlinedButton.styleFrom(
-            padding: style.padding,
-            backgroundColor: style.backgroundColor,
-            elevation: style.elevation,
-            foregroundColor: style.primaryColor,
-            shape: style.shape as OutlinedBorder?,
-          ),
-          onPressed: _toggleDropdown,
-          child: Row(
-            mainAxisAlignment:
-            style.mainAxisAlignment ?? MainAxisAlignment.center,
-            textDirection:
-            widget.leadingIcon ? TextDirection.rtl : TextDirection.ltr,
-            mainAxisSize: MainAxisSize.max,
-            children: [
-              if (_currentIndex == -1) ...[
-                Expanded(child: widget.child),
-              ] else ...[
-                Expanded(child: widget.items[_currentIndex]),
+        child: InkWell(
+          onTap: _toggleDropdown,
+          child: Padding(
+            padding: const EdgeInsets.all(5),
+            child: Row(
+              mainAxisAlignment:
+              style.mainAxisAlignment ?? MainAxisAlignment.center,
+              textDirection:
+              widget.leadingIcon ? TextDirection.rtl : TextDirection.ltr,
+              mainAxisSize: MainAxisSize.max,
+              children: [
+                if (_currentIndex == -1) ...[
+                  Expanded(child: widget.child),
+                ] else ...[
+                  Expanded(child: widget.items[_currentIndex]),
+                ],
+                if (!widget.hideIcon)
+                  RotationTransition(
+                    turns: _rotateAnimation,
+                    child: widget.icon ?? const Icon(Icons.expand_more),
+                  ),
               ],
-              if (!widget.hideIcon)
-                RotationTransition(
-                  turns: _rotateAnimation,
-                  child: widget.icon ?? const Icon(Icons.expand_more),
-                ),
-            ],
+            ),
           ),
         ),
       ),
@@ -135,8 +132,7 @@ class CustomDropdownState<T> extends State<CustomDropdown<T?>>
                   showWhenUnlinked: false,
                   child: Material(
                     elevation: widget.dropdownStyle.elevation ?? 0,
-                    borderRadius:
-                    widget.dropdownStyle.borderRadius ?? BorderRadius.zero,
+                    borderRadius: widget.dropdownStyle.borderRadius ?? BorderRadius.zero,
                     color: widget.dropdownStyle.color,
                     child: SizeTransition(
                       axisAlignment: 1,

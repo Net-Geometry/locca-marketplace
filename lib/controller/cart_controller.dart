@@ -28,6 +28,7 @@ class CartController extends GetxController implements GetxService {
   List<List<AddOns>> _addOnsList = [];
   List<bool> _availableList = [];
   List<String> notAvailableList = ['Remove it from my cart', 'Cancel entire order', 'Call Me'];
+  bool _addCutlery = false;
 
   double get subTotal => _subTotal;
   double get itemPrice => _itemPrice;
@@ -35,6 +36,12 @@ class CartController extends GetxController implements GetxService {
   double get addOns => _addOns;
   List<List<AddOns>> get addOnsList => _addOnsList;
   List<bool> get availableList => _availableList;
+  bool get addCutlery => _addCutlery;
+
+  void updateCutlery(){
+    _addCutlery = !_addCutlery;
+    update();
+  }
 
   void forcefullySetModule(int moduleId){
     if(Get.find<SplashController>().module == null){

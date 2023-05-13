@@ -470,23 +470,22 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 color: Theme.of(context).primaryColor.withOpacity(0.1),
                               ),
                               child: CustomDropdown<int>(
+
                                 onChange: (int? value, int index) {
-                                  print('======>>>>>> : $index');
-                                  print('======>>>>>> : ${jsonEncode(address[orderController.addressIndex!])}');
                                   if(storeController.store!.selfDeliverySystem == 0) {
                                     orderController.getDistanceInKM(
                                       LatLng(
-                                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : locationController.addressList![index].latitude!),
-                                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : locationController.addressList![index].longitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : address[index].latitude!),
+                                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : address[index].longitude!),
                                       ),
                                       LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                                     );
                                   }
                                   orderController.setAddressIndex(index);
 
-                                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : locationController.addressList![orderController.addressIndex!].streetNumber ?? '';
-                                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : locationController.addressList![orderController.addressIndex!].house ?? '';
-                                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : locationController.addressList![orderController.addressIndex!].floor ?? '';
+                                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : address[orderController.addressIndex!].streetNumber ?? '';
+                                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : address[orderController.addressIndex!].house ?? '';
+                                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : address[orderController.addressIndex!].floor ?? '';
 
                                 },
                                 dropdownButtonStyle: DropdownButtonStyle(
@@ -498,6 +497,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                   primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
                                 ),
                                 dropdownStyle: DropdownStyle(
+                                  elevation: 10,
                                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                 ),

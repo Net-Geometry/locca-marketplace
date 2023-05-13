@@ -33,6 +33,7 @@ class CartScreen extends StatefulWidget {
 }
 
 class _CartScreenState extends State<CartScreen> {
+  final ScrollController scrollController = ScrollController();
   @override
   void initState() {
     super.initState();
@@ -58,6 +59,7 @@ class _CartScreenState extends State<CartScreen> {
               Expanded(
                 child: Scrollbar(
                   child: SingleChildScrollView(
+                    controller: scrollController,
                     padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
                       top: Dimensions.paddingSizeSmall,
                     ) : EdgeInsets.zero,
@@ -200,8 +202,11 @@ class _CartScreenState extends State<CartScreen> {
                               ),
 
                               Switch(
-                                value: false,
-                                onChanged: (bool isActive) {},
+                                value: cartController.addCutlery,
+                                onChanged: (bool isActive) {
+                                  cartController.updateCutlery();
+                                  scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 1000), curve: Curves.bounceIn);
+                                },
                                 activeColor: Theme.of(context).primaryColor,
                                 activeTrackColor: Theme.of(context).primaryColor.withOpacity(0.5),
                               )
@@ -209,7 +214,7 @@ class _CartScreenState extends State<CartScreen> {
                             ]),
                           ),
 
-                          Container(
+                          cartController.addCutlery ? Container(
                             decoration: BoxDecoration(
                               color: Theme.of(context).cardColor,
                               border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
@@ -232,7 +237,7 @@ class _CartScreenState extends State<CartScreen> {
                                 ),
                               ],
                             ),
-                          ),
+                          ) : const SizedBox(),
 
 
                           ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : const SizedBox.shrink(),
