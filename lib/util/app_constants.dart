@@ -124,6 +124,7 @@ class AppConstants {
   static const String intro = '6ammart_intro';
   static const String notificationCount = '6ammart_notification_count';
   static const String dmTipIndex = '6ammart_dm_tip_index';
+  static const String earnPoint = '6ammart_earn_point';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

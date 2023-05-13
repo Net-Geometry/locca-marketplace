@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -11,9 +12,11 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/congratulation_dialogue.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -35,6 +38,10 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     super.initState();
 
     Get.find<OrderController>().trackOrder(widget.orderID.toString(), null, false);
+
+    if(Get.find<AuthController>().getEarningPint().isNotEmpty){
+      Future.delayed(const Duration(seconds: 1), () => showAnimatedDialog(context, const CongratulationDialogue()));
+    }
   }
 
   @override
@@ -99,24 +106,6 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-
-                (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 )  ? Column(children: [
-
-                  Image.asset(Get.find<ThemeController>().darkTheme ? Images.giftBox1 : Images.giftBox, width: 150, height: 150),
-
-                  Text('congratulations'.tr , style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                    child: Text(
-                      '${'you_have_earned'.tr} ${total.floor().toString()} ${'points_it_will_add_to'.tr}',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge,color: Theme.of(context).disabledColor),
-                      textAlign: TextAlign.center,
-                    ),
-                  ),
-
-                ]) : const SizedBox.shrink() ,
                 const SizedBox(height: 30),
 
                 Padding(

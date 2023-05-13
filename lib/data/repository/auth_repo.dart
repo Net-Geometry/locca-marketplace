@@ -112,6 +112,14 @@ class AuthRepo {
     return await sharedPreferences.setString(AppConstants.token, token);
   }
 
+  Future<bool> saveEarningPoint(String point) async {
+    return await sharedPreferences.setString(AppConstants.earnPoint, point);
+  }
+
+  String getEarningPint() {
+    return sharedPreferences.getString(AppConstants.earnPoint) ?? "";
+  }
+
   Future<bool> saveDmTipIndex(String index) async {
     return await sharedPreferences.setString(AppConstants.dmTipIndex, index);
   }

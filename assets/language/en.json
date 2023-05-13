@@ -528,7 +528,6 @@
   "congratulations": "Congratulations !",
   "you_have_earned": "You have earned",
   "points": "points",
-  "points_it_will_add_to": "points. It will add to your balance when the order is delivered.",
   "point_to_wallet": "Point to wallet",
   "order_place": "Order place",
   "order_refund": "Order refund",
@@ -841,5 +840,7 @@
   "which_location_do_you_want_to_select": "Which location do you want to select?",
   "use_current_location": "Use my current location",
   "upload_your_prescription": "Upload Your Prescription",
-  "prescription_tool_tip": "Note : Please upload a doctor verified prescription and you can upload jpg, Png or PDF"
+  "prescription_tool_tip": "Note : Please upload a doctor verified prescription and you can upload jpg, Png or PDF",
+  "visit_loyalty_points": "Visit Loyalty Points",
+  "points_after_completing_this_order": "points after completing this order"
 }

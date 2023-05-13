@@ -425,6 +425,14 @@ class AuthController extends GetxController implements GetxService {
     return authRepo.getDmTipIndex();
   }
 
+  void saveEarningPoint(String point){
+    authRepo.saveEarningPoint(point);
+  }
+
+  String getEarningPint() {
+    return authRepo.getEarningPint();
+  }
+
   bool setNotificationActive(bool isActive) {
     _notification = isActive;
     authRepo.setNotificationActive(isActive);
