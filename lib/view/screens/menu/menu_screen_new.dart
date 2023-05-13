@@ -5,6 +5,8 @@ import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -62,7 +64,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     _isLoggedIn ? Text(
-                      '${userController.userInfoModel!.memberSinceDays} ${'days'.tr} ago',
+                      DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
                       style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
                     ) : const SizedBox(),
 
@@ -126,10 +128,12 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ) ? PortionWidget(
                       icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
+                    suffix: '${Get.find<UserController>().userInfoModel!.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
                   ) : const SizedBox(),
 
                   (Get.find<SplashController>().configModel!.customerWalletStatus == 1 ) ? PortionWidget(
                       icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
+                    suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
                   ) : const SizedBox(),
                 ]),
               )

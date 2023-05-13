@@ -7,7 +7,8 @@ class PortionWidget extends StatelessWidget {
   final String title;
   final bool hideDivider;
   final String route;
-  const PortionWidget({Key? key, required this.icon, required this.title, required this.route, this.hideDivider = false}) : super(key: key);
+  final String? suffix;
+  const PortionWidget({Key? key, required this.icon, required this.title, required this.route, this.hideDivider = false, this.suffix}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -20,7 +21,16 @@ class PortionWidget extends StatelessWidget {
             Image.asset(icon, height: 16, width: 16),
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
-            Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault))
+            Expanded(child: Text(title, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault))),
+
+            suffix != null ? Container(
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.error,
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              ),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+              child: Text(suffix!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
+            ) : const SizedBox(),
           ]),
           hideDivider ? const SizedBox() : const Divider()
         ]),

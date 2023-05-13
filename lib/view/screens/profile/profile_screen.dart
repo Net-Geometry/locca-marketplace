@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -79,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                               ),
                               _isLoggedIn ? Text(
-                                '${userController.userInfoModel!.memberSinceDays} ${'days'.tr} ago',
+                                DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                               ) : const SizedBox(),
 
@@ -95,7 +96,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)]
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: const Icon(Icons.edit, size: 24),
+                              child: const Icon(Icons.edit_outlined, size: 24),
                             ),
                           )
 

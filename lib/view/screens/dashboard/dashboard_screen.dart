@@ -68,7 +68,6 @@ class DashboardScreenState extends State<DashboardScreen> {
       const FavouriteScreen(),
       const CartScreen(fromNav: true),
       const OrderScreen(),
-      // Container(),
       const MenuScreenNew()
     ];
 
@@ -85,7 +84,6 @@ class DashboardScreenState extends State<DashboardScreen> {
   Future<void> suggestAddressBottomSheet() async {
 
     active = await Get.find<LocationController>().checkLocationActive();
-    print('-------> ${widget.fromSplash} / ${Get.find<LocationController>().showLocationSuggestion} / $active');
     if(widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active){
       Future.delayed(const Duration(seconds: 1), () {
         showModalBottomSheet(
