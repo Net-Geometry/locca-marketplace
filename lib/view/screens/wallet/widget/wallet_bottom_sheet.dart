@@ -39,83 +39,94 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
   @override
   Widget build(BuildContext context) {
 
-    return Container(
-      width: 550,
-      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
-      ),
-      child: SingleChildScrollView(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-
-          Image.asset(Images.creditIcon, height: 50, width: 50),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
-
-          Text(
-            '$exchangePointRate ${'points'.tr}= ${PriceConverter.convertPrice(1)}', textDirection: TextDirection.ltr,
-            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+    return Stack(
+      children: [
+        Container(
+          width: 550,
+          padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
           ),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
+          child: SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-          Text(
-            '(${'from'.tr} ${widget.amount} ${'points'.tr})',
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-            maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
+              Image.asset(Images.creditIcon, height: 50, width: 50),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          Text(
-            'amount_can_be_convert_into_wallet_money'.tr,
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-            maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-          ),
-          const SizedBox(height: Dimensions.paddingSizeLarge),
+              Text(
+                '$exchangePointRate ${'points'.tr}= ${PriceConverter.convertPrice(1)}', textDirection: TextDirection.ltr,
+                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          CustomTextField(
-            hintText: '0',
-            controller: _amountController,
-            inputType: TextInputType.phone,
-            maxLines: 1,
-            textAlign: TextAlign.start,
-          ),
+              Text(
+                '(${'from'.tr} ${widget.amount} ${'points'.tr})',
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          const SizedBox(height: Dimensions.paddingSizeLarge),
+              Text(
+                'amount_can_be_convert_into_wallet_money'.tr,
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
-          GetBuilder<WalletController>(
-              builder: (walletController) {
-                return !walletController.isLoading ? CustomButton(
-                  buttonText: 'convert'.tr, width: context.width/3, radius: 50,
-                  onPressed: () {
-                    if(_amountController.text.isEmpty) {
-                      if(Get.isBottomSheetOpen!){
-                        Get.back();
-                      }
-                      showCustomSnackBar('input_field_is_empty'.tr);
-                    }else{
-                      int amount = int.parse(_amountController.text.trim());
-                      int? point = Get.find<UserController>().userInfoModel!.loyaltyPoint;
+              CustomTextField(
+                hintText: '0',
+                controller: _amountController,
+                inputType: TextInputType.phone,
+                maxLines: 1,
+                textAlign: TextAlign.start,
+              ),
 
-                      if(amount <minimumExchangePoint!){
-                        if(Get.isBottomSheetOpen!){
-                          Get.back();
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              GetBuilder<WalletController>(
+                  builder: (walletController) {
+                    return !walletController.isLoading ? CustomButton(
+                      buttonText: 'convert'.tr, width: context.width/3, radius: 50,
+                      onPressed: () {
+                        if(_amountController.text.isEmpty) {
+                          if(Get.isBottomSheetOpen!){
+                            Get.back();
+                          }
+                          showCustomSnackBar('input_field_is_empty'.tr);
+                        }else{
+                          int amount = int.parse(_amountController.text.trim());
+                          int? point = Get.find<UserController>().userInfoModel!.loyaltyPoint;
+
+                          if(amount <minimumExchangePoint!){
+                            if(Get.isBottomSheetOpen!){
+                              Get.back();
+                            }
+                            showCustomSnackBar('${'please_exchange_more_then'.tr} $minimumExchangePoint ${'points'.tr}');
+                          }else if(point! < amount){
+                            if(Get.isBottomSheetOpen!){
+                              Get.back();
+                            }
+                            showCustomSnackBar('you_do_not_have_enough_point_to_exchange'.tr);
+                          } else {
+                            walletController.pointToWallet(amount, widget.fromWallet);
+                          }
                         }
-                        showCustomSnackBar('${'please_exchange_more_then'.tr} $minimumExchangePoint ${'points'.tr}');
-                      }else if(point! < amount){
-                        if(Get.isBottomSheetOpen!){
-                          Get.back();
-                        }
-                        showCustomSnackBar('you_do_not_have_enough_point_to_exchange'.tr);
-                      } else {
-                        walletController.pointToWallet(amount, widget.fromWallet);
-                      }
-                    }
-                  },
-                ) : const Center(child: CircularProgressIndicator());
-              }
+                      },
+                    ) : const Center(child: CircularProgressIndicator());
+                  }
+              ),
+            ]),
           ),
-        ]),
-      ),
+        ),
+        Positioned(
+          top: 10, right: 10,
+          child: IconButton(
+            onPressed: () => Get.back(),
+            icon: const Icon(Icons.clear, size: 18),
+          ),
+        ),
+      ],
     );
   }
 }

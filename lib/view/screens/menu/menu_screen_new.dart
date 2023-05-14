@@ -39,51 +39,39 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                 left: Dimensions.paddingSizeExtremeLarge, right: Dimensions.paddingSizeExtremeLarge,
                 top: 50, bottom: Dimensions.paddingSizeExtremeLarge,
               ),
-              child: Stack(
-                children: [
-                  Row(children: [
+              child: Row(children: [
 
-                    Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        shape: BoxShape.circle,
-                      ),
-                      padding: const EdgeInsets.all(1),
-                      child: ClipOval(child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                            '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
-                        height: 70, width: 70, fit: BoxFit.cover,
-                      )),
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    shape: BoxShape.circle,
+                  ),
+                  padding: const EdgeInsets.all(1),
+                  child: ClipOval(child: CustomImage(
+                    image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
+                        '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                    height: 70, width: 70, fit: BoxFit.cover,
+                  )),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                Expanded(
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(
+                      _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
+                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    Expanded(
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(
-                          _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
-                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                        _isLoggedIn ? Text(
-                          DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                        ) : const SizedBox(),
-
-                      ]),
-                    ),
+                    _isLoggedIn ? Text(
+                      DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                    ) : const SizedBox(),
 
                   ]),
+                ),
 
-                  Align(
-                    alignment: Alignment.topRight,
-                    child: IconButton(
-                      onPressed: () => Navigator.of(context).pop(),
-                      icon: Icon(Icons.clear, color: Theme.of(context).cardColor),
-                    ),
-                  )
-                ],
-              ),
+              ]),
             ),
           );
         }),
@@ -141,13 +129,13 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                   child: Column(children: [
                     PortionWidget(icon: Images.couponIcon, title: 'coupon'.tr, route: RouteHelper.getCouponRoute()),
 
-                    (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ) ? PortionWidget(
+                    (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && _isLoggedIn) ? PortionWidget(
                         icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
-                      hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
+                      hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 && !_isLoggedIn ? false : true,
                       suffix: '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
                     ) : const SizedBox(),
 
-                    (Get.find<SplashController>().configModel!.customerWalletStatus == 1 ) ? PortionWidget(
+                    (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && _isLoggedIn) ? PortionWidget(
                         icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
                       suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
                     ) : const SizedBox(),

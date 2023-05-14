@@ -257,15 +257,15 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           ),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          // CustomButton(
-                          //   buttonText: 'test',
-                          //   onPressed: (){
-                          //     Get.dialog(CustomTimePicker(
-                          //       minTimeController: _minTimeController, maxTimeController: _maxTimeController, minTimeFocus: _minTimeFocus,
-                          //       maxTimeFocus: _maxTimeFocus,
-                          //     ));
-                          //   },
-                          // ),
+                          CustomButton(
+                            buttonText: 'test',
+                            onPressed: (){
+                              Get.dialog(CustomTimePicker(
+                                minTimeController: _minTimeController, maxTimeController: _maxTimeController, minTimeFocus: _minTimeFocus,
+                                maxTimeFocus: _maxTimeFocus,
+                              ));
+                            },
+                          ),
 
 
                           Row(children: [

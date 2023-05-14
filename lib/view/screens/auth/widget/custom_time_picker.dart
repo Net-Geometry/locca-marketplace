@@ -1,10 +1,10 @@
+import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/time_picker_snipper.dart';
+import 'package:sixam_mart/view/screens/auth/widget/min_max_time_picker.dart';
 class CustomTimePicker extends StatelessWidget {
   final TextEditingController minTimeController;
   final TextEditingController maxTimeController;
@@ -14,6 +14,12 @@ class CustomTimePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    List<String> time = [];
+    for(int i = 1; i < 60 ; i++){
+      time.add(i.toString());
+    }
+    List<String> unit = ['min', 'hour', 'days'];
+
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
       insetPadding: const EdgeInsets.all(30),
@@ -58,75 +64,32 @@ class CustomTimePicker extends StatelessWidget {
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                  SizedBox(
-                    width: 75,
-                    child: CustomTextField(
-                      hintText: 'minimum_delivery_time'.tr,
-                      controller: minTimeController,
-                      focusNode: minTimeFocus,
-                      nextFocus: maxTimeFocus,
-                      inputType: TextInputType.number,
-                      isNumber: true,
-                    ),
+                  // SizedBox(
+                  //   width: 75,
+                  //   child: CustomTextField(
+                  //     hintText: 'minimum_delivery_time'.tr,
+                  //     controller: minTimeController,
+                  //     focusNode: minTimeFocus,
+                  //     nextFocus: maxTimeFocus,
+                  //     inputType: TextInputType.number,
+                  //     isNumber: true,
+                  //   ),
+                  // ),
+
+                  MinMaxTimePicker(
+                    times: time, onChanged: (int index)=> authController.minTimeChange(index),
                   ),
 
-                  SizedBox(
-                    width: 75,
-                    child: CustomTextField(
-                      hintText: 'maximum_delivery_time'.tr,
-                      controller: maxTimeController,
-                      focusNode: maxTimeFocus,
-                      inputType: TextInputType.number,
-                      isNumber: true,
-                      inputAction: TextInputAction.done,
-                    ),
+                  MinMaxTimePicker(
+                    times: time, onChanged: (int index)=> authController.maxTimeChange(index),
                   ),
 
-                  SizedBox(
-                    width: 75,
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                      decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                      ),
-                      child: DropdownButton<String>(
-                        value: authController.deliveryTimeTypeList[authController.deliveryTimeTypeIndex],
-                        items: authController.deliveryTimeTypeList.map((String? value) {
-                          return DropdownMenuItem<String>(
-                            value: value,
-                            child: Text(value!.tr),
-                          );
-                        }).toList(),
-                        onChanged: (value) {
-                          authController.setDeliveryTimeTypeIndex(value, true);
-                        },
-                        isExpanded: true,
-                        underline: const SizedBox(),
-                      ),
-                    ),
+                  MinMaxTimePicker(
+                    times: unit, onChanged: (int index) => authController.maxTimeChange(index),
                   ),
 
                 ]),
 
-
-
-                TimePickerSpinner(
-                  is24HourMode: false,
-                  normalTextStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor,fontSize: Dimensions.fontSizeSmall),
-                  highlightedTextStyle: robotoMedium.copyWith(
-                    fontSize: Dimensions.fontSizeLarge*1, color: Theme.of(context).colorScheme.primary,
-                  ),
-                  spacing: Dimensions.paddingSizeDefault,
-                  itemHeight: Dimensions.fontSizeLarge+2,
-                  itemWidth: 50,
-                  alignment: Alignment.topCenter,
-                  isForce2Digits: true,
-                  onTimeChange: (time) {
-                    // createPostController.selectedTime = "${time.hour}:${time.minute}:${time.second}";
-                  },
-                ),
               ],
             );
           }

@@ -36,19 +36,19 @@ class DashboardScreenState extends State<DashboardScreen> {
   PageController? _pageController;
   int _pageIndex = 0;
   late List<Widget> _screens;
-  // final GlobalKey<ScaffoldMessengerState> _scaffoldKey = GlobalKey();
+  final GlobalKey<ScaffoldMessengerState> _scaffoldKey = GlobalKey();
   bool _canExit = GetPlatform.isWeb ? true : false;
 
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
-  final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
+  // final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
 
-  void _openEndDrawer() {
-    _drawerKey.currentState!.openEndDrawer();
-  }
+  // void _openEndDrawer() {
+  //   _drawerKey.currentState!.openEndDrawer();
+  // }
 
-  void _closeEndDrawer() {
-    Navigator.of(context).pop();
-  }
+  // void _closeEndDrawer() {
+  //   Navigator.of(context).pop();
+  // }
 
 
   late bool _isLogin;
@@ -78,8 +78,8 @@ class DashboardScreenState extends State<DashboardScreen> {
       const FavouriteScreen(),
       const CartScreen(fromNav: true),
       const OrderScreen(),
-      // const MenuScreenNew()
-      Container(),
+      const MenuScreenNew()
+      // Container(),
     ];
 
     Future.delayed(const Duration(seconds: 1), () {
@@ -142,7 +142,7 @@ class DashboardScreenState extends State<DashboardScreen> {
           List<OrderModel> reversOrder =  List.from(runningOrder.reversed);
 
           return Scaffold(
-            key: _drawerKey,
+            key: _scaffoldKey,
 
             endDrawer: const MenuScreenNew(),
 
@@ -172,8 +172,8 @@ class DashboardScreenState extends State<DashboardScreen> {
                       BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
                       const Expanded(child: SizedBox()),
                       BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                      // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
+                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                      // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
                       // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
                       //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
                       // }),

@@ -25,7 +25,7 @@ class CheckoutCondition extends StatelessWidget {
       //     onChanged: (bool? isChecked) => isParcel ? parcelController.toggleTerms() : orderController.toggleTerms(),
       //   ),
       // ),
-      const SizedBox(width: Dimensions.paddingSizeSmall),
+      // const SizedBox(width: Dimensions.paddingSizeSmall),
 
       Expanded(
         child: RichText(text: TextSpan(children: [

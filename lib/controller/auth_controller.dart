@@ -57,6 +57,8 @@ class AuthController extends GetxController implements GetxService {
   bool _spatialCheck = false;
   double _storeStatus = 0.4;
   String? _storeAddress;
+  int _storeMinTime = 1;
+  int _storeMaxTime = 1;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -88,6 +90,18 @@ class AuthController extends GetxController implements GetxService {
   bool get spatialCheck => _spatialCheck;
   double get storeStatus => _storeStatus;
   String? get storeAddress => _storeAddress;
+  int get storeMinTime => _storeMinTime;
+  int get storeMaxTime => _storeMaxTime;
+
+  void minTimeChange(int time){
+    _storeMinTime = time;
+    update();
+  }
+
+  void maxTimeChange(int time){
+    _storeMaxTime = time;
+    update();
+  }
 
   void validPassCheck(String pass, {bool isUpdate = true}){
     _lengthCheck = false;
