@@ -59,7 +59,7 @@ class OrderController extends GetxController implements GetxService {
   int _deliverySelectIndex = 0;
   bool _isDmTipSave = false;
   String _preferableTime = '';
-  List<int> _selectedInstructionList = [];
+  int _selectedInstruction = -1;
   bool _isExpanded = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
@@ -93,20 +93,15 @@ class OrderController extends GetxController implements GetxService {
   int get deliverySelectIndex => _deliverySelectIndex;
   bool get isDmTipSave => _isDmTipSave;
   String get preferableTime => _preferableTime;
-  List<int> get selectedInstructionList => _selectedInstructionList;
+  int get selectedInstruction => _selectedInstruction;
   bool get isExpanded => _isExpanded;
 
   void setInstruction(int index){
-    _selectedInstructionList.add(index);
-    update();
-  }
-
-  void clearInstructions(){
-    _selectedInstructionList = [];
-  }
-
-  void removeInstructions(int index){
-    _selectedInstructionList.removeAt(index);
+    if(_selectedInstruction == index){
+      _selectedInstruction = -1;
+    }else {
+      _selectedInstruction = index;
+    }
     update();
   }
 

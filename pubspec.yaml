@@ -54,6 +54,7 @@ dependencies:
   intl: ^0.17.0
   just_the_tooltip: ^0.0.12
   flutter_share_me: ^1.4.0
+  flutter_slidable: ^3.0.0
 
 dependency_overrides:
   modal_bottom_sheet: ^3.0.0-pre

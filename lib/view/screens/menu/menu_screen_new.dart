@@ -89,6 +89,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
         }),
 
         Expanded(child: SingleChildScrollView(
+          physics: const BouncingScrollPhysics(),
           child: Ink(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
             padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
@@ -257,7 +258,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                 ),
               ),
 
-              const SizedBox(height: 50)
+              const SizedBox(height: Dimensions.paddingSizeLarge)
 
             ]),
           ),

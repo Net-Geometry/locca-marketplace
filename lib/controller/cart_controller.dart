@@ -29,6 +29,7 @@ class CartController extends GetxController implements GetxService {
   List<bool> _availableList = [];
   List<String> notAvailableList = ['Remove it from my cart', 'Cancel entire order', 'Call Me'];
   bool _addCutlery = false;
+  int _notAvailableIndex = -1;
 
   double get subTotal => _subTotal;
   double get itemPrice => _itemPrice;
@@ -37,6 +38,17 @@ class CartController extends GetxController implements GetxService {
   List<List<AddOns>> get addOnsList => _addOnsList;
   List<bool> get availableList => _availableList;
   bool get addCutlery => _addCutlery;
+  int get notAvailableIndex => _notAvailableIndex;
+
+
+  void setAvailableIndex(int index){
+    if(_notAvailableIndex == index){
+      _notAvailableIndex = -1;
+    }else {
+      _notAvailableIndex = index;
+    }
+    update();
+  }
 
   void updateCutlery(){
     _addCutlery = !_addCutlery;

@@ -32,14 +32,14 @@ class DeliveryInstructionView extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   itemCount: AppConstants.deliveryInstructionList.length,
                     itemBuilder: (context, index){
-                    bool isSelected = orderController.selectedInstructionList.contains(index);
+                    bool isSelected = orderController.selectedInstruction == index;
                   return InkWell(
                     onTap: ()=> orderController.setInstruction(index),
                     child: Container(
                       decoration: BoxDecoration(
                         color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.5) : Colors.grey[200],
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
+                        // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
                       ),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
@@ -61,31 +61,19 @@ class DeliveryInstructionView extends StatelessWidget {
               ],
             ),
 
-            orderController.selectedInstructionList.isNotEmpty ? Padding(
+            orderController.selectedInstruction != -1 ? Padding(
               padding:  EdgeInsets.symmetric(vertical: orderController.isExpanded ? Dimensions.paddingSizeSmall : 0),
-              child: SizedBox(
-                height: 20,
-                child: ListView.builder(
-                  itemCount: orderController.selectedInstructionList.length,
-                    shrinkWrap: true,
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, index){
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 8.0),
-                    child: Row(children: [
-                      Text(
-                        AppConstants.deliveryInstructionList[orderController.selectedInstructionList[index]],
-                        style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
-                      ),
+              child: Row(children: [
+                Text(
+                  AppConstants.deliveryInstructionList[orderController.selectedInstruction],
+                  style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
+                ),
 
-                      InkWell(
-                        onTap: ()=> orderController.removeInstructions(index),
-                        child: const Icon(Icons.clear, size: 16),
-                      ),
-                    ]),
-                  );
-                }),
-              ),
+                InkWell(
+                  onTap: ()=> orderController.setInstruction(-1),
+                  child: const Icon(Icons.clear, size: 16),
+                ),
+              ])
             ) : const SizedBox(),
 
 

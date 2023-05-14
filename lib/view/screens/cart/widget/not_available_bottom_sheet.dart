@@ -42,25 +42,37 @@ class NotAvailableBottomSheet extends StatelessWidget {
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: cartController.notAvailableList.length,
                   itemBuilder: (context, index){
-                return Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
-                  ),
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                  child: Text(
-                    cartController.notAvailableList[index],
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
+                return InkWell(
+                  onTap: () => cartController.setAvailableIndex(index),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor.withOpacity(0.5) : Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      border: Border.all(color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 0.5),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                    margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                    child: Text(
+                      cartController.notAvailableList[index],
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: cartController.notAvailableIndex == index ? Theme.of(context).cardColor : Theme.of(context).disabledColor),
+                    ),
                   ),
                 );
               });
             }
           ),
 
-          CustomButton(
-            buttonText: 'apply'.tr,
-            onPressed: (){},
+          GetBuilder<CartController>(
+            builder: (cartController) {
+              return CustomButton(
+                buttonText: 'apply'.tr,
+                onPressed: cartController.notAvailableIndex == -1 ? null : (){
+                 String selectCause = cartController.notAvailableList[cartController.notAvailableIndex];
+                 print(selectCause);
+                 Get.back();
+                },
+              );
+            }
           ),
 
           const SizedBox(height: Dimensions.paddingSizeLarge)

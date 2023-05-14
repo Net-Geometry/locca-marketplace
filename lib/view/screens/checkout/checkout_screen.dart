@@ -117,7 +117,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
-      Get.find<OrderController>().clearInstructions();
     }
   }
 
@@ -597,7 +596,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 child: Row(children: [
                                   const SizedBox(width: Dimensions.paddingSizeLarge),
                                   Expanded(child: Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'ASAP')),
-                                  Icon(Icons.more_time, color: Theme.of(context).primaryColor),
+                                  Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
                                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 ]),
                               ),

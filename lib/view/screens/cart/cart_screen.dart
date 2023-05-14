@@ -83,6 +83,8 @@ class _CartScreenState extends State<CartScreen> {
                                   },
                                 ),
 
+                              const Divider(thickness: 0.5, height: 5),
+
                               Padding(
                                 padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
                                 child: TextButton.icon(
@@ -101,7 +103,7 @@ class _CartScreenState extends State<CartScreen> {
                               Container(
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
-                                  boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)]
+                                  // boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)]
                                 ),
                                 width: double.infinity,
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -205,7 +207,6 @@ class _CartScreenState extends State<CartScreen> {
                                 value: cartController.addCutlery,
                                 onChanged: (bool isActive) {
                                   cartController.updateCutlery();
-                                  scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 1000), curve: Curves.bounceIn);
                                 },
                                 activeColor: Theme.of(context).primaryColor,
                                 activeTrackColor: Theme.of(context).primaryColor.withOpacity(0.5),
@@ -214,7 +215,7 @@ class _CartScreenState extends State<CartScreen> {
                             ]),
                           ),
 
-                          cartController.addCutlery ? Container(
+                          Container(
                             decoration: BoxDecoration(
                               color: Theme.of(context).cardColor,
                               border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
@@ -235,9 +236,19 @@ class _CartScreenState extends State<CartScreen> {
                                     const Icon(Icons.arrow_forward_ios_sharp, size: 18),
                                   ]),
                                 ),
+
+
+                                cartController.notAvailableIndex != -1 ? Row(children: [
+                                  Text(cartController.notAvailableList[cartController.notAvailableIndex], style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+
+                                  IconButton(
+                                    onPressed: ()=> cartController.setAvailableIndex(-1),
+                                    icon: const Icon(Icons.clear, size: 18),
+                                  )
+                                ]) : const SizedBox(),
                               ],
                             ),
-                          ) : const SizedBox(),
+                          ),
 
 
                           ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : const SizedBox.shrink(),
