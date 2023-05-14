@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class BottomSheetView extends StatelessWidget {
@@ -41,7 +43,7 @@ class BottomSheetView extends StatelessWidget {
             child: Row(children: [
               const Icon(Icons.error_outline, size: 16),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Text('How you it works ?' , style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center),
+                Text('how_it_works'.tr , style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center),
             ]),
           ),
 
@@ -49,19 +51,25 @@ class BottomSheetView extends StatelessWidget {
             shrinkWrap: true,
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: 3,
+            itemCount: AppConstants.dataList.length,
               itemBuilder: (context, index){
-            return Row(children: [
-              Container(
-                padding: const EdgeInsets.all(5) ,
-                decoration: BoxDecoration(color: Theme.of(context).cardColor, shape: BoxShape.circle),
-                child: Text('${index+1}'),
-              ),
-              const SizedBox(width: Dimensions.paddingSizeSmall),
+            return Padding(
+              padding: const EdgeInsets.symmetric(vertical: 5),
+              child: Row(children: [
+                Container(
+                  padding: const EdgeInsets.all(5) ,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor, shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: Colors.grey[400]!, blurRadius: 5)]
+                  ),
+                  child: Text('${index+1}'),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              const Text('Invite your friends & businesses'),
+                Text(AppConstants.dataList[index], style: robotoRegular),
 
-            ]);
+              ]),
+            );
           })
         ]),
       ),

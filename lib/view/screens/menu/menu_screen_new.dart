@@ -28,7 +28,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Theme.of(context).primaryColor.withOpacity(0.05),
+      backgroundColor: Theme.of(context).cardColor,
       body: Column(children: [
 
         GetBuilder<UserController>(builder: (userController) {
@@ -39,213 +39,228 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                 left: Dimensions.paddingSizeExtremeLarge, right: Dimensions.paddingSizeExtremeLarge,
                 top: 50, bottom: Dimensions.paddingSizeExtremeLarge,
               ),
-              child: Row(children: [
+              child: Stack(
+                children: [
+                  Row(children: [
 
-                Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    shape: BoxShape.circle,
-                  ),
-                  padding: const EdgeInsets.all(1),
-                  child: ClipOval(child: CustomImage(
-                    image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                        '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
-                    height: 70, width: 70, fit: BoxFit.cover,
-                  )),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(
-                      _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
-                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        shape: BoxShape.circle,
+                      ),
+                      padding: const EdgeInsets.all(1),
+                      child: ClipOval(child: CustomImage(
+                        image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
+                            '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                        height: 70, width: 70, fit: BoxFit.cover,
+                      )),
                     ),
-                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                    const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                    _isLoggedIn ? Text(
-                      DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                    ) : const SizedBox(),
+                    Expanded(
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text(
+                          _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
+                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                        _isLoggedIn ? Text(
+                          DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        ) : const SizedBox(),
+
+                      ]),
+                    ),
 
                   ]),
-                ),
 
-              ]),
+                  Align(
+                    alignment: Alignment.topRight,
+                    child: IconButton(
+                      onPressed: () => Navigator.of(context).pop(),
+                      icon: Icon(Icons.clear, color: Theme.of(context).cardColor),
+                    ),
+                  )
+                ],
+              ),
             ),
           );
         }),
 
         Expanded(child: SingleChildScrollView(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-          child: Column(children: [
+          child: Ink(
+            color: Theme.of(context).primaryColor.withOpacity(0.1),
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+            child: Column(children: [
 
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                child: Text(
-                  'general'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                  child: Text(
+                    'general'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                  ),
                 ),
-              ),
 
-              Container(
-                decoration: BoxDecoration(
+                Container(
+                  decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
+                  margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  child: Column(children: [
+                    PortionWidget(icon: Images.profileIcon, title: 'profile'.tr, route: RouteHelper.getProfileRoute()),
+                    PortionWidget(icon: Images.addressIcon, title: 'my_address'.tr, route: RouteHelper.getAddressRoute()),
+                    PortionWidget(icon: Images.languageIcon, title: 'language'.tr, hideDivider: true, route: RouteHelper.getLanguageRoute('menu')),
+                  ]),
+                )
+
+              ]),
+
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                  child: Text(
+                    'promotional_activity'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                  ),
+                ),
+
+                Container(
+                  decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                child: Column(children: [
-                  PortionWidget(icon: Images.profileIcon, title: 'profile'.tr, route: RouteHelper.getProfileRoute()),
-                  PortionWidget(icon: Images.addressIcon, title: 'my_address'.tr, route: RouteHelper.getAddressRoute()),
-                  PortionWidget(icon: Images.languageIcon, title: 'language'.tr, hideDivider: true, route: RouteHelper.getLanguageRoute('menu')),
-                ]),
-              )
-
-            ]),
-
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                child: Text(
-                  'promotional_activity'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
-                ),
-              ),
-
-              Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                child: Column(children: [
-                  PortionWidget(icon: Images.couponIcon, title: 'coupon'.tr, route: RouteHelper.getCouponRoute()),
-
-                  (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ) ? PortionWidget(
-                      icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
-                    hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
-                    suffix: '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
-                  ) : const SizedBox(),
-
-                  (Get.find<SplashController>().configModel!.customerWalletStatus == 1 ) ? PortionWidget(
-                      icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
-                    suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
-                  ) : const SizedBox(),
-                ]),
-              )
-            ]),
-
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                child: Text(
-                  'earnings'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
-                ),
-              ),
-
-              Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                child: Column(children: [
-
-                  (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? PortionWidget(
-                      icon: Images.referIcon, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute(),
-                  ) : const SizedBox(),
-
-                  (Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
-                      icon: Images.dmIcon, title: 'join_as_a_delivery_man'.tr, route: RouteHelper.getDeliverymanRegistrationRoute(),
-                  ) : const SizedBox(),
-
-                  (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
-                      icon: Images.storeIcon, title: 'open_store'.tr, hideDivider: true, route: RouteHelper.getRestaurantRegistrationRoute(),
-                  ) : const SizedBox(),
-                ]),
-              )
-            ]),
-
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                child: Text(
-                  'help_and_support'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
-                ),
-              ),
-
-              Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                child: Column(children: [
-                  PortionWidget(icon: Images.chatIcon, title: 'live_chat'.tr, route: RouteHelper.getConversationRoute()),
-                  PortionWidget(icon: Images.helpIcon, title: 'help_and_support'.tr, route: RouteHelper.getSupportRoute()),
-                  PortionWidget(icon: Images.aboutIcon, title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
-                  PortionWidget(icon: Images.termsIcon, title: 'terms_conditions'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
-                  PortionWidget(icon: Images.privacyIcon, title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
-
-                  (Get.find<SplashController>().configModel!.refundPolicyStatus == 1 ) ? PortionWidget(
-                      icon: Images.refundIcon, title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy'),
-                  ) : const SizedBox(),
-
-                  (Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1 ) ? PortionWidget(
-                      icon: Images.cancelationIcon, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy'),
-                  ) : const SizedBox(),
-
-                  (Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ) ? PortionWidget(
-                      icon: Images.shippingIcon, title: 'shipping_policy'.tr, hideDivider: true, route: RouteHelper.getHtmlRoute('shipping-policy'),
-                  ) : const SizedBox(),
-                ]),
-              )
-            ]),
-
-            InkWell(
-              onTap: (){
-                if(Get.find<AuthController>().isLoggedIn()) {
-                  Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
-                    Get.find<AuthController>().clearSharedData();
-                    Get.find<AuthController>().socialLogout();
-                    Get.find<CartController>().clearCartList();
-                    Get.find<WishListController>().removeWishes();
-                    Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-                  }), useSafeArea: false);
-                }else {
-                  Get.find<WishListController>().removeWishes();
-                  Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
-                }
-              },
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                  Container(
-                    padding: const EdgeInsets.all(2),
-                    decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red),
-                    child: Icon(Icons.power_settings_new_sharp, size: 14, color: Theme.of(context).cardColor),
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                   ),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
+                  margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  child: Column(children: [
+                    PortionWidget(icon: Images.couponIcon, title: 'coupon'.tr, route: RouteHelper.getCouponRoute()),
 
-                  Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium)
-                ]),
+                    (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ) ? PortionWidget(
+                        icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
+                      hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
+                      suffix: '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
+                    ) : const SizedBox(),
+
+                    (Get.find<SplashController>().configModel!.customerWalletStatus == 1 ) ? PortionWidget(
+                        icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
+                      suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
+                    ) : const SizedBox(),
+                  ]),
+                )
+              ]),
+
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                  child: Text(
+                    'earnings'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                  ),
+                ),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
+                  margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  child: Column(children: [
+
+                    (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? PortionWidget(
+                        icon: Images.referIcon, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute(),
+                    ) : const SizedBox(),
+
+                    (Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
+                        icon: Images.dmIcon, title: 'join_as_a_delivery_man'.tr, route: RouteHelper.getDeliverymanRegistrationRoute(),
+                    ) : const SizedBox(),
+
+                    (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
+                        icon: Images.storeIcon, title: 'open_store'.tr, hideDivider: true, route: RouteHelper.getRestaurantRegistrationRoute(),
+                    ) : const SizedBox(),
+                  ]),
+                )
+              ]),
+
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Padding(
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                  child: Text(
+                    'help_and_support'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                  ),
+                ),
+
+                Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeDefault),
+                  margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  child: Column(children: [
+                    PortionWidget(icon: Images.chatIcon, title: 'live_chat'.tr, route: RouteHelper.getConversationRoute()),
+                    PortionWidget(icon: Images.helpIcon, title: 'help_and_support'.tr, route: RouteHelper.getSupportRoute()),
+                    PortionWidget(icon: Images.aboutIcon, title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+                    PortionWidget(icon: Images.termsIcon, title: 'terms_conditions'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+                    PortionWidget(icon: Images.privacyIcon, title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
+
+                    (Get.find<SplashController>().configModel!.refundPolicyStatus == 1 ) ? PortionWidget(
+                        icon: Images.refundIcon, title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy'),
+                    ) : const SizedBox(),
+
+                    (Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1 ) ? PortionWidget(
+                        icon: Images.cancelationIcon, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy'),
+                    ) : const SizedBox(),
+
+                    (Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ) ? PortionWidget(
+                        icon: Images.shippingIcon, title: 'shipping_policy'.tr, hideDivider: true, route: RouteHelper.getHtmlRoute('shipping-policy'),
+                    ) : const SizedBox(),
+                  ]),
+                )
+              ]),
+
+              InkWell(
+                onTap: (){
+                  if(Get.find<AuthController>().isLoggedIn()) {
+                    Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
+                      Get.find<AuthController>().clearSharedData();
+                      Get.find<AuthController>().socialLogout();
+                      Get.find<CartController>().clearCartList();
+                      Get.find<WishListController>().removeWishes();
+                      Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                    }), useSafeArea: false);
+                  }else {
+                    Get.find<WishListController>().removeWishes();
+                    Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+                  }
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red),
+                      child: Icon(Icons.power_settings_new_sharp, size: 14, color: Theme.of(context).cardColor),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                    Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium)
+                  ]),
+                ),
               ),
-            ),
 
-            const SizedBox(height: 50)
+              const SizedBox(height: 50)
 
-          ]),
+            ]),
+          ),
         )),
       ]),
     );

@@ -73,7 +73,7 @@ class _WalletScreenState extends State<WalletScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr, backButton: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: !widget.fromWallet ? FloatingActionButton.extended(
+      floatingActionButton: !widget.fromWallet && _isLoggedIn ? FloatingActionButton.extended(
         backgroundColor: Theme.of(context).primaryColor,
         label: Text('convert_to_wallet_money'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeDefault)),
         onPressed: (){

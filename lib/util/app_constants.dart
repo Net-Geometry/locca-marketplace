@@ -136,6 +136,9 @@ class AppConstants {
   static const String longitude = 'longitude';
 
 
+  ///Refer & Earn work flow list..
+  static const dataList = ['Invite your friends & businesses', 'They register eFood with special offer', 'You made your earning !'];
+
   /// Delivery Tips
   static List<String> tips = ['Not Now' ,'15', '10', '20', '40', 'Custom'];
   static List<String> deliveryInstructionList = [

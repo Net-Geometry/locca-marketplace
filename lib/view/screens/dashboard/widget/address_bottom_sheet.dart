@@ -6,6 +6,7 @@ import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -47,6 +48,19 @@ class AddressBottomSheet extends StatelessWidget {
                   Text('${'hey_welcome_back'.tr}\n${'which_location_do_you_want_to_select'.tr}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
+                  locationController.addressList != null && locationController.addressList!.isEmpty ? Column(children: [
+                    Image.asset(Images.noAddress, width: 150),
+
+                    Text(
+                      'you_dont_have_any_saved_address_yet'.tr, textAlign: TextAlign.center,
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    ),
+
+                  ]) : const SizedBox(),
+
+                  locationController.addressList != null && locationController.addressList!.isEmpty
+                      ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+
                   TextButton.icon(
                     onPressed: (){
                       Get.find<LocationController>().checkPermission(() async {
@@ -64,8 +78,14 @@ class AddressBottomSheet extends StatelessWidget {
                         }
                       });
                     },
-                    icon: const Icon(Icons.my_location),
-                    label: Text('use_current_location'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    style: TextButton.styleFrom(
+                      backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
+                          ? Theme.of(context).primaryColor : Colors.transparent,
+                    ),
+                    icon:  Icon(Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty
+                        ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                    label: Text('use_current_location'.tr, style: robotoMedium.copyWith(color: locationController.addressList != null && locationController.addressList!.isEmpty
+                        ? Theme.of(context).cardColor : Theme.of(context).primaryColor)),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -86,15 +106,15 @@ class AddressBottomSheet extends StatelessWidget {
                         },
                       )));
                     },
-                  ) : NoDataScreen(text: 'no_saved_address_found'.tr) : const Center(child: CircularProgressIndicator()),
+                  ) : const SizedBox() : const Center(child: CircularProgressIndicator()),
 
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                  SizedBox(height: locationController.addressList != null && locationController.addressList!.isEmpty ? 0 : Dimensions.paddingSizeSmall),
 
-                  TextButton.icon(
+                  locationController.addressList != null && locationController.addressList!.isNotEmpty ? TextButton.icon(
                     onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
-                    icon: const Icon(Icons.my_location),
+                    icon: const Icon(Icons.add_circle_outline_sharp),
                     label: Text('add_new_address'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                  ),
+                  ) : const SizedBox(),
 
                 ]),
               ),

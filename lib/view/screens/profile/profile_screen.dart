@@ -80,7 +80,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                               ),
                               _isLoggedIn ? Text(
-                                DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
+                                '${'joined'.tr} ${DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!)}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                               ) : const SizedBox(),
 
@@ -93,10 +93,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Theme.of(context).cardColor,
-                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)]
+                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 400]!, blurRadius: 5, spreadRadius: 1, offset: Offset(3, 3))]
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: const Icon(Icons.edit_outlined, size: 24),
+                              child: const Icon(Icons.edit_outlined, size: 24, color: Colors.blue),
                             ),
                           )
 
@@ -141,7 +141,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            ProfileButton(icon: Icons.dark_mode, title: 'dark_mode'.tr, isButtonActive: Get.isDarkMode, onTap: () {
+                            ProfileButton(icon: Icons.tonality_outlined, title: 'dark_mode'.tr, isButtonActive: Get.isDarkMode, onTap: () {
                               Get.find<ThemeController>().toggleTheme();
                             }),
                             const SizedBox(height: Dimensions.paddingSizeSmall),

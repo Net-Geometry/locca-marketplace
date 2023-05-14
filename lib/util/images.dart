@@ -182,4 +182,7 @@ class Images {
   static const String codIcon = 'assets/image/cod_icon.png';
   static const String animateDeliveryMan = 'assets/image/delivery-man.gif';
   static const String prescriptionIcon = 'assets/image/predcription_icon.png';
+  static const String messengerIcon = 'assets/image/messenger_icon.png';
+  static const String whatsappIcon = 'assets/image/whatsapp_icon.png';
+  static const String noAddress = 'assets/image/no_address.png';
 }

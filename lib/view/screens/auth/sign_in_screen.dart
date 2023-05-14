@@ -147,7 +147,7 @@ class SignInScreenState extends State<SignInScreen> {
                             flagWidth: 30,
                             dialogBackgroundColor: Theme.of(context).cardColor,
                             textStyle: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
+                              fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color,
                             ),
                           ),
                           Expanded(flex: 1, child: CustomTextField(
@@ -157,7 +157,6 @@ class SignInScreenState extends State<SignInScreen> {
                             nextFocus: _passwordFocus,
                             inputType: TextInputType.phone,
                             showBorder: false,
-
                           )),
                         ]),
                       ),

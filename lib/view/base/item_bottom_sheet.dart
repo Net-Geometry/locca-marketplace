@@ -137,302 +137,320 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         }
         bool isAvailable = DateConverter.isAvailable(widget.item!.availableTimeStarts, widget.item!.availableTimeEnds);
 
-        return Stack(
-          children: [
-            Column(mainAxisSize: MainAxisSize.min, children: [
-              Flexible(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
-                  child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
+          child: Stack(
+            children: [
+              Column(mainAxisSize: MainAxisSize.min, children: [
 
-                    InkWell(onTap: () => Get.back(), child: const Padding(
-                      padding:  EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
-                      child: Icon(Icons.close),
-                    )),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  Padding(
-                    padding: EdgeInsets.only(
-                      right: Dimensions.paddingSizeDefault, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
-                    ),
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Flexible(
+                  child: SingleChildScrollView(
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
+                    child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                      //Product
-                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Padding(
+                      padding: EdgeInsets.only(
+                        right: Dimensions.paddingSizeDefault, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
+                      ),
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        InkWell(
-                          onTap: widget.isCampaign ? null : () {
-                            if(!widget.isCampaign) {
-                              Get.toNamed(RouteHelper.getItemImagesRoute(widget.item!));
-                            }
-                          },
-                          child: Stack(children: [
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              child: CustomImage(
-                                image: '${widget.isCampaign ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
-                                    : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${widget.item!.image}',
-                                width: ResponsiveHelper.isMobile(context) ? 100 : 140,
-                                height: ResponsiveHelper.isMobile(context) ? 100 : 140,
-                                fit: BoxFit.cover,
-                              ),
-                            ),
-                            DiscountTag(discount: discount, discountType: discountType, fromTop: 20),
-                          ]),
-                        ),
-                        const SizedBox(width: 10),
+                        //Product
+                        Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                        Expanded(
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text(
-                              widget.item!.name!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                              maxLines: 2, overflow: TextOverflow.ellipsis,
-                            ),
-                            InkWell(
-                              onTap: () {
-                                if(widget.inStorePage) {
-                                  Get.back();
-                                }else {
-                                  Get.back();
-                                  Get.find<CartController>().forcefullySetModule(widget.item!.moduleId!);
-                                  Get.toNamed(
-                                    RouteHelper.getStoreRoute(widget.item!.storeId, 'item'),
-                                  );
-                                  Get.offNamed(RouteHelper.getStoreRoute(widget.item!.storeId, 'item'));
-                                }
-                              },
-                              child: Padding(
-                                padding: const EdgeInsets.fromLTRB(0, 5, 5, 5),
-                                child: Text(
-                                  widget.item!.storeName!,
-                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                          InkWell(
+                            onTap: widget.isCampaign ? null : () {
+                              if(!widget.isCampaign) {
+                                Get.toNamed(RouteHelper.getItemImagesRoute(widget.item!));
+                              }
+                            },
+                            child: Stack(children: [
+                              ClipRRect(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                child: CustomImage(
+                                  image: '${widget.isCampaign ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl
+                                      : Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${widget.item!.image}',
+                                  width: ResponsiveHelper.isMobile(context) ? 100 : 140,
+                                  height: ResponsiveHelper.isMobile(context) ? 100 : 140,
+                                  fit: BoxFit.cover,
                                 ),
                               ),
-                            ),
-                            !widget.isCampaign ? RatingBar(rating: widget.item!.avgRating, size: 15, ratingCount: widget.item!.ratingCount) : const SizedBox(),
-                            Text(
-                              '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
-                                  '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount,
-                                  discountType: discountType)}' : ''}',
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
-                            ),
-                            price > priceWithDiscount ? Text(
-                              '${PriceConverter.convertPrice(startingPrice)}'
-                                  '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}', textDirection: TextDirection.ltr,
-                              style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                              DiscountTag(discount: discount, discountType: discountType, fromTop: 20),
+                            ]),
+                          ),
+                          const SizedBox(width: 10),
+
+                          Expanded(
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(
+                                widget.item!.name!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                                maxLines: 2, overflow: TextOverflow.ellipsis,
+                              ),
+                              InkWell(
+                                onTap: () {
+                                  if(widget.inStorePage) {
+                                    Get.back();
+                                  }else {
+                                    Get.back();
+                                    Get.find<CartController>().forcefullySetModule(widget.item!.moduleId!);
+                                    Get.toNamed(
+                                      RouteHelper.getStoreRoute(widget.item!.storeId, 'item'),
+                                    );
+                                    Get.offNamed(RouteHelper.getStoreRoute(widget.item!.storeId, 'item'));
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.fromLTRB(0, 5, 5, 5),
+                                  child: Text(
+                                    widget.item!.storeName!,
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                  ),
+                                ),
+                              ),
+                              !widget.isCampaign ? RatingBar(rating: widget.item!.avgRating, size: 15, ratingCount: widget.item!.ratingCount) : const SizedBox(),
+                              Text(
+                                '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
+                                    '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount,
+                                    discountType: discountType)}' : ''}',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
+                              ),
+                              price > priceWithDiscount ? Text(
+                                '${PriceConverter.convertPrice(startingPrice)}'
+                                    '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}', textDirection: TextDirection.ltr,
+                                style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                              ) : const SizedBox(),
+                            ]),
+                          ),
+
+                          Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
+                            || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                color: Theme.of(context).primaryColor,
+                              ),
+                              child: Text(
+                                Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? widget.item!.unitType ?? ''
+                                    : widget.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                              ),
                             ) : const SizedBox(),
+                            SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),
+                            widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<WishListController>(builder: (wishList) {
+                              return InkWell(
+                                onTap: () {
+                                  if(Get.find<AuthController>().isLoggedIn()) {
+                                    wishList.wishItemIdList.contains(widget.item!.id) ? wishList.removeFromWishList(widget.item!.id, false, getXSnackBar: true)
+                                        : wishList.addToWishList(widget.item, null, false, getXSnackBar: true);
+                                  }else {
+                                    showCustomSnackBar('you_are_not_logged_in'.tr, getXSnackBar: true);
+                                  }
+                                },
+                                child: Icon(
+                                  wishList.wishItemIdList.contains(widget.item!.id) ? Icons.favorite : Icons.favorite_border,
+                                  color: wishList.wishItemIdList.contains(widget.item!.id) ? Theme.of(context).primaryColor
+                                      : Theme.of(context).disabledColor,
+                                ),
+                              );
+                            }),
+                          ]),
+
+                        ]),
+
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                        (widget.item!.description != null && widget.item!.description!.isNotEmpty) ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text('description'.tr, style: robotoMedium),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                            Text(widget.item!.description!, style: robotoRegular),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                          ],
+                        ) : const SizedBox(),
+
+                        // Variation
+                        _newVariation! ? NewVariationView(
+                          item: widget.item, itemController: itemController,
+                        ) : VariationView(
+                          item: widget.item, itemController: itemController,
+                        ),
+                        SizedBox(height: (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && widget.item!.addOns!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+
+                        // Addons
+                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && widget.item!.addOns!.isNotEmpty)
+                            ? AddonView(itemController: itemController, item: widget.item!): const SizedBox(),
+
+
+                        isAvailable ? const SizedBox() : Container(
+                          alignment: Alignment.center,
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Theme.of(context).primaryColor.withOpacity(0.1),
+                          ),
+                          child: Column(children: [
+                            Text('not_available_now'.tr, style: robotoMedium.copyWith(
+                              color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
+                            )),
+                            Text(
+                              '${'available_will_be'.tr} ${DateConverter.convertTimeToTime(widget.item!.availableTimeStarts!)} '
+                                  '- ${DateConverter.convertTimeToTime(widget.item!.availableTimeEnds!)}',
+                              style: robotoRegular,
+                            ),
                           ]),
                         ),
-
-                        Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
-                          || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              color: Theme.of(context).primaryColor,
-                            ),
-                            child: Text(
-                              Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? widget.item!.unitType ?? ''
-                                  : widget.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
-                            ),
-                          ) : const SizedBox(),
-                          SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),
-                          widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<WishListController>(builder: (wishList) {
-                            return InkWell(
-                              onTap: () {
-                                if(Get.find<AuthController>().isLoggedIn()) {
-                                  wishList.wishItemIdList.contains(widget.item!.id) ? wishList.removeFromWishList(widget.item!.id, false, getXSnackBar: true)
-                                      : wishList.addToWishList(widget.item, null, false, getXSnackBar: true);
-                                }else {
-                                  showCustomSnackBar('you_are_not_logged_in'.tr, getXSnackBar: true);
-                                }
-                              },
-                              child: Icon(
-                                wishList.wishItemIdList.contains(widget.item!.id) ? Icons.favorite : Icons.favorite_border,
-                                color: wishList.wishItemIdList.contains(widget.item!.id) ? Theme.of(context).primaryColor
-                                    : Theme.of(context).disabledColor,
-                              ),
-                            );
-                          }),
-                        ]),
-
                       ]),
-
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      (widget.item!.description != null && widget.item!.description!.isNotEmpty) ? Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('description'.tr, style: robotoMedium),
-                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          Text(widget.item!.description!, style: robotoRegular),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
-                        ],
-                      ) : const SizedBox(),
-
-                      // Variation
-                      _newVariation! ? NewVariationView(
-                        item: widget.item, itemController: itemController,
-                      ) : VariationView(
-                        item: widget.item, itemController: itemController,
-                      ),
-                      SizedBox(height: (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && widget.item!.addOns!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
-
-                      // Addons
-                      (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && widget.item!.addOns!.isNotEmpty)
-                          ? AddonView(itemController: itemController, item: widget.item!): const SizedBox(),
-
-
-                      isAvailable ? const SizedBox() : Container(
-                        alignment: Alignment.center,
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                        margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          color: Theme.of(context).primaryColor.withOpacity(0.1),
-                        ),
-                        child: Column(children: [
-                          Text('not_available_now'.tr, style: robotoMedium.copyWith(
-                            color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
-                          )),
-                          Text(
-                            '${'available_will_be'.tr} ${DateConverter.convertTimeToTime(widget.item!.availableTimeStarts!)} '
-                                '- ${DateConverter.convertTimeToTime(widget.item!.availableTimeEnds!)}',
-                            style: robotoRegular,
-                          ),
-                        ]),
-                      ),
+                    ),
                     ]),
                   ),
-                  ]),
                 ),
-              ),
 
-              ///Bottom side..
-              (!widget.item!.scheduleOrder! && !isAvailable) ? const SizedBox() : Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10)]
-                ),
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
-                child: Column(children: [
+                ///Bottom side..
+                (!widget.item!.scheduleOrder! && !isAvailable) ? const SizedBox() : Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10)]
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
+                  child: Column(children: [
 
-                  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                    Row(children: [
-                      discount! > 0 ? Text(
-                        PriceConverter.convertPrice(
-                          (price * itemController.quantity!) + addonsCost,
-                        ), textDirection: TextDirection.ltr,
-                        style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
-                      ) : const SizedBox(),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      Text(
+                      Row(children: [
+                        discount! > 0 ? Text(
                           PriceConverter.convertPrice(
                             (price * itemController.quantity!) + addonsCost,
-                            discount: discount, discountType: discountType,
+                          ), textDirection: TextDirection.ltr,
+                          style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
+                        ) : const SizedBox(),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        Text(
+                            PriceConverter.convertPrice(
+                              (price * itemController.quantity!) + addonsCost,
+                              discount: discount, discountType: discountType,
+                            ),
+                            style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                           ),
-                          style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
-                        ),
 
+                      ]),
                     ]),
-                  ]),
-                  const SizedBox(height: Dimensions.paddingSizeSmall),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Row(children: [
-                      // Quantity
-                      Row(children: [
-                        QuantityButton(
-                          onTap: () {
-                            if (itemController.quantity! > 1) {
-                              itemController.setQuantity(false, stock);
+                    Row(children: [
+                        // Quantity
+                        Row(children: [
+                          QuantityButton(
+                            onTap: () {
+                              if (itemController.quantity! > 1) {
+                                itemController.setQuantity(false, stock);
+                              }
+                            },
+                            isIncrement: false,
+                            fromSheet: true,
+                          ),
+                          Text(itemController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                          QuantityButton(
+                            onTap: () => itemController.setQuantity(true, stock),
+                            isIncrement: true,
+                            fromSheet: true,
+                          ),
+                        ]),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        Expanded(child: CustomButton(
+                          width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
+                          /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
+                                    ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
+                          buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)
+                              ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
+                              : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                          onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () {
+
+                            String? invalid;
+                            if(_newVariation!) {
+                              for(int index=0; index<widget.item!.foodVariations!.length; index++) {
+                                if(!widget.item!.foodVariations![index].multiSelect! && widget.item!.foodVariations![index].required!
+                                    && !itemController.selectedVariations[index].contains(true)) {
+                                  invalid = '${'choose_a_variation_from'.tr} ${widget.item!.foodVariations![index].name}';
+                                  break;
+                                }else if(widget.item!.foodVariations![index].multiSelect! && (widget.item!.foodVariations![index].required!
+                                    || itemController.selectedVariations[index].contains(true)) && widget.item!.foodVariations![index].min!
+                                    > itemController.selectedVariationLength(itemController.selectedVariations, index)) {
+                                  invalid = '${'select_minimum'.tr} ${widget.item!.foodVariations![index].min} '
+                                      '${'and_up_to'.tr} ${widget.item!.foodVariations![index].max} ${'options_from'.tr}'
+                                      ' ${widget.item!.foodVariations![index].name} ${'variation'.tr}';
+                                  break;
+                                }
+                              }
+                            }
+
+                            if(invalid != null) {
+                              showCustomSnackBar(invalid, getXSnackBar: true);
+                            }else {
+                              Get.back();
+                              CartModel cartModel = CartModel(
+                                price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
+                                (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
+                                itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,
+                              );
+                              if(widget.isCampaign) {
+                                Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                                  storeId: null, fromCart: false, cartList: [cartModel],
+                                ));
+                              }else {
+                                if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
+                                  Get.dialog(ConfirmationDialog(
+                                    icon: Images.warning,
+                                    title: 'are_you_sure_to_reset'.tr,
+                                    description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                                        ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                    onYesPressed: () {
+                                      Get.back();
+                                      Get.find<CartController>().removeAllAndAddToCart(cartModel);
+                                      showCartSnackBar(context);
+                                    },
+                                  ), barrierDismissible: false);
+                                } else {
+                                  Get.find<CartController>().addToCart(
+                                    cartModel, widget.cartIndex ?? itemController.cartIndex,
+                                  );
+                                  showCartSnackBar(context);
+                                }
+                              }
                             }
                           },
-                          isIncrement: false,
-                          fromSheet: true,
-                        ),
-                        Text(itemController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                        QuantityButton(
-                          onTap: () => itemController.setQuantity(true, stock),
-                          isIncrement: true,
-                          fromSheet: true,
-                        ),
+
+                        )),
                       ]),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
+                  ]),
+                ),
+              ]),
 
-                      Expanded(child: CustomButton(
-                        width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
-                        /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
-                                  ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
-                        buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)
-                            ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
-                            : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                        onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () {
-
-                          String? invalid;
-                          if(_newVariation!) {
-                            for(int index=0; index<widget.item!.foodVariations!.length; index++) {
-                              if(!widget.item!.foodVariations![index].multiSelect! && widget.item!.foodVariations![index].required!
-                                  && !itemController.selectedVariations[index].contains(true)) {
-                                invalid = '${'choose_a_variation_from'.tr} ${widget.item!.foodVariations![index].name}';
-                                break;
-                              }else if(widget.item!.foodVariations![index].multiSelect! && (widget.item!.foodVariations![index].required!
-                                  || itemController.selectedVariations[index].contains(true)) && widget.item!.foodVariations![index].min!
-                                  > itemController.selectedVariationLength(itemController.selectedVariations, index)) {
-                                invalid = '${'you_need_to_select_minimum'.tr} ${widget.item!.foodVariations![index].min} '
-                                    '${'to_maximum'.tr} ${widget.item!.foodVariations![index].max} ${'options_from'.tr}'
-                                    ' ${widget.item!.foodVariations![index].name} ${'variation'.tr}';
-                                break;
-                              }
-                            }
-                          }
-
-                          if(invalid != null) {
-                            showCustomSnackBar(invalid, getXSnackBar: true);
-                          }else {
-                            Get.back();
-                            CartModel cartModel = CartModel(
-                              price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
-                              (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
-                              itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,
-                            );
-                            if(widget.isCampaign) {
-                              Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                                storeId: null, fromCart: false, cartList: [cartModel],
-                              ));
-                            }else {
-                              if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
-                                Get.dialog(ConfirmationDialog(
-                                  icon: Images.warning,
-                                  title: 'are_you_sure_to_reset'.tr,
-                                  description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                      ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
-                                  onYesPressed: () {
-                                    Get.back();
-                                    Get.find<CartController>().removeAllAndAddToCart(cartModel);
-                                    showCartSnackBar(context);
-                                  },
-                                ), barrierDismissible: false);
-                              } else {
-                                Get.find<CartController>().addToCart(
-                                  cartModel, widget.cartIndex ?? itemController.cartIndex,
-                                );
-                                showCartSnackBar(context);
-                              }
-                            }
-                          }
-                        },
-
-                      )),
-                    ]),
-                ]),
+              Positioned(
+                top: 5, right: 10,
+                child: InkWell(
+                    onTap: () => Get.back(),
+                    child: Container(
+                      padding:  const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        shape: BoxShape.circle,
+                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.3), blurRadius: 5)],
+                      ),
+                      child: const Icon(Icons.close, size: 14),
+                  ),
+                ),
               ),
-            ]),
-          ]);
+            ],
+          ),
+        );
       }),
     );
   }
@@ -638,7 +656,7 @@ class NewVariationView extends StatelessWidget {
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           margin: EdgeInsets.only(bottom: index != item!.foodVariations!.length - 1 ? Dimensions.paddingSizeLarge : 0),
           decoration: BoxDecoration(
-            color: itemController.selectedVariations[index].contains(true) ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).disabledColor.withOpacity(0.05),
+            color: itemController.selectedVariations[index].contains(true) ? Theme.of(context).primaryColor.withOpacity(0.01) : Theme.of(context).disabledColor.withOpacity(0.05),
             border: Border.all(color: itemController.selectedVariations[index].contains(true) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 0.5),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault)
           ),
@@ -649,7 +667,7 @@ class NewVariationView extends StatelessWidget {
 
               Container(
                 decoration: BoxDecoration(
-                  color: item!.foodVariations![index].required! ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
+                  color: item!.foodVariations![index].required! && !itemController.selectedVariations[index].contains(true) ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
@@ -657,7 +675,7 @@ class NewVariationView extends StatelessWidget {
                 child: Text(
                   item!.foodVariations![index].required! ? 'required'.tr : 'optional'.tr,
                   style: robotoRegular.copyWith(
-                    color: item!.foodVariations![index].required! ? Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
+                    color: item!.foodVariations![index].required! && !itemController.selectedVariations[index].contains(true) ? Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
                     fontSize: Dimensions.fontSizeSmall,
                   ),
                 ),
