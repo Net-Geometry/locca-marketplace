@@ -145,7 +145,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
               if (authController.isLoggedIn()) {
                 Get.toNamed(RouteHelper.getProfileRoute());
               }else{
-                Get.dialog(const SignInScreen(exitFromApp: false));
+                Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
               }
             },
             child: Container(

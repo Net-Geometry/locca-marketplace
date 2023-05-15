@@ -38,6 +38,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void initState() {
     super.initState();
 
+    initCall();
+  }
+
+  void initCall(){
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
       Get.find<ChatController>().getConversationList(1);
@@ -232,7 +236,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
                   )),
                 ),
               ),
-            ) : Center(child: Text('no_conversation_found'.tr)) : const Center(child: CircularProgressIndicator()) : const NotLoggedInScreen()),
+            ) : Center(child: Text('no_conversation_found'.tr)) : const Center(child: CircularProgressIndicator()) :  NotLoggedInScreen(callBack: (value){
+              initCall();
+              setState(() {});
+            })),
 
           ]),
         ),

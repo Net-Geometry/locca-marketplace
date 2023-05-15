@@ -11,7 +11,6 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
@@ -46,7 +45,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final FocusNode _streetNode = FocusNode();
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
   bool _otherSelect = false;
@@ -55,7 +54,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    initCall();
+  }
+
+  void initCall(){
+
     if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
@@ -75,6 +78,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
       body: _isLoggedIn ? GetBuilder<UserController>(builder: (userController) {
@@ -346,7 +350,10 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
           ]);
         });
-      }) : const NotLoggedInScreen(),
+      }) : NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
+      }),
     );
   }
 

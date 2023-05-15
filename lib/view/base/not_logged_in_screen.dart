@@ -7,7 +7,8 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 
 class NotLoggedInScreen extends StatelessWidget {
-  const NotLoggedInScreen({Key? key}) : super(key: key);
+  final Function(bool success) callBack;
+  const NotLoggedInScreen({Key? key, required this.callBack}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +40,14 @@ class NotLoggedInScreen extends StatelessWidget {
 
             SizedBox(
               width: 200,
-              child: CustomButton(buttonText: 'login_to_continue'.tr, height: 40, onPressed: () {
-                Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+              child: CustomButton(buttonText: 'login_to_continue'.tr, height: 40, onPressed: () async {
+                print('-------waiting start');
+
+                await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+               print('-------waiting end');
+               callBack(true);
+               print('-------call back call');
+
               }),
             ),
 

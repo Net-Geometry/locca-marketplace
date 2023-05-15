@@ -37,14 +37,18 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _inputMessageController = TextEditingController();
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   StreamSubscription? _stream;
 
   @override
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    initCall();
+
+  }
+
+  void initCall(){
 
     if(_isLoggedIn) {
       Get.find<ChatController>().getMessages(1, widget.notificationBody, widget.user, widget.conversationID, firstLoad: true);
@@ -53,7 +57,6 @@ class _ChatScreenState extends State<ChatScreen> {
         Get.find<UserController>().getUserInfo();
       }
     }
-
   }
 
   @override
@@ -64,6 +67,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return GetBuilder<ChatController>(builder: (chatController) {
       String? baseUrl = '';
       if(widget.notificationBody!.adminId != null) {
@@ -284,7 +288,10 @@ class _ChatScreenState extends State<ChatScreen> {
                 ),
               ),
             ),
-          ) : const NotLoggedInScreen(),
+          ) : NotLoggedInScreen(callBack: (value){
+            initCall();
+            setState(() {});
+          }),
         ),
       );
     });

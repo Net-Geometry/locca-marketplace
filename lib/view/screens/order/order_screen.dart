@@ -19,15 +19,18 @@ class OrderScreen extends StatefulWidget {
 
 class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin {
   TabController? _tabController;
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    if(_isLoggedIn) {
-      _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
+    _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
+    initCall();
+  }
+
+  void initCall(){
+    if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<OrderController>().getRunningOrders(1);
       Get.find<OrderController>().getHistoryOrders(1);
     }
@@ -35,6 +38,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'my_orders'.tr, backButton: ResponsiveHelper.isDesktop(context)),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -72,7 +76,10 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
 
           ]);
         },
-      ) : const NotLoggedInScreen(),
+      ) : NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
+      }),
     );
   }
 }

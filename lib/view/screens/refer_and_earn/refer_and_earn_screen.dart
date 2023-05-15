@@ -13,7 +13,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
@@ -35,13 +34,16 @@ class ReferAndEarnScreen extends StatefulWidget {
 }
 
 class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    initCall();
+  }
+
+  void initCall(){
 
     if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
@@ -50,6 +52,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: 'refer_and_earn'.tr),
@@ -161,7 +164,10 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
               ),
             ),
           ),
-        ) : const NotLoggedInScreen(),
+        ) : NotLoggedInScreen(callBack: (value){
+          initCall();
+          setState(() {});
+        }),
 
         persistentContentHeight: 60,
         expandableContent: const BottomSheetView(),

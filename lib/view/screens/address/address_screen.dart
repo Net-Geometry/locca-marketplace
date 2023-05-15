@@ -25,13 +25,16 @@ class AddressScreen extends StatefulWidget {
 }
 
 class _AddressScreenState extends State<AddressScreen> {
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    initCall();
+  }
+
+  void initCall(){
     if(_isLoggedIn) {
       Get.find<LocationController>().getAddressList();
     }
@@ -39,6 +42,7 @@ class _AddressScreenState extends State<AddressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'my_address'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -127,7 +131,10 @@ class _AddressScreenState extends State<AddressScreen> {
               )),
             )),
           );
-        }) : const NotLoggedInScreen(),
+        }) :  NotLoggedInScreen(callBack: (value){
+          initCall();
+          setState(() {});
+        }),
       ),
     );
   }

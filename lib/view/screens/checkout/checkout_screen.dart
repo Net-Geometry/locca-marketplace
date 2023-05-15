@@ -1,4 +1,3 @@
-import 'dart:convert';
 import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
@@ -76,7 +75,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double? _taxPercent = 0;
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   List<CartModel?>? _cartList;
   late bool _isWalletActive;
 
@@ -85,7 +84,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void initState() {
     super.initState();
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+
+    initCall();
+  }
+
+  void initCall(){
     if(_isLoggedIn) {
 
       _streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
@@ -132,6 +135,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
 
     return Scaffold(
@@ -1018,7 +1022,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             });
           });
         });
-      }) : const NotLoggedInScreen(),
+      }) :  NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
+      }),
     );
   }
 

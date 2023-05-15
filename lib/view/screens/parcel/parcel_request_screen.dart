@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -45,7 +44,7 @@ class ParcelRequestScreen extends StatefulWidget {
 
 class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   final TextEditingController _tipController = TextEditingController();
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
 
@@ -53,6 +52,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   void initState() {
     super.initState();
 
+    initCall();
+  }
+
+  void initCall(){
     if(_isLoggedIn) {
       Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
       Get.find<ParcelController>().setPayerIndex(0, false);
@@ -79,6 +82,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_request'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -303,7 +307,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
           ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomButton(parcelController, charge),
 
-        ]) : const NotLoggedInScreen();
+        ]) : NotLoggedInScreen(callBack: (value) {
+          initCall();
+          setState(() {});
+        });
       }),
     );
   }

@@ -26,17 +26,23 @@ class TaxiCouponScreen extends StatefulWidget {
 }
 
 class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
+
+    initCall();
+  }
+
+  initCall(){
     if(_isLoggedIn) {
       Get.find<CouponController>().getTaxiCouponList();
     }
   }
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'taxi_coupon'.tr),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
@@ -175,7 +181,10 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
             )),
           )),
         ) : NoDataScreen(text: 'no_coupon_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
-      }) : const NotLoggedInScreen(),
+      }) : NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
+      }),
     );
   }
 }

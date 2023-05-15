@@ -22,12 +22,16 @@ class CouponScreen extends StatefulWidget {
 }
 
 class _CouponScreenState extends State<CouponScreen> {
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
 
+    initCall();
+  }
+
+  void initCall(){
     if(_isLoggedIn) {
       Get.find<CouponController>().getCouponList();
     }
@@ -35,6 +39,7 @@ class _CouponScreenState extends State<CouponScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'coupon'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -69,7 +74,10 @@ class _CouponScreenState extends State<CouponScreen> {
             )),
           )),
         ) : NoDataScreen(text: 'no_coupon_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
-      }) : const NotLoggedInScreen(),
+      }) :  NotLoggedInScreen(callBack: (bool value)  {
+        initCall();
+        setState(() {});
+      }),
     );
   }
 }

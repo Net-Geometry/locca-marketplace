@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
@@ -9,6 +10,7 @@ import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart/data/model/body/store_body.dart';
 import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
@@ -102,13 +104,23 @@ class AuthRepo {
   }
 
   // for  user token
-  Future<bool> saveUserToken(String token) async {
+  Future<bool> saveUserToken(String token, {bool alreadyInApp = false}) async {
     apiClient.token = token;
-    apiClient.updateHeader(
-      token, null, null, sharedPreferences.getString(AppConstants.languageCode),
-      Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
-      null, null
-    );
+    if(alreadyInApp){
+      AddressModel? addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+      apiClient.updateHeader(
+          token, addressModel.zoneIds, addressModel.areaIds, sharedPreferences.getString(AppConstants.languageCode),
+          Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
+          addressModel.latitude, addressModel.longitude,
+      );
+    }else{
+      apiClient.updateHeader(
+          token, null, null, sharedPreferences.getString(AppConstants.languageCode),
+          Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
+          null, null
+      );
+    }
+
     return await sharedPreferences.setString(AppConstants.token, token);
   }
 

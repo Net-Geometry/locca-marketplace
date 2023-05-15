@@ -26,7 +26,8 @@ import 'package:sixam_mart/view/screens/auth/widget/social_login_widget.dart';
 
 class SignInScreen extends StatefulWidget {
   final bool exitFromApp;
-  const SignInScreen({Key? key, required this.exitFromApp}) : super(key: key);
+  final bool backFromThis;
+  const SignInScreen({Key? key, required this.exitFromApp, required this.backFromThis}) : super(key: key);
 
   @override
   SignInScreenState createState() => SignInScreenState();
@@ -261,7 +262,7 @@ class SignInScreenState extends State<SignInScreen> {
     }else if (password.length < 6) {
       showCustomSnackBar('password_should_be'.tr);
     }else {
-      authController.login(numberWithCountryCode, password).then((status) async {
+      authController.login(numberWithCountryCode, password, alreadyInApp: widget.backFromThis).then((status) async {
         if (status.isSuccess) {
           if (authController.isActiveRememberMe) {
             authController.saveUserNumberAndPassword(phone, password, countryDialCode);
@@ -274,7 +275,11 @@ class SignInScreenState extends State<SignInScreen> {
             String data = base64Encode(encoded);
             Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, token, RouteHelper.signUp, data));
           }else {
-            Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+            if(widget.backFromThis){
+              Get.back();
+            }else{
+              Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+            }
           }
         }else {
           showCustomSnackBar(status.message);

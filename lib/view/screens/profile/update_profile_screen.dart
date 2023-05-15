@@ -34,13 +34,16 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   final TextEditingController _lastNameController = TextEditingController();
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
-  late bool _isLoggedIn;
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
 
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    initCall();
+  }
+
+  void initCall(){
     if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
@@ -49,6 +52,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
@@ -154,7 +158,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
             ResponsiveHelper.isDesktop(context) ? const SizedBox.shrink() : UpdateProfileButton(isLoading: userController.isLoading, onPressed: () => _updateProfile(userController)),
 
           ]),
-        ) : const Center(child: CircularProgressIndicator()) : const NotLoggedInScreen();
+        ) : const Center(child: CircularProgressIndicator()) :  NotLoggedInScreen(callBack: (value){
+          initCall();
+          setState(() {});
+        });
       }),
     );
   }

@@ -29,11 +29,17 @@ class WalletScreen extends StatefulWidget {
 
 class _WalletScreenState extends State<WalletScreen> {
   final ScrollController scrollController = ScrollController();
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
     super.initState();
+
+    initCall();
+
+  }
+
+  void initCall(){
     if(_isLoggedIn){
       Get.find<UserController>().getUserInfo();
       Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet);
@@ -56,7 +62,6 @@ class _WalletScreenState extends State<WalletScreen> {
         }
       });
     }
-
   }
   @override
   void dispose() {
@@ -67,6 +72,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
   @override
   Widget build(BuildContext context) {
+    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
@@ -171,7 +177,10 @@ class _WalletScreenState extends State<WalletScreen> {
                   ),
                 ),
               ),
-            ) : const Center(child: CircularProgressIndicator()) : const NotLoggedInScreen();
+            ) : const Center(child: CircularProgressIndicator()) : NotLoggedInScreen(callBack: (value){
+              initCall();
+              setState(() {});
+            });
           }
       ),
     );

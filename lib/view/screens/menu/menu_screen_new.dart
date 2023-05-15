@@ -137,7 +137,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                     (Get.find<SplashController>().configModel!.customerWalletStatus == 1) ? PortionWidget(
                         icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
-                      suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
+                      suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.walletBalance : 0),
                     ) : const SizedBox(),
                   ]),
                 )
@@ -228,7 +228,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                     }), useSafeArea: false);
                   }else {
                     Get.find<WishListController>().removeWishes();
-                    Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+                    Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                   }
                 },
                 child: Padding(
