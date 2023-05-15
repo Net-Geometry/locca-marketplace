@@ -17,6 +17,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/auth/widget/custom_time_picker.dart';
+import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 import 'package:sixam_mart/view/screens/auth/widget/select_location_view.dart';
 
 class StoreRegistrationScreen extends StatefulWidget {
@@ -30,8 +31,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final TextEditingController _nameController = TextEditingController();
   final TextEditingController _addressController = TextEditingController();
   final TextEditingController _vatController = TextEditingController();
-  final TextEditingController _minTimeController = TextEditingController();
-  final TextEditingController _maxTimeController = TextEditingController();
   final TextEditingController _fNameController = TextEditingController();
   final TextEditingController _lNameController = TextEditingController();
   final TextEditingController _phoneController = TextEditingController();
@@ -41,8 +40,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final FocusNode _nameFocus = FocusNode();
   final FocusNode _addressFocus = FocusNode();
   final FocusNode _vatFocus = FocusNode();
-  final FocusNode _minTimeFocus = FocusNode();
-  final FocusNode _maxTimeFocus = FocusNode();
   final FocusNode _fNameFocus = FocusNode();
   final FocusNode _lNameFocus = FocusNode();
   final FocusNode _phoneFocus = FocusNode();
@@ -60,7 +57,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     Get.find<AuthController>().storeStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().getZoneList();
-    Get.find<AuthController>().setDeliveryTimeTypeIndex(Get.find<AuthController>().deliveryTimeTypeList[0], false);
   }
 
   @override
@@ -70,9 +66,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
         if(Get.find<AuthController>().dmStatus == 0.4 && firstTime){
           Get.find<AuthController>().storeStatusChange(0.4);
           firstTime = false;
-          print('mmmmmmmmm');
         }else{
-          print('isdihgfh');
           Get.back();
         }
       }),
@@ -251,67 +245,33 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             hintText: 'vat_tax'.tr,
                             controller: _vatController,
                             focusNode: _vatFocus,
-                            nextFocus: _minTimeFocus,
+                            inputAction: TextInputAction.done,
                             inputType: TextInputType.number,
                             isAmount: true,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          CustomButton(
-                            buttonText: 'test',
-                            onPressed: (){
-                              Get.dialog(CustomTimePicker(
-                                minTimeController: _minTimeController, maxTimeController: _maxTimeController, minTimeFocus: _minTimeFocus,
-                                maxTimeFocus: _maxTimeFocus,
-                              ));
+                          InkWell(
+                            onTap: () {
+                              Get.dialog(const CustomTimePicker());
                             },
-                          ),
-
-
-                          Row(children: [
-                            Expanded(child: CustomTextField(
-                              hintText: 'minimum_delivery_time'.tr,
-                              controller: _minTimeController,
-                              focusNode: _minTimeFocus,
-                              nextFocus: _maxTimeFocus,
-                              inputType: TextInputType.number,
-                              isNumber: true,
-                            )),
-                            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                            Expanded(child: CustomTextField(
-                              hintText: 'maximum_delivery_time'.tr,
-                              controller: _maxTimeController,
-                              focusNode: _maxTimeFocus,
-                              inputType: TextInputType.number,
-                              isNumber: true,
-                              inputAction: TextInputAction.done,
-                            )),
-                          ]),
-                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                            child: Container(
+                              height: 50,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+                              ),
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                              child: Row(children: [
+                                Expanded(child: Text(
+                                  '${authController.storeMinTime} : ${authController.storeMaxTime} ${authController.storeTimeUnit}',
+                                  style: robotoMedium,
+                                )),
+                                Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
+                              ]),
                             ),
-                            child: DropdownButton<String>(
-                              value: authController.deliveryTimeTypeList[authController.deliveryTimeTypeIndex],
-                              items: authController.deliveryTimeTypeList.map((String? value) {
-                                return DropdownMenuItem<String>(
-                                  value: value,
-                                  child: Text(value!.tr),
-                                );
-                              }).toList(),
-                              onChanged: (value) {
-                                authController.setDeliveryTimeTypeIndex(value, true);
-                              },
-                              isExpanded: true,
-                              underline: const SizedBox(),
-                            ),
-                          ),
+                          )
 
                         ]),
                       ),
@@ -392,7 +352,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             nextFocus: _confirmPasswordFocus,
                             inputType: TextInputType.visiblePassword,
                             isPassword: true,
+                            onChanged: (value){
+                              authController.validPassCheck(value);
+                            },
                           ),
+                          const PassView(),
+
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
@@ -400,6 +365,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             controller: _confirmPasswordController,
                             focusNode: _confirmPasswordFocus,
                             inputType: TextInputType.visiblePassword,
+                            inputAction: TextInputAction.done,
                             isPassword: true,
                           ),
 
@@ -429,14 +395,22 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
           String name = _nameController.text.trim();
           String address = _addressController.text.trim();
           String vat = _vatController.text.trim();
-          String minTime = _minTimeController.text.trim();
-          String maxTime = _maxTimeController.text.trim();
+          String minTime = authController.storeMinTime;
+          String maxTime = authController.storeMaxTime;
           String fName = _fNameController.text.trim();
           String lName = _lNameController.text.trim();
           String phone = _phoneController.text.trim();
           String email = _emailController.text.trim();
           String password = _passwordController.text.trim();
           String confirmPassword = _confirmPasswordController.text.trim();
+          bool valid = false;
+          try {
+            double.parse(maxTime);
+            double.parse(minTime);
+            valid = true;
+          } on FormatException {
+            valid = false;
+          }
 
           if(authController.storeStatus == 0.4){
             if(name.isEmpty) {
@@ -449,7 +423,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               showCustomSnackBar('enter_minimum_delivery_time'.tr);
             }else if(maxTime.isEmpty) {
               showCustomSnackBar('enter_maximum_delivery_time'.tr);
-            }else if(double.parse(minTime) > double.parse(maxTime)) {
+            }else if(!valid) {
+              showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
+            }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
               showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
             }else if(authController.pickedLogo == null) {
               showCustomSnackBar('select_store_logo'.tr);
@@ -485,7 +461,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                 lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: phone,
                 password: password, zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),
                 moduleId: authController.moduleList![authController.selectedModuleIndex!].id.toString(),
-                deliveryTimeType: authController.deliveryTimeTypeList[authController.deliveryTimeTypeIndex],
+                deliveryTimeType: authController.storeTimeUnit,
               ));
             }
           }

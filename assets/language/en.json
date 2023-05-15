@@ -849,5 +849,6 @@
   "this_item_will_be_shown_in_the_user_app_website": "This item will be shown in the user app & website",
   "joined": "Joined",
   "how_it_works": "How it works ?",
-  "you_dont_have_any_saved_address_yet": "You don’t have any saved address yet. please save address or use your current location"
+  "you_dont_have_any_saved_address_yet": "You don’t have any saved address yet. please save address or use your current location",
+  "please_enter_the_max_min_delivery_time": "Please enter the maximum and minimum delivery time"
 }

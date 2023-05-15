@@ -42,8 +42,6 @@ class AuthController extends GetxController implements GetxService {
   int _identityTypeIndex = 0;
   final List<String?> _dmTypeList = ['freelancer', 'salary_based'];
   int _dmTypeIndex = 0;
-  final List<String?> _deliveryTimeTypeList = ['minute', 'hours', 'days'];
-  int _deliveryTimeTypeIndex = 0;
   List<ModuleModel>? _moduleList;
   int? _selectedModuleIndex = 0;
   List<DeliveryManVehicleModel>? _vehicles;
@@ -57,8 +55,9 @@ class AuthController extends GetxController implements GetxService {
   bool _spatialCheck = false;
   double _storeStatus = 0.4;
   String? _storeAddress;
-  int _storeMinTime = 1;
-  int _storeMaxTime = 1;
+  String _storeMinTime = '--';
+  String _storeMaxTime = '--';
+  String _storeTimeUnit = 'minute';
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -75,8 +74,6 @@ class AuthController extends GetxController implements GetxService {
   int get identityTypeIndex => _identityTypeIndex;
   List<String?> get dmTypeList => _dmTypeList;
   int get dmTypeIndex => _dmTypeIndex;
-  List<String?> get deliveryTimeTypeList => _deliveryTimeTypeList;
-  int get deliveryTimeTypeIndex => _deliveryTimeTypeIndex;
   List<ModuleModel>? get moduleList => _moduleList;
   int? get selectedModuleIndex => _selectedModuleIndex;
   List<DeliveryManVehicleModel>? get vehicles => _vehicles;
@@ -90,16 +87,22 @@ class AuthController extends GetxController implements GetxService {
   bool get spatialCheck => _spatialCheck;
   double get storeStatus => _storeStatus;
   String? get storeAddress => _storeAddress;
-  int get storeMinTime => _storeMinTime;
-  int get storeMaxTime => _storeMaxTime;
+  String get storeMinTime => _storeMinTime;
+  String get storeMaxTime => _storeMaxTime;
+  String get storeTimeUnit => _storeTimeUnit;
 
-  void minTimeChange(int time){
+  void minTimeChange(String time){
     _storeMinTime = time;
     update();
   }
 
-  void maxTimeChange(int time){
+  void maxTimeChange(String time){
     _storeMaxTime = time;
+    update();
+  }
+
+  void timeUnitChange(String unit){
+    _storeTimeUnit = unit;
     update();
   }
 
@@ -110,7 +113,7 @@ class AuthController extends GetxController implements GetxService {
     _lowercaseCheck = false;
     _spatialCheck = false;
 
-    if(pass.length > 8){
+    if(pass.length > 7){
       _lengthCheck = true;
     }
     if(pass.contains(RegExp(r'[a-z]'))){
@@ -582,12 +585,6 @@ class AuthController extends GetxController implements GetxService {
     }
   }
 
-  void setDeliveryTimeTypeIndex(String? type, bool notify) {
-    _deliveryTimeTypeIndex = _deliveryTimeTypeList.indexOf(type);
-    if(notify) {
-      update();
-    }
-  }
 
   void pickDmImage(bool isLogo, bool isRemove) async {
     if(isRemove) {

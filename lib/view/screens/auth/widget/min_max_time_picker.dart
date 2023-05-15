@@ -6,7 +6,8 @@ import 'package:sixam_mart/util/styles.dart';
 class MinMaxTimePicker extends StatefulWidget {
   final List<String> times;
   final Function(int index) onChanged;
-  const MinMaxTimePicker({Key? key, required this.times, required this.onChanged}) : super(key: key);
+  final int initialPosition;
+  const MinMaxTimePicker({Key? key, required this.times, required this.onChanged, required this.initialPosition}) : super(key: key);
 
   @override
   State<MinMaxTimePicker> createState() => _MinMaxTimePickerState();
@@ -20,7 +21,7 @@ class _MinMaxTimePickerState extends State<MinMaxTimePicker> {
     return Container(
       width: 70, height: 100,
       decoration: BoxDecoration(
-        border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
+        border: Border.all(color: Theme.of(context).disabledColor, width: 0.5),
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
       ),
       child: CarouselSlider.builder(
@@ -29,6 +30,7 @@ class _MinMaxTimePickerState extends State<MinMaxTimePicker> {
           enlargeCenterPage: true,
           disableCenter: true,
           viewportFraction: 0.3,
+          initialPage: widget.initialPosition,
           autoPlayInterval: const Duration(seconds: 7),
           onPageChanged: (index, reason) {
             setState(() {
@@ -40,10 +42,15 @@ class _MinMaxTimePickerState extends State<MinMaxTimePicker> {
         ),
         itemCount: widget.times.length,
         itemBuilder: (context, index, _) {
-          return Center(child: Text(
-            widget.times[index].toString(),
-            style: selectedIndex == index ? robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge) : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-          ));
+          return Container(
+            decoration: BoxDecoration(
+              color: selectedIndex == index ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
+            ),
+            child: Center(child: Text(
+              widget.times[index].toString(),
+              style: selectedIndex == index ? robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge) : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+            )),
+          );
         },
       ),
     );

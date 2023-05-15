@@ -131,11 +131,11 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                     (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && _isLoggedIn) ? PortionWidget(
                         icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
-                      hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 && !_isLoggedIn ? false : true,
+                      hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
                       suffix: '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
                     ) : const SizedBox(),
 
-                    (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && _isLoggedIn) ? PortionWidget(
+                    (Get.find<SplashController>().configModel!.customerWalletStatus == 1) ? PortionWidget(
                         icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
                       suffix: PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance),
                     ) : const SizedBox(),

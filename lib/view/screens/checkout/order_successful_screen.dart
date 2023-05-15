@@ -4,7 +4,6 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -38,10 +37,6 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
     super.initState();
 
     Get.find<OrderController>().trackOrder(widget.orderID.toString(), null, false);
-
-    if(Get.find<AuthController>().getEarningPint().isNotEmpty){
-      Future.delayed(const Duration(seconds: 1), () => showAnimatedDialog(context, const CongratulationDialogue()));
-    }
   }
 
   @override

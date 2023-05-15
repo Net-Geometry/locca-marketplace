@@ -112,7 +112,7 @@ class CartItemWidget extends StatelessWidget {
                   Stack(
                     children: [
                       ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
                           image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${cart.item!.image}',
                           height: 65, width: 70, fit: BoxFit.cover,
@@ -134,14 +134,35 @@ class CartItemWidget extends StatelessWidget {
 
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(
-                        cart.item!.name!,
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                        maxLines: 2, overflow: TextOverflow.ellipsis,
-                      ),
+                      Row(children: [
+                        Flexible(
+                          child: Text(
+                            cart.item!.name!,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            maxLines: 2, overflow: TextOverflow.ellipsis,
+                          ),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && cart.item!.unitType != null)
+                        || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Theme.of(context).primaryColor.withOpacity(0.2),
+                          ),
+                          child: Text(
+                            Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? cart.item!.unitType ?? ''
+                                : cart.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                          ),
+                        ) : const SizedBox(),
+                      ]),
                       const SizedBox(height: 2),
+
                       RatingBar(rating: cart.item!.avgRating, size: 12, ratingCount: cart.item!.ratingCount),
                       const SizedBox(height: 5),
+
                       Row(
                         children: [
                           Text(
@@ -159,41 +180,24 @@ class CartItemWidget extends StatelessWidget {
                     ]),
                   ),
 
-                  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && cart.item!.unitType != null)
-                        || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        color: Theme.of(context).primaryColor.withOpacity(0.2),
-                      ),
-                      child: Text(
-                        Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? cart.item!.unitType ?? ''
-                            : cart.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                      ),
-                    ) : const SizedBox(),
-                    SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? Dimensions.paddingSizeSmall : 0),
+                  Row(children: [
+                    QuantityButton(
+                      onTap: () {
+                        if (cart.quantity! > 1) {
+                          Get.find<CartController>().setQuantity(false, cartIndex, cart.stock);
+                        }else {
+                          Get.find<CartController>().removeFromCart(cartIndex);
+                        }
+                      },
+                      isIncrement: false,
+                      showRemoveIcon: cart.quantity! == 1,
+                    ),
+                    Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
 
-                    Row(children: [
-                      QuantityButton(
-                        onTap: () {
-                          if (cart.quantity! > 1) {
-                            Get.find<CartController>().setQuantity(false, cartIndex, cart.stock);
-                          }else {
-                            Get.find<CartController>().removeFromCart(cartIndex);
-                          }
-                        },
-                        isIncrement: false,
-                        showRemoveIcon: cart.quantity! == 1,
-                      ),
-                      Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-
-                      QuantityButton(
-                        onTap: () => Get.find<CartController>().setQuantity(true, cartIndex, cart.stock),
-                        isIncrement: true,
-                      ),
-                    ]),
+                    QuantityButton(
+                      onTap: () => Get.find<CartController>().setQuantity(true, cartIndex, cart.stock),
+                      isIncrement: true,
+                    ),
                   ]),
 
                   !ResponsiveHelper.isMobile(context) ? Padding(
