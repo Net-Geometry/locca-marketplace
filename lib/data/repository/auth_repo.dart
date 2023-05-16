@@ -37,24 +37,26 @@ class AuthRepo {
     return await apiClient.postData(AppConstants.socialRegisterUri, socialLogInBody.toJson());
   }
 
-  Future<Response> updateToken() async {
+  Future<Response> updateToken({String notificationDeviceToken = ''}) async {
     String? deviceToken;
-    if (GetPlatform.isIOS && !GetPlatform.isWeb) {
-      FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
-      NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
-        alert: true, announcement: false, badge: true, carPlay: false,
-        criticalAlert: false, provisional: false, sound: true,
-      );
-      if(settings.authorizationStatus == AuthorizationStatus.authorized) {
+    if(notificationDeviceToken.isEmpty){
+      if (GetPlatform.isIOS && !GetPlatform.isWeb) {
+        FirebaseMessaging.instance.setForegroundNotificationPresentationOptions(alert: true, badge: true, sound: true);
+        NotificationSettings settings = await FirebaseMessaging.instance.requestPermission(
+          alert: true, announcement: false, badge: true, carPlay: false,
+          criticalAlert: false, provisional: false, sound: true,
+        );
+        if(settings.authorizationStatus == AuthorizationStatus.authorized) {
+          deviceToken = await _saveDeviceToken();
+        }
+      }else {
         deviceToken = await _saveDeviceToken();
       }
-    }else {
-      deviceToken = await _saveDeviceToken();
+      if(!GetPlatform.isWeb) {
+        FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
+      }
     }
-    if(!GetPlatform.isWeb) {
-      FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
-    }
-    return await apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": deviceToken});
+    return await apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": notificationDeviceToken.isNotEmpty ? notificationDeviceToken : deviceToken});
   }
 
   Future<String?> _saveDeviceToken() async {
@@ -198,6 +200,7 @@ class AuthRepo {
       updateToken();
     }else {
       if(!GetPlatform.isWeb) {
+        updateToken(notificationDeviceToken: '@');
         FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
         if(isLoggedIn()) {
           FirebaseMessaging.instance.unsubscribeFromTopic('zone_${Get.find<LocationController>().getUserAddress()!.zoneId}_customer');
