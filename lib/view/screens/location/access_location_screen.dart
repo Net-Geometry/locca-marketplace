@@ -57,6 +57,11 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
       body: SafeArea(child: Padding(
         padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: GetBuilder<LocationController>(builder: (locationController) {
+          if(locationController.addressList != null && locationController.addressList!.isEmpty){
+            Future.delayed(const Duration(milliseconds: 400), () => Get.offNamed(RouteHelper.getPickMapRoute(
+              widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), widget.route != null,
+            )));
+          }
           return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
             fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
           ) : _isLoggedIn ? Column(children: [
