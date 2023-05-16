@@ -60,7 +60,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
             Column(children: [
 
               CustomTextField(
-                hintText: 'new_password'.tr,
+                titleText: 'new_password'.tr,
                 controller: _newPasswordController,
                 focusNode: _newPasswordFocus,
                 nextFocus: _confirmPasswordFocus,
@@ -71,7 +71,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               CustomTextField(
-                hintText: 'confirm_password'.tr,
+                titleText: 'confirm_password'.tr,
                 controller: _confirmPasswordController,
                 focusNode: _confirmPasswordFocus,
                 inputAction: TextInputAction.done,

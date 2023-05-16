@@ -79,7 +79,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
                   controller: _numberController,
                   inputType: TextInputType.phone,
                   inputAction: TextInputAction.done,
-                  hintText: 'phone'.tr,
+                  titleText: 'phone'.tr,
                   showBorder: false,
                   onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
                 )),

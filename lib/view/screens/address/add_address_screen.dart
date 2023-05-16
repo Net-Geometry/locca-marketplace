@@ -229,7 +229,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 SizedBox(height: _otherSelect ? Dimensions.paddingSizeLarge : 0),
 
                 _otherSelect ? CustomTextField(
-                  hintText: '${'level_name'.tr}(${'optional'.tr})',
+                  titleText: '${'level_name'.tr}(${'optional'.tr})',
                   inputType: TextInputType.text,
                   controller: _levelController,
                   focusNode: _levelNode,
@@ -239,7 +239,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
-                  hintText: 'delivery_address'.tr,
+                  titleText: 'delivery_address'.tr,
                   inputType: TextInputType.streetAddress,
                   controller: _addressController,
                   focusNode: _addressNode,
@@ -249,7 +249,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
-                  hintText: 'contact_person_name'.tr,
+                  titleText: 'contact_person_name'.tr,
                   inputType: TextInputType.name,
                   controller: _contactPersonNameController,
                   focusNode: _nameNode,
@@ -259,7 +259,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
-                  hintText: 'contact_person_number'.tr,
+                  titleText: 'contact_person_number'.tr,
                   inputType: TextInputType.phone,
                   focusNode: _numberNode,
                   nextFocus: _streetNode,
@@ -268,7 +268,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
-                  hintText: '${'street_number'.tr} (${'optional'.tr})',
+                  titleText: '${'street_number'.tr} (${'optional'.tr})',
                   inputType: TextInputType.streetAddress,
                   focusNode: _streetNode,
                   nextFocus: _houseNode,
@@ -279,7 +279,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 Row(children: [
                   Expanded(
                     child: CustomTextField(
-                      hintText: '${'house'.tr} (${'optional'.tr})',
+                      titleText: '${'house'.tr} (${'optional'.tr})',
                       inputType: TextInputType.text,
                       focusNode: _houseNode,
                       nextFocus: _floorNode,
@@ -290,7 +290,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                   Expanded(
                     child: CustomTextField(
-                      hintText: "${'floor'.tr} (${'optional'.tr})",
+                      titleText: "${'floor'.tr} (${'optional'.tr})",
                       inputType: TextInputType.text,
                       focusNode: _floorNode,
                       inputAction: TextInputAction.done,

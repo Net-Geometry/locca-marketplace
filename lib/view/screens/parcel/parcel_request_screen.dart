@@ -218,7 +218,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       SizedBox(height: orderController.selectedTips == 5 ? Dimensions.paddingSizeDefault : 0),
 
                       orderController.selectedTips == 5 ? CustomTextField(
-                        hintText: 'enter_amount'.tr,
+                        titleText: 'enter_amount'.tr,
                         controller: _tipController,
                         inputAction: TextInputAction.done,
                         inputType: TextInputType.number,

@@ -516,7 +516,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             const SizedBox(height: Dimensions.paddingSizeLarge),
 
                             CustomTextField(
-                              hintText: 'street_number'.tr,
+                              titleText: 'street_number'.tr,
                               inputType: TextInputType.streetAddress,
                               focusNode: _streetNode,
                               nextFocus: _houseNode,
@@ -528,7 +528,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               children: [
                                 Expanded(
                                   child: CustomTextField(
-                                    hintText: 'house'.tr,
+                                    titleText: 'house'.tr,
                                     inputType: TextInputType.text,
                                     focusNode: _houseNode,
                                     nextFocus: _floorNode,
@@ -539,7 +539,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                                 Expanded(
                                   child: CustomTextField(
-                                    hintText: 'floor'.tr,
+                                    titleText: 'floor'.tr,
                                     inputType: TextInputType.text,
                                     focusNode: _floorNode,
                                     inputAction: TextInputAction.done,
@@ -785,7 +785,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             SizedBox(height: orderController.selectedTips == 5 ? Dimensions.paddingSizeDefault : 0),
 
                             orderController.selectedTips == 5 ? CustomTextField(
-                              hintText: 'enter_amount'.tr,
+                              titleText: 'enter_amount'.tr,
                               controller: _tipController,
                               inputAction: TextInputAction.done,
                               inputType: TextInputType.number,
@@ -876,7 +876,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
                             CustomTextField(
                               controller: _noteController,
-                              hintText: 'additional_note'.tr,
+                              titleText: 'additional_note'.tr,
                               maxLines: 3,
                               inputType: TextInputType.multiline,
                               inputAction: TextInputAction.newline,

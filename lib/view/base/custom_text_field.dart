@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 class CustomTextField extends StatefulWidget {
+  final String titleText;
   final String hintText;
   final TextEditingController? controller;
   final FocusNode? focusNode;
@@ -27,7 +28,9 @@ class CustomTextField extends StatefulWidget {
   final double iconSize;
 
   const CustomTextField(
-      {Key? key, this.hintText = 'Write something...',
+      {Key? key,
+      this.titleText = 'Write something...',
+      this.hintText = '',
       this.controller,
       this.focusNode,
       this.nextFocus,
@@ -63,7 +66,7 @@ class CustomTextFieldState extends State<CustomTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
 
-        widget.showTitle ? Text(widget.hintText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
+        widget.showTitle ? Text(widget.titleText, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
         SizedBox(height: widget.showTitle ? Dimensions.paddingSizeExtraSmall : 0),
 
         TextField(
@@ -95,7 +98,7 @@ class CustomTextFieldState extends State<CustomTextField> {
               borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
             ),
             isDense: true,
-            hintText: widget.hintText,
+            hintText: widget.hintText.isEmpty ? widget.titleText : widget.hintText,
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,

@@ -159,7 +159,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
                       Row(children: [
                         Expanded(child: CustomTextField(
-                          hintText: 'first_name'.tr,
+                          titleText: 'first_name'.tr,
                           controller: _fNameController,
                           capitalization: TextCapitalization.words,
                           inputType: TextInputType.name,
@@ -170,7 +170,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         const SizedBox(width: Dimensions.paddingSizeSmall),
 
                         Expanded(child: CustomTextField(
-                          hintText: 'last_name'.tr,
+                          titleText: 'last_name'.tr,
                           controller: _lNameController,
                           capitalization: TextCapitalization.words,
                           inputType: TextInputType.name,
@@ -203,7 +203,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             ),
                           ),
                           Expanded(child: CustomTextField(
-                            hintText: 'phone'.tr,
+                            titleText: 'phone'.tr,
                             controller: _phoneController,
                             focusNode: _phoneNode,
                             nextFocus: _emailNode,
@@ -215,7 +215,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        hintText: 'email'.tr,
+                        titleText: 'email'.tr,
                         controller: _emailController,
                         focusNode: _emailNode,
                         nextFocus: _passwordNode,
@@ -225,7 +225,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        hintText: 'password'.tr,
+                        titleText: 'password'.tr,
                         controller: _passwordController,
                         focusNode: _passwordNode,
                         nextFocus: _identityNumberNode,
@@ -347,7 +347,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        hintText: authController.identityTypeIndex == 0 ? 'identity_number'.tr
+                        titleText: authController.identityTypeIndex == 0 ? 'identity_number'.tr
                             : authController.identityTypeIndex == 1 ? 'driving_license_number'.tr : 'nid_number'.tr,
                         controller: _identityNumberController,
                         focusNode: _identityNumberNode,

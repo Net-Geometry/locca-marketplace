@@ -80,7 +80,7 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                             decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border: Border.all(color: Theme.of(context).disabledColor)),
                             child: CustomTextField(
                               controller: _noteController,
-                              hintText: 'ex_please_provide_any_note'.tr,
+                              titleText: 'ex_please_provide_any_note'.tr,
                               maxLines: 3,
                               inputType: TextInputType.multiline,
                               inputAction: TextInputAction.newline,

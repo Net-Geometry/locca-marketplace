@@ -218,7 +218,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
-                            hintText: 'store_name'.tr,
+                            titleText: 'store_name'.tr,
                             controller: _nameController,
                             focusNode: _nameFocus,
                             nextFocus: _addressFocus,
@@ -231,7 +231,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           CustomTextField(
-                            hintText: 'store_address'.tr,
+                            titleText: 'store_address'.tr,
                             controller: _addressController,
                             focusNode: _addressFocus,
                             nextFocus: _vatFocus,
@@ -242,7 +242,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           CustomTextField(
-                            hintText: 'vat_tax'.tr,
+                            titleText: 'vat_tax'.tr,
                             controller: _vatController,
                             focusNode: _vatFocus,
                             inputAction: TextInputAction.done,
@@ -282,7 +282,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
                           Row(children: [
                             Expanded(child: CustomTextField(
-                              hintText: 'first_name'.tr,
+                              titleText: 'first_name'.tr,
                               controller: _fNameController,
                               focusNode: _fNameFocus,
                               nextFocus: _lNameFocus,
@@ -292,7 +292,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             const SizedBox(width: Dimensions.paddingSizeSmall),
 
                             Expanded(child: CustomTextField(
-                              hintText: 'last_name'.tr,
+                              titleText: 'last_name'.tr,
                               controller: _lNameController,
                               focusNode: _lNameFocus,
                               nextFocus: _phoneFocus,
@@ -325,7 +325,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                                 ),
                               ),
                               Expanded(child: CustomTextField(
-                                hintText: 'phone'.tr,
+                                titleText: 'phone'.tr,
                                 controller: _phoneController,
                                 focusNode: _phoneFocus,
                                 nextFocus: _emailFocus,
@@ -337,7 +337,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
-                            hintText: 'email'.tr,
+                            titleText: 'email'.tr,
                             controller: _emailController,
                             focusNode: _emailFocus,
                             nextFocus: _passwordFocus,
@@ -346,7 +346,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
-                            hintText: 'password'.tr,
+                            titleText: 'password'.tr,
                             controller: _passwordController,
                             focusNode: _passwordFocus,
                             nextFocus: _confirmPasswordFocus,
@@ -361,7 +361,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
-                            hintText: 'confirm_password'.tr,
+                            titleText: 'confirm_password'.tr,
                             controller: _confirmPasswordController,
                             focusNode: _confirmPasswordFocus,
                             inputType: TextInputType.visiblePassword,

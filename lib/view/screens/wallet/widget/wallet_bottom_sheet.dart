@@ -75,7 +75,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               CustomTextField(
-                hintText: '0',
+                titleText: '0',
                 controller: _amountController,
                 inputType: TextInputType.phone,
                 maxLines: 1,
