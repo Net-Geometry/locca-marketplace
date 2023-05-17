@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -46,7 +47,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
       return SizedBox(width: Dimensions.webMaxWidth, child: Padding(
         padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
         child: SingleChildScrollView(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: ResponsiveHelper.isDesktop(context)? webView(authController, zoneIndexList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // widget.fromView ? Center(
             //   child: Text(
@@ -60,30 +61,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               Expanded(child: authController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
               SizedBox(width: authController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
 
-              Expanded(
-                child: authController.zoneIds != null ? Container(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                    ),
-                    child: DropdownButton<int>(
-                      value: authController.selectedZoneIndex,
-                      items: zoneIndexList.map((int value) {
-                        return DropdownMenuItem<int>(
-                          value: value,
-                          child: Text(authController.zoneList![value].name!),
-                        );
-                      }).toList(),
-                      onChanged: (value) {
-                        authController.setZoneIndex(value);
-                      },
-                      isExpanded: true,
-                      underline: const SizedBox(),
-                    ),
-                  ) : Center(child: Text('service_not_available_in_this_area'.tr)),
-              ),
+              Expanded(child: zoneSection(authController, zoneIndexList)),
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -120,97 +98,8 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               ),
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),*/
-
-            authController.zoneList!.isNotEmpty ? Container(
-              height: widget.fromView ? 125 : (context.height * 0.55),
-              width: MediaQuery.of(context).size.width,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                border: Border.all(width: 1, color: Theme.of(context).primaryColor),
-              ),
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                child: Stack(clipBehavior: Clip.none, children: [
-                  GoogleMap(
-                    initialCameraPosition: CameraPosition(
-                      target: LatLng(
-                        double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
-                        double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
-                      ), zoom: 16,
-                    ),
-                    minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
-                    zoomControlsEnabled: false,
-                    compassEnabled: false,
-                    indoorViewEnabled: true,
-                    mapToolbarEnabled: false,
-                    myLocationEnabled: false,
-                    zoomGesturesEnabled: true,
-                    polygons: _polygons,
-                    onCameraIdle: () {
-                      authController.setLocation(_cameraPosition.target);
-                      if(!widget.fromView) {
-                        widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                      }
-                    },
-                    onCameraMove: ((position) => _cameraPosition = position),
-                    onMapCreated: (GoogleMapController controller) {
-                      if(widget.fromView) {
-                        _mapController = controller;
-                      }else {
-                        _screenMapController = controller;
-                      }
-                    },
-                  ),
-                  Center(child: Image.asset(Images.pickMarker, height: 50, width: 50)),
-
-                  widget.fromView ? Positioned(top: 10, left: 10,
-                    child: InkWell(
-                      onTap: () async {
-                        var p = await Get.dialog(LocationSearchDialog(mapController: widget.fromView ? _mapController : _screenMapController));
-                        Position? position = p;
-                        if(position != null) {
-                          _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
-                          if(!widget.fromView) {
-                            widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                            authController.setLocation(_cameraPosition.target);
-                          }
-                        }
-                      },
-                      child: Container(
-                        height: 30, width: 200,
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          color: Theme.of(context).cardColor,
-                          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
-                        ),
-                        padding: const EdgeInsets.only(left: 10),
-                        alignment: Alignment.centerLeft,
-                        child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-                      ),
-                    ),
-                  ) : const SizedBox(),
-
-                  widget.fromView ? Positioned(
-                    top: 10, right: 0,
-                    child: InkWell(
-                      onTap: () {
-                        Get.to(Scaffold(
-                            appBar: CustomAppBar(title: 'set_your_store_location'.tr),
-                            body: SelectLocationView(fromView: false, mapController: _mapController)),
-                        );
-                      },
-                      child: Container(
-                        width: 30, height: 30,
-                        margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
-                        child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
-                      ),
-                    ),
-                  ) : const SizedBox(),
-                ]),
-              ),
-            ) : const SizedBox(),
-             SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
+            mapView(authController),
+            SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
 
             !widget.fromView ? CustomButton(
               buttonText: 'set_location'.tr,
@@ -224,5 +113,136 @@ class _SelectLocationViewState extends State<SelectLocationView> {
         ),
       ));
     });
+  }
+
+  Widget webView(AuthController authController, List<int> zoneIndexList) {
+    return Row(children: [
+      Expanded(child: Column(children: [
+        authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
+        SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+
+        zoneSection(authController, zoneIndexList),
+      ])),
+      const SizedBox(width: Dimensions.paddingSizeLarge),
+
+      Expanded(child: mapView(authController)),
+    ]);
+  }
+
+  Widget zoneSection(AuthController authController, List<int> zoneIndexList) {
+    return authController.zoneIds != null ? Container(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+      decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+      ),
+      child: DropdownButton<int>(
+        value: authController.selectedZoneIndex,
+        items: zoneIndexList.map((int value) {
+          return DropdownMenuItem<int>(
+            value: value,
+            child: Text(authController.zoneList![value].name!),
+          );
+        }).toList(),
+        onChanged: (value) {
+          authController.setZoneIndex(value);
+        },
+        isExpanded: true,
+        underline: const SizedBox(),
+      ),
+    ) : Center(child: Text('service_not_available_in_this_area'.tr));
+  }
+
+  Widget mapView(AuthController authController) {
+    return authController.zoneList!.isNotEmpty ? Container(
+      height: widget.fromView ? 125 : (context.height * 0.55),
+      width: MediaQuery.of(context).size.width,
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        border: Border.all(width: 1, color: Theme.of(context).primaryColor),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        child: Stack(clipBehavior: Clip.none, children: [
+          GoogleMap(
+            initialCameraPosition: CameraPosition(
+              target: LatLng(
+                double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
+                double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
+              ), zoom: 16,
+            ),
+            minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
+            zoomControlsEnabled: false,
+            compassEnabled: false,
+            indoorViewEnabled: true,
+            mapToolbarEnabled: false,
+            myLocationEnabled: false,
+            zoomGesturesEnabled: true,
+            polygons: _polygons,
+            onCameraIdle: () {
+              authController.setLocation(_cameraPosition.target);
+              if(!widget.fromView) {
+                widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+              }
+            },
+            onCameraMove: ((position) => _cameraPosition = position),
+            onMapCreated: (GoogleMapController controller) {
+              if(widget.fromView) {
+                _mapController = controller;
+              }else {
+                _screenMapController = controller;
+              }
+            },
+          ),
+          Center(child: Image.asset(Images.pickMarker, height: 50, width: 50)),
+
+          widget.fromView ? Positioned(top: 10, left: 10,
+            child: InkWell(
+              onTap: () async {
+                var p = await Get.dialog(LocationSearchDialog(mapController: widget.fromView ? _mapController : _screenMapController));
+                Position? position = p;
+                if(position != null) {
+                  _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
+                  if(!widget.fromView) {
+                    widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+                    authController.setLocation(_cameraPosition.target);
+                  }
+                }
+              },
+              child: Container(
+                height: 30, width: 200,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  color: Theme.of(context).cardColor,
+                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
+                ),
+                padding: const EdgeInsets.only(left: 10),
+                alignment: Alignment.centerLeft,
+                child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+              ),
+            ),
+          ) : const SizedBox(),
+
+          widget.fromView ? Positioned(
+            top: 10, right: 0,
+            child: InkWell(
+              onTap: () {
+                Get.to(Scaffold(
+                    appBar: CustomAppBar(title: 'set_your_store_location'.tr),
+                    body: SelectLocationView(fromView: false, mapController: _mapController)),
+                );
+              },
+              child: Container(
+                width: 30, height: 30,
+                margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
+                child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
+              ),
+            ),
+          ) : const SizedBox(),
+        ]),
+      ),
+    ) : const SizedBox();
   }
 }

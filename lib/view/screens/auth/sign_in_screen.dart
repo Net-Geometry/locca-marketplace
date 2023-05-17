@@ -285,7 +285,7 @@ class SignInScreenState extends State<SignInScreen> {
             if(widget.backFromThis){
               Get.back();
             }else{
-              Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+              Get.offNamed(RouteHelper.getAccessLocationRoute('sign-in'));
             }
           }
         }else {
