@@ -27,7 +27,6 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/cancellation_dialogue.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
-import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:flutter/material.dart';
@@ -171,12 +170,12 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Center(
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
 
-                      // Text(
-                      //   DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
-                      //       : '${DateConverter.differenceInMinute(order.restaurant!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
-                      //       '- ${DateConverter.differenceInMinute(order.restaurant!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
-                      //   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
-                      // ),
+                      Text(
+                        DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
+                            : '${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
+                            '- ${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
+                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
+                      ),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                       Text('min'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),

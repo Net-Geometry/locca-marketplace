@@ -328,7 +328,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 itemCount: storeController.pickedPrescriptions.length+1,
                                 itemBuilder: (context, index) {
                                   XFile? file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
-                                  if(index == storeController.pickedPrescriptions.length) {
+                                  if(index < 5 && index == storeController.pickedPrescriptions.length) {
                                     return InkWell(
                                       onTap: () => Get.bottomSheet(const CameraButtonSheet()),
                                       child: DottedBorder(
@@ -351,7 +351,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                       ),
                                     );
                                   }
-                                  return Container(
+                                  return file != null ? Container(
                                     margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -370,9 +370,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                           ClipRRect(
                                             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                             child: GetPlatform.isWeb ? Image.network(
-                                              file!.path, width: 150, height: 120, fit: BoxFit.cover,
+                                              file.path, width: 150, height: 120, fit: BoxFit.cover,
                                             ) : Image.file(
-                                              File(file!.path), width: 150, height: 120, fit: BoxFit.cover,
+                                              File(file.path), width: 150, height: 120, fit: BoxFit.cover,
                                             ),
                                           ),
                                           Positioned(
@@ -388,7 +388,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                         ]),
                                       ),
                                     ),
-                                  );
+                                  ) : const SizedBox();
                                 },
                               ),
                             ),

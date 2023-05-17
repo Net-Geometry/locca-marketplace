@@ -74,7 +74,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
       children: [
         Image.asset(Images.locationMarker, height: 40, width: 40),
         Positioned(top: 3, left: 0, right: 0, child: Center(
-          child: ClipOval(child: CustomImage(image: path, placeholder: Images.restaurantPlaceholder, height: 20, width: 20, fit: BoxFit.cover)),
+          child: ClipOval(child: CustomImage(image: path, placeholder: Images.userMarker, height: 20, width: 20, fit: BoxFit.cover)),
         )),
       ],
     );

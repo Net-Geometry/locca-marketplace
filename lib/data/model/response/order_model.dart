@@ -84,6 +84,7 @@ class OrderModel {
   bool? prescriptionOrder;
   bool? taxStatus;
   String? cancellationReason;
+  int? processingTime;
 
   OrderModel(
       {this.id,
@@ -132,6 +133,7 @@ class OrderModel {
         this.prescriptionOrder,
         this.taxStatus,
         this.cancellationReason,
+        this.processingTime,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -191,6 +193,7 @@ class OrderModel {
     prescriptionOrder = json['prescription_order'];
     taxStatus = json['tax_status'] == 'included' ? true : false;
     cancellationReason = json['cancellation_reason'];
+    processingTime = json['processing_time'];
   }
 
   Map<String, dynamic> toJson() {
@@ -251,6 +254,7 @@ class OrderModel {
       data['refund'] = refund!.toJson();
     }
     data['prescription_order'] = prescriptionOrder;
+    data['processing_time'] = processingTime;
     return data;
   }
 }
