@@ -185,4 +185,5 @@ class Images {
   static const String messengerIcon = 'assets/image/messenger_icon.png';
   static const String whatsappIcon = 'assets/image/whatsapp_icon.png';
   static const String noAddress = 'assets/image/no_address.png';
+  static const String restaurantPlaceholder = 'assets/image/l_restaurant.png';
 }
