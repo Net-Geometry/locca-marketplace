@@ -47,6 +47,7 @@ class OrderController extends GetxController implements GetxService {
   Uint8List? _rawAttachment;
   double _tips = 0.0;
   int _selectedTips = 0;
+  bool _canShowTipsField = false;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;
   List<String?>? _refundReasons;
@@ -95,6 +96,12 @@ class OrderController extends GetxController implements GetxService {
   String get preferableTime => _preferableTime;
   int get selectedInstruction => _selectedInstruction;
   bool get isExpanded => _isExpanded;
+  bool get canShowTipsField => _canShowTipsField;
+
+  void showTipsField(){
+    _canShowTipsField = !_canShowTipsField;
+    update();
+  }
 
   void setInstruction(int index){
     if(_selectedInstruction == index){

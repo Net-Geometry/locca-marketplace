@@ -599,7 +599,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 height: 50,
                                 child: Row(children: [
                                   const SizedBox(width: Dimensions.paddingSizeLarge),
-                                  Expanded(child: Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'ASAP')),
+                                  Expanded(child: Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
                                   Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
                                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 ]),
@@ -749,30 +749,36 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             SizedBox(
-                              height: 40,
+                              height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 40,
                               child: ListView.builder(
                                 scrollDirection: Axis.horizontal,
                                 shrinkWrap: true,
                                 physics: const BouncingScrollPhysics(),
                                 itemCount: AppConstants.tips.length,
                                 itemBuilder: (context, index) {
-                                  return TipsWidget(
-                                    title: AppConstants.tips[index].toString(),
-                                    isSelected: orderController.selectedTips == index,
-                                    onTap: () {
-                                      orderController.updateTips(index);
-                                      if(orderController.selectedTips != 0 && orderController.selectedTips != 5){
-                                        orderController.addTips(double.parse(AppConstants.tips[index]));
-                                      }
-                                      _tipController.text = orderController.tips.toString();
-                                    },
+                                  return Visibility(
+                                    visible: (orderController.selectedTips != AppConstants.tips.length-1) && !orderController.canShowTipsField,
+                                    child: TipsWidget(
+                                      title: AppConstants.tips[index].toString(),
+                                      isSelected: orderController.selectedTips == index,
+                                      onTap: () {
+                                        orderController.updateTips(index);
+                                        if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
+                                          orderController.addTips(double.parse(AppConstants.tips[index]));
+                                        }
+                                        if(orderController.selectedTips == AppConstants.tips.length-1){
+                                          orderController.showTipsField();
+                                        }
+                                        _tipController.text = orderController.tips.toString();
+                                      },
+                                    ),
                                   );
                                 },
                               ),
                             ),
-                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                            SizedBox(height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
 
-                            ListTile(
+                            orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
                               onTap: () => orderController.toggleDmTipSave(),
                               leading: Checkbox(
                                 visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
@@ -786,28 +792,41 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               dense: true,
                               horizontalTitleGap: 0,
                             ),
-                            SizedBox(height: orderController.selectedTips == 5 ? Dimensions.paddingSizeDefault : 0),
+                            SizedBox(height: orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
 
-                            orderController.selectedTips == 5 ? CustomTextField(
-                              titleText: 'enter_amount'.tr,
-                              controller: _tipController,
-                              inputAction: TextInputAction.done,
-                              inputType: TextInputType.number,
-                              onSubmit: (value) {
-                                if(value.isNotEmpty){
-                                  orderController.addTips(double.parse(value));
-                                }else{
-                                  orderController.addTips(0.0);
-                                }
-                              },
-                              onChanged: (String value) {
-                                if(value.isNotEmpty){
-                                  orderController.addTips(double.parse(value));
-                                }else{
-                                  orderController.addTips(0.0);
-                                }
-                              },
-                            ) : const SizedBox(),
+                            orderController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+                              Expanded(
+                                child: CustomTextField(
+                                  titleText: 'enter_amount'.tr,
+                                  controller: _tipController,
+                                  inputAction: TextInputAction.done,
+                                  inputType: TextInputType.number,
+                                  onSubmit: (value) {
+                                    if(value.isNotEmpty){
+                                      orderController.addTips(double.parse(value));
+                                    }else{
+                                      orderController.addTips(0.0);
+                                    }
+                                  },
+                                  onChanged: (String value) {
+                                    if(value.isNotEmpty){
+                                      orderController.addTips(double.parse(value));
+                                    }else{
+                                      orderController.addTips(0.0);
+                                    }
+                                  },
+                                ),
+                              ),
+
+                              IconButton(
+                                onPressed: (){
+                                  orderController.updateTips(0);
+                                  orderController.showTipsField();
+                                },
+                                icon: const Icon(Icons.clear),
+                              ),
+
+                            ]) : const SizedBox(),
 
                           ]),
                         ) : const SizedBox.shrink(),
@@ -1184,7 +1203,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               contactPersonNumber: address.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
               streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-              chargePayer: null, dmTips: _tipController.text.trim(),
+              chargePayer: null, dmTips: _tipController.text.trim(), cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
+              unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
             ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
           }else{
 

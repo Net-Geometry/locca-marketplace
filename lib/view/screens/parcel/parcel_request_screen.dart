@@ -366,6 +366,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
+            cutlery: 0, unavailableItemNote: '',
           ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
         }
       } : null,
