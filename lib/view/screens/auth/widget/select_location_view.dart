@@ -5,7 +5,6 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,7 +12,6 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/screens/auth/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
 
@@ -117,15 +115,26 @@ class _SelectLocationViewState extends State<SelectLocationView> {
 
   Widget webView(AuthController authController, List<int> zoneIndexList) {
     return Row(children: [
-      Expanded(child: Column(children: [
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
         authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
         SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+
+        Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
 
         zoneSection(authController, zoneIndexList),
       ])),
       const SizedBox(width: Dimensions.paddingSizeLarge),
 
-      Expanded(child: mapView(authController)),
+      Expanded(child: Column(
+        children: [
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+          mapView(authController),
+        ],
+      )),
     ]);
   }
 
@@ -156,7 +165,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
 
   Widget mapView(AuthController authController) {
     return authController.zoneList!.isNotEmpty ? Container(
-      height: widget.fromView ? 125 : (context.height * 0.55),
+      height: ResponsiveHelper.isDesktop(context) ? 150 : widget.fromView ? 125 : (context.height * 0.55),
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),

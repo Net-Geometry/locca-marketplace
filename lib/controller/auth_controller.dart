@@ -17,6 +17,7 @@ import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/zone_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/auth_repo.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:get/get.dart';
@@ -524,7 +525,11 @@ class AuthController extends GetxController implements GetxService {
     update();
     Response response = await authRepo.registerStore(storeBody, _pickedLogo, _pickedCover);
     if(response.statusCode == 200) {
-      Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+      if(ResponsiveHelper.isDesktop(Get.context)){
+        Get.offAllNamed(RouteHelper.getInitialRoute());
+      }else {
+        Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+      }
       showCustomSnackBar('store_registration_successful'.tr, isError: false);
     }else {
       ApiChecker.checkApi(response);
