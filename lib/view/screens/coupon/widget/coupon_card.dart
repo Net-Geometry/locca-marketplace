@@ -65,7 +65,12 @@ class CouponCard extends StatelessWidget {
                 '${'on'.tr} ${couponController.couponList![index].data}' : 'on_all_store'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                 maxLines: 1, overflow: TextOverflow.ellipsis,
-              )) : const SizedBox(),
+              )) : Flexible(child: Text(
+                couponController.couponList![index].couponType == 'default' ?
+                '${couponController.couponList![index].store!.name}' : '',
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+              )),
             ]),
           ),
 

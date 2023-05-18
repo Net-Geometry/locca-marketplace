@@ -559,7 +559,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         // Time Slot
-                        widget.storeId == null && storeController.store!.scheduleOrder! ? Container(
+                        widget.storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Container(
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -608,7 +608,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             const SizedBox(height: Dimensions.paddingSizeLarge),
                           ]),
                         ) : const SizedBox(),
-                        SizedBox(height: widget.storeId == null && storeController.store!.scheduleOrder! ? Dimensions.paddingSizeSmall : 0),
+                        SizedBox(height: widget.storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
 
                         // Coupon
                         widget.storeId == null ? GetBuilder<CouponController>(
@@ -628,7 +628,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                       showModalBottomSheet(
                                         context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                                         builder: (con) => const CouponBottomSheet(),
-                                      ).then((value) => _couponController.text = value.toString());
+                                      ).then((value) {
+                                        if(value != null) {
+                                          _couponController.text = value.toString();
+                                        }
+                                      });
                                     },
                                     child: Padding(
                                       padding: const EdgeInsets.all(10.0),
@@ -1057,7 +1061,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
       }else {
        double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-       Get.find<AuthController>().saveEarningPoint(total.toString());
+       Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
       }
       Get.find<OrderController>().clearPrevData(zoneID);

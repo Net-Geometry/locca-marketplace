@@ -26,6 +26,7 @@ class ParcelController extends GetxController implements GetxService {
   int _payerIndex = 0;
   int _paymentIndex = 0;
   bool _acceptTerms = true;
+  double? _extraCharge;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -38,6 +39,7 @@ class ParcelController extends GetxController implements GetxService {
   List<String> get payerTypes => _payerTypes;
   int get paymentIndex => _paymentIndex;
   bool get acceptTerms => _acceptTerms;
+  double? get extraCharge => _extraCharge;
 
   void toggleTerms() {
     _acceptTerms = !_acceptTerms;
@@ -128,6 +130,10 @@ class ParcelController extends GetxController implements GetxService {
       LatLng(double.parse(pickedUpAddress.latitude!), double.parse(pickedUpAddress.longitude!)),
       LatLng(double.parse(destinationAddress.latitude!), double.parse(destinationAddress.longitude!)),
     );
+
+    _extraCharge = Get.find<OrderController>().extraCharge;
+
+    print('----percel vehicle extra charge : $_extraCharge');
     update();
   }
 

@@ -88,7 +88,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         double charge = -1;
-        if(parcelController.distance != -1 && _isLoggedIn) {
+        if(parcelController.distance != -1 && _isLoggedIn && parcelController.extraCharge != null) {
           double parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge! > 0 ? widget.parcelCategory.parcelPerKmShippingCharge!
               : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
           double parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge! > 0 ? widget.parcelCategory.parcelMinimumShippingCharge!
@@ -96,6 +96,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           charge = parcelController.distance! * parcelPerKmShippingCharge;
           if(charge < parcelMinimumShippingCharge) {
             charge = parcelMinimumShippingCharge;
+          }
+
+          if(parcelController.extraCharge != null){
+            charge = charge + parcelController.extraCharge!;
           }
         }
 
