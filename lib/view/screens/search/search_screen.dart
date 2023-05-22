@@ -37,9 +37,9 @@ class SearchScreenState extends State<SearchScreen> {
 
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     if(_isLoggedIn) {
-      Get.find<SearchController>().getSuggestedItems();
+      Get.find<SearchingController>().getSuggestedItems();
     }
-    Get.find<SearchController>().getHistoryList();
+    Get.find<SearchingController>().getHistoryList();
     if(widget.queryText!.isNotEmpty) {
       _actionSearch(true, widget.queryText, true);
     }
@@ -49,10 +49,10 @@ class SearchScreenState extends State<SearchScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        if(Get.find<SearchController>().isSearchMode) {
+        if(Get.find<SearchingController>().isSearchMode) {
           return true;
         }else {
-          Get.find<SearchController>().setSearchMode(true);
+          Get.find<SearchingController>().setSearchMode(true);
           return false;
         }
       },
@@ -61,7 +61,7 @@ class SearchScreenState extends State<SearchScreen> {
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          child: GetBuilder<SearchController>(builder: (searchController) {
+          child: GetBuilder<SearchingController>(builder: (searchController) {
             _searchController.text = searchController.searchText!;
             return Column(children: [
 
@@ -195,23 +195,23 @@ class SearchScreenState extends State<SearchScreen> {
   }
 
   void _actionSearch(bool isSubmit, String? queryText, bool fromHome) {
-    if(Get.find<SearchController>().isSearchMode || isSubmit) {
+    if(Get.find<SearchingController>().isSearchMode || isSubmit) {
       if(queryText!.isNotEmpty) {
-        Get.find<SearchController>().searchData(queryText, fromHome);
+        Get.find<SearchingController>().searchData(queryText, fromHome);
       }else {
         showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
             ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr);
       }
     }else {
       List<double?> prices = [];
-      if(!Get.find<SearchController>().isStore) {
-        for (var product in Get.find<SearchController>().allItemList!) {
+      if(!Get.find<SearchingController>().isStore) {
+        for (var product in Get.find<SearchingController>().allItemList!) {
           prices.add(product.price);
         }
         prices.sort();
       }
       double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
-      Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchController>().isStore));
+      Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchingController>().isStore));
     }
   }
 }

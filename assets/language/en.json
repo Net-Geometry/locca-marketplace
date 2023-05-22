@@ -857,5 +857,10 @@
   "8_character": "8 + Character",
   "enter_refer_code": "Enter refer code",
   "general_information": "General Information",
-  "login_info": "Login Info"
+  "login_info": "Login Info",
+  "cutlery": "Cutlery",
+  "need_cutlery": "Need Cutlery",
+  "no_need_cutlery": "No Need Cutlery",
+  "delivery_instruction": "Delivery Instruction",
+  "unavailable_item_note": "Unavailable Item Note"
 }

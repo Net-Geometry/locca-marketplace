@@ -51,7 +51,7 @@ dependencies:
   flutter_facebook_auth: ^5.0.1
   flutter_animarker: ^3.2.0
   sign_in_with_apple: ^4.3.0
-  intl: ^0.17.0
+  intl: ^0.18.0
   just_the_tooltip: ^0.0.12
   flutter_share_me: ^1.4.0
   flutter_slidable: ^3.0.0

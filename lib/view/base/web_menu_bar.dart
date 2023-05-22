@@ -78,7 +78,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
           MenuButton(title: 'about_us'.tr, onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('about-us'))),
           const SizedBox(width: 20),
           MenuButton(title: 'privacy_policy'.tr, onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('privacy-policy'))),
-        ]) : SizedBox(width: 250, child: GetBuilder<SearchController>(builder: (searchController) {
+        ]) : SizedBox(width: 250, child: GetBuilder<SearchingController>(builder: (searchController) {
           _searchController.text = searchController.searchHomeText!;
           return SearchField(
             controller: _searchController,

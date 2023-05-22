@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../../util/dimensions.dart';
-
 class CustomDropdown<T> extends StatefulWidget {
   /// the child widget for the button, this will be ignored if text is supplied
   final Widget child;

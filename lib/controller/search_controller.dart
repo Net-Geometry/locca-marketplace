@@ -5,9 +5,9 @@ import 'package:sixam_mart/data/repository/search_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:get/get.dart';
 
-class SearchController extends GetxController implements GetxService {
+class SearchingController extends GetxController implements GetxService {
   final SearchRepo searchRepo;
-  SearchController({required this.searchRepo});
+  SearchingController({required this.searchRepo});
 
   List<Item>? _searchItemList;
   List<Item>? _allItemList;

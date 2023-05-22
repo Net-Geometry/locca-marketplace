@@ -29,7 +29,7 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-      GetBuilder<SearchController>(builder: (searchController) {
+      GetBuilder<SearchingController>(builder: (searchController) {
         bool isNull = true;
         int length = 0;
         if(searchController.isStore) {
@@ -58,14 +58,14 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
             widget.searchText.isNotEmpty ? InkWell(
               onTap: () {
                 List<double?> prices = [];
-                if(!Get.find<SearchController>().isStore) {
-                  for (var product in Get.find<SearchController>().allItemList!) {
+                if(!Get.find<SearchingController>().isStore) {
+                  for (var product in Get.find<SearchingController>().allItemList!) {
                     prices.add(product.price);
                   }
                   prices.sort();
                 }
                 double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
-                Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchController>().isStore));
+                Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchingController>().isStore));
               },
               child: const Icon(Icons.filter_list),
             ) : const SizedBox(),
@@ -95,8 +95,8 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
       Expanded(child: NotificationListener(
         onNotification: (dynamic scrollNotification) {
           if (scrollNotification is ScrollEndNotification) {
-            Get.find<SearchController>().setStore(_tabController!.index == 1);
-            Get.find<SearchController>().searchData(widget.searchText, false);
+            Get.find<SearchingController>().setStore(_tabController!.index == 1);
+            Get.find<SearchingController>().searchData(widget.searchText, false);
           }
           return false;
         },

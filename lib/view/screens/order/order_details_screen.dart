@@ -350,6 +350,36 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     Text('item_info'.tr, style: robotoMedium),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
+                    Row(children: [
+                      Text('${'cutlery'.tr}: ', style: robotoRegular),
+
+                      Text(
+                        order.cutlery! ? 'need_cutlery'.tr : 'no_need_cutlery'.tr,
+                        style: robotoRegular,
+                      ),
+                    ]),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    order.unavailableItemNote != null ? Row(children: [
+                      Text('${'unavailable_item_note'.tr}: ', style: robotoRegular),
+
+                      Text(
+                        order.unavailableItemNote!,
+                        style: robotoRegular,
+                      ),
+                    ]) : const SizedBox(),
+                    SizedBox(height: order.unavailableItemNote != null ? Dimensions.paddingSizeSmall : 0),
+
+                    order.deliveryInstruction != null ? Row(children: [
+                      Text('${'delivery_instruction'.tr}: ', style: robotoRegular),
+
+                      Text(
+                        order.deliveryInstruction!,
+                        style: robotoRegular,
+                      ),
+                    ]) : const SizedBox(),
+                    SizedBox(height: order.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
+
                     ListView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),

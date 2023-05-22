@@ -67,7 +67,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
                 itemBuilder: (context, index) {
                   return InkWell(
                     onTap: () {
-                      Clipboard.setData(ClipboardData(text: couponController.taxiCouponList![index].code));
+                      Clipboard.setData(ClipboardData(text: couponController.taxiCouponList![index].code!));
                       showCustomSnackBar('coupon_code_copied'.tr, isError: false);
                     },
                     child: Stack(children: [

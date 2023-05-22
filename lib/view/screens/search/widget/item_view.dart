@@ -12,7 +12,7 @@ class ItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GetBuilder<SearchController>(builder: (searchController) {
+      body: GetBuilder<SearchingController>(builder: (searchController) {
         return SingleChildScrollView(
           child: FooterView(
             child: SizedBox(width: Dimensions.webMaxWidth, child: ItemsView(

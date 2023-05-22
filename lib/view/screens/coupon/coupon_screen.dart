@@ -64,7 +64,7 @@ class _CouponScreenState extends State<CouponScreen> {
                 itemBuilder: (context, index) {
                   return InkWell(
                     onTap: () {
-                      Clipboard.setData(ClipboardData(text: couponController.couponList![index].code));
+                      Clipboard.setData(ClipboardData(text: couponController.couponList![index].code!));
                       showCustomSnackBar('coupon_code_copied'.tr, isError: false);
                     },
                     child: CouponCard(couponController: couponController, index: index),
