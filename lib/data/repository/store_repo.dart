@@ -59,18 +59,19 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.storeReviewUri}?store_id=$storeID');
   }
   
-  Future<Response> getStoreRecommendedItemList(int? storeId, bool fromCart) async {
-    Map<String, String>? header ;
-    if(fromCart){
-      AddressModel? addressModel = Get.find<LocationController>().getUserAddress();
-      header = apiClient.updateHeader(
-        sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds, addressModel?.areaIds,
-        Get.find<LocalizationController>().locale.languageCode,
-        Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id,
-        addressModel?.latitude, addressModel?.longitude, setHeader: false,
-      );
-    }
-    return await apiClient.getData('${AppConstants.storeRecommendedItemUri}?store_id=$storeId&offset=1&limit=50', headers: header);
+  Future<Response> getStoreRecommendedItemList(int? storeId) async {
+    return await apiClient.getData('${AppConstants.storeRecommendedItemUri}?store_id=$storeId&offset=1&limit=50');
+  }
+
+  Future<Response> getCartStoreSuggestedItemList(int? storeId) async {
+    AddressModel? addressModel = Get.find<LocationController>().getUserAddress();
+    Map<String, String> header = apiClient.updateHeader(
+      sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds, addressModel?.areaIds,
+      Get.find<LocalizationController>().locale.languageCode,
+      Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id,
+      addressModel?.latitude, addressModel?.longitude, setHeader: false,
+    );
+    return await apiClient.getData('${AppConstants.cartStoreSuggestedItemsUri}?recommended=1&store_id=$storeId&offset=1&limit=50', headers: header);
   }
 
 }

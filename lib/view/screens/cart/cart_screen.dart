@@ -39,7 +39,7 @@ class _CartScreenState extends State<CartScreen> {
     super.initState();
 
     if(Get.find<CartController>().cartList.isNotEmpty){
-      Get.find<StoreController>().getRestaurantRecommendedItemList(Get.find<CartController>().cartList[0].item!.storeId, false, fromCart: true);
+      Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId), false, fromCart: true);
     }
 
@@ -109,7 +109,7 @@ class _CartScreenState extends State<CartScreen> {
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                   GetBuilder<StoreController>(builder: (storeController) {
-                                    return storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty ? Column(
+                                    return storeController.cartSuggestItemModel != null && storeController.cartSuggestItemModel!.items!.isNotEmpty ? Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -122,7 +122,7 @@ class _CartScreenState extends State<CartScreen> {
                                           height: ResponsiveHelper.isDesktop(context) ? 150 : 120,
                                           child: ListView.builder(
                                             scrollDirection: Axis.horizontal,
-                                            itemCount: storeController.recommendedItemModel!.items!.length,
+                                            itemCount: storeController.cartSuggestItemModel!.items!.length,
                                             physics: const BouncingScrollPhysics(),
                                             padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                                             itemBuilder: (context, index) {
@@ -139,7 +139,7 @@ class _CartScreenState extends State<CartScreen> {
                                                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
                                                   margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                                   child: ItemWidget(
-                                                    isStore: false, item: storeController.recommendedItemModel!.items![index],
+                                                    isStore: false, item: storeController.cartSuggestItemModel!.items![index], fromCartSuggestion: true,
                                                     store: null, index: index, length: null, isCampaign: false, inStore: true,
                                                   ),
                                                 ),

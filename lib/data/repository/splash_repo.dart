@@ -17,6 +17,10 @@ class SplashRepo {
     return await apiClient.getData(AppConstants.configUri);
   }
 
+  Future<Response> getLandingPageData() async {
+    return await apiClient.getData(AppConstants.landingPageUri);
+  }
+
   Future<ModuleModel?> initSharedData() async {
     if(!sharedPreferences.containsKey(AppConstants.theme)) {
       sharedPreferences.setBool(AppConstants.theme, false);

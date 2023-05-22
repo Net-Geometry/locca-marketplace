@@ -7,10 +7,12 @@ import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/LandingModel.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
@@ -30,6 +32,7 @@ class SplashController extends GetxController implements GetxService {
   String? _htmlText;
   bool _isLoading = false;
   int _selectedModuleIndex = 0;
+  LandingModel? _landingModel;
 
   ConfigModel? get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -42,6 +45,7 @@ class SplashController extends GetxController implements GetxService {
   String? get htmlText => _htmlText;
   bool get isLoading => _isLoading;
   int get selectedModuleIndex => _selectedModuleIndex;
+  LandingModel? get landingModel => _landingModel;
 
   void selectModuleIndex(int index) {
     _selectedModuleIndex = index;
@@ -61,6 +65,9 @@ class SplashController extends GetxController implements GetxService {
       }else if(GetPlatform.isWeb || (loadModuleData && _module != null)) {
         setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
+      if(ResponsiveHelper.isDesktop(Get.context)){
+        getLandingPageData();
+      }
       isSuccess = true;
     }else {
       ApiChecker.checkApi(response);
@@ -71,6 +78,17 @@ class SplashController extends GetxController implements GetxService {
     }
     update();
     return isSuccess;
+  }
+
+  Future<void> getLandingPageData() async {
+    Response response = await splashRepo.getLandingPageData();
+    if(response.statusCode == 200) {
+      _data = response.body;
+      _landingModel = LandingModel.fromJson(response.body);
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   Future<void> initSharedData() async {

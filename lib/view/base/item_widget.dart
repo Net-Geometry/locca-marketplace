@@ -30,8 +30,9 @@ class ItemWidget extends StatelessWidget {
   final bool inStore;
   final bool isCampaign;
   final bool isFeatured;
+  final bool fromCartSuggestion;
   const ItemWidget({Key? key, required this.item, required this.isStore, required this.store, required this.index,
-   required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false}) : super(key: key);
+   required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -167,12 +168,19 @@ class ItemWidget extends StatelessWidget {
 
               Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
 
-                !isStore ? Padding(
+                fromCartSuggestion ? const SizedBox() : !isStore ? Padding(
                   padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
                   child: Icon(Icons.add, size: desktop ? 30 : 25),
                 ) : const SizedBox(),
 
-                GetBuilder<WishListController>(builder: (wishController) {
+                fromCartSuggestion ? Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).primaryColor,
+                    shape: BoxShape.circle,
+                  ),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  child: Icon(Icons.add, color: Theme.of(context).cardColor),
+                ) : GetBuilder<WishListController>(builder: (wishController) {
                   bool isWished = isStore ? wishController.wishStoreIdList.contains(store!.id)
                       : wishController.wishItemIdList.contains(item!.id);
                   return InkWell(

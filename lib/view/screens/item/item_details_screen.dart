@@ -260,7 +260,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             storeId: null, fromCart: false, cartList: [cartModel],
                           ));
                         }else {
-                          if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module!.id)) {
+                          if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id)) {
                             Get.dialog(ConfirmationDialog(
                               icon: Images.warning,
                               title: 'are_you_sure_to_reset'.tr,

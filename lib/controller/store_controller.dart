@@ -4,6 +4,7 @@ import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/recommended_product_model.dart';
@@ -40,6 +41,7 @@ class StoreController extends GetxController implements GetxService {
   bool _showFavButton = true;
   List<XFile> _pickedPrescriptions = [];
   RecommendedItemModel? _recommendedItemModel;
+  CartSuggestItemModel? _cartSuggestItemModel;
 
   StoreModel? get storeModel => _storeModel;
   List<Store>? get popularStoreList => _popularStoreList;
@@ -60,6 +62,7 @@ class StoreController extends GetxController implements GetxService {
   bool get showFavButton => _showFavButton;
   List<XFile> get pickedPrescriptions => _pickedPrescriptions;
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
+  CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
 
 
   void pickPrescriptionImage({required bool isRemove, required bool isCamera}) async {
@@ -96,15 +99,26 @@ class StoreController extends GetxController implements GetxService {
   }
 
 
-  Future<void> getRestaurantRecommendedItemList(int? storeId, bool reload, {bool fromCart = false}) async {
+  Future<void> getRestaurantRecommendedItemList(int? storeId, bool reload) async {
     if(reload) {
       _storeModel = null;
       update();
     }
-    Response response = await storeRepo.getStoreRecommendedItemList(storeId, fromCart);
+    Response response = await storeRepo.getStoreRecommendedItemList(storeId);
     if (response.statusCode == 200) {
       _recommendedItemModel = RecommendedItemModel.fromJson(response.body);
 
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getCartStoreSuggestedItemList(int? storeId) async {
+
+    Response response = await storeRepo.getCartStoreSuggestedItemList(storeId);
+    if (response.statusCode == 200) {
+      _cartSuggestItemModel = CartSuggestItemModel.fromJson(response.body);
     } else {
       ApiChecker.checkApi(response);
     }
