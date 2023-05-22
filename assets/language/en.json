@@ -862,5 +862,6 @@
   "need_cutlery": "Need Cutlery",
   "no_need_cutlery": "No Need Cutlery",
   "delivery_instruction": "Delivery Instruction",
-  "unavailable_item_note": "Unavailable Item Note"
+  "unavailable_item_note": "Unavailable Item Note",
+  "delivery_man_information": "Delivery Man Information"
 }
