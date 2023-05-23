@@ -5,6 +5,7 @@ import 'package:get/get_connect/http/src/request/request.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/error_response.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -176,7 +177,10 @@ class ApiClient extends GetxService {
       response0 = Response(statusCode: 0, statusText: noInternetMessage);
     }
     if(kDebugMode) {
-      print('====> API Response: [${response0.statusCode}] $uri\n${response0.body}');
+      print('====> API Response: [${response0.statusCode}] $uri');
+      if(!ResponsiveHelper.isWeb() || response.statusCode != 500){
+        print('${response0.body}');
+      }
     }
     return response0;
   }

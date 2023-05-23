@@ -67,8 +67,6 @@ class NotAvailableBottomSheet extends StatelessWidget {
               return CustomButton(
                 buttonText: 'apply'.tr,
                 onPressed: cartController.notAvailableIndex == -1 ? null : (){
-                 String selectCause = cartController.notAvailableList[cartController.notAvailableIndex];
-                 print(selectCause);
                  Get.back();
                 },
               );

@@ -37,7 +37,7 @@ class AddressWidget extends StatelessWidget {
                   Row(mainAxisSize: MainAxisSize.min, children: [
                     Image.asset(
                       address!.addressType == 'home' ? Images.homeIcon : address!.addressType == 'office' ? Images.workIcon : Images.otherIcon,
-                      color: Theme.of(context).primaryColor, height: ResponsiveHelper.isDesktop(context) ? 40 : 20, width: ResponsiveHelper.isDesktop(context) ? 40 : 20,
+                      color: Theme.of(context).primaryColor, height: ResponsiveHelper.isDesktop(context) ? 25 : 20, width: ResponsiveHelper.isDesktop(context) ? 25 : 20,
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 

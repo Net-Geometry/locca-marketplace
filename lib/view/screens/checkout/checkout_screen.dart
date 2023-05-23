@@ -72,6 +72,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
 
+  final ScrollController _scrollController = ScrollController();
+
   double? _taxPercent = 0;
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
@@ -291,16 +293,20 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
 
-                  Expanded(child: Scrollbar(child: SingleChildScrollView(
+                  Expanded(child: Scrollbar(controller: _scrollController, child: SingleChildScrollView(
+                    controller: _scrollController,
                     physics: const BouncingScrollPhysics(),
                     child: FooterView(child: SizedBox(
                       width: Dimensions.webMaxWidth,
-                      child: ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
-                        const SizedBox(width: Dimensions.paddingSizeLarge),
+                      child: ResponsiveHelper.isDesktop(context) ? Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
+                          const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                        Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!)),
-                      ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!)),
+                        ]),
+                      ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
 
@@ -689,14 +695,22 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   Text('promo_code'.tr, style: robotoMedium),
                   InkWell(
                     onTap: () {
-                      showModalBottomSheet(
-                        context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                        builder: (con) => const CouponBottomSheet(),
-                      ).then((value) {
-                        if(value != null) {
-                          _couponController.text = value.toString();
-                        }
-                      });
+                      if(ResponsiveHelper.isDesktop(context)){
+                        Get.dialog(const Dialog(child: CouponBottomSheet())).then((value) {
+                          if(value != null) {
+                            _couponController.text = value.toString();
+                          }
+                        });
+                      }else{
+                        showModalBottomSheet(
+                          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                          builder: (con) => const CouponBottomSheet(),
+                        ).then((value) {
+                          if(value != null) {
+                            _couponController.text = value.toString();
+                          }
+                        });
+                      }
                     },
                     child: Padding(
                       padding: const EdgeInsets.all(10.0),
@@ -906,181 +920,189 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       double subTotal, double discount, CouponController couponController, bool taxIncluded, double tax,
       double deliveryCharge, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
       double orderAmount, double maxCodOrderAmount){
-    return Column(children: [
-      Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-        ),
-        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
-        child: Column(children: [
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('choose_payment_method'.tr, style: robotoMedium),
-            InkWell(
-              onTap: (){
-                showModalBottomSheet(
-                  context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                  builder: (con) => PaymentMethodBottomSheet(
-                    isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
-                    isWalletActive: _isWalletActive, storeId: widget.storeId,
-                  ),
-                );
-              },
-              child: Image.asset(Images.paymentSelect, height: 24, width: 24),
-            ),
-          ]),
-
-          const Divider(),
-
-          Row(children: [
-            Image.asset(
-              orderController.paymentMethodIndex == 0 ? Images.codIcon : orderController.paymentMethodIndex == 1
-                  ? Images.digitalPayment : Images.wallet,
-              width: 20, height: 20,
-              color: Theme.of(context).textTheme.bodyMedium!.color,
-            ),
-            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-            Expanded(
-              child: Text(
-                orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                    : orderController.paymentMethodIndex == 1 ? 'digital_payment'.tr : 'wallet_payment'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-              ),
-            ),
-            Text(
-              PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-            ),
-          ]),
-
-        ]),
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
       ),
-
-      const SizedBox(height: Dimensions.paddingSizeSmall),
-
-      Container(
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-        ),
-        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeLarge),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-          Text('additional_note'.tr, style: robotoMedium),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
-
-          CustomTextField(
-            controller: _noteController,
-            titleText: 'additional_note'.tr,
-            maxLines: 3,
-            inputType: TextInputType.multiline,
-            inputAction: TextInputAction.newline,
-            capitalization: TextCapitalization.sentences,
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+      child: Column(children: [
+        Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
           ),
-          const SizedBox(height: Dimensions.paddingSizeLarge),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+          child: Column(children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('choose_payment_method'.tr, style: robotoMedium),
+              InkWell(
+                onTap: (){
+                  showModalBottomSheet(
+                    context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                    builder: (con) => PaymentMethodBottomSheet(
+                      isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
+                      isWalletActive: _isWalletActive, storeId: widget.storeId,
+                    ),
+                  );
+                },
+                child: Image.asset(Images.paymentSelect, height: 24, width: 24),
+              ),
+            ]),
 
-          widget.storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(children: [
-                Text('prescription'.tr, style: robotoMedium),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Text(
-                  '(${'max_size_2_mb'.tr})',
-                  style: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeExtraSmall,
-                    color: Theme.of(context).colorScheme.error,
+            const Divider(),
+
+            Row(children: [
+              Image.asset(
+                orderController.paymentMethodIndex == 0 ? Images.codIcon : orderController.paymentMethodIndex == 1
+                    ? Images.digitalPayment : Images.wallet,
+                width: 20, height: 20,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              Expanded(
+                child: Text(
+                  orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
+                      : orderController.paymentMethodIndex == 1 ? 'digital_payment'.tr : 'wallet_payment'.tr,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                ),
+              ),
+              Text(
+                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              ),
+            ]),
+
+          ]),
+        ),
+
+        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+        Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+          ),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeLarge),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            Text('additional_note'.tr, style: robotoMedium),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            CustomTextField(
+              controller: _noteController,
+              titleText: 'additional_note'.tr,
+              maxLines: 3,
+              inputType: TextInputType.multiline,
+              inputAction: TextInputAction.newline,
+              capitalization: TextCapitalization.sentences,
+            ),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            widget.storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(children: [
+                  Text('prescription'.tr, style: robotoMedium),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                  Text(
+                    '(${'max_size_2_mb'.tr})',
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall,
+                      color: Theme.of(context).colorScheme.error,
+                    ),
                   ),
+                ]),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                ImagePickerWidget(
+                  image: '', rawFile: orderController.rawAttachment,
+                  onTap: () => orderController.pickImage(),
+                ),
+              ],
+            ) : const SizedBox(),
+
+            widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(module.addOn! ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
+              Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+
+            widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('discount'.tr, style: robotoRegular),
+              Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            (couponController.discount! > 0 || couponController.freeDelivery) ? Column(children: [
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('coupon_discount'.tr, style: robotoRegular),
+                (couponController.coupon != null && couponController.coupon!.couponType == 'free_delivery') ? Text(
+                  'free_delivery'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
+                ) : Text(
+                  '(-) ${PriceConverter.convertPrice(couponController.discount)}',
+                  style: robotoRegular, textDirection: TextDirection.ltr,
                 ),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              ImagePickerWidget(
-                image: '', rawFile: orderController.rawAttachment,
-                onTap: () => orderController.pickImage(),
-              ),
-            ],
-          ) : const SizedBox(),
+            ]) : const SizedBox(),
+            widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
+              Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-          widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text(module.addOn! ? 'subtotal'.tr : 'item_price'.tr, style: robotoMedium),
-            Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
-          ]) : const SizedBox(),
-          SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+            (widget.storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('delivery_man_tips'.tr, style: robotoRegular),
+                Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
+              ],
+            ) : const SizedBox.shrink(),
+            SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-          widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('discount'.tr, style: robotoRegular),
-            Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
-          ]) : const SizedBox(),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
-
-          (couponController.discount! > 0 || couponController.freeDelivery) ? Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('coupon_discount'.tr, style: robotoRegular),
-              (couponController.coupon != null && couponController.coupon!.couponType == 'free_delivery') ? Text(
-                'free_delivery'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
+              Text('delivery_fee'.tr, style: robotoRegular),
+              deliveryCharge == -1 ? Text(
+                'calculating'.tr, style: robotoRegular.copyWith(color: Colors.red),
+              ) : (deliveryCharge == 0 || (couponController.coupon != null && couponController.coupon!.couponType == 'free_delivery')) ? Text(
+                'free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
               ) : Text(
-                '(-) ${PriceConverter.convertPrice(couponController.discount)}',
-                style: robotoRegular, textDirection: TextDirection.ltr,
+                '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
               ),
             ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-          ]) : const SizedBox(),
-          widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
-            Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
-          ]) : const SizedBox(),
-          SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-          (widget.storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text('delivery_man_tips'.tr, style: robotoRegular),
-              Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
-            ],
-          ) : const SizedBox.shrink(),
-          SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
-
-          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('delivery_fee'.tr, style: robotoRegular),
-            deliveryCharge == -1 ? Text(
-              'calculating'.tr, style: robotoRegular.copyWith(color: Colors.red),
-            ) : (deliveryCharge == 0 || (couponController.coupon != null && couponController.coupon!.couponType == 'free_delivery')) ? Text(
-              'free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
-            ) : Text(
-              '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+              child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
             ),
+
+            ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(
+                'total_amount'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              ),
+              Text(
+                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              ),
+            ]) : const SizedBox(),
+
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),
           ]),
-
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-            child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-          ),
-
-          ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text(
-              'total_amount'.tr,
-              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-            ),
-            Text(
-              PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-            ),
-          ]) : const SizedBox(),
-
-          const SizedBox(height: Dimensions.paddingSizeLarge),
-
-          CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),
-        ]),
-      ),
-
-      ResponsiveHelper.isDesktop(context) ? Padding(
-        padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-        child: _orderPlaceButton(
-          orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
         ),
-      ) : const SizedBox(),
-    ]);
+
+        ResponsiveHelper.isDesktop(context) ? Padding(
+          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+          child: _orderPlaceButton(
+            orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
+          ),
+        ) : const SizedBox(),
+      ]),
+    );
   }
 
   void _callback(bool isSuccess, String? message, String orderID, int? zoneID, double amount, double? maximumCodOrderAmount) async {
@@ -1127,7 +1149,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return Container(
       width: Dimensions.webMaxWidth,
       alignment: Alignment.center,
-      padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
       child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: orderController.acceptTerms ? () {
         bool isAvailable = true;
         DateTime scheduleStartDate = DateTime.now();

@@ -71,7 +71,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
       physics: const BouncingScrollPhysics(),
       child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<SplashController>(
         builder: (splashController) {
-          return splashController.landingModel == null ? const SizedBox() : Column(children: [
+          return splashController.landingModel == null ? const Center(child: CircularProgressIndicator()) : Column(children: [
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
 

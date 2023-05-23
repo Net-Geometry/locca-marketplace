@@ -58,7 +58,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
       appBar: CustomAppBar(title: 'refer_and_earn'.tr),
       body: ExpandableBottomSheet(
         background: _isLoggedIn ? SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+          padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
           child: FooterView(
             child: Center(
               child: SizedBox(
@@ -67,7 +67,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                     return Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                       Image.asset(
-                        Images.referImage, width: ResponsiveHelper.isDesktop(context) ? 200 : 500,
+                        Images.referImage, width: 500,
                         height: ResponsiveHelper.isDesktop(context) ? 250 : 150, fit: BoxFit.contain,
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
@@ -158,6 +158,11 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                         )
                       ]),
 
+                      ResponsiveHelper.isDesktop(context) ? const Padding(
+                        padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+                        child: BottomSheetView(),
+                      ) : const SizedBox(),
+
                     ]);
                   }
                 ),
@@ -169,8 +174,8 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
           setState(() {});
         }),
 
-        persistentContentHeight: 60,
-        expandableContent: const BottomSheetView(),
+        persistentContentHeight: ResponsiveHelper.isDesktop(context) ? 0 : 60,
+        expandableContent: ResponsiveHelper.isDesktop(context) ? const SizedBox() : const BottomSheetView(),
 
       ),
     );

@@ -65,9 +65,9 @@ class SplashController extends GetxController implements GetxService {
       }else if(GetPlatform.isWeb || (loadModuleData && _module != null)) {
         setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
-      if(ResponsiveHelper.isDesktop(Get.context)){
-        getLandingPageData();
-      }
+      // if(ResponsiveHelper.isDesktop(Get.context)){
+      //   getLandingPageData();
+      // }
       isSuccess = true;
     }else {
       ApiChecker.checkApi(response);
@@ -83,7 +83,6 @@ class SplashController extends GetxController implements GetxService {
   Future<void> getLandingPageData() async {
     Response response = await splashRepo.getLandingPageData();
     if(response.statusCode == 200) {
-      _data = response.body;
       _landingModel = LandingModel.fromJson(response.body);
     }else {
       ApiChecker.checkApi(response);
@@ -102,7 +101,7 @@ class SplashController extends GetxController implements GetxService {
     setModule(_module, notify: false);
   }
 
-  void setCacheConfigModule(ModuleModel? cacheModule){
+  void setCacheConfigModule(ModuleModel? cacheModule) {
     _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][cacheModule!.moduleType]);
   }
 

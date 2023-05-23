@@ -224,7 +224,11 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                       Get.find<AuthController>().socialLogout();
                       Get.find<CartController>().clearCartList();
                       Get.find<WishListController>().removeWishes();
-                      Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                      if(ResponsiveHelper.isDesktop(context)){
+                        Get.offAllNamed(RouteHelper.getInitialRoute());
+                      }else{
+                        Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                      }
                     }), useSafeArea: false);
                   }else {
                     Get.find<WishListController>().removeWishes();

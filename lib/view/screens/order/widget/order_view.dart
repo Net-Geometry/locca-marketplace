@@ -39,7 +39,7 @@ class OrderView extends StatelessWidget {
               await orderController.getHistoryOrders(1, isUpdate: true);
             }
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(

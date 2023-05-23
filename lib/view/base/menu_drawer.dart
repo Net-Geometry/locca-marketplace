@@ -110,7 +110,7 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           Get.find<CartController>().clearCartList();
           Get.find<AuthController>().socialLogout();
           Get.find<WishListController>().removeWishes();
-          if(ResponsiveHelper.isDesktop(context)) {
+          if(ResponsiveHelper.isDesktop(Get.context)) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           }else{
             Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));

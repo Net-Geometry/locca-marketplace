@@ -67,64 +67,67 @@ class _CartScreenState extends State<CartScreen> {
                     child: FooterView(
                       child: SizedBox(
                         width: Dimensions.webMaxWidth,
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Expanded(
-                              flex: 6,
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                                // Product
-                                WebConstrainedBox(
-                                  dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
+                        child: Column(children: [
+                          Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Expanded(
+                                  flex: 6,
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    ListView.builder(
-                                        physics: const NeverScrollableScrollPhysics(),
-                                        shrinkWrap: true,
-                                        itemCount: cartController.cartList.length,
-                                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                                        itemBuilder: (context, index) {
-                                          return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
-                                        },
-                                      ),
 
-                                    const Divider(thickness: 0.5, height: 5),
+                                    // Product
+                                    WebConstrainedBox(
+                                      dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
+                                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                        ListView.builder(
+                                            physics: const NeverScrollableScrollPhysics(),
+                                            shrinkWrap: true,
+                                            itemCount: cartController.cartList.length,
+                                            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                            itemBuilder: (context, index) {
+                                              return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
+                                            },
+                                          ),
 
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                                      child: TextButton.icon(
-                                        onPressed: (){
-                                          cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
-                                          Get.toNamed(
-                                            RouteHelper.getStoreRoute(cartController.cartList[0].item!.storeId, 'item'),
-                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
-                                          );
-                                        },
-                                        icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
-                                        label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
-                                      ),
+                                        const Divider(thickness: 0.5, height: 5),
+
+                                        Padding(
+                                          padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                                          child: TextButton.icon(
+                                            onPressed: (){
+                                              cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
+                                              Get.toNamed(
+                                                RouteHelper.getStoreRoute(cartController.cartList[0].item!.storeId, 'item'),
+                                                arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
+                                              );
+                                            },
+                                            icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
+                                            label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
+                                          ),
+                                        ),
+
+                                        !ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
+
+                                      ]),
                                     ),
+                                    const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                    !ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
+                                    !ResponsiveHelper.isDesktop(context) ? pricingView(cartController) : const SizedBox(),
 
                                   ]),
                                 ),
-                                const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                !ResponsiveHelper.isDesktop(context) ? pricingView(cartController) : const SizedBox(),
-
-                              ]),
+                                ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController)) : const SizedBox(),
+                              ],
                             ),
 
-                            ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController)) : const SizedBox(),
-                          ],
-                        ),
+                          ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
+                        ]),
                       ),
                     ),
                   ),
                 ),
               ),
-              ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
 
               ResponsiveHelper.isDesktop(context) ? const SizedBox.shrink() : CheckoutButton(cartController: cartController, availableList: cartController.availableList),
 
@@ -207,16 +210,20 @@ class _CartScreenState extends State<CartScreen> {
             border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
           ),
           padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-          margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault) : EdgeInsets.zero,
+          margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall) : EdgeInsets.zero,
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
               InkWell(
                 onTap: (){
-                  showModalBottomSheet(
-                    context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                    builder: (con) => const NotAvailableBottomSheet(),
-                  );
+                  if(ResponsiveHelper.isDesktop(context)){
+                    Get.dialog(const Dialog(child: NotAvailableBottomSheet()));
+                  }else{
+                    showModalBottomSheet(
+                      context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                      builder: (con) => const NotAvailableBottomSheet(),
+                    );
+                  }
                 },
                 child: Row(children: [
                   Expanded(child: Text('if_any_product_is_not_available'.tr, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
