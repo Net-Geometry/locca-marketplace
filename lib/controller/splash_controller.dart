@@ -52,7 +52,7 @@ class SplashController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> getConfigData({bool loadModuleData = false}) async {
+  Future<bool> getConfigData({bool loadModuleData = false, bool loadLandingData = false}) async {
     _hasConnection = true;
     _moduleIndex = 0;
     Response response = await splashRepo.getConfigData();
@@ -65,9 +65,9 @@ class SplashController extends GetxController implements GetxService {
       }else if(GetPlatform.isWeb || (loadModuleData && _module != null)) {
         setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
-      // if(ResponsiveHelper.isDesktop(Get.context)){
-      //   getLandingPageData();
-      // }
+      if(loadLandingData){
+        getLandingPageData();
+      }
       isSuccess = true;
     }else {
       ApiChecker.checkApi(response);

@@ -29,11 +29,11 @@ class PaymentMethodBottomSheet extends StatelessWidget {
           builder: (orderController) {
             return Column(children: [
 
-              Container(
+              !ResponsiveHelper.isDesktop(context) ? Container(
                 height: 4, width: 35,
                 margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                 decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
-              ),
+              ) : const SizedBox(),
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),

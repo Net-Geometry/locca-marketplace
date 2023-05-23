@@ -30,14 +30,14 @@ class TimeSlotBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
 
-          InkWell(
+          !ResponsiveHelper.isDesktop(context) ? InkWell(
             onTap: ()=> Get.back(),
             child: Container(
               height: 4, width: 35,
               margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
               decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
             ),
-          ),
+          ) : const SizedBox(),
 
           Flexible(
             child: SingleChildScrollView(

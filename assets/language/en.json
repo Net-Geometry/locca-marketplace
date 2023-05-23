@@ -863,5 +863,6 @@
   "no_need_cutlery": "No Need Cutlery",
   "delivery_instruction": "Delivery Instruction",
   "unavailable_item_note": "Unavailable Item Note",
-  "delivery_man_information": "Delivery Man Information"
+  "delivery_man_information": "Delivery Man Information",
+  "points_it_will_add_to": "points, it will add to your loyalty after complete the order"
 }

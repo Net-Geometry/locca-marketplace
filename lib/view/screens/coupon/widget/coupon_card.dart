@@ -44,7 +44,7 @@ class CouponCard extends StatelessWidget {
         child: Row(children: [
 
           SizedBox(
-            width: size.width * 0.25,
+            width: ResponsiveHelper.isDesktop(context) ? 150 : size.width * 0.25,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Image.asset(
                 couponController.couponList![index].discountType == 'percent' ? Images.percentCouponOffer : couponController.couponList![index].couponType

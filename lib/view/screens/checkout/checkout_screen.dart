@@ -539,7 +539,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 
             Container(
-              constraints: const BoxConstraints(minHeight: 75),
+              constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? 90 : 75),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -653,13 +653,22 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             InkWell(
               onTap: (){
-                showModalBottomSheet(
-                  context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                  builder: (con) => TimeSlotBottomSheet(
-                    tomorrowClosed: tomorrowClosed,
-                    todayClosed: todayClosed, module: module,
-                  ),
-                );
+                if(ResponsiveHelper.isDesktop(context)){
+                  showDialog(context: context, builder: (con) => Dialog(
+                    child: TimeSlotBottomSheet(
+                      tomorrowClosed: tomorrowClosed,
+                      todayClosed: todayClosed, module: module,
+                    ),
+                  ));
+                }else{
+                  showModalBottomSheet(
+                    context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                    builder: (con) => TimeSlotBottomSheet(
+                      tomorrowClosed: tomorrowClosed,
+                      todayClosed: todayClosed, module: module,
+                    ),
+                  );
+                }
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -939,13 +948,20 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               Text('choose_payment_method'.tr, style: robotoMedium),
               InkWell(
                 onTap: (){
-                  showModalBottomSheet(
-                    context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                    builder: (con) => PaymentMethodBottomSheet(
+                  if(ResponsiveHelper.isDesktop(context)){
+                    Get.dialog(Dialog(child: PaymentMethodBottomSheet(
                       isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                       isWalletActive: _isWalletActive, storeId: widget.storeId,
-                    ),
-                  );
+                    )));
+                  }else{
+                    showModalBottomSheet(
+                      context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                      builder: (con) => PaymentMethodBottomSheet(
+                        isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
+                        isWalletActive: _isWalletActive, storeId: widget.storeId,
+                      ),
+                    );
+                  }
                 },
                 child: Image.asset(Images.paymentSelect, height: 24, width: 24),
               ),

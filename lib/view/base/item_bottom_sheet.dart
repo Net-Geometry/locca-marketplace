@@ -312,7 +312,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                 (!widget.item!.scheduleOrder! && !isAvailable) ? const SizedBox() : Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
-                    boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10)]
+                    boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[300]!, blurRadius: 10)]
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
                   child: Column(children: [
@@ -717,53 +717,56 @@ class NewVariationView extends StatelessWidget {
                 );
 
                 } else{
-                  return InkWell(
-                    onTap: () {
-                      itemController.setNewCartVariationIndex(index, i, item!);
-                    },
-                    child: Row(children: [
+                  return Padding(
+                    padding: EdgeInsets.symmetric(vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
+                    child: InkWell(
+                      onTap: () {
+                        itemController.setNewCartVariationIndex(index, i, item!);
+                      },
+                      child: Row(children: [
 
-                      Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                        Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-                        item!.foodVariations![index].multiSelect! ? Checkbox(
-                          value: itemController.selectedVariations[index][i],
-                          activeColor: Theme.of(context).primaryColor,
-                          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                          onChanged:(bool? newValue) {
-                            itemController.setNewCartVariationIndex(index, i, item!);
-                          },
-                          visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
-                          side: BorderSide(width: 2, color: Theme.of(context).hintColor),
-                        ) : Radio(
-                          value: i,
-                          groupValue: itemController.selectedVariations[index].indexOf(true),
-                          onChanged: (dynamic value) {
-                            itemController.setNewCartVariationIndex(index, i, item!);
-                          },
-                          activeColor: Theme.of(context).primaryColor,
-                          toggleable: false,
-                          visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                          item!.foodVariations![index].multiSelect! ? Checkbox(
+                            value: itemController.selectedVariations[index][i],
+                            activeColor: Theme.of(context).primaryColor,
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+                            onChanged:(bool? newValue) {
+                              itemController.setNewCartVariationIndex(index, i, item!);
+                            },
+                            visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                            side: BorderSide(width: 2, color: Theme.of(context).hintColor),
+                          ) : Radio(
+                            value: i,
+                            groupValue: itemController.selectedVariations[index].indexOf(true),
+                            onChanged: (dynamic value) {
+                              itemController.setNewCartVariationIndex(index, i, item!);
+                            },
+                            activeColor: Theme.of(context).primaryColor,
+                            toggleable: false,
+                            visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
 
-                        ),
+                          ),
+
+                          Text(
+                            item!.foodVariations![index].variationValues![i].level!.trim(),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                            style: itemController.selectedVariations[index][i]! ? robotoMedium : robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                          ),
+
+                        ]),
+
+                        const Spacer(),
 
                         Text(
-                          item!.foodVariations![index].variationValues![i].level!.trim(),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: itemController.selectedVariations[index][i]! ? robotoMedium : robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                          '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice)}',
+                          maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
+                          style: itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)
+                              : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                         ),
 
                       ]),
-
-                      const Spacer(),
-
-                      Text(
-                        '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice)}',
-                        maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
-                        style: itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)
-                            : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                      ),
-
-                    ]),
+                    ),
                   );
                 }
 
