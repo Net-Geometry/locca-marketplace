@@ -710,7 +710,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
   Widget buttonView(){
     return GetBuilder<AuthController>(builder: (authController){
-      return !authController.isLoading ? CustomButton(
+      return CustomButton(
+        isLoading: authController.isLoading,
         margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
         buttonText: authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
         onPressed: () {
@@ -812,7 +813,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
           }
 
         },
-      ) : const Center(child: CircularProgressIndicator());
+      );
     });
   }
 }

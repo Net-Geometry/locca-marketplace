@@ -77,7 +77,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double? _taxPercent = 0;
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   List<CartModel?>? _cartList;
   late bool _isWalletActive;
 
@@ -91,7 +90,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void initCall(){
-    if(_isLoggedIn) {
+    if(Get.find<AuthController>().isLoggedIn()) {
 
       _streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       _houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
@@ -137,13 +136,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: _isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
+      body: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = [];
           
@@ -1166,7 +1165,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       width: Dimensions.webMaxWidth,
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
-      child: !orderController.isLoading ? CustomButton(buttonText: 'confirm_order'.tr, onPressed: orderController.acceptTerms ? () {
+      child: CustomButton(
+        isLoading: orderController.isLoading,
+        buttonText: 'confirm_order'.tr,
+        onPressed: orderController.acceptTerms ? () {
         bool isAvailable = true;
         DateTime scheduleStartDate = DateTime.now();
         DateTime scheduleEndDate = DateTime.now();
@@ -1283,7 +1285,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
 
         }
-      } : null) : const Center(child: CircularProgressIndicator()),
+      } : null),
     );
   }
 

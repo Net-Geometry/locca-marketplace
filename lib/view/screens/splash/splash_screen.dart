@@ -92,7 +92,7 @@ class SplashScreenState extends State<SplashScreen> {
                   await Get.find<WishListController>().getWishList();
                   Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
                 } else {
-                  Get.offNamed(RouteHelper.getAccessLocationRoute('splash'));
+                  Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
                 }
               } else {
                 if (Get.find<SplashController>().showIntro()!) {

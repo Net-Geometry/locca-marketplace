@@ -73,10 +73,11 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
             GetBuilder<AuthController>(builder: (authController) {
-              return !authController.isLoading ? CustomButton(
+              return CustomButton(
                 buttonText: 'next'.tr,
+                isLoading: authController.isLoading,
                 onPressed: () => _forgetPass(_countryDialCode!),
-              ) : const Center(child: CircularProgressIndicator());
+              );
             }),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

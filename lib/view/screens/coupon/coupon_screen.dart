@@ -22,7 +22,6 @@ class CouponScreen extends StatefulWidget {
 }
 
 class _CouponScreenState extends State<CouponScreen> {
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
@@ -32,18 +31,18 @@ class _CouponScreenState extends State<CouponScreen> {
   }
 
   void initCall(){
-    if(_isLoggedIn) {
+    if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<CouponController>().getCouponList();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'coupon'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: _isLoggedIn ? GetBuilder<CouponController>(builder: (couponController) {
+      body: isLoggedIn ? GetBuilder<CouponController>(builder: (couponController) {
         return couponController.couponList != null ? couponController.couponList!.isNotEmpty ? RefreshIndicator(
           onRefresh: () async {
             await couponController.getCouponList();

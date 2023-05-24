@@ -5,13 +5,13 @@ import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/code_picker_widget.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
@@ -128,6 +128,7 @@ class SignInScreenState extends State<SignInScreen> {
 
                     CustomTextField(
                       titleText: 'phone'.tr,
+                      hintText: ' ',
                       controller: _phoneController,
                       focusNode: _phoneFocus,
                       nextFocus: _passwordFocus,
@@ -143,6 +144,7 @@ class SignInScreenState extends State<SignInScreen> {
 
                     CustomTextField(
                       titleText: 'password'.tr,
+                      hintText: '6_character'.tr,
                       controller: _passwordController,
                       focusNode: _passwordFocus,
                       inputAction: TextInputAction.done,
@@ -181,10 +183,11 @@ class SignInScreenState extends State<SignInScreen> {
                     ConditionCheckBox(authController: authController, fromSignUp: false),
                     const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    !authController.isLoading ? CustomButton(
+                    CustomButton(
                       buttonText: 'sign_in'.tr,
                       onPressed: () => _login(authController, _countryDialCode!),
-                    ) : const Center(child: CircularProgressIndicator()),
+                      isLoading: authController.isLoading,
+                    ),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -255,10 +258,10 @@ class SignInScreenState extends State<SignInScreen> {
             String data = base64Encode(encoded);
             Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, token, RouteHelper.signUp, data));
           }else {
-            if(widget.backFromThis){
+            if(widget.backFromThis) {
               Get.back();
             }else{
-              Get.offNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+              Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
             }
           }
         }else {

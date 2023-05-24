@@ -146,10 +146,11 @@ class _RefundRequestScreenState extends State<RefundRequestScreen> {
                     ),
                   ),
 
-                  !orderController.isLoading ? CustomButton(
+                  CustomButton(
                     buttonText: 'submit_refund_request'.tr,
+                    isLoading: orderController.isLoading,
                     onPressed: () => orderController.submitRefundRequest(_noteController.text.trim(), widget.orderId),
-                  ) : const Center(child: CircularProgressIndicator()),
+                  ),
 
                 ]),
               ) : const CircularProgressIndicator(),

@@ -14,8 +14,9 @@ class CustomButton extends StatelessWidget {
   final IconData? icon;
   final Color? color;
   final Color? textColor;
+  final bool isLoading;
   const CustomButton({Key? key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.radius = 10, this.icon, this.color, this.textColor}) : super(key: key);
+    this.fontSize, this.radius = 10, this.icon, this.color, this.textColor, this.isLoading = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -32,9 +33,9 @@ class CustomButton extends StatelessWidget {
     return Center(child: SizedBox(width: width ?? Dimensions.webMaxWidth, child: Padding(
       padding: margin == null ? const EdgeInsets.all(0) : margin!,
       child: TextButton(
-        onPressed: onPressed as void Function()?,
+        onPressed: isLoading ? null : onPressed as void Function()?,
         style: flatButtonStyle,
-        child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        child: isLoading ? Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).cardColor))) : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           icon != null ? Padding(
             padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),

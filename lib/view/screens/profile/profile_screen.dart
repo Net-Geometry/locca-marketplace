@@ -29,13 +29,11 @@ class ProfileScreen extends StatefulWidget {
 }
 
 class _ProfileScreenState extends State<ProfileScreen> {
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
-
   @override
   void initState() {
     super.initState();
 
-    if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
+    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
   }
@@ -51,11 +49,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
       backgroundColor: Theme.of(context).cardColor,
       key: UniqueKey(),
       body: GetBuilder<UserController>(builder: (userController) {
-        return (_isLoggedIn && userController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) :
+        bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+        return (isLoggedIn && userController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) :
 
             SingleChildScrollView(
               child: FooterView(
-                minHeight:_isLoggedIn ? 0.6 : 0.35,
+                minHeight:isLoggedIn ? 0.6 : 0.35,
                 child: Container(
                   color: Theme.of(context).primaryColor.withOpacity(0.2),
                   width: Dimensions.webMaxWidth, height: context.height,
@@ -68,7 +67,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                           ClipOval(child: CustomImage(
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                                '/${(userController.userInfoModel != null && _isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                                '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
                             height: 70, width: 70, fit: BoxFit.cover,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -76,10 +75,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(
-                                _isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
+                                isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                               ),
-                              _isLoggedIn ? Text(
+                              isLoggedIn ? Text(
                                 '${'joined'.tr} ${DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!)}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                               ) : const SizedBox(),
@@ -93,7 +92,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Theme.of(context).cardColor,
-                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 400]!, blurRadius: 5, spreadRadius: 1, offset: Offset(3, 3))]
+                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 400]!, blurRadius: 5, spreadRadius: 1, offset: const Offset(3, 3))]
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               child: const Icon(Icons.edit_outlined, size: 24, color: Colors.blue),
@@ -113,7 +112,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           child: Column(children: [
 
                             const SizedBox(height: Dimensions.paddingSizeLarge),
-                            (showWalletCard && _isLoggedIn) ? Row(children: [
+                            (showWalletCard && isLoggedIn) ? Row(children: [
 
                               Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Expanded(child: ProfileCard(
                                 image: Images.loyaltyIcon,
@@ -123,7 +122,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                               SizedBox(width: Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Dimensions.paddingSizeSmall : 0),
 
-                              _isLoggedIn ?  Expanded(child: ProfileCard(
+                              isLoggedIn ?  Expanded(child: ProfileCard(
                                 image: Images.shoppingBagIcon,
                                 data: userController.userInfoModel!.orderCount.toString(),
                                 title: 'total_order'.tr,
@@ -146,7 +145,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             }),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            _isLoggedIn ? GetBuilder<AuthController>(builder: (authController) {
+                            isLoggedIn ? GetBuilder<AuthController>(builder: (authController) {
                               return ProfileButton(
                                 icon: Icons.notifications, title: 'notification'.tr,
                                 isButtonActive: authController.notification, onTap: () {
@@ -154,14 +153,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               },
                               );
                             }) : const SizedBox(),
-                            SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeSmall : 0),
+                            SizedBox(height: isLoggedIn ? Dimensions.paddingSizeSmall : 0),
 
-                            _isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButton(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
+                            isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButton(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
                               Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
                             }) : const SizedBox() : const SizedBox(),
-                            SizedBox(height: _isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
+                            SizedBox(height: isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
 
-                            _isLoggedIn ? ProfileButton(
+                            isLoggedIn ? ProfileButton(
                               icon: Icons.delete, title: 'delete_account'.tr,
                               onTap: () {
                                 Get.dialog(ConfirmationDialog(icon: Images.support,
@@ -171,7 +170,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 ), useSafeArea: false);
                               },
                             ) : const SizedBox(),
-                            SizedBox(height: _isLoggedIn ? Dimensions.paddingSizeLarge : 0),
+                            SizedBox(height: isLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
                             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text('${'version'.tr}:', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),

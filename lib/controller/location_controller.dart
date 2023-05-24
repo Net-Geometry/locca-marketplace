@@ -13,10 +13,12 @@ import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/location_repo.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -315,9 +317,11 @@ class LocationController extends GetxController implements GetxService {
     return addressModel;
   }
 
-  void setAddressTypeIndex(int index) {
+  void setAddressTypeIndex(int index, {bool isUpdate = true}) {
     _addressTypeIndex = index;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void saveAddressAndNavigate(AddressModel? address, bool fromSignUp, String? route, bool canRoute, bool isDesktop) {
@@ -543,6 +547,34 @@ class LocationController extends GetxController implements GetxService {
       }
     }else{
       return false;
+    }
+  }
+
+  Future<void> navigateToLocationScreen(String page, {bool offNamed = false, bool offAll = false}) async {
+    bool fromSignup = page == RouteHelper.signUp;
+    bool fromHome = page == 'home';
+    if(!fromHome && Get.find<LocationController>().getUserAddress() != null) {
+      Get.dialog(const CustomLoader(), barrierDismissible: false);
+      Get.find<LocationController>().autoNavigate(
+        Get.find<LocationController>().getUserAddress(), fromSignup, null, false, ResponsiveHelper.isDesktop(Get.context),
+      );
+    }else if(Get.find<AuthController>().isLoggedIn()) {
+      Get.dialog(const CustomLoader(), barrierDismissible: false);
+      await Get.find<LocationController>().getAddressList();
+      Get.back();
+      if(Get.find<LocationController>().addressList!.isEmpty) {
+        Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+      }else {
+        if(offNamed) {
+          Get.offNamed(RouteHelper.getAccessLocationRoute(page));
+        }else if(offAll) {
+          Get.offAllNamed(RouteHelper.getAccessLocationRoute(page));
+        }else {
+          Get.toNamed(RouteHelper.getAccessLocationRoute(page));
+        }
+      }
+    }else {
+      Get.toNamed(RouteHelper.getPickMapRoute(page, false));
     }
   }
 

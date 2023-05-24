@@ -836,7 +836,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
   Widget buttonView(){
     return GetBuilder<AuthController>(builder: (authController) {
-        return !authController.isLoading ? CustomButton(
+        return CustomButton(
+          isLoading: authController.isLoading,
           buttonText: authController.dmStatus == 0.4 ? 'next'.tr : 'submit'.tr,
           margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
           height: 50,
@@ -882,7 +883,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
               _addDeliveryMan(authController);
             }
           },
-        ) : const Center(child: CircularProgressIndicator());
+        );
       });
   }
 

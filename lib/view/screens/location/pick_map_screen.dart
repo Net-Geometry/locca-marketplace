@@ -109,9 +109,10 @@ class _PickMapScreenState extends State<PickMapScreen> {
 
             Positioned(
               bottom: Dimensions.paddingSizeLarge, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge,
-              child: !locationController.isLoading ? CustomButton(
+              child: CustomButton(
                 buttonText: locationController.inZone ? widget.fromAddAddress ? 'pick_address'.tr : 'pick_location'.tr
                     : 'service_not_available_in_this_area'.tr,
+                isLoading: locationController.isLoading,
                 onPressed: (locationController.buttonDisabled || locationController.loading) ? null : () {
                   if(locationController.pickPosition.latitude != 0 && locationController.pickAddress!.isNotEmpty) {
                     if(widget.onPicked != null) {
@@ -146,7 +147,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                     showCustomSnackBar('pick_an_address'.tr);
                   }
                 },
-              ) : const Center(child: CircularProgressIndicator()),
+              ),
             ),
 
           ]);

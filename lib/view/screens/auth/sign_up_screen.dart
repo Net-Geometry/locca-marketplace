@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -251,10 +252,11 @@ class SignUpScreenState extends State<SignUpScreen> {
                   ConditionCheckBox(authController: authController, fromSignUp: true),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  !authController.isLoading ? CustomButton(
+                  CustomButton(
                     buttonText: 'sign_up'.tr,
+                    isLoading: authController.isLoading,
                     onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
-                  ) : const Center(child: CircularProgressIndicator()),
+                  ),
 
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -335,7 +337,7 @@ class SignUpScreenState extends State<SignUpScreen> {
             String data = base64Encode(encoded);
             Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, status.message, RouteHelper.signUp, data));
           }else {
-            Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.signUp));
+            Get.find<LocationController>().navigateToLocationScreen(RouteHelper.signUp);
           }
         }else {
           showCustomSnackBar(status.message);

@@ -1,7 +1,7 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -86,10 +86,11 @@ class _NewPassScreenState extends State<NewPassScreen> {
 
             GetBuilder<UserController>(builder: (userController) {
               return GetBuilder<AuthController>(builder: (authBuilder) {
-                return (!authBuilder.isLoading && !userController.isLoading) ? CustomButton(
+                return CustomButton(
                   buttonText: 'submit'.tr,
+                  isLoading: authBuilder.isLoading && userController.isLoading,
                   onPressed: () => _resetPassword(),
-                ) : const Center(child: CircularProgressIndicator());
+                );
               });
             }),
 
@@ -123,7 +124,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
         Get.find<AuthController>().resetPassword(widget.resetToken, '+${widget.number!.trim()}', password, confirmPassword).then((value) {
           if (value.isSuccess) {
             Get.find<AuthController>().login('+${widget.number!.trim()}', password).then((value) async {
-              Get.offAllNamed(RouteHelper.getAccessLocationRoute('reset-password'));
+              Get.find<LocationController>().navigateToLocationScreen('reset-password');
             });
           } else {
             showCustomSnackBar(value.message);

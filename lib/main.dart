@@ -93,7 +93,7 @@ class _MyAppState extends State<MyApp> {
       }
       Get.find<CartController>().getCartData();
     }
-    Get.find<SplashController>().getConfigData(loadLandingData: true).then((bool isSuccess) async {
+    Get.find<SplashController>().getConfigData(loadLandingData: ResponsiveHelper.isDesktop(Get.context)).then((bool isSuccess) async {
       if (isSuccess) {
         if (Get.find<AuthController>().isLoggedIn()) {
           Get.find<AuthController>().updateToken();

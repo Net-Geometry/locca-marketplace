@@ -1,4 +1,7 @@
+import 'package:country_code_picker/country_code_picker.dart';
+import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -45,10 +48,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final FocusNode _streetNode = FocusNode();
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
   bool _otherSelect = false;
+  String? _countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
+      : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
 
   @override
   void initState() {
@@ -59,7 +63,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   void initCall(){
 
-    if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
+    Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
+    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
     if(widget.address == null) {
@@ -76,23 +81,33 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     }
   }
 
+  void splitPhoneNumber(String number) async {
+    if(GetPlatform.isAndroid || GetPlatform.isIOS) {
+      try {
+        PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
+        _countryDialCode = '+${phoneNumber.countryCode}';
+        _contactPersonNumberController.text = phoneNumber.nationalNumber;
+      } catch (_) {}
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
-      body: _isLoggedIn ? GetBuilder<UserController>(builder: (userController) {
+      body: isLoggedIn ? GetBuilder<UserController>(builder: (userController) {
         if(widget.address != null) {
           if(_contactPersonNameController.text.isEmpty) {
+            splitPhoneNumber(widget.address!.contactPersonNumber!);
             _contactPersonNameController.text = widget.address!.contactPersonName!;
-            _contactPersonNumberController.text = widget.address!.contactPersonNumber!;
             _streetNumberController.text = widget.address!.streetNumber!;
             _houseController.text = widget.address!.house!;
             _floorController.text = widget.address!.floor!;
           }
         }else if(userController.userInfoModel != null && _contactPersonNameController.text.isEmpty) {
           _contactPersonNameController.text = '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}';
-          _contactPersonNumberController.text = userController.userInfoModel!.phone!;
+          splitPhoneNumber(userController.userInfoModel!.phone!);
         }
 
         return GetBuilder<LocationController>(builder: (locationController) {
@@ -260,10 +275,15 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                 CustomTextField(
                   titleText: 'contact_person_number'.tr,
-                  inputType: TextInputType.phone,
+                  controller: _contactPersonNumberController,
                   focusNode: _numberNode,
                   nextFocus: _streetNode,
-                  controller: _contactPersonNumberController,
+                  inputType: TextInputType.phone,
+                  isPhone: true,
+                  onCountryChanged: (CountryCode countryCode) {
+                    _countryDialCode = countryCode.dialCode;
+                  },
+                  countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -307,15 +327,21 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             Container(
               width: Dimensions.webMaxWidth,
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: !locationController.isLoading ? CustomButton(
+              child: CustomButton(
+                isLoading: locationController.isLoading,
                 buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
                 onPressed: locationController.loading ? null : () {
 
+                  String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
+                  if(locationController.addressTypeIndex == 2){
+                    addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
+                  }
+
                     AddressModel addressModel = AddressModel(
                       id: widget.address != null ? widget.address!.id : null,
-                      addressType: locationController.addressTypeList[locationController.addressTypeIndex],
+                      addressType: addressType,
                       contactPersonName: _contactPersonNameController.text,
-                      contactPersonNumber: _contactPersonNumberController.text,
+                      contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
                       address: _addressController.text,
                       latitude: locationController.position.latitude.toString(),
                       longitude: locationController.position.longitude.toString(),
@@ -345,7 +371,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                       });
                     }
                   },
-              ) : const Center(child: CircularProgressIndicator()),
+              ),
             ),
 
           ]);

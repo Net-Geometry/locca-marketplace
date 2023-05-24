@@ -97,8 +97,9 @@ class _InterestScreenState extends State<InterestScreen> {
                   ),
                 ),
 
-                !categoryController.isLoading ? CustomButton(
+                CustomButton(
                   buttonText: 'save_and_continue'.tr,
+                  isLoading: categoryController.isLoading,
                   onPressed: () {
                     List<int?> interests = [];
                     for(int index=0; index<categoryController.categoryList!.length; index++) {
@@ -112,7 +113,7 @@ class _InterestScreenState extends State<InterestScreen> {
                       }
                     });
                   },
-                ) : const Center(child: CircularProgressIndicator()),
+                ),
 
               ]),
             ),

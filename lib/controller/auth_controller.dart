@@ -225,7 +225,7 @@ class AuthController extends GetxController implements GetxService {
         }else {
           authRepo.saveUserToken(response.body['token']);
           await authRepo.updateToken();
-          Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+          Get.find<LocationController>().navigateToLocationScreen('sign-in');
         }
       }else {
         Get.toNamed(RouteHelper.getForgotPassRoute(true, socialLogInBody));
@@ -250,7 +250,7 @@ class AuthController extends GetxController implements GetxService {
       }else {
         authRepo.saveUserToken(response.body['token']);
         await authRepo.updateToken();
-        Get.toNamed(RouteHelper.getAccessLocationRoute('sign-in'));
+        Get.find<LocationController>().navigateToLocationScreen('sign-in');
       }
     } else {
       showCustomSnackBar(response.statusText);

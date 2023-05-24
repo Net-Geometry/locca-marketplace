@@ -29,7 +29,6 @@ class WalletScreen extends StatefulWidget {
 
 class _WalletScreenState extends State<WalletScreen> {
   final ScrollController scrollController = ScrollController();
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
@@ -40,7 +39,7 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 
   void initCall(){
-    if(_isLoggedIn){
+    if(Get.find<AuthController>().isLoggedIn()){
       Get.find<UserController>().getUserInfo();
       Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet);
 
@@ -72,14 +71,14 @@ class _WalletScreenState extends State<WalletScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr, backButton: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: !widget.fromWallet && _isLoggedIn ? FloatingActionButton.extended(
+      floatingActionButton: !widget.fromWallet && isLoggedIn ? FloatingActionButton.extended(
         backgroundColor: Theme.of(context).primaryColor,
         label: Text('convert_to_wallet_money'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeDefault)),
         onPressed: (){
@@ -92,7 +91,7 @@ class _WalletScreenState extends State<WalletScreen> {
       ) : null,
       body: GetBuilder<UserController>(
           builder: (userController) {
-            return _isLoggedIn ? userController.userInfoModel != null ? SafeArea(
+            return isLoggedIn ? userController.userInfoModel != null ? SafeArea(
               child: RefreshIndicator(
                 onRefresh: () async{
                   Get.find<WalletController>().getWalletTransactionList('1', true, widget.fromWallet);

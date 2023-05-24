@@ -474,7 +474,7 @@ class RouteHelper {
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
   ];
 
-  static getRoute(Widget? navigateTo) {
+  static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen}) {
     double? minimumVersion = 0;
     if(GetPlatform.isAndroid) {
       minimumVersion = Get.find<SplashController>().configModel!.appMinimumVersionAndroid;

@@ -34,31 +34,7 @@ class AccessLocationScreen extends StatefulWidget {
 }
 
 class _AccessLocationScreenState extends State<AccessLocationScreen> {
-  final bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   bool _canExit = GetPlatform.isWeb ? true : false;
-
-  @override
-  void initState() {
-    super.initState();
-
-    if(!widget.fromHome && Get.find<LocationController>().getUserAddress() != null) {
-      Future.delayed(const Duration(milliseconds: 500), () {
-        Get.dialog(const CustomLoader(), barrierDismissible: false);
-        Get.find<LocationController>().autoNavigate(
-          Get.find<LocationController>().getUserAddress(), widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
-        );
-      });
-    }
-    if(_isLoggedIn) {
-      Get.find<LocationController>().getAddressList().then((value) {
-        if(Get.find<LocationController>().addressList!.isEmpty){
-          Get.offNamed(RouteHelper.getPickMapRoute(
-            widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), widget.route != null,
-          ));
-        }
-      });
-    }
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -94,10 +70,10 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: GetBuilder<LocationController>(builder: (locationController) {
-
+            bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
             return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
               fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
-            ) : _isLoggedIn ? Column(children: [
+            ) : isLoggedIn ? Column(children: [
               Expanded(child: SingleChildScrollView(
                 child: FooterView(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 

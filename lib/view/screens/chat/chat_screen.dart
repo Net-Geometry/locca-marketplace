@@ -37,7 +37,6 @@ class ChatScreen extends StatefulWidget {
 class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   final TextEditingController _inputMessageController = TextEditingController();
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   StreamSubscription? _stream;
 
   @override
@@ -50,7 +49,7 @@ class _ChatScreenState extends State<ChatScreen> {
 
   void initCall(){
 
-    if(_isLoggedIn) {
+    if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<ChatController>().getMessages(1, widget.notificationBody, widget.user, widget.conversationID, firstLoad: true);
 
       if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
@@ -67,8 +66,9 @@ class _ChatScreenState extends State<ChatScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return GetBuilder<ChatController>(builder: (chatController) {
+      bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+
       String? baseUrl = '';
       if(widget.notificationBody!.adminId != null) {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
@@ -124,7 +124,7 @@ class _ChatScreenState extends State<ChatScreen> {
             ],
           )) as PreferredSizeWidget?,
 
-          body: _isLoggedIn ? SafeArea(
+          body: isLoggedIn ? SafeArea(
             child: Center(
               child: SizedBox(
                 width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth : MediaQuery.of(context).size.width,

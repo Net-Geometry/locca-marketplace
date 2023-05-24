@@ -43,7 +43,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
         ),
 
         Get.find<LocationController>().getUserAddress() != null ? Expanded(child: InkWell(
-          onTap: () => Get.toNamed(RouteHelper.getAccessLocationRoute('home')),
+          onTap: () => Get.find<LocationController>().navigateToLocationScreen('home'),
           child: Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: GetBuilder<LocationController>(builder: (locationController) {

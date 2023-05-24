@@ -34,7 +34,6 @@ class ReferAndEarnScreen extends StatefulWidget {
 }
 
 class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
   @override
   void initState() {
@@ -45,19 +44,19 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
   void initCall(){
 
-    if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
+    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: 'refer_and_earn'.tr),
       body: ExpandableBottomSheet(
-        background: _isLoggedIn ? SingleChildScrollView(
+        background: isLoggedIn ? SingleChildScrollView(
           padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
           child: FooterView(
             child: Center(
@@ -175,7 +174,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
         }),
 
         persistentContentHeight: ResponsiveHelper.isDesktop(context) ? 0 : 60,
-        expandableContent: ResponsiveHelper.isDesktop(context) ? const SizedBox() : const BottomSheetView(),
+        expandableContent: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? const SizedBox() : const BottomSheetView(),
 
       ),
     );
@@ -183,7 +182,6 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
 
   Future<void> onButtonTap(ShareType share, String msg) async {
-    // String msg = 'Flutter share is great!!\n Check out full example at https://pub.dev/packages/flutter_share_me';
     String url = 'https://pub.dev/packages/flutter_share_me';
 
     String? response;
