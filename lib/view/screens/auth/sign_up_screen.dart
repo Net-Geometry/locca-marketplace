@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/signup_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -18,6 +19,7 @@ import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
+import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
@@ -103,7 +105,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                         nextFocus: _lastNameFocus,
                         inputType: TextInputType.name,
                         capitalization: TextCapitalization.words,
-                        prefixImage: Images.user,
+                        prefixIcon: Icons.person,
                         showTitle: ResponsiveHelper.isDesktop(context),
                       ),
                     ),
@@ -118,7 +120,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                         nextFocus: _phoneFocus,
                         inputType: TextInputType.name,
                         capitalization: TextCapitalization.words,
-                        prefixImage: Images.user,
+                        prefixIcon: Icons.person,
                         showTitle: ResponsiveHelper.isDesktop(context),
                       ),
                     )
@@ -147,37 +149,18 @@ class SignUpScreenState extends State<SignUpScreen> {
                           ResponsiveHelper.isDesktop(context) ? Text('phone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
                           SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
 
-                          Container(
-                            decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                            ),
-                            child: Row(children: [
-                              CountryCodePicker(
-                                onChanged: (CountryCode countryCode) {
-                                  _countryDialCode = countryCode.dialCode;
-                                },
-                                initialSelection: CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code,
-                                favorite: [CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code!],
-                                showDropDownButton: true,
-                                padding: EdgeInsets.zero,
-                                showFlagMain: true,
-                                dialogBackgroundColor: Theme.of(context).cardColor,
-                                textStyle: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                                ),
-                              ),
-                              Expanded(child: CustomTextField(
-                                titleText: 'phone'.tr,
-                                hintText: '123..',
-                                controller: _phoneController,
-                                focusNode: _phoneFocus,
-                                nextFocus: _emailFocus,
-                                inputType: TextInputType.phone,
-                                showBorder: false,
-                              )),
-                            ]),
+                          CustomTextField(
+                            titleText: 'phone'.tr,
+                            controller: _phoneController,
+                            focusNode: _phoneFocus,
+                            nextFocus: _emailFocus,
+                            inputType: TextInputType.phone,
+                            isPhone: true,
+                            onCountryChanged: (CountryCode countryCode) {
+                              _countryDialCode = countryCode.dialCode;
+                            },
+                            countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                                : Get.find<LocalizationController>().locale.countryCode,
                           ),
                         ],
                       ),
@@ -193,23 +176,30 @@ class SignUpScreenState extends State<SignUpScreen> {
                     focusNode: _emailFocus,
                     nextFocus: _passwordFocus,
                     inputType: TextInputType.emailAddress,
-                    prefixImage: Images.mail,
+                    prefixIcon: Icons.mail,
                   ) : const SizedBox(),
                   SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
 
                   Row(children: [
                     Expanded(
-                      child: CustomTextField(
-                        titleText: 'password'.tr,
-                        hintText: '8_character'.tr,
-                        controller: _passwordController,
-                        focusNode: _passwordFocus,
-                        nextFocus: _confirmPasswordFocus,
-                        inputType: TextInputType.visiblePassword,
-                        prefixImage: Images.lock,
-                        isPassword: true,
-                        showTitle: ResponsiveHelper.isDesktop(context),
-                      ),
+                      child: Column(children: [
+                        CustomTextField(
+                          titleText: 'password'.tr,
+                          hintText: '8_character'.tr,
+                          controller: _passwordController,
+                          focusNode: _passwordFocus,
+                          nextFocus: _confirmPasswordFocus,
+                          inputType: TextInputType.visiblePassword,
+                          prefixIcon: Icons.lock,
+                          isPassword: true,
+                          showTitle: ResponsiveHelper.isDesktop(context),
+                          onChanged: (value){
+                          authController.validPassCheck(value);
+                        },
+                        ),
+
+                        const PassView(),
+                      ]),
                     ),
                     SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
 
@@ -238,7 +228,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                     nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
                     inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
                     inputType: TextInputType.visiblePassword,
-                    prefixImage: Images.lock,
+                    prefixIcon: Icons.lock,
                     isPassword: true,
                     onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
                   ) : const SizedBox(),

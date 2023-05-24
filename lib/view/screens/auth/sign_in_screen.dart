@@ -11,6 +11,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/code_picker_widget.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
@@ -125,46 +126,18 @@ class SignInScreenState extends State<SignInScreen> {
                     ),
                     const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        ResponsiveHelper.isDesktop(context) ? Text('phone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
-                        SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
-
-                        Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                          ),
-                          child: Row(children: [
-                            CountryCodePicker(
-                              onChanged: (CountryCode countryCode) {
-                                _countryDialCode = countryCode.dialCode;
-                              },
-                              initialSelection: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                                  : Get.find<LocalizationController>().locale.countryCode,
-                              favorite: [CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code!],
-                              showDropDownButton: true,
-                              padding: EdgeInsets.zero,
-                              showFlagMain: true,
-                              flagWidth: 30,
-                              dialogBackgroundColor: Theme.of(context).cardColor,
-                              textStyle: robotoRegular.copyWith(
-                                fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyLarge!.color,
-                              ),
-                            ),
-                            Expanded(flex: 1, child: CustomTextField(
-                              titleText: 'phone'.tr,
-                              controller: _phoneController,
-                              focusNode: _phoneFocus,
-                              nextFocus: _passwordFocus,
-                              inputType: TextInputType.phone,
-                              showBorder: false,
-                            )),
-                          ]),
-                        ),
-                      ],
+                    CustomTextField(
+                      titleText: 'phone'.tr,
+                      controller: _phoneController,
+                      focusNode: _phoneFocus,
+                      nextFocus: _passwordFocus,
+                      inputType: TextInputType.phone,
+                      isPhone: true,
+                      onCountryChanged: (CountryCode countryCode) {
+                        _countryDialCode = countryCode.dialCode;
+                      },
+                      countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                          : Get.find<LocalizationController>().locale.countryCode,
                     ),
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -174,7 +147,7 @@ class SignInScreenState extends State<SignInScreen> {
                       focusNode: _passwordFocus,
                       inputAction: TextInputAction.done,
                       inputType: TextInputType.visiblePassword,
-                      prefixImage: Images.lock,
+                      prefixIcon: Icons.lock,
                       isPassword: true,
                       showTitle: ResponsiveHelper.isDesktop(context),
                       onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,

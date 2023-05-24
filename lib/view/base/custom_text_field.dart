@@ -1,8 +1,10 @@
+import 'package:country_code_picker/country_code.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:sixam_mart/view/base/code_picker_widget.dart';
 
 class CustomTextField extends StatefulWidget {
   final String titleText;
@@ -27,6 +29,9 @@ class CustomTextField extends StatefulWidget {
   final bool showTitle;
   final bool showBorder;
   final double iconSize;
+  final bool isPhone;
+  final String? countryDialCode;
+  final Function(CountryCode countryCode)? onCountryChanged;
 
   const CustomTextField(
       {Key? key,
@@ -52,6 +57,9 @@ class CustomTextField extends StatefulWidget {
       this.showTitle = false,
       this.showBorder = true,
       this.iconSize = 18,
+      this.isPhone = false,
+      this.countryDialCode,
+      this.onCountryChanged,
       }) : super(key: key);
 
   @override
@@ -84,7 +92,7 @@ class CustomTextFieldState extends State<CustomTextField> {
           autofocus: false,
           obscureText: widget.isPassword ? _obscureText : false,
           inputFormatters: widget.inputType == TextInputType.phone ? <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp('[0-9]'))]
-              : widget.isAmount ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9.]'))] : widget.isNumber ? [FilteringTextInputFormatter.allow(RegExp(r'[0-9]'))] : null,
+              : widget.isAmount ? [FilteringTextInputFormatter.allow(RegExp(r'\d'))] : widget.isNumber ? [FilteringTextInputFormatter.allow(RegExp(r'\d'))] : null,
           decoration: InputDecoration(
             enabledBorder: OutlineInputBorder(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -103,7 +111,36 @@ class CustomTextFieldState extends State<CustomTextField> {
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,
-            prefixIcon: widget.prefixImage != null && widget.prefixIcon == null ? Padding(
+            prefixIcon: widget.isPhone ? SizedBox(width: 95, child: Row(children: [
+              Container(
+                width: 85,height: 50,
+                decoration: const BoxDecoration(
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(Dimensions.radiusSmall),
+                    bottomLeft: Radius.circular(Dimensions.radiusSmall),
+                  ),
+                ),
+                margin: const EdgeInsets.only(right: 0),
+                padding: const EdgeInsets.only(left: 5),
+                child: Center(
+                child: CodePickerWidget(
+                  flagWidth: 25,
+                  padding: EdgeInsets.zero,
+                  onChanged: widget.onCountryChanged,
+                  initialSelection: widget.countryDialCode,
+                  favorite: [widget.countryDialCode!],
+                  textStyle: robotoRegular.copyWith(
+                    fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,
+                  ),
+                ),
+                )),
+
+              Container(
+                height: 20, width: 2,
+                color: Theme.of(context).disabledColor,
+              )
+            ]),
+            ) : widget.prefixImage != null && widget.prefixIcon == null ? Padding(
               padding: EdgeInsets.symmetric(horizontal: widget.prefixSize),
               child: Image.asset(widget.prefixImage!, height: 20, width: 20),
             ) : widget.prefixImage == null && widget.prefixIcon != null ? Icon(widget.prefixIcon, size: widget.iconSize) : null,

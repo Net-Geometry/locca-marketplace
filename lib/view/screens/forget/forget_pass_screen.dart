@@ -1,8 +1,10 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/gestures.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -54,36 +56,19 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
               child: Text('please_enter_mobile'.tr, style: robotoRegular, textAlign: TextAlign.center),
             ),
 
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-              ),
-              child: Row(children: [
-                CountryCodePicker(
-                  onChanged: (CountryCode countryCode) {
-                    _countryDialCode = countryCode.dialCode;
-                  },
-                  initialSelection: _countryDialCode,
-                  favorite: [_countryDialCode!],
-                  showDropDownButton: true,
-                  padding: EdgeInsets.zero,
-                  showFlagMain: true,
-                  dialogBackgroundColor: Theme.of(context).cardColor,
-                  textStyle: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                  ),
-                ),
-                Expanded(child: CustomTextField(
-                  controller: _numberController,
-                  inputType: TextInputType.phone,
-                  inputAction: TextInputAction.done,
-                  titleText: 'phone'.tr,
-                  showBorder: false,
-                  onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
-                )),
-              ]),
+            CustomTextField(
+              titleText: 'phone'.tr,
+              controller: _numberController,
+              inputType: TextInputType.phone,
+              inputAction: TextInputAction.done,
+              isPhone: true,
+              showTitle: ResponsiveHelper.isDesktop(context),
+              onCountryChanged: (CountryCode countryCode) {
+                _countryDialCode = countryCode.dialCode;
+              },
+              countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                  : Get.find<LocalizationController>().locale.countryCode,
+              onSubmit: (text) => GetPlatform.isWeb ? _forgetPass(_countryDialCode!) : null,
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

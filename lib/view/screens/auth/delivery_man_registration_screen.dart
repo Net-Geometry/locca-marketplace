@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -184,36 +185,18 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                      Container(
-                        decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                        ),
-                        child: Row(children: [
-                          CountryCodePicker(
-                            onChanged: (CountryCode countryCode) {
-                              _countryDialCode = countryCode.dialCode;
-                            },
-                            initialSelection: _countryDialCode,
-                            favorite: [_countryDialCode!],
-                            showDropDownButton: true,
-                            padding: EdgeInsets.zero,
-                            showFlagMain: true,
-                            flagWidth: 30,
-                            textStyle: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                            ),
-                          ),
-                          Expanded(child: CustomTextField(
-                            titleText: 'phone'.tr,
-                            controller: _phoneController,
-                            focusNode: _phoneNode,
-                            nextFocus: _emailNode,
-                            inputType: TextInputType.phone,
-                            showBorder: false,
-                          )),
-                        ]),
+                      CustomTextField(
+                        titleText: 'phone'.tr,
+                        controller: _phoneController,
+                        focusNode: _phoneNode,
+                        nextFocus: _emailNode,
+                        inputType: TextInputType.phone,
+                        isPhone: true,
+                        onCountryChanged: (CountryCode countryCode) {
+                          _countryDialCode = countryCode.dialCode;
+                        },
+                        countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                            : Get.find<LocalizationController>().locale.countryCode,
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -544,45 +527,22 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     )),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                    Expanded(child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text('phone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                        const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                        Container(
-                          decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                          ),
-                          child: Row(children: [
-                            CountryCodePicker(
-                              onChanged: (CountryCode countryCode) {
-                                _countryDialCode = countryCode.dialCode;
-                              },
-                              initialSelection: _countryDialCode,
-                              favorite: [_countryDialCode!],
-                              showDropDownButton: true,
-                              padding: EdgeInsets.zero,
-                              showFlagMain: true,
-                              flagWidth: 30,
-                              textStyle: robotoRegular.copyWith(
-                                fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color,
-                              ),
-                            ),
-                            Expanded(child: CustomTextField(
-                              titleText: 'phone'.tr,
-                              controller: _phoneController,
-                              focusNode: _phoneNode,
-                              nextFocus: _emailNode,
-                              inputType: TextInputType.phone,
-                              showBorder: false,
-                            )),
-                          ]),
-                        ),
-                      ],
-                    ),)
+                    Expanded(
+                      child: CustomTextField(
+                        titleText: 'phone'.tr,
+                        controller: _phoneController,
+                        focusNode: _phoneNode,
+                        nextFocus: _emailNode,
+                        inputType: TextInputType.phone,
+                        isPhone: true,
+                        showTitle: ResponsiveHelper.isDesktop(context),
+                        onCountryChanged: (CountryCode countryCode) {
+                          _countryDialCode = countryCode.dialCode;
+                        },
+                        countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                            : Get.find<LocalizationController>().locale.countryCode,
+                      ),
+                    ),
                   ]),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
