@@ -228,12 +228,12 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                color: Theme.of(context).primaryColor,
+                                color: Theme.of(context).primaryColor.withOpacity(0.2),
                               ),
                               child: Text(
                                 Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? widget.item!.unitType ?? ''
                                     : widget.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                               ),
                             ) : const SizedBox(),
                             SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),

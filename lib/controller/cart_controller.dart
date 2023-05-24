@@ -38,18 +38,22 @@ class CartController extends GetxController implements GetxService {
   int get notAvailableIndex => _notAvailableIndex;
 
 
-  void setAvailableIndex(int index){
+  void setAvailableIndex(int index, {bool isUpdate = true}){
     if(_notAvailableIndex == index){
       _notAvailableIndex = -1;
     }else {
       _notAvailableIndex = index;
     }
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
-  void updateCutlery(){
+  void updateCutlery({bool isUpdate = true}){
     _addCutlery = !_addCutlery;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void forcefullySetModule(int moduleId){

@@ -12,7 +12,6 @@ import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
@@ -66,7 +65,7 @@ class SplashController extends GetxController implements GetxService {
         setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
       if(loadLandingData){
-        getLandingPageData();
+       await getLandingPageData();
       }
       isSuccess = true;
     }else {

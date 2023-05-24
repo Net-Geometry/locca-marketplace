@@ -120,7 +120,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(
-        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
+        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false,
       );
     }
   }
@@ -360,11 +360,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       LocationController locationController, List<DropdownItem<int>> addressList, bool tomorrowClosed, bool todayClosed, Module? module,
       double price, double discount, double addOns){
     return Container(
-      decoration: BoxDecoration(
+      decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
-      ),
+      ) : null,
       child: Column(children: [
 
         widget.storeId != null ? Container(
@@ -930,11 +930,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       double deliveryCharge, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
       double orderAmount, double maxCodOrderAmount){
     return Container(
-      decoration: BoxDecoration(
+      decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
-      ),
+      ) : null,
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
       child: Column(children: [
         Container(

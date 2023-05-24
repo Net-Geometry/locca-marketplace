@@ -161,7 +161,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
                 && order.orderStatus != 'refund_request_canceled' ) ? Column(children: [
 
-                  ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(Images.animateDeliveryMan, fit: BoxFit.contain)),
+                  ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(Images.ongoingAnimation, fit: BoxFit.contain, height: 200,)),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
 
                   Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
@@ -183,12 +183,16 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                ]) : const SizedBox() : const SizedBox(),
+                ]) : Image.asset(Images.foodOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
 
+                parcel ? Image.asset(Images.parcelOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
+
+                prescriptionOrder ? Image.asset(Images.prescriptionOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
 
                 Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
                     boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
@@ -271,6 +275,50 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ]),
                     ),
 
+                    Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+                    ? Column(children: [
+                      const Divider(height: Dimensions.paddingSizeLarge),
+
+                      Row(children: [
+                        Text('${'cutlery'.tr}: ', style: robotoRegular),
+                        const Expanded(child: SizedBox()),
+
+                        Text(
+                          order.cutlery! ? 'yes'.tr : 'no'.tr,
+                          style: robotoRegular,
+                        ),
+                      ]),
+                    ]) : const SizedBox(),
+
+                    order.unavailableItemNote != null ? Column(
+                      children: [
+                        const Divider(height: Dimensions.paddingSizeLarge),
+
+                        Row(children: [
+                          Text('${'unavailable_item_note'.tr}: ', style: robotoMedium),
+
+                          Text(
+                            order.unavailableItemNote!,
+                            style: robotoRegular,
+                          ),
+                        ]),
+                      ],
+                    ) : const SizedBox(),
+
+                    order.deliveryInstruction != null ? Column(children: [
+                      const Divider(height: Dimensions.paddingSizeLarge),
+
+                      Row(children: [
+                        Text('${'delivery_instruction'.tr}: ', style: robotoMedium),
+
+                        Text(
+                          order.deliveryInstruction!,
+                          style: robotoRegular,
+                        ),
+                      ]),
+                    ]) : const SizedBox(),
+                    SizedBox(height: order.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
+
                     order.orderStatus == 'canceled' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const Divider(height: Dimensions.paddingSizeLarge),
                       Text('${'cancellation_note'.tr}:', style: robotoMedium),
@@ -349,36 +397,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                     Text('item_info'.tr, style: robotoMedium),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    Row(children: [
-                      Text('${'cutlery'.tr}: ', style: robotoRegular),
-
-                      Text(
-                        order.cutlery! ? 'need_cutlery'.tr : 'no_need_cutlery'.tr,
-                        style: robotoRegular,
-                      ),
-                    ]),
-                    const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                    order.unavailableItemNote != null ? Row(children: [
-                      Text('${'unavailable_item_note'.tr}: ', style: robotoRegular),
-
-                      Text(
-                        order.unavailableItemNote!,
-                        style: robotoRegular,
-                      ),
-                    ]) : const SizedBox(),
-                    SizedBox(height: order.unavailableItemNote != null ? Dimensions.paddingSizeSmall : 0),
-
-                    order.deliveryInstruction != null ? Row(children: [
-                      Text('${'delivery_instruction'.tr}: ', style: robotoRegular),
-
-                      Text(
-                        order.deliveryInstruction!,
-                        style: robotoRegular,
-                      ),
-                    ]) : const SizedBox(),
-                    SizedBox(height: order.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
 
                     ListView.builder(
                       shrinkWrap: true,

@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -39,6 +40,10 @@ class _CartScreenState extends State<CartScreen> {
     super.initState();
 
     if(Get.find<CartController>().cartList.isNotEmpty){
+      if(Get.find<CartController>().addCutlery){
+        Get.find<CartController>().updateCutlery(isUpdate: false);
+      }
+      Get.find<CartController>().setAvailableIndex(-1, isUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId), false, fromCart: true);
     }
@@ -112,12 +117,12 @@ class _CartScreenState extends State<CartScreen> {
                                     ),
                                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                    !ResponsiveHelper.isDesktop(context) ? pricingView(cartController) : const SizedBox(),
+                                    !ResponsiveHelper.isDesktop(context) ? pricingView(cartController, cartController.cartList[0].item!) : const SizedBox(),
 
                                   ]),
                                 ),
 
-                                ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController)) : const SizedBox(),
+                                ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController, cartController.cartList[0].item!)) : const SizedBox(),
                               ],
                             ),
 
@@ -138,7 +143,7 @@ class _CartScreenState extends State<CartScreen> {
     );
   }
 
-  Widget pricingView(CartController cartController){
+  Widget pricingView(CartController cartController, Item item){
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -177,7 +182,7 @@ class _CartScreenState extends State<CartScreen> {
           ]),
         ),
 
-        Padding(
+        Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? Padding(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Image.asset(Images.cutlery, height: 18, width: 18),
@@ -202,7 +207,7 @@ class _CartScreenState extends State<CartScreen> {
             )
 
           ]),
-        ),
+        ) : const SizedBox(),
 
         Container(
           decoration: BoxDecoration(

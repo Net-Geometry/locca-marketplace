@@ -180,10 +180,16 @@ class Images {
   static const String noCoupon = 'assets/image/no_coupon.png';
   static const String paymentSelect = 'assets/image/payment_select.png';
   static const String codIcon = 'assets/image/cod_icon.png';
-  static const String animateDeliveryMan = 'assets/image/delivery-man.gif';
   static const String prescriptionIcon = 'assets/image/predcription_icon.png';
   static const String messengerIcon = 'assets/image/messenger_icon.png';
   static const String whatsappIcon = 'assets/image/whatsapp_icon.png';
   static const String noAddress = 'assets/image/no_address.png';
   static const String restaurantPlaceholder = 'assets/image/l_restaurant.png';
+  static const String congratulationDark = 'assets/image/congratulation_dark.gif';
+  static const String congratulationLight = 'assets/image/congratulation_light.gif';
+  static const String ongoingAnimation = 'assets/image/ongoing_animation.gif';
+  static const String foodOrderDetails = 'assets/image/food.png';
+  static const String groceryOrderDetails = 'assets/image/grocery.png';
+  static const String parcelOrderDetails = 'assets/image/parcel_order.png';
+  static const String prescriptionOrderDetails = 'assets/image/prescription.png';
 }

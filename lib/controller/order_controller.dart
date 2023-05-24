@@ -46,7 +46,7 @@ class OrderController extends GetxController implements GetxService {
   XFile? _orderAttachment;
   Uint8List? _rawAttachment;
   double _tips = 0.0;
-  int _selectedTips = 0;
+  int _selectedTips = 1;
   bool _canShowTipsField = false;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;

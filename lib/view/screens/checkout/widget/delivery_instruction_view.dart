@@ -4,11 +4,14 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+
 class DeliveryInstructionView extends StatelessWidget {
   const DeliveryInstructionView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    ExpansionTileController controller = ExpansionTileController();
+
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -20,6 +23,7 @@ class DeliveryInstructionView extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             ExpansionTile(
+              controller: controller,
               title: Text('add_more_delivery_instruction'.tr, style: robotoMedium),
               trailing:   Icon(orderController.isExpanded ? Icons.remove : Icons.add, size: 18),
               tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
@@ -34,7 +38,12 @@ class DeliveryInstructionView extends StatelessWidget {
                     itemBuilder: (context, index){
                     bool isSelected = orderController.selectedInstruction == index;
                   return InkWell(
-                    onTap: ()=> orderController.setInstruction(index),
+                    onTap: () {
+                      orderController.setInstruction(index);
+                      if(controller.isExpanded) {
+                        controller.collapse();
+                      }
+                    },
                     child: Container(
                       decoration: BoxDecoration(
                         color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.5) : Colors.grey[200],
@@ -75,7 +84,6 @@ class DeliveryInstructionView extends StatelessWidget {
                 ),
               ])
             ) : const SizedBox(),
-
 
           ]);
         }
