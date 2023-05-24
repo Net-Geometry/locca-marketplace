@@ -192,4 +192,5 @@ class Images {
   static const String groceryOrderDetails = 'assets/image/grocery.png';
   static const String parcelOrderDetails = 'assets/image/parcel_order.png';
   static const String prescriptionOrderDetails = 'assets/image/prescription.png';
+  static const String ecommerceOrderDetails = 'assets/image/ecommerce.jpeg';
 }
