@@ -674,8 +674,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                   ]),
 
-
-
                 ],
               ))),
             ))),

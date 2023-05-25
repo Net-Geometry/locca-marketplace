@@ -46,6 +46,10 @@ class SplashRepo {
     if(!sharedPreferences.containsKey(AppConstants.notificationCount)) {
       sharedPreferences.setInt(AppConstants.notificationCount, 0);
     }
+    if(!sharedPreferences.containsKey(AppConstants.acceptCookies)) {
+      sharedPreferences.setBool(AppConstants.acceptCookies, false);
+    }
+
     ModuleModel? module;
     if(sharedPreferences.containsKey(AppConstants.moduleId)) {
       try {
@@ -141,5 +145,26 @@ class SplashRepo {
   Future<Response> subscribeEmail(String email) async {
     return await apiClient.postData(AppConstants.subscriptionUri, {'email': email});
   }
+
+  bool getSavedCookiesData() {
+    return sharedPreferences.getBool(AppConstants.acceptCookies)!;
+  }
+
+  Future<void> saveCookiesData(bool data) async {
+    try {
+      await sharedPreferences.setBool(AppConstants.acceptCookies, data);
+
+    } catch (e) {
+      rethrow;
+    }
+  }
+  void cookiesStatusChange(String? data) {
+    if(data != null){
+      sharedPreferences.setString(AppConstants.cookiesManagement, data);
+    }
+  }
+
+  bool getAcceptCookiesStatus(String data) => sharedPreferences.getString(AppConstants.cookiesManagement) != null
+      && sharedPreferences.getString(AppConstants.cookiesManagement) == data;
 
 }

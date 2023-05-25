@@ -22,6 +22,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/home/widget/cookies_view.dart';
 import 'package:url_strategy/url_strategy.dart';
 import 'helper/get_di.dart' as di;
 
@@ -126,6 +127,19 @@ class _MyAppState extends State<MyApp> {
             getPages: RouteHelper.routes,
             defaultTransition: Transition.topLevel,
             transitionDuration: const Duration(milliseconds: 500),
+            // builder: (BuildContext context, widget) => Material(
+            //   child: Stack(children: [
+            //     widget!,
+            //
+            //     GetBuilder<SplashController>(builder: (splashController){
+            //       if(!splashController.savedCookiesData || !splashController.getAcceptCookiesStatus(splashController.configModel!.footerText ?? "")){
+            //         return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter,child: CookiesView()) : const SizedBox();
+            //       }else{
+            //         return const SizedBox();
+            //       }
+            //     })
+            //   ]),
+            // ),
           );
         });
       });

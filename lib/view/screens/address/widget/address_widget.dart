@@ -13,8 +13,9 @@ class AddressWidget extends StatelessWidget {
   final Function? onRemovePressed;
   final Function? onEditPressed;
   final Function? onTap;
+  final bool isSelected;
   const AddressWidget({Key? key, required this.address, required this.fromAddress, this.onRemovePressed, this.onEditPressed,
-    this.onTap, this.fromCheckout = false}) : super(key: key);
+    this.onTap, this.fromCheckout = false, this.isSelected = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -28,6 +29,7 @@ class AddressWidget extends StatelessWidget {
           decoration: fromCheckout ? const BoxDecoration() : BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor, width: isSelected ? 0.5 : 0),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.start,

@@ -10,7 +10,6 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 class AddressBottomSheet extends StatelessWidget {
   const AddressBottomSheet({Key? key}) : super(key: key);
@@ -27,6 +26,7 @@ class AddressBottomSheet extends StatelessWidget {
       ),
       child: GetBuilder<LocationController>(
         builder: (locationController) {
+          AddressModel? selectedAddress = locationController.getUserAddress();
           return Column(mainAxisSize: MainAxisSize.min, children: [
 
             Center(
@@ -94,9 +94,13 @@ class AddressBottomSheet extends StatelessWidget {
                     shrinkWrap: true,
                     itemCount: locationController.addressList!.length,
                     itemBuilder: (context, index) {
+                      bool selected = false;
+                      if(selectedAddress!.address == locationController.addressList![index].address){
+                        selected = true;
+                      }
                       return Center(child: SizedBox(width: 700, child: AddressWidget(
                         address: locationController.addressList![index],
-                        fromAddress: false,
+                        fromAddress: false, isSelected: selected,
                         onTap: () {
                           Get.dialog(const CustomLoader(), barrierDismissible: false);
                           AddressModel address = locationController.addressList![index];

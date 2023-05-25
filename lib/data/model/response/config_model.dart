@@ -59,6 +59,7 @@ class ConfigModel {
   int? shippingPolicyStatus;
   bool? prescriptionStatus;
   int? taxIncluded;
+  String? cookiesText;
 
   ConfigModel(
       {this.businessName,
@@ -119,6 +120,7 @@ class ConfigModel {
         this.shippingPolicyStatus,
         this.prescriptionStatus,
         this.taxIncluded,
+        this.cookiesText,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -210,6 +212,7 @@ class ConfigModel {
     shippingPolicyStatus = json['shipping_policy'];
     prescriptionStatus = json['prescription_order_status'];
     taxIncluded = json['tax_included'];
+    cookiesText = json['cookies_text'];
   }
 
   Map<String, dynamic> toJson() {
@@ -288,6 +291,7 @@ class ConfigModel {
       data['apple_login'] = appleLogin!.map((v) => v.toJson()).toList();
     }
     data['tax_included'] = taxIncluded;
+    data['cookies_text'] = cookiesText;
     return data;
   }
 }

@@ -865,5 +865,8 @@
   "unavailable_item_note": "Unavailable Item Note",
   "delivery_man_information": "Delivery Man Information",
   "points_it_will_add_to": "points, it will add to your loyalty after complete the order",
-  "6_character": "6+ character"
+  "6_character": "6+ character",
+  "your_privacy_matters": "Your Privacy Matters",
+  "no_thanks": "No Thanks",
+  "yes_accept": "Yes Accept"
 }
