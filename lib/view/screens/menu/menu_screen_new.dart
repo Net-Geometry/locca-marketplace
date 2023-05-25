@@ -45,11 +45,12 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   Container(
                     decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
+                      color: Theme.of(context).primaryColor,
                       shape: BoxShape.circle,
                     ),
                     padding: const EdgeInsets.all(1),
                     child: ClipOval(child: CustomImage(
+                      placeholder: Images.guestIconLight,
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
                           '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
                       height: 70, width: 70, fit: BoxFit.cover,
@@ -60,7 +61,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(
-                        isLoggedIn ? '${userController.userInfoModel?.fName} ${userController.userInfoModel?.lName}' : 'guest'.tr,
+                        isLoggedIn ? '${userController.userInfoModel?.fName} ${userController.userInfoModel?.lName}' : 'guest_user'.tr,
                         style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).cardColor),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -68,7 +69,10 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                       isLoggedIn ? Text(
                         DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                      ) : const SizedBox(),
+                      ) : Text(
+                        'login_to_view_all_feature'.tr,
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                      ) ,
 
                     ]),
                   ),
@@ -78,7 +82,6 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
             ),
 
             Expanded(child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
               child: Ink(
                 color: Theme.of(context).primaryColor.withOpacity(0.1),
                 padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
@@ -244,16 +247,16 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                         Container(
                           padding: const EdgeInsets.all(2),
                           decoration: const BoxDecoration(shape: BoxShape.circle, color: Colors.red),
-                          child: Icon(Icons.power_settings_new_sharp, size: 14, color: Theme.of(context).cardColor),
+                          child: Icon(Icons.power_settings_new_sharp, size: 18, color: Theme.of(context).cardColor),
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium)
+                        Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))
                       ]),
                     ),
                   ),
 
-                  const SizedBox(height: Dimensions.paddingSizeLarge)
+                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge)
 
                 ]),
               ),

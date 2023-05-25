@@ -11,7 +11,6 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -63,6 +62,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: Theme.of(context).cardColor,
       appBar: CustomAppBar(title: 'delivery_man_registration'.tr, onBackPressed: (){
         if(Get.find<AuthController>().dmStatus != 0.4){
           Get.find<AuthController>().dmStatusChange(0.4);
@@ -81,7 +81,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
         return ResponsiveHelper.isDesktop(context) ? webView(authController, zoneIndexList) : Column(children: [
           Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(children: [
               Text(
                 'complete_registration_process_to_serve_as_delivery_man_in_this_platform'.tr,
@@ -110,23 +110,23 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     visible: authController.dmStatus == 0.4,
                     child: Column(children: [
 
-                      Align(alignment: Alignment.center, child: Stack(children: [
+                      Align(alignment: Alignment.center, child: Stack(clipBehavior: Clip.none, children: [
                         ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: authController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
-                            authController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
+                            authController.pickedImage!.path, width: 140, height: 140, fit: BoxFit.cover,
                           ) : Image.file(
-                            File(authController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
+                            File(authController.pickedImage!.path), width: 140, height: 140, fit: BoxFit.cover,
                           ) : SizedBox(
-                            width: 150, height: 120,
+                            width: 140, height: 140,
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                              Icon(Icons.camera_alt, size: 38, color: Theme.of(context).disabledColor),
+                              Icon(Icons.photo_camera, size: 26, color: Theme.of(context).disabledColor),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
 
                               Text(
-                                'upload_deliveryman_photo'.tr,
-                                style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,
+                                'upload_profile_picture'.tr,
+                                style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
                               ),
                             ]),
                           ),
@@ -147,17 +147,28 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               child: Visibility(
                                 visible: authController.pickedImage != null,
                                 child: Center(
-                                  child: Container(
-                                    margin: const EdgeInsets.all(25),
-                                    decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
-                                    padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                                    child: const Icon(Icons.camera_alt, color: Colors.white),
-                                  ),
+                                  child: Container(),
                                 ),
                               ),
                             ),
                           ),
                         ),
+
+                        authController.pickedImage != null ? Positioned(
+                          bottom: -10, right: -10,
+                          child: InkWell(
+                            onTap: () => authController.removeDmImage(),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Theme.of(context).cardColor, width: 2),
+                                shape: BoxShape.circle, color: Theme.of(context).colorScheme.error,
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child:  Icon(Icons.remove, size: 18, color: Theme.of(context).cardColor,),
+                            ),
+                          ),
+
+                        ) : const SizedBox(),
                       ])),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -171,7 +182,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           nextFocus: _lNameNode,
                           prefixIcon: Icons.person,
                         )),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        const SizedBox(width: Dimensions.paddingSizeLarge),
 
                         Expanded(child: CustomTextField(
                           titleText: 'last_name'.tr,
@@ -220,11 +231,20 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         isPassword: true,
                         prefixIcon: Icons.lock,
                         onChanged: (value){
-                          authController.validPassCheck(value);
+                          if(value != null && value.isNotEmpty){
+                            if(!authController.showPassView){
+                              authController.showHidePass();
+                            }
+                            authController.validPassCheck(value);
+                          }else{
+                            if(authController.showPassView){
+                              authController.showHidePass();
+                            }
+                          }
                         },
                       ),
 
-                      const PassView(),
+                      authController.showPassView ? const PassView() : const SizedBox(),
 
                     ]),
                   ),
@@ -256,7 +276,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             underline: const SizedBox(),
                           ),
                         )),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        const SizedBox(width: Dimensions.paddingSizeLarge),
 
                         Expanded(child: authController.zoneList != null ? Container(
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
@@ -333,8 +353,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        titleText: authController.identityTypeIndex == 0 ? 'identity_number'.tr
-                            : authController.identityTypeIndex == 1 ? 'driving_license_number'.tr : 'nid_number'.tr,
+                        titleText: authController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
+                            : authController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
                         controller: _identityNumberController,
                         focusNode: _identityNumberNode,
                         inputAction: TextInputAction.done,
@@ -644,7 +664,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         ),
                       ],
                     )),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    const SizedBox(width: Dimensions.paddingSizeLarge),
 
                     Expanded(child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,

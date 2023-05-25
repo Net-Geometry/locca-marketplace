@@ -677,12 +677,21 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                     inputType: TextInputType.visiblePassword,
                     isPassword: true,
                     onChanged: (value){
-                      authController.validPassCheck(value);
+                      if(value != null && value.isNotEmpty){
+                        if(!authController.showPassView){
+                          authController.showHidePass();
+                        }
+                        authController.validPassCheck(value);
+                      }else{
+                        if(authController.showPassView){
+                          authController.showHidePass();
+                        }
+                      }
                     },
                     showTitle: ResponsiveHelper.isDesktop(context),
                   ),
 
-                  const PassView(),
+                  authController.showPassView ? const PassView() : const SizedBox(),
                 ],
               ),
             ),

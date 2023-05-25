@@ -85,27 +85,26 @@ class SignInScreenState extends State<SignInScreen> {
         }
       },
       child: Scaffold(
-        backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
         appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
           onPressed: () => Get.back(),
           icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
         ), elevation: 0, backgroundColor: Colors.transparent) : null),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Scrollbar(
-          child: SingleChildScrollView(
-            physics: const BouncingScrollPhysics(),
-            child: Center(
-              child: Container(
-                width: context.width > 700 ? 500 : context.width,
-                padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
-                margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
-                decoration: context.width > 700 ? BoxDecoration(
-                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
-                ) : null,
-                child: GetBuilder<AuthController>(builder: (authController) {
+          child: Container(
+            width: context.width > 700 ? 500 : context.width,
+            padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+            margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
+            decoration: context.width > 700 ? BoxDecoration(
+              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+            ) : null,
+            child: GetBuilder<AuthController>(builder: (authController) {
 
-                  return Column(children: [
+              return Center(
+                child: SingleChildScrollView(
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                     ResponsiveHelper.isDesktop(context) ? Align(
                       alignment: Alignment.topRight,
@@ -214,10 +213,10 @@ class SignInScreenState extends State<SignInScreen> {
 
                     const GuestButton(),
 
-                  ]);
-                }),
-              ),
-            ),
+                  ]),
+                ),
+              );
+            }),
           ),
         )),
       ),

@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -27,14 +28,14 @@ class NotLoggedInScreen extends StatelessWidget {
             SizedBox(height: MediaQuery.of(context).size.height*0.01),
 
             Text(
-              'sorry'.tr,
-              style: robotoBold.copyWith(fontSize: MediaQuery.of(context).size.height*0.023, color: Theme.of(context).primaryColor),
+              'you_are_not_logged_in'.tr,
+              style: robotoBold.copyWith(fontSize: MediaQuery.of(context).size.height*0.023),
               textAlign: TextAlign.center,
             ),
             SizedBox(height: MediaQuery.of(context).size.height*0.01),
 
             Text(
-              'you_are_not_logged_in'.tr,
+              'please_login_to_continue'.tr,
               style: robotoRegular.copyWith(fontSize: MediaQuery.of(context).size.height*0.0175, color: Theme.of(context).disabledColor),
               textAlign: TextAlign.center,
             ),
@@ -42,17 +43,18 @@ class NotLoggedInScreen extends StatelessWidget {
 
             SizedBox(
               width: 200,
-              child: CustomButton(buttonText: 'login_to_continue'.tr, height: 40, onPressed: () async {
-                print('-------waiting start');
+              child: CustomButton(buttonText: 'login'.tr, height: 40, onPressed: () async {
 
                 if(!ResponsiveHelper.isDesktop(context)) {
                   await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                 }else{
                   Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
                 }
-               print('-------waiting end');
-               callBack(true);
-               print('-------call back call');
+                if(Get.find<OrderController>().showBottomSheet) {
+                  print('hide bottom sheet');
+                  Get.find<OrderController>().showRunningOrders();
+                }
+                callBack(true);
 
               }),
             ),

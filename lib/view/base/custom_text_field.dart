@@ -107,7 +107,7 @@ class CustomTextFieldState extends State<CustomTextField> {
               borderSide: BorderSide(style: widget.showBorder ? BorderStyle.solid : BorderStyle.none, width: 0.3, color: Theme.of(context).primaryColor),
             ),
             isDense: true,
-            hintText: widget.hintText.isEmpty ? widget.titleText : widget.hintText,
+            hintText: widget.hintText.isEmpty || !ResponsiveHelper.isDesktop(context) ? widget.titleText : widget.hintText,
             fillColor: Theme.of(context).cardColor,
             hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor),
             filled: true,

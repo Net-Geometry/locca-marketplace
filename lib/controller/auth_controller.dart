@@ -59,6 +59,7 @@ class AuthController extends GetxController implements GetxService {
   String _storeMinTime = '--';
   String _storeMaxTime = '--';
   String _storeTimeUnit = 'minute';
+  bool _showPassView = false;
 
   bool get isLoading => _isLoading;
   bool get notification => _notification;
@@ -91,6 +92,12 @@ class AuthController extends GetxController implements GetxService {
   String get storeMinTime => _storeMinTime;
   String get storeMaxTime => _storeMaxTime;
   String get storeTimeUnit => _storeTimeUnit;
+  bool get showPassView => _showPassView;
+
+  void showHidePass(){
+    _showPassView = ! _showPassView;
+    update();
+  }
 
   void minTimeChange(String time){
     _storeMinTime = time;
@@ -606,6 +613,11 @@ class AuthController extends GetxController implements GetxService {
       }
       update();
     }
+  }
+
+  void removeDmImage(){
+    _pickedImage = null;
+    update();
   }
 
   void removeIdentityImage(int index) {

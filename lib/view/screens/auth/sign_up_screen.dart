@@ -57,25 +57,22 @@ class SignUpScreenState extends State<SignUpScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      // appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
-      backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
+      backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).cardColor,
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body: SafeArea(child: Scrollbar(
-        child: SingleChildScrollView(
-          padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          physics: const BouncingScrollPhysics(),
-          child: Center(
-            child: Container(
-              width: context.width > 700 ? 700 : context.width,
-              padding: context.width > 700 ? const EdgeInsets.all(40) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
-              margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
-              decoration: context.width > 700 ? BoxDecoration(
-                color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
-              ) : null,
-              child: GetBuilder<AuthController>(builder: (authController) {
+        child: Center(
+          child: Container(
+            width: context.width > 700 ? 700 : context.width,
+            padding: context.width > 700 ? const EdgeInsets.all(40) : const EdgeInsets.all(Dimensions.paddingSizeLarge),
+            margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : null,
+            decoration: context.width > 700 ? BoxDecoration(
+              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+            ) : null,
+            child: GetBuilder<AuthController>(builder: (authController) {
 
-                return Column(children: [
+              return SingleChildScrollView(
+                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                   ResponsiveHelper.isDesktop(context) ? Align(
                     alignment: Alignment.topRight,
@@ -144,26 +141,19 @@ class SignUpScreenState extends State<SignUpScreen> {
                     SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
 
                     Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          ResponsiveHelper.isDesktop(context) ? Text('phone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)) : const SizedBox(),
-                          SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
-
-                          CustomTextField(
-                            titleText: 'phone'.tr,
-                            controller: _phoneController,
-                            focusNode: _phoneFocus,
-                            nextFocus: _emailFocus,
-                            inputType: TextInputType.phone,
-                            isPhone: true,
-                            onCountryChanged: (CountryCode countryCode) {
-                              _countryDialCode = countryCode.dialCode;
-                            },
-                            countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                                : Get.find<LocalizationController>().locale.countryCode,
-                          ),
-                        ],
+                      child: CustomTextField(
+                        titleText: 'phone'.tr,
+                        controller: _phoneController,
+                        focusNode: _phoneFocus,
+                        nextFocus: _emailFocus,
+                        inputType: TextInputType.phone,
+                        isPhone: true,
+                        showTitle: ResponsiveHelper.isDesktop(context),
+                        onCountryChanged: (CountryCode countryCode) {
+                          _countryDialCode = countryCode.dialCode;
+                        },
+                        countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                            : Get.find<LocalizationController>().locale.countryCode,
                       ),
                     ),
 
@@ -195,11 +185,20 @@ class SignUpScreenState extends State<SignUpScreen> {
                           isPassword: true,
                           showTitle: ResponsiveHelper.isDesktop(context),
                           onChanged: (value){
-                          authController.validPassCheck(value);
-                        },
+                            if(value != null && value.isNotEmpty){
+                              if(!authController.showPassView){
+                                authController.showHidePass();
+                              }
+                              authController.validPassCheck(value);
+                            }else{
+                              if(authController.showPassView){
+                                authController.showHidePass();
+                              }
+                            }
+                          },
                         ),
 
-                        const PassView(),
+                        authController.showPassView ? const PassView() : const SizedBox(),
                       ]),
                     ),
                     SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
@@ -255,7 +254,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                   CustomButton(
                     buttonText: 'sign_up'.tr,
                     isLoading: authController.isLoading,
-                    onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
+                    onPressed: authController.isLoading ? (){} : authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
                   ),
 
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
@@ -279,9 +278,9 @@ class SignUpScreenState extends State<SignUpScreen> {
                     ),
                   ]),
 
-                ]);
-              }),
-            ),
+                ]),
+              );
+            }),
           ),
         ),
       )),

@@ -12,10 +12,12 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_button.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
@@ -66,6 +68,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         child: Row(children: [
 
                           ClipOval(child: CustomImage(
+                            placeholder: Images.guestIcon,
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
                                 '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
                             height: 70, width: 70, fit: BoxFit.cover,
@@ -75,18 +78,32 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(
-                                isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest'.tr,
+                                isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest_user'.tr,
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                               ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
                               isLoggedIn ? Text(
                                 '${'joined'.tr} ${DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!)}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                              ) : const SizedBox(),
+                              ) : InkWell(
+                                onTap: () async {
+                                  if(!ResponsiveHelper.isDesktop(context)) {
+                                    await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                                  }else{
+                                    Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
+                                  }
+                                },
+                                child: Text(
+                                  'login_to_view_all_feature'.tr,
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                ),
+                              ),
 
                             ]),
                           ),
 
-                          InkWell(
+                          isLoggedIn ? InkWell(
                             onTap: ()=> Get.toNamed(RouteHelper.getUpdateProfileRoute()),
                             child: Container(
                               decoration: BoxDecoration(
@@ -96,6 +113,24 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               child: const Icon(Icons.edit_outlined, size: 24, color: Colors.blue),
+                            ),
+                          ) : InkWell(
+                            onTap: () async {
+                              if(!ResponsiveHelper.isDesktop(context)) {
+                                await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                              }else{
+                                Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
+                              }
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).primaryColor,
+                              ),
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
+                              child: Text(
+                                'login'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
+                              ),
                             ),
                           )
 

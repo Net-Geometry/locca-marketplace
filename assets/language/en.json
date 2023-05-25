@@ -868,5 +868,11 @@
   "6_character": "6+ character",
   "your_privacy_matters": "Your Privacy Matters",
   "no_thanks": "No Thanks",
-  "yes_accept": "Yes Accept"
+  "yes_accept": "Yes Accept",
+  "guest_user": "Guest User",
+  "login_to_view_all_feature": "Login to view all the features",
+  "login": "Login",
+  "loading": "Loading...",
+  "please_login_to_continue": "Please login to continue",
+  "upload_profile_picture": "Upload Profile\n Picture"
 }

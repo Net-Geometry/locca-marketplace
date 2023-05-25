@@ -44,32 +44,39 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
 
                         Center(child: Image.asset(Images.logo, width: 200)),
                         // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
-                        const SizedBox(height: 30),
+                        SizedBox(height: Get.find<LocalizationController>().isLtr ? 30 : 25),
 
                         Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                           child: Text('select_language'.tr, style: robotoMedium),
                         ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        GridView.builder(
-                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: ResponsiveHelper.isDesktop(context) ? 4 : ResponsiveHelper.isTab(context) ? 3 : 2,
-                            childAspectRatio: (1/1),
-                          ),
-                          itemCount: localizationController.languages.length,
-                          physics: const NeverScrollableScrollPhysics(),
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) => LanguageWidget(
-                            languageModel: localizationController.languages[index],
-                            localizationController: localizationController, index: index,
+                        Directionality(
+                          textDirection: TextDirection.ltr,
+                          child: GridView.builder(
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: ResponsiveHelper.isDesktop(context) ? 4 : ResponsiveHelper.isTab(context) ? 3 : 2,
+                              childAspectRatio: (1/1),
+                              mainAxisSpacing: Dimensions.paddingSizeSmall,
+                              crossAxisSpacing: Dimensions.paddingSizeSmall,
+                            ),
+                            itemCount: localizationController.languages.length,
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            itemBuilder: (context, index) => LanguageWidget(
+                              languageModel: localizationController.languages[index],
+                              localizationController: localizationController, index: index,
+                            ),
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        Text('you_can_change_language'.tr, style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
-                        )),
+                        ResponsiveHelper.isDesktop(context) ? Text(
+                          'you_can_change_language'.tr,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                        ) : const SizedBox.shrink(),
 
                         ResponsiveHelper.isDesktop(context) ? Padding(
                           padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
@@ -98,25 +105,35 @@ class LanguageSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CustomButton(
-      buttonText: 'save'.tr,
-      margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-      onPressed: () {
-        if(localizationController.languages.isNotEmpty && localizationController.selectedIndex != -1) {
-          localizationController.setLanguage(Locale(
-            AppConstants.languages[localizationController.selectedIndex].languageCode!,
-            AppConstants.languages[localizationController.selectedIndex].countryCode,
-          ));
-          if (fromMenu!) {
-            Navigator.pop(context);
-          } else {
-            Get.offNamed(RouteHelper.getOnBoardingRoute());
-          }
-        }else {
-          showCustomSnackBar('select_a_language'.tr);
-        }
-      },
-    );
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Padding(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+        child: Text(
+          'you_can_change_language'.tr,
+          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+        ),
+      ),
+
+      CustomButton(
+          buttonText: 'save'.tr,
+          margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          onPressed: () {
+            if(localizationController.languages.isNotEmpty && localizationController.selectedIndex != -1) {
+              localizationController.setLanguage(Locale(
+                AppConstants.languages[localizationController.selectedIndex].languageCode!,
+                AppConstants.languages[localizationController.selectedIndex].countryCode,
+              ));
+              if (fromMenu!) {
+                Navigator.pop(context);
+              } else {
+                Get.offNamed(RouteHelper.getOnBoardingRoute());
+              }
+            }else {
+              showCustomSnackBar('select_a_language'.tr);
+            }
+          },
+        ),
+    ]);
   }
 }
 
