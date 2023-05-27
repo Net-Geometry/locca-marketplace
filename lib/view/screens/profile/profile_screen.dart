@@ -109,7 +109,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: Theme.of(context).cardColor,
-                                boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 400]!, blurRadius: 5, spreadRadius: 1, offset: const Offset(3, 3))]
+                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 5, spreadRadius: 1, offset: const Offset(3, 3))]
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               child: const Icon(Icons.edit_outlined, size: 24, color: Colors.blue),

@@ -77,7 +77,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
                         child: Transform.rotate(
                           angle: Get.find<LocalizationController>().isLtr ? 0 : pi,
                           child: Image.asset(
-                            Images.couponBg,
+                            Images.couponBgLight,
                             height: ResponsiveHelper.isMobilePhone() ? 130 : 140, width: MediaQuery.of(context).size.width,
                             color: Theme.of(context).primaryColor, fit: BoxFit.cover,
                           ),

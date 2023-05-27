@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -21,30 +22,25 @@ class CouponCard extends StatelessWidget {
     Size size = MediaQuery.of(context).size;
     return Stack(children: [
 
-      Container(
-        decoration: BoxDecoration(
-            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)]
-        ),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          child: Transform.rotate(
-            angle: Get.find<LocalizationController>().isLtr ? 0 : pi,
-            child: Image.asset(
-              Images.couponBg,
-              height: ResponsiveHelper.isMobilePhone() ? 120 : 140, width: size.width,
-              color: Theme.of(context).cardColor, fit: BoxFit.cover,
-            ),
+      ClipRRect(
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        child: Transform.rotate(
+          angle: Get.find<LocalizationController>().isLtr ? 0 : pi,
+          child: Image.asset(
+            Get.find<ThemeController>().darkTheme ? Images.couponBgDark : Images.couponBgLight,
+            height: ResponsiveHelper.isMobilePhone() ? 120 : 140, width: size.width,
+            fit: BoxFit.cover,
           ),
         ),
       ),
 
       Container(
-        height: ResponsiveHelper.isMobilePhone() ? 120 : 140,
+        height: ResponsiveHelper.isMobilePhone() ? 110 : 140,
         alignment: Alignment.center,
         child: Row(children: [
 
           SizedBox(
-            width: ResponsiveHelper.isDesktop(context) ? 150 : size.width * 0.25,
+            width: ResponsiveHelper.isDesktop(context) ? 150 : size.width * 0.3,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Image.asset(
                 couponController.couponList![index].discountType == 'percent' ? Images.percentCouponOffer : couponController.couponList![index].couponType

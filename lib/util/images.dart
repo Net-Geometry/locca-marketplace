@@ -18,7 +18,8 @@ class Images {
   static const String user = 'assets/image/user.png';
   static const String aboutUs = 'assets/image/about_us.png';
   static const String coupon = 'assets/image/coupon.png';
-  static const String couponBg = 'assets/image/coupon_bg.png';
+  static const String couponBgLight = 'assets/image/coupon_bg_light.png';
+  static const String couponBgDark = 'assets/image/coupon_bg_dark.png';
   static const String language = 'assets/image/language.png';
   static const String logOut = 'assets/image/log_out.png';
   static const String message = 'assets/image/message.png';
