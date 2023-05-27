@@ -197,6 +197,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                             isLoggedIn ? ProfileButton(
                               icon: Icons.delete, title: 'delete_account'.tr,
+                              color: Theme.of(context).colorScheme.error,
                               onTap: () {
                                 Get.dialog(ConfirmationDialog(icon: Images.support,
                                   title: 'are_you_sure_to_delete_account'.tr,

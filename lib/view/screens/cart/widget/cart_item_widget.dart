@@ -89,9 +89,9 @@ class CartItemWidget extends StatelessWidget {
               SlidableAction(
                 onPressed: (context)=> Get.find<CartController>().removeFromCart(cartIndex),
                 backgroundColor: Theme.of(context).colorScheme.error,
+                borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusDefault)),
                 foregroundColor: Colors.white,
-                icon: Icons.delete,
-                label: 'delete'.tr,
+                icon: Icons.delete_outline,
               ),
             ],
           ),

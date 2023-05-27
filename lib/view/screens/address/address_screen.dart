@@ -87,42 +87,32 @@ class _AddressScreenState extends State<AddressScreen> {
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
-                              return Dismissible(
-                                key: UniqueKey(),
-                                onDismissed: (dir) {
-                                  showDialog(context: context, builder: (context) => const CustomLoader(), barrierDismissible: false);
-                                  locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
-                                    Navigator.pop(context);
-                                    showCustomSnackBar(response.message, isError: !response.isSuccess);
-                                  });
+                              return AddressWidget(
+                                address: locationController.addressList![index], fromAddress: true,
+                                onTap: () {
+                                  Get.toNamed(RouteHelper.getMapRoute(
+                                    locationController.addressList![index], 'address',
+                                  ));
                                 },
-                                child: AddressWidget(
-                                  address: locationController.addressList![index], fromAddress: true,
-                                  onTap: () {
-                                    Get.toNamed(RouteHelper.getMapRoute(
-                                      locationController.addressList![index], 'address',
-                                    ));
-                                  },
-                                  onEditPressed: () {
-                                    Get.toNamed(RouteHelper.getEditAddressRoute(locationController.addressList![index]));
-                                  },
-                                  onRemovePressed: () {
-                                    if(Get.isSnackbarOpen) {
-                                      Get.back();
-                                    }
-                                    Get.dialog(AddressConfirmDialogue(
-                                        icon: Images.locationConfirm,
-                                        title: 'are_you_sure'.tr,
-                                        description: 'you_want_to_delete_this_location'.tr,
-                                        onYesPressed: () {
-                                          locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
-                                            Get.back();
-                                            showCustomSnackBar(response.message, isError: !response.isSuccess);
-                                          });
-                                        }),
-                                    );
-                                  },
-                                ),
+                                onEditPressed: () {
+                                  Get.toNamed(RouteHelper.getEditAddressRoute(locationController.addressList![index]));
+                                },
+                                onRemovePressed: () {
+                                  if(Get.isSnackbarOpen) {
+                                    Get.back();
+                                  }
+                                  Get.dialog(AddressConfirmDialogue(
+                                      icon: Images.locationConfirm,
+                                      title: 'are_you_sure'.tr,
+                                      description: 'you_want_to_delete_this_location'.tr,
+                                      onYesPressed: () {
+                                        locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
+                                          Get.back();
+                                          showCustomSnackBar(response.message, isError: !response.isSuccess);
+                                        });
+                                      }),
+                                  );
+                                },
                               );
                             },
                           ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),

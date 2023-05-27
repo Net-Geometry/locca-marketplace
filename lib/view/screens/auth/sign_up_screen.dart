@@ -142,7 +142,7 @@ class SignUpScreenState extends State<SignUpScreen> {
 
                     Expanded(
                       child: CustomTextField(
-                        titleText: 'phone'.tr,
+                        titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
                         controller: _phoneController,
                         focusNode: _phoneFocus,
                         nextFocus: _emailFocus,

@@ -502,7 +502,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText!
-                            ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoRegular),
+                            ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                         (parcel && order.parcelCategory == null) ? Text(
                           'no_parcel_category_data_found'.tr, style: robotoMedium
@@ -553,10 +553,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               ));
                             },
                             icon: Icon(Icons.chat_bubble_outline, color: Theme.of(context).primaryColor, size: 20),
-                            label: Text(
-                              'chat'.tr,
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                            ),
+                            label: Text('', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                           ) : const SizedBox(),
 
                           (Get.find<SplashController>().configModel!.refundActiveStatus! && order.orderStatus == 'delivered' && !parcel

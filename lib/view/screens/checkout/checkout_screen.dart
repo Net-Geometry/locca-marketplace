@@ -848,22 +848,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 physics: const BouncingScrollPhysics(),
                 itemCount: AppConstants.tips.length,
                 itemBuilder: (context, index) {
-                  return Visibility(
-                    visible: (orderController.selectedTips != AppConstants.tips.length-1) && !orderController.canShowTipsField,
-                    child: TipsWidget(
-                      title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].toString(),
-                      isSelected: orderController.selectedTips == index,
-                      onTap: () {
-                        orderController.updateTips(index);
-                        if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
-                          orderController.addTips(double.parse(AppConstants.tips[index]));
-                        }
-                        if(orderController.selectedTips == AppConstants.tips.length-1){
-                          orderController.showTipsField();
-                        }
-                        _tipController.text = orderController.tips.toString();
-                      },
-                    ),
+                  return TipsWidget(
+                    title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].toString(),
+                    isSelected: orderController.selectedTips == index,
+                    onTap: () {
+                      orderController.updateTips(index);
+                      if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
+                        orderController.addTips(double.parse(AppConstants.tips[index]));
+                      }
+                      if(orderController.selectedTips == AppConstants.tips.length-1){
+                        orderController.showTipsField();
+                      }
+                      _tipController.text = orderController.tips.toString();
+                    },
                   );
                 },
               ),
@@ -895,14 +892,22 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   inputType: TextInputType.number,
                   onSubmit: (value) {
                     if(value.isNotEmpty){
-                      orderController.addTips(double.parse(value));
+                      if(double.parse(value) >= 0){
+                        orderController.addTips(double.parse(value));
+                      }else{
+                        showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      }
                     }else{
                       orderController.addTips(0.0);
                     }
                   },
                   onChanged: (String value) {
                     if(value.isNotEmpty){
-                      orderController.addTips(double.parse(value));
+                      if(double.parse(value) >= 0){
+                        orderController.addTips(double.parse(value));
+                      }else{
+                        showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      }
                     }else{
                       orderController.addTips(0.0);
                     }
@@ -1206,6 +1211,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('no_payment_method_is_enabled'.tr);
         }else if(orderAmount < storeController.store!.minimumOrder!) {
           showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
+        }else if(double.parse(_tipController.text.trim()) < 0) {
+          showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
           showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
               ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);

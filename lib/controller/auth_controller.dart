@@ -590,8 +590,8 @@ class AuthController extends GetxController implements GetxService {
     }
   }
 
-  void setDMTypeIndex(String? dmType, bool notify) {
-    _dmTypeIndex = _dmTypeList.indexOf(dmType);
+  void setDMTypeIndex(int dmType, bool notify) {
+    _dmTypeIndex = dmType;
     if(notify) {
       update();
     }

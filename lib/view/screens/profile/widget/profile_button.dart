@@ -8,7 +8,8 @@ class ProfileButton extends StatelessWidget {
   final String title;
   final bool? isButtonActive;
   final Function onTap;
-  const ProfileButton({Key? key, required this.icon, required this.title, required this.onTap, this.isButtonActive}) : super(key: key);
+  final Color? color;
+  const ProfileButton({Key? key, required this.icon, required this.title, required this.onTap, this.isButtonActive, this.color}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,11 +22,12 @@ class ProfileButton extends StatelessWidget {
         ),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).primaryColor, width: 0.1),
+          boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5)],
         ),
         child: Row(children: [
-          Icon(icon, size: 25),
+          Icon(icon, size: 25, color: color ?? Theme.of(context).textTheme.bodyMedium!.color),
           const SizedBox(width: Dimensions.paddingSizeSmall),
           Expanded(child: Text(title, style: robotoRegular)),
           isButtonActive != null ? Switch(
