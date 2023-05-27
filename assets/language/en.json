@@ -874,5 +874,8 @@
   "login": "Login",
   "loading": "Loading...",
   "please_login_to_continue": "Please login to continue",
-  "upload_profile_picture": "Upload Profile\n Picture"
+  "upload_profile_picture": "Upload Profile\n Picture",
+  "payment_method": "Payment Method",
+  "please_provide_extra_napkin": "Ex: Please provide extra napkin",
+  "add_new": "Add New"
 }

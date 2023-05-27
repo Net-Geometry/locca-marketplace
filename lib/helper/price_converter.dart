@@ -2,7 +2,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:get/get.dart';
 
 class PriceConverter {
-  static String convertPrice(double? price, {double? discount, String? discountType}) {
+  static String convertPrice(double? price, {double? discount, String? discountType, bool forDM = false}) {
     if(discount != null && discountType != null){
       if(discountType == 'amount') {
         price = price! - discount;
@@ -12,7 +12,7 @@ class PriceConverter {
     }
     bool isRightSide = Get.find<SplashController>().configModel!.currencySymbolDirection == 'right';
     return '${isRightSide ? '' : '${Get.find<SplashController>().configModel!.currencySymbol!} '}'
-        '${price!.toStringAsFixed(Get.find<SplashController>().configModel!.digitAfterDecimalPoint!)
+        '${price!.toStringAsFixed(forDM ? 0 : Get.find<SplashController>().configModel!.digitAfterDecimalPoint!)
         .replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (Match m) => '${m[1]},')}'
         '${isRightSide ? ' ${Get.find<SplashController>().configModel!.currencySymbol!}' : ''}';
   }

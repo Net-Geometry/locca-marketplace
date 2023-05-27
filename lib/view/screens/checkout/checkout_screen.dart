@@ -81,6 +81,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   late bool _isWalletActive;
 
   List<AddressModel> _address = [];
+  bool firstTime = true;
 
   @override
   void initState() {
@@ -180,7 +181,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               if(zData.id ==  storeController.store!.zoneId){
                 _isCashOnDeliveryActive = zData.cashOnDelivery;
                 _isDigitalPaymentActive = zData.digitalPayment;
-                Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
+                if(firstTime){
+                  Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
+                  firstTime = false;
+                }
               }
               for(Modules m in zData.modules!) {
                 if(m.id == Get.find<SplashController>().module!.id) {
@@ -390,7 +394,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             SizedBox(
-              height: 120,
+              height: 100,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
@@ -409,12 +413,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         borderType: BorderType.RRect,
                         radius: const Radius.circular(Dimensions.radiusDefault),
                         child: Container(
-                          height: 120, width: 150, alignment: Alignment.center, decoration: BoxDecoration(
+                          height: 98, width: 98, alignment: Alignment.center, decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         ),
                           child:  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Icon(Icons.cloud_upload, color: Theme.of(context).disabledColor, size: 38),
-                            Text('upload_your_prescription'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor), textAlign: TextAlign.center,),
+                            Icon(Icons.cloud_upload, color: Theme.of(context).disabledColor, size: 32),
+                            Text('upload_your_prescription'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,),
                           ]),
                         ),
                       ),
@@ -439,9 +443,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           ClipRRect(
                             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                             child: GetPlatform.isWeb ? Image.network(
-                              file.path, width: 150, height: 120, fit: BoxFit.cover,
+                              file.path, width: 98, height: 98, fit: BoxFit.cover,
                             ) : Image.file(
-                              File(file.path), width: 150, height: 120, fit: BoxFit.cover,
+                              File(file.path), width: 98, height: 98, fit: BoxFit.cover,
                             ),
                           ),
                           Positioned(
@@ -481,8 +485,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               widget.storeId != null ? DeliveryOptionButton(
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge, isFree: storeController.store!.freeDelivery,
                 index: 0,
-              ) : SingleChildScrollView(
-                scrollDirection: Axis.horizontal, child: Row(children: [
+              ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
                 storeController.store!.delivery! ? DeliveryOptionButton(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge, isFree: storeController.store!.freeDelivery,
                   index: 0,
@@ -532,7 +535,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   }
                 },
                 icon: const Icon(Icons.add, size: 20),
-                label: Text('add'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                label: Text('add_new'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
               ),
             ]),
 
@@ -740,7 +743,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   child: Row(children: [
                     Expanded(
                       child: SizedBox(
-                        height: 50,
+                        height: 45,
                         child: TextField(
                           controller: _couponController,
                           style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
@@ -782,22 +785,25 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           }
                         } else {
                           couponController.removeCouponData(true);
+                          _couponController.text = '';
                         }
                       },
                       child: Container(
-                        height: 50, width: 100,
+                        height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
                         alignment: Alignment.center,
                         margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                         decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200], spreadRadius: 1, blurRadius: 5)],
+                          color: (couponController.discount! <= 0 && !couponController.freeDelivery) ? Theme.of(context).primaryColor : Colors.transparent,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                         child: (couponController.discount! <= 0 && !couponController.freeDelivery) ? !couponController.isLoading ? Text(
                           'apply'.tr,
                           style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
-                        ) : const CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white))
-                            : const Icon(Icons.clear, color: Colors.white),
+                        ) : const SizedBox(
+                          height: 30, width: 30,
+                          child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white)),
+                        )
+                            : Icon(Icons.clear, color: Theme.of(context).colorScheme.error),
                       ),
                     ),
                   ]),
@@ -836,7 +842,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             SizedBox(
               height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 40,
-              child: ListView.builder(
+              child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox() : ListView.builder(
                 scrollDirection: Axis.horizontal,
                 shrinkWrap: true,
                 physics: const BouncingScrollPhysics(),
@@ -845,7 +851,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   return Visibility(
                     visible: (orderController.selectedTips != AppConstants.tips.length-1) && !orderController.canShowTipsField,
                     child: TipsWidget(
-                      title: AppConstants.tips[index].toString(),
+                      title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].toString(),
                       isSelected: orderController.selectedTips == index,
                       onTap: () {
                         orderController.updateTips(index);
@@ -944,8 +950,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
           child: Column(children: [
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('choose_payment_method'.tr, style: robotoMedium),
-              InkWell(
+              Text(widget.storeId != null ? 'payment_method'.tr : 'choose_payment_method'.tr, style: robotoMedium),
+
+              widget.storeId == null ? InkWell(
                 onTap: (){
                   if(ResponsiveHelper.isDesktop(context)){
                     Get.dialog(Dialog(child: PaymentMethodBottomSheet(
@@ -963,7 +970,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   }
                 },
                 child: Image.asset(Images.paymentSelect, height: 24, width: 24),
-              ),
+              ) : const SizedBox(),
             ]),
 
             const Divider(),
@@ -1008,7 +1015,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             CustomTextField(
               controller: _noteController,
-              titleText: 'additional_note'.tr,
+              titleText: 'please_provide_extra_napkin'.tr,
               maxLines: 3,
               inputType: TextInputType.multiline,
               inputAction: TextInputAction.newline,

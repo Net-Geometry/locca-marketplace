@@ -5,12 +5,18 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
-class DeliveryInstructionView extends StatelessWidget {
+class DeliveryInstructionView extends StatefulWidget {
   const DeliveryInstructionView({Key? key}) : super(key: key);
 
   @override
+  State<DeliveryInstructionView> createState() => _DeliveryInstructionViewState();
+}
+
+class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
+  ExpansionTileController controller = ExpansionTileController();
+
+  @override
   Widget build(BuildContext context) {
-    ExpansionTileController controller = ExpansionTileController();
 
     return Container(
       decoration: BoxDecoration(
@@ -23,6 +29,7 @@ class DeliveryInstructionView extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             ExpansionTile(
+              key: widget.key,
               controller: controller,
               title: Text('add_more_delivery_instruction'.tr, style: robotoMedium),
               trailing:   Icon(orderController.isExpanded ? Icons.remove : Icons.add, size: 18),
