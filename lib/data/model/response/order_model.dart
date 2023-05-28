@@ -88,6 +88,7 @@ class OrderModel {
   bool? cutlery;
   String? unavailableItemNote;
   String? deliveryInstruction;
+  double? taxPercentage;
 
   OrderModel(
       {this.id,
@@ -140,6 +141,7 @@ class OrderModel {
         this.cutlery,
         this.unavailableItemNote,
         this.deliveryInstruction,
+        this.taxPercentage,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -203,6 +205,7 @@ class OrderModel {
     cutlery = json['cutlery'];
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
+    taxPercentage = json['tax_percentage']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {

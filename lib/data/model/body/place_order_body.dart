@@ -30,6 +30,7 @@ class PlaceOrderBody {
   String? _floor;
   String? _dmTips;
   String? _unavailableItemNote;
+  String? _deliveryInstruction;
   int? _cutlery;
 
   PlaceOrderBody(
@@ -59,6 +60,7 @@ class PlaceOrderBody {
         required String floor,
         required String dmTips,
         required String unavailableItemNote,
+        required String deliveryInstruction,
         required int cutlery,
       }) {
     _cart = cart;
@@ -87,6 +89,7 @@ class PlaceOrderBody {
     _floor = floor;
     _dmTips = dmTips;
     _unavailableItemNote = unavailableItemNote;
+    _deliveryInstruction = deliveryInstruction;
     _cutlery = cutlery;
   }
 
@@ -115,6 +118,7 @@ class PlaceOrderBody {
   String? get floor => _floor;
   String? get dmTips => _dmTips;
   String? get unavailableItemNote => _unavailableItemNote;
+  String? get deliveryInstruction => _deliveryInstruction;
   int? get cutlery => _cutlery;
 
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
@@ -149,6 +153,7 @@ class PlaceOrderBody {
     _floor = json['floor'];
     _dmTips = json['dm_tips'];
     _unavailableItemNote = json['unavailable_item_note'];
+    _deliveryInstruction = json['delivery_instruction'];
     _cutlery = json['cutlery'];
   }
 
@@ -198,6 +203,7 @@ class PlaceOrderBody {
     data['floor'] = _floor!;
     data['dm_tips'] = _dmTips!;
     data['unavailable_item_note'] = _unavailableItemNote!;
+    data['delivery_instruction'] = _deliveryInstruction!;
     if(_cutlery != null){
       data['cutlery'] = _cutlery.toString();
     }

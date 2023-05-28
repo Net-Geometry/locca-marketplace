@@ -89,27 +89,34 @@ class AddressBottomSheet extends StatelessWidget {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
-                    physics: const NeverScrollableScrollPhysics(),
-                    shrinkWrap: true,
-                    itemCount: locationController.addressList!.length,
-                    itemBuilder: (context, index) {
-                      bool selected = false;
-                      if(selectedAddress!.address == locationController.addressList![index].address){
-                        selected = true;
-                      }
-                      return Center(child: SizedBox(width: 700, child: AddressWidget(
-                        address: locationController.addressList![index],
-                        fromAddress: false, isSelected: selected,
-                        onTap: () {
-                          Get.dialog(const CustomLoader(), barrierDismissible: false);
-                          AddressModel address = locationController.addressList![index];
-                          locationController.saveAddressAndNavigate(
-                            address, false, null, false, ResponsiveHelper.isDesktop(context),
-                          );
-                        },
-                      )));
-                    },
+                  locationController.addressList != null ? locationController.addressList!.isNotEmpty ? Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor.withOpacity(0.05),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                    child: ListView.builder(
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemCount: locationController.addressList!.length,
+                      itemBuilder: (context, index) {
+                        bool selected = false;
+                        if(selectedAddress!.address == locationController.addressList![index].address){
+                          selected = true;
+                        }
+                        return Center(child: SizedBox(width: 700, child: AddressWidget(
+                          address: locationController.addressList![index],
+                          fromAddress: false, isSelected: selected, fromDashBoard: true,
+                          onTap: () {
+                            Get.dialog(const CustomLoader(), barrierDismissible: false);
+                            AddressModel address = locationController.addressList![index];
+                            locationController.saveAddressAndNavigate(
+                              address, false, null, false, ResponsiveHelper.isDesktop(context),
+                            );
+                          },
+                        )));
+                      },
+                    ),
                   ) : const SizedBox() : const Center(child: CircularProgressIndicator()),
 
                   SizedBox(height: locationController.addressList != null && locationController.addressList!.isEmpty ? 0 : Dimensions.paddingSizeSmall),

@@ -14,8 +14,9 @@ class AddressWidget extends StatelessWidget {
   final Function? onEditPressed;
   final Function? onTap;
   final bool isSelected;
+  final bool fromDashBoard;
   const AddressWidget({Key? key, required this.address, required this.fromAddress, this.onRemovePressed, this.onEditPressed,
-    this.onTap, this.fromCheckout = false, this.isSelected = false}) : super(key: key);
+    this.onTap, this.fromCheckout = false, this.isSelected = false, this.fromDashBoard = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +27,10 @@ class AddressWidget extends StatelessWidget {
         child: Container(
           padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault
               : Dimensions.paddingSizeSmall),
-          decoration: fromCheckout ? const BoxDecoration() : BoxDecoration(
+          decoration: fromDashBoard ? BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Colors.transparent, width: isSelected ? 1 : 0),
+          ) : fromCheckout ? const BoxDecoration() : BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor, width: isSelected ? 0.5 : 0),

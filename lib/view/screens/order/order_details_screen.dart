@@ -623,7 +623,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             SizedBox(height: couponDiscount > 0 ? 10 : 0),
 
                             !taxIncluded ?  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                              Text('vat_tax'.tr, style: robotoRegular),
+                              Text('${'vat_tax'.tr} (${order.taxPercentage ?? 0}%)', style: robotoRegular),
                               Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular, textDirection: TextDirection.ltr),
                             ]) : const SizedBox(),
                             SizedBox(height: taxIncluded ? 0 : 10),

@@ -916,13 +916,21 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   },
                 ),
               ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              IconButton(
-                onPressed: (){
+              InkWell(
+                onTap: (){
                   orderController.updateTips(0);
                   orderController.showTipsField();
                 },
-                icon: const Icon(Icons.clear),
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Theme.of(context).primaryColor.withOpacity(0.5),
+                  ),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: const Icon(Icons.clear),
+                ),
               ),
 
             ]) : const SizedBox(),
@@ -1077,7 +1085,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
             widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular),
+              Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} ($_taxPercent%)', style: robotoRegular),
               Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
@@ -1292,6 +1300,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
               chargePayer: null, dmTips: _tipController.text.trim(), cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
               unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
+              deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
             ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
           }else{
 
