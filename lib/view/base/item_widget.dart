@@ -112,8 +112,11 @@ class ItemWidget extends StatelessWidget {
                   discount: discount, discountType: discountType,
                   freeDelivery: isStore ? store!.freeDelivery : false,
                 ),
+                // Positioned(
+                //     child:
+                // ),
 
-                !isStore ? OrganicTag(item: item!) : const SizedBox(),
+                !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
 
                 isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
               ]),

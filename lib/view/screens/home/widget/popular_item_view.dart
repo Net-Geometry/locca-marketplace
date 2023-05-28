@@ -77,7 +77,7 @@ class PopularItemView extends StatelessWidget {
                             discountType: itemController.getDiscountType(itemList[index]),
                           ),
 
-                          OrganicTag(item: itemList[index]),
+                          OrganicTag(item: itemList[index], placeInImage: true),
 
                           itemController.isAvailable(itemList[index]) ? const SizedBox() : const NotAvailableWidget(),
                         ]),

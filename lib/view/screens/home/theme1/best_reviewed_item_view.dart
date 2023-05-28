@@ -73,11 +73,11 @@ class BestReviewedItemView extends StatelessWidget {
                           ),
                           DiscountTag(
                             discount: itemList[index].discount, discountType: itemList[index].discountType,
-                            inLeft: false,
+                            inLeft: true,
                           ),
                           itemController.isAvailable(itemList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
                           Positioned(
-                            top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall,
+                            top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.paddingSizeExtraSmall),
                               decoration: BoxDecoration(
@@ -92,7 +92,7 @@ class BestReviewedItemView extends StatelessWidget {
                             ),
                           ),
 
-                          OrganicTag(item: itemList[index]),
+                          OrganicTag(item: itemList[index], placeTop: itemList[index].discount! == 0),
                         ]),
 
                         Expanded(

@@ -7,17 +7,22 @@ import 'package:sixam_mart/util/styles.dart';
 class OrganicTag extends StatelessWidget {
   final double? fontSize;
   final Item item;
-  const OrganicTag({Key? key, this.fontSize, required this.item}) : super(key: key);
+  final bool placeTop;
+  final bool placeInImage;
+  const OrganicTag({Key? key, this.fontSize, required this.item, this.placeTop = false, this.placeInImage = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    print('=========>> : $placeInImage');
     return Positioned(
-      top: 30, left: 0,
-      child: item.organic == 1 ? Container(
-        padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+      top: placeInImage ? 70 : placeTop ? 10 : 30, left: 0, right: placeInImage ? 0 : null, bottom: placeInImage ? 0 : null,
+      child: item.organic == 0 ? Container(
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,
-          borderRadius: const BorderRadius.horizontal(
+          borderRadius: placeInImage ? const BorderRadius.vertical(
+            bottom: Radius.circular(Dimensions.radiusSmall),
+          ) : const BorderRadius.horizontal(
             right: Radius.circular(Dimensions.radiusSmall),
           ),
         ),
