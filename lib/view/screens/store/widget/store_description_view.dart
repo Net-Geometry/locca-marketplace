@@ -1,9 +1,12 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -22,6 +25,15 @@ class StoreDescriptionView extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isAvailable = Get.find<StoreController>().isStoreOpenNow(store!.active!, store!.schedules);
     Color? textColor = ResponsiveHelper.isDesktop(context) ? Colors.white : null;
+    // Module? moduleData;
+    // for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+    //   for(Modules m in zData.modules!) {
+    //     if(m.id == Get.find<SplashController>().module!.id) {
+    //       moduleData = m as Module?;
+    //       break;
+    //     }
+    //   }
+    // }
     return Column(children: [
       Row(children: [
 
@@ -136,7 +148,7 @@ class StoreDescriptionView extends StatelessWidget {
             AddressModel(
               id: store!.id, address: store!.address, latitude: store!.latitude,
               longitude: store!.longitude, contactPersonNumber: '', contactPersonName: '', addressType: '',
-            ), 'store',
+            ), 'store', Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module!.moduleType!).newVariation!
           )),
           child: Column(children: [
             Icon(Icons.location_on, color: Theme.of(context).primaryColor, size: 20),

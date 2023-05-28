@@ -98,6 +98,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
             itemController.quantity, addOnIdList, addOnsList, itemController.item!.availableDateStarts != null, stock, itemController.item,
           );
+          print('>>>>>>>>>>>>> $priceWithDiscount / $price / $discount / $discountType');
           priceWithAddons = priceWithQuantity + (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? addonsCost : 0);
         }
 
@@ -221,6 +222,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   GetBuilder<CartController>(builder: (cartController) {
+                    print('--------> $priceWithAddons');
                     return Row(children: [
                       Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),

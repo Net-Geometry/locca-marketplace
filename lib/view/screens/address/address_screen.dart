@@ -6,7 +6,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
@@ -91,7 +90,7 @@ class _AddressScreenState extends State<AddressScreen> {
                                 address: locationController.addressList![index], fromAddress: true,
                                 onTap: () {
                                   Get.toNamed(RouteHelper.getMapRoute(
-                                    locationController.addressList![index], 'address',
+                                    locationController.addressList![index], 'address', false
                                   ));
                                 },
                                 onEditPressed: () {

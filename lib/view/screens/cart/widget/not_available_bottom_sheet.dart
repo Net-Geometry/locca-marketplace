@@ -46,7 +46,7 @@ class NotAvailableBottomSheet extends StatelessWidget {
                   onTap: () => cartController.setAvailableIndex(index),
                   child: Container(
                     decoration: BoxDecoration(
-                      color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor.withOpacity(0.5) : Theme.of(context).cardColor,
+                      color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       border: Border.all(color: cartController.notAvailableIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor, width: 0.5),
                     ),
@@ -54,7 +54,7 @@ class NotAvailableBottomSheet extends StatelessWidget {
                     margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
                     child: Text(
                       cartController.notAvailableList[index],
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: cartController.notAvailableIndex == index ? Theme.of(context).cardColor : Theme.of(context).disabledColor),
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: cartController.notAvailableIndex == index ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor),
                     ),
                   ),
                 );

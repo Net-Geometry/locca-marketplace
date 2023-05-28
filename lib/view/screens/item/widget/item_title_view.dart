@@ -43,6 +43,9 @@ class ItemTitleView extends StatelessWidget {
       startingPrice = item!.price;
     }
 
+    double? discount = (Get.find<ItemController>().item!.availableDateStarts != null || Get.find<ItemController>().item!.storeDiscount == 0) ? Get.find<ItemController>().item!.discount : Get.find<ItemController>().item!.storeDiscount;
+    String? discountType = (Get.find<ItemController>().item!.availableDateStarts != null || Get.find<ItemController>().item!.storeDiscount == 0) ? Get.find<ItemController>().item!.discountType : 'percent';
+
     return ResponsiveHelper.isDesktop(context) ? GetBuilder<ItemController>(builder: (itemController){
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -77,12 +80,12 @@ class ItemTitleView extends StatelessWidget {
 
           Row(children: [
             Text(
-              '${PriceConverter.convertPrice(startingPrice, discount: item!.discount, discountType: item!.discountType)}'
-                  '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: item!.discount, discountType: item!.discountType)}' : ''}',
+              '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
+                  '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
               style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: 30), textDirection: TextDirection.ltr,
             ),
             const SizedBox(width: 10),
-            item!.discount! > 0 ? Flexible(
+            discount! > 0 ? Flexible(
               child: Text(
                 '${PriceConverter.convertPrice(startingPrice)}'
                     '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
@@ -99,12 +102,12 @@ class ItemTitleView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).primaryColor.withOpacity(0.1),
                   ),
                   child: Text(
                     Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
                         : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                   ),
                 ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -194,18 +197,18 @@ class ItemTitleView extends StatelessWidget {
             Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
               Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  '${PriceConverter.convertPrice(startingPrice, discount: item!.discount, discountType: item!.discountType)}'
-                      '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: item!.discount, discountType: item!.discountType)}' : ''}',
+                  '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
+                      '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
                   style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
                 ),
                 const SizedBox(height: 5),
 
-                item!.discount! > 0 ? Text(
+                discount! > 0 ? Text(
                   '${PriceConverter.convertPrice(startingPrice)}'
                       '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}', textDirection: TextDirection.ltr,
                   style: robotoRegular.copyWith(color: Theme.of(context).hintColor, decoration: TextDecoration.lineThrough),
                 ) : const SizedBox(),
-                SizedBox(height: item!.discount! > 0 ? 5 : 0),
+                SizedBox(height: discount > 0 ? 5 : 0),
 
                 !isCampaign ? Row(children: [
                   Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(
@@ -226,12 +229,12 @@ class ItemTitleView extends StatelessWidget {
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    color: Theme.of(context).primaryColor,
+                    color: Theme.of(context).primaryColor.withOpacity(0.1),
                   ),
                   child: Text(
                     Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
                         : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Colors.white),
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                   ),
                 ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeDefault),

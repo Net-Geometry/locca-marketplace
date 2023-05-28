@@ -196,4 +196,5 @@ class Images {
   static const String ecommerceOrderDetails = 'assets/image/ecommerce.jpeg';
   static const String guestIcon = 'assets/image/guest_icon.png';
   static const String guestIconLight = 'assets/image/guest_icon_light.png';
+  static const String storeMarker = 'assets/image/store_marker.png';
 }

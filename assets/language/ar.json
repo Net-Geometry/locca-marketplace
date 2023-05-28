@@ -878,5 +878,6 @@
   "payment_method": "طريقة الدفع او السداد",
   "please_provide_extra_napkin": "مثال: يرجى تقديم منديل إضافي",
   "add_new": "اضف جديد",
-  "tips_can_not_be_negative": "لا يمكن أن تكون النصائح سلبية"
+  "tips_can_not_be_negative": "لا يمكن أن تكون النصائح سلبية",
+  "organic": "Organic"
 }

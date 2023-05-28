@@ -122,6 +122,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false,
       );
+      _tipController.text = AppConstants.tips[Get.find<OrderController>().selectedTips];
     }
   }
 
@@ -680,7 +681,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 height: 50,
                 child: Row(children: [
                   const SizedBox(width: Dimensions.paddingSizeLarge),
-                  Expanded(child: Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
+                  Expanded(child: ((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed))
+                      ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr)) : Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
                   Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 ]),

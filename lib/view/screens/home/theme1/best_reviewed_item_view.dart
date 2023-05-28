@@ -9,6 +9,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
+import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -90,6 +91,8 @@ class BestReviewedItemView extends StatelessWidget {
                               ]),
                             ),
                           ),
+
+                          OrganicTag(item: itemList[index]),
                         ]),
 
                         Expanded(
@@ -97,11 +100,29 @@ class BestReviewedItemView extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                                Text(
-                                  itemList[index].name ?? '', textAlign: TextAlign.center,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                  maxLines: 2, overflow: TextOverflow.ellipsis,
-                                ),
+                                Row(children: [
+                                  Expanded(
+                                    child: Text(
+                                      itemList[index].name ?? '', textAlign: TextAlign.center,
+                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                      maxLines: 2, overflow: TextOverflow.ellipsis,
+                                    ),
+                                  ),
+
+                                  ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null)
+                                  || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                    ),
+                                    child: Text(
+                                      Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? itemList[index].unitType ?? ''
+                                          : itemList[index].veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                                    ),
+                                  ) : const SizedBox()
+                                ]),
                                 const SizedBox(height: 2),
 
                                 Text(

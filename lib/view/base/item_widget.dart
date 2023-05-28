@@ -16,6 +16,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
+import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -111,6 +112,9 @@ class ItemWidget extends StatelessWidget {
                   discount: discount, discountType: discountType,
                   freeDelivery: isStore ? store!.freeDelivery : false,
                 ),
+
+                !isStore ? OrganicTag(item: item!) : const SizedBox(),
+
                 isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
               ]),
               const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -118,11 +122,30 @@ class ItemWidget extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Text(
-                    isStore ? store!.name! : item!.name!,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                    maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
-                  ),
+                  Row(children: [
+                    Expanded(
+                      child: Text(
+                        isStore ? store!.name! : item!.name!,
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+
+                    ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item?.unitType != null)
+                    || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      ),
+                      child: Text(
+                        Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
+                            : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                      ),
+                    ) : const SizedBox(),
+
+                  ]),
                   SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
 
                   (isStore ? store!.address != null : item!.storeName != null) ? Text(
