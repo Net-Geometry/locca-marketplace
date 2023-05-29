@@ -100,29 +100,11 @@ class BestReviewedItemView extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                                Row(children: [
-                                  Expanded(
-                                    child: Text(
-                                      itemList[index].name ?? '', textAlign: TextAlign.center,
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                      maxLines: 2, overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-
-                                  ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null)
-                                  || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                      color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                    ),
-                                    child: Text(
-                                      Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? itemList[index].unitType ?? ''
-                                          : itemList[index].veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                                    ),
-                                  ) : const SizedBox()
-                                ]),
+                                Text(
+                                  itemList[index].name ?? '', textAlign: TextAlign.center,
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                ),
                                 const SizedBox(height: 2),
 
                                 Text(
@@ -130,7 +112,15 @@ class BestReviewedItemView extends StatelessWidget {
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                                const SizedBox(height: 2),
+
+                                ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null)
+                                || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
+                                  '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? itemList[index].unitType ?? ''
+                                      : itemList[index].veg == 0 ? 'non_veg'.tr : 'veg'.tr})', textAlign: TextAlign.center,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                                ) : const SizedBox(),
+                                const SizedBox(height: 2),
 
                                 Row(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.end, children: [
                                   itemController.getDiscount(itemList[index])! > 0  ? Flexible(child: Text(
@@ -215,7 +205,7 @@ class BestReviewedItemShimmer extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall,
+                    top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
                     child: Container(
                       padding: const EdgeInsets.symmetric(vertical: 2, horizontal: Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(

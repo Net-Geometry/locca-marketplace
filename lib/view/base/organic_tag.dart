@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,10 +14,9 @@ class OrganicTag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('=========>> : $placeInImage');
     return Positioned(
-      top: placeInImage ? 70 : placeTop ? 10 : 30, left: 0, right: placeInImage ? 0 : null, bottom: placeInImage ? 0 : null,
-      child: item.organic == 0 ? Container(
+      top: placeInImage ? null : placeTop ? 10 : 30, left: 0, right: placeInImage ? 0 : null, bottom: placeInImage ? 0 : null,
+      child: item.organic == 1 && item.moduleType == 'grocery' ? Container(
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor,

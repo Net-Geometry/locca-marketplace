@@ -126,7 +126,7 @@ class SignInScreenState extends State<SignInScreen> {
                     const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     CustomTextField(
-                      titleText: 'phone'.tr,
+                      titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
                       hintText: ' ',
                       controller: _phoneController,
                       focusNode: _phoneFocus,
@@ -142,7 +142,7 @@ class SignInScreenState extends State<SignInScreen> {
                     const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                     CustomTextField(
-                      titleText: 'password'.tr,
+                      titleText: ResponsiveHelper.isDesktop(context) ? 'password'.tr : '6_character'.tr,
                       hintText: '6_character'.tr,
                       controller: _passwordController,
                       focusNode: _passwordFocus,

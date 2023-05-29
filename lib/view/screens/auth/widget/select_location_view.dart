@@ -12,6 +12,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/screens/auth/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
 
@@ -34,10 +35,17 @@ class _SelectLocationViewState extends State<SelectLocationView> {
   Widget build(BuildContext context) {
     return GetBuilder<AuthController>(builder: (authController) {
       List<int> zoneIndexList = [];
+      List<DropdownItem<int>> zoneList = [];
       if(authController.zoneList != null && authController.zoneIds != null) {
         for(int index=0; index<authController.zoneList!.length; index++) {
           if(authController.zoneIds!.contains(authController.zoneList![index].id)) {
             zoneIndexList.add(index);
+            zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text('${authController.zoneList![index].name}'),
+              ),
+            )));
           }
         }
       }
@@ -45,7 +53,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
       return SizedBox(width: Dimensions.webMaxWidth, child: Padding(
         padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
         child: SingleChildScrollView(
-          child: ResponsiveHelper.isDesktop(context)? webView(authController, zoneIndexList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: ResponsiveHelper.isDesktop(context)? webView(authController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             // widget.fromView ? Center(
             //   child: Text(
@@ -59,7 +67,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               Expanded(child: authController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
               SizedBox(width: authController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
 
-              Expanded(child: zoneSection(authController, zoneIndexList)),
+              Expanded(child: zoneSection(authController, zoneList)),
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -113,7 +121,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
     });
   }
 
-  Widget webView(AuthController authController, List<int> zoneIndexList) {
+  Widget webView(AuthController authController, List<DropdownItem<int>> zoneList) {
     return Row(children: [
       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -125,7 +133,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
         Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        zoneSection(authController, zoneIndexList),
+        zoneSection(authController, zoneList),
       ])),
       const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -138,27 +146,35 @@ class _SelectLocationViewState extends State<SelectLocationView> {
     ]);
   }
 
-  Widget zoneSection(AuthController authController, List<int> zoneIndexList) {
-    return authController.zoneIds != null ? Container(
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+  Widget zoneSection(AuthController authController, List<DropdownItem<int>> zoneList) {
+    return authController.zoneIds != null ?  Container(
       decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+          color: Theme.of(context).cardColor,
+          border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
       ),
-      child: DropdownButton<int>(
-        value: authController.selectedZoneIndex,
-        items: zoneIndexList.map((int value) {
-          return DropdownMenuItem<int>(
-            value: value,
-            child: Text(authController.zoneList![value].name!),
-          );
-        }).toList(),
-        onChanged: (value) {
+      child: CustomDropdown<int>(
+        onChange: (int? value, int index) {
           authController.setZoneIndex(value);
         },
-        isExpanded: true,
-        underline: const SizedBox(),
+        dropdownButtonStyle: DropdownButtonStyle(
+          height: 45,
+          padding: const EdgeInsets.symmetric(
+            vertical: Dimensions.paddingSizeExtraSmall,
+            horizontal: Dimensions.paddingSizeExtraSmall,
+          ),
+          primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+        ),
+        dropdownStyle: DropdownStyle(
+          elevation: 10,
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+        ),
+        items: zoneList,
+        child: Padding(
+          padding: const EdgeInsets.only(left: 8),
+          child: Text('${authController.zoneList![0].name}'),
+        ),
       ),
     ) : Center(child: Text('service_not_available_in_this_area'.tr));
   }

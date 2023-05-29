@@ -305,7 +305,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           CustomTextField(
-                            titleText: 'phone'.tr,
+                            titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
                             controller: _phoneController,
                             focusNode: _phoneFocus,
                             nextFocus: _emailFocus,
@@ -337,10 +337,19 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                             inputType: TextInputType.visiblePassword,
                             isPassword: true,
                             onChanged: (value){
-                              authController.validPassCheck(value);
+                              if(value != null && value.isNotEmpty){
+                                if(!authController.showPassView){
+                                  authController.showHidePass();
+                                }
+                                authController.validPassCheck(value);
+                              }else{
+                                if(authController.showPassView){
+                                  authController.showHidePass();
+                                }
+                              }
                             },
                           ),
-                          const PassView(),
+                          authController.showPassView ? const PassView() : const SizedBox(),
 
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 

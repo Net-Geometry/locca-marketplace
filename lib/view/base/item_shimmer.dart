@@ -66,10 +66,8 @@ class ItemShimmer extends StatelessWidget {
                 ),
 
                 Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
-                  !isStore ? Padding(
-                    padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
-                    child: Icon(Icons.add, size: desktop ? 30 : 25),
-                  ) : const SizedBox(),
+                  const SizedBox(),
+
                   Padding(
                     padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
                     child: Icon(

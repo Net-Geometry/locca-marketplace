@@ -99,7 +99,7 @@ class SocialLoginWidget extends StatelessWidget {
         ) : const SizedBox(),
 
       ]),
-      const SizedBox(height: Dimensions.paddingSizeLarge),
+      const SizedBox(height: Dimensions.paddingSizeSmall),
 
     ]) : const SizedBox();
   }
