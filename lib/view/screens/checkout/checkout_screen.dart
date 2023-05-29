@@ -80,7 +80,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   List<CartModel?>? _cartList;
   late bool _isWalletActive;
 
-  List<AddressModel> _address = [];
+  List<AddressModel> address = [];
   bool firstTime = true;
   final tooltipController1 = JustTheController();
   final tooltipController2 = JustTheController();
@@ -158,12 +158,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               fromAddress: false, fromCheckout: true,
             ),
           )));
-          _address.add(locationController.getUserAddress()!);
+          address.add(locationController.getUserAddress()!);
           if(locationController.addressList != null && storeController.store != null) {
             for(int index=0; index<locationController.addressList!.length; index++) {
               if(locationController.addressList![index].zoneIds!.contains(storeController.store!.zoneId)) {
 
-                _address.add(locationController.addressList![index]);
+                address.add(locationController.addressList![index]);
 
                 addressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
                   width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
@@ -206,7 +206,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double? deliveryCharge = -1;
               double? charge = -1;
               double? maxCodOrderAmount;
+              print('1111111===>> $charge');
+              print('11111----------------11==d=>> $deliveryCharge');
               if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store!.selfDeliverySystem == 1) {
+                print('========distance [selfdelivery on]========>> ${orderController.distance!}');
+                print('==========perKmShippingCharge! on======>> ${storeController.store!.perKmShippingCharge!}');
+                print('========maximumShippingCharge on========>> ${storeController.store!.maximumShippingCharge}');
                 deliveryCharge = orderController.distance! * storeController.store!.perKmShippingCharge!;
                 charge = orderController.distance! * storeController.store!.perKmShippingCharge!;
                 double? maximumCharge = storeController.store!.maximumShippingCharge;
@@ -219,6 +224,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   charge = maximumCharge;
                 }
               }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
+                print('========distance [selfdelivery off]========>> ${orderController.distance!}');
+                print('==========perKmShippingCharge! off======>> ${storeController.store!.perKmShippingCharge!}');
+                print('========maximumShippingCharge off========>> ${storeController.store!.maximumShippingCharge}');
+
                 deliveryCharge = orderController.distance! * moduleData!.perKmShippingCharge!;
                 charge = orderController.distance! * moduleData.perKmShippingCharge!;
 
@@ -230,6 +239,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   charge = moduleData.maximumShippingCharge;
                 }
               }
+              print('2222222===>> $charge');
+              print('2222222==d=>> $deliveryCharge');
 
               if(storeController.store != null && storeController.store!.selfDeliverySystem == 0 && orderController.extraCharge != null){
                 deliveryCharge = deliveryCharge! + orderController.extraCharge!;
@@ -315,6 +326,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
+                        // CheckoutTopSection(
+                        //     storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController: orderController,
+                        //   locationController: locationController, addressList: addressList, tomorrowClosed: tomorrowClosed, todayClosed: todayClosed,
+                        //   module: module, price: price, discount: discount, addOns: addOns, storeId: widget.storeId, streetNumberController: _streetNumberController,
+                        //   houseController: _houseController, floorController: _floorController, tooltipController1: tooltipController1, address: _address,streetNode: _streetNode,
+                        //   houseNode: _houseNode, floorNode: _floorNode, cartList: _cartList, tooltipController2: tooltipController2, tooltipController3: tooltipController3,
+                        //   couponTextEditingController: _couponController, tipController: _tipController,
+                        // ),
                         topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
 
                         bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!),
@@ -366,6 +385,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   Widget topSection(StoreController storeController, double charge, double deliveryCharge, OrderController orderController,
       LocationController locationController, List<DropdownItem<int>> addressList, bool tomorrowClosed, bool todayClosed, Module? module,
       double price, double discount, double addOns){
+    print('----ssss----> $charge / $deliveryCharge');
+
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -511,10 +532,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        orderController.orderType != 'take_away' ? Center(child: Text('${'delivery_charge'.tr}: ${(orderController.orderType == 'take_away'
-            || (orderController.deliverySelectIndex == 0 ? storeController.store!.freeDelivery! : true)) ? 'free'.tr
-            : charge != -1 ? PriceConverter.convertPrice(orderController.deliverySelectIndex == 0 ? charge : deliveryCharge)
-            : 'calculating'.tr}', textDirection: TextDirection.ltr),
+        orderController.orderType != 'take_away' ? Center(child: Text('${'delivery_charge'.tr}: ${
+            (orderController.deliverySelectIndex == 0 ? storeController.store!.freeDelivery! : true) ? 'free'.tr
+                : orderController.distance != -1 ? PriceConverter.convertPrice(orderController.deliverySelectIndex == 0 ? charge : deliveryCharge)
+                : 'calculating'.tr}', textDirection: TextDirection.ltr),
         ) : const SizedBox(),
         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeLarge : 0),
 
@@ -531,12 +552,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 onPressed: () async {
                   var address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, false, storeController.store!.zoneId));
                   if(address != null) {
-                    if(storeController.store!.selfDeliverySystem == 0) {
+                    // if(storeController.store!.selfDeliverySystem == 0) {
                       orderController.getDistanceInKM(
                         LatLng(double.parse(address.latitude), double.parse(address.longitude)),
                         LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                       );
-                    }
+                    // }
                     _streetNumberController.text = address.streetNumber ?? '';
                     _houseController.text = address.house ?? '';
                     _floorController.text = address.floor ?? '';
@@ -557,20 +578,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               child: CustomDropdown<int>(
 
                 onChange: (int? value, int index) {
-                  if(storeController.store!.selfDeliverySystem == 0) {
-                    orderController.getDistanceInKM(
-                      LatLng(
-                        double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : _address[index].latitude!),
-                        double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : _address[index].longitude!),
-                      ),
-                      LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                    );
-                  }
+                  orderController.getDistanceInKM(
+                    LatLng(
+                      double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : address[index].latitude!),
+                      double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : address[index].longitude!),
+                    ),
+                    LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                  );
                   orderController.setAddressIndex(index);
 
-                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : _address[orderController.addressIndex!].streetNumber ?? '';
-                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : _address[orderController.addressIndex!].house ?? '';
-                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : _address[orderController.addressIndex!].floor ?? '';
+                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : address[orderController.addressIndex!].streetNumber ?? '';
+                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : address[orderController.addressIndex!].house ?? '';
+                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : address[orderController.addressIndex!].floor ?? '';
 
                 },
                 dropdownButtonStyle: DropdownButtonStyle(
@@ -588,7 +607,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 ),
                 items: addressList,
                 child: AddressWidget(
-                  address: _address[orderController.addressIndex!],
+                  address: address[orderController.addressIndex!],
                   fromAddress: false, fromCheckout: true,
                 ),
               ),
@@ -1261,8 +1280,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
         else {
 
-          AddressModel? address = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
-              : _address[orderController.addressIndex!];
+          AddressModel? _address = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
+              : address[orderController.addressIndex!];
 
           if(widget.storeId == null){
             List<Cart> carts = [];
@@ -1307,10 +1326,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                   && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
               storeId: _cartList![0]!.item!.storeId,
-              address: address!.address, latitude: address.latitude, longitude: address.longitude, addressType: address.addressType,
-              contactPersonName: address.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
+              address: _address!.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
+              contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                   '${Get.find<UserController>().userInfoModel!.lName}',
-              contactPersonNumber: address.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+              contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
               streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
               chargePayer: null, dmTips: _tipController.text.trim(), cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
@@ -1320,7 +1339,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                address!.address!, address.longitude!, address.latitude!, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
+                _address!.address!, _address.longitude!, _address.latitude!, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
             );
           }
 

@@ -871,5 +871,7 @@
   "please_provide_extra_napkin": "Ej: Proporcione una servilleta extra",
   "add_new": "Agregar nueva",
   "tips_can_not_be_negative": "Las propinas no pueden ser negativas",
-  "organic": "Orgánico"
+  "organic": "Orgánico",
+  "completed": "Terminado",
+  "all_products": "Todos los productos"
 }

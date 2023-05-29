@@ -88,13 +88,16 @@ class ItemWidget extends StatelessWidget {
       child: Stack(
         children: [
           Container(
-            padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
+            padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+            margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : null,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              color: Theme.of(context).cardColor,
               boxShadow: ResponsiveHelper.isDesktop(context) ? [BoxShadow(
                 color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5,
-              )] : null,
+              )] : [BoxShadow(
+                color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(-1, 4)
+              )],
             ),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -215,10 +218,10 @@ class ItemWidget extends StatelessWidget {
                 ]),
               )),
 
-              desktop || length == null ? const SizedBox() : Padding(
-                padding: EdgeInsets.only(left: desktop ? 130 : 90),
-                child: Divider(color: index == length!-1 ? Colors.transparent : Theme.of(context).disabledColor),
-              ),
+              // desktop || length == null ? const SizedBox() : Padding(
+              //   padding: EdgeInsets.only(left: desktop ? 130 : 90),
+              //   child: Divider(color: index == length!-1 ? Colors.transparent : Theme.of(context).disabledColor),
+              // ),
 
             ]),
           ),

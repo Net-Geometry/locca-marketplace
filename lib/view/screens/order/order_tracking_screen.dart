@@ -36,8 +36,8 @@ class OrderTrackingScreen extends StatefulWidget {
 class OrderTrackingScreenState extends State<OrderTrackingScreen> {
   GoogleMapController? _controller;
   bool _isLoading = true;
-  // Set<Marker> _markers = HashSet<Marker>();
-  List<MarkerData> _customMarkers = [];
+  Set<Marker> _markers = HashSet<Marker>();
+  // List<MarkerData> _customMarkers = [];
   Timer? _timer;
 
   void _loadData() async {
@@ -105,7 +105,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
 
         return track != null ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(children: [
 
-          /*GoogleMap(
+          GoogleMap(
             initialCameraPosition: CameraPosition(target: LatLng(
               double.parse(track.deliveryAddress!.latitude!), double.parse(track.deliveryAddress!.longitude!),
             ), zoom: 16),
@@ -125,9 +125,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 ) : track.deliveryAddress, track.orderType == 'take_away', track.orderType == 'parcel',
               );
             },
-          ),*/
+          ),
 
-          CustomGoogleMapMarkerBuilder(
+          /*CustomGoogleMapMarkerBuilder(
             customMarkers: _customMarkers,
             builder: (context, markers) {
               return GoogleMap(
@@ -152,7 +152,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
                 },
               );
             },
-          ),
+          ),*/
 
           _isLoading ? const Center(child: CircularProgressIndicator()) : const SizedBox(),
 
@@ -216,9 +216,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
       }
 
       /// user for normal order , but sender for parcel order
-      // _markers = HashSet<Marker>();
-      _customMarkers = [];
-      /*addressModel != null ? _markers.add(Marker(
+      _markers = HashSet<Marker>();
+      // _customMarkers = [];
+      addressModel != null ? _markers.add(Marker(
         markerId: const MarkerId('destination'),
         position: LatLng(double.parse(addressModel.latitude!), double.parse(addressModel.longitude!)),
         infoWindow: InfoWindow(
@@ -226,8 +226,8 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           snippet: addressModel.address,
         ),
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(destinationImageData),
-      )) : const SizedBox();*/
-      addressModel != null ? _customMarkers.add(MarkerData(
+      )) : const SizedBox();
+      /*addressModel != null ? _customMarkers.add(MarkerData(
         marker: Marker(markerId: const MarkerId('destination'),
           position: LatLng(double.parse(addressModel.latitude!), double.parse(addressModel.longitude!)),
           infoWindow: InfoWindow(
@@ -236,10 +236,10 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           ),
         ),
         child:  GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${''}'),
-      )) : const SizedBox();
+      )) : const SizedBox();*/
 
       ///store for normal order , but receiver for parcel order
-      /*store != null ? _markers.add(Marker(
+      store != null ? _markers.add(Marker(
         markerId: const MarkerId('store'),
         position: LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
         infoWindow: InfoWindow(
@@ -247,9 +247,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           snippet: store.address,
         ),
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),
-      )) : const SizedBox();*/
+      )) : const SizedBox();
 
-      store != null ? _customMarkers.add(MarkerData(
+      /*store != null ? _customMarkers.add(MarkerData(
         marker: Marker(markerId: const MarkerId('store'),
           position: LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
           infoWindow: InfoWindow(
@@ -258,9 +258,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           ),
         ),
         child: GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}'),
-      )) : const SizedBox();
+      )) : const SizedBox();*/
 
-      /*deliveryMan != null ? _markers.add(Marker(
+      deliveryMan != null ? _markers.add(Marker(
         markerId: const MarkerId('delivery_boy'),
         position: LatLng(double.parse(deliveryMan.lat ?? '0'), double.parse(deliveryMan.lng ?? '0')),
         infoWindow: InfoWindow(
@@ -269,9 +269,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         ),
         rotation: rotation,
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(deliveryBoyImageData),
-      )) : const SizedBox();*/
+      )) : const SizedBox();
 
-      deliveryMan != null ? _customMarkers.add(MarkerData(
+      /*deliveryMan != null ? _customMarkers.add(MarkerData(
         marker: Marker(markerId: const MarkerId('delivery_boy'),
           position: LatLng(double.parse(deliveryMan.lat ?? '0'), double.parse(deliveryMan.lng ?? '0')),
           infoWindow: InfoWindow(
@@ -280,7 +280,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
           ),
         ),
         child: GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${deliveryMan.image}'),
-      )) : const SizedBox();
+      )) : const SizedBox();*/
 
     }catch(_) {}
     setState(() {});

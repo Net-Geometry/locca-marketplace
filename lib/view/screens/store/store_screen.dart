@@ -79,6 +79,16 @@ class _StoreScreenState extends State<StoreScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+    List<PopupMenuEntry> entryList = [];
+    // if(Get.find<SplashController>().configModel!.toggleDmRegistration!) {
+      entryList.add(PopupMenuItem<int>(value: 0, child: Text('all'.tr)));
+    // }
+    // if(Get.find<SplashController>().configModel!.toggleRestaurantRegistration!) {
+      entryList.add(PopupMenuItem<int>(value: 1, child: Text('veg'.tr)));
+      entryList.add(PopupMenuItem<int>(value: 1, child: Text('non-veg'.tr)));
+    // }
+
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -237,51 +247,85 @@ class _StoreScreenState extends State<StoreScreen> {
 
               (storeController.categoryList!.isNotEmpty) ? SliverPersistentHeader(
                 pinned: true,
-                delegate: SliverDelegate(child: Center(child: Container(
-                  height: 50, width: Dimensions.webMaxWidth, color: Theme.of(context).cardColor,
+                delegate: SliverDelegate(height: 90, child: Center(child: Container(
+                  width: Dimensions.webMaxWidth,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
+                  ),
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-                  child: ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    itemCount: storeController.categoryList!.length,
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-                    physics: const BouncingScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return InkWell(
-                        onTap: () => storeController.setCategoryIndex(index),
-                        child: Container(
-                          padding: EdgeInsets.only(
-                            left: index == 0 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                            right: index == storeController.categoryList!.length-1 ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                            top: Dimensions.paddingSizeSmall,
-                          ),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.horizontal(
-                              left: Radius.circular(
-                                _ltr ? index == 0 ? Dimensions.radiusExtraLarge : 0 : index == storeController.categoryList!.length-1
-                                    ? Dimensions.radiusExtraLarge : 0,
-                              ),
-                              right: Radius.circular(
-                                _ltr ? index == storeController.categoryList!.length-1 ? Dimensions.radiusExtraLarge : 0 : index == 0
-                                    ? Dimensions.radiusExtraLarge : 0,
-                              ),
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Row(children: [
+                          Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                          const Expanded(child: SizedBox()),
+
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              color: Theme.of(context).primaryColor.withOpacity(0.1),
                             ),
-                            color: Theme.of(context).primaryColor.withOpacity(0.1),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            child: Icon(Icons.search, size: 28, color: Theme.of(context).primaryColor),
                           ),
-                          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Text(
-                              storeController.categoryList![index].name!,
-                              style: index == storeController.categoryIndex
-                                  ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
-                                  : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          PopupMenuButton<dynamic>(
+                            itemBuilder: (BuildContext context) => entryList,
+                            onSelected: (dynamic value) {
+                              if(value == 0) {
+                                Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+                              }else {
+                                Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
+                              }
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: Theme.of(context).cardColor,
+                                  border: Border.all(color: Theme.of(context).primaryColor, width: 1)
+                              ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: Icon(Icons.filter_list, size: 24, color: Theme.of(context).primaryColor),
                             ),
-                            index == storeController.categoryIndex ? Container(
-                              height: 5, width: 5,
-                              decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
-                            ) : const SizedBox(height: 5, width: 5),
-                          ]),
+                          )
+                        ]),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                      SizedBox(
+                        height: 30,
+                        child: ListView.builder(
+                          scrollDirection: Axis.horizontal,
+                          itemCount: storeController.categoryList!.length,
+                          padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                          physics: const BouncingScrollPhysics(),
+                          itemBuilder: (context, index) {
+                            return InkWell(
+                              onTap: () => storeController.setCategoryIndex(index),
+                              child: Container(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
+                                ),
+                                child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                  Text(
+                                    storeController.categoryList![index].name!,
+                                    style: index == storeController.categoryIndex
+                                        ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
+                                        : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                  ),
+                                ]),
+                              ),
+                            );
+                          },
                         ),
-                      );
-                    },
+                      ),
+                    ],
                   ),
                 ))),
               ) : const SliverToBoxAdapter(child: SizedBox()),
@@ -371,8 +415,9 @@ class _StoreScreenState extends State<StoreScreen> {
 
 class SliverDelegate extends SliverPersistentHeaderDelegate {
   Widget child;
+  double height;
 
-  SliverDelegate({required this.child});
+  SliverDelegate({required this.child, this.height = 100});
 
   @override
   Widget build(BuildContext context, double shrinkOffset, bool overlapsContent) {
@@ -380,14 +425,14 @@ class SliverDelegate extends SliverPersistentHeaderDelegate {
   }
 
   @override
-  double get maxExtent => 50;
+  double get maxExtent => height;
 
   @override
-  double get minExtent => 50;
+  double get minExtent => height;
 
   @override
   bool shouldRebuild(SliverDelegate oldDelegate) {
-    return oldDelegate.maxExtent != 50 || oldDelegate.minExtent != 50 || child != oldDelegate.child;
+    return oldDelegate.maxExtent != height || oldDelegate.minExtent != height || child != oldDelegate.child;
   }
 }
 

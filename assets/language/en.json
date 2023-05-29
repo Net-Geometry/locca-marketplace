@@ -879,5 +879,7 @@
   "please_provide_extra_napkin": "Ex: Please provide extra napkin",
   "add_new": "Add New",
   "tips_can_not_be_negative": "Tips can't be negative",
-  "organic": "ORGANIC"
+  "organic": "ORGANIC",
+  "completed": "Completed",
+  "all_products": "All Products"
 }

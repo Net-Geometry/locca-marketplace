@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -197,13 +198,16 @@ class _CartScreenState extends State<CartScreen> {
               ]),
             ),
 
-            Switch(
-              value: cartController.addCutlery,
-              onChanged: (bool isActive) {
-                cartController.updateCutlery();
-              },
-              activeColor: Theme.of(context).primaryColor,
-              activeTrackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+            Transform.scale(
+              scale: 0.7,
+              child: CupertinoSwitch(
+                value: cartController.addCutlery,
+                activeColor: Theme.of(context).primaryColor,
+                onChanged: (bool? value) {
+                  cartController.updateCutlery();
+                },
+                trackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+              ),
             )
 
           ]),

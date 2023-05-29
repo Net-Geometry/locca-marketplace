@@ -674,7 +674,7 @@ class NewVariationView extends StatelessWidget {
                 child: Text(
                   item!.foodVariations![index].required! ? itemController.selectedVariations[index].contains(true) ? 'completed'.tr : 'required'.tr : 'optional'.tr,
                   style: robotoRegular.copyWith(
-                    color: item!.foodVariations![index].required! && !itemController.selectedVariations[index].contains(true) ? Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
+                    color: item!.foodVariations![index].required! ? itemController.selectedVariations[index].contains(true) ? Theme.of(context).hintColor : Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
                     fontSize: Dimensions.fontSizeSmall,
                   ),
                 ),
