@@ -82,6 +82,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   List<AddressModel> _address = [];
   bool firstTime = true;
+  final tooltipController1 = JustTheController();
+  final tooltipController2 = JustTheController();
+  final tooltipController3 = JustTheController();
 
   @override
   void initState() {
@@ -385,11 +388,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
               JustTheTooltip(
                 backgroundColor: Colors.black87,
+                controller: tooltipController1,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('prescription_tool_tip'.tr, style: robotoRegular.copyWith(color: Colors.white)),
                 ),
-                child: const Icon(Icons.info_outline),
+                child: InkWell(
+                  onTap: () => tooltipController1.showTooltip(),
+                  child: const Icon(Icons.info_outline),
+                ),
               ),
             ]),
             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -645,11 +652,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
               JustTheTooltip(
                 backgroundColor: Colors.black87,
+                controller: tooltipController2,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('schedule_time_tool_tip'.tr,style: robotoRegular.copyWith(color: Colors.white)),
                 ),
-                child: const Icon(Icons.info_outline),
+                child: InkWell(
+                  onTap: () => tooltipController2.showTooltip(),
+                  child: const Icon(Icons.info_outline),
+                ),
               ),
             ]),
             const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -832,11 +843,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
               JustTheTooltip(
                 backgroundColor: Colors.black87,
+                controller: tooltipController3,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,style: robotoRegular.copyWith(color: Colors.white)),
                 ),
-                child: const Icon(Icons.info_outline),
+                child: InkWell(
+                  onTap: () => tooltipController3.showTooltip(),
+                  child: const Icon(Icons.info_outline),
+                ),
               ),
 
             ]),

@@ -99,7 +99,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 },
                 child: SingleChildScrollView(
                   controller: scrollController,
-                  padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.paddingSizeDefault),
+                  padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.paddingSizeLarge),
                   child: FooterView(
                     child: SizedBox(
                       width: Dimensions.webMaxWidth,
@@ -129,13 +129,15 @@ class _WalletScreenState extends State<WalletScreen> {
                                   ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                                     Text(
-                                      userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
-                                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
-                                    ),
-                                    Text(
                                       '${'loyalty_points'.tr} !',
                                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
                                     ),
+
+                                    Text(
+                                      userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
+                                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
+                                    ),
+
                                     const SizedBox(height: Dimensions.paddingSizeSmall),
                                   ])
                                 ]),

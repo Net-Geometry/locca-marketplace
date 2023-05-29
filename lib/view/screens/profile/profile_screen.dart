@@ -165,7 +165,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               SizedBox(width: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Dimensions.paddingSizeSmall : 0),
 
                               Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Expanded(child: ProfileCard(
-                                image: Images.walletIcon,
+                                image: Images.walletProfile,
                                 data: PriceConverter.convertPrice(userController.userInfoModel!.walletBalance),
                                 title: 'wallet_balance'.tr,
                               )) : const SizedBox(),
@@ -196,6 +196,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                             isLoggedIn ? ProfileButton(
                               icon: Icons.delete, title: 'delete_account'.tr,
+                              iconImage: Images.profileDelete,
                               color: Theme.of(context).colorScheme.error,
                               onTap: () {
                                 Get.dialog(ConfirmationDialog(icon: Images.support,

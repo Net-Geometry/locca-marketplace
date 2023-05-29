@@ -197,4 +197,6 @@ class Images {
   static const String guestIcon = 'assets/image/guest_icon.png';
   static const String guestIconLight = 'assets/image/guest_icon_light.png';
   static const String storeMarker = 'assets/image/store_marker.png';
+  static const String profileDelete = 'assets/image/profile_delete.png';
+  static const String walletProfile = 'assets/image/wallet_profile.png';
 }
