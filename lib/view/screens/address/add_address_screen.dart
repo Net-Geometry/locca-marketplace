@@ -82,7 +82,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   }
 
   void splitPhoneNumber(String number) async {
-    if(GetPlatform.isAndroid || GetPlatform.isIOS) {
+    if(GetPlatform.isAndroid) {
       try {
         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
         _countryDialCode = '+${phoneNumber.countryCode}';

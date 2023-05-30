@@ -189,11 +189,6 @@ class Images {
   static const String congratulationDark = 'assets/image/congratulation_dark.gif';
   static const String congratulationLight = 'assets/image/congratulation_light.gif';
   static const String ongoingAnimation = 'assets/image/ongoing_animation.gif';
-  static const String foodOrderDetails = 'assets/image/food.png';
-  static const String groceryOrderDetails = 'assets/image/grocery.png';
-  static const String parcelOrderDetails = 'assets/image/parcel_order.png';
-  static const String prescriptionOrderDetails = 'assets/image/prescription.png';
-  static const String ecommerceOrderDetails = 'assets/image/ecommerce.jpeg';
   static const String guestIcon = 'assets/image/guest_icon.png';
   static const String guestIconLight = 'assets/image/guest_icon_light.png';
   static const String storeMarker = 'assets/image/store_marker.png';
