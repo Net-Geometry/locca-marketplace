@@ -95,6 +95,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()) {
+      print('----store id----> ${widget.storeId}');
 
       _streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       _houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
@@ -120,12 +121,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<StoreController>().initCheckoutData(widget.storeId);
         Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
         Get.find<CouponController>().removeCouponData(false);
+        _tipController.text = AppConstants.tips[Get.find<OrderController>().selectedTips];
       }
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false,
       );
-      _tipController.text = AppConstants.tips[Get.find<OrderController>().selectedTips];
     }
   }
 
@@ -206,12 +207,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double? deliveryCharge = -1;
               double? charge = -1;
               double? maxCodOrderAmount;
-              print('1111111===>> $charge');
-              print('11111----------------11==d=>> $deliveryCharge');
               if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store!.selfDeliverySystem == 1) {
-                print('========distance [selfdelivery on]========>> ${orderController.distance!}');
-                print('==========perKmShippingCharge! on======>> ${storeController.store!.perKmShippingCharge!}');
-                print('========maximumShippingCharge on========>> ${storeController.store!.maximumShippingCharge}');
                 deliveryCharge = orderController.distance! * storeController.store!.perKmShippingCharge!;
                 charge = orderController.distance! * storeController.store!.perKmShippingCharge!;
                 double? maximumCharge = storeController.store!.maximumShippingCharge;
@@ -224,9 +220,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   charge = maximumCharge;
                 }
               }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
-                print('========distance [selfdelivery off]========>> ${orderController.distance!}');
-                print('==========perKmShippingCharge! off======>> ${storeController.store!.perKmShippingCharge!}');
-                print('========maximumShippingCharge off========>> ${storeController.store!.maximumShippingCharge}');
 
                 deliveryCharge = orderController.distance! * moduleData!.perKmShippingCharge!;
                 charge = orderController.distance! * moduleData.perKmShippingCharge!;
@@ -239,8 +232,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   charge = moduleData.maximumShippingCharge;
                 }
               }
-              print('2222222===>> $charge');
-              print('2222222==d=>> $deliveryCharge');
 
               if(storeController.store != null && storeController.store!.selfDeliverySystem == 0 && orderController.extraCharge != null){
                 deliveryCharge = deliveryCharge! + orderController.extraCharge!;
@@ -385,7 +376,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   Widget topSection(StoreController storeController, double charge, double deliveryCharge, OrderController orderController,
       LocationController locationController, List<DropdownItem<int>> addressList, bool tomorrowClosed, bool todayClosed, Module? module,
       double price, double discount, double addOns){
-    print('----ssss----> $charge / $deliveryCharge');
 
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
@@ -712,7 +702,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 child: Row(children: [
                   const SizedBox(width: Dimensions.paddingSizeLarge),
                   Expanded(child: ((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed))
-                      ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr)) : Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
+                      ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr))
+                      : Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
+
+                  const Icon(Icons.arrow_drop_down, size: 28),
                   Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 ]),
@@ -1255,7 +1248,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('no_payment_method_is_enabled'.tr);
         }else if(orderAmount < storeController.store!.minimumOrder!) {
           showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
-        }else if(double.parse(_tipController.text.trim()) < 0) {
+        }else if(_tipController.text.isNotEmpty && double.parse(_tipController.text.trim()) < 0) {
           showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
           showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
@@ -1280,7 +1273,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
         else {
 
-          AddressModel? _address = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
+          AddressModel? finalAddress = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
               : address[orderController.addressIndex!];
 
           if(widget.storeId == null){
@@ -1326,10 +1319,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                   && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
               storeId: _cartList![0]!.item!.storeId,
-              address: _address!.address, latitude: _address.latitude, longitude: _address.longitude, addressType: _address.addressType,
-              contactPersonName: _address.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
+              address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+              contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                   '${Get.find<UserController>().userInfoModel!.lName}',
-              contactPersonNumber: _address.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+              contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
               streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
               discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
               chargePayer: null, dmTips: _tipController.text.trim(), cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
@@ -1339,7 +1332,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                _address!.address!, _address.longitude!, _address.latitude!, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
+                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
             );
           }
 

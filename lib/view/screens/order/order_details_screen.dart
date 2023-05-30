@@ -112,6 +112,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           bool parcel = false;
           bool? prescriptionOrder = false;
           bool? taxIncluded = false;
+          bool ongoing = false;
           if(orderController.orderDetails != null  && order != null) {
             parcel = order.orderType == 'parcel';
             prescriptionOrder = order.prescriptionOrder;
@@ -146,10 +147,15 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 }
               }
             }
+
+            ongoing = (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
+                && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
+                && order.orderStatus != 'refund_request_canceled' );
           }
           double subTotal = itemsPrice + addOns;
           double total = itemsPrice + addOns - discount! + (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips!;
 
+          print('skldjklgf-----order status==> : ${order?.orderStatus}');
           return orderController.orderDetails != null && order != null ? Column(children: [
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(
@@ -159,11 +165,12 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                   Column(children: [
                     DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                    ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
-                    && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
-                    && order.orderStatus != 'refund_request_canceled' ) ? Column(children: [
+                    ? ongoing ? Column(children: [
 
-                      ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(Images.ongoingAnimation, fit: BoxFit.contain, height: 200,)),
+                      ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
+                        order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                            ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
+                      )),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
@@ -185,18 +192,30 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    ]) : Image.asset(Images.foodOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
+                    ]) : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 150, width: double.infinity) : const SizedBox(),
 
-                    parcel ? Image.asset(Images.parcelOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
+                    parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}', height: 160)) : const SizedBox(),
 
-                    prescriptionOrder ? Image.asset(Images.prescriptionOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity) : const SizedBox(),
+                    prescriptionOrder ? ongoing ? Image.asset(
+                      order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                            ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity,
+                    )
+                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                        : const SizedBox(),
 
                     orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
-                        ? Image.asset(Images.groceryOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity)
+                        ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                        : const SizedBox(),
+
+                    orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
+                        ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
                         : const SizedBox(),
 
                     orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
-                        ? Image.asset(Images.ecommerceOrderDetails, fit: BoxFit.cover, height: 150, width: double.infinity)
+                        ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
                         : const SizedBox(),
 
                   ]),
@@ -209,6 +228,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         && order.orderStatus != 'refund_request_canceled' ) ? 280 : 140 :
                     parcel || prescriptionOrder || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery')
                         || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce')
+                        || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy')
                         ? 140 : 0),
 
                     Container(

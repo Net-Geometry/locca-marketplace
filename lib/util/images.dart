@@ -199,4 +199,7 @@ class Images {
   static const String storeMarker = 'assets/image/store_marker.png';
   static const String profileDelete = 'assets/image/profile_delete.png';
   static const String walletProfile = 'assets/image/wallet_profile.png';
+  static const String pendingOrderDetails = 'assets/image/pending_for_all.gif';
+  static const String preparingFoodOrderDetails = 'assets/image/preparing_food.gif';
+  static const String preparingGroceryOrderDetails = 'assets/image/preparing_grocery.gif';
 }

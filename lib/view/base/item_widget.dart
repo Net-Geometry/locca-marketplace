@@ -149,7 +149,7 @@ class ItemWidget extends StatelessWidget {
                       ) : const SizedBox(),
                       SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
 
-                      ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null)
+                      ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null)
                       || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
                         '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
                             : item != null && item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr})',
