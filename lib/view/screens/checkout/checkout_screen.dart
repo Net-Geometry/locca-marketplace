@@ -121,7 +121,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<StoreController>().initCheckoutData(widget.storeId);
         Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
         Get.find<CouponController>().removeCouponData(false);
-        _tipController.text = AppConstants.tips[Get.find<OrderController>().selectedTips];
+        _tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
       }
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(
@@ -422,7 +422,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   XFile? file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
                   if(index < 5 && index == storeController.pickedPrescriptions.length) {
                     return InkWell(
-                      onTap: () => Get.bottomSheet(const CameraButtonSheet()),
+                      onTap: () {
+                        if(ResponsiveHelper.isDesktop(context)){
+                          Get.dialog(const CameraButtonSheet());
+                        }else{
+                          Get.bottomSheet(const CameraButtonSheet());
+                        }
+                      },
                       child: DottedBorder(
                         color: Theme.of(context).primaryColor,
                         strokeWidth: 1,

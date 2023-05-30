@@ -137,8 +137,8 @@ class WebPopularItemView extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           gradient: LinearGradient(colors: [
-                            Theme.of(context).primaryColor.withOpacity(0.3),
-                            Theme.of(context).primaryColor.withOpacity(0.8),
+                            Theme.of(context).primaryColor.withOpacity(0.7),
+                            Theme.of(context).primaryColor.withOpacity(1),
                           ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
                         ),
                         alignment: Alignment.center,

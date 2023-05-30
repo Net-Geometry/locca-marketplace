@@ -144,7 +144,7 @@ class DashboardScreenState extends State<DashboardScreen> {
           return Scaffold(
             key: _scaffoldKey,
 
-            endDrawer: const MenuScreenNew(),
+            // endDrawer: const MenuScreenNew(),
 
             floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
                 : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty)

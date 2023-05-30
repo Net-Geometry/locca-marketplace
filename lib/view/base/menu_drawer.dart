@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 
 class MenuDrawer extends StatefulWidget {
   const MenuDrawer({Key? key}) : super(key: key);
@@ -118,7 +119,11 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
         }), useSafeArea: false);
       }else {
         Get.find<WishListController>().removeWishes();
-        Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+        if(ResponsiveHelper.isDesktop(context)){
+          Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
+        }else{
+          Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
+        }
       }
     }));
 

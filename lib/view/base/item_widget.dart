@@ -17,6 +17,7 @@ import 'package:sixam_mart/view/base/corner_banner/banner.dart';
 import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
@@ -116,6 +117,11 @@ class ItemWidget extends StatelessWidget {
                         height: desktop ? 120 : length == null ? 100 : 65, width: desktop ? 120 : 80, fit: BoxFit.cover,
                       ),
                     ),
+
+                    isStore ? DiscountTag(
+                      discount: discount, discountType: discountType,
+                      freeDelivery: isStore ? store!.freeDelivery : false,
+                    ) : const SizedBox(),
 
                     !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
 
@@ -222,7 +228,7 @@ class ItemWidget extends StatelessWidget {
             ]),
           ),
 
-          Positioned(
+          !isStore ? Positioned(
             right: ltr ? 0 : null, left: ltr ? null : 0,
             child: CornerDiscountTag(
               bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
@@ -231,7 +237,7 @@ class ItemWidget extends StatelessWidget {
               freeDelivery: isStore ? store!.freeDelivery : false,
             ),
 
-          ),
+          ) : const SizedBox(),
         ],
       ),
     );

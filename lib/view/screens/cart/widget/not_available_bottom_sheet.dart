@@ -21,11 +21,11 @@ class NotAvailableBottomSheet extends StatelessWidget {
       child: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
         child: Column(children: [
-          Container(
+          !ResponsiveHelper.isDesktop(context) ? Container(
             height: 4, width: 35,
             margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
-          ),
+          ) : const SizedBox(),
 
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('if_any_product_is_not_available'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
