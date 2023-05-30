@@ -20,6 +20,7 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/view/base/veg_filter_widget.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
@@ -79,15 +80,6 @@ class _StoreScreenState extends State<StoreScreen> {
 
   @override
   Widget build(BuildContext context) {
-
-    List<PopupMenuEntry> entryList = [];
-    // if(Get.find<SplashController>().configModel!.toggleDmRegistration!) {
-      entryList.add(PopupMenuItem<int>(value: 0, child: Text('all'.tr)));
-    // }
-    // if(Get.find<SplashController>().configModel!.toggleRestaurantRegistration!) {
-      entryList.add(PopupMenuItem<int>(value: 1, child: Text('veg'.tr)));
-      entryList.add(PopupMenuItem<int>(value: 1, child: Text('non-veg'.tr)));
-    // }
 
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
@@ -150,16 +142,8 @@ class _StoreScreenState extends State<StoreScreen> {
                     image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${store!.coverPhoto}',
                   ),
                 ),
-                actions: [
-                  IconButton(
-                    onPressed: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
-                    icon: Container(
-                      height: 50, width: 50,
-                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
-                      alignment: Alignment.center,
-                      child: Icon(Icons.search, size: 20, color: Theme.of(context).cardColor),
-                    ),
-                  ),
+                actions: const [
+                  SizedBox(),
                 ],
               ),
 
@@ -223,12 +207,6 @@ class _StoreScreenState extends State<StoreScreen> {
                               padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: 20) : const EdgeInsets.symmetric(vertical: 10) ,
                               child: Container(
                                 width: ResponsiveHelper.isDesktop(context) ? 500 : 300,
-                                decoration: ResponsiveHelper.isDesktop(context) ? null : BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                    color: Theme.of(context).cardColor,
-                                    border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
-                                    boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5)]
-                                ),
                                 padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
                                 margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                 child: ItemWidget(
@@ -262,35 +240,25 @@ class _StoreScreenState extends State<StoreScreen> {
                           Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           const Expanded(child: SizedBox()),
 
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              color: Theme.of(context).primaryColor.withOpacity(0.1),
-                            ),
-                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            child: Icon(Icons.search, size: 28, color: Theme.of(context).primaryColor),
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                          PopupMenuButton<dynamic>(
-                            itemBuilder: (BuildContext context) => entryList,
-                            onSelected: (dynamic value) {
-                              if(value == 0) {
-                                Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
-                              }else {
-                                Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
-                              }
-                            },
+                          InkWell(
+                            onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
                             child: Container(
                               decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  color: Theme.of(context).cardColor,
-                                  border: Border.all(color: Theme.of(context).primaryColor, width: 1)
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Theme.of(context).primaryColor.withOpacity(0.1),
                               ),
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Icon(Icons.filter_list, size: 24, color: Theme.of(context).primaryColor),
+                              child: Icon(Icons.search, size: 28, color: Theme.of(context).primaryColor),
                             ),
-                          )
+                          ),
+
+                          storeController.type.isNotEmpty ? VegFilterWidget(
+                              type: storeController.type,
+                              onSelected: (String type) {
+                                storeController.getStoreItemList(storeController.store!.id, 1, type, true);
+                              },
+                          ) : const SizedBox(),
+
                         ]),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -344,12 +312,10 @@ class _StoreScreenState extends State<StoreScreen> {
                     isStore: false, stores: null,
                     items: (storeController.categoryList!.isNotEmpty && storeController.storeItemModel != null)
                         ? storeController.storeItemModel!.items : null,
-                    inStorePage: true, type: storeController.type, onVegFilterTap: (String type) {
-                    storeController.getStoreItemList(storeController.store!.id, 1, type, true);
-                  },
-                    padding: EdgeInsets.symmetric(
+                    inStorePage: true,
+                    padding: const EdgeInsets.symmetric(
                       horizontal: Dimensions.paddingSizeSmall,
-                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
+                      vertical: Dimensions.paddingSizeSmall,
                     ),
                   ),
                 ),

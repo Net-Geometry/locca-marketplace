@@ -1,5 +1,6 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -16,7 +17,6 @@ import 'package:sixam_mart/view/base/corner_banner/banner.dart';
 import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
@@ -39,6 +39,7 @@ class ItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool ltr = Get.find<LocalizationController>().isLtr;
     BaseUrls? baseUrls = Get.find<SplashController>().configModel!.baseUrls;
     bool desktop = ResponsiveHelper.isDesktop(context);
     double? discount;
@@ -96,7 +97,7 @@ class ItemWidget extends StatelessWidget {
               boxShadow: ResponsiveHelper.isDesktop(context) ? [BoxShadow(
                 color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5,
               )] : [BoxShadow(
-                color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(-1, 4)
+                color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(5, 5)
               )],
             ),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -107,7 +108,7 @@ class ItemWidget extends StatelessWidget {
 
                   Stack(children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       child: CustomImage(
                         image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
                             : baseUrls!.itemImageUrl}'
@@ -148,10 +149,10 @@ class ItemWidget extends StatelessWidget {
                       ) : const SizedBox(),
                       SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
 
-                      ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item?.unitType != null)
+                      ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null)
                       || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
                         '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
-                            : item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr})',
+                            : item != null && item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr})',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
                       ) : const SizedBox(),
 
@@ -218,18 +219,13 @@ class ItemWidget extends StatelessWidget {
                 ]),
               )),
 
-              // desktop || length == null ? const SizedBox() : Padding(
-              //   padding: EdgeInsets.only(left: desktop ? 130 : 90),
-              //   child: Divider(color: index == length!-1 ? Colors.transparent : Theme.of(context).disabledColor),
-              // ),
-
             ]),
           ),
 
           Positioned(
-            right: 0,
+            right: ltr ? 0 : null, left: ltr ? null : 0,
             child: CornerDiscountTag(
-              bannerPosition: CornerBannerPosition.topRight,
+              bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
               elevation: 0,
               discount: discount, discountType: discountType,
               freeDelivery: isStore ? store!.freeDelivery : false,

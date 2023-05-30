@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -24,6 +25,8 @@ class PopularItemView1 extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final bool ltr = Get.find<LocalizationController>().isLtr;
+
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? itemList = isPopular ? itemController.popularItemList : itemController.reviewedItemList;
 
@@ -38,7 +41,7 @@ class PopularItemView1 extends StatelessWidget {
           ),
 
           SizedBox(
-            height: 95,
+            height: ltr ? 95 : 110,
             child: itemList != null ? ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
@@ -55,7 +58,7 @@ class PopularItemView1 extends StatelessWidget {
                     child: Stack(
                       children: [
                         Container(
-                          height: 90, width: 250,
+                          height: ltr ? 90 : 105, width: 250,
                           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
@@ -149,9 +152,9 @@ class PopularItemView1 extends StatelessWidget {
                         ),
 
                         Positioned(
-                          right: 0,
+                          right: ltr ? 0 : null, left: ltr ? null : 0,
                           child: CornerDiscountTag(
-                            bannerPosition: CornerBannerPosition.topRight,
+                            bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
                             elevation: 0,
                             discount: itemController.getDiscount(itemList[index]),
                             discountType: itemController.getDiscountType(itemList[index]),

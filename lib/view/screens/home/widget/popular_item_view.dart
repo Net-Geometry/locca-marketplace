@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -143,9 +144,9 @@ class PopularItemView extends StatelessWidget {
                         ),
 
                         Positioned(
-                          right: 0,
+                          right: Get.find<LocalizationController>().isLtr ? 0 : null, left: Get.find<LocalizationController>().isLtr ? null : 0,
                           child: CornerDiscountTag(
-                            bannerPosition: CornerBannerPosition.topRight,
+                            bannerPosition: Get.find<LocalizationController>().isLtr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
                             elevation: 0,
                             discount: itemController.getDiscount(itemList[index]),
                             discountType: itemController.getDiscountType(itemList[index]),
