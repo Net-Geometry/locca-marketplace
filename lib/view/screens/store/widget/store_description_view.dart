@@ -35,7 +35,7 @@ class StoreDescriptionView extends StatelessWidget {
     //   }
     // }
     return Column(children: [
-      Row(children: [
+      ResponsiveHelper.isDesktop(context) ? Row(children: [
 
         ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -119,7 +119,7 @@ class StoreDescriptionView extends StatelessWidget {
           ]),
         ])),
 
-      ]),
+      ]) : const SizedBox(),
       SizedBox(height: ResponsiveHelper.isDesktop(context) ? 30 : Dimensions.paddingSizeSmall),
 
       Row(children: [
