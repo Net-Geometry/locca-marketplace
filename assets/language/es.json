@@ -873,5 +873,13 @@
   "tips_can_not_be_negative": "Las propinas no pueden ser negativas",
   "organic": "Orgánico",
   "completed": "Terminado",
-  "all_products": "Todos los productos"
+  "all_products": "Todos los productos",
+
+  "Remove it from my cart": "quitarlo de mi carrito",
+  "Cancel entire order": "Cancelar todo el pedido",
+  "Call Me": "Llámame",
+  "Leave at the door": "dejar en la puerta",
+  "Avoid Calling Phone": "Evite llamar al teléfono",
+  "Come with no sound": "Ven sin sonido",
+  "custom": "Costumbre"
 }

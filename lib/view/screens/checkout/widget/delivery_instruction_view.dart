@@ -65,7 +65,7 @@ class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
 
                         Expanded(
                           child: Text(
-                            AppConstants.deliveryInstructionList[index],
+                            AppConstants.deliveryInstructionList[index].tr,
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
                           ),
                         ),
@@ -81,7 +81,7 @@ class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
               padding:  EdgeInsets.symmetric(vertical: orderController.isExpanded ? Dimensions.paddingSizeSmall : 0),
               child: Row(children: [
                 Text(
-                  AppConstants.deliveryInstructionList[orderController.selectedInstruction],
+                  AppConstants.deliveryInstructionList[orderController.selectedInstruction].tr,
                   style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),
                 ),
 

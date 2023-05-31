@@ -101,7 +101,7 @@ class ModuleView extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             SizedBox(
-              height: 70,
+              height: 75,
               child: ListView.builder(
                 physics: const BouncingScrollPhysics(),
                 itemCount: addressList.length,

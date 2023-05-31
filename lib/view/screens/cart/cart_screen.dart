@@ -242,7 +242,7 @@ class _CartScreenState extends State<CartScreen> {
 
 
               cartController.notAvailableIndex != -1 ? Row(children: [
-                Text(cartController.notAvailableList[cartController.notAvailableIndex], style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                Text(cartController.notAvailableList[cartController.notAvailableIndex].tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
 
                 IconButton(
                   onPressed: ()=> cartController.setAvailableIndex(-1),
@@ -280,7 +280,7 @@ class _CartScreenState extends State<CartScreen> {
               ),
 
               SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? 150 : 120,
+                height: ResponsiveHelper.isDesktop(context) ? 150 : 125,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: storeController.cartSuggestItemModel!.items!.length,
@@ -291,12 +291,6 @@ class _CartScreenState extends State<CartScreen> {
                       padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: 20) : const EdgeInsets.symmetric(vertical: 10) ,
                       child: Container(
                         width: ResponsiveHelper.isDesktop(context) ? 500 : 300,
-                        decoration: ResponsiveHelper.isDesktop(context) ? null : BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            color: Theme.of(context).cardColor,
-                            border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
-                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 5)]
-                        ),
                         padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
                         margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                         child: ItemWidget(

@@ -52,6 +52,9 @@ class SignUpScreenState extends State<SignUpScreen> {
     super.initState();
 
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    if(Get.find<AuthController>().showPassView){
+      Get.find<AuthController>().showHidePass(isUpdate: false);
+    }
   }
 
   @override

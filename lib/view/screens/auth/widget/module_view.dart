@@ -18,7 +18,7 @@ class ModuleViewWidget extends StatelessWidget {
             moduleList.add(DropdownItem<int>(value: index, child: SizedBox(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text('${authController.moduleList![index].moduleType}'),
+                child: Text('${authController.moduleList![index].moduleName}'),
               ),
             )));
           }

@@ -531,8 +531,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         orderController.orderType != 'take_away' ? Center(child: Text('${'delivery_charge'.tr}: ${
             (orderController.deliverySelectIndex == 0 ? storeController.store!.freeDelivery! : true) ? 'free'.tr
                 : orderController.distance != -1 ? PriceConverter.convertPrice(orderController.deliverySelectIndex == 0 ? charge : deliveryCharge)
-                : 'calculating'.tr}', textDirection: TextDirection.ltr),
-        ) : const SizedBox(),
+                : 'calculating'.tr}',
+            textDirection: TextDirection.ltr,
+        )) : const SizedBox(),
         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeLarge : 0),
 
         orderController.orderType != 'take_away' ? Container(
@@ -548,12 +549,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 onPressed: () async {
                   var address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, false, storeController.store!.zoneId));
                   if(address != null) {
-                    // if(storeController.store!.selfDeliverySystem == 0) {
-                      orderController.getDistanceInKM(
-                        LatLng(double.parse(address.latitude), double.parse(address.longitude)),
-                        LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                      );
-                    // }
+                    orderController.getDistanceInKM(
+                      LatLng(double.parse(address.latitude), double.parse(address.longitude)),
+                      LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                    );
                     _streetNumberController.text = address.streetNumber ?? '';
                     _houseController.text = address.house ?? '';
                     _floorController.text = address.floor ?? '';
@@ -884,7 +883,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 itemCount: AppConstants.tips.length,
                 itemBuilder: (context, index) {
                   return TipsWidget(
-                    title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].toString(),
+                    title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                     isSelected: orderController.selectedTips == index,
                     onTap: () {
                       orderController.updateTips(index);
@@ -1134,7 +1133,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('delivery_fee'.tr, style: robotoRegular),
-              deliveryCharge == -1 ? Text(
+              orderController.distance == -1 ? Text(
                 'calculating'.tr, style: robotoRegular.copyWith(color: Colors.red),
               ) : (deliveryCharge == 0 || (couponController.coupon != null && couponController.coupon!.couponType == 'free_delivery')) ? Text(
                 'free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor),

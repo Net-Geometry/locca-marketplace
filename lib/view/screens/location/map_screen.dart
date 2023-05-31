@@ -119,7 +119,7 @@ class MapScreenState extends State<MapScreen> {
 
   void _setMarker() async {
     Uint8List destinationImageData = await convertAssetToUnit8List(
-      widget.fromStore ? widget.isFood ? Images.restaurantMarker : Images.storeMarker : Images.locationMarker, width: 120,
+      widget.fromStore ? widget.isFood ? Images.restaurantMarker : Images.markerStore : Images.locationMarker, width: widget.isFood ? 120 : 178,
     );
 
     _markers = <Marker>{};

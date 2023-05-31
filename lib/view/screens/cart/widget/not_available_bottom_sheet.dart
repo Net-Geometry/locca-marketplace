@@ -53,7 +53,7 @@ class NotAvailableBottomSheet extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
                     margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
                     child: Text(
-                      cartController.notAvailableList[index],
+                      cartController.notAvailableList[index].tr,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: cartController.notAvailableIndex == index ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor),
                     ),
                   ),

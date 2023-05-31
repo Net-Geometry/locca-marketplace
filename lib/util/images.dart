@@ -197,4 +197,5 @@ class Images {
   static const String pendingOrderDetails = 'assets/image/pending_for_all.gif';
   static const String preparingFoodOrderDetails = 'assets/image/preparing_food.gif';
   static const String preparingGroceryOrderDetails = 'assets/image/preparing_grocery.gif';
+  static const String markerStore = 'assets/image/marker_store.png';
 }

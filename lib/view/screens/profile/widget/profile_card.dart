@@ -11,7 +11,7 @@ class ProfileCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Expanded(child: Container(
+    return Container(
       height: 112,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -32,6 +32,6 @@ class ProfileCard extends StatelessWidget {
           fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor,
         )),
       ]),
-    ));
+    );
   }
 }

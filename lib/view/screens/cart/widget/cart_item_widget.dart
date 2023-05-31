@@ -1,5 +1,6 @@
 import 'package:flutter_slidable/flutter_slidable.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -89,7 +90,7 @@ class CartItemWidget extends StatelessWidget {
               SlidableAction(
                 onPressed: (context)=> Get.find<CartController>().removeFromCart(cartIndex),
                 backgroundColor: Theme.of(context).colorScheme.error,
-                borderRadius: const BorderRadius.horizontal(right: Radius.circular(Dimensions.radiusDefault)),
+                borderRadius: BorderRadius.horizontal(right: Radius.circular(Get.find<LocalizationController>().isLtr ? Dimensions.radiusDefault : 0), left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : Dimensions.radiusDefault)),
                 foregroundColor: Colors.white,
                 icon: Icons.delete_outline,
               ),

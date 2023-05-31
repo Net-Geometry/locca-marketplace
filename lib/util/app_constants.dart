@@ -145,11 +145,11 @@ class AppConstants {
   static const dataList = ['Invite your friends & businesses', 'They register eFood with special offer', 'You made your earning !'];
 
   /// Delivery Tips
-  static List<String> tips = ['Not Now' ,'15', '10', '20', '40', 'Custom'];
+  static List<String> tips = ['not_now' ,'15', '10', '20', '40', 'custom'];
   static List<String> deliveryInstructionList = [
     'Leave at the door',
     'Avoid Calling Phone',
-    'come with no sound',
+    'Come with no sound',
   ];
 
   static List<ChooseUsModel> whyChooseUsList = [

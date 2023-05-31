@@ -51,7 +51,7 @@ class CouponCard extends StatelessWidget {
 
               Text(
                 '${couponController.couponList![index].discount}${couponController.couponList![index].discountType == 'percent' ? '%'
-                    : Get.find<SplashController>().configModel!.currencySymbol} off',
+                    : Get.find<SplashController>().configModel!.currencySymbol} ${'off'.tr}',
                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),

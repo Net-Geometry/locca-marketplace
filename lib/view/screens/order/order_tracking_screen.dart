@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:collection';
 import 'dart:ui';
 
-import 'package:custom_map_markers/custom_map_markers.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -89,6 +88,9 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         OrderModel? track;
         if(orderController.trackModel != null) {
           track = orderController.trackModel;
+          print('---------==== module type : 1 ${track!.moduleType}');
+          print('---------==== module type : ${track.moduleType == 'food'}');
+
 
           /*if(_controller != null && GetPlatform.isWeb) {
             if(_track.deliveryAddress != null) {
@@ -122,7 +124,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
                   latitude: Get.find<LocationController>().position.latitude.toString(),
                   longitude: Get.find<LocationController>().position.longitude.toString(),
                   address: Get.find<LocationController>().address,
-                ) : track.deliveryAddress, track.orderType == 'take_away', track.orderType == 'parcel',
+                ) : track.deliveryAddress, track.orderType == 'take_away', track.orderType == 'parcel', track.moduleType == 'food',
               );
             },
           ),
@@ -178,9 +180,10 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
     );
   }
 
-  void setMarker(Store? store, DeliveryMan? deliveryMan, AddressModel? addressModel, bool takeAway, bool parcel) async {
+  void setMarker(Store? store, DeliveryMan? deliveryMan, AddressModel? addressModel, bool takeAway, bool parcel, bool isRestaurant) async {
     try {
-      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker : Images.restaurantMarker, width: 100);
+      Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker
+          : isRestaurant ? Images.restaurantMarker : Images.markerStore, width: isRestaurant ? 100 : 150);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.deliveryManMarker, width: 100);
       Uint8List destinationImageData = await convertAssetToUnit8List(
         takeAway ? Images.myLocationMarker : Images.userMarker,

@@ -18,7 +18,7 @@ class ProfileBgWidget extends StatelessWidget {
 
         Center(
           child: Container(
-            width: Dimensions.webMaxWidth, height: 160,
+            width: Dimensions.webMaxWidth, height: 170,
             color: Theme.of(context).primaryColor,
           ),
         ),
@@ -58,7 +58,7 @@ class ProfileBgWidget extends StatelessWidget {
         ) : const SizedBox(),
 
         Positioned(
-          top: 50, left: 0, right: 0,
+          top: 70, left: 0, right: 0,
           child: circularImage,
         ),
 

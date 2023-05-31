@@ -98,7 +98,7 @@ class AddressBottomSheet extends StatelessWidget {
                     child: ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemCount: locationController.addressList!.length,
+                      itemCount: locationController.addressList!.length > 5 ? 5 : locationController.addressList!.length,
                       itemBuilder: (context, index) {
                         bool selected = false;
                         if(selectedAddress!.address == locationController.addressList![index].address){

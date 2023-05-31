@@ -881,5 +881,14 @@
   "tips_can_not_be_negative": "لا يمكن أن تكون النصائح سلبية",
   "organic": "عضوي",
   "completed": "مكتمل",
-  "all_products": "جميع المنتجات"
+  "all_products": "جميع المنتجات",
+  "enter_phone_number": "أدخل رقم الهاتف",
+
+  "Remove it from my cart": "قم بإزالته من عربتي",
+  "Cancel entire order": "إلغاء الطلب بأكمله",
+  "Call Me": "اتصل بي",
+  "Leave at the door": "اترك عند الباب",
+  "Avoid Calling Phone": "تجنب الاتصال بالهاتف",
+  "Come with no sound": "تعال بدون صوت",
+  "custom": "مخصص"
 }

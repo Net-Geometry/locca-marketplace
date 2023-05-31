@@ -89,7 +89,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                       child: Text(
                         'general'.tr,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
@@ -115,7 +115,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                       child: Text(
                         'promotional_activity'.tr,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
@@ -138,12 +138,12 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                         (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1) ? PortionWidget(
                             icon: Images.pointIcon, title: 'loyalty_points'.tr, route: RouteHelper.getWalletRoute(false),
                           hideDivider: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
-                          suffix: !isLoggedIn ? null : '${Get.find<UserController>().userInfoModel?.loyaltyPoint != null ? Get.find<UserController>().userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
+                          suffix: !isLoggedIn ? null : '${userController.userInfoModel?.loyaltyPoint != null ? userController.userInfoModel!.loyaltyPoint.toString() : '0'} ${'points'.tr}' ,
                         ) : const SizedBox(),
 
                         (Get.find<SplashController>().configModel!.customerWalletStatus == 1) ? PortionWidget(
                             icon: Images.walletIcon, title: 'my_wallet'.tr, hideDivider: true, route: RouteHelper.getWalletRoute(true),
-                          suffix: !isLoggedIn ? null : PriceConverter.convertPrice(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.walletBalance : 0),
+                          suffix: !isLoggedIn ? null : PriceConverter.convertPrice(userController.userInfoModel != null ? userController.userInfoModel!.walletBalance : 0),
                         ) : const SizedBox(),
                       ]),
                     )
@@ -151,7 +151,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                       child: Text(
                         'earnings'.tr,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),
@@ -185,7 +185,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
-                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                       child: Text(
                         'help_and_support'.tr,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor.withOpacity(0.5)),

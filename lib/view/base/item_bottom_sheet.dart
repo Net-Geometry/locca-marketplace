@@ -651,6 +651,15 @@ class NewVariationView extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       padding: EdgeInsets.only(bottom: (item!.foodVariations != null && item!.foodVariations!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
       itemBuilder: (context, index) {
+        int selectedCount = 0;
+        if(item!.foodVariations![index].required!){
+          for (var value in itemController.selectedVariations[index]) {
+            if(value == true){
+              selectedCount++;
+            }
+          }
+        }
+        print('=====set selected : $selectedCount');
         return Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           margin: EdgeInsets.only(bottom: index != item!.foodVariations!.length - 1 ? Dimensions.paddingSizeLarge : 0),
@@ -666,15 +675,15 @@ class NewVariationView extends StatelessWidget {
 
               Container(
                 decoration: BoxDecoration(
-                  color: item!.foodVariations![index].required! && !itemController.selectedVariations[index].contains(true) ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
+                  color: item!.foodVariations![index].required! && item!.foodVariations![index].min! > selectedCount ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
                 child: Text(
-                  item!.foodVariations![index].required! ? itemController.selectedVariations[index].contains(true) ? 'completed'.tr : 'required'.tr : 'optional'.tr,
+                  item!.foodVariations![index].required! ? item!.foodVariations![index].min! <= selectedCount ? 'completed'.tr : 'required'.tr : 'optional'.tr,
                   style: robotoRegular.copyWith(
-                    color: item!.foodVariations![index].required! ? itemController.selectedVariations[index].contains(true) ? Theme.of(context).hintColor : Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
+                    color: item!.foodVariations![index].required! ? item!.foodVariations![index].min! <= selectedCount ? Theme.of(context).hintColor : Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
                     fontSize: Dimensions.fontSizeSmall,
                   ),
                 ),

@@ -881,5 +881,13 @@
   "tips_can_not_be_negative": "Tips can't be negative",
   "organic": "ORGANIC",
   "completed": "Completed",
-  "all_products": "All Products"
+  "all_products": "All Products",
+
+  "Remove it from my cart": "Remove it from my cart",
+  "Cancel entire order": "Cancel entire order",
+  "Call Me": "Call Me",
+  "Leave at the door": "Leave at the door",
+  "Avoid Calling Phone": "Avoid Calling Phone",
+  "Come with no sound": "Come with no sound",
+  "custom": "Custom"
 }

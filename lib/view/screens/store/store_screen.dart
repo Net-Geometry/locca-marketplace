@@ -197,7 +197,7 @@ class _StoreScreenState extends State<StoreScreen> {
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       SizedBox(
-                        height: ResponsiveHelper.isDesktop(context) ? 150 : 120,
+                        height: ResponsiveHelper.isDesktop(context) ? 150 : 125,
                         child: ListView.builder(
                           scrollDirection: Axis.horizontal,
                           itemCount: storeController.recommendedItemModel!.items!.length,

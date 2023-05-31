@@ -94,9 +94,11 @@ class AuthController extends GetxController implements GetxService {
   String get storeTimeUnit => _storeTimeUnit;
   bool get showPassView => _showPassView;
 
-  void showHidePass(){
+  void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void minTimeChange(String time){

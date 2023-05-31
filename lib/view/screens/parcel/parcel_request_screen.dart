@@ -182,20 +182,23 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       SizedBox(
-                        height: 40,
-                        child: ListView.builder(
+                        height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 40,
+                        child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox() : ListView.builder(
                           scrollDirection: Axis.horizontal,
                           shrinkWrap: true,
                           physics: const BouncingScrollPhysics(),
                           itemCount: AppConstants.tips.length,
                           itemBuilder: (context, index) {
                             return TipsWidget(
-                              title: AppConstants.tips[index].toString(),
+                              title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                               isSelected: orderController.selectedTips == index,
                               onTap: () {
                                 orderController.updateTips(index);
-                                if(orderController.selectedTips != 0 && orderController.selectedTips != 5){
+                                if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
                                   orderController.addTips(double.parse(AppConstants.tips[index]));
+                                }
+                                if(orderController.selectedTips == AppConstants.tips.length-1){
+                                  orderController.showTipsField();
                                 }
                                 _tipController.text = orderController.tips.toString();
                               },
@@ -203,9 +206,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                           },
                         ),
                       ),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                      SizedBox(height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
 
-                      ListTile(
+                      orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
                         onTap: () => orderController.toggleDmTipSave(),
                         leading: Checkbox(
                           visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
@@ -219,28 +222,57 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         dense: true,
                         horizontalTitleGap: 0,
                       ),
-                      SizedBox(height: orderController.selectedTips == 5 ? Dimensions.paddingSizeDefault : 0),
+                      SizedBox(height: orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
 
-                      orderController.selectedTips == 5 ? CustomTextField(
-                        titleText: 'enter_amount'.tr,
-                        controller: _tipController,
-                        inputAction: TextInputAction.done,
-                        inputType: TextInputType.number,
-                        onSubmit: (value) {
-                          if(value.isNotEmpty){
-                            orderController.addTips(double.parse(value));
-                          }else{
-                            orderController.addTips(0.0);
-                          }
-                        },
-                        onChanged: (String value) {
-                          if(value.isNotEmpty){
-                            orderController.addTips(double.parse(value));
-                          }else{
-                            orderController.addTips(0.0);
-                          }
-                        },
-                      ) : const SizedBox(),
+                      orderController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+                        Expanded(
+                          child: CustomTextField(
+                            titleText: 'enter_amount'.tr,
+                            controller: _tipController,
+                            inputAction: TextInputAction.done,
+                            inputType: TextInputType.number,
+                            onSubmit: (value) {
+                              if(value.isNotEmpty){
+                                if(double.parse(value) >= 0){
+                                  orderController.addTips(double.parse(value));
+                                }else{
+                                  showCustomSnackBar('tips_can_not_be_negative'.tr);
+                                }
+                              }else{
+                                orderController.addTips(0.0);
+                              }
+                            },
+                            onChanged: (String value) {
+                              if(value.isNotEmpty){
+                                if(double.parse(value) >= 0){
+                                  orderController.addTips(double.parse(value));
+                                }else{
+                                  showCustomSnackBar('tips_can_not_be_negative'.tr);
+                                }
+                              }else{
+                                orderController.addTips(0.0);
+                              }
+                            },
+                          ),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        InkWell(
+                          onTap: (){
+                            orderController.updateTips(0);
+                            orderController.showTipsField();
+                          },
+                          child: Container(
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: Theme.of(context).primaryColor.withOpacity(0.5),
+                            ),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                            child: const Icon(Icons.clear),
+                          ),
+                        ),
+
+                      ]) : const SizedBox(),
 
                     ]),
                   );
@@ -346,12 +378,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   }
 
   Widget _bottomButton(ParcelController parcelController, double charge) {
-    return !parcelController.isLoading ? CustomButton(
+    return CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
+      isLoading: parcelController.isLoading,
       margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
       onPressed: parcelController.acceptTerms ? () {
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
+        }else if(_tipController.text.isNotEmpty && double.parse(_tipController.text.trim()) < 0) {
+          showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else {
           Get.find<ParcelController>().startLoader(true);
           Get.find<OrderController>().placeOrder(PlaceOrderBody(
@@ -370,7 +405,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
         }
       } : null,
-    ) : const Center(child: CircularProgressIndicator());
+    );
   }
 
 }
