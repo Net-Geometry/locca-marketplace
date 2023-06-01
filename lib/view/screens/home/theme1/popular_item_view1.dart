@@ -6,6 +6,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/corner_banner/banner.dart';
 import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
@@ -90,11 +91,23 @@ class PopularItemView1 extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                  Text(
-                                    itemList[index].name!,
-                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                                  ),
+                                  Row(children: [
+                                    Expanded(flex: 8,
+                                      child: Wrap(children: [
+                                        Text(
+                                          itemList[index].name!,
+                                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        ),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                                            ? Image.asset(itemList[index].veg == 0 ? Images.nonVegImage : Images.vegImage,
+                                            height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+                                      ]),
+                                    ),
+                                    const Expanded(flex: 2, child: SizedBox())
+                                  ]),
                                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                                   Text(
@@ -108,10 +121,8 @@ class PopularItemView1 extends StatelessWidget {
                                     ratingCount: itemList[index].ratingCount,
                                   ),
 
-                                  ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null)
-                                  || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
-                                    '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? itemList[index].unitType ?? ''
-                                        : itemList[index].veg == 0 ? 'non_veg'.tr : 'veg'.tr})',
+                                  (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null) ? Text(
+                                    '(${itemList[index].unitType ?? ''})',
                                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
                                   ) : const SizedBox(),
 

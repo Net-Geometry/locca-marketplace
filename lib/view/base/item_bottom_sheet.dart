@@ -149,10 +149,10 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                     padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
                     child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                    Padding(
-                      padding: EdgeInsets.only(
-                        right: Dimensions.paddingSizeDefault, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
-                      ),
+                      Padding(
+                        padding: EdgeInsets.only(
+                          right: Dimensions.paddingSizeDefault, top: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
+                        ),
                       child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                         //Product
@@ -222,21 +222,8 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             ]),
                           ),
 
-                          Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
-                            || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                color: Theme.of(context).primaryColor.withOpacity(0.2),
-                              ),
-                              child: Text(
-                                Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? widget.item!.unitType ?? ''
-                                    : widget.item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                              ),
-                            ) : const SizedBox(),
-                            SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),
+                          Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
+
                             widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<WishListController>(builder: (wishList) {
                               return InkWell(
                                 onTap: () {
@@ -247,13 +234,41 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     showCustomSnackBar('you_are_not_logged_in'.tr, getXSnackBar: true);
                                   }
                                 },
-                                child: Icon(
-                                  wishList.wishItemIdList.contains(widget.item!.id) ? Icons.favorite : Icons.favorite_border,
-                                  color: wishList.wishItemIdList.contains(widget.item!.id) ? Theme.of(context).primaryColor
-                                      : Theme.of(context).disabledColor,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      color: Theme.of(context).primaryColor.withOpacity(0.05)
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  child: Icon(
+                                    wishList.wishItemIdList.contains(widget.item!.id) ? Icons.favorite : Icons.favorite_border,
+                                    color: wishList.wishItemIdList.contains(widget.item!.id) ? Theme.of(context).primaryColor
+                                        : Theme.of(context).disabledColor,
+                                  ),
                                 ),
                               );
                             }),
+                            SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),
+
+                            ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
+                            || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                color: Theme.of(context).cardColor,
+                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 5)]
+                              ),
+                              child: Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? Text(
+                                 widget.item!.unitType ?? '',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                              ) : Row(children: [
+                                Image.asset(widget.item!.veg == 1 ? Images.vegLogo : Images.nonVegLogo, height: 20, width: 20),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                Text(widget.item!.veg == 1 ? 'veg'.tr : 'non_veg'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                              ]),
+                            ) : const SizedBox(),
+
                           ]),
 
                         ]),
@@ -659,7 +674,6 @@ class NewVariationView extends StatelessWidget {
             }
           }
         }
-        print('=====set selected : $selectedCount');
         return Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           margin: EdgeInsets.only(bottom: index != item!.foodVariations!.length - 1 ? Dimensions.paddingSizeLarge : 0),

@@ -198,4 +198,8 @@ class Images {
   static const String preparingFoodOrderDetails = 'assets/image/preparing_food.gif';
   static const String preparingGroceryOrderDetails = 'assets/image/preparing_grocery.gif';
   static const String markerStore = 'assets/image/marker_store.png';
+  static const String vegImage = 'assets/image/veg.png';
+  static const String nonVegImage = 'assets/image/non_veg.png';
+  static const String nonVegLogo = 'assets/image/non_veg_logo.png';
+  static const String vegLogo = 'assets/image/vegetarian.png';
 }

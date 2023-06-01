@@ -424,7 +424,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     return InkWell(
                       onTap: () {
                         if(ResponsiveHelper.isDesktop(context)){
-                          Get.dialog(const CameraButtonSheet());
+                          storeController.pickPrescriptionImage(isRemove: false, isCamera: false);
                         }else{
                           Get.bottomSheet(const CameraButtonSheet());
                         }

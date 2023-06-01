@@ -5,6 +5,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
@@ -100,10 +101,19 @@ class BestReviewedItemView extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                                Text(
-                                  itemList[index].name ?? '', textAlign: TextAlign.center,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
+                                Center(
+                                  child: Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                                    Text(
+                                      itemList[index].name ?? '', textAlign: TextAlign.center,
+                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                      maxLines: 1, overflow: TextOverflow.ellipsis,
+                                    ),
+                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                    (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                                        ? Image.asset(itemList[index].veg == 0 ? Images.nonVegImage : Images.vegImage,
+                                        height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+                                  ]),
                                 ),
                                 const SizedBox(height: 2),
 
@@ -114,10 +124,8 @@ class BestReviewedItemView extends StatelessWidget {
                                 ),
                                 const SizedBox(height: 2),
 
-                                ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null)
-                                || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
-                                  '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? itemList[index].unitType ?? ''
-                                      : itemList[index].veg == 0 ? 'non_veg'.tr : 'veg'.tr})', textAlign: TextAlign.center,
+                                (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && itemList[index].unitType != null) ? Text(
+                                  '(${itemList[index].unitType ?? ''})', textAlign: TextAlign.center,
                                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
                                 ) : const SizedBox(),
                                 const SizedBox(height: 2),

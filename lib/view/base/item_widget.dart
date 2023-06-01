@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/corner_banner/banner.dart';
 import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
@@ -132,11 +133,18 @@ class ItemWidget extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                      Text(
-                        isStore ? store!.name! : item!.name!,
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                        maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
-                      ),
+                      Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                        Text(
+                          isStore ? store!.name! : item!.name!,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                            ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
+                            height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+                      ]),
                       SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
 
                       (isStore ? store!.address != null : item!.storeName != null) ? Text(
@@ -155,10 +163,8 @@ class ItemWidget extends StatelessWidget {
                       ) : const SizedBox(),
                       SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
 
-                      ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null)
-                      || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Text(
-                        '(${Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? item!.unitType ?? ''
-                            : item != null && item!.veg == 0 ? 'non_veg'.tr : 'veg'.tr})',
+                      (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
+                        '(${ item!.unitType ?? ''})',
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
                       ) : const SizedBox(),
 
