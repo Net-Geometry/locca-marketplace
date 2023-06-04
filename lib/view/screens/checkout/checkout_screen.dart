@@ -1284,7 +1284,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           showCustomSnackBar('no_payment_method_is_enabled'.tr);
         }else if(orderAmount < storeController.store!.minimumOrder!) {
           showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
-        }else if(_tipController.text.isNotEmpty && double.parse(_tipController.text.trim()) < 0) {
+        }else if(_tipController.text.isNotEmpty && _tipController.text != 'not_now' && double.parse(_tipController.text.trim()) < 0) {
           showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
           showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!

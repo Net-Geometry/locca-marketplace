@@ -56,7 +56,8 @@ dependencies:
   flutter_share_me: ^1.4.0
   flutter_slidable: ^3.0.0
   custom_map_markers: ^0.0.2+1
-  sliver_app_bar_builder: ^1.0.4
+#  sliver_app_bar_builder: ^1.0.4
+#  customizable_space_bar: ^0.2.0
 
 dependency_overrides:
   modal_bottom_sheet: ^3.0.0-pre
