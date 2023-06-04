@@ -71,39 +71,6 @@ class _SelectLocationViewState extends State<SelectLocationView> {
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-          /*  InkWell(
-              onTap: () async {
-                var p = await Get.dialog(LocationSearchDialog(mapController: widget.fromView ? _mapController : _screenMapController));
-                Position? position = p;
-                if(position != null) {
-                  _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
-                  if(!widget.fromView) {
-                    widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                    authController.setLocation(_cameraPosition.target);
-                  }
-                }
-              },
-              child: Container(
-                height: 50,
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                decoration: BoxDecoration(color: Theme.of(context).disabledColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                child: Row(children: [
-                  Icon(Icons.location_on, size: 25, color: Theme.of(context).primaryColor),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Expanded(
-                    child: GetBuilder<LocationController>(builder: (locationController) {
-                      return Text(
-                        locationController.pickAddress!.isEmpty ? 'search'.tr : locationController.pickAddress!,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeLarge), maxLines: 1, overflow: TextOverflow.ellipsis,
-                      );
-                    }),
-                  ),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
-                  Icon(Icons.search, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
-                ]),
-              ),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeSmall),*/
             mapView(authController),
             SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
 

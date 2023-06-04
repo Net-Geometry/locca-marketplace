@@ -750,6 +750,28 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           if(value != null) {
                             _couponController.text = value.toString();
                           }
+                          if(_couponController.text.isNotEmpty){
+                            if(couponController.discount! < 1 && !couponController.freeDelivery) {
+                              if(_couponController.text.isNotEmpty && !couponController.isLoading) {
+                                couponController.applyCoupon(_couponController.text, (price-discount)+addOns, deliveryCharge,
+                                    storeController.store!.id).then((discount) {
+                                  if (discount! > 0) {
+                                    _couponController.text = 'coupon_applied'.tr;
+                                    showCustomSnackBar(
+                                      '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                                      isError: false,
+                                    );
+                                  }
+                                });
+                              } else if(_couponController.text.isEmpty) {
+                                showCustomSnackBar('enter_a_coupon_code'.tr);
+                              }
+                            } else {
+                              couponController.removeCouponData(true);
+                              _couponController.text = '';
+                            }
+                          }
+
                         });
                       }
                     },
@@ -1065,7 +1087,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               titleText: 'please_provide_extra_napkin'.tr,
               maxLines: 3,
               inputType: TextInputType.multiline,
-              inputAction: TextInputAction.newline,
+              inputAction: TextInputAction.done,
               capitalization: TextCapitalization.sentences,
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),
