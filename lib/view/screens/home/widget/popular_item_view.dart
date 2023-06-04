@@ -90,11 +90,16 @@ class PopularItemView extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                                   Wrap(children: [
-                                    Text(
-                                      itemList[index].name!,
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    ),
+                                    Row(children: [
+                                      Expanded(
+                                        child: Text(
+                                          itemList[index].name!,
+                                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        ),
+                                      ),
+                                      const SizedBox(width: 20)
+                                    ]),
                                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                     (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)

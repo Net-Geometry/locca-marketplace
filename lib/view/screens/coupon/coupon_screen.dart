@@ -55,7 +55,7 @@ class _CouponScreenState extends State<CouponScreen> {
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
                   mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
-                  childAspectRatio: ResponsiveHelper.isMobile(context) ? 2.6 : 2.4,
+                  childAspectRatio: ResponsiveHelper.isMobile(context) ? 3 : 3,
                 ),
                 itemCount: couponController.couponList!.length,
                 shrinkWrap: true,

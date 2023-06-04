@@ -282,8 +282,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     discount = 0;
                   }
                 }
+
+                price = PriceConverter.toFixed(price);
+                addOns = PriceConverter.toFixed(addOns);
+                discount = PriceConverter.toFixed(discount!);
+                couponDiscount = PriceConverter.toFixed(couponDiscount);
+
                 subTotal = price + addOns;
-                orderAmount = (price - discount!) + addOns - couponDiscount;
+                orderAmount = (price - discount) + addOns - couponDiscount;
               }
 
               if (orderController.orderType == 'take_away' || (storeController.store != null && storeController.store!.freeDelivery!)
@@ -297,7 +303,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }else{
                 tax = PriceConverter.calculation(orderAmount, _taxPercent, 'percent', 1);
               }
-              double total = subTotal + deliveryCharge! - discount- couponDiscount + (taxIncluded ? 0 : tax) + orderController.tips;
+              tax = PriceConverter.toFixed(tax);
+              deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
+              double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax) + orderController.tips;
+              total = PriceConverter.toFixed(total);
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [

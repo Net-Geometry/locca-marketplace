@@ -13,7 +13,7 @@ class CouponBottomSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 550,
+      width: Dimensions.webMaxWidth,
       margin: EdgeInsets.only(top: GetPlatform.isWeb ? 0 : 30),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -39,21 +39,25 @@ class CouponBottomSheet extends StatelessWidget {
           ]),
 
           GetBuilder<CouponController>(builder: (couponController){
-            return couponController.couponList!.isNotEmpty ? ListView.builder(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: couponController.couponList!.length,
-                itemBuilder: (context, index){
-                  return Padding(
-                    padding: const EdgeInsets.only(bottom: 10),
-                    child: InkWell(
-                      onTap: () {
-                        Get.back(result: couponController.couponList![index].code);
-                      },
-                      child: CouponCard(couponController: couponController, index: index),
-                    ),
-                  );
-                }) : Column(
+            return couponController.couponList!.isNotEmpty ? GridView.builder(
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                mainAxisSpacing: Dimensions.paddingSizeSmall, crossAxisSpacing: Dimensions.paddingSizeSmall,
+                childAspectRatio: ResponsiveHelper.isMobile(context) ? 3 : 3,
+              ),
+              itemCount: couponController.couponList!.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+              itemBuilder: (context, index) {
+                return InkWell(
+                  onTap: () {
+                    Get.back(result: couponController.couponList![index].code);
+                  },
+                  child: CouponCard(couponController: couponController, index: index),
+                );
+              },
+            ) : Column(
                   children: [
                     Image.asset(Images.noCoupon, height: 70),
                     const SizedBox(height: Dimensions.paddingSizeSmall),

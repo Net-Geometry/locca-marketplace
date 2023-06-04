@@ -12,12 +12,12 @@ class CookiesView extends StatelessWidget {
   Widget build(BuildContext context) {
     double padding = (MediaQuery.of(context).size.width - Dimensions.webMaxWidth) / 2;
     return Container(
-      decoration: BoxDecoration(color: Colors.black.withOpacity(Get.isDarkMode?1:0.8)),
+      decoration: BoxDecoration(color: Colors.black.withOpacity(Get.isDarkMode ? 1 : 0.8)),
       padding: EdgeInsets.symmetric(
         vertical: Dimensions.paddingSizeDefault,
         horizontal: ResponsiveHelper.isDesktop(context) ? padding : Dimensions.paddingSizeDefault,
       ),
-      child: Padding(padding:  EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context)? 0 : Dimensions.paddingSizeDefault),
+      child: Padding(padding:  EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault),
         child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           Text('your_privacy_matters'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.white)),
@@ -32,7 +32,7 @@ class CookiesView extends StatelessWidget {
             ),
           ),
 
-          Row(mainAxisAlignment: MainAxisAlignment.end,children: [
+          Row(mainAxisAlignment: MainAxisAlignment.end, children: [
 
             TextButton(
               style: TextButton.styleFrom(
