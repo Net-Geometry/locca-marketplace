@@ -349,7 +349,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             ),
                             items: dmTypeList,
-                            child: Text('${authController.dmTypeList[0]?.tr}'),
+                            child: Text('select_delivery_type'.tr),
                           ),
                         )
                         ),
@@ -686,11 +686,21 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                           prefixIcon: Icons.lock,
                           showTitle: true,
                           onChanged: (value){
-                            authController.validPassCheck(value);
+                            // authController.validPassCheck(value);
+                            if(value != null && value.isNotEmpty){
+                              if(!authController.showPassView){
+                                authController.showHidePass();
+                              }
+                              authController.validPassCheck(value);
+                            }else{
+                              if(authController.showPassView){
+                                authController.showHidePass();
+                              }
+                            }
                           },
                         ),
 
-                        const PassView(),
+                        authController.showPassView ? const PassView() : const SizedBox(),
                       ],
                     )),
                     const SizedBox(width: Dimensions.paddingSizeSmall),

@@ -899,5 +899,6 @@
   "delivery_man_details": "Delivery Man Details",
   "from_store": "From Store",
   "cash": "Cash",
-  "digital": "Digital"
+  "digital": "Digital",
+  "select_delivery_type": "Select delivery type"
 }
