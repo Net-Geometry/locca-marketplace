@@ -882,5 +882,14 @@
   "Avoid Calling Phone": "Evite llamar al teléfono",
   "Come with no sound": "Ven sin sonido",
   "custom": "Costumbre",
-  "coupon_applied": "Cupón aplicado"
+  "coupon_applied": "Cupón aplicado",
+  "select_zone": "Seleccionar Zona",
+  "select_module_type": "Seleccionar tipo de módulo",
+  "please_select_module_first": "Seleccione primero el módulo",
+  "please_select_zone": "Por favor seleccione Zona",
+  "delivery_details": "detalles de la entrega",
+  "delivery_man_details": "Detalles del repartidor",
+  "from_store": "De la tienda",
+  "cash": "Dinero",
+  "digital": "Digital"
 }
