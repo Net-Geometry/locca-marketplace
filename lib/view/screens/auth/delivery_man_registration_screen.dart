@@ -246,7 +246,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       CustomTextField(
-                        titleText: 'phone'.tr,
+                        titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
                         controller: _phoneController,
                         focusNode: _phoneNode,
                         nextFocus: _emailNode,

@@ -86,6 +86,7 @@ class CartItemWidget extends StatelessWidget {
           key: UniqueKey(),
           endActionPane: ActionPane(
             motion: const ScrollMotion(),
+            extentRatio: 0.2,
             children: [
               SlidableAction(
                 onPressed: (context)=> Get.find<CartController>().removeFromCart(cartIndex),

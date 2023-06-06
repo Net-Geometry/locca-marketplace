@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -20,6 +21,7 @@ class CouponCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
+    DateTime dt1 = DateTime.parse(couponController.couponList![index].expireDate!);
     return Stack(children: [
 
       ClipRRect(
@@ -82,44 +84,15 @@ class CouponCard extends StatelessWidget {
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-              Row(children: [
-                Text(
-                  '${'valid_until'.tr} ',
-                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                  maxLines: 1, overflow: TextOverflow.ellipsis,
-                ),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                Text(
-                  couponController.couponList![index].expireDate!,
-                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                  maxLines: 1, overflow: TextOverflow.ellipsis,
-                ),
-              ]),
-
-              // Row(children: [
-              //   Text(
-              //     '${'type'.tr}:',
-              //     style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-              //     maxLines: 1, overflow: TextOverflow.ellipsis,
-              //   ),
-              //   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-              //   couponController.couponList![index].store == null ?  Flexible(child: Text(
-              //     '${couponController.couponList![index].couponType!.tr}${couponController.couponList![index].couponType
-              //         == 'store_wise' ? ' (${couponController.couponList![index].data})' : ''}',
-              //     style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-              //     maxLines: 1, overflow: TextOverflow.ellipsis,
-              //   )) : const SizedBox(),
-              //
-              //   couponController.couponList![index].store != null ? Flexible(child: Text(
-              //     '${couponController.couponList![index].couponType!.tr} (${couponController.couponList![index].store!.name})',
-              //     style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-              //     maxLines: 2, overflow: TextOverflow.ellipsis,
-              //   )) : const SizedBox(),
-              // ]),
+              Text(
+                '${DateConverter.stringToReadableString(couponController.couponList![index].startDate!)} ${'to'.tr} ${DateConverter.stringToReadableString(couponController.couponList![index].expireDate!)}',
+                style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                maxLines: 1, overflow: TextOverflow.ellipsis,
+              ),
 
               Row(children: [
                 Text(
-                  '${'min_purchase'.tr} ',
+                  '*${'min_purchase'.tr} ',
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   maxLines: 1, overflow: TextOverflow.ellipsis,
                 ),
@@ -130,20 +103,6 @@ class CouponCard extends StatelessWidget {
                   maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                 ),
               ]),
-
-              // Row(children: [
-              //   Text(
-              //     '${'max_discount'.tr}:',
-              //     style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-              //     maxLines: 1, overflow: TextOverflow.ellipsis,
-              //   ),
-              //   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-              //   Text(
-              //     PriceConverter.convertPrice(couponController.couponList![index].maxDiscount),
-              //     style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
-              //     maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
-              //   ),
-              // ]),
 
             ]),
           ),
