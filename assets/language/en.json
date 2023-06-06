@@ -894,5 +894,10 @@
   "select_zone": "Select Zone",
   "select_module_type": "Select Module Type",
   "please_select_module_first": "Please select module first",
-  "please_select_zone": "Please select Zone"
+  "please_select_zone": "Please select Zone",
+  "delivery_details": "Delivery Details",
+  "delivery_man_details": "Delivery Man Details",
+  "from_store": "From Store",
+  "cash": "Cash",
+  "digital": "Digital"
 }

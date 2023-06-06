@@ -24,8 +24,10 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/cancellation_dialogue.dart';
+import 'package:sixam_mart/view/screens/order/widget/delivery_details.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
@@ -100,6 +102,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           }
         }),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+        backgroundColor: Theme.of(context).cardColor,
         body: GetBuilder<OrderController>(builder: (orderController) {
           double? deliveryCharge = 0;
           double itemsPrice = 0;
@@ -513,6 +516,24 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : const SizedBox(),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
+                    !parcel ? Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('delivery_details'.tr, style: robotoMedium),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        DeliveryDetails(from: true, address: order.store!.address),
+                        const Divider(height: Dimensions.paddingSizeLarge),
+
+                        DeliveryDetails(from: false, address: order.deliveryAddress!.address),
+                      ]),
+                    ) : const SizedBox(),
+                    SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
+
                     Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
@@ -522,7 +543,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText!
                             ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
                         (parcel && order.parcelCategory == null) ? Text(
                           'no_parcel_category_data_found'.tr, style: robotoMedium
                         ) : (!parcel && order.store == null) ? Center(child: Padding(padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -564,15 +586,14 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                           ) : const SizedBox(),
 
-                          (!parcel && order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? TextButton.icon(
-                            onPressed: () async {
+                          (!parcel && order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? InkWell(
+                            onTap: () async {
                               await Get.toNamed(RouteHelper.getChatRoute(
                                 notificationBody: NotificationBody(orderId: order.id, restaurantId: order.store!.vendorId),
                                 user: User(id: order.store!.vendorId, fName: order.store!.name, lName: '', image: order.store!.logo),
                               ));
                             },
-                            icon: Icon(Icons.chat_bubble_outline, color: Theme.of(context).primaryColor, size: 20),
-                            label: Text('', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                            child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),
                           ) : const SizedBox(),
 
                           (Get.find<SplashController>().configModel!.refundActiveStatus! && order.orderStatus == 'delivered' && !parcel
@@ -591,8 +612,102 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         ]),
                       ]),
                     ),
-                    SizedBox(height: parcel ? 0 : Dimensions.paddingSizeLarge),
+                    SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
 
+                    order.deliveryMan != null ? Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('delivery_man_details'.tr, style: robotoMedium),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                        Row(children: [
+
+                          ClipOval(child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${order.deliveryMan!.image}',
+                            height: 35, width: 35, fit: BoxFit.cover,
+                          )),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(
+                              '${order.deliveryMan!.fName} ${order.deliveryMan!.lName}', maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            ),
+                            RatingBar(
+                              rating: order.deliveryMan!.avgRating, size: 10,
+                              ratingCount: order.deliveryMan!.ratingCount,
+                            ),
+                          ])),
+
+                          (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded')
+                          ? Row(children: [
+
+                            InkWell(
+                              onTap: () async{
+                                _timer?.cancel();
+                                await Get.toNamed(RouteHelper.getChatRoute(
+                                  notificationBody: NotificationBody(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
+                                  user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, image: order.deliveryMan!.image),
+                                ));
+                                _startApiCall();
+                              },
+                              child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                            InkWell(
+                              onTap: () async {
+                                if(await canLaunchUrlString('tel:${order.deliveryMan!.phone}')) {
+                                  launchUrlString('tel:${order.deliveryMan!.phone}', mode: LaunchMode.externalApplication);
+                                }else {
+                                  showCustomSnackBar('${'can_not_launch'.tr} ${order.deliveryMan!.phone}');
+                                }
+                              },
+                              child: Image.asset(Images.phoneOrderDetails, height: 20, width: 20),
+                            ),
+
+                          ]) : const SizedBox(),
+
+                        ]),
+                      ]),
+                    ) : const SizedBox(),
+                    SizedBox(height: order.deliveryMan != null ? Dimensions.paddingSizeLarge : 0),
+
+                    Container(
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                      ),
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text('payment_method'.tr, style: robotoMedium),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        Row(children: [
+
+                          Image.asset(
+                            order.paymentMethod == 'cash_on_delivery' ? Images.codIcon : order.paymentMethod == 'wallet' ? Images.wallet : Images.digitalPayment,
+                            width: 20, height: 20,
+                            color: Theme.of(context).textTheme.bodyMedium!.color,
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Expanded(
+                            child: Text(
+                              order.paymentMethod == 'cash_on_delivery' ? 'cash'.tr
+                                  : order.paymentMethod == 'wallet' ? 'wallet'.tr : 'digital'.tr,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            ),
+                          ),
+
+                        ]),
+                      ]),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
                     // Total
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),

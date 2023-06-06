@@ -375,6 +375,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<void> placePrescriptionOrder(int? storeId, int? zoneID, double? distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
+      String dmTips, String deliveryInstruction,
       Function(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double maxCodAmount) callback,  double orderAmount, double maxCodAmount) async {
 
     List<MultipartBody> multiParts = [];
@@ -383,7 +384,7 @@ class OrderController extends GetxController implements GetxService {
     }
     _isLoading = true;
     update();
-    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, multiParts);
+    Response response = await orderRepo.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, multiParts, dmTips, deliveryInstruction);
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body['message'];

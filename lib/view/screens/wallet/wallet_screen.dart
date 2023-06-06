@@ -198,7 +198,7 @@ class WalletShimmer extends StatelessWidget {
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisSpacing: 50,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-        childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.43,
+        childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.3,
         crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
       ),
       physics:  const NeverScrollableScrollPhysics(),

@@ -202,4 +202,6 @@ class Images {
   static const String nonVegImage = 'assets/image/non_veg.png';
   static const String nonVegLogo = 'assets/image/non_veg_logo.png';
   static const String vegLogo = 'assets/image/vegetarian.png';
+  static const String chatOrderDetails = 'assets/image/chat_order_details.png';
+  static const String phoneOrderDetails = 'assets/image/phone_order_details.png';
 }

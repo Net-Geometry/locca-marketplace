@@ -409,6 +409,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               JustTheTooltip(
                 backgroundColor: Colors.black87,
                 controller: tooltipController1,
+                preferredDirection: AxisDirection.right,
+                tailLength: 14,
+                tailBaseWidth: 20,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('prescription_tool_tip'.tr, style: robotoRegular.copyWith(color: Colors.white)),
@@ -676,6 +679,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               JustTheTooltip(
                 backgroundColor: Colors.black87,
                 controller: tooltipController2,
+                preferredDirection: AxisDirection.right,
+                tailLength: 14,
+                tailBaseWidth: 20,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('schedule_time_tool_tip'.tr,style: robotoRegular.copyWith(color: Colors.white)),
@@ -878,9 +884,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             );
           },
         ) : const SizedBox(),
-        SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+        // SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-        ( widget.storeId == null && orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
+        ( orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
         Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -895,6 +901,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               JustTheTooltip(
                 backgroundColor: Colors.black87,
                 controller: tooltipController3,
+                preferredDirection: AxisDirection.right,
+                tailLength: 14,
+                tailBaseWidth: 20,
                 content: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,style: robotoRegular.copyWith(color: Colors.white)),
@@ -1156,7 +1165,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-            (widget.storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
+            (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('delivery_man_tips'.tr, style: robotoRegular),
@@ -1371,7 +1380,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text, storeController.pickedPrescriptions, _callback, 0, 0
+                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
+                storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
+                    ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
             );
           }
 
