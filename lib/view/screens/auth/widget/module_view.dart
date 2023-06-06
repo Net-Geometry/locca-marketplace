@@ -11,7 +11,7 @@ class ModuleViewWidget extends StatelessWidget {
     return GetBuilder<AuthController>(builder: (authController) {
       List<int> moduleIndexList = [];
       List<DropdownItem<int>> moduleList = [];
-      if(authController.moduleList != null) {
+      if(authController.moduleList != null && authController.moduleList!.length > 0) {
         for(int index=0; index < authController.moduleList!.length; index++) {
           if(authController.moduleList![index].moduleType != 'parcel') {
             moduleIndexList.add(index);
@@ -33,6 +33,8 @@ class ModuleViewWidget extends StatelessWidget {
         child: CustomDropdown<int>(
           onChange: (int? value, int index) {
             authController.selectModuleIndex(value);
+
+            print('----------------> ${authController.selectedModuleIndex}');
           },
           dropdownButtonStyle: DropdownButtonStyle(
             height: 45,
@@ -50,7 +52,7 @@ class ModuleViewWidget extends StatelessWidget {
           items: moduleList,
           child: Padding(
             padding: const EdgeInsets.only(left: 8),
-            child: Text('${authController.moduleList![0].moduleType}'),
+            child: Text('select_module_type'.tr),
           ),
         ),
       ) : Center(child: Text('not_available_module'.tr));

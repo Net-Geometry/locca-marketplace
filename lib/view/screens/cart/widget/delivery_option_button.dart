@@ -21,6 +21,7 @@ class DeliveryOptionButton extends StatelessWidget {
           onTap: () {
             orderController.setOrderType(value);
             orderController.selectDelivery(index);
+            orderController.setInstruction(-1);
           },
           child: Container(
             decoration: BoxDecoration(

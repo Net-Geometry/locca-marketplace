@@ -58,6 +58,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     Get.find<AuthController>().storeStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().getZoneList();
+    Get.find<AuthController>().selectModuleIndex(-1, canUpdate: false);
   }
 
   @override
@@ -73,6 +74,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
       }),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<AuthController>(builder: (authController) {
+
+        print('--------1--------> ${authController.selectedModuleIndex}');
+        print('--------2--------> ${authController.selectedZoneIndex}');
         if(authController.storeAddress != null){
           _addressController.text = authController.storeAddress.toString();
         }
@@ -754,8 +758,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
           }
 
           if(authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context)){
-            if(name.isEmpty) {
+            if(authController.pickedLogo == null) {
+              showCustomSnackBar('select_store_logo'.tr);
+            }else if(authController.pickedCover == null) {
+              showCustomSnackBar('select_store_cover_photo'.tr);
+            }else if(name.isEmpty) {
               showCustomSnackBar('enter_store_name'.tr);
+            }else if(authController.selectedModuleIndex == -1) {
+              showCustomSnackBar('please_select_module_first'.tr);
+            }else if(authController.selectedZoneIndex == -1) {
+              showCustomSnackBar('please_select_zone'.tr);
             }else if(address.isEmpty) {
               showCustomSnackBar('enter_store_address'.tr);
             }else if(vat.isEmpty) {
@@ -768,10 +780,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
             }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
               showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-            }else if(authController.pickedLogo == null) {
-              showCustomSnackBar('select_store_logo'.tr);
-            }else if(authController.pickedCover == null) {
-              showCustomSnackBar('select_store_cover_photo'.tr);
             }else if(authController.restaurantLocation == null) {
               showCustomSnackBar('set_store_location'.tr);
             }else{

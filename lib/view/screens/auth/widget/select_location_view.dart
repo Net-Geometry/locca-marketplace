@@ -13,6 +13,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/auth/widget/module_view.dart';
 import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
 
@@ -30,6 +31,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
   final Set<Polygon> _polygons = HashSet<Polygon>();
   GoogleMapController? _mapController;
   GoogleMapController? _screenMapController;
+  bool isSelected = false;
 
   @override
   Widget build(BuildContext context) {
@@ -77,8 +79,12 @@ class _SelectLocationViewState extends State<SelectLocationView> {
             !widget.fromView ? CustomButton(
               buttonText: 'set_location'.tr,
               onPressed: () {
-                widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                Get.back();
+                try{
+                  widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
+                  Get.back();
+                }catch(_){
+                  Get.back();
+                }
               },
             ) : const SizedBox()
 
@@ -140,7 +146,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
         items: zoneList,
         child: Padding(
           padding: const EdgeInsets.only(left: 8),
-          child: Text('${authController.zoneList![0].name}'),
+          child: Text(authController.selectedZoneIndex == -1 ? 'select_zone'.tr : authController.zoneList![authController.selectedZoneIndex!].name.toString()),
         ),
       ),
     ) : Center(child: Text('service_not_available_in_this_area'.tr));
@@ -189,7 +195,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
           ),
           Center(child: Image.asset(Images.pickMarker, height: 50, width: 50)),
 
-          widget.fromView ? Positioned(top: 10, left: 10,
+           Positioned(top: 10, left: 10,
             child: InkWell(
               onTap: () async {
                 var p = await Get.dialog(LocationSearchDialog(mapController: widget.fromView ? _mapController : _screenMapController));
@@ -214,7 +220,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 child: Text('search'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
               ),
             ),
-          ) : const SizedBox(),
+          ),
 
           widget.fromView ? Positioned(
             top: 10, right: 0,

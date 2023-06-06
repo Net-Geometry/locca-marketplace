@@ -54,7 +54,7 @@ class CouponController extends GetxController implements GetxService {
       _coupon = CouponModel.fromJson(response.body);
       if(_coupon!.couponType == 'free_delivery') {
         if(deliveryCharge! > 0) {
-          if (_coupon!.minPurchase! < order) {
+          if (_coupon!.minPurchase! <= order) {
             _discount = 0;
             _freeDelivery = true;
           } else {
@@ -68,7 +68,7 @@ class CouponController extends GetxController implements GetxService {
           showCustomSnackBar('invalid_code_or'.tr);
         }
       }else {
-        if (_coupon!.minPurchase != null && _coupon!.minPurchase! < order) {
+        if (_coupon!.minPurchase != null && _coupon!.minPurchase! <= order) {
           if (_coupon!.discountType == 'percent') {
             if (_coupon!.maxDiscount != null && _coupon!.maxDiscount! > 0) {
               _discount = (_coupon!.discount! * order / 100) < _coupon!.maxDiscount! ? (_coupon!.discount! * order / 100) : _coupon!.maxDiscount;

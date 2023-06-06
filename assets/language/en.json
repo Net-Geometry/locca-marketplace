@@ -890,5 +890,9 @@
   "Avoid Calling Phone": "Avoid Calling Phone",
   "Come with no sound": "Come with no sound",
   "custom": "Custom",
-  "coupon_applied": "Coupon Applied"
+  "coupon_applied": "Coupon Applied",
+  "select_zone": "Select Zone",
+  "select_module_type": "Select Module Type",
+  "please_select_module_first": "Please select module first",
+  "please_select_zone": "Please select Zone"
 }

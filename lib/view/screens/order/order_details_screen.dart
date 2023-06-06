@@ -155,7 +155,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double subTotal = itemsPrice + addOns;
           double total = itemsPrice + addOns - discount! + (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips!;
 
-          print('skldjklgf-----order status==> : ${order?.orderStatus}');
           return orderController.orderDetails != null && order != null ? Column(children: [
 
             Expanded(child: Scrollbar(child: SingleChildScrollView(

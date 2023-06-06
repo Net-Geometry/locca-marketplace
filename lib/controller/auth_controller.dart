@@ -34,7 +34,7 @@ class AuthController extends GetxController implements GetxService {
   XFile? _pickedLogo;
   XFile? _pickedCover;
   List<ZoneModel>? _zoneList;
-  int? _selectedZoneIndex = 0;
+  int? _selectedZoneIndex = -1;
   LatLng? _restaurantLocation;
   List<int>? _zoneIds;
   XFile? _pickedImage;
@@ -44,7 +44,7 @@ class AuthController extends GetxController implements GetxService {
   final List<String?> _dmTypeList = ['freelancer', 'salary_based'];
   int _dmTypeIndex = 0;
   List<ModuleModel>? _moduleList;
-  int? _selectedModuleIndex = 0;
+  int? _selectedModuleIndex = -1;
   List<DeliveryManVehicleModel>? _vehicles;
   List<int?>? _vehicleIds;
   int? _vehicleIndex = 0;
@@ -484,7 +484,7 @@ class AuthController extends GetxController implements GetxService {
   Future<void> getZoneList() async {
     _pickedLogo = null;
     _pickedCover = null;
-    _selectedZoneIndex = 0;
+    _selectedZoneIndex = -1;
     _restaurantLocation = null;
     _zoneIds = null;
     Response response = await authRepo.getZoneList();
@@ -502,10 +502,12 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> setZoneIndex(int? index) async {
+  Future<void> setZoneIndex(int? index, {bool canUpdate = true}) async {
     _selectedZoneIndex = index;
-    await getModules(zoneList![selectedZoneIndex!].id);
-    update();
+    if(canUpdate){
+      await getModules(zoneList![selectedZoneIndex!].id);
+      update();
+    }
   }
 
   void setLocation(LatLng location) async {
@@ -646,9 +648,11 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  void selectModuleIndex(int? index) {
+  void selectModuleIndex(int? index, {canUpdate = true}) {
     _selectedModuleIndex = index;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
   Future<void> getModules(int? zoneId) async {

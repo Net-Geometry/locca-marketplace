@@ -657,9 +657,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
 
         //delivery instruction
-        const DeliveryInstructionView(),
+        orderController.orderType != 'take_away' ? const DeliveryInstructionView() : const SizedBox(),
 
-        const SizedBox(height: Dimensions.paddingSizeSmall),
+        SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
 
         // Time Slot
         widget.storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Container(
@@ -822,7 +822,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                                 ),
                                 borderSide: BorderSide.none,
                               ),
-                              prefixIcon: Icon(Icons.local_offer_outlined, color: Theme.of(context).primaryColor)
+                              prefixIcon: Padding(
+                                padding: const EdgeInsets.all( 15),
+                                child: Image.asset(Images.couponIcon, height: 10, width: 20, color: Theme.of(context).primaryColor),
+                              ),
                           ),
                         ),
                       ),
