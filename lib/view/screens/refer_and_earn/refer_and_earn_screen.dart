@@ -131,17 +131,17 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       Wrap(children: [
-                        InkWell(
-                          onTap: () => onButtonTap(ShareType.messenger, userController.userInfoModel!.refCode!),
-                            child: Image.asset(Images.messengerIcon, height: 40, width: 40),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                        InkWell(
-                          onTap: () => onButtonTap(ShareType.whatsapp, userController.userInfoModel!.refCode!),
-                            child: Image.asset(Images.whatsappIcon, height: 40, width: 40),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        // InkWell(
+                        //   onTap: () => onButtonTap(ShareType.messenger, userController.userInfoModel!.refCode!),
+                        //     child: Image.asset(Images.messengerIcon, height: 40, width: 40),
+                        // ),
+                        // const SizedBox(width: Dimensions.paddingSizeSmall),
+                        //
+                        // InkWell(
+                        //   onTap: () => onButtonTap(ShareType.whatsapp, userController.userInfoModel!.refCode!),
+                        //     child: Image.asset(Images.whatsappIcon, height: 40, width: 40),
+                        // ),
+                        // const SizedBox(width: Dimensions.paddingSizeSmall),
 
                         InkWell(
                           onTap: () => Share.share('${'this_is_my_refer_code'.tr}: ${userController.userInfoModel!.refCode}'),
