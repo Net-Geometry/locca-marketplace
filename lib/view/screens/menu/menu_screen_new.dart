@@ -32,7 +32,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
         builder: (userController) {
           final bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
-          return Column(children: [
+          return userController.userInfoModel != null ? Column(children: [
 
             Container(
               decoration: BoxDecoration(color: Theme.of(context).primaryColor),
@@ -261,7 +261,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                 ]),
               ),
             )),
-          ]);
+          ]) : const Center(child: CircularProgressIndicator());
         }
       ),
     );

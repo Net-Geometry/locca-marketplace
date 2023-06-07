@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
@@ -95,7 +96,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()) {
-      print('----store id----> ${widget.storeId}');
 
       _streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       _houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
@@ -151,6 +151,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       body: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = [];
+          address = [];
           
           addressList.add(DropdownItem<int>(value: 0, child: SizedBox(
             width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
@@ -305,7 +306,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
               tax = PriceConverter.toFixed(tax);
               deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
-              double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax) + orderController.tips;
+              double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax) +  (orderController.orderType != 'take_away' ? orderController.tips : 0);
               total = PriceConverter.toFixed(total);
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
@@ -587,16 +588,16 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 onChange: (int? value, int index) {
                   orderController.getDistanceInKM(
                     LatLng(
-                      double.parse(index == 0 ? locationController.getUserAddress()!.latitude! : address[index].latitude!),
-                      double.parse(index == 0 ? locationController.getUserAddress()!.longitude! : address[index].longitude!),
+                      double.parse(address[index].latitude!),
+                      double.parse(address[index].longitude!),
                     ),
                     LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                   );
                   orderController.setAddressIndex(index);
 
-                  _streetNumberController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.streetNumber ?? '' : address[orderController.addressIndex!].streetNumber ?? '';
-                  _houseController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.house ?? '' : address[orderController.addressIndex!].house ?? '';
-                  _floorController.text = orderController.addressIndex == 0 ? locationController.getUserAddress()!.floor ?? '' : address[orderController.addressIndex!].floor ?? '';
+                  _streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
+                  _houseController.text = address[orderController.addressIndex!].house ?? '';
+                  _floorController.text = address[orderController.addressIndex!].floor ?? '';
 
                 },
                 dropdownButtonStyle: DropdownButtonStyle(
@@ -1165,14 +1166,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-            (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
+            (orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('delivery_man_tips'.tr, style: robotoRegular),
                 Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
               ],
             ) : const SizedBox.shrink(),
-            SizedBox(height: Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+            SizedBox(height: orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('delivery_fee'.tr, style: robotoRegular),
@@ -1250,7 +1251,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
-      Get.find<OrderController>().updateTips(-1, notify: false);
+      Get.find<OrderController>().updateTips(Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false);
     }else {
       showCustomSnackBar(message);
     }
@@ -1321,8 +1322,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
         else {
 
-          AddressModel? finalAddress = orderController.addressIndex == 0 ? Get.find<LocationController>().getUserAddress()
-              : address[orderController.addressIndex!];
+          AddressModel? finalAddress = address[orderController.addressIndex!];
 
           if(widget.storeId == null){
             List<Cart> carts = [];
@@ -1367,7 +1367,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                   && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
               storeId: _cartList![0]!.item!.storeId,
-              address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+              address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
               contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                   '${Get.find<UserController>().userInfoModel!.lName}',
               contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
@@ -1380,7 +1380,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }else{
 
             orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
+                finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
                 storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
                     ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
             );

@@ -163,14 +163,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                         ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: authController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
-                            authController.pickedImage!.path, width: 140, height: 140, fit: BoxFit.cover,
+                            authController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
                           ) : Image.file(
-                            File(authController.pickedImage!.path), width: 140, height: 140, fit: BoxFit.cover,
+                            File(authController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
                           ) : SizedBox(
-                            width: 140, height: 140,
+                            width: 150, height: 120,
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                              Icon(Icons.photo_camera, size: 26, color: Theme.of(context).disabledColor),
+                              Icon(Icons.photo_camera, size: 38, color: Theme.of(context).disabledColor),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
 
                               Text(
@@ -196,7 +196,12 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                               child: Visibility(
                                 visible: authController.pickedImage != null,
                                 child: Center(
-                                  child: Container(),
+                                  child: Container(
+                                    margin: const EdgeInsets.all(25),
+                                    decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                                    child: const Icon(Icons.camera_alt, color: Colors.white),
+                                  ),
                                 ),
                               ),
                             ),
@@ -294,7 +299,18 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       ),
 
                       authController.showPassView ? const PassView() : const SizedBox(),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
+                      CustomTextField(
+                        titleText: 'confirm_password'.tr,
+                        hintText: '',
+                        controller: _confirmPasswordController,
+                        focusNode: _confirmPasswordNode,
+                        inputAction: TextInputAction.done,
+                        inputType: TextInputType.visiblePassword,
+                        prefixIcon: Icons.lock,
+                        isPassword: true,
+                      )
                     ]),
                   ),
 
@@ -303,29 +319,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                     child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, children: [
 
                       Row(children: [
-                        Expanded(child: /*Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                          decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                          ),
-                          child: DropdownButton<String>(
-                            value: authController.dmTypeList[authController.dmTypeIndex],
-                            items: authController.dmTypeList.map((String? value) {
-                              return DropdownMenuItem<String>(
-                                value: value,
-                                child: Text(value!.tr),
-                              );
-                            }).toList(),
-                            onChanged: (value) {
-                              authController.setDMTypeIndex(value, true);
-                            },
-                            isExpanded: true,
-                            underline: const SizedBox(),
-                          ),
-                        )*/
-                        Container(
+                        Expanded(child: Container(
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               color: Theme.of(context).cardColor,
@@ -977,6 +971,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
               String email = _emailController.text.trim();
               String phone = _phoneController.text.trim();
               String password = _passwordController.text.trim();
+              String confirmPassword = _confirmPasswordController.text.trim();
               String numberWithCountryCode = _countryDialCode!+phone;
               bool isValid = GetPlatform.isAndroid ? false : true;
               if(GetPlatform.isAndroid) {
@@ -1003,6 +998,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 showCustomSnackBar('enter_a_valid_phone_number'.tr);
               }else if(password.isEmpty) {
                 showCustomSnackBar('enter_password_for_delivery_man'.tr);
+              }else if(password != confirmPassword) {
+                showCustomSnackBar('confirm_password_does_not_matched'.tr);
               }else if(!authController.spatialCheck || !authController.lowercaseCheck || !authController.uppercaseCheck || !authController.numberCheck || !authController.lengthCheck) {
                 showCustomSnackBar('provide_valid_password'.tr);
               }else {

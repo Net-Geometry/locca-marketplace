@@ -75,8 +75,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<AuthController>(builder: (authController) {
 
-        print('--------1--------> ${authController.selectedModuleIndex}');
-        print('--------2--------> ${authController.selectedZoneIndex}');
         if(authController.storeAddress != null){
           _addressController.text = authController.storeAddress.toString();
         }

@@ -257,7 +257,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                   CustomButton(
                     buttonText: 'sign_up'.tr,
                     isLoading: authController.isLoading,
-                    onPressed: authController.isLoading ? (){} : authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
+                    onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,
                   ),
 
                   const SizedBox(height: Dimensions.paddingSizeExtraLarge),
