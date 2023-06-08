@@ -2,7 +2,6 @@ import 'package:flutter/rendering.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
@@ -44,7 +43,6 @@ class StoreScreen extends StatefulWidget {
 
 class _StoreScreenState extends State<StoreScreen> {
   final ScrollController scrollController = ScrollController();
-  final bool _ltr = Get.find<LocalizationController>().isLtr;
 
   @override
   void initState() {
@@ -483,7 +481,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : StoreDescriptionView(store: store),
-                  store!.discount != null ? Container(
+                  store.discount != null ? Container(
                     width: context.width,
                     margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                     decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor),

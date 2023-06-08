@@ -689,15 +689,19 @@ class NewVariationView extends StatelessWidget {
 
               Container(
                 decoration: BoxDecoration(
-                  color: item!.foodVariations![index].required! && item!.foodVariations![index].min! > selectedCount ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
+                  color: item!.foodVariations![index].required! && (item!.foodVariations![index].multiSelect! ? item!.foodVariations![index].min! : 1) > selectedCount ? Theme.of(context).colorScheme.error.withOpacity(0.1) : Theme.of(context).disabledColor.withOpacity(0.1),
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
 
                 child: Text(
-                  item!.foodVariations![index].required! ? item!.foodVariations![index].min! <= selectedCount ? 'completed'.tr : 'required'.tr : 'optional'.tr,
+                  item!.foodVariations![index].required!
+                      ? (item!.foodVariations![index].multiSelect! ? item!.foodVariations![index].min! : 1) <= selectedCount ? 'completed'.tr : 'required'.tr
+                      : 'optional'.tr,
                   style: robotoRegular.copyWith(
-                    color: item!.foodVariations![index].required! ? item!.foodVariations![index].min! <= selectedCount ? Theme.of(context).hintColor : Theme.of(context).colorScheme.error : Theme.of(context).hintColor,
+                    color: item!.foodVariations![index].required!
+                        ? (item!.foodVariations![index].multiSelect! ? item!.foodVariations![index].min! : 1) <= selectedCount ? Theme.of(context).hintColor : Theme.of(context).colorScheme.error
+                        : Theme.of(context).hintColor,
                     fontSize: Dimensions.fontSizeSmall,
                   ),
                 ),

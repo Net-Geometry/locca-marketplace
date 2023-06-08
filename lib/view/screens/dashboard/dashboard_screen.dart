@@ -79,7 +79,6 @@ class DashboardScreenState extends State<DashboardScreen> {
       const CartScreen(fromNav: true),
       const OrderScreen(),
       const MenuScreenNew()
-      // Container(),
     ];
 
     Future.delayed(const Duration(seconds: 1), () {

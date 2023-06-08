@@ -1,6 +1,5 @@
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -28,7 +27,6 @@ class CategoryItemScreen extends StatefulWidget {
 class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProviderStateMixin {
   final ScrollController scrollController = ScrollController();
   final ScrollController storeScrollController = ScrollController();
-  final bool _ltr = Get.find<LocalizationController>().isLtr;
   TabController? _tabController;
   final scaffoldKey = GlobalKey<ScaffoldState>();
 

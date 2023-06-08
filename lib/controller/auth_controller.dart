@@ -116,7 +116,7 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
-  void validPassCheck(String pass, {bool isUpdate = true}){
+  void validPassCheck(String pass, {bool isUpdate = true}) {
     _lengthCheck = false;
     _numberCheck = false;
     _uppercaseCheck = false;
@@ -126,13 +126,13 @@ class AuthController extends GetxController implements GetxService {
     if(pass.length > 7){
       _lengthCheck = true;
     }
-    if(pass.contains(RegExp(r'[a-z]'))){
+    if(pass.contains(RegExp(r'[a-z]'))) {
       _lowercaseCheck = true;
     }
     if(pass.contains(RegExp(r'[A-Z]'))){
       _uppercaseCheck = true;
     }
-    if(pass.contains(RegExp(r'[ .!@#$&*~&^%]'))){
+    if(pass.contains(RegExp(r'[ .!@#$&*~^%]'))){
       _spatialCheck = true;
     }
     if(pass.contains(RegExp(r'[\d+]'))){

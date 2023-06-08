@@ -214,8 +214,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                               GetBuilder<UserController>(builder: (userController) {
                                 return (userController.userInfoModel != null && userController.userInfoModel!.userInfo != null
-                                    && conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
-                                    && conversation.conversations![index]!.unreadMessageCount! > 0) ? Positioned(
+                                && conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
+                                && conversation.conversations![index]!.unreadMessageCount! > 0) ? Positioned(
                                   right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
                                   child: Container(
                                     padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),

@@ -71,7 +71,6 @@ class CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    print('-----=> ${widget.hintText.isEmpty || !ResponsiveHelper.isDesktop(context)}');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -125,6 +124,7 @@ class CustomTextFieldState extends State<CustomTextField> {
                 padding: const EdgeInsets.only(left: 5),
                 child: Center(
                 child: CodePickerWidget(
+                  boxDecoration: BoxDecoration(color: Theme.of(context).cardColor),
                   flagWidth: 25,
                   padding: EdgeInsets.zero,
                   onChanged: widget.onCountryChanged,

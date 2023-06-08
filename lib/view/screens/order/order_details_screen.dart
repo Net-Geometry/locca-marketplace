@@ -104,30 +104,30 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         backgroundColor: Theme.of(context).cardColor,
         body: GetBuilder<OrderController>(builder: (orderController) {
-          double? deliveryCharge = 0;
+          double deliveryCharge = 0;
           double itemsPrice = 0;
-          double? discount = 0;
-          double? couponDiscount = 0;
-          double? tax = 0;
+          double discount = 0;
+          double couponDiscount = 0;
+          double tax = 0;
           double addOns = 0;
-          double? dmTips = 0;
+          double dmTips = 0;
           OrderModel? order = orderController.trackModel;
           bool parcel = false;
-          bool? prescriptionOrder = false;
-          bool? taxIncluded = false;
+          bool prescriptionOrder = false;
+          bool taxIncluded = false;
           bool ongoing = false;
           if(orderController.orderDetails != null  && order != null) {
             parcel = order.orderType == 'parcel';
-            prescriptionOrder = order.prescriptionOrder;
-            deliveryCharge = order.deliveryCharge;
-            couponDiscount = order.couponDiscountAmount;
-            discount = order.storeDiscountAmount;
-            tax = order.totalTaxAmount;
-            dmTips = order.dmTips;
-            taxIncluded = order.taxStatus;
-            if(prescriptionOrder!){
+            prescriptionOrder = order.prescriptionOrder!;
+            deliveryCharge = order.deliveryCharge!;
+            couponDiscount = order.couponDiscountAmount!;
+            discount = order.storeDiscountAmount!;
+            tax = order.totalTaxAmount!;
+            dmTips = order.dmTips!;
+            taxIncluded = order.taxStatus!;
+            if(prescriptionOrder){
               double orderAmount = order.orderAmount ?? 0;
-              itemsPrice = (orderAmount + discount!) - (tax! + deliveryCharge! );
+              itemsPrice = (orderAmount + discount) - (taxIncluded ? 0 : tax + deliveryCharge);
             } else{
               for(OrderDetailsModel orderDetails in orderController.orderDetails!) {
                 for(AddOn addOn in orderDetails.addOns!) {
@@ -156,7 +156,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 && order.orderStatus != 'refund_request_canceled' );
           }
           double subTotal = itemsPrice + addOns;
-          double total = itemsPrice + addOns - discount! + (taxIncluded! ? 0 : tax!) + deliveryCharge! - couponDiscount! + dmTips!;
+          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips;
 
           return orderController.orderDetails != null && order != null ? Column(children: [
 

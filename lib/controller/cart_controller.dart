@@ -24,7 +24,7 @@ class CartController extends GetxController implements GetxService {
   double _addOns = 0;
   List<List<AddOns>> _addOnsList = [];
   List<bool> _availableList = [];
-  List<String> notAvailableList = ['Remove it from my cart', 'Cancel entire order', 'Call Me'];
+  List<String> notAvailableList = ['Remove it from my cart', 'I’ll wait until it’s restocked', 'Please cancel the order', 'Call me ASAP', 'Notify me when it’s back'];
   bool _addCutlery = false;
   int _notAvailableIndex = -1;
 

@@ -115,7 +115,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                 ),
               ),
 
-              (widget.password.isNotEmpty) ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(
                   'did_not_receive_the_code'.tr,
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
@@ -144,7 +144,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                   } : null,
                   child: Text('${'resend'.tr}${_seconds > 0 ? ' ($_seconds)' : ''}'),
                 ),
-              ]) : const SizedBox(),
+              ]),
 
               authController.verificationCode.length == 4 ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),

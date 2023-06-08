@@ -14,6 +14,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/menu/widget/portion_widget.dart';
 class MenuScreenNew extends StatefulWidget {
   const MenuScreenNew({Key? key}) : super(key: key);
@@ -32,7 +33,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
         builder: (userController) {
           final bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
-          return userController.userInfoModel != null ? Column(children: [
+          return Column(children: [
 
             Container(
               decoration: BoxDecoration(color: Theme.of(context).primaryColor),
@@ -69,9 +70,18 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                       isLoggedIn ? Text(
                         DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                      ) : Text(
-                        'login_to_view_all_feature'.tr,
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                      ) : InkWell(
+                        onTap: () async {
+                          if(!ResponsiveHelper.isDesktop(context)) {
+                            await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                          }else{
+                            Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
+                          }
+                        },
+                        child: Text(
+                          'login_to_view_all_feature'.tr,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        ),
                       ) ,
 
                     ]),
@@ -261,7 +271,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                 ]),
               ),
             )),
-          ]) : const Center(child: CircularProgressIndicator());
+          ]);
         }
       ),
     );

@@ -89,7 +89,9 @@ class SignInScreenState extends State<SignInScreen> {
         appBar: (ResponsiveHelper.isDesktop(context) ? null : !widget.exitFromApp ? AppBar(leading: IconButton(
           onPressed: () => Get.back(),
           icon: Icon(Icons.arrow_back_ios_rounded, color: Theme.of(context).textTheme.bodyLarge!.color),
-        ), elevation: 0, backgroundColor: Colors.transparent) : null),
+        ), elevation: 0, backgroundColor: Colors.transparent,
+        actions: const [SizedBox()],
+        ) : null),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Scrollbar(
           child: Center(
@@ -137,8 +139,7 @@ class SignInScreenState extends State<SignInScreen> {
                         onCountryChanged: (CountryCode countryCode) {
                           _countryDialCode = countryCode.dialCode;
                         },
-                        countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                            : Get.find<LocalizationController>().locale.countryCode,
+                        countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
