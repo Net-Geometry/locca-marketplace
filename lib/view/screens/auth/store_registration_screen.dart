@@ -1,13 +1,17 @@
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/store_body.dart';
+import 'package:sixam_mart/data/model/body/translation.dart';
+import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -29,8 +33,8 @@ class StoreRegistrationScreen extends StatefulWidget {
 }
 
 class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
-  final TextEditingController _nameController = TextEditingController();
-  final TextEditingController _addressController = TextEditingController();
+  final List<TextEditingController> _nameController = [];
+  final List<TextEditingController> _addressController = [];
   final TextEditingController _vatController = TextEditingController();
   final TextEditingController _fNameController = TextEditingController();
   final TextEditingController _lNameController = TextEditingController();
@@ -38,8 +42,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   final TextEditingController _confirmPasswordController = TextEditingController();
-  final FocusNode _nameFocus = FocusNode();
-  final FocusNode _addressFocus = FocusNode();
+  final List<FocusNode> _nameFocus = [];
+  final List<FocusNode> _addressFocus = [];
   final FocusNode _vatFocus = FocusNode();
   final FocusNode _fNameFocus = FocusNode();
   final FocusNode _lNameFocus = FocusNode();
@@ -47,6 +51,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
   final FocusNode _emailFocus = FocusNode();
   final FocusNode _passwordFocus = FocusNode();
   final FocusNode _confirmPasswordFocus = FocusNode();
+  final List<Language>? _languageList = Get.find<SplashController>().configModel!.language;
 
   String? _countryDialCode;
   bool firstTime = true;
@@ -56,6 +61,15 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     super.initState();
 
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+    for (var language in _languageList!) {
+      if (kDebugMode) {
+        print(language);
+      }
+      _nameController.add(TextEditingController());
+      _addressController.add(TextEditingController());
+      _nameFocus.add(FocusNode());
+      _addressFocus.add(FocusNode());
+    }
     Get.find<AuthController>().storeStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().getZoneList();
     Get.find<AuthController>().selectModuleIndex(-1, canUpdate: false);
@@ -75,8 +89,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<AuthController>(builder: (authController) {
 
-        if(authController.storeAddress != null){
-          _addressController.text = authController.storeAddress.toString();
+        if(authController.storeAddress != null && _languageList!.isNotEmpty){
+          _addressController[0].text = authController.storeAddress.toString();
         }
 
           return Column(children: [
@@ -220,29 +234,47 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                           ]),
                           const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          CustomTextField(
-                            titleText: 'store_name'.tr,
-                            controller: _nameController,
-                            focusNode: _nameFocus,
-                            nextFocus: _addressFocus,
-                            inputType: TextInputType.name,
-                            capitalization: TextCapitalization.words,
+                          ListView.builder(
+                            itemCount: _languageList!.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge),
+                                child: CustomTextField(
+                                  titleText: '${'store_name'.tr} (${_languageList![index].value!})',
+                                  controller: _nameController[index],
+                                  focusNode: _nameFocus[index],
+                                  nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
+                                  inputType: TextInputType.name,
+                                  capitalization: TextCapitalization.words,
+                                ),
+                              );
+                            }
                           ),
-                          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                           authController.zoneList != null ? const SelectLocationView(fromView: true) : const Center(child: CircularProgressIndicator()),
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                          CustomTextField(
-                            titleText: 'store_address'.tr,
-                            controller: _addressController,
-                            focusNode: _addressFocus,
-                            nextFocus: _vatFocus,
-                            inputType: TextInputType.text,
-                            capitalization: TextCapitalization.sentences,
-                            maxLines: 3,
+                          ListView.builder(
+                            itemCount: _languageList!.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, index) {
+                              return Padding(
+                                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge),
+                                child: CustomTextField(
+                                  titleText: '${'store_address'.tr} (${_languageList![index].value!})',
+                                  controller: _addressController[index],
+                                  focusNode: _addressFocus[index],
+                                  nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
+                                  inputType: TextInputType.text,
+                                  capitalization: TextCapitalization.sentences,
+                                  maxLines: 3,
+                                ),
+                              );
+                            }
                           ),
-                          const SizedBox(height: Dimensions.paddingSizeLarge),
 
                           CustomTextField(
                             titleText: 'vat_tax'.tr,
@@ -402,14 +434,19 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
             Row(children: [
               Expanded(child: Column(children: [
-                CustomTextField(
-                  titleText: 'store_name'.tr,
-                  controller: _nameController,
-                  focusNode: _nameFocus,
-                  nextFocus: _addressFocus,
-                  inputType: TextInputType.name,
-                  capitalization: TextCapitalization.words,
-                  showTitle: true,
+                ListView.builder(
+                  itemCount: _languageList!.length,
+                  itemBuilder: (context, index) {
+                    return CustomTextField(
+                      titleText: 'store_name'.tr,
+                      controller: _nameController[index],
+                      focusNode: _nameFocus[index],
+                      nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
+                      inputType: TextInputType.name,
+                      capitalization: TextCapitalization.words,
+                      showTitle: true,
+                    );
+                  }
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -572,15 +609,20 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
             authController.zoneList != null ? const SelectLocationView(fromView: true) : const Center(child: CircularProgressIndicator()),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            CustomTextField(
-              titleText: 'store_address'.tr,
-              controller: _addressController,
-              focusNode: _addressFocus,
-              nextFocus: _vatFocus,
-              inputType: TextInputType.text,
-              capitalization: TextCapitalization.sentences,
-              maxLines: 3,
-              showTitle: ResponsiveHelper.isDesktop(context),
+            ListView.builder(
+              itemCount: _languageList!.length,
+              itemBuilder: (context, index) {
+                return CustomTextField(
+                  titleText: 'store_address'.tr,
+                  controller: _addressController[index],
+                  focusNode: _addressFocus[index],
+                  nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
+                  inputType: TextInputType.text,
+                  capitalization: TextCapitalization.sentences,
+                  maxLines: 3,
+                  showTitle: ResponsiveHelper.isDesktop(context),
+                );
+              }
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),
           ]),
@@ -735,8 +777,15 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
         margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
         buttonText: authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
         onPressed: () {
-          String name = _nameController.text.trim();
-          String address = _addressController.text.trim();
+          bool defaultDataNull = false;
+          for(int index=0; index<_languageList!.length; index++) {
+            if(_languageList![index].key == 'en') {
+              if (_nameController[index].text.trim().isEmpty || _addressController[index].text.trim().isEmpty) {
+                defaultDataNull = true;
+              }
+              break;
+            }
+          }
           String vat = _vatController.text.trim();
           String minTime = authController.storeMinTime;
           String maxTime = authController.storeMaxTime;
@@ -760,15 +809,15 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               showCustomSnackBar('select_store_logo'.tr);
             }else if(authController.pickedCover == null) {
               showCustomSnackBar('select_store_cover_photo'.tr);
-            }else if(name.isEmpty) {
+            }else if(defaultDataNull) {
               showCustomSnackBar('enter_store_name'.tr);
             }else if(authController.selectedModuleIndex == -1) {
               showCustomSnackBar('please_select_module_first'.tr);
             }else if(authController.selectedZoneIndex == -1) {
               showCustomSnackBar('please_select_zone'.tr);
-            }else if(address.isEmpty) {
+            }/*else if(address.isEmpty) {
               showCustomSnackBar('enter_store_address'.tr);
-            }else if(vat.isEmpty) {
+            }*/else if(vat.isEmpty) {
               showCustomSnackBar('enter_vat_amount'.tr);
             }else if(minTime.isEmpty) {
               showCustomSnackBar('enter_minimum_delivery_time'.tr);
@@ -786,11 +835,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
             }
           }else{
             if(ResponsiveHelper.isDesktop(context)){
-              if(name.isEmpty) {
+              if(defaultDataNull) {
                 showCustomSnackBar('enter_store_name'.tr);
-              }else if(address.isEmpty) {
+              }/*else if(address.isEmpty) {
                 showCustomSnackBar('enter_store_address'.tr);
-              }else if(vat.isEmpty) {
+              }*/else if(vat.isEmpty) {
                 showCustomSnackBar('enter_vat_amount'.tr);
               }else if(minTime.isEmpty) {
                 showCustomSnackBar('enter_minimum_delivery_time'.tr);
@@ -825,8 +874,22 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
             }else if(password != confirmPassword) {
               showCustomSnackBar('confirm_password_does_not_matched'.tr);
             }else {
+              List<Translation> translation = [];
+              for(int index=0; index<_languageList!.length; index++) {
+                translation.add(Translation(
+                  locale: _languageList![index].key, key: 'name',
+                  value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
+                      : _nameController[0].text.trim(),
+                ));
+                translation.add(Translation(
+                  locale: _languageList![index].key, key: 'address',
+                  value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
+                      : _addressController[0].text.trim(),
+                ));
+              }
+
               authController.registerStore(StoreBody(
-                storeName: name, storeAddress: address, tax: vat, minDeliveryTime: minTime,
+                translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
                 maxDeliveryTime: maxTime, lat: authController.restaurantLocation!.latitude.toString(), email: email,
                 lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: phone,
                 password: password, zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),

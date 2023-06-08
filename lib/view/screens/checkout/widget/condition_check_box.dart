@@ -15,8 +15,7 @@ class CheckoutCondition extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool activeRefund = Get.find<SplashController>().configModel!.refundPolicyStatus == 1;
-    print('----------------------> ${Get.find<SplashController>().configModel!.refundPolicyStatus} / $activeRefund');
+    bool activeRefund = Get.find<SplashController>().configModel!.refundActiveStatus!;
     return Row(children: [
       // SizedBox(
       //   width: 24.0,
