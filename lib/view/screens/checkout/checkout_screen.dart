@@ -384,7 +384,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   Widget topSection(StoreController storeController, double charge, double deliveryCharge, OrderController orderController,
       LocationController locationController, List<DropdownItem<int>> addressList, bool tomorrowClosed, bool todayClosed, Module? module,
-      double price, double discount, double addOns){
+      double price, double discount, double addOns) {
+    bool takeAway = orderController.orderType == 'take_away';
 
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
@@ -520,18 +521,17 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               widget.storeId != null ? DeliveryOptionButton(
-                value: 'delivery', title: 'home_delivery'.tr, charge: charge, isFree: storeController.store!.freeDelivery,
-                index: 0,
+                value: 'delivery', title: 'home_delivery'.tr, charge: charge,
+                isFree: storeController.store!.freeDelivery,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
                 storeController.store!.delivery! ? DeliveryOptionButton(
-                  value: 'delivery', title: 'home_delivery'.tr, charge: charge, isFree: storeController.store!.freeDelivery,
-                  index: 0,
+                  value: 'delivery', title: 'home_delivery'.tr, charge: charge,
+                  isFree: storeController.store!.freeDelivery,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 storeController.store!.takeAway! ? DeliveryOptionButton(
                   value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,
-                  index: 1,
                 ) : const SizedBox(),
               ]),
               ),
@@ -540,15 +540,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        orderController.orderType != 'take_away' ? Center(child: Text('${'delivery_charge'.tr}: ${
-            (orderController.deliverySelectIndex == 0 ? storeController.store!.freeDelivery! : true) ? 'free'.tr
-                : orderController.distance != -1 ? PriceConverter.convertPrice(orderController.deliverySelectIndex == 0 ? charge : deliveryCharge)
-                : 'calculating'.tr}',
-            textDirection: TextDirection.ltr,
+        !takeAway ? Center(child: Text(
+          '${'delivery_charge'.tr}: ${storeController.store!.freeDelivery! ? 'free'.tr
+              : orderController.distance != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr}',
+          textDirection: TextDirection.ltr,
         )) : const SizedBox(),
-        SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeLarge : 0),
+        SizedBox(height: !takeAway ? Dimensions.paddingSizeLarge : 0),
 
-        orderController.orderType != 'take_away' ? Container(
+        !takeAway ? Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -657,12 +656,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: Dimensions.paddingSizeLarge),
           ]),
         ) : const SizedBox(),
-        SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
 
         //delivery instruction
-        orderController.orderType != 'take_away' ? const DeliveryInstructionView() : const SizedBox(),
+        !takeAway ? const DeliveryInstructionView() : const SizedBox(),
 
-        SizedBox(height: orderController.orderType != 'take_away' ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
 
         // Time Slot
         widget.storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Container(
@@ -886,8 +885,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         ) : const SizedBox(),
         // SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-        ( orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
-        Container(
+        (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -994,7 +992,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               InkWell(
-                onTap: (){
+                onTap: () {
                   orderController.updateTips(0);
                   orderController.showTipsField();
                 },
@@ -1012,7 +1010,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
           ]),
         ) : const SizedBox.shrink(),
-        SizedBox(height: (orderController.orderType != 'take_away' && widget.storeId == null
+        SizedBox(height: (!takeAway && widget.storeId == null
             && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeSmall : 0),
 
 
@@ -1023,7 +1021,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   Widget bottomSection(OrderController orderController, double total, Module module,
       double subTotal, double discount, CouponController couponController, bool taxIncluded, double tax,
       double deliveryCharge, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
-      double orderAmount, double maxCodOrderAmount){
+      double orderAmount, double maxCodOrderAmount) {
+    bool takeAway = orderController.orderType == 'take_away';
+
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -1165,14 +1165,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-            (orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
+            (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text('delivery_man_tips'.tr, style: robotoRegular),
                 Text('(+) ${PriceConverter.convertPrice(orderController.tips)}', style: robotoRegular, textDirection: TextDirection.ltr),
               ],
             ) : const SizedBox.shrink(),
-            SizedBox(height: orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+            SizedBox(height: !takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('delivery_fee'.tr, style: robotoRegular),

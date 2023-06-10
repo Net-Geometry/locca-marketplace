@@ -9,18 +9,17 @@ class DeliveryOptionButton extends StatelessWidget {
   final String title;
   final double? charge;
   final bool? isFree;
-  final int index;
-  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree, required this.index}) : super(key: key);
+  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(
       builder: (orderController) {
-        bool select = orderController.deliverySelectIndex == index;
+        bool select = orderController.orderType == value;
+
         return InkWell(
           onTap: () {
             orderController.setOrderType(value);
-            orderController.selectDelivery(index);
             orderController.setInstruction(-1);
           },
           child: Container(
@@ -39,7 +38,6 @@ class DeliveryOptionButton extends StatelessWidget {
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onChanged: (String? value) {
                     orderController.setOrderType(value);
-                    orderController.selectDelivery(index);
                   },
                   activeColor: Theme.of(context).primaryColor,
                   visualDensity: const VisualDensity(horizontal: -3, vertical: -3),

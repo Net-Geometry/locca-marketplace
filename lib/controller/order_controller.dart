@@ -57,7 +57,6 @@ class OrderController extends GetxController implements GetxService {
   double? _extraCharge;
   String? _cancelReason;
   List<CancellationData>? _orderCancelReasons;
-  int _deliverySelectIndex = 0;
   bool _isDmTipSave = false;
   String _preferableTime = '';
   int _selectedInstruction = -1;
@@ -91,7 +90,6 @@ class OrderController extends GetxController implements GetxService {
   double? get extraCharge => _extraCharge;
   String? get cancelReason => _cancelReason;
   List<CancellationData>? get orderCancelReasons => _orderCancelReasons;
-  int get deliverySelectIndex => _deliverySelectIndex;
   bool get isDmTipSave => _isDmTipSave;
   String get preferableTime => _preferableTime;
   int get selectedInstruction => _selectedInstruction;
@@ -398,11 +396,6 @@ class OrderController extends GetxController implements GetxService {
     } else {
       callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount);
     }
-    update();
-  }
-
-  void selectDelivery(int index){
-    _deliverySelectIndex = index;
     update();
   }
 
