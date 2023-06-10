@@ -179,9 +179,15 @@ class OrderModel {
     if (json['order_attachment'] != null) {
       if(json['order_attachment'].toString().startsWith('["')){
         orderAttachment = [];
-        jsonDecode(json['order_attachment']).forEach((v) {
-          orderAttachment!.add(v);
-        });
+        if(json['order_attachment'] is String) {
+          jsonDecode(json['order_attachment']).forEach((v) {
+            orderAttachment!.add(v);
+          });
+        }else {
+          json['order_attachment'].forEach((v) {
+            orderAttachment!.add(v);
+          });
+        }
       }else{
         orderAttachment = [];
         orderAttachment!.add(json['order_attachment']);

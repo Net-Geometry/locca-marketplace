@@ -488,8 +488,8 @@ class _StoreScreenState extends State<StoreScreen> {
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
-                        store.discount!.discountType == 'percent' ? '${store.discount!.discount}% OFF'
-                            : '${PriceConverter.convertPrice(store.discount!.discount)} OFF',
+                        store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
+                            : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
                           textDirection: TextDirection.ltr,
                       ),

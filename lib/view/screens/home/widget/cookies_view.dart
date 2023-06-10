@@ -26,7 +26,7 @@ class CookiesView extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             child: Text(
-              Get.find<SplashController>().configModel!.footerText ?? 'This is dummy cookies text',
+              Get.find<SplashController>().configModel!.cookiesText ?? 'This is dummy cookies text',
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,color: Colors.white70),
               maxLines: 10, textAlign: TextAlign.justify, overflow: TextOverflow.ellipsis,
             ),

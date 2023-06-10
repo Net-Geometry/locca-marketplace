@@ -539,7 +539,7 @@ class AuthController extends GetxController implements GetxService {
       if(ResponsiveHelper.isDesktop(Get.context)){
         Get.offAllNamed(RouteHelper.getInitialRoute());
       }else {
-        Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+        Get.back();
       }
       showCustomSnackBar('store_registration_successful'.tr, isError: false);
     }else {

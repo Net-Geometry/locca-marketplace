@@ -16,6 +16,9 @@ class AddressBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if(Get.find<LocationController>().addressList == null){
+      Get.find<LocationController>().getAddressList();
+    }
     return Container(
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,

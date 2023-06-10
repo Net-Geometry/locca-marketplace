@@ -193,8 +193,10 @@ class SplashController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       if(htmlType == HtmlType.shippingPolicy || htmlType == HtmlType.cancellation || htmlType == HtmlType.refund){
         _htmlText = response.body['value'];
-      }else{
+      }else if(response.body != null && response.body.isNotEmpty && response.body is String){
         _htmlText = response.body;
+      }else{
+        _htmlText = '';
       }
 
       if(_htmlText != null && _htmlText!.isNotEmpty) {
