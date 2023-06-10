@@ -11,7 +11,6 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/corner_banner/banner.dart';
 import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';

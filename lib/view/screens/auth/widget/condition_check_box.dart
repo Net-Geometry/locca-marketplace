@@ -21,7 +21,7 @@ class ConditionCheckBox extends StatelessWidget {
         onChanged: (bool? isChecked) => authController.toggleTerms(),
       ) : const SizedBox(),
 
-      fromSignUp ? const SizedBox() : Text( '*', style: robotoRegular),
+      fromSignUp ? const SizedBox() : Text( '* ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
       Text('by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: fromSignUp ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor)),
 
       InkWell(

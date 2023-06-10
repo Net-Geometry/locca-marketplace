@@ -70,7 +70,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_deta
 import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_car_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/select_map_location.dart';
-import 'package:sixam_mart/view/screens/taxi_booking/taxi_coupon_screen/TaxiCouponScreen.dart';
+import 'package:sixam_mart/view/screens/taxi_booking/taxi_coupon_screen/taxi_coupon_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_completed_confermation/trip_completed_confirmation_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_history/trip_history_screen.dart';
 import 'package:sixam_mart/view/screens/update/update_screen.dart';

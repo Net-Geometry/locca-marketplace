@@ -68,16 +68,16 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
     _timer?.cancel();
   }
 
-  Widget _customMarker(String path) {
-    return Stack(
-      children: [
-        Image.asset(Images.locationMarker, height: 40, width: 40),
-        Positioned(top: 3, left: 0, right: 0, child: Center(
-          child: ClipOval(child: CustomImage(image: path, placeholder: Images.userMarker, height: 20, width: 20, fit: BoxFit.cover)),
-        )),
-      ],
-    );
-  }
+  // Widget _customMarker(String path) {
+  //   return Stack(
+  //     children: [
+  //       Image.asset(Images.locationMarker, height: 40, width: 40),
+  //       Positioned(top: 3, left: 0, right: 0, child: Center(
+  //         child: ClipOval(child: CustomImage(image: path, placeholder: Images.userMarker, height: 20, width: 20, fit: BoxFit.cover)),
+  //       )),
+  //     ],
+  //   );
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -88,8 +88,6 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
         OrderModel? track;
         if(orderController.trackModel != null) {
           track = orderController.trackModel;
-          print('---------==== module type : 1 ${track!.moduleType}');
-          print('---------==== module type : ${track.moduleType == 'food'}');
 
 
           /*if(_controller != null && GetPlatform.isWeb) {

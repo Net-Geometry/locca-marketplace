@@ -33,8 +33,6 @@ class ModuleViewWidget extends StatelessWidget {
         child: CustomDropdown<int>(
           onChange: (int? value, int index) {
             authController.selectModuleIndex(value);
-
-            print('----------------> ${authController.selectedModuleIndex}');
           },
           dropdownButtonStyle: DropdownButtonStyle(
             height: 45,

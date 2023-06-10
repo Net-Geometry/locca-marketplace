@@ -781,7 +781,7 @@
   "wallet_balance": "رصيد المحفظة",
   "wallet_history": "محفوظات المحفظة",
   "point_history": "تاريخ النقطة",
-  "convert_to_wallet_money": "التحويل إلى Wallet Money",
+  "convert_to_wallet_money": "التحويل إلى أموال المحفظة",
   "amount_can_be_convert_into_wallet_money": "يمكن تحويل المبلغ إلى أموال المحفظة",
   "invite_friends_and_business": "دعوة الأصدقاء والشركات",
   "copy_your_code_share_it_with_your_friends": "انسخ الكود الخاص بك ، شاركه مع أصدقائك",
@@ -865,7 +865,7 @@
   "unavailable_item_note": "ملاحظة عنصر غير متوفر",
   "delivery_man_information": "معلومات رجل التسليم",
   "points_it_will_add_to": "نقاط ، ستضيف إلى ولائك بعد إتمام الطلب",
-  "6_character": "6+ شخصية",
+  "6_character": "8+ شخصية",
   "your_privacy_matters": "مسائل خصوصيتك",
   "no_thanks": "ًلا شكرا",
   "yes_accept": "نعم اقبل",
@@ -903,5 +903,7 @@
   "delivery_man_details": "تفاصيل رجل التوصيل",
   "from_store": "من المتجر",
   "cash": "نقدي",
-  "digital": "رقمي"
+  "digital": "رقمي",
+  "select_delivery_type": "حدد نوع التسليم",
+  "select_one": "حدد واحد"
 }

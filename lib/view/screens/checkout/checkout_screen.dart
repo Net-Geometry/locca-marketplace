@@ -1294,7 +1294,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
         if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
           showCustomSnackBar('no_payment_method_is_enabled'.tr);
-        }else if(orderAmount < storeController.store!.minimumOrder!) {
+        }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
           showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
         }else if(_tipController.text.isNotEmpty && _tipController.text != 'not_now' && double.parse(_tipController.text.trim()) < 0) {
           showCustomSnackBar('tips_can_not_be_negative'.tr);

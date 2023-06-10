@@ -1,4 +1,3 @@
-import 'package:sixam_mart/data/model/body/translation.dart';
 
 class StoreBody {
   String? translation;

@@ -563,7 +563,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   child: Column(
                     children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         child: Row(children: [
                           Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           const Expanded(child: SizedBox()),

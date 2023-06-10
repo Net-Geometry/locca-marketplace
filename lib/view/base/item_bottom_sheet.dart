@@ -709,13 +709,14 @@ class NewVariationView extends StatelessWidget {
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            Row(children: [
-              item!.foodVariations![index].multiSelect! ? Text(
-                '${'select_minimum'.tr} ${'${item!.foodVariations![index].min}'
-                    ' ${'and_up_to'.tr} ${item!.foodVariations![index].max} ${'options'.tr}'}',
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-              ) : const SizedBox(),
-            ]),
+            item!.foodVariations![index].multiSelect! ? Text(
+              '${'select_minimum'.tr} ${'${item!.foodVariations![index].min}'
+                  ' ${'and_up_to'.tr} ${item!.foodVariations![index].max} ${'options'.tr}'}',
+              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+            ) : Text(
+              'select_one'.tr,
+              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+            ),
             SizedBox(height: item!.foodVariations![index].multiSelect! ? Dimensions.paddingSizeExtraSmall : 0),
 
             ListView.builder(

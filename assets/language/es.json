@@ -857,7 +857,7 @@
   "delivery_instruction": "Instrucción de entrega",
   "unavailable_item_note": "Artículo no disponible Nota",
   "delivery_man_information": "Información del repartidor",
-  "6_character": "6+ carácter",
+  "6_character": "8+ carácter",
   "your_privacy_matters": "Su privacidad importa",
   "no_thanks": "No, gracias",
   "yes_accept": "Sí Aceptar",
@@ -894,5 +894,7 @@
   "delivery_man_details": "Detalles del repartidor",
   "from_store": "De la tienda",
   "cash": "Dinero",
-  "digital": "Digital"
+  "digital": "Digital",
+  "select_delivery_type": "Seleccione el tipo de entrega",
+  "select_one": "Seleccione uno"
 }

@@ -21,7 +21,6 @@ class CouponCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Size size = MediaQuery.of(context).size;
-    DateTime dt1 = DateTime.parse(couponController.couponList![index].expireDate!);
     return Stack(children: [
 
       ClipRRect(

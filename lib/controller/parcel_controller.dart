@@ -133,7 +133,6 @@ class ParcelController extends GetxController implements GetxService {
 
     _extraCharge = Get.find<OrderController>().extraCharge;
 
-    print('----percel vehicle extra charge : $_extraCharge');
     update();
   }
 
