@@ -197,7 +197,10 @@ class CartItemWidget extends StatelessWidget {
                     Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
 
                     QuantityButton(
-                      onTap: () => Get.find<CartController>().setQuantity(true, cartIndex, cart.stock),
+                      onTap: () {
+                        Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
+                        Get.find<CartController>().setQuantity(true, cartIndex, cart.stock);
+                      },
                       isIncrement: true,
                     ),
                   ]),

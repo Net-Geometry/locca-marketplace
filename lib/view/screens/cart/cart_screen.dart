@@ -1,8 +1,10 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -112,7 +114,7 @@ class _CartScreenState extends State<CartScreen> {
                                           ),
                                         ),
 
-                                        !ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
+                                        !ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
 
                                       ]),
                                     ),
@@ -127,7 +129,7 @@ class _CartScreenState extends State<CartScreen> {
                               ],
                             ),
 
-                          ResponsiveHelper.isDesktop(context) ? suggestedItemView() : const SizedBox(),
+                          ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
                         ]),
                       ),
                     ),
@@ -152,38 +154,9 @@ class _CartScreenState extends State<CartScreen> {
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
       ),
       child: Column(children: [
-        // Total
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-          child: Column(children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('item_price'.tr, style: robotoRegular),
-              Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('discount'.tr, style: robotoRegular),
-              Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
-            ]),
-            SizedBox(height: Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? 10 : 0),
-
-            Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text('addons'.tr, style: robotoRegular),
-                Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
-              ],
-            ) : const SizedBox(),
-
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-              child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-            ),
-          ]),
-        ),
-
-        Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? Padding(
+        Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!
+        && Get.find<StoreController>().store?.cutlery == 1 ? Padding(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
           child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
             Image.asset(Images.cutlery, height: 18, width: 18),
@@ -253,6 +226,38 @@ class _CartScreenState extends State<CartScreen> {
           ),
         ),
 
+        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+        // Total
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+          child: Column(children: [
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('item_price'.tr, style: robotoRegular),
+              Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
+            ]),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('discount'.tr, style: robotoRegular),
+              Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            ]),
+            SizedBox(height: Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? 10 : 0),
+
+            Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('addons'.tr, style: robotoRegular),
+                Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
+              ],
+            ) : const SizedBox(),
+
+            // Padding(
+            //   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+            //   child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
+            // ),
+          ]),
+        ),
 
         ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : const SizedBox.shrink(),
 
@@ -260,7 +265,7 @@ class _CartScreenState extends State<CartScreen> {
     );
   }
 
-  Widget suggestedItemView(){
+  Widget suggestedItemView(List<CartModel> cartList){
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -270,7 +275,24 @@ class _CartScreenState extends State<CartScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         GetBuilder<StoreController>(builder: (storeController) {
-          return storeController.cartSuggestItemModel != null && storeController.cartSuggestItemModel!.items!.isNotEmpty ? Column(
+          List<Item>? suggestedItems;
+          if(storeController.cartSuggestItemModel != null){
+            suggestedItems = [];
+            List<int> cartIds = [];
+            for (CartModel cartItem in cartList) {
+              cartIds.add(cartItem.item!.id!);
+            }
+            for (Item item in storeController.cartSuggestItemModel!.items!) {
+              if(cartIds.contains(item.id)){
+                if (kDebugMode) {
+                  print('it will not added -> ${storeController.cartSuggestItemModel!.items!.indexOf(item)}');
+                }
+              }else{
+                suggestedItems.add(item);
+              }
+            }
+          }
+          return storeController.cartSuggestItemModel != null && suggestedItems!.isNotEmpty ? Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -283,7 +305,7 @@ class _CartScreenState extends State<CartScreen> {
                 height: ResponsiveHelper.isDesktop(context) ? 150 : 125,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
-                  itemCount: storeController.cartSuggestItemModel!.items!.length,
+                  itemCount: suggestedItems.length,
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                   itemBuilder: (context, index) {
@@ -294,7 +316,7 @@ class _CartScreenState extends State<CartScreen> {
                         padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
                         margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                         child: ItemWidget(
-                          isStore: false, item: storeController.cartSuggestItemModel!.items![index], fromCartSuggestion: true,
+                          isStore: false, item: suggestedItems![index], fromCartSuggestion: true,
                           store: null, index: index, length: null, isCampaign: false, inStore: true,
                         ),
                       ),
@@ -342,7 +364,7 @@ class CheckoutButton extends StatelessWidget {
                     Image.asset(Images.percentTag, height: 20, width: 20),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Text(PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver), style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    Text(PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver! - cartController.subTotal), style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                     Text('more_for_free_delivery'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
