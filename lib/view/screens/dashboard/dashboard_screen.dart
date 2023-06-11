@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_dialog.dart';
@@ -76,7 +77,8 @@ class DashboardScreenState extends State<DashboardScreen> {
     _screens = [
       const HomeScreen(),
       const FavouriteScreen(),
-      const CartScreen(fromNav: true),
+      // const CartScreen(fromNav: true),
+      const SizedBox(),
       const OrderScreen(),
       const MenuScreenNew()
     ];
@@ -151,7 +153,8 @@ class DashboardScreenState extends State<DashboardScreen> {
                   elevation: 5,
                   backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                   onPressed: () {
-                      _setPage(2);
+                      // _setPage(2);
+                    Get.toNamed(RouteHelper.getCartRoute());
                   },
                   child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
                 ),

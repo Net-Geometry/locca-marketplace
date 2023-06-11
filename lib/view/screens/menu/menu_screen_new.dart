@@ -68,7 +68,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       isLoggedIn ? Text(
-                        DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
+                        userController.userInfoModel != null ? DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!) : '',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
                       ) : InkWell(
                         onTap: () async {
