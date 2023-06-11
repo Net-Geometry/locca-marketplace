@@ -428,14 +428,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     onYesPressed: () {
                                       Get.back();
                                       Get.find<CartController>().removeAllAndAddToCart(cartModel);
-                                      showCartSnackBar(context);
+                                      showCartSnackBar();
                                     },
                                   ), barrierDismissible: false);
                                 } else {
                                   Get.find<CartController>().addToCart(
                                     cartModel, widget.cartIndex ?? itemController.cartIndex,
                                   );
-                                  showCartSnackBar(context);
+                                  showCartSnackBar();
                                 }
                               }
                             }

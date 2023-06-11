@@ -64,31 +64,34 @@ class AddressBottomSheet extends StatelessWidget {
                   locationController.addressList != null && locationController.addressList!.isEmpty
                       ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
-                  TextButton.icon(
-                    onPressed: (){
-                      Get.find<LocationController>().checkPermission(() async {
-                        Get.dialog(const CustomLoader(), barrierDismissible: false);
-                        AddressModel address = await Get.find<LocationController>().getCurrentLocation(true);
-                        ZoneResponseModel response = await locationController.getZone(address.latitude, address.longitude, false);
-                        if(response.isSuccess) {
-                          locationController.saveAddressAndNavigate(
-                            address, false, '', false, ResponsiveHelper.isDesktop(Get.context),
-                          );
-                        }else {
-                          Get.back();
-                          Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
-                          showCustomSnackBar('service_not_available_in_current_location'.tr);
-                        }
-                      });
-                    },
-                    style: TextButton.styleFrom(
-                      backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
-                          ? Theme.of(context).primaryColor : Colors.transparent,
+                  Align(
+                    alignment: locationController.addressList != null && locationController.addressList!.isEmpty ? Alignment.center : Alignment.topLeft,
+                    child: TextButton.icon(
+                      onPressed: (){
+                        Get.find<LocationController>().checkPermission(() async {
+                          Get.dialog(const CustomLoader(), barrierDismissible: false);
+                          AddressModel address = await Get.find<LocationController>().getCurrentLocation(true);
+                          ZoneResponseModel response = await locationController.getZone(address.latitude, address.longitude, false);
+                          if(response.isSuccess) {
+                            locationController.saveAddressAndNavigate(
+                              address, false, '', false, ResponsiveHelper.isDesktop(Get.context),
+                            );
+                          }else {
+                            Get.back();
+                            Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
+                            showCustomSnackBar('service_not_available_in_current_location'.tr);
+                          }
+                        });
+                      },
+                      style: TextButton.styleFrom(
+                        backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
+                            ? Theme.of(context).primaryColor : Colors.transparent,
+                      ),
+                      icon:  Icon(Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty
+                          ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                      label: Text('use_current_location'.tr, style: robotoMedium.copyWith(color: locationController.addressList != null && locationController.addressList!.isEmpty
+                          ? Theme.of(context).cardColor : Theme.of(context).primaryColor)),
                     ),
-                    icon:  Icon(Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty
-                        ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
-                    label: Text('use_current_location'.tr, style: robotoMedium.copyWith(color: locationController.addressList != null && locationController.addressList!.isEmpty
-                        ? Theme.of(context).cardColor : Theme.of(context).primaryColor)),
                   ),
                   const SizedBox(height: Dimensions.paddingSizeSmall),
 

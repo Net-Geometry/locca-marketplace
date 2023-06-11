@@ -905,5 +905,6 @@
   "cash": "نقدي",
   "digital": "رقمي",
   "select_delivery_type": "حدد نوع التسليم",
-  "select_one": "حدد واحد"
+  "select_one": "حدد واحد",
+  "enter_your_password": "ادخل رقمك السري"
 }

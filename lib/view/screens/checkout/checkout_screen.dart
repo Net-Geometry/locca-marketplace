@@ -114,10 +114,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       if(widget.storeId == null){
         _cartList = [];
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
-        Get.find<StoreController>().initCheckoutData(_cartList![0]!.item!.storeId);
+        Get.find<StoreController>().initCheckoutData2(_cartList![0]!.item!.storeId);
       }
       if(widget.storeId != null){
-        Get.find<StoreController>().initCheckoutData(widget.storeId);
+        Get.find<StoreController>().initCheckoutData2(widget.storeId);
         Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
         Get.find<CouponController>().removeCouponData(false);
         _tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
@@ -184,8 +184,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
 
               if(zData.id ==  storeController.store!.zoneId){
-                _isCashOnDeliveryActive = zData.cashOnDelivery;
-                _isDigitalPaymentActive = zData.digitalPayment;
+                _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
+                _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
                 if(firstTime){
                   Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
                   firstTime = false;
@@ -336,7 +336,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         // ),
                         topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
 
-                        bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!),
+                        bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount),
 
                       ]),
                     )),
@@ -1021,7 +1021,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   Widget bottomSection(OrderController orderController, double total, Module module,
       double subTotal, double discount, CouponController couponController, bool taxIncluded, double tax,
       double deliveryCharge, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
-      double orderAmount, double maxCodOrderAmount) {
+      double orderAmount, double? maxCodOrderAmount) {
     bool takeAway = orderController.orderType == 'take_away';
 
     return Container(

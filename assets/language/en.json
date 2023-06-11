@@ -904,5 +904,6 @@
   "cash": "Cash",
   "digital": "Digital",
   "select_delivery_type": "Select delivery type",
-  "select_one": "Select One"
+  "select_one": "Select One",
+  "enter_your_password": "Enter your password"
 }

@@ -269,7 +269,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               onYesPressed: () {
                                 Get.back();
                                 Get.find<CartController>().removeAllAndAddToCart(cartModel!);
-                                showCartSnackBar(context);
+                                showCartSnackBar();
                               },
                             ), barrierDismissible: false);
                           } else {
@@ -277,7 +277,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               Get.find<CartController>().addToCart(cartModel, itemController.cartIndex);
                             }
                             _key.currentState!.shake();
-                            showCartSnackBar(context);
+                            showCartSnackBar();
                           }
                         }
                       }

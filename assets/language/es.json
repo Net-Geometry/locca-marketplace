@@ -896,5 +896,6 @@
   "cash": "Dinero",
   "digital": "Digital",
   "select_delivery_type": "Seleccione el tipo de entrega",
-  "select_one": "Seleccione uno"
+  "select_one": "Seleccione uno",
+  "enter_your_password": "Ingresa tu contraseña"
 }

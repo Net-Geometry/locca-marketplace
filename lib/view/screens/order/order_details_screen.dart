@@ -125,7 +125,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             tax = order.totalTaxAmount!;
             dmTips = order.dmTips!;
             taxIncluded = order.taxStatus!;
-            if(prescriptionOrder){
+            if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
               itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge);
             } else{
@@ -170,7 +170,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ? ongoing ? Column(children: [
 
                       ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
-                        order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                        order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
                             ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
                       )),
                       const SizedBox(height: Dimensions.paddingSizeDefault),

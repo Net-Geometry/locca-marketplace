@@ -46,7 +46,7 @@ class _CartScreenState extends State<CartScreen> {
       }
       Get.find<CartController>().setAvailableIndex(-1, isUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
-      Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId), false, fromCart: true);
+      Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
     }
 
   }
