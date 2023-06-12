@@ -20,7 +20,6 @@ class CookiesView extends StatelessWidget {
       child: Padding(padding:  EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault),
         child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          Text('your_privacy_matters'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Colors.white)),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           Padding(
