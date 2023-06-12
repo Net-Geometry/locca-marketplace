@@ -70,7 +70,7 @@ class Store {
   List<Schedules>? schedules;
   int? vendorId;
   bool? prescriptionOrder;
-  int? cutlery;
+  bool? cutlery;
 
   Store(
       {this.id,
