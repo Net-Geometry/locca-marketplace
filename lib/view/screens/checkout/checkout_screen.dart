@@ -1065,8 +1065,27 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             const Divider(),
 
-            Row(children: [
-              Image.asset(
+            widget.storeId != null ?
+            orderController.paymentMethodIndex == 0 ? Row(children: [
+              Image.asset(Images.codIcon , width: 20, height: 20,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              Expanded(child: Text('cash_on_delivery'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+              )),
+
+              Text(
+                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              )
+
+            ]) : const SizedBox() : Row(children: [
+              (orderController.paymentMethodIndex == 0 && widget.storeId != null)
+                  ? Image.asset(Images.codIcon , width: 20, height: 20,
+                color: Theme.of(context).textTheme.bodyMedium!.color,
+              ) : Image.asset(
                 orderController.paymentMethodIndex == 0 ? Images.codIcon : orderController.paymentMethodIndex == 1
                     ? Images.digitalPayment : Images.wallet,
                 width: 20, height: 20,
@@ -1075,9 +1094,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Expanded(
-                child: Text(
+                child: (orderController.paymentMethodIndex == 0 && widget.storeId != null)
+                    ? Text('cash_on_delivery'.tr,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                ) : Text(
                   orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : orderController.paymentMethodIndex == 1 ? 'digital_payment'.tr : 'wallet_payment'.tr,
+                      : (widget.storeId == null && orderController.paymentMethodIndex == 1) ? 'digital_payment'.tr : widget.storeId == null ? '' : 'wallet_payment'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
               ),
@@ -1303,6 +1325,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
         }else if(orderController.paymentMethodIndex == 0 && _isCashOnDeliveryActive! && maxCodOrderAmount != null && maxCodOrderAmount != 0 && (total > maxCodOrderAmount) && widget.storeId == null){
           showCustomSnackBar('${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
+        }else if(orderController.paymentMethodIndex != 0 && widget.storeId != null){
+          showCustomSnackBar('payment_method_is_not_available'.tr);
         }else if (orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
           if(storeController.store!.scheduleOrder!) {
             showCustomSnackBar('select_a_time'.tr);

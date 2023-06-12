@@ -355,13 +355,13 @@ class CheckoutButton extends StatelessWidget {
       ),
       child: GetBuilder<StoreController>(
         builder: (storeController) {
-          if(Get.find<StoreController>().store != null && !Get.find<StoreController>().store!.freeDelivery! && Get.find<StoreController>().store!.selfDeliverySystem == 0 && Get.find<SplashController>().configModel!.freeDeliveryOver != null){
+          if(Get.find<StoreController>().store != null && !Get.find<StoreController>().store!.freeDelivery! && Get.find<SplashController>().configModel!.freeDeliveryOver != null){
             percentage = cartController.subTotal/Get.find<SplashController>().configModel!.freeDeliveryOver!;
           }
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              (storeController.store != null && !storeController.store!.freeDelivery! && storeController.store!.selfDeliverySystem == 0
+              (storeController.store != null && !storeController.store!.freeDelivery!
                   && Get.find<SplashController>().configModel!.freeDeliveryOver != null && percentage < 1)
               ? Column(children: [
                   Row(children: [

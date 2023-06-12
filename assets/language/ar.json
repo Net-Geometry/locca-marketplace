@@ -906,5 +906,6 @@
   "digital": "رقمي",
   "select_delivery_type": "حدد نوع التسليم",
   "select_one": "حدد واحد",
-  "enter_your_password": "ادخل رقمك السري"
+  "enter_your_password": "ادخل رقمك السري",
+  "payment_method_is_not_available": "طريقة الدفع غير متوفرة"
 }

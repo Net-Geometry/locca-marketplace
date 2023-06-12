@@ -905,5 +905,6 @@
   "digital": "Digital",
   "select_delivery_type": "Select delivery type",
   "select_one": "Select One",
-  "enter_your_password": "Enter your password"
+  "enter_your_password": "Enter your password",
+  "payment_method_is_not_available": "Payment method is not available"
 }

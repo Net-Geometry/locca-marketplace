@@ -897,5 +897,6 @@
   "digital": "Digital",
   "select_delivery_type": "Seleccione el tipo de entrega",
   "select_one": "Seleccione uno",
-  "enter_your_password": "Ingresa tu contraseña"
+  "enter_your_password": "Ingresa tu contraseña",
+  "payment_method_is_not_available": "El método de pago no está disponible"
 }
