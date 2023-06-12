@@ -86,7 +86,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
           Get.back();
         }
       }),
-      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<AuthController>(builder: (authController) {
 
         if(authController.storeAddress != null && _languageList!.isNotEmpty){
@@ -436,19 +436,23 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               Expanded(child: Column(children: [
                 ListView.builder(
                   itemCount: _languageList!.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
-                    return CustomTextField(
-                      titleText: 'store_name'.tr,
-                      controller: _nameController[index],
-                      focusNode: _nameFocus[index],
-                      nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
-                      inputType: TextInputType.name,
-                      capitalization: TextCapitalization.words,
-                      showTitle: true,
+                    return Padding(
+                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
+                      child: CustomTextField(
+                        titleText: '${'store_name'.tr} (${_languageList![index].value!})',
+                        controller: _nameController[index],
+                        focusNode: _nameFocus[index],
+                        nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
+                        inputType: TextInputType.name,
+                        capitalization: TextCapitalization.words,
+                        showTitle: true,
+                      ),
                     );
                   }
                 ),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
                   Expanded(child: CustomTextField(
@@ -611,20 +615,24 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
             ListView.builder(
               itemCount: _languageList!.length,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                return CustomTextField(
-                  titleText: 'store_address'.tr,
-                  controller: _addressController[index],
-                  focusNode: _addressFocus[index],
-                  nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
-                  inputType: TextInputType.text,
-                  capitalization: TextCapitalization.sentences,
-                  maxLines: 3,
-                  showTitle: ResponsiveHelper.isDesktop(context),
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
+                  child: CustomTextField(
+                    titleText: '${'store_address'.tr} (${_languageList![index].value!})',
+                    controller: _addressController[index],
+                    focusNode: _addressFocus[index],
+                    nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
+                    inputType: TextInputType.text,
+                    capitalization: TextCapitalization.sentences,
+                    maxLines: 3,
+                    showTitle: ResponsiveHelper.isDesktop(context),
+                  ),
                 );
               }
             ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
           ]),
         ),
 
