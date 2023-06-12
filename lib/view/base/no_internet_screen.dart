@@ -33,7 +33,8 @@ class NoInternetScreen extends StatelessWidget {
             GestureDetector(
               onTap: () async {
                 if(await Connectivity().checkConnectivity() != ConnectivityResult.none) {
-                Get.off((_) => child!);
+                // Get.off((_) => child);
+                Get.off(child);
                 }
               },
               child: Container(
