@@ -1065,8 +1065,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             const Divider(),
 
-            widget.storeId != null ?
-            orderController.paymentMethodIndex == 0 ? Row(children: [
+            widget.storeId != null ? orderController.paymentMethodIndex == 0 ? Row(children: [
               Image.asset(Images.codIcon , width: 20, height: 20,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
@@ -1082,10 +1081,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               )
 
             ]) : const SizedBox() : Row(children: [
-              (orderController.paymentMethodIndex == 0 && widget.storeId != null)
-                  ? Image.asset(Images.codIcon , width: 20, height: 20,
-                color: Theme.of(context).textTheme.bodyMedium!.color,
-              ) : Image.asset(
+               Image.asset(
                 orderController.paymentMethodIndex == 0 ? Images.codIcon : orderController.paymentMethodIndex == 1
                     ? Images.digitalPayment : Images.wallet,
                 width: 20, height: 20,
@@ -1094,12 +1090,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Expanded(
-                child: (orderController.paymentMethodIndex == 0 && widget.storeId != null)
-                    ? Text('cash_on_delivery'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ) : Text(
+                child: Text(
                   orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : (widget.storeId == null && orderController.paymentMethodIndex == 1) ? 'digital_payment'.tr : widget.storeId == null ? '' : 'wallet_payment'.tr,
+                      : orderController.paymentMethodIndex == 1 ? 'digital_payment'.tr : 'wallet_payment'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
               ),
