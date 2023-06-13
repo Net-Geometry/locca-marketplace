@@ -61,8 +61,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       Get.find<ParcelController>().setPayerIndex(0, false);
       for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!){
         if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
-          _isCashOnDeliveryActive = zData.cashOnDelivery;
-          _isDigitalPaymentActive = zData.digitalPayment;
+          _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
+          _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
           if(Get.find<ParcelController>().payerIndex == 0) {
             Get.find<ParcelController>().setPaymentIndex(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, false);
           }else{
