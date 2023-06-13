@@ -127,7 +127,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             taxIncluded = order.taxStatus!;
             if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
-              itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge);
+              itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge) - dmTips;
             } else{
               for(OrderDetailsModel orderDetails in orderController.orderDetails!) {
                 for(AddOn addOn in orderDetails.addOns!) {
