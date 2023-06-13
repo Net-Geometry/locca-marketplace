@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -137,7 +138,7 @@ class SplashRepo {
       headers: {
         'Content-Type': 'application/json; charset=UTF-8',
         'Accept': 'application/json',
-        AppConstants.moduleId: ''
+        AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode,
       },
     );
   }
