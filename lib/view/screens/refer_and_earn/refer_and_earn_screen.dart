@@ -18,7 +18,6 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/refer_and_earn/widget/bottom_sheet_view.dart';
-import 'package:flutter_share_me/flutter_share_me.dart';
 
 enum ShareType {
   facebook,
@@ -180,27 +179,4 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
     );
   }
 
-
-  Future<void> onButtonTap(ShareType share, String msg) async {
-    String url = 'https://pub.dev/packages/flutter_share_me';
-
-    String? response;
-    final FlutterShareMe flutterShareMe = FlutterShareMe();
-    switch (share) {
-      case ShareType.facebook:
-        response = await flutterShareMe.shareToFacebook(url: url, msg: msg);
-        break;
-      case ShareType.messenger:
-        response = await flutterShareMe.shareToMessenger(url: url, msg: msg);
-        break;
-      case ShareType.twitter:
-        response = await flutterShareMe.shareToTwitter(url: url, msg: msg);
-        break;
-      case ShareType.whatsapp:
-        response = await flutterShareMe.shareToWhatsApp(msg: msg);
-        break;
-
-    }
-    debugPrint(response);
-  }
 }

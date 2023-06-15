@@ -195,8 +195,8 @@ class StoreController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _featuredStoreList = [];
       List<Modules> moduleList = [];
-      for (var zone in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-        for (var module in zone.modules!) {
+      for (ZoneData zone in Get.find<LocationController>().getUserAddress()!.zoneData ?? []) {
+        for (Modules module in zone.modules ?? []) {
           moduleList.add(module);
         }
       }
