@@ -49,14 +49,11 @@ class OrderDetailsScreen extends StatefulWidget {
 class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Timer? _timer;
   double? _maxCodOrderAmount;
-  bool? _isCashOnDeliveryActive = true;
+  bool? _isCashOnDeliveryActive = false;
 
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
     Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
-    // if(widget.orderModel == null) {
-    //   await Get.find<SplashController>().getConfigData(loadModuleData: true);
-    // }
     Get.find<OrderController>().getOrderDetails(widget.orderId.toString());
   }
 
@@ -101,7 +98,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             Get.back();
           }
         }),
-        endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+        endDrawer: const MenuDrawer(),
+        endDrawerEnableOpenDragGesture: false,
         backgroundColor: Theme.of(context).cardColor,
         body: GetBuilder<OrderController>(builder: (orderController) {
           double deliveryCharge = 0;
@@ -137,7 +135,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               }
             }
 
-            if(!parcel){
+            if(!parcel && order.store != null) {
               for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
                 if(zData.id == order.store!.zoneId){
                   _isCashOnDeliveryActive = zData.cashOnDelivery;
@@ -516,7 +514,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : const SizedBox(),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    !parcel ? Container(
+                    (!parcel && order.store != null) ? Container(
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
