@@ -207,20 +207,18 @@ class DashboardScreenState extends State<DashboardScreen> {
               enableToggle: true,
 
               expandableContent: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active && !ResponsiveHelper.isDesktop(context)) ?  const SizedBox()
-                  : (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
-                  || orderController.runningOrderModel!.orders!.isEmpty || !orderController.showBottomSheet) ? const SizedBox()
-                  : Dismissible(
-                      key: UniqueKey(),
-                      onDismissed: (direction) {
-                        if(orderController.showBottomSheet){
-                          orderController.showRunningOrders();
-                        }
-                      },
-                      child: RunningOrderViewWidget(reversOrder: reversOrder),
-                  ),
-
+              : (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
+              || orderController.runningOrderModel!.orders!.isEmpty || !orderController.showBottomSheet) ? const SizedBox()
+              : Dismissible(
+                key: UniqueKey(),
+                onDismissed: (direction) {
+                  if(orderController.showBottomSheet){
+                    orderController.showRunningOrders();
+                  }
+                },
+                child: RunningOrderViewWidget(reversOrder: reversOrder, onOrderTap: () => _setPage(3)),
+              ),
             ),
-
           );
         }
       ),

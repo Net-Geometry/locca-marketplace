@@ -38,18 +38,18 @@ class ItemBottomSheet extends StatefulWidget {
 }
 
 class _ItemBottomSheetState extends State<ItemBottomSheet> {
-  bool? _newVariation = false;
+  bool _newVariation = false;
 
   @override
   void initState() {
     super.initState();
 
-    if(Get.find<SplashController>().module == null){
-      if(Get.find<SplashController>().cacheModule != null){
+    if(Get.find<SplashController>().module == null) {
+      if(Get.find<SplashController>().cacheModule != null) {
         Get.find<SplashController>().setCacheConfigModule(Get.find<SplashController>().cacheModule);
       }
     }
-    _newVariation = Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation;
+    _newVariation = Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation ?? false;
     Get.find<ItemController>().initData(widget.item, widget.cart);
   }
 
@@ -89,7 +89,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
           String? discountType = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discountType : 'percent';
           int? stock = widget.item!.stock ?? 0;
 
-          if(_newVariation!) {
+          if(_newVariation) {
             for(int index = 0; index< widget.item!.foodVariations!.length; index++) {
               for(int i=0; i<widget.item!.foodVariations![index].variationValues!.length; i++) {
                 if(itemController.selectedVariations[index][i]!) {
@@ -113,11 +113,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
               }
             }
 
-            for (Variation variation in widget.item!.variations!) {
-              if (variation.type == variationType) {
-                price = variation.price;
-                variation = variation;
-                stock = variation.stock;
+            for (Variation variations in widget.item!.variations!) {
+              if (variations.type == variationType) {
+                price = variations.price;
+                variation = variations;
+                stock = variations.stock;
                 break;
               }
             }
@@ -287,7 +287,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                           ) : const SizedBox(),
 
                           // Variation
-                          _newVariation! ? NewVariationView(
+                          _newVariation ? NewVariationView(
                             item: widget.item, itemController: itemController,
                           ) : VariationView(
                             item: widget.item, itemController: itemController,
@@ -389,7 +389,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () {
 
                               String? invalid;
-                              if(_newVariation!) {
+                              if(_newVariation) {
                                 for(int index=0; index<widget.item!.foodVariations!.length; index++) {
                                   if(!widget.item!.foodVariations![index].multiSelect! && widget.item!.foodVariations![index].required!
                                       && !itemController.selectedVariations[index].contains(true)) {
