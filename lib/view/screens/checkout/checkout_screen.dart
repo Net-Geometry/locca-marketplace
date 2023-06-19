@@ -307,7 +307,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 }
                 tax = PriceConverter.toFixed(tax);
                 deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
-                double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax) +  (orderController.orderType != 'take_away' ? orderController.tips : 0);
+                double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
+                    + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0);
                 total = PriceConverter.toFixed(total);
 
                 return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(

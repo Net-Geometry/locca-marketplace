@@ -6,7 +6,7 @@ class AppConstants {
   static const String appName = '6amMart';
   static const double appVersion = 2.2;
 
-  static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  static const String baseUrl = 'https://galeyrexpress.com';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
