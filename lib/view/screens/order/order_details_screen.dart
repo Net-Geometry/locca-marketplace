@@ -564,7 +564,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                               ),
                               Text(
-                                parcel ? order.parcelCategory!.description! : order.store!.address!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                parcel ? order.parcelCategory!.description! : order.store?.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
                                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                               ),
                             ])),
