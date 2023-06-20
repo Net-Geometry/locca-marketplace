@@ -24,13 +24,13 @@ class ConditionCheckBox extends StatelessWidget {
       fromSignUp ? const SizedBox() : Text( '* ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
       Text('by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: fromSignUp ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor)),
 
-      InkWell(
+      Expanded(child: InkWell(
         onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),
         child: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           child: Text('terms_conditions'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
         ),
-      ),
+      )),
     ]);
   }
 }
