@@ -160,8 +160,20 @@ class CartController extends GetxController implements GetxService {
   }
 
   void removeFromCart(int index) {
+    int moduleIndex = 0;
+    for(int i=0; i < _allCartList.length; i++) {
+      if(_allCartList[i].item!.moduleId == Get.find<SplashController>().module!.id) {
+        if(moduleIndex < index) {
+          moduleIndex++;
+        }else {
+          moduleIndex = i;
+          break;
+        }
+      }
+    }
+    _allCartList.removeAt(moduleIndex);
     _cartList.removeAt(index);
-    cartRepo.addToCartList(_cartList);
+    cartRepo.addToCartList(_allCartList);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().setExistInCart(Get.find<ItemController>().item, notify: true);
     }
