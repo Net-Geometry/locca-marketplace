@@ -6,6 +6,9 @@ class AppConstants {
   static const String appName = '6amMart';
   static const double appVersion = 2.2;
 
+  static const bool payInWevView = false;
+  static const String fontFamily = 'Roboto';
+
   static const String baseUrl = 'https://6ammart.sixamtech.com/dev';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';

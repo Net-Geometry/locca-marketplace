@@ -31,6 +31,7 @@ import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
@@ -359,11 +360,16 @@ class RouteHelper {
     GetPage(name: address, page: () => getRoute(const AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id']),
     )),
-    GetPage(name: payment, page: () => getRoute(PaymentScreen(orderModel: OrderModel(
+    GetPage(name: payment, page: () {
+      OrderModel order = OrderModel(
         id: int.parse(Get.parameters['id']!), orderType: Get.parameters['type'], userId: int.parse(Get.parameters['user']!),
-        orderAmount: double.parse(Get.parameters['amount']!)),
-        isCashOnDelivery: Get.parameters['cod-delivery'] == 'true' ? true : false),
-    )),
+        orderAmount: double.parse(Get.parameters['amount']!),
+      );
+      bool isCodActive = Get.parameters['cod-delivery'] == 'true';
+      return getRoute(AppConstants.payInWevView ? PaymentWebViewScreen(
+        orderModel: order, isCashOnDelivery: isCodActive,
+      ) : PaymentScreen(orderModel: order, isCashOnDelivery: isCodActive));
+    }),
     GetPage(name: checkout, page: () {
       CheckoutScreen? checkoutScreen = Get.arguments;
       bool fromCart = Get.parameters['page'] == 'cart';
