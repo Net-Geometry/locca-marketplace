@@ -907,5 +907,9 @@
   "select_delivery_type": "حدد نوع التسليم",
   "select_one": "حدد واحد",
   "enter_your_password": "ادخل رقمك السري",
-  "payment_method_is_not_available": "طريقة الدفع غير متوفرة"
+  "payment_method_is_not_available": "طريقة الدفع غير متوفرة",
+  "invite_your_friends_and_business": "ادعُ أصدقائك وشركاتك",
+  "they_register": "يسجلون",
+  "with_special_offer": "مع عرض خاص",
+  "you_made_your_earning": "لقد حققت أرباحك!"
 }

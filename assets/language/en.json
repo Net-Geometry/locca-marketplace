@@ -906,5 +906,9 @@
   "select_delivery_type": "Select delivery type",
   "select_one": "Select One",
   "enter_your_password": "Enter your password",
-  "payment_method_is_not_available": "Payment method is not available"
+  "payment_method_is_not_available": "Payment method is not available",
+  "invite_your_friends_and_business": "Invite your friends & businesses",
+  "they_register": "They register",
+  "with_special_offer": "with special offer",
+  "you_made_your_earning": "You made your earning !"
 }

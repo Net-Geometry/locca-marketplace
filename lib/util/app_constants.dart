@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:sixam_mart/data/model/response/choose_us_model.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -144,7 +145,11 @@ class AppConstants {
 
 
   ///Refer & Earn work flow list..
-  static const dataList = ['Invite your friends & businesses', 'They register eFood with special offer', 'You made your earning !'];
+  static final dataList = [
+    'invite_your_friends_and_business'.tr,
+    '${'they_register'.tr} ${AppConstants.appName} ${'with_special_offer'.tr}',
+    'you_made_your_earning'.tr,
+  ];
 
   /// Delivery Tips
   static List<String> tips = ['not_now' ,'15', '10', '20', '40', 'custom'];

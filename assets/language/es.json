@@ -898,5 +898,9 @@
   "select_delivery_type": "Seleccione el tipo de entrega",
   "select_one": "Seleccione uno",
   "enter_your_password": "Ingresa tu contraseña",
-  "payment_method_is_not_available": "El método de pago no está disponible"
+  "payment_method_is_not_available": "El método de pago no está disponible",
+  "invite_your_friends_and_business": "Invita a tus amigos y empresas",
+  "they_register": "se registran",
+  "with_special_offer": "con oferta especial",
+  "you_made_your_earning": "¡Hiciste tu ganancia!"
 }
