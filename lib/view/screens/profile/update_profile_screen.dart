@@ -42,7 +42,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     initCall();
   }
 
-  void initCall(){
+  void initCall() {
     if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }

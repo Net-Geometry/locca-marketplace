@@ -145,244 +145,242 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
 
-    return SafeArea(
-      child: Scaffold(
-        appBar: CustomAppBar(title: 'checkout'.tr),
-        endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-        body: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
-          return GetBuilder<StoreController>(builder: (storeController) {
-            List<DropdownItem<int>> addressList = [];
-            address = [];
+    return Scaffold(
+      appBar: CustomAppBar(title: 'checkout'.tr),
+      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      body: isLoggedIn ? SafeArea(child: GetBuilder<LocationController>(builder: (locationController) {
+        return GetBuilder<StoreController>(builder: (storeController) {
+          List<DropdownItem<int>> addressList = [];
+          address = [];
 
-            addressList.add(DropdownItem<int>(value: 0, child: SizedBox(
-              width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
-              child: AddressWidget(
-                address: Get.find<LocationController>().getUserAddress(),
-                fromAddress: false, fromCheckout: true,
-              ),
-            )));
-            address.add(locationController.getUserAddress()!);
-            if(locationController.addressList != null && storeController.store != null) {
-              for(int index=0; index<locationController.addressList!.length; index++) {
-                if(locationController.addressList![index].zoneIds!.contains(storeController.store!.zoneId)) {
+          addressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+            width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
+            child: AddressWidget(
+              address: Get.find<LocationController>().getUserAddress(),
+              fromAddress: false, fromCheckout: true,
+            ),
+          )));
+          address.add(locationController.getUserAddress()!);
+          if(locationController.addressList != null && storeController.store != null) {
+            for(int index=0; index<locationController.addressList!.length; index++) {
+              if(locationController.addressList![index].zoneIds!.contains(storeController.store!.zoneId)) {
 
-                  address.add(locationController.addressList![index]);
+                address.add(locationController.addressList![index]);
 
-                  addressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
-                    width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
-                    child: AddressWidget(
-                      address: locationController.addressList![index],
-                      fromAddress: false, fromCheckout: true,
-                    ),
-                  )));
+                addressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+                  width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
+                  child: AddressWidget(
+                    address: locationController.addressList![index],
+                    fromAddress: false, fromCheckout: true,
+                  ),
+                )));
+              }
+            }
+          }
+
+          bool todayClosed = false;
+          bool tomorrowClosed = false;
+          Pivot? moduleData;
+          if(storeController.store != null) {
+            for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+
+              if(zData.id ==  storeController.store!.zoneId){
+                _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
+                _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
+                if(firstTime){
+                  Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
+                  firstTime = false;
+                }
+              }
+              for(Modules m in zData.modules!) {
+                if(m.id == Get.find<SplashController>().module!.id) {
+                  moduleData = m.pivot;
+                  break;
                 }
               }
             }
+            todayClosed = storeController.isStoreClosed(true, storeController.store!.active!, storeController.store!.schedules);
+            tomorrowClosed = storeController.isStoreClosed(false, storeController.store!.active!, storeController.store!.schedules);
+            _taxPercent = storeController.store!.tax;
+          }
+          return GetBuilder<CouponController>(builder: (couponController) {
+            return GetBuilder<OrderController>(builder: (orderController) {
+              double? deliveryCharge = -1;
+              double? charge = -1;
+              double? maxCodOrderAmount;
+              if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store!.selfDeliverySystem == 1) {
+                deliveryCharge = orderController.distance! * storeController.store!.perKmShippingCharge!;
+                charge = orderController.distance! * storeController.store!.perKmShippingCharge!;
+                double? maximumCharge = storeController.store!.maximumShippingCharge;
 
-            bool todayClosed = false;
-            bool tomorrowClosed = false;
-            Pivot? moduleData;
-            if(storeController.store != null) {
-              for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-
-                if(zData.id ==  storeController.store!.zoneId){
-                  _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
-                  _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
-                  if(firstTime){
-                    Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
-                    firstTime = false;
-                  }
+                if(deliveryCharge < storeController.store!.minimumShippingCharge!) {
+                  deliveryCharge = storeController.store!.minimumShippingCharge;
+                  charge = storeController.store!.minimumShippingCharge;
+                }else if(maximumCharge != null && deliveryCharge > maximumCharge){
+                  deliveryCharge = maximumCharge;
+                  charge = maximumCharge;
                 }
-                for(Modules m in zData.modules!) {
-                  if(m.id == Get.find<SplashController>().module!.id) {
-                    moduleData = m.pivot;
-                    break;
-                  }
+              }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
+
+                deliveryCharge = orderController.distance! * moduleData!.perKmShippingCharge!;
+                charge = orderController.distance! * moduleData.perKmShippingCharge!;
+
+                if(deliveryCharge < moduleData.minimumShippingCharge!) {
+                  deliveryCharge = moduleData.minimumShippingCharge;
+                  charge = moduleData.minimumShippingCharge;
+                }else if(moduleData.maximumShippingCharge != null && deliveryCharge > moduleData.maximumShippingCharge!){
+                  deliveryCharge = moduleData.maximumShippingCharge;
+                  charge = moduleData.maximumShippingCharge;
                 }
               }
-              todayClosed = storeController.isStoreClosed(true, storeController.store!.active!, storeController.store!.schedules);
-              tomorrowClosed = storeController.isStoreClosed(false, storeController.store!.active!, storeController.store!.schedules);
-              _taxPercent = storeController.store!.tax;
-            }
-            return GetBuilder<CouponController>(builder: (couponController) {
-              return GetBuilder<OrderController>(builder: (orderController) {
-                double? deliveryCharge = -1;
-                double? charge = -1;
-                double? maxCodOrderAmount;
-                if(storeController.store != null && orderController.distance != null && orderController.distance != -1 && storeController.store!.selfDeliverySystem == 1) {
-                  deliveryCharge = orderController.distance! * storeController.store!.perKmShippingCharge!;
-                  charge = orderController.distance! * storeController.store!.perKmShippingCharge!;
-                  double? maximumCharge = storeController.store!.maximumShippingCharge;
 
-                  if(deliveryCharge < storeController.store!.minimumShippingCharge!) {
-                    deliveryCharge = storeController.store!.minimumShippingCharge;
-                    charge = storeController.store!.minimumShippingCharge;
-                  }else if(maximumCharge != null && deliveryCharge > maximumCharge){
-                    deliveryCharge = maximumCharge;
-                    charge = maximumCharge;
-                  }
-                }else if(storeController.store != null && orderController.distance != null && orderController.distance != -1) {
+              if(storeController.store != null && storeController.store!.selfDeliverySystem == 0 && orderController.extraCharge != null){
+                deliveryCharge = deliveryCharge! + orderController.extraCharge!;
+                charge = charge! + orderController.extraCharge!;
+              }
 
-                  deliveryCharge = orderController.distance! * moduleData!.perKmShippingCharge!;
-                  charge = orderController.distance! * moduleData.perKmShippingCharge!;
+              if(moduleData != null) {
+                maxCodOrderAmount = moduleData.maximumCodOrderAmount;
+              }
 
-                  if(deliveryCharge < moduleData.minimumShippingCharge!) {
-                    deliveryCharge = moduleData.minimumShippingCharge;
-                    charge = moduleData.minimumShippingCharge;
-                  }else if(moduleData.maximumShippingCharge != null && deliveryCharge > moduleData.maximumShippingCharge!){
-                    deliveryCharge = moduleData.maximumShippingCharge;
-                    charge = moduleData.maximumShippingCharge;
-                  }
-                }
-
-                if(storeController.store != null && storeController.store!.selfDeliverySystem == 0 && orderController.extraCharge != null){
-                  deliveryCharge = deliveryCharge! + orderController.extraCharge!;
-                  charge = charge! + orderController.extraCharge!;
-                }
-
-                if(moduleData != null) {
-                  maxCodOrderAmount = moduleData.maximumCodOrderAmount;
-                }
-
-                double price = 0;
-                double? discount = 0;
-                double couponDiscount = couponController.discount!;
-                double tax = 0;
-                bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
-                double addOns = 0;
-                double subTotal = 0;
-                double orderAmount = 0;
-                if(storeController.store != null && _cartList != null) {
-                  for (var cartModel in _cartList!) {
-                    List<AddOns> addOnList = [];
-                    for (var addOnId in cartModel!.addOnIds!) {
-                      for (AddOns addOns in cartModel.item!.addOns!) {
-                        if (addOns.id == addOnId.id) {
-                          addOnList.add(addOns);
-                          break;
-                        }
+              double price = 0;
+              double? discount = 0;
+              double couponDiscount = couponController.discount!;
+              double tax = 0;
+              bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
+              double addOns = 0;
+              double subTotal = 0;
+              double orderAmount = 0;
+              if(storeController.store != null && _cartList != null) {
+                for (var cartModel in _cartList!) {
+                  List<AddOns> addOnList = [];
+                  for (var addOnId in cartModel!.addOnIds!) {
+                    for (AddOns addOns in cartModel.item!.addOns!) {
+                      if (addOns.id == addOnId.id) {
+                        addOnList.add(addOns);
+                        break;
                       }
                     }
-
-                    for (int index = 0; index < addOnList.length; index++) {
-                      addOns = addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
-                    }
-                    price = price + (cartModel.price! * cartModel.quantity!);
-                    double? dis = (storeController.store!.discount != null
-                        && DateConverter.isAvailable(storeController.store!.discount!.startTime, storeController.store!.discount!.endTime))
-                        ? storeController.store!.discount!.discount : cartModel.item!.discount;
-                    String? disType = (storeController.store!.discount != null
-                        && DateConverter.isAvailable(storeController.store!.discount!.startTime, storeController.store!.discount!.endTime))
-                        ? 'percent' : cartModel.item!.discountType;
-                    discount = discount! + ((cartModel.price! - PriceConverter.convertWithDiscount(cartModel.price, dis, disType)!) * cartModel.quantity!);
-                  }
-                  if (storeController.store != null && storeController.store!.discount != null) {
-                    if (storeController.store!.discount!.maxDiscount != 0 && storeController.store!.discount!.maxDiscount! < discount!) {
-                      discount = storeController.store!.discount!.maxDiscount;
-                    }
-                    if (storeController.store!.discount!.minPurchase != 0 && storeController.store!.discount!.minPurchase! > (price + addOns)) {
-                      discount = 0;
-                    }
                   }
 
-                  price = PriceConverter.toFixed(price);
-                  addOns = PriceConverter.toFixed(addOns);
-                  discount = PriceConverter.toFixed(discount!);
-                  couponDiscount = PriceConverter.toFixed(couponDiscount);
-
-                  subTotal = price + addOns;
-                  orderAmount = (price - discount) + addOns - couponDiscount;
+                  for (int index = 0; index < addOnList.length; index++) {
+                    addOns = addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
+                  }
+                  price = price + (cartModel.price! * cartModel.quantity!);
+                  double? dis = (storeController.store!.discount != null
+                      && DateConverter.isAvailable(storeController.store!.discount!.startTime, storeController.store!.discount!.endTime))
+                      ? storeController.store!.discount!.discount : cartModel.item!.discount;
+                  String? disType = (storeController.store!.discount != null
+                      && DateConverter.isAvailable(storeController.store!.discount!.startTime, storeController.store!.discount!.endTime))
+                      ? 'percent' : cartModel.item!.discountType;
+                  discount = discount! + ((cartModel.price! - PriceConverter.convertWithDiscount(cartModel.price, dis, disType)!) * cartModel.quantity!);
+                }
+                if (storeController.store != null && storeController.store!.discount != null) {
+                  if (storeController.store!.discount!.maxDiscount != 0 && storeController.store!.discount!.maxDiscount! < discount!) {
+                    discount = storeController.store!.discount!.maxDiscount;
+                  }
+                  if (storeController.store!.discount!.minPurchase != 0 && storeController.store!.discount!.minPurchase! > (price + addOns)) {
+                    discount = 0;
+                  }
                 }
 
-                if (orderController.orderType == 'take_away' || (storeController.store != null && storeController.store!.freeDelivery!)
-                    || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
-                        >= Get.find<SplashController>().configModel!.freeDeliveryOver!) || couponController.freeDelivery) {
-                  deliveryCharge = 0;
-                }
+                price = PriceConverter.toFixed(price);
+                addOns = PriceConverter.toFixed(addOns);
+                discount = PriceConverter.toFixed(discount!);
+                couponDiscount = PriceConverter.toFixed(couponDiscount);
 
-                if(taxIncluded){
-                  tax = orderAmount * _taxPercent! /(100 + _taxPercent!);
-                }else{
-                  tax = PriceConverter.calculation(orderAmount, _taxPercent, 'percent', 1);
-                }
-                tax = PriceConverter.toFixed(tax);
-                deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
-                double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
-                    + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0);
-                total = PriceConverter.toFixed(total);
+                subTotal = price + addOns;
+                orderAmount = (price - discount) + addOns - couponDiscount;
+              }
 
-                return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
-                  children: [
+              if (orderController.orderType == 'take_away' || (storeController.store != null && storeController.store!.freeDelivery!)
+                  || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
+                      >= Get.find<SplashController>().configModel!.freeDeliveryOver!) || couponController.freeDelivery) {
+                deliveryCharge = 0;
+              }
 
-                    Expanded(child: Scrollbar(controller: _scrollController, child: SingleChildScrollView(
-                      controller: _scrollController,
-                      physics: const BouncingScrollPhysics(),
-                      child: FooterView(child: SizedBox(
-                        width: Dimensions.webMaxWidth,
-                        child: ResponsiveHelper.isDesktop(context) ? Padding(
-                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-                          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
-                            const SizedBox(width: Dimensions.paddingSizeLarge),
+              if(taxIncluded){
+                tax = orderAmount * _taxPercent! /(100 + _taxPercent!);
+              }else{
+                tax = PriceConverter.calculation(orderAmount, _taxPercent, 'percent', 1);
+              }
+              tax = PriceConverter.toFixed(tax);
+              deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
+              double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
+                  + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0);
+              total = PriceConverter.toFixed(total);
 
-                            Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!)),
-                          ]),
-                        ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
+                children: [
 
-                          // CheckoutTopSection(
-                          //     storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController: orderController,
-                          //   locationController: locationController, addressList: addressList, tomorrowClosed: tomorrowClosed, todayClosed: todayClosed,
-                          //   module: module, price: price, discount: discount, addOns: addOns, storeId: widget.storeId, streetNumberController: _streetNumberController,
-                          //   houseController: _houseController, floorController: _floorController, tooltipController1: tooltipController1, address: _address,streetNode: _streetNode,
-                          //   houseNode: _houseNode, floorNode: _floorNode, cartList: _cartList, tooltipController2: tooltipController2, tooltipController3: tooltipController3,
-                          //   couponTextEditingController: _couponController, tipController: _tipController,
-                          // ),
-                          topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
+                  Expanded(child: Scrollbar(controller: _scrollController, child: SingleChildScrollView(
+                    controller: _scrollController,
+                    physics: const BouncingScrollPhysics(),
+                    child: FooterView(child: SizedBox(
+                      width: Dimensions.webMaxWidth,
+                      child: ResponsiveHelper.isDesktop(context) ? Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+                        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
+                          const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount),
-
+                          Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!)),
                         ]),
-                      )),
-                    ))),
+                      ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                    ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)],
-                      ),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
-                            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                              Text(
-                                'total_amount'.tr,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                              ),
-                              Text(
-                                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                              ),
-                            ]),
-                          ),
+                        // CheckoutTopSection(
+                        //     storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController: orderController,
+                        //   locationController: locationController, addressList: addressList, tomorrowClosed: tomorrowClosed, todayClosed: todayClosed,
+                        //   module: module, price: price, discount: discount, addOns: addOns, storeId: widget.storeId, streetNumberController: _streetNumberController,
+                        //   houseController: _houseController, floorController: _floorController, tooltipController1: tooltipController1, address: _address,streetNode: _streetNode,
+                        //   houseNode: _houseNode, floorNode: _floorNode, cartList: _cartList, tooltipController2: tooltipController2, tooltipController3: tooltipController3,
+                        //   couponTextEditingController: _couponController, tipController: _tipController,
+                        // ),
+                        topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
 
-                          _orderPlaceButton(
-                            orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount
-                          ),
-                        ],
-                      ),
+                        bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount),
+
+                      ]),
+                    )),
+                  ))),
+
+                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)],
                     ),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text(
+                              'total_amount'.tr,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            ),
+                            Text(
+                              PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            ),
+                          ]),
+                        ),
 
-                  ],
-                ) : const Center(child: CircularProgressIndicator());
-              });
+                        _orderPlaceButton(
+                            orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount
+                        ),
+                      ],
+                    ),
+                  ),
+
+                ],
+              ) : const Center(child: CircularProgressIndicator());
             });
           });
-        }) :  NotLoggedInScreen(callBack: (value){
-          initCall();
-          setState(() {});
-        }),
-      ),
+        });
+      })) :  NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
+      }),
     );
   }
 

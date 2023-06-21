@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -14,9 +13,6 @@ class CartController extends GetxController implements GetxService {
   CartController({required this.cartRepo});
 
   List<CartModel> _cartList = [];
-  List<CartModel> _allCartList = [];
-
-  List<CartModel> get cartList => _cartList;
 
   double _subTotal = 0;
   double _itemPrice = 0;
@@ -28,6 +24,7 @@ class CartController extends GetxController implements GetxService {
   bool _addCutlery = false;
   int _notAvailableIndex = -1;
 
+  List<CartModel> get cartList => _cartList;
   double get subTotal => _subTotal;
   double get itemPrice => _itemPrice;
   double get itemDiscountPrice => _itemDiscountPrice;
@@ -103,28 +100,7 @@ class CartController extends GetxController implements GetxService {
 
   void getCartData() {
     _cartList = [];
-    _allCartList = [];
-
-    _allCartList.addAll(cartRepo.getCartList());
-
-    if(Get.find<SplashController>().module != null) {
-      _cartList = [];
-      for(CartModel cartItem in cartRepo.getCartList()){
-        if(cartItem.item!.moduleId == Get.find<SplashController>().module!.id){
-          _cartList.add(cartItem);
-        }
-      }
-    }else{
-      if(Get.find<SplashController>().cacheModule != null){
-        _cartList = [];
-        for(CartModel cartItem in cartRepo.getCartList()){
-          if(cartItem.item!.moduleId == Get.find<SplashController>().cacheModule!.id){
-            _cartList.add(cartItem);
-          }
-        }
-      }
-    }
-
+    _cartList.addAll(cartRepo.getCartList());
     calculationCart();
   }
 
@@ -135,8 +111,7 @@ class CartController extends GetxController implements GetxService {
       _cartList.add(cartModel);
     }
     Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
-    _allCartList.add(cartModel);
-    cartRepo.addToCartList(_allCartList);
+    cartRepo.addToCartList(_cartList);
 
     calculationCart();
     update();
@@ -160,20 +135,8 @@ class CartController extends GetxController implements GetxService {
   }
 
   void removeFromCart(int index) {
-    int moduleIndex = 0;
-    for(int i=0; i < _allCartList.length; i++) {
-      if(_allCartList[i].item!.moduleId == Get.find<SplashController>().module!.id) {
-        if(moduleIndex < index) {
-          moduleIndex++;
-        }else {
-          moduleIndex = i;
-          break;
-        }
-      }
-    }
-    _allCartList.removeAt(moduleIndex);
     _cartList.removeAt(index);
-    cartRepo.addToCartList(_allCartList);
+    cartRepo.addToCartList(_cartList);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().setExistInCart(Get.find<ItemController>().item, notify: true);
     }
@@ -197,9 +160,6 @@ class CartController extends GetxController implements GetxService {
 
   int isExistInCart(int? itemID, String variationType, bool isUpdate, int? cartIndex) {
     for(int index=0; index<_cartList.length; index++) {
-      if (kDebugMode) {
-        print('======${_cartList[index].toJson()}');
-      }
       if(_cartList[index].item!.id == itemID && (_cartList[index].variation!.isNotEmpty ? _cartList[index].variation![0].type
           == variationType : true)) {
         if((isUpdate && index == cartIndex)) {
@@ -235,6 +195,5 @@ class CartController extends GetxController implements GetxService {
     Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
     update();
   }
-
 
 }

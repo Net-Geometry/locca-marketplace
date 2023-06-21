@@ -66,418 +66,397 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Scaffold(
-        backgroundColor: Theme.of(context).cardColor,
-        appBar: CustomAppBar(title: 'delivery_man_registration'.tr, onBackPressed: (){
-          if(Get.find<AuthController>().dmStatus != 0.4){
-            Get.find<AuthController>().dmStatusChange(0.4);
-          }else{
-            Get.back();
-          }
-        },),
-        endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-        body: GetBuilder<AuthController>(builder: (authController) {
+    return Scaffold(
+      backgroundColor: Theme.of(context).cardColor,
+      appBar: CustomAppBar(title: 'delivery_man_registration'.tr, onBackPressed: (){
+        if(Get.find<AuthController>().dmStatus != 0.4){
+          Get.find<AuthController>().dmStatusChange(0.4);
+        }else{
+          Get.back();
+        }
+      },),
+      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+      body: GetBuilder<AuthController>(builder: (authController) {
 
-          List<int> zoneIndexList = [];
-          List<DropdownItem<int>> zoneList = [];
-          List<DropdownItem<int>> vehicleList = [];
-          List<DropdownItem<int>> dmTypeList = [];
-          List<DropdownItem<int>> identityTypeList = [];
+        List<int> zoneIndexList = [];
+        List<DropdownItem<int>> zoneList = [];
+        List<DropdownItem<int>> vehicleList = [];
+        List<DropdownItem<int>> dmTypeList = [];
+        List<DropdownItem<int>> identityTypeList = [];
 
-          for(int index=0; index<authController.dmTypeList.length; index++) {
-            dmTypeList.add(DropdownItem<int>(value: index, child: SizedBox(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('${authController.dmTypeList[index]?.tr}'),
-              ),
-            )));
-          }
-          for(int index=0; index<authController.identityTypeList.length; index++) {
-            identityTypeList.add(DropdownItem<int>(value: index, child: SizedBox(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text(authController.identityTypeList[index].tr),
-              ),
-            )));
-          }
-          if(authController.zoneList != null) {
-            for(int index=0; index<authController.zoneList!.length; index++) {
-              zoneIndexList.add(index);
-              zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('${authController.zoneList![index].name}'),
-                ),
-              )));
-            }
-          }
-          if(authController.vehicles != null){
-            vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('select_vehicle_type'.tr),
-              ),
-            )));
-            for(int index=0; index<authController.vehicles!.length; index++) {
-              vehicleList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('${authController.vehicles![index].type}'),
-                ),
-              )));
-            }
-          }
-
-          return ResponsiveHelper.isDesktop(context) ? webView(authController, zoneIndexList, dmTypeList) : Column(children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-              child: Column(children: [
-                Text(
-                  'complete_registration_process_to_serve_as_delivery_man_in_this_platform'.tr,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-                ),
-
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                LinearProgressIndicator(
-                  backgroundColor: Theme.of(context).disabledColor, minHeight: 2,
-                  value: authController.dmStatus,
-                ),
-                // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-              ]),
+        for(int index=0; index<authController.dmTypeList.length; index++) {
+          dmTypeList.add(DropdownItem<int>(value: index, child: SizedBox(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('${authController.dmTypeList[index]?.tr}'),
             ),
+          )));
+        }
+        for(int index=0; index<authController.identityTypeList.length; index++) {
+          identityTypeList.add(DropdownItem<int>(value: index, child: SizedBox(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text(authController.identityTypeList[index].tr),
+            ),
+          )));
+        }
+        if(authController.zoneList != null) {
+          for(int index=0; index<authController.zoneList!.length; index++) {
+            zoneIndexList.add(index);
+            zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text('${authController.zoneList![index].name}'),
+              ),
+            )));
+          }
+        }
+        if(authController.vehicles != null){
+          vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('select_vehicle_type'.tr),
+            ),
+          )));
+          for(int index=0; index<authController.vehicles!.length; index++) {
+            vehicleList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+              child: Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Text('${authController.vehicles![index].type}'),
+              ),
+            )));
+          }
+        }
 
-            Expanded(child: SingleChildScrollView(
-              padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
-              physics: const BouncingScrollPhysics(),
-              child: FooterView(
-                child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        return SafeArea(child: ResponsiveHelper.isDesktop(context) ? webView(authController, zoneIndexList, dmTypeList) : Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+            child: Column(children: [
+              Text(
+                'complete_registration_process_to_serve_as_delivery_man_in_this_platform'.tr,
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+              ),
+
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              LinearProgressIndicator(
+                backgroundColor: Theme.of(context).disabledColor, minHeight: 2,
+                value: authController.dmStatus,
+              ),
+              // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+            ]),
+          ),
+
+          Expanded(child: SingleChildScrollView(
+            padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
+            physics: const BouncingScrollPhysics(),
+            child: FooterView(
+              child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
 
-                  Column(children: [
-                    Visibility(
-                      visible: authController.dmStatus == 0.4,
-                      child: Column(children: [
+                Column(children: [
+                  Visibility(
+                    visible: authController.dmStatus == 0.4,
+                    child: Column(children: [
 
-                        Align(alignment: Alignment.center, child: Stack(clipBehavior: Clip.none, children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            child: authController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
-                              authController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
-                            ) : Image.file(
-                              File(authController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
-                            ) : SizedBox(
-                              width: 150, height: 120,
-                              child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      Align(alignment: Alignment.center, child: Stack(clipBehavior: Clip.none, children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          child: authController.pickedImage != null ? GetPlatform.isWeb ? Image.network(
+                            authController.pickedImage!.path, width: 150, height: 120, fit: BoxFit.cover,
+                          ) : Image.file(
+                            File(authController.pickedImage!.path), width: 150, height: 120, fit: BoxFit.cover,
+                          ) : SizedBox(
+                            width: 150, height: 120,
+                            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                Icon(Icons.photo_camera, size: 38, color: Theme.of(context).disabledColor),
-                                const SizedBox(height: Dimensions.paddingSizeSmall),
+                              Icon(Icons.photo_camera, size: 38, color: Theme.of(context).disabledColor),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                Text(
-                                  'upload_profile_picture'.tr,
-                                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
-                                ),
-                              ]),
-                            ),
+                              Text(
+                                'upload_profile_picture'.tr,
+                                style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center,
+                              ),
+                            ]),
                           ),
+                        ),
 
-                          Positioned(
-                            bottom: 0, right: 0, top: 0, left: 0,
-                            child: InkWell(
-                              onTap: () => authController.pickDmImage(true, false),
-                              child: DottedBorder(
-                                color: Theme.of(context).primaryColor,
-                                strokeWidth: 1,
-                                strokeCap: StrokeCap.butt,
-                                dashPattern: const [5, 5],
-                                padding: const EdgeInsets.all(0),
-                                borderType: BorderType.RRect,
-                                radius: const Radius.circular(Dimensions.radiusDefault),
-                                child: Visibility(
-                                  visible: authController.pickedImage != null,
-                                  child: Center(
-                                    child: Container(
-                                      margin: const EdgeInsets.all(25),
-                                      decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                                      child: const Icon(Icons.camera_alt, color: Colors.white),
-                                    ),
+                        Positioned(
+                          bottom: 0, right: 0, top: 0, left: 0,
+                          child: InkWell(
+                            onTap: () => authController.pickDmImage(true, false),
+                            child: DottedBorder(
+                              color: Theme.of(context).primaryColor,
+                              strokeWidth: 1,
+                              strokeCap: StrokeCap.butt,
+                              dashPattern: const [5, 5],
+                              padding: const EdgeInsets.all(0),
+                              borderType: BorderType.RRect,
+                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              child: Visibility(
+                                visible: authController.pickedImage != null,
+                                child: Center(
+                                  child: Container(
+                                    margin: const EdgeInsets.all(25),
+                                    decoration: BoxDecoration(border: Border.all(width: 2, color: Colors.white), shape: BoxShape.circle,),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                                    child: const Icon(Icons.camera_alt, color: Colors.white),
                                   ),
                                 ),
                               ),
                             ),
                           ),
+                        ),
 
-                          authController.pickedImage != null ? Positioned(
-                            bottom: -10, right: -10,
-                            child: InkWell(
-                              onTap: () => authController.removeDmImage(),
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  border: Border.all(color: Theme.of(context).cardColor, width: 2),
-                                  shape: BoxShape.circle, color: Theme.of(context).colorScheme.error,
-                                ),
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                child:  Icon(Icons.remove, size: 18, color: Theme.of(context).cardColor,),
+                        authController.pickedImage != null ? Positioned(
+                          bottom: -10, right: -10,
+                          child: InkWell(
+                            onTap: () => authController.removeDmImage(),
+                            child: Container(
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Theme.of(context).cardColor, width: 2),
+                                shape: BoxShape.circle, color: Theme.of(context).colorScheme.error,
                               ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child:  Icon(Icons.remove, size: 18, color: Theme.of(context).cardColor,),
                             ),
+                          ),
 
-                          ) : const SizedBox(),
-                        ])),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                        ) : const SizedBox(),
+                      ])),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                        Row(children: [
-                          Expanded(child: CustomTextField(
-                            titleText: 'first_name'.tr,
-                            controller: _fNameController,
-                            capitalization: TextCapitalization.words,
-                            inputType: TextInputType.name,
-                            focusNode: _fNameNode,
-                            nextFocus: _lNameNode,
-                            prefixIcon: Icons.person,
-                          )),
-                          const SizedBox(width: Dimensions.paddingSizeLarge),
+                      Row(children: [
+                        Expanded(child: CustomTextField(
+                          titleText: 'first_name'.tr,
+                          controller: _fNameController,
+                          capitalization: TextCapitalization.words,
+                          inputType: TextInputType.name,
+                          focusNode: _fNameNode,
+                          nextFocus: _lNameNode,
+                          prefixIcon: Icons.person,
+                        )),
+                        const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded(child: CustomTextField(
-                            titleText: 'last_name'.tr,
-                            controller: _lNameController,
-                            capitalization: TextCapitalization.words,
-                            inputType: TextInputType.name,
-                            focusNode: _lNameNode,
-                            nextFocus: _phoneNode,
-                            prefixIcon: Icons.person,
-                          )),
-                        ]),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
-                          controller: _phoneController,
-                          focusNode: _phoneNode,
-                          nextFocus: _emailNode,
-                          inputType: TextInputType.phone,
-                          isPhone: true,
-                          onCountryChanged: (CountryCode countryCode) {
-                            _countryDialCode = countryCode.dialCode;
-                          },
-                          countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
-                              : Get.find<LocalizationController>().locale.countryCode,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'email'.tr,
-                          controller: _emailController,
-                          focusNode: _emailNode,
-                          nextFocus: _passwordNode,
-                          inputType: TextInputType.emailAddress,
-                          prefixIcon: Icons.email,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'password'.tr,
-                          controller: _passwordController,
-                          focusNode: _passwordNode,
-                          nextFocus: _identityNumberNode,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          isPassword: true,
-                          prefixIcon: Icons.lock,
-                          onChanged: (value){
-                            if(value != null && value.isNotEmpty){
-                              if(!authController.showPassView){
-                                authController.showHidePass();
-                              }
-                              authController.validPassCheck(value);
-                            }else{
-                              if(authController.showPassView){
-                                authController.showHidePass();
-                              }
-                            }
-                          },
-                        ),
-
-                        authController.showPassView ? const PassView() : const SizedBox(),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: 'confirm_password'.tr,
-                          hintText: '',
-                          controller: _confirmPasswordController,
-                          focusNode: _confirmPasswordNode,
-                          inputAction: TextInputAction.done,
-                          inputType: TextInputType.visiblePassword,
-                          prefixIcon: Icons.lock,
-                          isPassword: true,
-                        )
+                        Expanded(child: CustomTextField(
+                          titleText: 'last_name'.tr,
+                          controller: _lNameController,
+                          capitalization: TextCapitalization.words,
+                          inputType: TextInputType.name,
+                          focusNode: _lNameNode,
+                          nextFocus: _phoneNode,
+                          prefixIcon: Icons.person,
+                        )),
                       ]),
-                    ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                    Visibility(
-                      visible: authController.dmStatus != 0.4,
-                      child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, children: [
+                      CustomTextField(
+                        titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
+                        controller: _phoneController,
+                        focusNode: _phoneNode,
+                        nextFocus: _emailNode,
+                        inputType: TextInputType.phone,
+                        isPhone: true,
+                        onCountryChanged: (CountryCode countryCode) {
+                          _countryDialCode = countryCode.dialCode;
+                        },
+                        countryDialCode: _countryDialCode != null ? CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).code
+                            : Get.find<LocalizationController>().locale.countryCode,
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                        Row(children: [
-                          Expanded(child: Container(
-                            decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                color: Theme.of(context).cardColor,
-                                border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
-                            ),
-                            child: CustomDropdown<int>(
-                              onChange: (int? value, int index) {
-                                authController.setDMTypeIndex(index, true);
-                              },
-                              dropdownButtonStyle: DropdownButtonStyle(
-                                height: 45,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: Dimensions.paddingSizeExtraSmall,
-                                  horizontal: Dimensions.paddingSizeExtraSmall,
-                                ),
-                                primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                              ),
-                              dropdownStyle: DropdownStyle(
-                                elevation: 10,
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              ),
-                              items: dmTypeList,
-                              child: Text('select_delivery_type'.tr),
-                            ),
-                          )
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeLarge),
+                      CustomTextField(
+                        titleText: 'email'.tr,
+                        controller: _emailController,
+                        focusNode: _emailNode,
+                        nextFocus: _passwordNode,
+                        inputType: TextInputType.emailAddress,
+                        prefixIcon: Icons.email,
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                          Expanded(child: authController.zoneList != null ? Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              color: Theme.of(context).cardColor,
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
-                            ),
-                            child: CustomDropdown<int>(
-                              onChange: (int? value, int index) {
-                                authController.setZoneIndex(value);
-                              },
-                              dropdownButtonStyle: DropdownButtonStyle(
-                                height: 45,
-                                padding: const EdgeInsets.symmetric(
-                                  vertical: Dimensions.paddingSizeExtraSmall,
-                                  horizontal: Dimensions.paddingSizeExtraSmall,
-                                ),
-                                primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                              ),
-                              dropdownStyle: DropdownStyle(
-                                elevation: 10,
-                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              ),
-                              items: zoneList,
-                              child: Text('${authController.zoneList![0].name}'),
-                            ),
-                          ) : const Center(child: CircularProgressIndicator())),
-                        ]),
-
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        authController.vehicleIds != null ? Container(
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              color: Theme.of(context).cardColor,
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
-                          ),
-                          child: CustomDropdown<int>(
-                            onChange: (int? value, int index) {
-                              authController.setVehicleIndex(value, true);
-                            },
-                            dropdownButtonStyle: DropdownButtonStyle(
-                              height: 45,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: Dimensions.paddingSizeExtraSmall,
-                                horizontal: Dimensions.paddingSizeExtraSmall,
-                              ),
-                              primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                            ),
-                            dropdownStyle: DropdownStyle(
-                              elevation: 10,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            ),
-                            items: vehicleList,
-                            child: Text('${authController.vehicles![0].type}'),
-                          ),
-                        ) : const CircularProgressIndicator(),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        Container(
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              color: Theme.of(context).cardColor,
-                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
-                          ),
-                          child: CustomDropdown<int>(
-                            onChange: (int? value, int index) {
-                              authController.setIdentityTypeIndex(authController.identityTypeList[index], true);
-                            },
-                            dropdownButtonStyle: DropdownButtonStyle(
-                              height: 45,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: Dimensions.paddingSizeExtraSmall,
-                                horizontal: Dimensions.paddingSizeExtraSmall,
-                              ),
-                              primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                            ),
-                            dropdownStyle: DropdownStyle(
-                              elevation: 10,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            ),
-                            items: identityTypeList,
-                            child: Text(authController.identityTypeList[0].tr),
-                          ),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        CustomTextField(
-                          titleText: authController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
-                              : authController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
-                          controller: _identityNumberController,
-                          focusNode: _identityNumberNode,
-                          inputAction: TextInputAction.done,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                        ListView.builder(
-                          scrollDirection: Axis.vertical,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          itemCount: authController.pickedIdentities.length+1,
-                          itemBuilder: (context, index) {
-                            XFile? file = index == authController.pickedIdentities.length ? null : authController.pickedIdentities[index];
-                            if(index == authController.pickedIdentities.length) {
-                              return InkWell(
-                                onTap: () => authController.pickDmImage(false, false),
-                                child: DottedBorder(
-                                  color: Theme.of(context).primaryColor,
-                                  strokeWidth: 1,
-                                  strokeCap: StrokeCap.butt,
-                                  dashPattern: const [5, 5],
-                                  padding: const EdgeInsets.all(5),
-                                  borderType: BorderType.RRect,
-                                  radius: const Radius.circular(Dimensions.radiusDefault),
-                                  child: SizedBox(
-                                    height: 120, width: double.infinity,
-                                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                      Icon(Icons.camera_alt, color: Theme.of(context).disabledColor, size: 38),
-                                      Text('upload_identity_image'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
-                                    ]),
-                                  ),
-                                ),
-                              );
+                      CustomTextField(
+                        titleText: 'password'.tr,
+                        controller: _passwordController,
+                        focusNode: _passwordNode,
+                        nextFocus: _identityNumberNode,
+                        inputAction: TextInputAction.done,
+                        inputType: TextInputType.visiblePassword,
+                        isPassword: true,
+                        prefixIcon: Icons.lock,
+                        onChanged: (value){
+                          if(value != null && value.isNotEmpty){
+                            if(!authController.showPassView){
+                              authController.showHidePass();
                             }
-                            return Padding(
-                              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                            authController.validPassCheck(value);
+                          }else{
+                            if(authController.showPassView){
+                              authController.showHidePass();
+                            }
+                          }
+                        },
+                      ),
+
+                      authController.showPassView ? const PassView() : const SizedBox(),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      CustomTextField(
+                        titleText: 'confirm_password'.tr,
+                        hintText: '',
+                        controller: _confirmPasswordController,
+                        focusNode: _confirmPasswordNode,
+                        inputAction: TextInputAction.done,
+                        inputType: TextInputType.visiblePassword,
+                        prefixIcon: Icons.lock,
+                        isPassword: true,
+                      )
+                    ]),
+                  ),
+
+                  Visibility(
+                    visible: authController.dmStatus != 0.4,
+                    child: Column(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                      Row(children: [
+                        Expanded(child: Container(
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              color: Theme.of(context).cardColor,
+                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                          ),
+                          child: CustomDropdown<int>(
+                            onChange: (int? value, int index) {
+                              authController.setDMTypeIndex(index, true);
+                            },
+                            dropdownButtonStyle: DropdownButtonStyle(
+                              height: 45,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Dimensions.paddingSizeExtraSmall,
+                                horizontal: Dimensions.paddingSizeExtraSmall,
+                              ),
+                              primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                            ),
+                            dropdownStyle: DropdownStyle(
+                              elevation: 10,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            ),
+                            items: dmTypeList,
+                            child: Text('select_delivery_type'.tr),
+                          ),
+                        )
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeLarge),
+
+                        Expanded(child: authController.zoneList != null ? Container(
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              color: Theme.of(context).cardColor,
+                              border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                          ),
+                          child: CustomDropdown<int>(
+                            onChange: (int? value, int index) {
+                              authController.setZoneIndex(value);
+                            },
+                            dropdownButtonStyle: DropdownButtonStyle(
+                              height: 45,
+                              padding: const EdgeInsets.symmetric(
+                                vertical: Dimensions.paddingSizeExtraSmall,
+                                horizontal: Dimensions.paddingSizeExtraSmall,
+                              ),
+                              primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                            ),
+                            dropdownStyle: DropdownStyle(
+                              elevation: 10,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            ),
+                            items: zoneList,
+                            child: Text('${authController.zoneList![0].name}'),
+                          ),
+                        ) : const Center(child: CircularProgressIndicator())),
+                      ]),
+
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      authController.vehicleIds != null ? Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).cardColor,
+                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                        ),
+                        child: CustomDropdown<int>(
+                          onChange: (int? value, int index) {
+                            authController.setVehicleIndex(value, true);
+                          },
+                          dropdownButtonStyle: DropdownButtonStyle(
+                            height: 45,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: Dimensions.paddingSizeExtraSmall,
+                              horizontal: Dimensions.paddingSizeExtraSmall,
+                            ),
+                            primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                          ),
+                          dropdownStyle: DropdownStyle(
+                            elevation: 10,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          ),
+                          items: vehicleList,
+                          child: Text('${authController.vehicles![0].type}'),
+                        ),
+                      ) : const CircularProgressIndicator(),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).cardColor,
+                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                        ),
+                        child: CustomDropdown<int>(
+                          onChange: (int? value, int index) {
+                            authController.setIdentityTypeIndex(authController.identityTypeList[index], true);
+                          },
+                          dropdownButtonStyle: DropdownButtonStyle(
+                            height: 45,
+                            padding: const EdgeInsets.symmetric(
+                              vertical: Dimensions.paddingSizeExtraSmall,
+                              horizontal: Dimensions.paddingSizeExtraSmall,
+                            ),
+                            primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                          ),
+                          dropdownStyle: DropdownStyle(
+                            elevation: 10,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          ),
+                          items: identityTypeList,
+                          child: Text(authController.identityTypeList[0].tr),
+                        ),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      CustomTextField(
+                        titleText: authController.identityTypeIndex == 0 ? 'Ex: XXXXX-XXXXXXX-X'
+                            : authController.identityTypeIndex == 1 ? 'L-XXX-XXX-XXX-XXX.' : 'XXX-XXXXX',
+                        controller: _identityNumberController,
+                        focusNode: _identityNumberNode,
+                        inputAction: TextInputAction.done,
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      ListView.builder(
+                        scrollDirection: Axis.vertical,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemCount: authController.pickedIdentities.length+1,
+                        itemBuilder: (context, index) {
+                          XFile? file = index == authController.pickedIdentities.length ? null : authController.pickedIdentities[index];
+                          if(index == authController.pickedIdentities.length) {
+                            return InkWell(
+                              onTap: () => authController.pickDmImage(false, false),
                               child: DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 strokeWidth: 1,
@@ -486,52 +465,71 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                                 padding: const EdgeInsets.all(5),
                                 borderType: BorderType.RRect,
                                 radius: const Radius.circular(Dimensions.radiusDefault),
-                                child: Stack(children: [
-                                  ClipRRect(
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                    child: GetPlatform.isWeb ? Image.network(
-                                      file!.path, width: double.infinity, height: 120, fit: BoxFit.cover,
-                                    ) : Image.file(
-                                      File(file!.path), width: double.infinity, height: 120, fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                  Positioned(
-                                    right: 0, top: 0,
-                                    child: InkWell(
-                                      onTap: () => authController.removeIdentityImage(index),
-                                      child: const Padding(
-                                        padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                        child: Icon(Icons.delete_forever, color: Colors.red),
-                                      ),
-                                    ),
-                                  ),
-                                ]),
+                                child: SizedBox(
+                                  height: 120, width: double.infinity,
+                                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                    Icon(Icons.camera_alt, color: Theme.of(context).disabledColor, size: 38),
+                                    Text('upload_identity_image'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),
+                                  ]),
+                                ),
                               ),
                             );
-                          },
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
+                          }
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                            child: DottedBorder(
+                              color: Theme.of(context).primaryColor,
+                              strokeWidth: 1,
+                              strokeCap: StrokeCap.butt,
+                              dashPattern: const [5, 5],
+                              padding: const EdgeInsets.all(5),
+                              borderType: BorderType.RRect,
+                              radius: const Radius.circular(Dimensions.radiusDefault),
+                              child: Stack(children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  child: GetPlatform.isWeb ? Image.network(
+                                    file!.path, width: double.infinity, height: 120, fit: BoxFit.cover,
+                                  ) : Image.file(
+                                    File(file!.path), width: double.infinity, height: 120, fit: BoxFit.cover,
+                                  ),
+                                ),
+                                Positioned(
+                                  right: 0, top: 0,
+                                  child: InkWell(
+                                    onTap: () => authController.removeIdentityImage(index),
+                                    child: const Padding(
+                                      padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                      child: Icon(Icons.delete_forever, color: Colors.red),
+                                    ),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                        ConditionCheckBox(authController: authController, fromSignUp: true),
+                      ConditionCheckBox(authController: authController, fromSignUp: true),
 
-                      ]),
-                    ),
-                  ]),
+                    ]),
+                  ),
+                ]),
 
 
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? buttonView() : const SizedBox() ,
+                (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? buttonView() : const SizedBox() ,
 
-                ])),
-              ),
-            )),
+              ])),
+            ),
+          )),
 
-            (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? const SizedBox() : buttonView(),
+          (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? const SizedBox() : buttonView(),
 
-          ]);
-        }),
-      ),
+        ]));
+      }),
     );
   }
 

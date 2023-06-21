@@ -101,17 +101,16 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
           priceWithAddons = priceWithQuantity + (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? addonsCost : 0);
         }
 
-        return SafeArea(
-          child: Scaffold(
-            key: _globalKey,
-            backgroundColor: Theme.of(context).cardColor,
+        return Scaffold(
+          key: _globalKey,
+          backgroundColor: Theme.of(context).cardColor,
 
-            appBar: ResponsiveHelper.isDesktop(context)? const CustomAppBar(title: '')  :  DetailsAppBar(key: _key),
+          appBar: ResponsiveHelper.isDesktop(context)? const CustomAppBar(title: '')  :  DetailsAppBar(key: _key),
 
-            body: (itemController.item != null) ? ResponsiveHelper.isDesktop(context) ? DetailsWebView(
-              cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons,
-            ) : Column(children: [
-              Expanded(child: Scrollbar(child: SingleChildScrollView(
+          body: SafeArea(child: (itemController.item != null) ? ResponsiveHelper.isDesktop(context) ? DetailsWebView(
+            cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons,
+          ) : Column(children: [
+            Expanded(child: Scrollbar(child: SingleChildScrollView(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 physics: const BouncingScrollPhysics(),
                 child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(
@@ -121,12 +120,12 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     const SizedBox(height: 20),
 
                     Builder(
-                      builder: (context) {
-                        return ItemTitleView(
-                          item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item!.availableDateStarts != null,
-                          inStock: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0),
-                        );
-                      }
+                        builder: (context) {
+                          return ItemTitleView(
+                            item: itemController.item, inStorePage: widget.inStorePage, isCampaign: itemController.item!.availableDateStarts != null,
+                            inStock: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0),
+                          );
+                        }
                     ),
                     const Divider(height: 20, thickness: 2),
 
@@ -244,9 +243,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     ) : const SizedBox(),
                   ],
                 )))),
-              )),
+            )),
 
-              Builder(
+            Builder(
                 builder: (context) {
                   return Container(
                     width: 1170,
@@ -286,10 +285,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     ),
                   );
                 }
-              ),
+            ),
 
-            ]) : const Center(child: CircularProgressIndicator()),
-          ),
+          ]) : const Center(child: CircularProgressIndicator())),
         );
       },
     );
