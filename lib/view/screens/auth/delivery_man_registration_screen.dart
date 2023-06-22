@@ -10,6 +10,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
+import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -1022,34 +1023,37 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
     String identityNumber = _identityNumberController.text.trim();
     String numberWithCountryCode = _countryDialCode!+phone;
 
-    if(ResponsiveHelper.isDesktop(context)){
-      bool isValid = GetPlatform.isAndroid ? false : true;
-      if(GetPlatform.isAndroid) {
-        try {
-          PhoneNumber phoneNumber = await PhoneNumberUtil().parse(numberWithCountryCode);
-          numberWithCountryCode = '+${phoneNumber.countryCode}${phoneNumber.nationalNumber}';
-          isValid = true;
-        } catch (_) {}
-      }
+    if(ResponsiveHelper.isDesktop(context)) {
+      PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+      numberWithCountryCode = phoneValid.phone;
 
       if(fName.isEmpty) {
         showCustomSnackBar('enter_delivery_man_first_name'.tr);
+        return;
       }else if(lName.isEmpty) {
         showCustomSnackBar('enter_delivery_man_last_name'.tr);
+        return;
       }else if(authController.pickedImage == null) {
         showCustomSnackBar('pick_delivery_man_profile_image'.tr);
+        return;
       }else if(email.isEmpty) {
         showCustomSnackBar('enter_delivery_man_email_address'.tr);
+        return;
       }else if(!GetUtils.isEmail(email)) {
         showCustomSnackBar('enter_a_valid_email_address'.tr);
+        return;
       }else if(phone.isEmpty) {
         showCustomSnackBar('enter_delivery_man_phone_number'.tr);
-      }else if(!isValid) {
+        return;
+      }else if(!phoneValid.isValid) {
         showCustomSnackBar('enter_a_valid_phone_number'.tr);
+        return;
       }else if(password.isEmpty) {
         showCustomSnackBar('enter_password_for_delivery_man'.tr);
+        return;
       }else if(!authController.spatialCheck || !authController.lowercaseCheck || !authController.uppercaseCheck || !authController.numberCheck || !authController.lengthCheck) {
         showCustomSnackBar('provide_valid_password'.tr);
+        return;
       }
     }
 
