@@ -23,7 +23,7 @@ class TipsWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [ BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 0.5, blurRadius: 0.5)],),
           child: Text(
-            title,
+            title, textDirection: TextDirection.ltr,
             style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor),
           ),
         ),

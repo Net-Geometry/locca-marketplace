@@ -54,10 +54,16 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
               Image.asset(Images.creditIcon, height: 50, width: 50),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text(
-                '$exchangePointRate ${'points'.tr}= ${PriceConverter.convertPrice(1)}', textDirection: TextDirection.ltr,
-                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-              ),
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                Text(
+                  '$exchangePointRate ${'points'.tr}= ',
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                ),
+                Text(
+                  PriceConverter.convertPrice(1), textDirection: TextDirection.ltr,
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                ),
+              ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               Text(

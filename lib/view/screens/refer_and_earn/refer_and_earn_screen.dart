@@ -73,11 +73,16 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                       Text('earn_money_on_every_referral'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text(
-                          '${'one_referral'.tr}= ${PriceConverter.convertPrice(Get.find<SplashController>().configModel != null
-                              ? Get.find<SplashController>().configModel!.refEarningExchangeRate!.toDouble() : 0.0)}',
-                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,
-                      ),
+                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Text(
+                          '${'one_referral'.tr}= ', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                        ),
+                        Text(
+                            PriceConverter.convertPrice(Get.find<SplashController>().configModel != null
+                                ? Get.find<SplashController>().configModel!.refEarningExchangeRate!.toDouble() : 0.0),
+                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textDirection: TextDirection.ltr,
+                        ),
+                      ]),
                       const SizedBox(height: 40),
 
                       Text('invite_friends_and_business'.tr , style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge), textAlign: TextAlign.center),

@@ -367,7 +367,10 @@ class CheckoutButton extends StatelessWidget {
                     Image.asset(Images.percentTag, height: 20, width: 20),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Text(PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver! - cartController.subTotal), style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    Text(
+                      PriceConverter.convertPrice(Get.find<SplashController>().configModel!.freeDeliveryOver! - cartController.subTotal),
+                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                    ),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                     Text('more_for_free_delivery'.tr, style: robotoMedium.copyWith(color: Theme.of(context).disabledColor)),

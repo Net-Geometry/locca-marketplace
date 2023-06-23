@@ -542,11 +542,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        !takeAway ? Center(child: Text(
-          '${'delivery_charge'.tr}: ${storeController.store!.freeDelivery! ? 'free'.tr
-              : orderController.distance != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr}',
-          textDirection: TextDirection.ltr,
-        )) : const SizedBox(),
+        !takeAway ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Text('${'delivery_charge'.tr}: '),
+          Text(
+              storeController.store!.freeDelivery! ? 'free'.tr
+                  : orderController.distance != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr,
+              textDirection: TextDirection.ltr,
+            ),
+        ])) : const SizedBox(),
         SizedBox(height: !takeAway ? Dimensions.paddingSizeLarge : 0),
 
         !takeAway ? Container(
