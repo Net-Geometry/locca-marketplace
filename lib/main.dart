@@ -132,8 +132,8 @@ class _MyAppState extends State<MyApp> {
                 widget!,
 
                 GetBuilder<SplashController>(builder: (splashController){
-                  if(!splashController.savedCookiesData || !splashController.getAcceptCookiesStatus(splashController.configModel!.cookiesText ?? "")){
-                    return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter,child: CookiesView()) : const SizedBox();
+                  if(!splashController.savedCookiesData && !splashController.getAcceptCookiesStatus(splashController.configModel!.cookiesText!)){
+                    return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter, child: CookiesView()) : const SizedBox();
                   }else{
                     return const SizedBox();
                   }
