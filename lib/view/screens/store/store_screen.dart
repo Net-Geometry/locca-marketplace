@@ -2,6 +2,7 @@ import 'package:flutter/rendering.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
@@ -247,12 +248,19 @@ class _StoreScreenState extends State<StoreScreen> {
                         color: Theme.of(context).cardColor,
                         child: Container(
                           color: Theme.of(context).cardColor.withOpacity(scrollingRate),
-                          padding: EdgeInsets.only(bottom: 0, left: 40 * scrollingRate),
+                          padding: EdgeInsets.only(
+                            bottom: 0,
+                            left: Get.find<LocalizationController>().isLtr ? 40 * scrollingRate : 0,
+                            right: Get.find<LocalizationController>().isLtr ? 0 : 40 * scrollingRate,
+                          ),
                           child: Align(
                             alignment: Alignment.bottomLeft,
                             child: Container(
                               height: 100, color: Theme.of(context).cardColor.withOpacity(scrollingRate == 0.0 ? 1 : 0),
-                              padding: const EdgeInsets.only(left: 20),
+                              padding: EdgeInsets.only(
+                                left: Get.find<LocalizationController>().isLtr ? 20 : 0,
+                                right: Get.find<LocalizationController>().isLtr ? 0 : 20,
+                              ),
                               child: Row(children: [
 
                                 ClipRRect(
