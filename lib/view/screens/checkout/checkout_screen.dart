@@ -526,13 +526,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                 isFree: storeController.store!.freeDelivery,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
-                storeController.store!.delivery! ? DeliveryOptionButton(
+                Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && storeController.store!.delivery! ? DeliveryOptionButton(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                   isFree: storeController.store!.freeDelivery,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                storeController.store!.takeAway! ? DeliveryOptionButton(
+                Get.find<SplashController>().configModel!.takeawayStatus == 1 && storeController.store!.takeAway! ? DeliveryOptionButton(
                   value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,
                 ) : const SizedBox(),
               ]),
