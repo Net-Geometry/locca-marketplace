@@ -43,8 +43,8 @@ class AddressModel {
     contactPersonNumber = json['contact_person_number'].toString();
     address = json['address'];
     additionalAddress = json['additional_address'];
-    latitude = json['latitude'];
-    longitude = json['longitude'];
+    latitude = json['latitude'].toString();
+    longitude = json['longitude'].toString();
     zoneId = (json['zone_id'] != null && json['zone_id'] != 'null') ? int.parse(json['zone_id'].toString()) : null;
     zoneIds = json['zone_ids']?.cast<int>();
     method = json['_method'];
