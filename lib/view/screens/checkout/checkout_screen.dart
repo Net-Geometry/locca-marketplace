@@ -148,7 +148,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: isLoggedIn ? SafeArea(child: GetBuilder<LocationController>(builder: (locationController) {
+      body: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = [];
           address = [];
@@ -377,7 +377,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             });
           });
         });
-      })) :  NotLoggedInScreen(callBack: (value){
+      }) :  NotLoggedInScreen(callBack: (value){
         initCall();
         setState(() {});
       }),
@@ -1282,133 +1282,136 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       width: Dimensions.webMaxWidth,
       alignment: Alignment.center,
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
-      child: CustomButton(
-        isLoading: orderController.isLoading,
-        buttonText: 'confirm_order'.tr,
-        onPressed: orderController.acceptTerms ? () {
-        bool isAvailable = true;
-        DateTime scheduleStartDate = DateTime.now();
-        DateTime scheduleEndDate = DateTime.now();
-        if(orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
-          isAvailable = false;
-        }else {
-          DateTime date = orderController.selectedDateSlot == 0 ? DateTime.now() : DateTime.now().add(const Duration(days: 1));
-          DateTime startTime = orderController.timeSlots![orderController.selectedTimeSlot].startTime!;
-          DateTime endTime = orderController.timeSlots![orderController.selectedTimeSlot].endTime!;
-          scheduleStartDate = DateTime(date.year, date.month, date.day, startTime.hour, startTime.minute+1);
-          scheduleEndDate = DateTime(date.year, date.month, date.day, endTime.hour, endTime.minute+1);
-          if(_cartList != null){
-            for (CartModel? cart in _cartList!) {
-              if (!DateConverter.isAvailable(
-                cart!.item!.availableTimeStarts, cart.item!.availableTimeEnds,
-                time: storeController.store!.scheduleOrder! ? scheduleStartDate : null,
-              ) && !DateConverter.isAvailable(
-                cart.item!.availableTimeStarts, cart.item!.availableTimeEnds,
-                time: storeController.store!.scheduleOrder! ? scheduleEndDate : null,
-              )) {
-                isAvailable = false;
-                break;
+      child: SafeArea(
+        child: CustomButton(
+          isLoading: orderController.isLoading,
+          buttonText: 'confirm_order'.tr,
+          onPressed: orderController.acceptTerms ? () {
+          bool isAvailable = true;
+          DateTime scheduleStartDate = DateTime.now();
+          DateTime scheduleEndDate = DateTime.now();
+          if(orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
+            isAvailable = false;
+          }else {
+            DateTime date = orderController.selectedDateSlot == 0 ? DateTime.now() : DateTime.now().add(const Duration(days: 1));
+            DateTime startTime = orderController.timeSlots![orderController.selectedTimeSlot].startTime!;
+            DateTime endTime = orderController.timeSlots![orderController.selectedTimeSlot].endTime!;
+            scheduleStartDate = DateTime(date.year, date.month, date.day, startTime.hour, startTime.minute+1);
+            scheduleEndDate = DateTime(date.year, date.month, date.day, endTime.hour, endTime.minute+1);
+            if(_cartList != null){
+              for (CartModel? cart in _cartList!) {
+                if (!DateConverter.isAvailable(
+                  cart!.item!.availableTimeStarts, cart.item!.availableTimeEnds,
+                  time: storeController.store!.scheduleOrder! ? scheduleStartDate : null,
+                ) && !DateConverter.isAvailable(
+                  cart.item!.availableTimeStarts, cart.item!.availableTimeEnds,
+                  time: storeController.store!.scheduleOrder! ? scheduleEndDate : null,
+                )) {
+                  isAvailable = false;
+                  break;
+                }
               }
             }
           }
-        }
-        if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
-          showCustomSnackBar('no_payment_method_is_enabled'.tr);
-        }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
-          showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
-        }else if(_tipController.text.isNotEmpty && _tipController.text != 'not_now' && double.parse(_tipController.text.trim()) < 0) {
-          showCustomSnackBar('tips_can_not_be_negative'.tr);
-        }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
-          showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-              ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
-        }else if(orderController.paymentMethodIndex == 0 && _isCashOnDeliveryActive! && maxCodOrderAmount != null && maxCodOrderAmount != 0 && (total > maxCodOrderAmount) && widget.storeId == null){
-          showCustomSnackBar('${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
-        }else if(orderController.paymentMethodIndex != 0 && widget.storeId != null){
-          showCustomSnackBar('payment_method_is_not_available'.tr);
-        }else if (orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
-          if(storeController.store!.scheduleOrder!) {
-            showCustomSnackBar('select_a_time'.tr);
-          }else {
+          if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
+            showCustomSnackBar('no_payment_method_is_enabled'.tr);
+          }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
+            showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
+          }else if(_tipController.text.isNotEmpty && _tipController.text != 'not_now' && double.parse(_tipController.text.trim()) < 0) {
+            showCustomSnackBar('tips_can_not_be_negative'.tr);
+          }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
             showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                 ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
+          }else if(orderController.paymentMethodIndex == 0 && _isCashOnDeliveryActive! && maxCodOrderAmount != null && maxCodOrderAmount != 0 && (total > maxCodOrderAmount) && widget.storeId == null){
+            showCustomSnackBar('${'you_cant_order_more_then'.tr} ${PriceConverter.convertPrice(maxCodOrderAmount)} ${'in_cash_on_delivery'.tr}');
+          }else if(orderController.paymentMethodIndex != 0 && widget.storeId != null){
+            showCustomSnackBar('payment_method_is_not_available'.tr);
+          }else if (orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
+            if(storeController.store!.scheduleOrder!) {
+              showCustomSnackBar('select_a_time'.tr);
+            }else {
+              showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                  ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr);
+            }
+          }else if (!isAvailable) {
+            showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
+          }else if (orderController.orderType != 'take_away' && orderController.distance == -1 && deliveryCharge == -1) {
+            showCustomSnackBar('delivery_fee_not_set_yet'.tr);
+          }else if (widget.storeId != null && storeController.pickedPrescriptions.isEmpty) {
+            showCustomSnackBar('please_upload_your_prescription_images'.tr);
+          }else if (!orderController.acceptTerms) {
+            showCustomSnackBar('please_accept_privacy_policy_trams_conditions_refund_policy_first'.tr);
           }
-        }else if (!isAvailable) {
-          showCustomSnackBar('one_or_more_products_are_not_available_for_this_selected_time'.tr);
-        }else if (orderController.orderType != 'take_away' && orderController.distance == -1 && deliveryCharge == -1) {
-          showCustomSnackBar('delivery_fee_not_set_yet'.tr);
-        }else if (widget.storeId != null && storeController.pickedPrescriptions.isEmpty) {
-          showCustomSnackBar('please_upload_your_prescription_images'.tr);
-        }else if (!orderController.acceptTerms) {
-          showCustomSnackBar('please_accept_privacy_policy_trams_conditions_refund_policy_first'.tr);
-        }
-        else {
+          else {
 
-          AddressModel? finalAddress = address[orderController.addressIndex!];
+            AddressModel? finalAddress = address[orderController.addressIndex!];
 
-          if(widget.storeId == null){
-            List<Cart> carts = [];
-            for (int index = 0; index < _cartList!.length; index++) {
-              CartModel cart = _cartList![index]!;
-              List<int?> addOnIdList = [];
-              List<int?> addOnQtyList = [];
-              for (var addOn in cart.addOnIds!) {
-                addOnIdList.add(addOn.id);
-                addOnQtyList.add(addOn.quantity);
-              }
+            if(widget.storeId == null){
+              List<Cart> carts = [];
+              for (int index = 0; index < _cartList!.length; index++) {
+                CartModel cart = _cartList![index]!;
+                List<int?> addOnIdList = [];
+                List<int?> addOnQtyList = [];
+                for (var addOn in cart.addOnIds!) {
+                  addOnIdList.add(addOn.id);
+                  addOnQtyList.add(addOn.quantity);
+                }
 
-              List<OrderVariation> variations = [];
-              if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
-                for(int i=0; i<cart.item!.foodVariations!.length; i++) {
-                  if(cart.foodVariations![i].contains(true)) {
-                    variations.add(OrderVariation(name: cart.item!.foodVariations![i].name, values: OrderVariationValue(label: [])));
-                    for(int j=0; j<cart.item!.foodVariations![i].variationValues!.length; j++) {
-                      if(cart.foodVariations![i][j]!) {
-                        variations[variations.length-1].values!.label!.add(cart.item!.foodVariations![i].variationValues![j].level);
+                List<OrderVariation> variations = [];
+                if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
+                  for(int i=0; i<cart.item!.foodVariations!.length; i++) {
+                    if(cart.foodVariations![i].contains(true)) {
+                      variations.add(OrderVariation(name: cart.item!.foodVariations![i].name, values: OrderVariationValue(label: [])));
+                      for(int j=0; j<cart.item!.foodVariations![i].variationValues!.length; j++) {
+                        if(cart.foodVariations![i][j]!) {
+                          variations[variations.length-1].values!.label!.add(cart.item!.foodVariations![i].variationValues![j].level);
+                        }
                       }
                     }
                   }
                 }
+                carts.add(Cart(
+                  cart.isCampaign! ? null : cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
+                  cart.discountedPrice.toString(), '',
+                  Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
+                  Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
+                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList,
+                ));
               }
-              carts.add(Cart(
-                cart.isCampaign! ? null : cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
-                cart.discountedPrice.toString(), '',
-                Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
-                Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
-                cart.quantity, addOnIdList, cart.addOns, addOnQtyList,
-              ));
+
+              orderController.placeOrder(PlaceOrderBody(
+                cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
+                scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
+                    && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
+                orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
+                paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+                    : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
+                couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
+                    && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
+                storeId: _cartList![0]!.item!.storeId,
+                address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+                contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
+                    '${Get.find<UserController>().userInfoModel!.lName}',
+                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+                streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
+                discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
+                chargePayer: null, dmTips: orderController.orderType == 'take_away' ? '' : _tipController.text.trim(),
+                cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
+                unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
+                deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
+              ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
+            }else{
+
+              orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
+                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
+                  storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
+                      ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
+              );
             }
 
-            orderController.placeOrder(PlaceOrderBody(
-              cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
-              scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
-                  && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
-              orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
-              paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                  : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
-              couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
-                  && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
-              storeId: _cartList![0]!.item!.storeId,
-              address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
-              contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
-                  '${Get.find<UserController>().userInfoModel!.lName}',
-              contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
-              streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
-              discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-              chargePayer: null, dmTips: _tipController.text.trim(), cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
-              unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
-              deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
-            ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
-          }else{
-
-            orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
-                storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
-                    ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
-            );
           }
-
-        }
-      } : null),
+        } : null),
+      ),
     );
   }
 

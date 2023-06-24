@@ -378,13 +378,36 @@ class _StoreScreenState extends State<StoreScreen> {
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
                           textDirection: TextDirection.ltr,
                       ),
-                      Text(
-                        store.discount!.discountType == 'percent'
-                            ? '${'enjoy'.tr} ${store.discount!.discount}% ${'off_on_all_categories'.tr}'
-                            : '${'enjoy'.tr} ${PriceConverter.convertPrice(store.discount!.discount)}'
-                            ' ${'off_on_all_categories'.tr}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
-                      ),
+                      store.discount!.discountType == 'percent' ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Text(
+                          'enjoy'.tr,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        ),
+
+                        Text(
+                            '${store.discount!.discount}% ',
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
+                          ),
+                        Text(
+                            'off_on_all_categories'.tr,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                          ),
+                        ],
+                      ) : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Text(
+                          'enjoy'.tr,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        ),
+
+                        Text(
+                          PriceConverter.convertPrice(store.discount!.discount),
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
+                        ),
+                        Text(
+                          ' ${'off_on_all_categories'.tr}',
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                        ),
+                      ]),
                       SizedBox(height: (store.discount!.minPurchase != 0 || store.discount!.maxDiscount != 0) ? 5 : 0),
                       store.discount!.minPurchase != 0 ? Text(
                         '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(store.discount!.minPurchase)} ]',

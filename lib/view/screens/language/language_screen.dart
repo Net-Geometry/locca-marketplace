@@ -106,13 +106,13 @@ class LanguageSaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Padding(
+      !ResponsiveHelper.isDesktop(context) ? Padding(
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         child: Text(
           'you_can_change_language'.tr,
           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
         ),
-      ),
+      ) : const SizedBox(),
 
       CustomButton(
           buttonText: 'save'.tr,

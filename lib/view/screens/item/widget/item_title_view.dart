@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 
 class ItemTitleView extends StatelessWidget {
@@ -111,6 +112,8 @@ class ItemTitleView extends StatelessWidget {
                   ),
                 ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                OrganicTag(item: item!, fromDetails: true),
 
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
@@ -238,6 +241,8 @@ class ItemTitleView extends StatelessWidget {
                   ),
                 ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                OrganicTag(item: item!, fromDetails: true),
 
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),

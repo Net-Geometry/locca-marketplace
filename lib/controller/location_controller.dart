@@ -562,7 +562,7 @@ class LocationController extends GetxController implements GetxService {
       Get.dialog(const CustomLoader(), barrierDismissible: false);
       await Get.find<LocationController>().getAddressList();
       Get.back();
-      if(Get.find<LocationController>().addressList!.isEmpty) {
+      if(Get.find<LocationController>().addressList != null && Get.find<LocationController>().addressList!.isEmpty) {
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
       }else {
         if(offNamed) {

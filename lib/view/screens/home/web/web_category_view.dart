@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -24,7 +25,11 @@ class WebCategoryView extends StatelessWidget {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         Padding(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
+          padding: EdgeInsets.only(
+            top: Dimensions.paddingSizeSmall,
+            left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeExtraSmall : 0,
+            right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeExtraSmall,
+          ),
           child: Text('categories'.tr, style: robotoMedium.copyWith(fontSize: 24)),
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),

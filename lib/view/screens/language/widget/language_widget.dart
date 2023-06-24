@@ -43,7 +43,7 @@ class LanguageWidget extends StatelessWidget {
                 alignment: Alignment.center,
                 child: Image.asset(
                   languageModel.imageUrl!, width: 36, height: 36,
-                  color: languageModel.languageCode == 'en' || languageModel.languageCode == 'ar'
+                  color: languageModel.languageCode == 'en' || languageModel.languageCode == 'ar' || languageModel.languageCode == 'es'
                       ? Theme.of(context).textTheme.bodyLarge!.color : null,
                 ),
               ),
