@@ -174,7 +174,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                   ) : const SizedBox(),
                   SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
 
-                  Row(children: [
+                  Row(mainAxisAlignment: MainAxisAlignment.start, children: [
                     Expanded(
                       child: Column(children: [
                         CustomTextField(
@@ -214,7 +214,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                       nextFocus: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? _referCodeFocus : null,
                       inputAction: Get.find<SplashController>().configModel!.refEarningStatus == 1 ? TextInputAction.next : TextInputAction.done,
                       inputType: TextInputType.visiblePassword,
-                      prefixImage: Images.lock,
+                      prefixIcon: Icons.lock,
                       isPassword: true,
                       showTitle: ResponsiveHelper.isDesktop(context),
                       onSubmit: (text) => (GetPlatform.isWeb) ? _register(authController, _countryDialCode!) : null,
