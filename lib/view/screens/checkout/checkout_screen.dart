@@ -324,7 +324,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount!)),
+                          Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount)),
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
