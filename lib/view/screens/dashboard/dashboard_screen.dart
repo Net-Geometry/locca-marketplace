@@ -216,7 +216,12 @@ class DashboardScreenState extends State<DashboardScreen> {
                     orderController.showRunningOrders();
                   }
                 },
-                child: RunningOrderViewWidget(reversOrder: reversOrder, onOrderTap: () => _setPage(3)),
+                child: RunningOrderViewWidget(reversOrder: reversOrder, onOrderTap: () {
+                  _setPage(3);
+                  if(orderController.showBottomSheet){
+                    orderController.showRunningOrders();
+                  }
+                }),
               ),
             ),
           );
