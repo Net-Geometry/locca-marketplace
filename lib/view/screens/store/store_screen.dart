@@ -476,7 +476,7 @@ class _StoreScreenState extends State<StoreScreen> {
                           Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           const Expanded(child: SizedBox()),
 
-                          InkWell(
+                          !ResponsiveHelper.isDesktop(context) ? InkWell(
                             onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
                             child: Container(
                               decoration: BoxDecoration(
@@ -486,7 +486,7 @@ class _StoreScreenState extends State<StoreScreen> {
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               child: Icon(Icons.search, size: 28, color: Theme.of(context).primaryColor),
                             ),
-                          ),
+                          ) : const SizedBox(),
 
                           storeController.type.isNotEmpty ? VegFilterWidget(
                               type: storeController.type,

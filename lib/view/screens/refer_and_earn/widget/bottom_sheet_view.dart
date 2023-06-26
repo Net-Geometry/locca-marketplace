@@ -41,7 +41,7 @@ class BottomSheetView extends StatelessWidget {
           ),
 
           Padding(
-            padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeDefault),
             child: Row(children: [
               const Icon(Icons.error_outline, size: 16),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),

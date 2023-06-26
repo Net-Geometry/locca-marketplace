@@ -107,7 +107,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           child: (userController.userInfoModel != null) ? Row(children: [
                             Expanded(
                               child: Padding(
-                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge),
+                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge),
                                 child: Text(
                                   userController.userInfoModel != null ? userController.userInfoModel!.refCode ?? '' : '',
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
