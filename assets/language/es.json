@@ -908,5 +908,8 @@
   "avoid_calling_phone": "Evite llamar al teléfono",
   "come_with_no_sound": "Ven sin sonido",
   "you_have_earned": "Usted ha ganado",
-  "service_charge": "Cargo por servicio"
+
+  "service_charge": "Cargo por servicio",
+  "add_fund": "Agregar fondo",
+  "add_fund_from_your_digital_account": "Agrega fondos desde tu cuenta digital"
 }
