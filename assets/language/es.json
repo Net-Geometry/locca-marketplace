@@ -911,5 +911,6 @@
 
   "service_charge": "Cargo por servicio",
   "add_fund": "Agregar fondo",
-  "add_fund_from_your_digital_account": "Agrega fondos desde tu cuenta digital"
+  "add_fund_from_your_digital_account": "Agrega fondos desde tu cuenta digital",
+  "maximum_quantity_limit": "Límite de cantidad máxima "
 }

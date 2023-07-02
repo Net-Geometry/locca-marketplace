@@ -920,5 +920,6 @@
 
   "service_charge": "تكلفة الخدمة",
   "add_fund": "إضافة تمويل",
-  "add_fund_from_your_digital_account": "أضف أموالاً من حسابك الرقمي"
+  "add_fund_from_your_digital_account": "أضف أموالاً من حسابك الرقمي",
+  "maximum_quantity_limit": "الحد الأقصى للكمية"
 }

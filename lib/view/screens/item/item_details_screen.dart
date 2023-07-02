@@ -97,6 +97,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             price, priceWithDiscount, variation != null ? [variation] : [], [],
             (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
             itemController.quantity, addOnIdList, addOnsList, itemController.item!.availableDateStarts != null, stock, itemController.item,
+            itemController.item!.quantityLimit != null ? itemController.item!.quantityLimit! : null
           );
           priceWithAddons = priceWithQuantity + (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? addonsCost : 0);
         }
@@ -188,11 +189,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             onTap: () {
                               if(itemController.cartIndex != -1) {
                                 if(Get.find<CartController>().cartList[itemController.cartIndex].quantity! > 1) {
-                                  Get.find<CartController>().setQuantity(false, itemController.cartIndex, stock);
+                                  Get.find<CartController>().setQuantity(false, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantity );
                                 }
                               }else {
                                 if(itemController.quantity! > 1) {
-                                  itemController.setQuantity(false, stock);
+                                  itemController.setQuantity(false, stock, itemController.item!.quantityLimit!);
                                 }
                               }
                             },
@@ -209,7 +210,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             );
                           }),
                           InkWell(
-                            onTap: () => itemController.cartIndex != -1 ? Get.find<CartController>().setQuantity(true, itemController.cartIndex, stock) :  itemController.setQuantity(true, stock),
+                            onTap: () => itemController.cartIndex != -1 ? Get.find<CartController>().setQuantity(true, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantityLimit ) :  itemController.setQuantity(true, stock, itemController.item!.quantityLimit!),
                             child: const Padding(
                               padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                               child: Icon(Icons.add, size: 20),
@@ -301,6 +302,7 @@ class QuantityButton extends StatelessWidget {
   final int? stock;
   final bool isExistInCart;
   final int cartIndex;
+  final int? quantityLimit;
   const QuantityButton({Key? key, 
     required this.isIncrement,
     required this.quantity,
@@ -308,6 +310,7 @@ class QuantityButton extends StatelessWidget {
     required this.isExistInCart,
     required this.cartIndex,
     this.isCartWidget = false,
+    this.quantityLimit
   }) : super(key: key);
 
   @override
@@ -316,20 +319,20 @@ class QuantityButton extends StatelessWidget {
       onTap:  () {
         if(isExistInCart) {
           if (!isIncrement && quantity! > 1) {
-            Get.find<CartController>().setQuantity(false, cartIndex, stock);
+            Get.find<CartController>().setQuantity(false, cartIndex, stock, quantityLimit);
           } else if (isIncrement && quantity! > 0) {
             if(quantity! < stock! || !Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!) {
-              Get.find<CartController>().setQuantity(true, cartIndex, stock);
+              Get.find<CartController>().setQuantity(true, cartIndex, stock, quantityLimit);
             }else {
               showCustomSnackBar('out_of_stock'.tr);
             }
           }
         } else {
           if (!isIncrement && quantity! > 1) {
-            Get.find<ItemController>().setQuantity(false, stock);
+            Get.find<ItemController>().setQuantity(false, stock, null);
           } else if (isIncrement && quantity! > 0) {
             if(quantity! < stock! || !Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!) {
-              Get.find<ItemController>().setQuantity(true, stock);
+              Get.find<ItemController>().setQuantity(true, stock, null);
             }else {
               showCustomSnackBar('out_of_stock'.tr);
             }

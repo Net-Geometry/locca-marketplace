@@ -45,7 +45,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
         || Get.find<SplashController>().configModel!.loyaltyPointStatus == 1;
 
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : CustomAppBar(title: 'profile'.tr),
+      appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       backgroundColor: Theme.of(context).cardColor,
       key: UniqueKey(),
@@ -61,6 +61,20 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   width: Dimensions.webMaxWidth, height: context.height,
                   child: Center(
                     child: Column(children: [
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraLarge),
+                        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                          !ResponsiveHelper.isDesktop(context) ? IconButton(
+                            onPressed: () => Get.back(),
+                            icon: const Icon(Icons.arrow_back_ios),
+                          ) : const SizedBox(),
+
+                          Text('profile'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                          const SizedBox(width: 50),
+                        ]),
+                      ),
 
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge, vertical: Dimensions.paddingSizeExtremeLarge),
