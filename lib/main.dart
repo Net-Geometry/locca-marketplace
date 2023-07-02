@@ -117,9 +117,10 @@ class _MyAppState extends State<MyApp> {
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
             ),
-            theme: themeController.darkTheme ? themeController.darkColor == null ? dark() : dark(color
-                : themeController.darkColor!) : themeController.lightColor == null ? light()
-                : light(color: themeController.lightColor!),
+            // theme: themeController.darkTheme ? themeController.darkColor == null ? dark() : dark(color
+            //     : themeController.darkColor!) : themeController.lightColor == null ? light()
+            //     : light(color: themeController.lightColor!),
+            theme: themeController.darkTheme ? dark() : light(),
             locale: localizeController.locale,
             translations: Messages(languages: widget.languages),
             fallbackLocale: Locale(AppConstants.languages[0].languageCode!, AppConstants.languages[0].countryCode),
