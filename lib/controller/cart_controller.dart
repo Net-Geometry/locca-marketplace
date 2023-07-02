@@ -117,11 +117,17 @@ class CartController extends GetxController implements GetxService {
     update();
   }
 
-  void setQuantity(bool isIncrement, int cartIndex, int? stock) {
+  void setQuantity(bool isIncrement, int cartIndex, int? stock, int ? quantityLimit) {
     if (isIncrement) {
       if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && cartList[cartIndex].quantity! >= stock!) {
         showCustomSnackBar('out_of_stock'.tr);
-      }else {
+      }if(quantityLimit != null){
+        if(_cartList[cartIndex].quantity! >= quantityLimit) {
+          showCustomSnackBar('${'maximum_quantity_limit'.tr} $quantityLimit');
+        } else {
+          _cartList[cartIndex].quantity = _cartList[cartIndex].quantity! + 1;
+        }
+      } else {
         _cartList[cartIndex].quantity = _cartList[cartIndex].quantity! + 1;
       }
     } else {

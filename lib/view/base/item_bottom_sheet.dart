@@ -364,7 +364,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             QuantityButton(
                               onTap: () {
                                 if (itemController.quantity! > 1) {
-                                  itemController.setQuantity(false, stock);
+                                  itemController.setQuantity(false, stock, widget.item!.quantityLimit!, getxSnackBar: true);
                                 }
                               },
                               isIncrement: false,
@@ -372,7 +372,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             ),
                             Text(itemController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                             QuantityButton(
-                              onTap: () => itemController.setQuantity(true, stock),
+                              onTap: () => itemController.setQuantity(true, stock, widget.item!.quantityLimit!, getxSnackBar: true),
                               isIncrement: true,
                               fromSheet: true,
                             ),
@@ -413,7 +413,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 CartModel cartModel = CartModel(
                                   price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
                                   (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
-                                  itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,
+                                  itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
                                 );
                                 if(widget.isCampaign) {
                                   Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
