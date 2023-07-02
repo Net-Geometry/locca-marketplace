@@ -162,7 +162,7 @@ class Item {
     unitType = json['unit_type'];
     availableDateStarts = json['available_date_starts'];
     organic = json['organic'];
-    quantityLimit = json['quantity_limit'];
+    quantityLimit = json['quantity_limit']??5;
     //quantityLimit = 5;
   }
 

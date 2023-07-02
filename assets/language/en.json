@@ -916,5 +916,9 @@
   "avoid_calling_phone": "Avoid Calling Phone",
   "come_with_no_sound": "Come with no sound",
   "you_have_earned": "You have earned",
+
+  "service_charge": "Service charge",
+  "add_fund": "Add Fund",
+  "add_fund_from_your_digital_account": "Add fund from your digital account",
   "maximum_quantity_limit": "Maximum quantity limit "
 }

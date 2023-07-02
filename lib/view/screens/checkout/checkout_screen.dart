@@ -251,6 +251,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double addOns = 0;
               double subTotal = 0;
               double orderAmount = 0;
+              double serviceCharge =  Get.find<SplashController>().configModel?.adimnServiceCharge ?? 0;
+
               if(storeController.store != null && _cartList != null) {
                 for (var cartModel in _cartList!) {
                   List<AddOns> addOnList = [];
@@ -307,7 +309,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               tax = PriceConverter.toFixed(tax);
               deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
               double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
-                  + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0);
+                  + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
+                  + serviceCharge ;
               total = PriceConverter.toFixed(total);
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
@@ -1179,11 +1182,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
+
             widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} ($_taxPercent%)', style: robotoRegular),
               Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+
+            Get.find<SplashController>().configModel?.adimnServiceCharge != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('service_charge'.tr, style: robotoRegular),
+              Text( '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel?.adimnServiceCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            SizedBox(height: Get.find<SplashController>().configModel?.adimnServiceCharge != null ? Dimensions.paddingSizeSmall : 0),
 
             (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
