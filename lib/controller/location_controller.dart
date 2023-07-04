@@ -75,37 +75,27 @@ class LocationController extends GetxController implements GetxService {
     _showLocationSuggestion = !_showLocationSuggestion;
   }
 
-  Future<AddressModel> getCurrentLocation(bool fromAddress, {GoogleMapController? mapController, LatLng? defaultLatLng, bool notify = true, bool fromShareStore = false}) async {
+  Future<AddressModel> getCurrentLocation(bool fromAddress, {GoogleMapController? mapController, LatLng? defaultLatLng, bool notify = true}) async {
     _loading = true;
     if(notify) {
       update();
     }
     AddressModel addressModel;
     Position myPosition;
-    if(fromShareStore){
-      print('------------set user location -----------');
+    try {
+      Position newLocalData = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      myPosition = newLocalData;
+    }catch(e) {
       myPosition = Position(
         latitude: defaultLatLng != null ? defaultLatLng.latitude : double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
         longitude: defaultLatLng != null ? defaultLatLng.longitude : double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
         timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1,
       );
-      print('-sd=fsjgoj============: ${myPosition.toJson()}');
-    }else{
-      try {
-        Position newLocalData = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
-        myPosition = newLocalData;
-      }catch(e) {
-        myPosition = Position(
-          latitude: defaultLatLng != null ? defaultLatLng.latitude : double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
-          longitude: defaultLatLng != null ? defaultLatLng.longitude : double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
-          timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1,
-        );
-      }
-      if(fromAddress) {
-        _position = myPosition;
-      }else {
-        _pickPosition = myPosition;
-      }
+    }
+    if(fromAddress) {
+      _position = myPosition;
+    }else {
+      _pickPosition = myPosition;
     }
 
     if (mapController != null) {
@@ -124,8 +114,24 @@ class LocationController extends GetxController implements GetxService {
     );
     _loading = false;
     update();
-    print('========> ${addressModel.toJson()}');
     return addressModel;
+  }
+
+  Future<void> setStoreAddressToUserAddress(LatLng storeAddress) async {
+    Position storePosition = Position(
+      latitude: storeAddress.latitude, longitude: storeAddress.longitude,
+      timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1,
+    );
+    String addressFromGeocode = await getAddressFromGeocode(LatLng(storeAddress.latitude, storeAddress.longitude));
+    ZoneResponseModel responseModel = await getZone(storePosition.latitude.toString(), storePosition.longitude.toString(), true);
+    _buttonDisabled = !responseModel.isSuccess;
+    AddressModel addressModel = AddressModel(
+      latitude: storePosition.latitude.toString(), longitude: storePosition.longitude.toString(), addressType: 'others',
+      zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0, zoneIds: responseModel.zoneIds,
+      address: addressFromGeocode, zoneData: responseModel.zoneData, areaIds: responseModel.areaIds,
+    );
+
+    await Get.find<LocationController>().saveUserAddress(addressModel);
   }
 
   Future<ZoneResponseModel> getZone(String? lat, String? long, bool markerLoad, {bool updateInAddress = false}) async {

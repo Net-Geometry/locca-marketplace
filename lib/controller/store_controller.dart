@@ -1,12 +1,9 @@
-import 'dart:convert';
-
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -255,14 +252,14 @@ class StoreController extends GetxController implements GetxService {
     Get.find<OrderController>().initializeTimeSlot(_store!);
   }
 
-  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, bool fromShare = false}) async {
+  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, bool fromShare = false, int? moduleId}) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
     }else {
       _isLoading = true;
       _store = null;
-      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart);
+      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart, fromShare, moduleId);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);
@@ -291,19 +288,7 @@ class StoreController extends GetxController implements GetxService {
       update();
     }
     if(fromShare){
-      AddressModel address = await Get.find<LocationController>().getCurrentLocation(
-        true, defaultLatLng: LatLng(double.parse(_store!.longitude!), double.parse(_store!.longitude!)),
-        fromShareStore: true,
-      );
-      print('--------address : ${address.toJson()}');
-      ZoneResponseModel response = await Get.find<LocationController>().getZone(address.latitude, address.longitude, false, updateInAddress: true);
-      print('------response is : ${jsonEncode(response)}');
-      if(response.isSuccess) {
-        print('------------zone success');
-        Get.find<LocationController>().saveAddressAndNavigate(
-          address, false, Get.currentRoute, true, true,
-        );
-      }
+      Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
     }
     return _store;
   }

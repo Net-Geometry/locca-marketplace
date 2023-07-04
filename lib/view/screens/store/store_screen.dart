@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
@@ -52,9 +53,8 @@ class _StoreScreenState extends State<StoreScreen> {
   void initState() {
     super.initState();
 
-    print('hdjfhjksdhjfkhds+> ${widget.fromShare}');
     Get.find<StoreController>().hideAnimation();
-    Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, fromShare: widget.fromShare).then((value) {
+    Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, fromShare: widget.fromShare, moduleId: widget.moduleId).then((value) {
       Get.find<StoreController>().showButtonAnimation();
     });
     if(Get.find<CategoryController>().categoryList == null) {
@@ -252,23 +252,8 @@ class _StoreScreenState extends State<StoreScreen> {
 
                                 InkWell(
                                   onTap: (){
-                                    // print('-----> ${AppConstants.baseUrl}${Get.currentRoute}');
-                                    // print('-----> ${Get.currentRoute.split('&')}');
-                                    // List<String> routes = Get.currentRoute.split('&');
-                                    // print(routes[2]);
-                                    // print(routes[3]);
-                                    // print(routes[4]);
-                                    // print(routes[5]);
-                                    //
-                                    // String val = routes[2].split('=')[1] = '1';
-                                    // print('---replace:  ${routes[2].split('=')[1] = '1'}');
-                                    // print(routes[2].split('=')[0] + '=' + val);
-                                    //
-                                    // String route = routes[5].split('=')[1] = 'true';
-                                    // print('---replace:  ${routes[5].split('=')[1] = 'true'}');
-                                    // print(routes[5].split('=')[0] + '=' + route);
-
-                                    print(AppConstants.baseUrl + storeController.filteringUrl(Get.currentRoute));
+                                    String shareUrl = '${AppConstants.baseUrl}${storeController.filteringUrl(Get.currentRoute)}';
+                                    Share.share(shareUrl);
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(
