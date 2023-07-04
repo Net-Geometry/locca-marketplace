@@ -64,12 +64,11 @@ class PopularStoreView extends StatelessWidget {
                         }
                       }
                       Get.toNamed(
-                        RouteHelper.getStoreRoute(storeList[index].id, isFeatured ? 'module' : 'store'),
-                        arguments: StoreScreen(store: storeList[index], fromModule: isFeatured),
+                        RouteHelper.getStoreRoute(id: storeList[index].id, page: isFeatured ? 'module' : 'store', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                        arguments: StoreScreen(store: storeList[index], fromModule: isFeatured, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
                       );
                     },
                     child: Container(
-                      // height: 150,
                       width: 200,
                       margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(

@@ -61,6 +61,7 @@ class OrderController extends GetxController implements GetxService {
   String _preferableTime = '';
   int _selectedInstruction = -1;
   bool _isExpanded = false;
+  bool _isPartialPay = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -95,6 +96,12 @@ class OrderController extends GetxController implements GetxService {
   int get selectedInstruction => _selectedInstruction;
   bool get isExpanded => _isExpanded;
   bool get canShowTipsField => _canShowTipsField;
+  bool get isPartialPay => _isPartialPay;
+
+  void changePartialPayment(){
+    _isPartialPay = !_isPartialPay;
+    update();
+  }
 
   void showTipsField(){
     _canShowTipsField = !_canShowTipsField;

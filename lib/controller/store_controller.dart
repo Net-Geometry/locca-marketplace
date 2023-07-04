@@ -1,9 +1,12 @@
+import 'dart:convert';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -64,6 +67,13 @@ class StoreController extends GetxController implements GetxService {
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
 
+  String filteringUrl(String route){
+    List<String> routes = Get.currentRoute.split('&');
+    String route = routes[3].split('=')[1] = 'true';
+    String d = '${routes[3].split('=')[0]}=$route';
+    String finalRoute = '${routes[0]}&${routes[1]}&${routes[2]}&$d';
+    return finalRoute;
+  }
 
   void pickPrescriptionImage({required bool isRemove, required bool isCamera}) async {
     if(isRemove) {
@@ -245,7 +255,7 @@ class StoreController extends GetxController implements GetxService {
     Get.find<OrderController>().initializeTimeSlot(_store!);
   }
 
-  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false}) async {
+  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, bool fromShare = false}) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
@@ -279,6 +289,21 @@ class StoreController extends GetxController implements GetxService {
 
       _isLoading = false;
       update();
+    }
+    if(fromShare){
+      AddressModel address = await Get.find<LocationController>().getCurrentLocation(
+        true, defaultLatLng: LatLng(double.parse(_store!.longitude!), double.parse(_store!.longitude!)),
+        fromShareStore: true,
+      );
+      print('--------address : ${address.toJson()}');
+      ZoneResponseModel response = await Get.find<LocationController>().getZone(address.latitude, address.longitude, false, updateInAddress: true);
+      print('------response is : ${jsonEncode(response)}');
+      if(response.isSuccess) {
+        print('------------zone success');
+        Get.find<LocationController>().saveAddressAndNavigate(
+          address, false, Get.currentRoute, true, true,
+        );
+      }
     }
     return _store;
   }

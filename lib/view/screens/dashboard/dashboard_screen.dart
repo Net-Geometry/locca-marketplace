@@ -163,9 +163,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                 : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() :  BottomAppBar(
                   elevation: 5,
                   notchMargin: 5,
+                  color: Theme.of(context).cardColor,
                   clipBehavior: Clip.antiAlias,
                   shape: const CircularNotchedRectangle(),
-
                   child: Padding(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                     child: Row(children: [

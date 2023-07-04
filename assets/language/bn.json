@@ -910,5 +910,11 @@
   "service_charge": "সেবা খরচ",
   "add_fund": "তহবিল যোগ করুন",
   "add_fund_from_your_digital_account": "আপনার ডিজিটাল অ্যাকাউন্ট থেকে তহবিল যোগ করুন",
-  "maximum_quantity_limit": "সর্বাধিক পরিমাণ সীমা"
+  "maximum_quantity_limit": "সর্বাধিক পরিমাণ সীমা",
+  "partial_payment": "Partial Payment",
+  "your_wallet_have_not_sufficient_balance": "Your wallet have not sufficient balance",
+  "do_you_want_to_use_now": "Do you want to use now?",
+  "your_wallet_balance_is": "Your wallet balance is",
+  "use": "Use",
+  "remove": "Remove"
 }

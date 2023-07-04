@@ -41,6 +41,7 @@ import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart'
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -1055,14 +1056,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   if(ResponsiveHelper.isDesktop(context)){
                     Get.dialog(Dialog(child: PaymentMethodBottomSheet(
                       isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
-                      isWalletActive: _isWalletActive, storeId: widget.storeId,
+                      isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
                     )));
                   }else{
                     showModalBottomSheet(
                       context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                       builder: (con) => PaymentMethodBottomSheet(
                         isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
-                        isWalletActive: _isWalletActive, storeId: widget.storeId,
+                        isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
                       ),
                     );
                   }
@@ -1109,6 +1110,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
             ]),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            PartialPayView(totalPrice: total),
 
           ]),
         ),
@@ -1357,6 +1361,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             AddressModel? finalAddress = address[orderController.addressIndex!];
 
             if(widget.storeId == null){
+
+              if(orderController.paymentMethodIndex == 2){
+                print('---------in wallet payment');
+                double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
+                print('-----=====--- $walletBalance /// ---===--- $total');
+                if(walletBalance < total){
+                  print('-----wallet balance is not sufficent------');
+                }
+              }
               List<Cart> carts = [];
               for (int index = 0; index < _cartList!.length; index++) {
                 CartModel cart = _cartList![index]!;

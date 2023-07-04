@@ -921,5 +921,11 @@
   "service_charge": "تكلفة الخدمة",
   "add_fund": "إضافة تمويل",
   "add_fund_from_your_digital_account": "أضف أموالاً من حسابك الرقمي",
-  "maximum_quantity_limit": "الحد الأقصى للكمية"
+  "maximum_quantity_limit": "الحد الأقصى للكمية",
+  "partial_payment": "Partial Payment",
+  "your_wallet_have_not_sufficient_balance": "Your wallet have not sufficient balance",
+  "do_you_want_to_use_now": "Do you want to use now?",
+  "your_wallet_balance_is": "Your wallet balance is",
+  "use": "Use",
+  "remove": "Remove"
 }

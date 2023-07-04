@@ -32,8 +32,8 @@ class StoreWidget extends StatelessWidget {
       onTap: () {
         if(store != null){
           Get.toNamed(
-            RouteHelper.getStoreRoute(store!.id, 'item'),
-            arguments: StoreScreen(store: store, fromModule: false),
+            RouteHelper.getStoreRoute(id: store!.id, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+            arguments: StoreScreen(store: store, fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
           );
         }
       },

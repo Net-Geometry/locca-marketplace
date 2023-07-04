@@ -123,7 +123,7 @@ class SignInScreenState extends State<SignInScreen> {
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       Align(
-                        alignment: Alignment.topLeft,
+                        alignment: Get.find<LocalizationController>().isLtr ? Alignment.topLeft : Alignment.topRight,
                         child: Text('sign_in'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeDefault),

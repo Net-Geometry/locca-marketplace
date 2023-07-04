@@ -1,18 +1,37 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button_new.dart';
-class PaymentMethodBottomSheet extends StatelessWidget {
+class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isCashOnDeliveryActive;
   final bool isDigitalPaymentActive;
   final bool isWalletActive;
   final int? storeId;
-  const PaymentMethodBottomSheet({Key? key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive, required this.storeId}) : super(key: key);
+  final double totalPrice;
+  const PaymentMethodBottomSheet({Key? key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive, required this.storeId, required this.totalPrice}) : super(key: key);
 
+  @override
+  State<PaymentMethodBottomSheet> createState() => _PaymentMethodBottomSheetState();
+}
+
+class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
+  bool canSelectWallet = true;
+
+  @override
+  void initState() {
+    super.initState();
+
+    double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
+    if(walletBalance < widget.totalPrice){
+      canSelectWallet = false;
+    }
+  }
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -44,7 +63,7 @@ class PaymentMethodBottomSheet extends StatelessWidget {
               ]),
 
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              isCashOnDeliveryActive ? PaymentButtonNew(
+              widget.isCashOnDeliveryActive ? PaymentButtonNew(
                 icon: Images.codIcon,
                 title: 'cash_on_delivery'.tr,
                 isSelected: orderController.paymentMethodIndex == 0,
@@ -53,9 +72,9 @@ class PaymentMethodBottomSheet extends StatelessWidget {
                   Get.back();
                 },
               ) : const SizedBox(),
-              SizedBox(height: isCashOnDeliveryActive ? Dimensions.paddingSizeSmall : 0),
+              SizedBox(height: widget.isCashOnDeliveryActive ? Dimensions.paddingSizeSmall : 0),
 
-              storeId == null && isDigitalPaymentActive ? PaymentButtonNew(
+              widget.storeId == null && widget.isDigitalPaymentActive ? PaymentButtonNew(
                 icon: Images.digitalPayment,
                 title: 'digital_payment'.tr,
                 isSelected: orderController.paymentMethodIndex == 1,
@@ -64,15 +83,20 @@ class PaymentMethodBottomSheet extends StatelessWidget {
                   Get.back();
                 },
               ) : const SizedBox(),
-              SizedBox(height: storeId == null && isDigitalPaymentActive ? Dimensions.paddingSizeSmall : 0),
+              SizedBox(height: widget.storeId == null && widget.isDigitalPaymentActive ? Dimensions.paddingSizeSmall : 0),
 
-              storeId == null && isWalletActive ? PaymentButtonNew(
+              widget.storeId == null && widget.isWalletActive ? PaymentButtonNew(
                 icon: Images.wallet,
                 title: 'wallet_payment'.tr,
                 isSelected: orderController.paymentMethodIndex == 2,
                 onTap: () {
-                  orderController.setPaymentMethod(2);
-                  Get.back();
+                  if(canSelectWallet) {
+                    orderController.setPaymentMethod(2);
+                    Get.back();
+                  }else{
+                    showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
+                    Get.back();
+                  }
                 },
               ) : const SizedBox(),
             ]);

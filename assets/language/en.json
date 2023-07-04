@@ -920,5 +920,11 @@
   "service_charge": "Service charge",
   "add_fund": "Add Fund",
   "add_fund_from_your_digital_account": "Add fund from your digital account",
-  "maximum_quantity_limit": "Maximum quantity limit "
+  "maximum_quantity_limit": "Maximum quantity limit",
+  "partial_payment": "Partial Payment",
+  "your_wallet_have_not_sufficient_balance": "Your wallet have not sufficient balance",
+  "do_you_want_to_use_now": "Do you want to use now?",
+  "your_wallet_balance_is": "Your wallet balance is",
+  "use": "Use",
+  "remove": "Remove"
 }
