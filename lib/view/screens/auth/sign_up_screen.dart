@@ -255,6 +255,11 @@ class SignUpScreenState extends State<SignUpScreen> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   CustomButton(
+                    height: ResponsiveHelper.isDesktop(context) ? 45 : null,
+                    width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
+                    radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
+                    isBold: !ResponsiveHelper.isDesktop(context),
+                    fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
                     buttonText: 'sign_up'.tr,
                     isLoading: authController.isLoading,
                     onPressed: authController.acceptTerms ? () => _register(authController, _countryDialCode!) : null,

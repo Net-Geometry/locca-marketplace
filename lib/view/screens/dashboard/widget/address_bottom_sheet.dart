@@ -11,8 +11,10 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 class AddressBottomSheet extends StatelessWidget {
-  const AddressBottomSheet({Key? key}) : super(key: key);
+  final bool fromDialog;
+  const AddressBottomSheet({Key? key, this.fromDialog = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +24,9 @@ class AddressBottomSheet extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius : const BorderRadius.only(
-            topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
-            topRight : Radius.circular(Dimensions.paddingSizeExtraLarge),
+          borderRadius : BorderRadius.only(
+            topLeft: Radius.circular(fromDialog ? 0 : Dimensions.paddingSizeExtraLarge),
+            topRight : Radius.circular(fromDialog ? 0 : Dimensions.paddingSizeExtraLarge),
           ),
       ),
       child: GetBuilder<LocationController>(
@@ -78,7 +80,11 @@ class AddressBottomSheet extends StatelessWidget {
                             );
                           }else {
                             Get.back();
-                            Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
+                            if(ResponsiveHelper.isDesktop(Get.context)) {
+                                Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
+                            }else {
+                              Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
+                            }
                             showCustomSnackBar('service_not_available_in_current_location'.tr);
                           }
                         });

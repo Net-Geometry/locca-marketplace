@@ -16,8 +16,9 @@ class CustomButton extends StatelessWidget {
   final Color? color;
   final Color? textColor;
   final bool isLoading;
+  final bool isBold;
   const CustomButton({Key? key, this.onPressed, required this.buttonText, this.transparent = false, this.margin, this.width, this.height,
-    this.fontSize, this.radius = 10, this.icon, this.color, this.textColor, this.isLoading = false}) : super(key: key);
+    this.fontSize, this.radius = 10, this.icon, this.color, this.textColor, this.isLoading = false, this.isBold = true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +55,11 @@ class CustomButton extends StatelessWidget {
             padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),
             child: Icon(icon, color: transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
           ) : const SizedBox(),
-          Text(buttonText, textAlign: TextAlign.center, style: robotoBold.copyWith(
-            color: textColor ?? (transparent ? Theme.of(context).primaryColor : Theme.of(context).cardColor),
+          Text(buttonText, textAlign: TextAlign.center, style: isBold ? robotoBold.copyWith(
+            color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
+            fontSize: fontSize ?? Dimensions.fontSizeLarge,
+          ) : robotoRegular.copyWith(
+            color: textColor ?? (transparent ? Theme.of(context).primaryColor : Colors.white),
             fontSize: fontSize ?? Dimensions.fontSizeLarge,
           )),
         ]),

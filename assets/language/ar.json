@@ -921,5 +921,16 @@
   "service_charge": "تكلفة الخدمة",
   "add_fund": "إضافة تمويل",
   "add_fund_from_your_digital_account": "أضف أموالاً من حسابك الرقمي",
-  "maximum_quantity_limit": "الحد الأقصى للكمية"
+  "maximum_quantity_limit": "الحد الأقصى للكمية",
+  "about": "عن",
+  "find_stores": "البحث عن المتاجر",
+  "blogs": "المدونات",
+  "help_center": "مركز المساعدة",
+  "shipping": "شحن",
+  "for_users": "للمستخدمين",
+  "get_app": "احصل على التطبيق",
+  "money_refund": "استرداد الأموال",
+  "type_your_address_here_to_pick_form_map": "اكتب عنوانك هنا لاختيار خريطة النموذج",
+  "or_continue_with": "أو تواصل مع",
+  "i_agree_with_all_the": "أنا أتفق مع جميع"
 }

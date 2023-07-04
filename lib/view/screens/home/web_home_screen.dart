@@ -1,7 +1,9 @@
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -10,6 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/web_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_popular_item_view.dart';
@@ -19,9 +22,38 @@ import 'package:sixam_mart/view/screens/home/web/web_popular_store_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class WebHomeScreen extends StatelessWidget {
+class WebHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
   const WebHomeScreen({Key? key, required this.scrollController}) : super(key: key);
+
+  @override
+  State<WebHomeScreen> createState() => _WebHomeScreenState();
+}
+
+class _WebHomeScreenState extends State<WebHomeScreen> {
+
+  late bool _isLogin;
+  bool active = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _isLogin = Get.find<AuthController>().isLoggedIn();
+
+    if(_isLogin){
+      suggestAddressBottomSheet();
+    }
+  }
+
+  Future<void> suggestAddressBottomSheet() async {
+    active = await Get.find<LocationController>().checkLocationActive();
+    if(Get.find<LocationController>().showLocationSuggestion && active){
+      Future.delayed(const Duration(seconds: 1), () {
+        Get.dialog(const SizedBox(child: const AddressBottomSheet(fromDialog: true)));
+      });
+    }
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +65,7 @@ class WebHomeScreen extends StatelessWidget {
         SizedBox(height: context.height),
 
         SingleChildScrollView(
-          controller: scrollController,
+          controller: widget.scrollController,
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(children: [
 
@@ -117,7 +149,7 @@ class WebHomeScreen extends StatelessWidget {
 
                   GetBuilder<StoreController>(builder: (storeController) {
                     return PaginatedListView(
-                      scrollController: scrollController,
+                      scrollController: widget.scrollController,
                       totalSize: storeController.storeModel != null ? storeController.storeModel!.totalSize : null,
                       offset: storeController.storeModel != null ? storeController.storeModel!.offset : null,
                       onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),

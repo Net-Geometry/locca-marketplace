@@ -920,5 +920,16 @@
   "service_charge": "Service charge",
   "add_fund": "Add Fund",
   "add_fund_from_your_digital_account": "Add fund from your digital account",
-  "maximum_quantity_limit": "Maximum quantity limit "
+  "maximum_quantity_limit": "Maximum quantity limit ",
+  "about": "About",
+  "find_stores": "Find Stores",
+  "blogs": "Blogs",
+  "help_center": "Help Center",
+  "shipping": "Shipping",
+  "for_users": "For users",
+  "get_app": "Get App",
+  "or_continue_with": "or Continue with",
+  "i_agree_with_all_the": "I Agree with all the",
+  "type_your_address_here_to_pick_form_map": "Type your address here to pick form map",
+  "money_refund": "Money Refund"
 }

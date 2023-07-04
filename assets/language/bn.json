@@ -910,5 +910,16 @@
   "service_charge": "সেবা খরচ",
   "add_fund": "তহবিল যোগ করুন",
   "add_fund_from_your_digital_account": "আপনার ডিজিটাল অ্যাকাউন্ট থেকে তহবিল যোগ করুন",
-  "maximum_quantity_limit": "সর্বাধিক পরিমাণ সীমা"
+  "maximum_quantity_limit": "সর্বাধিক পরিমাণ সীমা",
+  "about": "সম্পর্কিত",
+  "find_stores": "দোকান খুঁজুন",
+  "blogs": "ব্লগ",
+  "help_center": "সাহায্য কেন্দ্র",
+  "shipping": "পাঠানো",
+  "for_users": "ব্যবহারকারীদের জন্য",
+  "get_app": "অ্যাপ টি নিন",
+  "money_refund": "টাকা ফেরত",
+  "or_continue_with": "অথবা চালিয়ে যান",
+  "i_agree_with_all_the": "আমি সব সঙ্গে একমত",
+  "type_your_address_here_to_pick_form_map": "ফর্ম ম্যাপ বাছাই করতে এখানে আপনার ঠিকানা টাইপ করুন"
 }

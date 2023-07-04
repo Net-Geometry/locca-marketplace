@@ -188,4 +188,10 @@ class AppConstants {
     LanguageModel(imageUrl: Images.arabic, languageName: 'Spanish', countryCode: 'ES', languageCode: 'es'),
     LanguageModel(imageUrl: Images.arabic, languageName: 'Bengali', countryCode: 'BN', languageCode: 'bn'),
   ];
+
+  static List<String> joinDropdown = [
+    'join_us',
+    'become_a_seller',
+    'become_a_delivery_man'
+  ];
 }

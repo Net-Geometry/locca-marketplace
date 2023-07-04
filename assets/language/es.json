@@ -912,5 +912,16 @@
   "service_charge": "Cargo por servicio",
   "add_fund": "Agregar fondo",
   "add_fund_from_your_digital_account": "Agrega fondos desde tu cuenta digital",
-  "maximum_quantity_limit": "Límite de cantidad máxima "
+  "maximum_quantity_limit": "Límite de cantidad máxima ",
+  "about": "Acerca de",
+  "find_stores": "Encuentra tiendas",
+  "blogs": "blogs",
+  "help_center": "Centro de ayuda",
+  "shipping": "Envío",
+  "for_users": "Para las usuarias",
+  "get_app": "Obtener aplicaciones",
+  "money_refund": "Reembolso de dinero",
+  "or_continue_with": "o Continuar con",
+  "i_agree_with_all_the": "Estoy de acuerdo con todos los",
+  "type_your_address_here_to_pick_form_map": "Escriba su dirección aquí para elegir el mapa del formulario"
 }
