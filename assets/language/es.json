@@ -918,5 +918,8 @@
   "do_you_want_to_use_now": "Do you want to use now?",
   "your_wallet_balance_is": "Your wallet balance is",
   "use": "Use",
-  "remove": "Remove"
+  "remove": "Remove",
+  "if_you_want_to_add_fund_to_your_wallet_then_click_add_fund_button": "If you want to add fund to your wallet then click add fund button",
+  "add_fund_form_secured_digital_payment_gateways": "Add fund Form secured Digital payment gateways",
+  "select_payment_method": "Select Payment Method"
 }
