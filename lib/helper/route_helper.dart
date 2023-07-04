@@ -36,6 +36,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
+import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
@@ -145,6 +146,7 @@ class RouteHelper {
   static const String orderStatusScreen = '/order-status-screen';
   static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
   static const String taxiCouponScreen = '/taxi-coupon-screen';
+  static const String digitalPaymentScreen = '/digital-payment-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -296,6 +298,7 @@ class RouteHelper {
   static String getOrderStatusScreen() => orderStatusScreen;
   static String getTripCompletedConfirmationScreen() => tripCompletedConfirmationScreen;
   static String getTaxiCouponScreen() => taxiCouponScreen;
+  static String getDigitalPaymentScreen() => digitalPaymentScreen;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -492,6 +495,7 @@ class RouteHelper {
     GetPage(name: orderStatusScreen, page: () => const OrderStatusScreen()),
     GetPage(name: tripCompletedConfirmationScreen, page: () => const TripCompletedConfirmationScreen()),
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
+    GetPage(name: digitalPaymentScreen, page: () => const DigitalPaymentScreen()),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen}) {
