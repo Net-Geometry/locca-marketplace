@@ -21,6 +21,7 @@ import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/web_landing_page.dart';
 
 class AccessLocationScreen extends StatefulWidget {
@@ -153,8 +154,12 @@ class BottomButton extends StatelessWidget {
               );
             }else {
               Get.back();
-              Get.toNamed(RouteHelper.getPickMapRoute(route ?? RouteHelper.accessLocation, route != null));
-              showCustomSnackBar('service_not_available_in_current_location'.tr);
+              if(ResponsiveHelper.isDesktop(Get.context)) {
+                Get.dialog(PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation));
+              }else {
+                Get.toNamed(RouteHelper.getPickMapRoute(route ?? RouteHelper.accessLocation, route != null));
+                showCustomSnackBar('service_not_available_in_current_location'.tr);
+              }
             }
           });
         },
@@ -171,9 +176,15 @@ class BottomButton extends StatelessWidget {
           minimumSize: const Size(Dimensions.webMaxWidth, 50),
           padding: EdgeInsets.zero,
         ),
-        onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute(
-          route ?? (fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), route != null,
-        )),
+        onPressed: () {
+          if(ResponsiveHelper.isDesktop(Get.context)) {
+            Get.dialog(PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation));
+          }else {
+            Get.toNamed(RouteHelper.getPickMapRoute(
+              route ?? (fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), route != null,
+            ));
+          }
+        },
         child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Padding(
             padding: const EdgeInsets.only(right: Dimensions.paddingSizeExtraSmall),

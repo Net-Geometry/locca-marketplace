@@ -23,6 +23,7 @@ import 'package:sixam_mart/view/screens/auth/widget/guest_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 import 'package:sixam_mart/view/screens/auth/widget/social_login_widget.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -50,6 +51,9 @@ class SignInScreenState extends State<SignInScreen> {
         : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     _phoneController.text =  Get.find<AuthController>().getUserNumber();
     _passwordController.text = Get.find<AuthController>().getUserPassword();
+    if(Get.find<AuthController>().showPassView){
+      Get.find<AuthController>().showHidePass(isUpdate: false);
+    }
   }
 
   @override
@@ -96,8 +100,9 @@ class SignInScreenState extends State<SignInScreen> {
         body: SafeArea(child: Scrollbar(
           child: Center(
             child: Container(
+              height: ResponsiveHelper.isDesktop(context) ? 750 : null,
               width: context.width > 700 ? 500 : context.width,
-              padding: context.width > 700 ? const EdgeInsets.all(50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+              padding: context.width > 700 ? const EdgeInsets.symmetric(horizontal: 50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
               margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
               decoration: context.width > 700 ? BoxDecoration(
                 color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -136,6 +141,7 @@ class SignInScreenState extends State<SignInScreen> {
                         nextFocus: _passwordFocus,
                         inputType: TextInputType.phone,
                         isPhone: true,
+                        showTitle: ResponsiveHelper.isDesktop(context),
                         onCountryChanged: (CountryCode countryCode) {
                           _countryDialCode = countryCode.dialCode;
                         },
@@ -154,8 +160,24 @@ class SignInScreenState extends State<SignInScreen> {
                         isPassword: true,
                         showTitle: ResponsiveHelper.isDesktop(context),
                         onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
+                        onChanged: (value){
+                          if(value != null && value.isNotEmpty){
+                            if(!authController.showPassView){
+                              authController.showHidePass();
+                            }
+                            authController.validPassCheck(value);
+                          }else{
+                            if(authController.showPassView){
+                              authController.showHidePass();
+                            }
+                          }
+                        },
                       ),
+
+                      authController.showPassView ? const PassView() : const SizedBox(),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
+
+
 
                       Row(children: [
                         Expanded(
@@ -176,22 +198,31 @@ class SignInScreenState extends State<SignInScreen> {
                         ),
                         TextButton(
                           onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute(false, null)),
-                          child: Text('${'forgot_password'.tr}?', style: robotoMedium.copyWith(color: Theme.of(context).hintColor)),
+                          child: Text('${'forgot_password'.tr}?', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                         ),
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      ConditionCheckBox(authController: authController, fromSignUp: false),
+                      Align(
+                        alignment: Alignment.center,
+                        child: ConditionCheckBox(authController: authController, fromSignUp: false)
+                      ),
+
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       CustomButton(
-                        buttonText: 'sign_in'.tr,
+                        height: ResponsiveHelper.isDesktop(context) ? 45 : null,
+                        width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
+                        buttonText: ResponsiveHelper.isDesktop(context) ? 'login' : 'sign_in'.tr,
                         onPressed: () => _login(authController, _countryDialCode!),
                         isLoading: authController.isLoading,
+                        radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
+                        isBold: !ResponsiveHelper.isDesktop(context),
+                        fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                      ResponsiveHelper.isDesktop(context) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                         Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
 
                         InkWell(
@@ -213,7 +244,26 @@ class SignInScreenState extends State<SignInScreen> {
 
                       const SocialLoginWidget(),
 
-                      const GuestButton(),
+                      ResponsiveHelper.isDesktop(context) ? const SizedBox() : const GuestButton(),
+
+                      ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                        InkWell(
+                          onTap: () {
+                            if(ResponsiveHelper.isDesktop(context)){
+                              Get.back();
+                              Get.dialog(const SignUpScreen());
+                            }else{
+                              Get.toNamed(RouteHelper.getSignUpRoute());
+                            }
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                          ),
+                        ),
+                      ]) :  const SizedBox(),
 
                     ]),
                   ),

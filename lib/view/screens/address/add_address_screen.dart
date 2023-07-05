@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -134,13 +135,20 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         initialCameraPosition: CameraPosition(target: _initialPosition, zoom: 16),
                         minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
                         onTap: (latLng) {
+                        if(ResponsiveHelper.isDesktop(Get.context)) {
+                          Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                        }else {
                           Get.toNamed(
                             RouteHelper.getPickMapRoute('add-address', false),
                             arguments: PickMapScreen(
-                              fromAddAddress: true, fromSignUp: false, googleMapController: locationController.mapController,
-                              route: null, canRoute: false,
+                              fromAddAddress: true,
+                              fromSignUp: false,
+                              googleMapController: locationController.mapController,
+                              route: null,
+                              canRoute: false,
                             ),
                           );
+                        }
                         },
                         zoomControlsEnabled: false,
                         compassEnabled: false,
@@ -178,13 +186,20 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         top: 10, right: 0,
                         child: InkWell(
                           onTap: () {
-                            Get.toNamed(
-                              RouteHelper.getPickMapRoute('add-address', false),
-                              arguments: PickMapScreen(
-                                fromAddAddress: true, fromSignUp: false, googleMapController: locationController.mapController,
-                                route: null, canRoute: false,
-                              ),
-                            );
+                            if(ResponsiveHelper.isDesktop(Get.context)) {
+                              Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                            }else {
+                              Get.toNamed(
+                                RouteHelper.getPickMapRoute('add-address', false),
+                                arguments: PickMapScreen(
+                                  fromAddAddress: true,
+                                  fromSignUp: false,
+                                  googleMapController: locationController.mapController,
+                                  route: null,
+                                  canRoute: false,
+                                ),
+                              );
+                            }
                           },
                           child: Container(
                             width: 30, height: 30,

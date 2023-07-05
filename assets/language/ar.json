@@ -930,5 +930,16 @@
   "remove": "Remove",
   "if_you_want_to_add_fund_to_your_wallet_then_click_add_fund_button": "If you want to add fund to your wallet then click add fund button",
   "add_fund_form_secured_digital_payment_gateways": "Add fund Form secured Digital payment gateways",
-  "select_payment_method": "Select Payment Method"
+  "select_payment_method": "Select Payment Method",
+  "about": "عن",
+  "find_stores": "البحث عن المتاجر",
+  "blogs": "المدونات",
+  "help_center": "مركز المساعدة",
+  "shipping": "شحن",
+  "for_users": "للمستخدمين",
+  "get_app": "احصل على التطبيق",
+  "money_refund": "استرداد الأموال",
+  "type_your_address_here_to_pick_form_map": "اكتب عنوانك هنا لاختيار خريطة النموذج",
+  "or_continue_with": "أو تواصل مع",
+  "i_agree_with_all_the": "أنا أتفق مع جميع"
 }

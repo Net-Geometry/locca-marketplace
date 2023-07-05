@@ -26,6 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/module_dialog.dart';
 import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 
@@ -581,7 +582,11 @@ class LocationController extends GetxController implements GetxService {
       await Get.find<LocationController>().getAddressList();
       Get.back();
       if(Get.find<LocationController>().addressList != null && Get.find<LocationController>().addressList!.isEmpty) {
-        Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+        if(ResponsiveHelper.isDesktop(Get.context)) {
+          Get.dialog(PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null));
+        } else {
+          Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+        }
       }else {
         if(offNamed) {
           Get.offNamed(RouteHelper.getAccessLocationRoute(page));
@@ -592,8 +597,11 @@ class LocationController extends GetxController implements GetxService {
         }
       }
     }else {
-      Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+      if(ResponsiveHelper.isDesktop(Get.context)) {
+        Get.dialog(PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null));
+      }else {
+        Get.toNamed(RouteHelper.getPickMapRoute(page, false));
+      }
     }
   }
-
 }

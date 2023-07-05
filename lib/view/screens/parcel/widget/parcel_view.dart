@@ -72,15 +72,28 @@ class _ParcelViewState extends State<ParcelView> {
                   Expanded(flex: 4,
                     child: CustomButton(
                       buttonText: 'set_from_map'.tr,
-                      onPressed: () => Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
-                        fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {
-                        if(parcelController.isPickedUp!) {
-                          parcelController.setPickupAddress(address, true);
-                        }else {
-                          parcelController.setDestinationAddress(address);
+                      onPressed: () {
+                        if(ResponsiveHelper.isDesktop(Get.context)){
+                          Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) {
+                              if(parcelController.isPickedUp!) {
+                                parcelController.setPickupAddress(address, true);
+                              }else {
+                                parcelController.setDestinationAddress(address);
+                              }
+                            }
+                          ));
+                        }else{
+                          Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
+                            fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {
+                            if(parcelController.isPickedUp!) {
+                              parcelController.setPickupAddress(address, true);
+                            }else {
+                              parcelController.setDestinationAddress(address);
+                            }
+                          },
+                          ));
                         }
-                      },
-                      )),
+                      }
                     ),
                   ),
                   const SizedBox(width: Dimensions.paddingSizeSmall),

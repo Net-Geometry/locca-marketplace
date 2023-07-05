@@ -42,7 +42,7 @@ class PriceConverter {
 
   static double toFixed(double val) {
     num mod = power(10, Get.find<SplashController>().configModel!.digitAfterDecimalPoint!);
-    return ((val * mod).floor().toDouble() / mod);
+    return (((val * mod).toPrecision(Get.find<SplashController>().configModel!.digitAfterDecimalPoint!)).floor().toDouble() / mod);
   }
 
   static int power(int x, int n) {

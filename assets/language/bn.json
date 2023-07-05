@@ -919,5 +919,16 @@
   "remove": "Remove",
   "if_you_want_to_add_fund_to_your_wallet_then_click_add_fund_button": "If you want to add fund to your wallet then click add fund button",
   "add_fund_form_secured_digital_payment_gateways": "Add fund Form secured Digital payment gateways",
-  "select_payment_method": "Select Payment Method"
+  "select_payment_method": "Select Payment Method",
+  "about": "সম্পর্কিত",
+  "find_stores": "দোকান খুঁজুন",
+  "blogs": "ব্লগ",
+  "help_center": "সাহায্য কেন্দ্র",
+  "shipping": "পাঠানো",
+  "for_users": "ব্যবহারকারীদের জন্য",
+  "get_app": "অ্যাপ টি নিন",
+  "money_refund": "টাকা ফেরত",
+  "or_continue_with": "অথবা চালিয়ে যান",
+  "i_agree_with_all_the": "আমি সব সঙ্গে একমত",
+  "type_your_address_here_to_pick_form_map": "ফর্ম ম্যাপ বাছাই করতে এখানে আপনার ঠিকানা টাইপ করুন"
 }

@@ -921,5 +921,16 @@
   "remove": "Remove",
   "if_you_want_to_add_fund_to_your_wallet_then_click_add_fund_button": "If you want to add fund to your wallet then click add fund button",
   "add_fund_form_secured_digital_payment_gateways": "Add fund Form secured Digital payment gateways",
-  "select_payment_method": "Select Payment Method"
+  "select_payment_method": "Select Payment Method",
+  "about": "Acerca de",
+  "find_stores": "Encuentra tiendas",
+  "blogs": "blogs",
+  "help_center": "Centro de ayuda",
+  "shipping": "Envío",
+  "for_users": "Para las usuarias",
+  "get_app": "Obtener aplicaciones",
+  "money_refund": "Reembolso de dinero",
+  "or_continue_with": "o Continuar con",
+  "i_agree_with_all_the": "Estoy de acuerdo con todos los",
+  "type_your_address_here_to_pick_form_map": "Escriba su dirección aquí para elegir el mapa del formulario"
 }
