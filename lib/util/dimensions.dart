@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 
 class Dimensions {
+  static double fontSizeOverSmall = Get.context!.width >= 1300 ? 12 : 8;
   static double fontSizeExtraSmall = Get.context!.width >= 1300 ? 14 : 10;
   static double fontSizeSmall = Get.context!.width >= 1300 ? 16 : 12;
   static double fontSizeDefault = Get.context!.width >= 1300 ? 18 : 14;

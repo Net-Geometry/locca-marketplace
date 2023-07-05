@@ -4,6 +4,8 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/base/web_item_view.dart';
+import 'package:sixam_mart/view/base/web_item_widget.dart';
 
 class ItemView extends StatelessWidget {
   final bool isItem;
@@ -15,9 +17,13 @@ class ItemView extends StatelessWidget {
       body: GetBuilder<SearchingController>(builder: (searchController) {
         return SingleChildScrollView(
           child: FooterView(
-            child: SizedBox(width: Dimensions.webMaxWidth, child: ItemsView(
+            child:
+            SizedBox(width: Dimensions.webMaxWidth, child: WebItemsView(
               isStore: isItem, items: searchController.searchItemList, stores: searchController.searchStoreList,
             )),
+            // SizedBox(width: Dimensions.webMaxWidth, child: ItemsView(
+            //   isStore: isItem, items: searchController.searchItemList, stores: searchController.searchStoreList,
+            // )),
           ),
         );
       }),
