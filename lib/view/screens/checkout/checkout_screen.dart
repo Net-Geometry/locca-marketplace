@@ -124,7 +124,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(
-        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false,
+        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
       _tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
 
@@ -252,7 +252,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double addOns = 0;
               double subTotal = 0;
               double orderAmount = 0;
-              double serviceCharge =  Get.find<SplashController>().configModel?.adimnServiceCharge ?? 0;
+              double serviceCharge =  Get.find<SplashController>().configModel?.adminServiceCharge ?? 0;
 
               if(storeController.store != null && _cartList != null) {
                 for (var cartModel in _cartList!) {
@@ -926,7 +926,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             SizedBox(
               height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 40,
-              child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox() : ListView.builder(
+              child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox()
+              : ListView.builder(
                 scrollDirection: Axis.horizontal,
                 shrinkWrap: true,
                 physics: const BouncingScrollPhysics(),
@@ -937,10 +938,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     isSelected: orderController.selectedTips == index,
                     onTap: () {
                       orderController.updateTips(index);
-                      if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
+                      if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
                         orderController.addTips(double.parse(AppConstants.tips[index]));
                       }
-                      if(orderController.selectedTips == AppConstants.tips.length-1){
+                      if(orderController.selectedTips == AppConstants.tips.length-1) {
                         orderController.showTipsField();
                       }
                       _tipController.text = orderController.tips.toString();
@@ -1193,11 +1194,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-            Get.find<SplashController>().configModel?.adimnServiceCharge != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Get.find<SplashController>().configModel?.adminServiceCharge != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('service_charge'.tr, style: robotoRegular),
-              Text( '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel?.adimnServiceCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
+              Text( '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel?.adminServiceCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
             ]) : const SizedBox(),
-            SizedBox(height: Get.find<SplashController>().configModel?.adimnServiceCharge != null ? Dimensions.paddingSizeSmall : 0),
+            SizedBox(height: Get.find<SplashController>().configModel?.adminServiceCharge != null ? Dimensions.paddingSizeSmall : 0),
 
             (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -1284,7 +1285,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
-      Get.find<OrderController>().updateTips(Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 1, notify: false);
+      Get.find<OrderController>().updateTips(Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false);
     }else {
       showCustomSnackBar(message);
     }

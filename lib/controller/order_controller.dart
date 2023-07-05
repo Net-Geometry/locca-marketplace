@@ -46,7 +46,7 @@ class OrderController extends GetxController implements GetxService {
   XFile? _orderAttachment;
   Uint8List? _rawAttachment;
   double _tips = 0.0;
-  int _selectedTips = 1;
+  int _selectedTips = 0;
   bool _canShowTipsField = false;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;
@@ -611,7 +611,7 @@ class OrderController extends GetxController implements GetxService {
     _selectedTips = index;
     if(_selectedTips == 0 || _selectedTips == 5) {
       _tips = 0;
-    }else{
+    }else {
       _tips = double.parse(AppConstants.tips[index]);
     }
     if(notify) {

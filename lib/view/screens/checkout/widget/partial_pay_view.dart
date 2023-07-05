@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -14,7 +15,8 @@ class PartialPayView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(
       builder: (orderController) {
-        return Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice ? Container(
+        return Get.find<SplashController>().configModel!.partialPaymentStatus ?? true
+        && (Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice) ? Container(
           decoration: BoxDecoration(
             border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
