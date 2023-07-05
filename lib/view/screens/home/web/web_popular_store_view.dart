@@ -38,13 +38,13 @@ class WebPopularStoreView extends StatelessWidget {
 
         storeList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, childAspectRatio: (1/0.7),
+            crossAxisCount: 4, childAspectRatio: (1/0.7),
             crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-          itemCount: storeList.length > 5 ? 6 : storeList.length,
+          itemCount: storeList.length > 7 ? 8 : storeList.length,
           itemBuilder: (context, index){
 
             return Stack(
@@ -52,8 +52,8 @@ class WebPopularStoreView extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     Get.toNamed(
-                      RouteHelper.getStoreRoute(storeList[index].id, 'store'),
-                      arguments: StoreScreen(store: storeList[index], fromModule: false),
+                      RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                      arguments: StoreScreen(store: storeList[index], fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
                     );
                   },
                   child: Container(
@@ -61,10 +61,7 @@ class WebPopularStoreView extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      boxShadow: [BoxShadow(
-                        color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
-                        blurRadius: 5, spreadRadius: 1,
-                      )],
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                     ),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -143,18 +140,19 @@ class WebPopularStoreView extends StatelessWidget {
                 ),
 
                 Visibility(
-                  visible: index == 5,
+                  visible: index == 7,
                   child: Positioned(
                     top: 0, bottom: 0, left: 0, right: 0,
                     child: InkWell(
                       onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
                       child: Container(
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            gradient: LinearGradient(colors: [
-                              Theme.of(context).primaryColor.withOpacity(0.7),
-                              Theme.of(context).primaryColor.withOpacity(1),
-                            ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                          gradient: LinearGradient(colors: [
+                            Theme.of(context).primaryColor.withOpacity(0.7),
+                            Theme.of(context).primaryColor.withOpacity(1),
+                          ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
                         ),
                         alignment: Alignment.center,
                         child: Text(
@@ -182,13 +180,13 @@ class PopularStoreShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3, childAspectRatio: (1/0.7),
+        crossAxisCount: 4, childAspectRatio: (1/0.7),
         crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
       ),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-      itemCount: 6,
+      itemCount: 8,
       itemBuilder: (context, index){
         return Container(
           width: 500,

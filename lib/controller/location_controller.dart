@@ -98,6 +98,7 @@ class LocationController extends GetxController implements GetxService {
     }else {
       _pickPosition = myPosition;
     }
+
     if (mapController != null) {
       mapController.animateCamera(CameraUpdate.newCameraPosition(
         CameraPosition(target: LatLng(myPosition.latitude, myPosition.longitude), zoom: 17),
@@ -115,6 +116,23 @@ class LocationController extends GetxController implements GetxService {
     _loading = false;
     update();
     return addressModel;
+  }
+
+  Future<void> setStoreAddressToUserAddress(LatLng storeAddress) async {
+    Position storePosition = Position(
+      latitude: storeAddress.latitude, longitude: storeAddress.longitude,
+      timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1,
+    );
+    String addressFromGeocode = await getAddressFromGeocode(LatLng(storeAddress.latitude, storeAddress.longitude));
+    ZoneResponseModel responseModel = await getZone(storePosition.latitude.toString(), storePosition.longitude.toString(), true);
+    _buttonDisabled = !responseModel.isSuccess;
+    AddressModel addressModel = AddressModel(
+      latitude: storePosition.latitude.toString(), longitude: storePosition.longitude.toString(), addressType: 'others',
+      zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0, zoneIds: responseModel.zoneIds,
+      address: addressFromGeocode, zoneData: responseModel.zoneData, areaIds: responseModel.areaIds,
+    );
+
+    await Get.find<LocationController>().saveUserAddress(addressModel);
   }
 
   Future<ZoneResponseModel> getZone(String? lat, String? long, bool markerLoad, {bool updateInAddress = false}) async {

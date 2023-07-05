@@ -136,7 +136,7 @@ class AddressBottomSheet extends StatelessWidget {
                       itemCount: locationController.addressList!.length > 5 ? 5 : locationController.addressList!.length,
                       itemBuilder: (context, index) {
                         bool selected = false;
-                        if(selectedAddress!.address == locationController.addressList![index].address){
+                        if(selectedAddress!.id == locationController.addressList![index].id){
                           selected = true;
                         }
                         return Center(child: SizedBox(width: 700, child: AddressWidget(

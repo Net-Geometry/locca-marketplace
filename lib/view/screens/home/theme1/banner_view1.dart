@@ -66,8 +66,8 @@ class BannerView1 extends StatelessWidget {
                           }
                         }
                         Get.toNamed(
-                          RouteHelper.getStoreRoute(store!.id, isFeatured ? 'module' : 'banner'),
-                          arguments: StoreScreen(store: store, fromModule: isFeatured),
+                          RouteHelper.getStoreRoute(id: store!.id, page: isFeatured ? 'module' : 'banner', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                          arguments: StoreScreen(store: store, fromModule: isFeatured, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
                         );
                       }else if(bannerDataList[index] is BasicCampaignModel) {
                         BasicCampaignModel campaign = bannerDataList[index];

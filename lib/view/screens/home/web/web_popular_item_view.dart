@@ -35,13 +35,13 @@ class WebPopularItemView extends StatelessWidget {
 
         itemList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 3, childAspectRatio: (1/0.35),
+            crossAxisCount: 4, childAspectRatio: (1/0.35),
             crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-          itemCount: itemList.length > 5 ? 6 : itemList.length,
+          itemCount: itemList.length > 7 ? 8 : itemList.length,
           itemBuilder: (context, index){
 
             return Stack(
@@ -55,10 +55,7 @@ class WebPopularItemView extends StatelessWidget {
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      boxShadow: [BoxShadow(
-                        color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
-                        blurRadius: 5, spreadRadius: 1,
-                      )],
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                     ),
                     child: Row(children: [
 
@@ -128,7 +125,7 @@ class WebPopularItemView extends StatelessWidget {
                 ),
 
                 Visibility(
-                  visible: index == 5,
+                  visible: index == 7,
                   child: Positioned(
                     top: 0, bottom: 0, left: 0, right: 0,
                     child: InkWell(
@@ -136,6 +133,7 @@ class WebPopularItemView extends StatelessWidget {
                       child: Container(
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                           gradient: LinearGradient(colors: [
                             Theme.of(context).primaryColor.withOpacity(0.7),
                             Theme.of(context).primaryColor.withOpacity(1),

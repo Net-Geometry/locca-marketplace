@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
+import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -34,6 +36,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
+import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
@@ -143,6 +146,7 @@ class RouteHelper {
   static const String orderStatusScreen = '/order-status-screen';
   static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
   static const String taxiCouponScreen = '/taxi-coupon-screen';
+  static const String digitalPaymentScreen = '/digital-payment-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -174,7 +178,17 @@ class RouteHelper {
   }
   static String getResetPasswordRoute(String? phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute({String? queryText}) => '$search?query=${queryText ?? ''}';
-  static String getStoreRoute(int? id, String page) => '$store?id=$id&page=$page';
+  static String getStoreRoute({required int? id, required String page, required int? moduleId, required bool? fromShare}) {
+    if(kIsWeb) {
+      // Define MetaSEO object
+      MetaSEO meta = MetaSEO();
+      // add meta seo data for web app as you want
+      meta.ogTitle(ogTitle: 'Store Screen');
+      meta.description(description: 'This is Store screen. Here have all information of store');
+      meta.keywords(keywords: 'Flutter, Dart, SEO, Meta, Web');
+    }
+    return '$store?id=$id&page=$page&module-id=$moduleId&from-share=$fromShare';
+  }
   static String getOrderDetailsRoute(int? orderID, {bool? fromNotification}) {
     return '$orderDetails?id=$orderID&from=${fromNotification.toString()}';
   }
@@ -284,6 +298,7 @@ class RouteHelper {
   static String getOrderStatusScreen() => orderStatusScreen;
   static String getTripCompletedConfirmationScreen() => tripCompletedConfirmationScreen;
   static String getTaxiCouponScreen() => taxiCouponScreen;
+  static String getDigitalPaymentScreen() => digitalPaymentScreen;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -343,6 +358,8 @@ class RouteHelper {
       return getRoute(Get.arguments ?? StoreScreen(
         store: Store(id: int.parse(Get.parameters['id']!)),
         fromModule: Get.parameters['page'] == 'module',
+        moduleId: int.parse(Get.parameters['module-id']!),
+        fromShare: Get.parameters['from-share'] == 'true',
       ));
     }),
     GetPage(name: orderDetails, page: () {
@@ -478,6 +495,7 @@ class RouteHelper {
     GetPage(name: orderStatusScreen, page: () => const OrderStatusScreen()),
     GetPage(name: tripCompletedConfirmationScreen, page: () => const TripCompletedConfirmationScreen()),
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
+    GetPage(name: digitalPaymentScreen, page: () => const DigitalPaymentScreen()),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen}) {

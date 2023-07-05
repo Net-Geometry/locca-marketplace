@@ -64,6 +64,13 @@ class StoreController extends GetxController implements GetxService {
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
 
+  String filteringUrl(String route){
+    List<String> routes = Get.currentRoute.split('&');
+    String route = routes[3].split('=')[1] = 'true';
+    String d = '${routes[3].split('=')[0]}=$route';
+    String finalRoute = '${routes[0]}&${routes[1]}&${routes[2]}&$d';
+    return finalRoute;
+  }
 
   void pickPrescriptionImage({required bool isRemove, required bool isCamera}) async {
     if(isRemove) {
@@ -245,14 +252,14 @@ class StoreController extends GetxController implements GetxService {
     Get.find<OrderController>().initializeTimeSlot(_store!);
   }
 
-  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false}) async {
+  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, bool fromShare = false, int? moduleId}) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
     }else {
       _isLoading = true;
       _store = null;
-      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart);
+      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart, fromShare, moduleId);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);
@@ -279,6 +286,9 @@ class StoreController extends GetxController implements GetxService {
 
       _isLoading = false;
       update();
+    }
+    if(fromShare){
+      Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
     }
     return _store;
   }

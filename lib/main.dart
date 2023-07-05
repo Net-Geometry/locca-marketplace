@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
+import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -41,6 +42,8 @@ Future<void> main() async {
       messagingSenderId: 'G-L1GNL2YV61',
       projectId: 'ammart-8885e',
     ));
+
+    MetaSEO().config();
   }
   await Firebase.initializeApp();
   Map<String, Map<String, String>> languages = await di.init();

@@ -104,8 +104,8 @@ class _CartScreenState extends State<CartScreen> {
                                         onPressed: (){
                                           cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
                                           Get.toNamed(
-                                            RouteHelper.getStoreRoute(cartController.cartList[0].item!.storeId, 'item'),
-                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
+                                            RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
                                           );
                                         },
                                         icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),

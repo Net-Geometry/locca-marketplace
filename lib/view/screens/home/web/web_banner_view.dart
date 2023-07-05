@@ -22,7 +22,7 @@ class WebBannerView extends StatelessWidget {
   Widget build(BuildContext context) {
     final PageController pageController = PageController();
     return Container(
-      color: const Color(0xFF171A29),
+      // color: const Color(0xFF171A29),
       padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       alignment: Alignment.center,
       child: SizedBox(width: 1210, height: 220, child: bannerController.bannerImageList != null ? Stack(
@@ -113,8 +113,8 @@ class WebBannerView extends StatelessWidget {
     }else if(bannerController.bannerDataList![index] is Store) {
       Store store = bannerController.bannerDataList![index];
       Get.toNamed(
-        RouteHelper.getStoreRoute(store.id, 'banner'),
-        arguments: StoreScreen(store: store, fromModule: false),
+        RouteHelper.getStoreRoute(id: store.id, page: 'banner', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+        arguments: StoreScreen(store: store, fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
       );
     }else if(bannerController.bannerDataList![index] is BasicCampaignModel) {
       BasicCampaignModel campaign = bannerController.bannerDataList![index];

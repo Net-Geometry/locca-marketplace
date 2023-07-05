@@ -46,7 +46,7 @@ class OrderController extends GetxController implements GetxService {
   XFile? _orderAttachment;
   Uint8List? _rawAttachment;
   double _tips = 0.0;
-  int _selectedTips = 1;
+  int _selectedTips = 0;
   bool _canShowTipsField = false;
   bool _showBottomSheet = true;
   bool _showOneOrder = true;
@@ -61,6 +61,7 @@ class OrderController extends GetxController implements GetxService {
   String _preferableTime = '';
   int _selectedInstruction = -1;
   bool _isExpanded = false;
+  bool _isPartialPay = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -95,6 +96,12 @@ class OrderController extends GetxController implements GetxService {
   int get selectedInstruction => _selectedInstruction;
   bool get isExpanded => _isExpanded;
   bool get canShowTipsField => _canShowTipsField;
+  bool get isPartialPay => _isPartialPay;
+
+  void changePartialPayment(){
+    _isPartialPay = !_isPartialPay;
+    update();
+  }
 
   void showTipsField(){
     _canShowTipsField = !_canShowTipsField;
@@ -604,7 +611,7 @@ class OrderController extends GetxController implements GetxService {
     _selectedTips = index;
     if(_selectedTips == 0 || _selectedTips == 5) {
       _tips = 0;
-    }else{
+    }else {
       _tips = double.parse(AppConstants.tips[index]);
     }
     if(notify) {

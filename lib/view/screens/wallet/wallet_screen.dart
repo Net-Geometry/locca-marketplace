@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -16,6 +17,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/add_fund_dialogue.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/history_item.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/wallet_bottom_sheet.dart';
 
@@ -29,6 +31,7 @@ class WalletScreen extends StatefulWidget {
 
 class _WalletScreenState extends State<WalletScreen> {
   final ScrollController scrollController = ScrollController();
+  final tooltipController = JustTheController();
 
   @override
   void initState() {
@@ -78,10 +81,10 @@ class _WalletScreenState extends State<WalletScreen> {
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr, backButton: true),
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: isLoggedIn && !ResponsiveHelper.isDesktop(context) ? FloatingActionButton.extended(
+      floatingActionButton: isLoggedIn && !ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? FloatingActionButton.extended(
         backgroundColor: Theme.of(context).primaryColor,
         label: Text(
-          widget.fromWallet ? 'add_fund'.tr : 'convert_to_wallet_money'.tr,
+          'convert_to_wallet_money'.tr,
           style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
         ),
         onPressed: (){
@@ -119,17 +122,39 @@ class _WalletScreenState extends State<WalletScreen> {
                                     ),
                                     child:  Row(mainAxisAlignment: widget.fromWallet ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
 
-                                      Image.asset( widget.fromWallet ? Images.wallet : Images.loyal , height: 60, width: 60, color: widget.fromWallet ? Theme.of(context).cardColor : null),
-                                      const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+                                      !widget.fromWallet ? Image.asset(Images.loyal , height: 60, width: 60, color: widget.fromWallet ? Theme.of(context).cardColor : null) : const SizedBox(),
+                                      SizedBox(width: !widget.fromWallet ? Dimensions.paddingSizeExtraLarge : 0),
 
                                       widget.fromWallet ? Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                                         Text('wallet_amount'.tr,style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor)),
                                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                        Text(
-                                          PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
-                                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor),
-                                        ),
+                                        Row(children: [
+                                          Text(
+                                            PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
+                                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor),
+                                          ),
+                                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                          JustTheTooltip(
+                                            backgroundColor: Colors.black87,
+                                            controller: tooltipController,
+                                            preferredDirection: AxisDirection.right,
+                                            tailLength: 14,
+                                            tailBaseWidth: 20,
+                                            content: Padding(
+                                              padding: const EdgeInsets.all(8.0),
+                                              child: Text(
+                                                'if_you_want_to_add_fund_to_your_wallet_then_click_add_fund_button'.tr,
+                                                style: robotoRegular.copyWith(color: Colors.white),
+                                              ),
+                                            ),
+                                            child: InkWell(
+                                              onTap: () => tooltipController.showTooltip(),
+                                              child: Icon(Icons.info_outline, color: Theme.of(context).cardColor),
+                                            ),
+                                          ),
+                                        ]),
                                       ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                                         Text(
@@ -147,26 +172,42 @@ class _WalletScreenState extends State<WalletScreen> {
                                     ]),
                                   ),
 
-                                ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? Positioned(
+                                widget.fromWallet ? Positioned(
                                   top: 30, right: 20,
                                   child: InkWell(
                                     onTap: (){
                                       Get.dialog(
-                                        Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
-                                          fromWallet: widget.fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
-                                        )),
+                                        const Dialog(backgroundColor: Colors.transparent, child: AddFundDialogue()),
                                       );
                                     },
                                     child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).primaryColor,
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      ),
-                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                                      child:  Text('convert_to_wallet_money'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                                      decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor),
+                                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                      child: const Icon(Icons.add),
                                     ),
                                   ),
                                 ) : const SizedBox(),
+
+                                // ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? Positioned(
+                                //   top: 30, right: 20,
+                                //   child: InkWell(
+                                //     onTap: (){
+                                //       Get.dialog(
+                                //         Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
+                                //           fromWallet: widget.fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+                                //         )),
+                                //       );
+                                //     },
+                                //     child: Container(
+                                //       decoration: BoxDecoration(
+                                //         color: Theme.of(context).primaryColor,
+                                //         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                //       ),
+                                //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                                //       child:  Text('convert_to_wallet_money'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                                //     ),
+                                //   ),
+                                // ) : const SizedBox(),
                               ]),
 
                               Column(children: [

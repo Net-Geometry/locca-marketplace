@@ -29,7 +29,7 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.storeUri}/all?featured=1&offset=1&limit=50');
   }
 
-  Future<Response> getStoreDetails(String storeID, bool fromCart) async {
+  Future<Response> getStoreDetails(String storeID, bool fromCart, bool fromShare, int? moduleId) async {
     Map<String, String>? header ;
     if(fromCart){
       AddressModel? addressModel = Get.find<LocationController>().getUserAddress();
@@ -38,6 +38,13 @@ class StoreRepo {
         Get.find<LocalizationController>().locale.languageCode,
         Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id,
         addressModel?.latitude, addressModel?.longitude, setHeader: false,
+      );
+    }
+    if(fromShare){
+      header = apiClient.updateHeader(
+        sharedPreferences.getString(AppConstants.token), [], [],
+        Get.find<LocalizationController>().locale.languageCode,
+        moduleId, '', '', setHeader: false,
       );
     }
     return await apiClient.getData('${AppConstants.storeDetailsUri}$storeID', headers: header);

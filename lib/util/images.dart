@@ -206,4 +206,10 @@ class Images {
   static const String phoneOrderDetails = 'assets/image/phone_order_details.png';
   static const String pendingFoodOrderDetails = 'assets/image/pending_food.gif';
   static const String filter = 'assets/image/filter_icon.png';
+  static const String partialPay = 'assets/image/partial_pay.png';
+  static const String sslcommerz = 'assets/image/sslcommerz.png';
+  static const String payStack = 'assets/image/paystack.png';
+  static const String flutterWeb = 'assets/image/flutter_web.png';
+  static const String bkash = 'assets/image/bkash.png';
+  static const String stripe = 'assets/image/stripe.png';
 }

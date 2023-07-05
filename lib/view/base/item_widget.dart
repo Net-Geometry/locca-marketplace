@@ -72,8 +72,8 @@ class ItemWidget extends StatelessWidget {
               }
             }
             Get.toNamed(
-              RouteHelper.getStoreRoute(store!.id, isFeatured ? 'module' : 'item'),
-              arguments: StoreScreen(store: store, fromModule: isFeatured),
+              RouteHelper.getStoreRoute(id: store!.id, page: isFeatured ? 'module' : 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+              arguments: StoreScreen(store: store, fromModule: isFeatured, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
             );
           }
         }else {

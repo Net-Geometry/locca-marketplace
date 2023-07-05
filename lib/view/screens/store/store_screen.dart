@@ -1,4 +1,5 @@
 import 'package:flutter/rendering.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
@@ -13,6 +14,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -36,7 +38,9 @@ import 'widget/bottom_cart_widget.dart';
 class StoreScreen extends StatefulWidget {
   final Store? store;
   final bool fromModule;
-  const StoreScreen({Key? key, required this.store, required this.fromModule}) : super(key: key);
+  final int moduleId;
+  final bool fromShare;
+  const StoreScreen({Key? key, required this.store, required this.fromModule, this.fromShare = false, required this.moduleId}) : super(key: key);
 
   @override
   State<StoreScreen> createState() => _StoreScreenState();
@@ -50,7 +54,7 @@ class _StoreScreenState extends State<StoreScreen> {
     super.initState();
 
     Get.find<StoreController>().hideAnimation();
-    Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule).then((value) {
+    Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, fromShare: widget.fromShare, moduleId: widget.moduleId).then((value) {
       Get.find<StoreController>().showButtonAnimation();
     });
     if(Get.find<CategoryController>().categoryList == null) {
@@ -138,104 +142,6 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                   onPressed: () => Get.back(),
                 ),
-                /*flexibleSpace: CustomizableSpaceBar(
-                  builder: (context, scrollingRate) {
-                    print('--------?>>> $scrollingRate');
-                    /// Example content
-                    return Padding(
-                      padding: EdgeInsets.only(bottom: 0, left: 20 + 40 * scrollingRate),
-                      child: Align(
-                        alignment: Alignment.bottomLeft,
-                        child: Container(
-                          height: 100, color: Theme.of(context).cardColor,
-                          child: Row(children: [
-
-                            ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              child: Stack(children: [
-                                CustomImage(
-                                  image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store!.logo}',
-                                  height: ResponsiveHelper.isDesktop(context) ? 80 : 60, width: ResponsiveHelper.isDesktop(context) ? 100 : 70, fit: BoxFit.cover,
-                                ),
-
-                                storeController.isStoreOpenNow(store.active!, store.schedules) ? const SizedBox() : Positioned(
-                                  bottom: 0, left: 0, right: 0,
-                                  child: Container(
-                                    height: 30,
-                                    alignment: Alignment.center,
-                                    decoration: BoxDecoration(
-                                      borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusSmall)),
-                                      color: Colors.black.withOpacity(0.6),
-                                    ),
-                                    child: Text(
-                                      'closed_now'.tr, textAlign: TextAlign.center,
-                                      style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
-                                    ),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                            const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Row(children: [
-                                Expanded(child: Text(
-                                  store.name!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyMedium!.color),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
-                                )),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                GetBuilder<WishListController>(builder: (wishController) {
-                                  bool isWished = wishController.wishStoreIdList.contains(store!.id);
-                                  return InkWell(
-                                    onTap: () {
-                                      if(Get.find<AuthController>().isLoggedIn()) {
-                                        isWished ? wishController.removeFromWishList(store!.id, true)
-                                            : wishController.addToWishList(null, store, true);
-                                      }else {
-                                        showCustomSnackBar('you_are_not_logged_in'.tr);
-                                      }
-                                    },
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      ),
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                      child: Icon(
-                                        isWished ? Icons.favorite : Icons.favorite_border,
-                                        color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                      ),
-                                    ),
-                                  );
-                                }),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                              ]),
-                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                              Text(
-                                store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                              ),
-                              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
-                              Row(children: [
-                                Text('minimum_order'.tr, style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                                )),
-                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                Text(
-                                  PriceConverter.convertPrice(store.minimumOrder), textDirection: TextDirection.ltr,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                                ),
-                              ]),
-                            ])),
-
-                          ]),
-                        ),
-                      ),
-                    );
-                  },
-                ),*/
                 flexibleSpace: FlexibleSpaceBar(
                   titlePadding: EdgeInsets.zero,
                   centerTitle: true,
@@ -342,6 +248,25 @@ class _StoreScreenState extends State<StoreScreen> {
                                   );
                                 }),
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                InkWell(
+                                  onTap: (){
+                                    String shareUrl = '${AppConstants.baseUrl}${storeController.filteringUrl(Get.currentRoute)}';
+                                    Share.share(shareUrl);
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    ),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    child: Icon(
+                                      Icons.share, size: 24  - (scrollingRate * 4),
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
+
                               ]),
                             ),
                           ),
