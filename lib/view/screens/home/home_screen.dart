@@ -101,7 +101,7 @@ class _HomeScreenState extends State<HomeScreen> {
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-        backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).cardColor : splashController.module == null
+        backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).colorScheme.background : splashController.module == null
             ? Theme.of(context).colorScheme.background : null,
         body: /*isTaxiBooking ? const RiderHomeScreen() :*/ isParcel ? const ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(

@@ -32,25 +32,22 @@ class WebCampaignView extends StatelessWidget {
 
         campaignController.itemCampaignList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4, childAspectRatio: (1/1.1),
+            crossAxisCount: 5, childAspectRatio: (1/1.1),
             mainAxisSpacing: Dimensions.paddingSizeLarge, crossAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-          itemCount: campaignController.itemCampaignList!.length > 3 ? 4 : campaignController.itemCampaignList!.length,
+          itemCount: campaignController.itemCampaignList!.length > 4 ? 5 : campaignController.itemCampaignList!.length,
           itemBuilder: (context, index){
-            if(index == 3) {
+            if(index == 4) {
               return InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute()),
                 child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    boxShadow: [BoxShadow(
-                      color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
-                      blurRadius: 5, spreadRadius: 1,
-                    )],
+                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -69,10 +66,7 @@ class WebCampaignView extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  boxShadow: [BoxShadow(
-                    color: Colors.grey[Get.find<ThemeController>().darkTheme ? 700 : 300]!,
-                    blurRadius: 5, spreadRadius: 1,
-                  )],
+                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                 ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 

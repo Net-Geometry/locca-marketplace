@@ -22,7 +22,7 @@ class WebBannerView extends StatelessWidget {
   Widget build(BuildContext context) {
     final PageController pageController = PageController();
     return Container(
-      color: const Color(0xFF171A29),
+      // color: const Color(0xFF171A29),
       padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       alignment: Alignment.center,
       child: SizedBox(width: 1210, height: 220, child: bannerController.bannerImageList != null ? Stack(
