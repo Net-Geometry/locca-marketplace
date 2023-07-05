@@ -25,8 +25,10 @@ class AddressBottomSheet extends StatelessWidget {
       decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius : BorderRadius.only(
-            topLeft: Radius.circular(fromDialog ? 0 : Dimensions.paddingSizeExtraLarge),
-            topRight : Radius.circular(fromDialog ? 0 : Dimensions.paddingSizeExtraLarge),
+            topLeft: Radius.circular(fromDialog ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraLarge),
+            topRight : Radius.circular(fromDialog ? Dimensions.paddingSizeDefault : Dimensions.paddingSizeExtraLarge),
+            bottomLeft: Radius.circular(fromDialog ? Dimensions.paddingSizeDefault : 0),
+            bottomRight: Radius.circular(fromDialog ? Dimensions.paddingSizeDefault : 0),
           ),
       ),
       child: GetBuilder<LocationController>(
@@ -34,6 +36,17 @@ class AddressBottomSheet extends StatelessWidget {
           AddressModel? selectedAddress = locationController.getUserAddress();
           return Column(mainAxisSize: MainAxisSize.min, children: [
 
+            fromDialog ? Row(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                IconButton(
+                  onPressed: () => Get.back(),
+                  icon: const Icon(Icons.clear),
+                )
+              ]
+            ) : const SizedBox(),
+
+            fromDialog ? SizedBox() :
             Center(
               child: Container(
                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
@@ -47,18 +60,23 @@ class AddressBottomSheet extends StatelessWidget {
 
             Flexible(
               child: SingleChildScrollView(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                padding: EdgeInsets.symmetric(horizontal: fromDialog ? 50 : Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
 
                   Text('${'hey_welcome_back'.tr}\n${'which_location_do_you_want_to_select'.tr}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  locationController.addressList != null && locationController.addressList!.isEmpty ? Column(children: [
-                    Image.asset(Images.noAddress, width: 150),
+                  locationController.addressList != null && locationController.addressList!.isEmpty ? Column( mainAxisSize: MainAxisSize.max,crossAxisAlignment: CrossAxisAlignment.center,children: [
+                    Image.asset(Images.noAddress, width: fromDialog ? 180 : 150),
+                    Row(),
 
-                    Text(
-                      'you_dont_have_any_saved_address_yet'.tr, textAlign: TextAlign.center,
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                    fromDialog ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+                    SizedBox(
+                      width: 280,
+                      child: Text(
+                        'you_dont_have_any_saved_address_yet'.tr, textAlign: TextAlign.center,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                      ),
                     ),
 
                   ]) : const SizedBox(),
@@ -66,6 +84,7 @@ class AddressBottomSheet extends StatelessWidget {
                   locationController.addressList != null && locationController.addressList!.isEmpty
                       ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
+                  (locationController.addressList != null && fromDialog) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
                   Align(
                     alignment: locationController.addressList != null && locationController.addressList!.isEmpty ? Alignment.center : Alignment.topLeft,
                     child: TextButton.icon(
@@ -90,12 +109,16 @@ class AddressBottomSheet extends StatelessWidget {
                         });
                       },
                       style: TextButton.styleFrom(
-                        backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
-                            ? Theme.of(context).primaryColor : Colors.transparent,
+                        padding: EdgeInsets.zero,
+                        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
+                        fixedSize: const Size(240, 40),
+                         backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
+                        ? Theme.of(context).primaryColor : Colors.transparent,
                       ),
-                      icon:  Icon(Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty
+                      icon:  Icon( Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty
                           ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
-                      label: Text('use_current_location'.tr, style: robotoMedium.copyWith(color: locationController.addressList != null && locationController.addressList!.isEmpty
+                      label: Text('use_current_location'.tr, style: fromDialog ? robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: locationController.addressList != null && locationController.addressList!.isEmpty
+                          ? Theme.of(context).cardColor : Theme.of(context).primaryColor) : robotoMedium.copyWith(color: locationController.addressList != null && locationController.addressList!.isEmpty
                           ? Theme.of(context).cardColor : Theme.of(context).primaryColor)),
                     ),
                   ),

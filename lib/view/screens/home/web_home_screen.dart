@@ -49,7 +49,7 @@ class _WebHomeScreenState extends State<WebHomeScreen> {
     active = await Get.find<LocationController>().checkLocationActive();
     if(Get.find<LocationController>().showLocationSuggestion && active){
       Future.delayed(const Duration(seconds: 1), () {
-        Get.dialog(const SizedBox(child: const AddressBottomSheet(fromDialog: true)));
+        Get.dialog( const Center(child: SizedBox(height: 470, width: 550, child: AddressBottomSheet(fromDialog: true))));
       });
     }
   }

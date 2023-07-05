@@ -82,7 +82,6 @@ class _WebMenuBarState extends State<WebMenuBar> {
             MenuButton(title: 'categories'.tr, onTap: () => Get.toNamed(RouteHelper.getCategoryRoute())),
             const SizedBox(width: 20),
             MenuButton(title: 'stores'.tr, onTap: () {
-              Get.dialog( const Center(child: SizedBox(height: 470, width: 550, child: AddressBottomSheet(),)));
             }),
           ]
         ),
