@@ -205,4 +205,5 @@ class Images {
   static const String chatOrderDetails = 'assets/image/chat_order_details.png';
   static const String phoneOrderDetails = 'assets/image/phone_order_details.png';
   static const String pendingFoodOrderDetails = 'assets/image/pending_food.gif';
+  static const String filter = 'assets/image/filter_icon.png';
 }

@@ -14,6 +14,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
@@ -82,6 +83,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
             MenuButton(title: 'categories'.tr, onTap: () => Get.toNamed(RouteHelper.getCategoryRoute())),
             const SizedBox(width: 20),
             MenuButton(title: 'stores'.tr, onTap: () {
+              Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
             }),
           ]
         ),
@@ -156,9 +158,29 @@ class _WebMenuBarState extends State<WebMenuBar> {
         }),
 
 
+        // SizedBox(width: 250, child: GetBuilder<SearchingController>(builder: (searchController) {
+        //   _searchController.text = searchController.searchHomeText!;
+        //   return SearchField(
+        //     controller: _searchController,
+        //     hint: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+        //         ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr,
+        //     suffixIcon: searchController.searchHomeText!.isNotEmpty ? Icons.highlight_remove : Icons.search,
+        //     filledColor: Theme.of(context).colorScheme.background,
+        //     iconPressed: () {
+        //       if(searchController.searchHomeText!.isNotEmpty) {
+        //         _searchController.text = '';
+        //         searchController.clearSearchHomeText();
+        //       }else {
+        //         searchData();
+        //       }
+        //     },
+        //     onSubmit: (text) => searchData(),
+        //   );
+        // })),
+
         MenuIconButton(icon: Icons.notifications, onTap: () => Get.toNamed(RouteHelper.getNotificationRoute())),
         const SizedBox(width: 20),
-        MenuIconButton(icon: Icons.search, onTap: () => Get.toNamed(RouteHelper.getMainRoute('favourite'))),
+        MenuIconButton(icon: Icons.search, onTap: () => Get.toNamed(RouteHelper.getSearchRoute())),
         const SizedBox(width: 20),
         MenuIconButton(icon: Icons.shopping_cart, isCart: true, onTap: () => Get.toNamed(RouteHelper.getCartRoute())),
         const SizedBox(width: 20),

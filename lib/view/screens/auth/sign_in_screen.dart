@@ -24,6 +24,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:sixam_mart/view/screens/auth/widget/social_login_widget.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -229,7 +230,7 @@ class SignInScreenState extends State<SignInScreen> {
                           onTap: () {
                             if(ResponsiveHelper.isDesktop(context)){
                               Get.back();
-                              Get.dialog(const SignUpScreen());
+                              Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
                             }else{
                               Get.toNamed(RouteHelper.getSignUpRoute());
                             }

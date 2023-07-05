@@ -11,6 +11,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FooterView extends StatefulWidget {
@@ -176,7 +177,16 @@ class _FooterViewState extends State<FooterView> {
                             FooterButton(title: 'login'.tr, route: RouteHelper.getSignInRoute('')),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'register'.tr, route: RouteHelper.getSignUpRoute()),
+                            TextHover(builder: (hovered) {
+                              return InkWell(
+                                hoverColor: Colors.transparent,
+                                onTap: () {
+                                  Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
+                                },
+                                child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
+                                    : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                              );
+                            }),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             FooterButton(title: 'settings'.tr, route: RouteHelper.getSupportRoute()),

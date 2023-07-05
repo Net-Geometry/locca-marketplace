@@ -109,7 +109,6 @@ class _StoreScreenState extends State<StoreScreen> {
                   child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: Row(children: [
-
                       Expanded(
                         child: ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
