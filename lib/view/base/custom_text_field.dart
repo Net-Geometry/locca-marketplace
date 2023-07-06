@@ -22,6 +22,7 @@ class CustomTextField extends StatefulWidget {
   final TextCapitalization capitalization;
   final String? prefixImage;
   final IconData? prefixIcon;
+  final IconData? suffixIcon;
   final double prefixSize;
   final TextAlign textAlign;
   final bool isAmount;
@@ -48,6 +49,7 @@ class CustomTextField extends StatefulWidget {
       this.onChanged,
       this.prefixImage,
       this.prefixIcon,
+      this.suffixIcon,
       this.capitalization = TextCapitalization.none,
       this.isPassword = false,
       this.prefixSize = Dimensions.paddingSizeSmall,
@@ -148,7 +150,7 @@ class CustomTextFieldState extends State<CustomTextField> {
             suffixIcon: widget.isPassword ? IconButton(
               icon: Icon(_obscureText ? Icons.visibility_off : Icons.visibility, color: Theme.of(context).hintColor.withOpacity(0.3)),
               onPressed: _toggle,
-            ) : null,
+            ) : (widget.suffixIcon != null) ? Icon(widget.suffixIcon, color: Theme.of(context).primaryColor) : null,
           ),
           onSubmitted: (text) => widget.nextFocus != null ? FocusScope.of(context).requestFocus(widget.nextFocus)
               : widget.onSubmit != null ? widget.onSubmit!(text) : null,

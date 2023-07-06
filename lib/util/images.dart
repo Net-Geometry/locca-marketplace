@@ -212,4 +212,6 @@ class Images {
   static const String flutterWeb = 'assets/image/flutter_web.png';
   static const String bkash = 'assets/image/bkash.png';
   static const String stripe = 'assets/image/stripe.png';
+  static const String storeLocationIcon = 'assets/image/store_location_icon.png';
+  static const String storeDeliveryTimeIcon = 'assets/image/store_delivery_time_icon.png';
 }

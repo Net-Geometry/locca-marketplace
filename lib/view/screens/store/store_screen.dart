@@ -3,6 +3,7 @@ import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -18,6 +19,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
@@ -26,8 +28,11 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/veg_filter_widget.dart';
+import 'package:sixam_mart/view/base/web_item_view.dart';
+import 'package:sixam_mart/view/base/web_item_widget.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
+import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
 import 'package:sixam_mart/view/screens/store/widget/customizable_space_bar.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
 import 'package:flutter/material.dart';
@@ -48,6 +53,7 @@ class StoreScreen extends StatefulWidget {
 
 class _StoreScreenState extends State<StoreScreen> {
   final ScrollController scrollController = ScrollController();
+  final TextEditingController _searchController = TextEditingController();
 
   @override
   void initState() {
@@ -87,7 +93,6 @@ class _StoreScreenState extends State<StoreScreen> {
 
   @override
   Widget build(BuildContext context) {
-
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -115,9 +120,9 @@ class _StoreScreenState extends State<StoreScreen> {
                     child: Row(children: [
                       Expanded(
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: CustomImage(
-                            fit: BoxFit.cover, height: 220,
+                            fit: BoxFit.cover, height: 240, width: 590,
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${store!.coverPhoto}',
                           ),
                         ),
@@ -284,6 +289,214 @@ class _StoreScreenState extends State<StoreScreen> {
                 ],
               ),
 
+              (ResponsiveHelper.isDesktop(context)  && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty) ?
+              SliverToBoxAdapter(
+                child: Container(
+                  color: Theme.of(context).primaryColor.withOpacity(0.10),
+                  child: Center(
+                    child: SizedBox(
+                      width: Dimensions.webMaxWidth,
+                      height: ResponsiveHelper.isDesktop(context) ? 300 : 125,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                          Text('recommended'.tr, style: robotoMedium),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          SizedBox(
+                            height: 250,
+                            child: ListView.builder(
+                              shrinkWrap: true,
+                              scrollDirection: Axis.horizontal,
+                              itemCount: storeController.recommendedItemModel!.items!.length,
+                              physics: const BouncingScrollPhysics(),
+                              itemBuilder: (context, index) {
+                                return Container(
+                                  width:  225,
+                                  padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeExtraSmall),
+                                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                  child: WebItemWidget(
+                                    isStore: false, item: storeController.recommendedItemModel!.items![index],
+                                    store: null, index: index, length: null, isCampaign: false, inStore: true,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ): const SliverToBoxAdapter(child: SizedBox()),
+              const SliverToBoxAdapter(child: SizedBox(height: Dimensions.paddingSizeSmall)),
+
+              ResponsiveHelper.isDesktop(context) ?
+              SliverToBoxAdapter(
+                child: FooterView(
+                  child: SizedBox(
+                    width: Dimensions.webMaxWidth,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          width: 175,
+                          child: Expanded(
+                            child: Column(
+                              children: [
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount: storeController.categoryList!.length,
+                                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    return InkWell(
+                                      onTap: () => storeController.setCategoryIndex(index),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.bottomRight,
+                                              end: Alignment.topLeft,
+                                              colors: <Color>[
+                                                index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.50) : Colors.transparent,
+                                                index == storeController.categoryIndex ? Theme.of(context).cardColor : Colors.transparent,
+                                              ]
+                                            )
+                                          ),
+                                          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                            Text(
+                                              storeController.categoryList![index].name!,
+                                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                                              style: index == storeController.categoryIndex
+                                                  ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
+                                                  : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                            ),
+                                          ]),
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                )
+                              ],
+                            ),
+                          ),
+                        ),
+
+                         Expanded(child: Column (
+                          children: [
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  height: 45,
+                                  width: 430,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                    border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
+                                  ),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: TextField(
+                                          controller: _searchController,
+                                          textInputAction: TextInputAction.search,
+                                          decoration: InputDecoration(
+                                            contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                                            hintText: 'search_for_items'.tr,
+                                            hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
+                                            filled: true, fillColor:Theme.of(context).cardColor,
+                                            isDense: true,
+                                            prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
+                                            // suffixIcon: IconButton(
+                                            //   onPressed: widget.iconPressed as void Function()?,
+                                            //   icon: Icon(widget.suffixIcon, color: widget.iconColor ?? Theme.of(context).textTheme.bodyLarge!.color),
+                                            // ),
+                                          ),
+                                           onSubmitted: (String ? value) { } ,
+                                           onChanged: (String ? value) { } ,
+                                        ),
+                                      ),
+                                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                      CustomButton(
+                                        radius: Dimensions.radiusSmall,
+                                        height: 40,
+                                        width: 74,
+                                        buttonText: 'search'.tr,
+                                        isBold: false,
+                                        fontSize: Dimensions.fontSizeSmall,
+                                        onPressed: () {},
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!) ?
+                                SizedBox(
+                                  width: 300,
+                                  height:  30,
+                                  child:  ListView.builder(
+                                    shrinkWrap: true,
+                                    scrollDirection: Axis.horizontal,
+                                    itemCount: Get.find<ItemController>().itemTypeList.length,
+                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemBuilder: (context, index) {
+                                      return InkWell(
+                                        onTap: () => storeController.setCategoryIndex(index),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                          child:  CustomCheckBox(
+                                            title: Get.find<ItemController>().itemTypeList[index].tr,
+                                            value: storeController.type == Get.find<ItemController>().itemTypeList[index],
+                                            onClick: () {
+                                              storeController.getStoreItemList(storeController.store!.id, 1, Get.find<ItemController>().itemTypeList[index], true);
+                                            },
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ) : const SizedBox(),
+                              ],
+                            ),
+
+                            PaginatedListView(
+                              scrollController: scrollController,
+                              onPaginate: (int? offset) => storeController.getStoreItemList(widget.store!.id, offset!, storeController.type, false),
+                              totalSize: storeController.storeItemModel != null ? storeController.storeItemModel!.totalSize : null,
+                              offset: storeController.storeItemModel != null ? storeController.storeItemModel!.offset : null,
+                              itemView: WebItemsView(
+                                isStore: false, stores: null, fromStore: true,
+                                items: (storeController.categoryList!.isNotEmpty && storeController.storeItemModel != null)
+                                    ? storeController.storeItemModel!.items : null,
+                                inStorePage: true,
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: Dimensions.paddingSizeSmall,
+                                  vertical: Dimensions.paddingSizeSmall,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ))
+
+                      ],
+                    ),
+                  ),
+                ),
+              ) : const SliverToBoxAdapter(child:SizedBox()),
+
+              ResponsiveHelper.isDesktop(context) ? const SliverToBoxAdapter(child:SizedBox()) :
               SliverToBoxAdapter(child: Center(child: Container(
                 width: Dimensions.webMaxWidth,
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -350,7 +563,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   ) : const SizedBox(),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty ? Column(
+                  (!ResponsiveHelper.isDesktop(context) && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty) ? Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('recommended_items'.tr, style: robotoMedium),
@@ -383,6 +596,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 ]),
               ))),
 
+              ResponsiveHelper.isDesktop(context) ? const SliverToBoxAdapter(child:SizedBox()) :
               (storeController.categoryList!.isNotEmpty) ? SliverPersistentHeader(
                 pinned: true,
                 delegate: SliverDelegate(height: 90, child: Center(child: Container(
@@ -400,7 +614,7 @@ class _StoreScreenState extends State<StoreScreen> {
                           Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           const Expanded(child: SizedBox()),
 
-                          !ResponsiveHelper.isDesktop(context) ? InkWell(
+                          ResponsiveHelper.isDesktop(context) ? InkWell(
                             onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
                             child: Container(
                               decoration: BoxDecoration(
@@ -458,6 +672,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 ))),
               ) : const SliverToBoxAdapter(child: SizedBox()),
 
+              ResponsiveHelper.isDesktop(context) ? const SliverToBoxAdapter(child:SizedBox()) :
               SliverToBoxAdapter(child: FooterView(child: Container(
                 width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
@@ -480,6 +695,8 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                 ),
               ))),
+
+
             ],
           ) : const Center(child: CircularProgressIndicator());
         });

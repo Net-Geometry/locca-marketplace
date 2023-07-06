@@ -62,7 +62,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
       },
       child: Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
-        endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+        endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: GetBuilder<SearchingController>(builder: (searchController) {

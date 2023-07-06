@@ -15,6 +15,7 @@ class WebItemsView extends StatefulWidget {
   final List<Item?>? items;
   final List<Store?>? stores;
   final bool isStore;
+  final bool fromStore;
   final EdgeInsetsGeometry padding;
   final bool isScrollable;
   final int shimmerLength;
@@ -25,7 +26,7 @@ class WebItemsView extends StatefulWidget {
   final bool showTheme1Store;
   const WebItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.showTheme1Store = false}) : super(key: key);
+    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.showTheme1Store = false, this.fromStore = false}) : super(key: key);
 
   @override
   State<WebItemsView> createState() => _WebItemsViewState();
@@ -56,7 +57,7 @@ class _WebItemsViewState extends State<WebItemsView> {
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
           childAspectRatio: ResponsiveHelper.isDesktop(context) ? widget.isStore ? 1.1 : 0.9 : widget.showTheme1Store ? 2 : 1,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : widget.isStore ? 4 : 5,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : (widget.fromStore || widget.isStore)  ? 4 : 5,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,

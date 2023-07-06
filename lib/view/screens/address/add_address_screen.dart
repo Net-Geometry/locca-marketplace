@@ -114,8 +114,337 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         return GetBuilder<LocationController>(builder: (locationController) {
           _addressController.text = locationController.address!;
 
-          return Column(children: [
+          return ResponsiveHelper.isDesktop(context) ?
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  ResponsiveHelper.isDesktop(context) ? Container(
+                    height: 64,
+                    color: Theme.of(context).primaryColor.withOpacity(0.10),
+                    child: Center(child: Text('address'.tr, style: robotoMedium)),
+                  ) : const SizedBox(),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
+                  Center(
+                    child: SizedBox(
+                      width: Dimensions.webMaxWidth,
+                      child: Row( crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                              color: Theme.of(context).cardColor,
+                            ),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  width : 680,
+                                  height: 250,
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    border: Border.all(width: 2, color: Theme.of(context).primaryColor),
+                                  ),
+                                  child: ClipRRect(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    child: Stack(clipBehavior: Clip.none, children: [
+                                      GoogleMap(
+                                        initialCameraPosition: CameraPosition(target: _initialPosition, zoom: 16),
+                                        minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
+                                        onTap: (latLng) {
+                                          if(ResponsiveHelper.isDesktop(Get.context)) {
+                                            Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                                          }else {
+                                            Get.toNamed(
+                                              RouteHelper.getPickMapRoute('add-address', false),
+                                              arguments: PickMapScreen(
+                                                fromAddAddress: true,
+                                                fromSignUp: false,
+                                                googleMapController: locationController.mapController,
+                                                route: null,
+                                                canRoute: false,
+                                              ),
+                                            );
+                                          }
+                                        },
+                                        zoomControlsEnabled: false,
+                                        compassEnabled: false,
+                                        indoorViewEnabled: true,
+                                        mapToolbarEnabled: false,
+                                        onCameraIdle: () {
+                                          locationController.updatePosition(_cameraPosition, true);
+                                        },
+                                        onCameraMove: ((position) => _cameraPosition = position),
+                                        onMapCreated: (GoogleMapController controller) {
+                                          locationController.setMapController(controller);
+                                          if(widget.address == null) {
+                                            locationController.getCurrentLocation(true, mapController: controller);
+                                          }
+                                        },
+                                      ),
+                                      locationController.loading ? const Center(child: CircularProgressIndicator()) : const SizedBox(),
+                                      Center(child: !locationController.loading ? Image.asset(Images.pickMarker, height: 50, width: 50)
+                                          : const CircularProgressIndicator()),
+                                      Positioned(
+                                        bottom: 10, right: 0,
+                                        child: InkWell(
+                                          onTap: () => _checkPermission(() {
+                                            locationController.getCurrentLocation(true, mapController: locationController.mapController);
+                                          }),
+                                          child: Container(
+                                            width: 30, height: 30,
+                                            margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+                                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
+                                            child: Icon(Icons.my_location, color: Theme.of(context).primaryColor, size: 20),
+                                          ),
+                                        ),
+                                      ),
+                                      Positioned(
+                                        top: 10, right: 0,
+                                        child: InkWell(
+                                          onTap: () {
+                                            if(ResponsiveHelper.isDesktop(Get.context)) {
+                                              Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                                            }else {
+                                              Get.toNamed(
+                                                RouteHelper.getPickMapRoute('add-address', false),
+                                                arguments: PickMapScreen(
+                                                  fromAddAddress: true,
+                                                  fromSignUp: false,
+                                                  googleMapController: locationController.mapController,
+                                                  route: null,
+                                                  canRoute: false,
+                                                ),
+                                              );
+                                            }
+                                          },
+                                          child: Container(
+                                            width: 30, height: 30,
+                                            margin: const EdgeInsets.only(right: Dimensions.paddingSizeLarge),
+                                            decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Colors.white),
+                                            child: Icon(Icons.fullscreen, color: Theme.of(context).primaryColor, size: 20),
+                                          ),
+                                        ),
+                                      ),
+                                    ]),
+                                  ),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeLarge),
+
+
+                                Text(
+                                  'label_as'.tr,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                SizedBox(height: 50, child: ListView.builder(
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: locationController.addressTypeList.length,
+                                  itemBuilder: (context, index) => Padding(
+                                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                    child: InkWell(
+                                      onTap: () {
+                                        _otherSelect = index == 2;
+                                        locationController.setAddressTypeIndex(index);
+                                      },
+                                      child: Container(
+                                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                                        decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: locationController.addressTypeIndex == index
+                                            ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
+                                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                                            border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
+                                        ),
+                                        child: SizedBox(
+                                          height: 24, width: 24,
+                                          child: Image.asset(
+                                            index == 0 ? Images.homeIcon : index == 1 ? Images.workIcon : Images.otherIcon,
+                                            color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                )),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                _otherSelect ? SizedBox (
+                                  height: 81, width: 680,
+                                  child: CustomTextField(
+                                    titleText: '${'level_name'.tr}(${'optional'.tr})',
+                                    hintText: '',
+                                    showTitle: true,
+                                    inputType: TextInputType.text,
+                                    controller: _levelController,
+                                    focusNode: _levelNode,
+                                    nextFocus: _addressNode,
+                                    capitalization: TextCapitalization.words,
+                                  ),
+                                ) : const SizedBox(),
+
+                                const SizedBox(height: Dimensions.paddingSizeLarge),
+                                SizedBox( height: 81, width: 680,
+                                  child: CustomTextField(
+                                    suffixIcon: Icons.my_location,
+                                    showTitle: true,
+                                    titleText: 'delivery_address'.tr,
+                                    inputType: TextInputType.streetAddress,
+                                    controller: _addressController,
+                                    focusNode: _addressNode,
+                                    nextFocus: _nameNode,
+                                    onChanged: (text) => locationController.setPlaceMark(text),
+                                  ),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeLarge),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Expanded(
+                              child: Container(
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: Theme.of(context).cardColor,
+                                ),
+                                child: Column(
+                                  children: [
+
+                                    CustomTextField(
+                                      showTitle: true,
+                                      titleText: 'contact_person_name'.tr,
+                                      hintText: ' ',
+                                      inputType: TextInputType.name,
+                                      controller: _contactPersonNameController,
+                                      focusNode: _nameNode,
+                                      nextFocus: _numberNode,
+                                      capitalization: TextCapitalization.words,
+                                    ),
+                                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                                    CustomTextField(
+                                      showTitle: true,
+                                      titleText: 'contact_person_number'.tr,
+                                      hintText: ' ',
+                                      controller: _contactPersonNumberController,
+                                      focusNode: _numberNode,
+                                      nextFocus: _streetNode,
+                                      inputType: TextInputType.phone,
+                                      isPhone: true,
+                                      onCountryChanged: (CountryCode countryCode) {
+                                        _countryDialCode = countryCode.dialCode;
+                                      },
+                                      countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                                    ),
+                                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                                    CustomTextField(
+                                      showTitle: true,
+                                      hintText: ' ',
+                                      titleText: '${'street_number'.tr} (${'optional'.tr})',
+                                      inputType: TextInputType.streetAddress,
+                                      focusNode: _streetNode,
+                                      nextFocus: _houseNode,
+                                      controller: _streetNumberController,
+                                    ),
+                                    const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                                    Row(children: [
+                                      Expanded(
+                                        child: CustomTextField(
+                                          showTitle: true,
+                                          hintText: ' ',
+                                          titleText: '${'house'.tr} (${'optional'.tr})',
+                                          inputType: TextInputType.text,
+                                          focusNode: _houseNode,
+                                          nextFocus: _floorNode,
+                                          controller: _houseController,
+                                        ),
+                                      ),
+                                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                      Expanded(
+                                        child: CustomTextField(
+                                          hintText: ' ',
+                                          showTitle: true,
+                                          titleText: "${'floor'.tr} (${'optional'.tr})",
+                                          inputType: TextInputType.text,
+                                          focusNode: _floorNode,
+                                          inputAction: TextInputAction.done,
+                                          controller: _floorController,
+                                        ),
+                                      ),
+                                    ]),
+                                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                                    Container(
+                                      width: Dimensions.webMaxWidth,
+                                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                      child: CustomButton(
+                                        radius: Dimensions.radiusSmall,
+                                        isBold: false,
+                                        isLoading: locationController.isLoading,
+                                        buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
+                                        onPressed: locationController.loading ? null : () {
+
+                                          String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
+                                          if(locationController.addressTypeIndex == 2){
+                                            addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
+                                          }
+
+                                          AddressModel addressModel = AddressModel(
+                                            id: widget.address != null ? widget.address!.id : null,
+                                            addressType: addressType,
+                                            contactPersonName: _contactPersonNameController.text,
+                                            contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
+                                            address: _addressController.text,
+                                            latitude: locationController.position.latitude.toString(),
+                                            longitude: locationController.position.longitude.toString(),
+                                            zoneId: locationController.zoneID,
+                                            streetNumber: _streetNumberController.text,
+                                            house: _houseController.text,
+                                            floor: _floorController.text,
+                                          );
+
+                                          if(widget.address == null) {
+                                            locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
+                                              if(response.isSuccess) {
+                                                print('Address-Added-Successfully');
+                                                Get.back(result: addressModel);
+                                                showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+                                              }else {
+                                                showCustomSnackBar(response.message);
+                                              }
+                                            });
+                                          }else {
+                                            locationController.updateAddress(addressModel, widget.address!.id).then((response) {
+                                              if(response.isSuccess) {
+                                                Get.back();
+                                                showCustomSnackBar(response.message, isError: false);
+                                              }else {
+                                                showCustomSnackBar(response.message);
+                                              }
+                                            });
+                                          }
+                                        },
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                          ),
+
+
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ) :
+          Column(children: [
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
@@ -388,7 +717,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   },
               ),
             ),
-
           ]);
         });
       }) : NotLoggedInScreen(callBack: (value){
