@@ -84,8 +84,7 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
-              : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
+          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull) : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),
 

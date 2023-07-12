@@ -67,62 +67,57 @@ class StoreWidget extends StatelessWidget {
 
           Expanded(child: Padding(
             padding: EdgeInsets.symmetric(horizontal: fromWebSearch ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall),
-            child: Container(
-              color: Colors.red,
-              child: Row(children: [
+            child: Row(children: [
+              Expanded(
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text(
+                    store!.name!,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 2),
 
-                Expanded(
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                    Text(
-                      store!.name!,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                      maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
+                  (store!.address != null) ? Text(
+                    store!.address ?? '',
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall,
+                      color: Theme.of(context).disabledColor,
                     ),
-                    const SizedBox(height: 2),
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                  ) : const SizedBox(),
+                  SizedBox(height: store!.address != null ? 2 : 0),
 
-                    (store!.address != null) ? Text(
-                      store!.address ?? '',
-                      style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeExtraSmall,
-                        color: Theme.of(context).disabledColor,
-                      ),
-                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                    ) : const SizedBox(),
-                    SizedBox(height: store!.address != null ? 2 : 0),
+                  RatingBar(
+                    rating: store!.avgRating, size: desktop ? 15 : 12,
+                    ratingCount: store!.ratingCount,
+                  ),
 
-                    RatingBar(
-                      rating: store!.avgRating, size: desktop ? 15 : 12,
-                      ratingCount: store!.ratingCount,
+                ]),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              GetBuilder<WishListController>(builder: (wishController) {
+                bool isWished = wishController.wishStoreIdList.contains(store!.id);
+                return InkWell(
+                  onTap: () {
+                    if(Get.find<AuthController>().isLoggedIn()) {
+                      isWished ? wishController.removeFromWishList(store!.id, true)
+                          : wishController.addToWishList(null, store, true);
+                    }else {
+                      showCustomSnackBar('you_are_not_logged_in'.tr);
+                    }
+                  },
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
+                    child: Icon(
+                      isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
+                      color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                     ),
+                  ),
+                );
+              }),
 
-                  ]),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                GetBuilder<WishListController>(builder: (wishController) {
-                  bool isWished = wishController.wishStoreIdList.contains(store!.id);
-                  return InkWell(
-                    onTap: () {
-                      if(Get.find<AuthController>().isLoggedIn()) {
-                        isWished ? wishController.removeFromWishList(store!.id, true)
-                            : wishController.addToWishList(null, store, true);
-                      }else {
-                        showCustomSnackBar('you_are_not_logged_in'.tr);
-                      }
-                    },
-                    child: Padding(
-                      padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
-                      child: Icon(
-                        isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
-                        color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                      ),
-                    ),
-                  );
-                }),
-
-              ]),
-            ),
+            ]),
           )),
 
         ]),
