@@ -143,6 +143,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                       child: Column(children: [
                         PortionWidget(
                           icon: Images.couponIcon, title: 'coupon'.tr, route: RouteHelper.getCouponRoute(),
+                          hideDivider: Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 || Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? false : true,
                         ),
 
                         (Get.find<SplashController>().configModel!.loyaltyPointStatus == 1) ? PortionWidget(
@@ -159,6 +160,8 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                     )
                   ]),
 
+                  (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) || (Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) ||
+                      (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ?
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
@@ -180,10 +183,13 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                         (Get.find<SplashController>().configModel!.refEarningStatus == 1 ) ? PortionWidget(
                             icon: Images.referIcon, title: 'refer_and_earn'.tr, route: RouteHelper.getReferAndEarnRoute(),
+                          hideDivider: (Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) ||
+                              (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? false : true,
                         ) : const SizedBox(),
 
                         (Get.find<SplashController>().configModel!.toggleDmRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
                             icon: Images.dmIcon, title: 'join_as_a_delivery_man'.tr, route: RouteHelper.getDeliverymanRegistrationRoute(),
+                          hideDivider: (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? false : true,
                         ) : const SizedBox(),
 
                         (Get.find<SplashController>().configModel!.toggleStoreRegistration! && !ResponsiveHelper.isDesktop(context)) ? PortionWidget(
@@ -191,7 +197,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                         ) : const SizedBox(),
                       ]),
                     )
-                  ]),
+                  ]) : const SizedBox(),
 
                   Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Padding(
@@ -219,10 +225,13 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
 
                         (Get.find<SplashController>().configModel!.refundPolicyStatus == 1 ) ? PortionWidget(
                             icon: Images.refundIcon, title: 'refund_policy'.tr, route: RouteHelper.getHtmlRoute('refund-policy'),
+                          hideDivider: (Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1 ) ||
+                              (Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ) ? false : true,
                         ) : const SizedBox(),
 
                         (Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1 ) ? PortionWidget(
                             icon: Images.cancelationIcon, title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy'),
+                          hideDivider: (Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ) ? false : true,
                         ) : const SizedBox(),
 
                         (Get.find<SplashController>().configModel!.shippingPolicyStatus == 1 ) ? PortionWidget(
