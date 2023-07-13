@@ -1,5 +1,4 @@
 import 'dart:io';
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -47,6 +46,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/web_top_section.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'package:universal_html/html.dart' as html;
@@ -316,6 +316,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
+                  ResponsiveHelper.isDesktop(context) ? Container(
+                    height: 64,
+                    color: Theme.of(context).primaryColor.withOpacity(0.10),
+                    child: Center(child: Text('checkout'.tr, style: robotoMedium)),
+                  ) : const SizedBox(),
 
                   Expanded(child: Scrollbar(controller: _scrollController, child: SingleChildScrollView(
                     controller: _scrollController,
@@ -325,7 +330,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       child: ResponsiveHelper.isDesktop(context) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
+                          // Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
+                          Expanded( flex: 7, child: WebTopSection(
+                              storeController : storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController : orderController, locationController : locationController, addressList : addressList, tomorrowClosed : tomorrowClosed, todayClosed : todayClosed, module : module, price: price, discount : discount, addOns : addOns, address: address, cartList: _cartList! )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
                           Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount)),

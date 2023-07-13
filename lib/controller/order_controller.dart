@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -62,6 +63,15 @@ class OrderController extends GetxController implements GetxService {
   int _selectedInstruction = -1;
   bool _isExpanded = false;
   bool _isPartialPay = false;
+  final TextEditingController couponController = TextEditingController();
+  final TextEditingController noteController = TextEditingController();
+  final TextEditingController streetNumberController = TextEditingController();
+  final TextEditingController houseController = TextEditingController();
+  final TextEditingController floorController = TextEditingController();
+  final TextEditingController tipController = TextEditingController();
+  final FocusNode streetNode = FocusNode();
+  final FocusNode houseNode = FocusNode();
+  final FocusNode floorNode = FocusNode();
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -97,6 +107,9 @@ class OrderController extends GetxController implements GetxService {
   bool get isExpanded => _isExpanded;
   bool get canShowTipsField => _canShowTipsField;
   bool get isPartialPay => _isPartialPay;
+
+
+
 
   void changePartialPayment(){
     _isPartialPay = !_isPartialPay;
