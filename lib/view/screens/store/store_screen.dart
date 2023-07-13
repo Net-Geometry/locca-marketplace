@@ -172,7 +172,6 @@ class _StoreScreenState extends State<StoreScreen> {
                                 right: Get.find<LocalizationController>().isLtr ? 0 : 20,
                               ),
                               child: Row(children: [
-
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                   child: Stack(children: [
@@ -695,8 +694,6 @@ class _StoreScreenState extends State<StoreScreen> {
                   ),
                 ),
               ))),
-
-
             ],
           ) : const Center(child: CircularProgressIndicator());
         });

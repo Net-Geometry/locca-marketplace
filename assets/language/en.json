@@ -946,5 +946,7 @@
   "minimum_order_amount": "Minimum ",
   "wish_list": "Wishlist ",
   "recommended": "Recommended",
-  "search_for_items": "Search for items..."
+  "search_for_items": "Search for items...",
+  "cart_list": "Cart List",
+  "order_summary": "Order Summary"
 }

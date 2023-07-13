@@ -24,6 +24,8 @@ import 'package:sixam_mart/view/base/web_constrained_box.dart';
 import 'package:sixam_mart/view/screens/cart/widget/cart_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/cart/widget/web_cart_items_widget.dart';
+import 'package:sixam_mart/view/screens/cart/widget/web_suggested_item_view.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 import 'widget/not_available_bottom_sheet.dart';
@@ -62,8 +64,13 @@ class _CartScreenState extends State<CartScreen> {
 
         return cartController.cartList.isNotEmpty ? Column(
           children: [
+            ResponsiveHelper.isDesktop(context) ? Container(
+              height: 64,
+              color: Theme.of(context).primaryColor.withOpacity(0.10),
+              child: Center(child: Text('cart_list'.tr, style: robotoMedium)),
+            ) : const SizedBox(),
 
-            Expanded(
+             Expanded(
               child: Scrollbar(
                 child: SingleChildScrollView(
                   controller: scrollController,
@@ -78,10 +85,10 @@ class _CartScreenState extends State<CartScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            ResponsiveHelper.isDesktop(context) ? WebCardItemsWidget(cartList: cartController.cartList) :
                             Expanded(
-                              flex: 6,
+                              flex: 7,
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
                                 // Product
                                 WebConstrainedBox(
                                   dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
@@ -112,7 +119,6 @@ class _CartScreenState extends State<CartScreen> {
                                         label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
                                       ),
                                     ),
-
                                     !ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
 
                                   ]),
@@ -123,12 +129,13 @@ class _CartScreenState extends State<CartScreen> {
 
                               ]),
                             ),
+                            ResponsiveHelper.isDesktop(context) ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
 
                             ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController, cartController.cartList[0].item!)) : const SizedBox(),
                           ],
                         ),
 
-                        ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
+                        ResponsiveHelper.isDesktop(context) ? WebSuggestedItemView(cartList: cartController.cartList) : const SizedBox(),
                       ]),
                     ),
                   ),
@@ -149,14 +156,21 @@ class _CartScreenState extends State<CartScreen> {
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+        borderRadius: BorderRadius.circular( ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : Dimensions.radiusSmall),
         boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
       ),
       child: GetBuilder<StoreController>(
         builder: (storeController) {
           return Column(children: [
+            Align(
+              alignment: Alignment.topLeft,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                child: Text('order_summary'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+              ),
+            ),
 
-            Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!
+            !ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!
             && (storeController.store != null && storeController.store!.cutlery!) ? Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
               child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -187,6 +201,7 @@ class _CartScreenState extends State<CartScreen> {
               ]),
             ) : const SizedBox(),
 
+            ResponsiveHelper.isDesktop(context) ? const SizedBox() :
             Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
@@ -214,7 +229,6 @@ class _CartScreenState extends State<CartScreen> {
                     ]),
                   ),
 
-
                   cartController.notAvailableIndex != -1 ? Row(children: [
                     Text(cartController.notAvailableList[cartController.notAvailableIndex].tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
 
@@ -226,8 +240,7 @@ class _CartScreenState extends State<CartScreen> {
                 ],
               ),
             ),
-
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
 
             // Total
             Padding(
@@ -259,6 +272,8 @@ class _CartScreenState extends State<CartScreen> {
                 // ),
               ]),
             ),
+
+
 
             ResponsiveHelper.isDesktop(context) ? CheckoutButton(cartController: cartController, availableList: cartController.availableList) : const SizedBox.shrink(),
 
@@ -350,6 +365,7 @@ class CheckoutButton extends StatelessWidget {
       padding:  const EdgeInsets.all(Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
         boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 10)]
       ),
       child: GetBuilder<StoreController>(
@@ -360,8 +376,8 @@ class CheckoutButton extends StatelessWidget {
           return Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              (storeController.store != null && !storeController.store!.freeDelivery!
-                  && Get.find<SplashController>().configModel!.freeDeliveryOver != null && percentage < 1)
+
+              (storeController.store != null && !storeController.store!.freeDelivery! && Get.find<SplashController>().configModel!.freeDeliveryOver != null && percentage < 1)
               ? Column(children: [
                   Row(children: [
                     Image.asset(Images.percentTag, height: 20, width: 20),
@@ -383,24 +399,102 @@ class CheckoutButton extends StatelessWidget {
                 ),
               ]) : const SizedBox(),
 
-
+              ResponsiveHelper.isDesktop(context) ? const Divider(height: 1) : const SizedBox(),
+              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeExtraSmall) : const SizedBox(),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text('subtotal'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                    Text('subtotal'.tr, style: robotoMedium.copyWith(color:  ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).primaryColor)),
                     Text(
                       PriceConverter.convertPrice(cartController.subTotal),
-                      style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                      style: robotoMedium.copyWith(color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
                     ),
                   ],
                 ),
               ),
 
-              SafeArea(
-                child: CustomButton(buttonText: 'proceed_to_checkout'.tr, onPressed: () {
+              ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(cartController.cartList[0].item!.moduleType).newVariation!
+                  && (storeController.store != null && storeController.store!.cutlery!) ? Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Image.asset(Images.cutlery, height: 18, width: 18),
+                  const SizedBox(width: Dimensions.paddingSizeDefault),
 
+                  Expanded(
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('add_cutlery'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                      Text('do_not_have_cutlery'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
+                    ]),
+                  ),
+
+                  Transform.scale(
+                    scale: 0.7,
+                    child: CupertinoSwitch(
+                      value: cartController.addCutlery,
+                      activeColor: Theme.of(context).primaryColor,
+                      onChanged: (bool? value) {
+                        cartController.updateCutlery();
+                      },
+                      trackColor: Theme.of(context).primaryColor.withOpacity(0.5),
+                    ),
+                  )
+                ]),
+              ) : const SizedBox(),
+              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+
+              !ResponsiveHelper.isDesktop(context) ? const SizedBox() :
+              Container(
+                width: Dimensions.webMaxWidth,
+                decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    color: Theme.of(context).cardColor,
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                //margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall) : EdgeInsets.zero,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    InkWell(
+                      onTap: (){
+                        if(ResponsiveHelper.isDesktop(context)){
+                          Get.dialog(const Dialog(child: NotAvailableBottomSheet()));
+                        }else{
+                          showModalBottomSheet(
+                            context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                            builder: (con) => const NotAvailableBottomSheet(),
+                          );
+                        }
+                      },
+                      child: Row(children: [
+                        Expanded(child: Text('if_any_product_is_not_available'.tr, style: robotoMedium, maxLines: 2, overflow: TextOverflow.ellipsis)),
+                        const Icon(Icons.keyboard_arrow_down, size: 18),
+                      ]),
+                    ),
+
+                    cartController.notAvailableIndex != -1 ? Row(children: [
+                      Text(cartController.notAvailableList[cartController.notAvailableIndex].tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+
+                      IconButton(
+                        onPressed: ()=> cartController.setAvailableIndex(-1),
+                        icon: const Icon(Icons.clear, size: 18),
+                      )
+                    ]) : const SizedBox(),
+                  ],
+                ),
+              ),
+              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+
+              SafeArea(
+                child: CustomButton(
+                  buttonText: 'proceed_to_checkout'.tr,
+                  fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeLarge,
+                  isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
+                  radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
+                  onPressed: () {
                   if(!cartController.cartList.first.item!.scheduleOrder! && availableList.contains(false)) {
                     showCustomSnackBar('one_or_more_product_unavailable'.tr);
                   } else {

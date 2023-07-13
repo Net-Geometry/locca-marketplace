@@ -36,8 +36,11 @@ class ItemWidget extends StatelessWidget {
   final bool isCampaign;
   final bool isFeatured;
   final bool fromCartSuggestion;
+  final double? imageHeight;
+  final double? imageWidth;
+  final bool? isCornerTag;
   const ItemWidget({Key? key, required this.item, required this.isStore, required this.store, required this.index,
-   required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false}) : super(key: key);
+   required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false, this.imageHeight, this.imageWidth, this.isCornerTag = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -91,7 +94,7 @@ class ItemWidget extends StatelessWidget {
       child: Stack(
         children: [
           Container(
-            padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+            padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.all(fromCartSuggestion ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
             margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -115,11 +118,11 @@ class ItemWidget extends StatelessWidget {
                         image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
                             : baseUrls!.itemImageUrl}'
                             '/${isStore ? store != null ? store!.logo : '' : item!.image}',
-                        height: desktop ? 120 : length == null ? 100 : 65, width: desktop ? 120 : 80, fit: BoxFit.cover,
+                        height: imageHeight ?? (desktop ? 120 : length == null ? 100 : 65), width: imageWidth ?? (desktop ? 120 : 80), fit: BoxFit.cover,
                       ),
                     ),
 
-                    isStore ? DiscountTag(
+                    (isStore || isCornerTag!) ? DiscountTag(
                       discount: discount, discountType: discountType,
                       freeDelivery: isStore ? store!.freeDelivery : false,
                     ) : const SizedBox(),
@@ -172,7 +175,6 @@ class ItemWidget extends StatelessWidget {
                         rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
                         ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
                       ) : Row(children: [
-
                         Text(
                           PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
@@ -187,7 +189,6 @@ class ItemWidget extends StatelessWidget {
                             decoration: TextDecoration.lineThrough,
                           ), textDirection: TextDirection.ltr,
                         ) : const SizedBox(),
-
                       ]),
 
                     ]),
@@ -203,7 +204,7 @@ class ItemWidget extends StatelessWidget {
                         shape: BoxShape.circle,
                       ),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                      child: Icon(Icons.add, color: Theme.of(context).cardColor),
+                      child: Icon(Icons.add, color: Theme.of(context).cardColor, size: 12),
                     ) : GetBuilder<WishListController>(builder: (wishController) {
                       bool isWished = isStore ? wishController.wishStoreIdList.contains(store!.id)
                           : wishController.wishItemIdList.contains(item!.id);
@@ -234,16 +235,15 @@ class ItemWidget extends StatelessWidget {
             ]),
           ),
 
-          !isStore ? Positioned(
+          (!isStore && isCornerTag! == false) ? Positioned(
             right: ltr ? 0 : null, left: ltr ? null : 0,
             child: CornerDiscountTag(
               bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
               elevation: 0,
               discount: discount, discountType: discountType,
               freeDelivery: isStore ? store!.freeDelivery : false,
-            ),
+          )) : const SizedBox(),
 
-          ) : const SizedBox(),
         ],
       ),
     );

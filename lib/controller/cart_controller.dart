@@ -23,6 +23,7 @@ class CartController extends GetxController implements GetxService {
   List<String> notAvailableList = ['Remove it from my cart', 'I’ll wait until it’s restocked', 'Please cancel the order', 'Call me ASAP', 'Notify me when it’s back'];
   bool _addCutlery = false;
   int _notAvailableIndex = -1;
+  int _currentIndex = 0;
 
   List<CartModel> get cartList => _cartList;
   double get subTotal => _subTotal;
@@ -33,6 +34,7 @@ class CartController extends GetxController implements GetxService {
   List<bool> get availableList => _availableList;
   bool get addCutlery => _addCutlery;
   int get notAvailableIndex => _notAvailableIndex;
+  int get currentIndex => _currentIndex;
 
 
   void setAvailableIndex(int index, {bool isUpdate = true}){
@@ -200,6 +202,13 @@ class CartController extends GetxController implements GetxService {
     calculationCart();
     Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
     update();
+  }
+
+  void setCurrentIndex(int index, bool notify) {
+    _currentIndex = index;
+    if(notify) {
+      update();
+    }
   }
 
 }

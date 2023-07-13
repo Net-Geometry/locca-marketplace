@@ -932,5 +932,6 @@
   "money_refund": "Reembolso de dinero",
   "or_continue_with": "o Continuar con",
   "i_agree_with_all_the": "Estoy de acuerdo con todos los",
-  "type_your_address_here_to_pick_form_map": "Escriba su dirección aquí para elegir el mapa del formulario"
+  "type_your_address_here_to_pick_form_map": "Escriba su dirección aquí para elegir el mapa del formulario",
+  "cart_list": "Lista de carritos"
 }

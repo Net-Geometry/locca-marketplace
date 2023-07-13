@@ -61,8 +61,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
       // padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge))
-            : const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
+        borderRadius: GetPlatform.isWeb ? const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)) : const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)),
       ),
       child: GetBuilder<ItemController>(builder: (itemController) {
         double? startingPrice;
@@ -327,6 +326,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                 (!widget.item!.scheduleOrder! && !isAvailable) ? const SizedBox() : Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
+                    borderRadius: GetPlatform.isWeb ? const BorderRadius.only(bottomLeft: Radius.circular(20), bottomRight: Radius.circular(40)) : const BorderRadius.all(Radius.circular(0)),
                     boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[300]!, blurRadius: 10)]
                   ),
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
@@ -387,7 +387,6 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
                                 : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
                             onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () {
-
                               String? invalid;
                               if(_newVariation) {
                                 for(int index=0; index<widget.item!.foodVariations!.length; index++) {
@@ -441,7 +440,6 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 }
                               }
                             },
-
                           )),
                         ]),
                     ),

@@ -39,10 +39,12 @@ class WebBannerView extends StatelessWidget {
                 int index1 = index * 2;
                 int index2 = (index * 2) + 1;
                 bool hasSecond = index2 < bannerController.bannerImageList!.length;
+
                 String? baseUrl1 = bannerController.bannerDataList![index1] is BasicCampaignModel ? Get.find<SplashController>()
                     .configModel!.baseUrls!.campaignImageUrl : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl;
                 String? baseUrl2 = hasSecond ? bannerController.bannerDataList![index2] is BasicCampaignModel ? Get.find<SplashController>()
                     .configModel!.baseUrls!.campaignImageUrl : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl : '';
+
                 return Row(children: [
 
                   Expanded(child: InkWell(

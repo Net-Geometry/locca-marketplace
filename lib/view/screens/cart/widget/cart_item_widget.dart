@@ -102,14 +102,14 @@ class CartItemWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              boxShadow: [BoxShadow(
+              boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [BoxShadow(
                 color: Theme.of(context).primaryColor.withOpacity(0.2),
                 blurRadius: 5, spreadRadius: 1,
               )],
             ),
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-
                 Row(children: [
                   Stack(
                     children: [
@@ -117,7 +117,7 @@ class CartItemWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
                           image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${cart.item!.image}',
-                          height: 65, width: 70, fit: BoxFit.cover,
+                          height: ResponsiveHelper.isDesktop(context) ? 90 : 65, width: ResponsiveHelper.isDesktop(context) ? 90 : 70, fit: BoxFit.cover,
                         ),
                       ),
                       isAvailable ? const SizedBox() : Positioned(
@@ -179,6 +179,28 @@ class CartItemWidget extends StatelessWidget {
                           ) : const SizedBox(),
                         ],
                       ),
+
+                      ResponsiveHelper.isDesktop(context) ? (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                        child: Row(children: [
+                          Text('${'addons'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                          Flexible(child: Text(
+                            addOnText,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          )),
+                        ]),
+                      ) : const SizedBox() : const SizedBox(),
+
+                      ResponsiveHelper.isDesktop(context) ? variationText!.isNotEmpty ? Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                        child: Row(children: [
+                          Text(ResponsiveHelper.isDesktop(context) ? '' : '${'variations'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                          Flexible(child: Text(
+                            variationText,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          )),
+                        ]),
+                      ) : const SizedBox() : const SizedBox(),
                     ]),
                   ),
 
@@ -205,41 +227,40 @@ class CartItemWidget extends StatelessWidget {
                     ),
                   ]),
 
-                  !ResponsiveHelper.isMobile(context) ? Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                    child: IconButton(
-                      onPressed: () {
-                        Get.find<CartController>().removeFromCart(cartIndex);
-                      },
-                      icon: const Icon(Icons.delete, color: Colors.red),
-                    ),
-                  ) : const SizedBox(),
-
+                  // !ResponsiveHelper.isMobile(context) ? Padding(
+                  //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                  //   child: IconButton(
+                  //     onPressed: () {
+                  //       Get.find<CartController>().removeFromCart(cartIndex);
+                  //     },
+                  //     icon: const Icon(Icons.delete, color: Colors.red),
+                  //   ),
+                  // ) : const SizedBox(),
                 ]),
 
-                (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(
+                !ResponsiveHelper.isDesktop(context) ? (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                   child: Row(children: [
-                    const SizedBox(width: 80),
+                    SizedBox(width: ResponsiveHelper.isDesktop(context) ? 100 : 80),
                     Text('${'addons'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                     Flexible(child: Text(
                       addOnText,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     )),
                   ]),
-                ) : const SizedBox(),
+                ) : const SizedBox() : const SizedBox(),
 
-                variationText!.isNotEmpty ? Padding(
+                !ResponsiveHelper.isDesktop(context) ? variationText!.isNotEmpty ? Padding(
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
                   child: Row(children: [
-                    const SizedBox(width: 80),
-                    Text('${'variations'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    SizedBox(width: ResponsiveHelper.isDesktop(context) ? 100 : 80),
+                    Text(ResponsiveHelper.isDesktop(context) ? '' : '${'variations'.tr}: ', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                     Flexible(child: Text(
                       variationText,
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     )),
                   ]),
-                ) : const SizedBox(),
+                ) : const SizedBox() : SizedBox(),
 
               ],
             ),
