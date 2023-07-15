@@ -192,7 +192,7 @@ class WebTopSection extends StatelessWidget {
           width: double.infinity,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('delivery_option'.tr, style: robotoMedium),
+              Text('delivery_type'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               storeId != null ? DeliveryOptionButton(

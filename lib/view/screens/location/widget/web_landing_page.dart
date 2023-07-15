@@ -21,6 +21,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_dialog.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
@@ -222,7 +223,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                         buttonText: 'pick_from_map'.tr,
                         onPressed: () {
                           if(ResponsiveHelper.isDesktop(Get.context)) {
-                            Get.dialog(PickMapScreen(fromSignUp: widget.fromSignUp, canRoute: widget.route != null, fromAddAddress: false, route: widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation)));
+                            Get.dialog(Center( child: PickMapDialog(fromSignUp: widget.fromSignUp, canRoute: widget.route != null, fromAddAddress: false, route: widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation))));
                           }else {
                             Get.toNamed(RouteHelper.getPickMapRoute(
                               widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), widget.route != null,

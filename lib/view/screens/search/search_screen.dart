@@ -68,7 +68,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
           child: GetBuilder<SearchingController>(builder: (searchController) {
             _searchController.text = searchController.searchText!;
             return Column(children: [
-              Container(
+              ResponsiveHelper.isDesktop(context) ? Container(
                 width : double.infinity,
                 color: Theme.of(context).primaryColor.withOpacity(0.10),
                 child: SizedBox(
@@ -103,7 +103,6 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       !searchController.isSearchMode ?
-
                       Center(
                         child: SizedBox(
                           width: Dimensions.webMaxWidth,
@@ -138,11 +137,10 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                           )
                         ),
                       ) : const SizedBox(),
-
                     ],
                   ),
                 ),
-              ),
+              ) : const SizedBox(),
 
               widget.queryText!.isNotEmpty ? const SizedBox() : Center(child: ResponsiveHelper.isDesktop(context) ? const SizedBox() : SizedBox(width: Dimensions.webMaxWidth, child: Row(children: [
                 const SizedBox(width: Dimensions.paddingSizeSmall),

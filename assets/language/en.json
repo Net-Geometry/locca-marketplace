@@ -948,5 +948,6 @@
   "recommended": "Recommended",
   "search_for_items": "Search for items...",
   "cart_list": "Cart List",
-  "order_summary": "Order Summary"
+  "order_summary": "Order Summary",
+  "delivery_type": "Delivery Type"
 }

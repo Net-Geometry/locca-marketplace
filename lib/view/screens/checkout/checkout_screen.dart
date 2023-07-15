@@ -331,11 +331,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           // Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
-                          Expanded( flex: 7, child: WebTopSection(
+                          Expanded( flex: 6, child: WebTopSection(
                               storeController : storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController : orderController, locationController : locationController, addressList : addressList, tomorrowClosed : tomorrowClosed, todayClosed : todayClosed, module : module, price: price, discount : discount, addOns : addOns, address: address, cartList: _cartList! )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded(child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount)),
+                          Expanded( flex: 4, child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount)),
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 

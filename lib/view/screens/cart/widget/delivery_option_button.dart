@@ -11,7 +11,8 @@ class DeliveryOptionButton extends StatefulWidget {
   final String title;
   final double? charge;
   final bool? isFree;
-  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree}) : super(key: key);
+  final bool fromWeb;
+  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree, this.fromWeb = false}) : super(key: key);
 
   @override
   State<DeliveryOptionButton> createState() => _DeliveryOptionButtonState();
@@ -40,7 +41,7 @@ class _DeliveryOptionButtonState extends State<DeliveryOptionButton> {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: select ? Theme.of(context).cardColor : Colors.transparent,
+              color: select  ? Theme.of(context).cardColor : Colors.transparent,
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               border: Border.all(color: select ? Theme.of(context).primaryColor : Colors.transparent),
               boxShadow: [BoxShadow(color: select ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent, blurRadius: 10)]

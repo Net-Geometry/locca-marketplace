@@ -74,7 +74,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void initState() {
     super.initState();
-
     HomeScreen.loadData(false);
     if(!ResponsiveHelper.isWeb()) {
       Get.find<LocationController>().getZone(
@@ -87,7 +86,6 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   void dispose() {
     super.dispose();
-
     _scrollController.dispose();
   }
 

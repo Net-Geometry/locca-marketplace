@@ -69,8 +69,10 @@ class LocationSearchDialog extends StatelessWidget {
               Get.find<RiderController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isFrom);
             }else {
               if(isPickedUp == null) {
+                print('Set-Location-From-Place111111');
                 Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, mapController);
               }else {
+                print('Set-Location-From-Place');
                 Get.find<ParcelController>().setLocationFromPlace(suggestion.placeId, suggestion.description, isPickedUp);
               }
             }

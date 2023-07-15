@@ -70,6 +70,7 @@ class ParcelController extends GetxController implements GetxService {
   }
 
   void setLocationFromPlace(String? placeID, String? address, bool? isPickedUp) async {
+    print('SetLocation---Controller');
     Response response = await parcelRepo.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
       PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);

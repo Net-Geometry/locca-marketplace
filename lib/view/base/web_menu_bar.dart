@@ -4,6 +4,7 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -105,7 +106,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
               child: Row(children: [
-                Icon(authController.isLoggedIn() ? Icons.person_pin_rounded : Icons.lock_outline, size: 18, color: Colors.black),
+                Icon(authController.isLoggedIn() ? Icons.person_pin_rounded : Icons.lock_outline, size: 18, color: Get.find<ThemeController>().darkTheme ? Colors.white : Colors.black),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
                 Text(authController.isLoggedIn() ? 'profile'.tr : 'sign_in'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w100)),
               ]),
@@ -124,11 +125,11 @@ class _WebMenuBarState extends State<WebMenuBar> {
               child: TextHover(builder: (hovered) {
                 return  Row(
                   children: [
-                    index == 0 ? const Icon(Icons.perm_identity, color: Colors.black) : const SizedBox(),
+                    index == 0 ? Icon(Icons.perm_identity, color: Get.find<ThemeController>().darkTheme ? Colors.white : Colors.black) : const SizedBox(),
                     index == 0 ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
-                    Text(AppConstants.joinDropdown[index].tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w100, color: Colors.black)),
+                    Text(AppConstants.joinDropdown[index].tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w100, color: Get.find<ThemeController>().darkTheme ? Colors.white : Colors.black)),
                     index == 0 ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
-                    index == 0 ? const  Icon(Icons.keyboard_arrow_down, color: Colors.black) : const SizedBox(),
+                    index == 0 ? Icon(Icons.keyboard_arrow_down, color: Get.find<ThemeController>().darkTheme ? Colors.white : Colors.black ) : const SizedBox(),
                   ],
                 );
 

@@ -9,7 +9,6 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -235,9 +234,6 @@ class _FooterViewState extends State<FooterView> {
           ),
           Divider(thickness: 0.5, color: Theme.of(context).disabledColor, indent: 0, height: 0,),
 
-
-
-
           Container(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall ),
             color: const Color(0xFF343434),
@@ -259,11 +255,13 @@ class _FooterViewState extends State<FooterView> {
                         languageList.add(DropdownMenuItem(
                           value: index,
                           child: TextHover(builder: (hovered) {
-                            return Row(children: [
-                              Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20),
-                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                              Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Colors.black : null)),
-                            ]);
+                            return Container(
+                              child: Row(children: [
+                                Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20, color: Colors.white,),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Colors.black : Colors.white)),
+                              ]),
+                            );
                           }),
                         ));
                         if(AppConstants.languages[index].languageCode == localizationController.locale.languageCode) {
@@ -273,7 +271,7 @@ class _FooterViewState extends State<FooterView> {
                       return DropdownButton<int>(
                         value: index0,
                         items: languageList,
-                        dropdownColor: Theme.of(context).cardColor,
+                        dropdownColor: const Color(0xFF343434),
                         icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white,),
                         elevation: 0, iconSize: 30, underline: const SizedBox(),
                         onChanged: (int? index) {
