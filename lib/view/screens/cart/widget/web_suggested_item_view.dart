@@ -16,10 +16,7 @@ class WebSuggestedItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final PageController pageController = PageController();
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-      ),
+    return SizedBox(
       width: double.infinity,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -37,7 +34,6 @@ class WebSuggestedItemView extends StatelessWidget {
                 //   print('it will not added -> ${storeController.cartSuggestItemModel!.items!.indexOf(item)}');
                 // }
               }else{
-                suggestedItems.add(item);
                 suggestedItems.add(item);
               }
             }
@@ -121,7 +117,7 @@ class WebSuggestedItemView extends StatelessWidget {
                               child: InkWell(
                                 onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
                                 child: Container(
-                                  height: 40, width: 40, alignment: Alignment.center,
+                                  height: 30, width: 30, alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle, color: Theme.of(context).cardColor,
                                   ),
@@ -135,7 +131,7 @@ class WebSuggestedItemView extends StatelessWidget {
                               child: InkWell(
                                 onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
                                 child: Container(
-                                  height: 40, width: 40, alignment: Alignment.center,
+                                  height: 30, width: 30, alignment: Alignment.center,
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle, color: Theme.of(context).cardColor,
                                   ),

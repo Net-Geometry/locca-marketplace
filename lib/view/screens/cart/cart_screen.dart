@@ -144,7 +144,6 @@ class _CartScreenState extends State<CartScreen> {
             ),
 
             ResponsiveHelper.isDesktop(context) ? const SizedBox.shrink() : CheckoutButton(cartController: cartController, availableList: cartController.availableList),
-
           ],
         ) : const NoDataScreen(isCart: true, text: '', showFooter: true);
       },

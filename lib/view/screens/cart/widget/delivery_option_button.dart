@@ -41,12 +41,12 @@ class _DeliveryOptionButtonState extends State<DeliveryOptionButton> {
           },
           child: Container(
             decoration: BoxDecoration(
-              color: select  ? Theme.of(context).cardColor : Colors.transparent,
+              color: select  ? widget.fromWeb ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).cardColor : Colors.transparent,
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               border: Border.all(color: select ? Theme.of(context).primaryColor : Colors.transparent),
               boxShadow: [BoxShadow(color: select ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent, blurRadius: 10)]
             ),
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
             child: Row(
               children: [
                 Radio(

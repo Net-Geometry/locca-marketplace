@@ -40,12 +40,14 @@ import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart'
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/web_bottom_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_top_section.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
@@ -127,7 +129,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
       _tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
-
     }
   }
 
@@ -139,13 +140,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     _floorController.dispose();
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
-
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -153,7 +151,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = [];
           address = [];
-
           addressList.add(DropdownItem<int>(value: 0, child: SizedBox(
             width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
             child: AddressWidget(
@@ -330,12 +327,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       child: ResponsiveHelper.isDesktop(context) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          // Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
                           Expanded( flex: 6, child: WebTopSection(
-                              storeController : storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController : orderController, locationController : locationController, addressList : addressList, tomorrowClosed : tomorrowClosed, todayClosed : todayClosed, module : module, price: price, discount : discount, addOns : addOns, address: address, cartList: _cartList! )),
+                              storeController : storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController : orderController, locationController : locationController, addressList : addressList, tomorrowClosed : tomorrowClosed, todayClosed : todayClosed, module : module, price: price, discount : discount, addOns : addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId)),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded( flex: 4, child: bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount)),
+                          Expanded( flex: 4, child: WebBottomSection(orderController: orderController, total: total, module: module!, subTotal: subTotal, discount: discount, couponController: couponController, taxIncluded: taxIncluded, tax: tax, deliveryCharge: deliveryCharge, storeController: storeController, locationController: locationController, todayClosed: todayClosed,tomorrowClosed: tomorrowClosed, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, storeId: widget.storeId, taxPercent: _taxPercent, price: price, addOns : addOns,
+                                  CheckoutBotton: _orderPlaceButton(orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount) )),
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -1139,7 +1136,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             CustomTextField(
-              controller: _noteController,
+              controller: orderController.noteController,
               titleText: 'please_provide_extra_napkin'.tr,
               maxLines: 3,
               inputType: TextInputType.multiline,
@@ -1288,7 +1285,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }else {
        double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
        Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
-       Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+       if (ResponsiveHelper.isDesktop(context)){
+         Get.dialog(Center(child: SizedBox(height: 402, width : 500, child: OrderSuccessfulDialog( orderID: orderID))));
+       } else {
+         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+       }
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
@@ -1414,7 +1415,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
                 scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
                     && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
-                orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
+                orderAmount: total, orderNote: orderController.noteController.text, orderType: orderController.orderType,
                 paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
                     : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
                 couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
@@ -1426,16 +1427,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
                 streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
                 discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-                chargePayer: null, dmTips: orderController.orderType == 'take_away' ? '' : _tipController.text.trim(),
+                chargePayer: null, dmTips: orderController.orderType == 'take_away' ? '' : orderController.tipController.text.trim(),
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
               ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
             }else{
-
               orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
-                  storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
+                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, orderController.noteController.text,
+                  storeController.pickedPrescriptions, orderController.tipController.text.trim(), orderController.selectedInstruction != -1
                       ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
               );
             }
@@ -1445,5 +1445,4 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       ),
     );
   }
-
 }

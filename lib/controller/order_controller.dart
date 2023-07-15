@@ -72,6 +72,7 @@ class OrderController extends GetxController implements GetxService {
   final FocusNode streetNode = FocusNode();
   final FocusNode houseNode = FocusNode();
   final FocusNode floorNode = FocusNode();
+  bool _isExpand = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -107,6 +108,7 @@ class OrderController extends GetxController implements GetxService {
   bool get isExpanded => _isExpanded;
   bool get canShowTipsField => _canShowTipsField;
   bool get isPartialPay => _isPartialPay;
+  bool get isExpand => _isExpand;
 
 
 
@@ -375,7 +377,7 @@ class OrderController extends GetxController implements GetxService {
   Future<void> placeOrder(PlaceOrderBody placeOrderBody, int? zoneID, Function(bool isSuccess, String? message, String orderID, int? zoneID, double amount, double? maximumCodOrderAmount) callback, double amount, double? maximumCodOrderAmount) async {
     _isLoading = true;
     update();
-    Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment);
+    Response response = await orderRepo.placeOrder( placeOrderBody, _orderAttachment );
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body['message'];
@@ -395,7 +397,6 @@ class OrderController extends GetxController implements GetxService {
   Future<void> placePrescriptionOrder(int? storeId, int? zoneID, double? distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
       String dmTips, String deliveryInstruction,
       Function(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double maxCodAmount) callback,  double orderAmount, double maxCodAmount) async {
-
     List<MultipartBody> multiParts = [];
     for(XFile file in orderAttachment) {
       multiParts.add(MultipartBody('order_attachment[]', file));
@@ -634,6 +635,11 @@ class OrderController extends GetxController implements GetxService {
 
   void toggleDmTipSave() {
     _isDmTipSave = !_isDmTipSave;
+    update();
+  }
+
+  void toggleExpand(){
+    _isExpand = !_isExpand;
     update();
   }
 

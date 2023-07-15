@@ -16,6 +16,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
@@ -84,7 +85,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
             MenuButton(title: 'categories'.tr, onTap: () => Get.toNamed(RouteHelper.getCategoryRoute())),
             const SizedBox(width: 20),
             MenuButton(title: 'stores'.tr, onTap: () {
-              Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
+              //Get.dialog(const Center(child: SizedBox(height: 402, width : 500, child: OrderSuccessfulDialog( orderID: '100516'))));
             }),
           ]
         ),

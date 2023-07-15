@@ -50,7 +50,7 @@ class SignUpDialogState extends State<SignUpDialog> {
   @override
   void initState() {
     super.initState();
-
+    print('SignUpDialog00');
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     if(Get.find<AuthController>().showPassView){
       Get.find<AuthController>().showHidePass(isUpdate: false);

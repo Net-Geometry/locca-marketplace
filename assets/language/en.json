@@ -949,5 +949,9 @@
   "search_for_items": "Search for items...",
   "cart_list": "Cart List",
   "order_summary": "Order Summary",
-  "delivery_type": "Delivery Type"
+  "delivery_type": "Delivery Type",
+  "house_no": "House No.",
+  "floor_no": "Floor No.",
+  "easiest_way_to_payment": "Easiest way to payment",
+  "spent_your_wallet_money": "Spent your wallet money"
 }

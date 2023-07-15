@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -16,7 +17,7 @@ class TipsWidget extends StatelessWidget {
       child: InkWell(
         onTap: onTap as void Function()?,
         child: Container(
-          padding: const EdgeInsets.symmetric(vertical: 5, horizontal:  Dimensions.paddingSizeSmall),
+          padding: EdgeInsets.symmetric(vertical:  5, horizontal: Dimensions.paddingSizeSmall),
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,

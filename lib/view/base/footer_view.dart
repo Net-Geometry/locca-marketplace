@@ -182,7 +182,7 @@ class _FooterViewState extends State<FooterView> {
                                 onTap: () {
                                   Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
                                 },
-                                child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
+                                child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
                                     : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
                               );
                             }),
@@ -321,7 +321,7 @@ class FooterButton extends StatelessWidget {
             Get.toNamed(route);
           }
         } : null,
-        child: Text(title, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)
+        child: Text(title, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
             : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
       );
     });
