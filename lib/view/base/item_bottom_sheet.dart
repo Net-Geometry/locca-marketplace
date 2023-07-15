@@ -287,6 +287,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         // Variation
                         _newVariation ? NewVariationView(
                           item: widget.item, itemController: itemController,
+                          discount: discount, discountType: discountType, showOriginalPrice: price > priceWithDiscount,
                         ) : VariationView(
                           item: widget.item, itemController: itemController,
                         ),
@@ -364,7 +365,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             QuantityButton(
                               onTap: () {
                                 if (itemController.quantity! > 1) {
-                                  itemController.setQuantity(false, stock, widget.item!.quantityLimit!, getxSnackBar: true);
+                                  itemController.setQuantity(false, stock, widget.item!.quantityLimit, getxSnackBar: true);
                                 }
                               },
                               isIncrement: false,
@@ -372,7 +373,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             ),
                             Text(itemController.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                             QuantityButton(
-                              onTap: () => itemController.setQuantity(true, stock, widget.item!.quantityLimit!, getxSnackBar: true),
+                              onTap: () => itemController.setQuantity(true, stock, widget.item!.quantityLimit, getxSnackBar: true),
                               isIncrement: true,
                               fromSheet: true,
                             ),
@@ -656,7 +657,10 @@ class VariationView extends StatelessWidget {
 class NewVariationView extends StatelessWidget {
   final Item? item;
   final ItemController itemController;
-  const NewVariationView({Key? key, required this.item, required this.itemController}) : super(key: key);
+  final double? discount;
+  final String? discountType;
+  final bool showOriginalPrice;
+  const NewVariationView({Key? key, required this.item, required this.itemController, required this.discount, required this.discountType, required this.showOriginalPrice}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -786,8 +790,16 @@ class NewVariationView extends StatelessWidget {
 
                         const Spacer(),
 
-                        Text(
+                        showOriginalPrice ? Text(
                           '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice)}',
+                          maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
+                          style:/* itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough)
+                              :*/ robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                        ) : const SizedBox(),
+                        SizedBox(width: showOriginalPrice ? Dimensions.paddingSizeExtraSmall : 0),
+
+                        Text(
+                          '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice, discount: discount, discountType: discountType)}',
                           maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                           style: itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)
                               : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
