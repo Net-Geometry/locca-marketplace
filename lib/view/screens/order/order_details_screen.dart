@@ -109,6 +109,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double tax = 0;
           double addOns = 0;
           double dmTips = 0;
+          double additionalCharge = 0;
           OrderModel? order = orderController.trackModel;
           bool parcel = false;
           bool prescriptionOrder = false;
@@ -123,6 +124,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             tax = order.totalTaxAmount!;
             dmTips = order.dmTips!;
             taxIncluded = order.taxStatus!;
+            additionalCharge = order.additionalCharge!;
             if(prescriptionOrder) {
               double orderAmount = order.orderAmount ?? 0;
               itemsPrice = (orderAmount + discount) - ((taxIncluded ? 0 : tax) + deliveryCharge) - dmTips;
@@ -154,7 +156,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 && order.orderStatus != 'refund_request_canceled' );
           }
           double subTotal = itemsPrice + addOns;
-          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips;
+          double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge;
 
           return orderController.orderDetails != null && order != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(
@@ -432,8 +434,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               ])),
 
                               (!parcel && order.orderType == 'take_away' && (order.orderStatus == 'pending' || order.orderStatus == 'accepted'
-                                  || order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover'
-                                  || order.orderStatus == 'picked_up')) ? TextButton.icon(onPressed: () async {
+                              || order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover'
+                              || order.orderStatus == 'picked_up')) ? TextButton.icon(onPressed: () async {
                                 if(!parcel) {
                                   String url ='https://www.google.com/maps/dir/?api=1&destination=${order.store!.latitude}'
                                       ',${order.store!.longitude}&mode=d';
@@ -458,7 +460,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               ) : const SizedBox(),
 
                               (Get.find<SplashController>().configModel!.refundActiveStatus! && order.orderStatus == 'delivered' && !parcel
-                                  && (parcel || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? InkWell(
+                              && (parcel || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? InkWell(
                                 onTap: () => Get.toNamed(RouteHelper.getRefundRequestRoute(order.id.toString())),
                                 child: Container(
                                   decoration: BoxDecoration(
@@ -513,7 +515,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
 
                         (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-                            && order.orderAttachment!.isNotEmpty) ? Container(
+                        && order.orderAttachment!.isNotEmpty) ? Container(
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
                             boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -1394,6 +1396,13 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
                               ) : Text('free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                             ]),
+
+                            additionalCharge != 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                              Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+                              Text(
+                                '(+) ${PriceConverter.convertPrice(additionalCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
+                              ),
+                            ]) : const SizedBox(),
                           ]),
                         ],
                       ),

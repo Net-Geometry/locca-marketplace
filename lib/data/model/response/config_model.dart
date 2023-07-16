@@ -62,8 +62,10 @@ class ConfigModel {
   String? cookiesText;
   int? homeDeliveryStatus;
   int? takeawayStatus;
-  double? adminServiceCharge;
   bool? partialPaymentStatus;
+  bool? additionalChargeStatus;
+  String? additionalChargeName;
+  double? additionCharge;
 
   ConfigModel(
       {this.businessName,
@@ -127,8 +129,10 @@ class ConfigModel {
         this.cookiesText,
         this.homeDeliveryStatus,
         this.takeawayStatus,
-        this.adminServiceCharge,
         this.partialPaymentStatus,
+        this.additionalChargeStatus,
+        this.additionalChargeName,
+        this.additionCharge,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -223,8 +227,10 @@ class ConfigModel {
     cookiesText = json['cookies_text'];
     homeDeliveryStatus = json['home_delivery_status'];
     takeawayStatus = json['takeaway_status'];
-    adminServiceCharge = 20;
     partialPaymentStatus = json['partial_payment'] ?? false;
+    additionalChargeStatus = json['additional_charge_status'] == 1;
+    additionalChargeName = json['additional_charge_name'];
+    additionCharge = json['additional_charge']?.toDouble() ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -306,8 +312,10 @@ class ConfigModel {
     data['cookies_text'] = cookiesText;
     data['home_delivery_status'] = homeDeliveryStatus;
     data['takeaway_status'] = takeawayStatus;
-    data['service_charge'] = adminServiceCharge;
     data['partial_payment'] = partialPaymentStatus;
+    data['additional_charge_status'] = additionalChargeStatus;
+    data['additional_charge_name'] = additionalChargeName;
+    data['additional_charge'] = additionCharge;
     return data;
   }
 }

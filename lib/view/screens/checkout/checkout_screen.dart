@@ -256,7 +256,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double addOns = 0;
               double subTotal = 0;
               double orderAmount = 0;
-              double serviceCharge =  Get.find<SplashController>().configModel?.adminServiceCharge ?? 0;
+              double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
 
               if(storeController.store != null && _cartList != null) {
                 for (var cartModel in _cartList!) {
@@ -315,7 +315,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               deliveryCharge = PriceConverter.toFixed(deliveryCharge!);
               double total = subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
-                  + serviceCharge ;
+                  + additionalCharge ;
               total = PriceConverter.toFixed(total);
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
@@ -1207,12 +1207,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-            Get.find<SplashController>().configModel?.adminServiceCharge != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('service_charge'.tr, style: robotoRegular),
-              Text( '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel?.adminServiceCharge)}', style: robotoRegular, textDirection: TextDirection.ltr),
-            ]) : const SizedBox(),
-            SizedBox(height: Get.find<SplashController>().configModel?.adminServiceCharge != null ? Dimensions.paddingSizeSmall : 0),
-
             (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
@@ -1232,6 +1226,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
               ),
             ]),
+            SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
+
+            Get.find<SplashController>().configModel!.additionalChargeStatus! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
+              Text(
+                '(+) ${PriceConverter.convertPrice(Get.find<SplashController>().configModel!.additionCharge)}',
+                style: robotoRegular, textDirection: TextDirection.ltr,
+              ),
+            ]) : const SizedBox(),
 
             Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
