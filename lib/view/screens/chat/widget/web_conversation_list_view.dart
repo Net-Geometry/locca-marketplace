@@ -1,0 +1,164 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/chat_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_ink_well.dart';
+import 'package:sixam_mart/view/base/paginated_list_view.dart';
+
+class WebConversationListView extends StatelessWidget {
+  final ScrollController scrollController;
+  final ConversationsModel? conversation;
+  final ChatController chatController;
+
+
+  const WebConversationListView({Key? key, required this.scrollController, required this.conversation, required this.chatController, }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    User? user;
+    return (conversation != null && conversation?.conversations != null) ? conversation!.conversations!.isNotEmpty ? RefreshIndicator(
+        onRefresh: () async {
+        await Get.find<ChatController>().getConversationList(1);
+      },
+      child: SingleChildScrollView(
+        controller: scrollController,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+        child: SizedBox(width: Dimensions.webMaxWidth, child: PaginatedListView(
+          scrollController: scrollController,
+          onPaginate: (int? offset) => chatController.getConversationList(offset!),
+          totalSize: conversation!.totalSize,
+          offset: conversation!.offset,
+          enabledPagination: chatController.searchConversationModel == null,
+          itemView: ListView.builder(
+            itemCount: conversation!.conversations!.length,
+            physics: const NeverScrollableScrollPhysics(),
+            shrinkWrap: true,
+            padding: EdgeInsets.zero,
+            itemBuilder: (context, index) {
+
+              String? type;
+              if(conversation!.conversations![index]!.senderType == AppConstants.user
+                  || conversation?.conversations![index]!.senderType == AppConstants.customer) {
+                user = conversation?.conversations![index]!.receiver;
+                type = conversation?.conversations![index]!.receiverType;
+              }else {
+                user = conversation?.conversations![index]!.sender;
+                type = conversation?.conversations![index]!.senderType;
+              }
+
+              String? baseUrl = '';
+              if(type == AppConstants.vendor) {
+                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+              }else if(type == AppConstants.deliveryMan) {
+                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
+              }else if(type == AppConstants.admin){
+                baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
+              }
+
+              return Container(
+                margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                ),
+                child: CustomInkWell(
+                  onTap: () {
+
+                    if(Get.find<AuthController>().isLoggedIn()) {
+                      Get.find<ChatController>().getMessages(1, NotificationBody(
+                        type: conversation!.conversations![index]!.senderType,
+                        notificationType: NotificationType.message,
+                        adminId: type == AppConstants.admin ? 0 : null,
+                        restaurantId: type == AppConstants.vendor ? user?.id : null,
+                        deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
+                      ), user, conversation?.conversations![index]!.id, firstLoad: true);
+                      if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
+                        Get.find<UserController>().getUserInfo();
+                      }
+                      chatController.setNotificationBody(
+                        NotificationBody(
+                          type: conversation!.conversations![index]!.senderType,
+                          notificationType: NotificationType.message,
+                          adminId: type == AppConstants.admin ? 0 : null,
+                          restaurantId: type == AppConstants.vendor ? user?.id : null,
+                          deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
+                          conversationId: conversation?.conversations![index]!.id,
+                          index: index,
+                        ),
+                      );
+                    }
+
+                  },
+                  highlightColor: Theme.of(context).colorScheme.background.withOpacity(0.1),
+                  radius: Dimensions.radiusSmall,
+                  child: Stack(children: [
+                    Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      child: Row(children: [
+                        ClipOval(child: CustomImage(
+                          height: 50, width: 50,
+                          image: '$baseUrl/${user != null ? user?.image : ''}',
+                        )),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                        Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          user != null ? Text(
+                            '${user?.fName} ${user?.lName}', style: robotoMedium,
+                          ) : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          user != null ? Text(
+                            type!.tr,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          ) : const SizedBox(),
+                        ])),
+                      ]),
+                    ),
+
+                    Positioned(
+                      right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
+                      child: Text(
+                        DateConverter.localDateToIsoStringAMPM(DateConverter.dateTimeStringToDate(
+                            conversation!.conversations![index]!.lastMessageTime!)),
+                        style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
+                      ),
+                    ),
+
+                    GetBuilder<UserController>(builder: (userController) {
+                      return (userController.userInfoModel != null && userController.userInfoModel!.userInfo != null
+                          && conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
+                          && conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
+                        child: Container(
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
+                          child: Text(
+                            conversation!.conversations![index]!.unreadMessageCount.toString(),
+                            style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
+                          ),
+                        ),
+                      ) : const SizedBox();
+                    }),
+
+                  ]),
+                ),
+              );
+            },
+          ),
+        )),
+      ),
+    ) : Center(child: Text('no_conversation_found'.tr)) : const Center(child: CircularProgressIndicator());
+  }
+}

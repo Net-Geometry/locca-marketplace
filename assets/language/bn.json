@@ -930,5 +930,7 @@
   "money_refund": "টাকা ফেরত",
   "or_continue_with": "অথবা চালিয়ে যান",
   "i_agree_with_all_the": "আমি সব সঙ্গে একমত",
-  "type_your_address_here_to_pick_form_map": "ফর্ম ম্যাপ বাছাই করতে এখানে আপনার ঠিকানা টাইপ করুন"
+  "type_your_address_here_to_pick_form_map": "ফর্ম ম্যাপ বাছাই করতে এখানে আপনার ঠিকানা টাইপ করুন",
+  "messages" : "বার্তা",
+  "search_" : "অনুসন্ধান করুন..."
 }

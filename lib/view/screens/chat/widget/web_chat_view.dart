@@ -1,0 +1,402 @@
+
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/chat_controller.dart';
+import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/view/base/web_search_field.dart';
+import 'package:sixam_mart/view/screens/chat/widget/message_bubble.dart';
+import 'package:sixam_mart/view/screens/chat/widget/web_conversation_list_view.dart';
+
+
+class WebChatView extends StatefulWidget {
+  final ScrollController scrollController;
+  final ConversationsModel? conversation;
+  final ChatController chatController;
+  final TextEditingController searchController;
+  final Function initCall;
+
+  const WebChatView({
+    Key? key, required this.scrollController, required this.conversation, required this.chatController, required this.searchController, required this.initCall,
+  }) : super(key: key);
+
+  @override
+  State<WebChatView> createState() => _WebChatViewState();
+}
+
+class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin{
+  final TextEditingController _inputMessageController = TextEditingController();
+  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollControllerChat = ScrollController();
+  final ScrollController _scrollController1 = ScrollController();
+  late TabController _tabController;
+  User? user;
+
+  @override
+  void initState() {
+    _tabController = TabController(length: 2, vsync: this);
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          height: 64,
+          color: Theme.of(context).primaryColor.withOpacity(0.10),
+          child: Center(child: Text('live_chat'.tr, style: robotoMedium)),
+        ),
+
+        Expanded(child: Scrollbar(controller: widget.scrollController, child: SingleChildScrollView(
+          controller: widget.scrollController,
+          physics: const BouncingScrollPhysics(),
+          child: Get.find<AuthController>().isLoggedIn() ? FooterView(child: SizedBox(
+            width: Dimensions.webMaxWidth,
+            child:  Row(
+              children: [
+
+                /// Conversation List
+                Container(
+                  width: 415,
+                  height: 570,
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                  decoration: ShapeDecoration(
+                    color: Theme.of(context).cardColor,
+                    shape: RoundedRectangleBorder(
+                      side: BorderSide(width: 1, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.04)),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
+                    shadows: [
+                      BoxShadow(
+                        color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.05),
+                        blurRadius: 5,
+                        offset: const Offset(0, 5),
+                        spreadRadius: 0,
+                      )
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+
+                      Text('messages'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                      /// Search
+                      (Get.find<AuthController>().isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
+                          && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
+                        prefixWidget: widget.chatController.searchConversationModel != null ? null: Padding(
+                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeSmall),
+                          child: Image.asset(Images.searchIcon, height: 18, width: 18,),
+                        ),
+                        controller: widget.searchController,
+                        hint: 'search_'.tr,
+                        suffixIcon: widget.chatController.searchConversationModel != null ? Icons.close : null,
+
+                        onSubmit: (String text) {
+                          if(widget.searchController.text.trim().isNotEmpty) {
+                            widget.chatController.searchConversation(widget.searchController.text.trim());
+                          }else {
+                            showCustomSnackBar('write_something'.tr);
+                          }
+                        },
+                        iconPressed: () {
+                          if(widget.chatController.searchConversationModel != null) {
+                            widget.searchController.text = '';
+                            widget.chatController.removeSearchMode();
+                          }else {
+                            if(widget.searchController.text.trim().isNotEmpty) {
+                              widget.chatController.searchConversation(widget.searchController.text.trim());
+                            }else {
+                              showCustomSnackBar('write_something'.tr);
+                            }
+                          }
+                        },
+                      ))) : const SizedBox(),
+
+                    Expanded(
+                      child: Scrollbar(
+                        controller: _scrollController,
+                        child: SingleChildScrollView(
+                          controller: _scrollController,
+                          physics: const BouncingScrollPhysics(),
+                          child: Column(
+                            children: [
+                              /// admin conversationList
+                              WebConversationListView(
+                                chatController: widget.chatController,
+                                conversation: widget.conversation,
+                                scrollController: _scrollController1,
+                              ),
+
+                              /// TabBar
+                              Align(
+                                alignment: Alignment.centerLeft,
+                                child: TabBar(
+                                  controller: _tabController,
+                                  isScrollable: true,
+                                  indicatorColor: Theme.of(context).primaryColor,
+                                  labelColor: Theme.of(context).primaryColor,
+                                  unselectedLabelColor: Theme.of(context).disabledColor,
+                                  indicatorSize: TabBarIndicatorSize.label,
+                                  labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                  unselectedLabelStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                  tabs: [
+                                    Tab(text: 'store'.tr),
+                                    Tab(text: 'delivery_man'.tr),
+                                  ],
+                                ),
+                              ),
+
+
+
+                              /// TabBarView
+                              SizedBox(
+                                height: MediaQuery.of(context).size.height * 0.5,
+                                child: TabBarView(
+                                  controller: _tabController,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  children: [
+
+                                    // Todo: have to modify according to modified api [api is not ready yet]
+                                    /// Store
+                                    WebConversationListView(
+                                      chatController: widget.chatController,
+                                      conversation: widget.conversation,
+                                      scrollController: _scrollController1,
+                                    ),
+
+                                    /// Delivery Man
+                                    WebConversationListView(
+                                      chatController: widget.chatController,
+                                      conversation: widget.conversation,
+                                      scrollController: _scrollController1,
+                                    ),
+
+                                  ],
+                                ),
+                              ),
+                            ],
+
+                          ),
+                        ),
+                      ),
+                    ),
+
+                    ],
+                  ),
+                ),
+                const SizedBox(width: Dimensions.paddingSizeLarge),
+
+                /// Chat
+                Expanded(
+                  child: Container(
+                    width: MediaQuery.of(context).size.width,
+                    height: 569,
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                    decoration: ShapeDecoration(
+                      color: Theme.of(context).cardColor,
+                      shape: RoundedRectangleBorder(
+                        side: BorderSide(width: 1, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(.04)),
+                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      ),
+                      shadows: [
+                        BoxShadow(
+                          color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.05),
+                          blurRadius: 5,
+                          offset: const Offset(0, 5),
+                          spreadRadius: 0,
+                        )
+                      ],
+                    ),
+                    child: Column(children: [
+
+                      GetBuilder<ChatController>(builder: (chatController) {
+                        return Expanded(child: chatController.notificationBody != null ? chatController.messageModel != null ? chatController.messageModel!.messages!.isNotEmpty ? SingleChildScrollView(
+                          controller: _scrollControllerChat,
+                          reverse: true,
+                          child: PaginatedListView(
+                            scrollController: _scrollControllerChat,
+                            reverse: true,
+                            totalSize: chatController.messageModel != null ? chatController.messageModel!.totalSize : null,
+                            offset: chatController.messageModel != null ? chatController.messageModel!.offset : null,
+                            onPaginate: (int? offset) async => await chatController.getMessages(
+                              offset!, NotificationBody(
+                              type: chatController.notificationBody!.type,
+                              notificationType: NotificationType.message,
+                              adminId: chatController.notificationBody!.type == AppConstants.admin ? 0 : null,
+                              restaurantId: chatController.notificationBody!.type == AppConstants.vendor ? user?.id : null,
+                              deliverymanId: chatController.notificationBody!.type == AppConstants.deliveryMan ? user?.id : null,
+                            ), user, chatController.notificationBody!.conversationId,
+                            ),
+                            itemView: ListView.builder(
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              reverse: true,
+                              itemCount: chatController.messageModel!.messages!.length,
+                              itemBuilder: (context, index) {
+                                return MessageBubble(
+                                  message: chatController.messageModel!.messages![index],
+                                  user: chatController.messageModel!.conversation!.receiver,
+                                  userType: chatController.notificationBody!.adminId != null ? AppConstants.admin
+                                      : chatController.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
+                                );
+                              },
+                            ),
+                          ),
+                        ) : Center(child: Text('no_message_found'.tr)) : const Center(child: CircularProgressIndicator()) :  Center(child: Text('no_message_found'.tr)));
+                      }),
+
+                      (widget.chatController.messageModel != null && (widget.chatController.messageModel!.status! || widget.chatController.messageModel!.messages!.isEmpty)) ? Container(
+                        color: Theme.of(context).cardColor,
+                        child: Column(children: [
+
+                          GetBuilder<ChatController>(builder: (chatController) {
+
+                            return chatController.chatImage.isNotEmpty ? SizedBox(height: 100,
+                              child: ListView.builder(
+                                  scrollDirection: Axis.horizontal,
+                                  itemCount: chatController.chatImage.length,
+                                  itemBuilder: (BuildContext context, index){
+                                    return  chatController.chatImage.isNotEmpty ? Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Stack(children: [
+
+                                        Container(width: 100, height: 100,
+                                          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
+                                          child: ClipRRect(
+                                            borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
+                                            child: Image.memory(
+                                              chatController.chatRawImage[index], width: 100, height: 100, fit: BoxFit.cover,
+                                            ),
+                                          ),
+                                        ),
+
+                                        Positioned(top:0, right:0,
+                                          child: InkWell(
+                                            onTap : () => chatController.removeImage(index, _inputMessageController.text.trim()),
+                                            child: Container(
+                                              decoration: const BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
+                                              ),
+                                              child: const Padding(
+                                                padding: EdgeInsets.all(4.0),
+                                                child: Icon(Icons.clear, color: Colors.red, size: 15),
+                                              ),
+                                            ),
+                                          ),
+                                        )],
+                                      ),
+                                    ) : const SizedBox();
+                                  }),
+                            ) : const SizedBox();
+                          }),
+
+                          Row(children: [
+
+                            InkWell(
+                              onTap: () async {
+                                Get.find<ChatController>().pickImage(false);
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                child: Image.asset(Images.image, width: 25, height: 25, color: Theme.of(context).hintColor),
+                              ),
+                            ),
+
+                            SizedBox(
+                              height: 25,
+                              child: VerticalDivider(width: 0, thickness: 1, color: Theme.of(context).hintColor),
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                            Expanded(
+                              child: TextField(
+                                inputFormatters: [LengthLimitingTextInputFormatter(Dimensions.messageInputLength)],
+                                controller: _inputMessageController,
+                                textCapitalization: TextCapitalization.sentences,
+                                style: robotoRegular,
+                                keyboardType: TextInputType.multiline,
+                                maxLines: null,
+                                decoration: InputDecoration(
+                                  border: InputBorder.none,
+                                  hintText: 'type_here'.tr,
+                                  hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge),
+                                ),
+                                onSubmitted: (String newText) {
+                                  if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
+                                    Get.find<ChatController>().toggleSendButtonActivity();
+                                  }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
+                                    Get.find<ChatController>().toggleSendButtonActivity();
+                                  }
+                                },
+                                onChanged: (String newText) {
+                                  if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
+                                    Get.find<ChatController>().toggleSendButtonActivity();
+                                  }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
+                                    Get.find<ChatController>().toggleSendButtonActivity();
+                                  }
+                                },
+                              ),
+                            ),
+
+                            GetBuilder<ChatController>(builder: (chatController) {
+                              return chatController.isLoading ? const Padding(
+                                padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
+                              ) : InkWell(
+                                onTap: () async {
+                                  if(chatController.isSendButtonActive) {
+                                    await chatController.sendMessage(
+                                      message: _inputMessageController.text, notificationBody: chatController.notificationBody,
+                                      conversationID: chatController.notificationBody!.conversationId, index: chatController.notificationBody!.index,
+                                    );
+                                    _inputMessageController.clear();
+                                  }else {
+                                    showCustomSnackBar('write_something'.tr);
+                                  }
+                                },
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                  child: Image.asset(
+                                    Images.send, width: 25, height: 25,
+                                    color: chatController.isSendButtonActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
+                                  ),
+                                ),
+                              );
+                            }
+                            ),
+
+                          ]),
+                        ]),
+                      ) : const SizedBox(),
+                    ]),
+                  ),
+                )
+
+
+
+              ],
+            ),
+
+          )) :  NotLoggedInScreen(callBack: (value){
+            widget.initCall();
+            setState(() {});
+          }),
+        )))
+      ],
+    );
+  }
+}

@@ -953,5 +953,7 @@
   "house_no": "House No.",
   "floor_no": "Floor No.",
   "easiest_way_to_payment": "Easiest way to payment",
-  "spent_your_wallet_money": "Spent your wallet money"
+  "spent_your_wallet_money": "Spent your wallet money",
+  "messages" : "Messages",
+  "search_" : "Search..."
 }

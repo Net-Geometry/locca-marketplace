@@ -13,6 +13,7 @@ class NotificationBody {
   int? restaurantId;
   String? type;
   int? conversationId;
+  int? index;
 
   NotificationBody({
     this.notificationType,
@@ -22,6 +23,7 @@ class NotificationBody {
     this.restaurantId,
     this.type,
     this.conversationId,
+    this.index,
   });
 
   NotificationBody.fromJson(Map<String, dynamic> json) {
@@ -32,6 +34,7 @@ class NotificationBody {
     restaurantId = json['restaurant_id'];
     type = json['type'];
     conversationId = json['conversation_id'];
+    index = json['index'];
   }
 
   Map<String, dynamic> toJson() {
@@ -43,6 +46,7 @@ class NotificationBody {
     data['restaurant_id'] = restaurantId;
     data['type'] = type;
     data['conversation_id'] = conversationId;
+    data['index'] = index;
     return data;
   }
 
