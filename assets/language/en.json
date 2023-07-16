@@ -956,5 +956,7 @@
   "spent_your_wallet_money": "Spent your wallet money",
   "promo_is_not_available_for_prescription_order": "promo is not available for prescription order",
   "Once_your_order_is_confirmed_you_will_receive": "(Once your order is confirmed,",
-  "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)"
+  "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)",
+
+  "most_tipped": "Most Tipped"
 }

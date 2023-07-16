@@ -103,6 +103,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       _houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
       _floorController.text = Get.find<LocationController>().getUserAddress()!.floor ?? '';
 
+      Get.find<OrderController>().getDmTipMostTapped();
+
       Get.find<LocationController>().getZone(
           Get.find<LocationController>().getUserAddress()!.latitude,
           Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
@@ -935,7 +937,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             SizedBox(
-              height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 40,
+              height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 60,
               child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox()
               : ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -946,6 +948,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   return TipsWidget(
                     title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                     isSelected: orderController.selectedTips == index,
+                    isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                     onTap: () {
                       orderController.updateTips(index);
                       if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
@@ -1433,7 +1436,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
                 streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
                 discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-                chargePayer: null, dmTips: orderController.orderType == 'take_away' ? '' : _tipController.text == 'not_now' ? '' : _tipController.text.trim(),
+                chargePayer: null, dmTips: (orderController.orderType == 'take_away' || _tipController.text == 'not_now') ? '' : _tipController.text.trim(),
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',

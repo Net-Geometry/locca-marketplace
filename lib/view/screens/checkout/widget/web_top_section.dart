@@ -494,6 +494,7 @@ class WebTopSection extends StatelessWidget {
                       return TipsWidget(
                         title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                         isSelected: orderController.selectedTips == index,
+                        isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                         onTap: () {
                           orderController.updateTips(index);
                           if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {

@@ -108,6 +108,7 @@ class AppConstants {
   static const String orderCancellationUri = '/api/v1/customer/order/cancellation-reasons';
   static const String cartStoreSuggestedItemsUri = '/api/v1/items/suggested';
   static const String landingPageUri = '/api/v1/flutter-landing-page';
+  static const String mostTipsUri = '/api/v1/most-tips';
 
   //MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
