@@ -1,8 +1,6 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -14,13 +12,8 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/corner_banner/banner.dart';
-import 'package:sixam_mart/view/base/corner_banner/corner_discount_tag.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
-import 'package:sixam_mart/view/base/not_available_widget.dart';
-import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -219,56 +212,11 @@ class WebItemWidget extends StatelessWidget {
                   ),
                 ),
 
-                Column(mainAxisAlignment: isStore ? MainAxisAlignment.center : MainAxisAlignment.spaceBetween, children: [
-
-                  const SizedBox(),
-
-                  // fromCartSuggestion ? Container(
-                  //   decoration: BoxDecoration(
-                  //     color: Theme.of(context).primaryColor,
-                  //     shape: BoxShape.circle,
-                  //   ),
-                  //   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  //   child: Icon(Icons.add, color: Theme.of(context).cardColor),
-                  // ) : GetBuilder<WishListController>(builder: (wishController) {
-                  //   bool isWished = isStore ? wishController.wishStoreIdList.contains(store!.id)
-                  //       : wishController.wishItemIdList.contains(item!.id);
-                  //   return InkWell(
-                  //     onTap: !wishController.isRemoving ? () {
-                  //       if(Get.find<AuthController>().isLoggedIn()) {
-                  //         isWished ? wishController.removeFromWishList(isStore ? store!.id : item!.id, isStore)
-                  //             : wishController.addToWishList(item, store, isStore);
-                  //       }else {
-                  //         showCustomSnackBar('you_are_not_logged_in'.tr);
-                  //       }
-                  //     } : null,
-                  //     child: Padding(
-                  //       padding: EdgeInsets.symmetric(vertical: desktop ? Dimensions.paddingSizeSmall : 0),
-                  //       child: Icon(
-                  //         isWished ? Icons.favorite : Icons.favorite_border,  size: desktop ? 30 : 25,
-                  //         color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                  //       ),
-                  //     ),
-                  //   );
-                  // }),
-
-                ]),
-
               ])),
 
             ]),
           ),
 
-          // !isStore ? Positioned(
-          //   right: ltr ? 0 : null, left: ltr ? null : 0,
-          //   child: CornerDiscountTag(
-          //     bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
-          //     elevation: 0,
-          //     discount: discount, discountType: discountType,
-          //     freeDelivery: isStore ? store!.freeDelivery : false,
-          //   ),
-          //
-          // ) : const SizedBox(),
         ],
       ),
     );
