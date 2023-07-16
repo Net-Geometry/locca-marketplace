@@ -17,6 +17,7 @@ import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_bg_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/profile/widget/web_update_profile.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
   const UpdateProfileScreen({Key? key}) : super(key: key);
@@ -64,7 +65,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           _emailController.text = userController.userInfoModel!.email ?? '';
         }
 
-        return isLoggedIn ? userController.userInfoModel != null ? ProfileBgWidget(
+        return isLoggedIn ? userController.userInfoModel != null ? ResponsiveHelper.isDesktop(context) ? const Center(child: WebUpdateProfileWidget()) :ProfileBgWidget(
           backButton: true,
           circularImage: ImagePickerWidget(
             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${userController.userInfoModel!.image}',

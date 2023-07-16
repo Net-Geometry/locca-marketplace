@@ -231,7 +231,7 @@
   "enter_your_name": "Enter your name",
   "enter_your_message": "Enter your message",
   "email_us": "Email Us",
-  "since_joining": "Since Joining",
+  "since_joining": "Days Since Joining",
   "dark_mode": "Dark Mode",
   "guest": "Guest",
   "days": "Days",
@@ -956,5 +956,6 @@
   "spent_your_wallet_money": "Spent your wallet money",
   "promo_is_not_available_for_prescription_order": "promo is not available for prescription order",
   "Once_your_order_is_confirmed_you_will_receive": "(Once your order is confirmed,",
-  "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)"
+  "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)",
+  "update_profile": "Update Profile"
 }

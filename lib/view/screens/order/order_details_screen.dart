@@ -1,5 +1,4 @@
 import 'dart:async';
-
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -168,9 +167,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(
                 children: [
 
-                Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
+                ResponsiveHelper.isDesktop(context) ?
+                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -638,152 +636,162 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                       ]) ,
                     ),
-
-
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Expanded(
                       flex: 4,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
-                        ),
-                        child: Column(
-                          children: [
-                            parcel || orderController.orderDetails!.isNotEmpty ? Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-                              ),
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                              child: parcel ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                                DetailsWidget(title: 'sender_details'.tr, address: order.deliveryAddress),
-                                const SizedBox(height: Dimensions.paddingSizeLarge),
-                                DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
-                              ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: orderController.orderDetails!.length,
-                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                                  itemBuilder: (context, index) {
-                                    return OrderItemWidget(order: order, orderDetails: orderController.orderDetails![index]);
-                                  },
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+                          ),
+                          child: Column(
+                            children: [
+                              parcel || orderController.orderDetails!.isNotEmpty ? Container(
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
                                 ),
-                              ]),
-                            ) : const SizedBox(),
-                            SizedBox(height: parcel &&  orderController.orderDetails!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                                child: parcel ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                                  DetailsWidget(title: 'sender_details'.tr, address: order.deliveryAddress),
+                                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                                  DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
+                                ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                  ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: orderController.orderDetails!.length,
+                                    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                                    itemBuilder: (context, index) {
+                                      return OrderItemWidget(order: order, orderDetails: orderController.orderDetails![index]);
+                                    },
+                                  ),
+                                ]),
+                              ) : const SizedBox(),
+                              SizedBox(height: parcel &&  orderController.orderDetails!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
 
-                            // Total
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                              child: Column(
-                                children: [
-                                  parcel ? const SizedBox() : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Text('item_price'.tr, style: robotoRegular),
-                                      Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular, textDirection: TextDirection.ltr),
-                                    ]),
-                                    const SizedBox(height: 10),
 
-                                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text('addons'.tr, style: robotoRegular),
-                                        Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                                      ],
-                                    ) : const SizedBox(),
-
-                                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Divider(
-                                      thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
-                                    ) : const SizedBox(),
-
-                                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text('${'subtotal'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoMedium),
-                                        Text(PriceConverter.convertPrice(subTotal), style: robotoMedium, textDirection: TextDirection.ltr),
-                                      ],
-                                    ) : const SizedBox(),
-                                    SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
-
-                                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Text('discount'.tr, style: robotoRegular),
-                                      Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                                    ]),
-                                    const SizedBox(height: 10),
-
-                                    couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Text('coupon_discount'.tr, style: robotoRegular),
-                                      Text(
-                                        '(-) ${PriceConverter.convertPrice(couponDiscount)}',
-                                        style: robotoRegular, textDirection: TextDirection.ltr,
-                                      ),
-                                    ]) : const SizedBox(),
-                                    SizedBox(height: couponDiscount > 0 ? 10 : 0),
-
-                                    !taxIncluded ?  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Text('${'vat_tax'.tr} (${order.taxPercentage ?? 0}%)', style: robotoRegular),
-                                      Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                                    ]) : const SizedBox(),
-                                    SizedBox(height: taxIncluded ? 0 : 10),
-
-                                    (dmTips > 0) ? Row(
-                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                      children: [
-                                        Text('delivery_man_tips'.tr, style: robotoRegular),
-                                        Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                                      ],
-                                    ) : const SizedBox(),
-                                    SizedBox(height: dmTips > 0 ? 10 : 0),
-
-                                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Text('delivery_fee'.tr, style: robotoRegular),
-                                      deliveryCharge > 0 ? Text(
-                                        '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular, textDirection: TextDirection.ltr,
-                                      ) : Text('free'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
-                                    ]),
-                                  ]),
-                                ],
+                              Align(
+                                alignment: Alignment.topLeft,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                  child: Text('order_summary'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)))
                               ),
-                            ),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            Padding(
-                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                              child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-                            ),
+                              // Total
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                                child: Column(
+                                  children: [
+                                    parcel ? const SizedBox() : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                        Text('item_price'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                        Text(PriceConverter.convertPrice(itemsPrice), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                      ]),
+                                      const SizedBox(height: 10),
 
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                Text('total_amount'.tr, style: robotoMedium.copyWith(
-                                  fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor,
-                                )),
-                                Text(
-                                  PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                                      Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('addons'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                          Text('(+) ${PriceConverter.convertPrice(addOns)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                        ],
+                                      ) : const SizedBox(),
+
+                                      Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Divider(
+                                        thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
+                                      ) : const SizedBox(),
+
+                                      Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('${'subtotal'.tr} ${taxIncluded ? 'tax_included'.tr : ''}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                          Text(PriceConverter.convertPrice(subTotal), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                        ],
+                                      ) : const SizedBox(),
+                                      SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? 10 : 0),
+
+                                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                        Text('discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                        Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                      ]),
+                                      const SizedBox(height: 10),
+
+                                      couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                        Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                        Text(
+                                          '(-) ${PriceConverter.convertPrice(couponDiscount)}',
+                                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                                        ),
+                                      ]) : const SizedBox(),
+                                      SizedBox(height: couponDiscount > 0 ? 10 : 0),
+
+                                      !taxIncluded ?  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                        Text('${'vat_tax'.tr} (${order.taxPercentage ?? 0}%)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                        Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                      ]) : const SizedBox(),
+                                      SizedBox(height: taxIncluded ? 0 : 10),
+
+                                      (dmTips > 0) ? Row(
+                                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          Text('delivery_man_tips'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                          Text('(+) ${PriceConverter.convertPrice(dmTips)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                                        ],
+                                      ) : const SizedBox(),
+                                      SizedBox(height: dmTips > 0 ? 10 : 0),
+
+                                      Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                        Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                        deliveryCharge > 0 ? Text(
+                                          '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                                        ) : Text('free'.tr, style: robotoRegular.copyWith( fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                                      ]),
+                                    ]),
+                                  ],
                                 ),
-                              ]),
-                            ),
+                              ),
 
-                            SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
-                            ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, order, parcel, total) : const SizedBox(),
-                          ],
+                              Padding(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                                child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
+                              ),
+
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                  Text('total_amount'.tr, style: robotoMedium.copyWith(
+                                    fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor,
+                                  )),
+                                  Text(
+                                    PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                  ),
+                                ]),
+                              ),
+
+                              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
+                              ResponsiveHelper.isDesktop(context) ? Padding(
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                child: _bottomView(orderController, order, parcel, total)) : const SizedBox(),
+                            ],
+                          ),
                         ),
                       )
                     ),
                   ],
-                ),
+                ) : const SizedBox(),
 
 
-                  !ResponsiveHelper.isDesktop(context) ?
-                  Column(children: [
-                    DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                        ? ongoing ? Column(children: [
+              !ResponsiveHelper.isDesktop(context) ?
+              Column(children: [
+                DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+                    ? ongoing ? Column(children: [
 
                       ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
                         order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
@@ -1072,17 +1080,16 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                     ) : const SizedBox(),
                     SizedBox(height: parcel &&  orderController.orderDetails!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
 
-                    (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-                        && order.orderAttachment!.isNotEmpty) ? Container(
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-                      ),
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('prescription'.tr, style: robotoRegular),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
+                  (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                      && order.orderAttachment!.isNotEmpty) ? Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                    ),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('prescription'.tr, style: robotoRegular),
+                      const SizedBox(height: Dimensions.paddingSizeSmall),
                         SizedBox(
                           child: GridView.builder(
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -1417,8 +1424,10 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                       ]),
                     ),
 
-                    SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
-                    ResponsiveHelper.isDesktop(context) ? _bottomView(orderController, order, parcel, total) : const SizedBox(),
+                    //SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
+                    ResponsiveHelper.isDesktop(context) ? Padding(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                        child: _bottomView(orderController, order, parcel, total)) : const SizedBox(),
 
                   ]) : const SizedBox(),
 
@@ -1504,6 +1513,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               ),
             ): const SizedBox(),
 
+            order.orderStatus == 'pending' ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
+
             order.orderStatus == 'pending' ? Expanded(child: Padding(
               padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: TextButton(
@@ -1583,5 +1594,4 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
       ) : const SizedBox(),
     ]);
   }
-
 }
