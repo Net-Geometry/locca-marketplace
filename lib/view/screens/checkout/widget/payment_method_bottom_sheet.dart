@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -46,33 +47,81 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge),
         child: GetBuilder<OrderController>(
           builder: (orderController) {
-            return Column(children: [
+            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              !ResponsiveHelper.isDesktop(context) ? Container(
-                height: 4, width: 35,
-                margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-                decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
+              !ResponsiveHelper.isDesktop(context) ? Align(
+                alignment: Alignment.center,
+                child: Container(
+                  height: 4, width: 35,
+                  margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                  decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
+                ),
               ) : const SizedBox(),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
-              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                IconButton(
-                  onPressed: ()=> Get.back(),
-                  icon: Icon(Icons.clear, color: Theme.of(context).disabledColor),
-                )
+              Align(alignment: Alignment.center, child: Text('payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              Text(
+                'click_one_of_the_option_below'.tr,
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
+              ),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+              Row(children: [
+                widget.isCashOnDeliveryActive ? Expanded(
+                  child: PaymentButtonNew(
+                    icon: Images.codIcon,
+                    title: 'cash_on_delivery'.tr,
+                    isSelected: orderController.paymentMethodIndex == 0,
+                    onTap: () {
+                      orderController.setPaymentMethod(0);
+                      Get.back();
+                    },
+                  ),
+                ) : const SizedBox(),
+                SizedBox(width: widget.isCashOnDeliveryActive ? Dimensions.paddingSizeLarge : 0),
+
+                widget.storeId == null && widget.isWalletActive ? Expanded(
+                  child: PaymentButtonNew(
+                    icon: Images.wallet,
+                    title: 'wallet_payment'.tr,
+                    isSelected: orderController.paymentMethodIndex == 2,
+                    onTap: () {
+                      if(canSelectWallet) {
+                        orderController.setPaymentMethod(2);
+                        Get.back();
+                      }else{
+                        showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
+                        Get.back();
+                      }
+                    },
+                  ),
+                ) : const SizedBox(),
+
               ]),
 
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              widget.isCashOnDeliveryActive ? PaymentButtonNew(
-                icon: Images.codIcon,
-                title: 'cash_on_delivery'.tr,
-                isSelected: orderController.paymentMethodIndex == 0,
-                onTap: () {
-                  orderController.setPaymentMethod(0);
-                  Get.back();
-                },
-              ) : const SizedBox(),
-              SizedBox(height: widget.isCashOnDeliveryActive ? Dimensions.paddingSizeSmall : 0),
+              Row(children: [
+                Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                Text('faster_and_secure_way_to_pay_bill'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+              ///TODO:   here need to implement..
+              ListView.builder(
+                itemCount: Get.find<SplashController>().configModel!.paymentMethodList!.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index){
+                return Row(children: [
+                  Container(
+                    decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor),
+                  )
+                ]);
+              }),
 
               widget.storeId == null && widget.isDigitalPaymentActive ? PaymentButtonNew(
                 icon: Images.digitalPayment,
@@ -85,20 +134,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
               ) : const SizedBox(),
               SizedBox(height: widget.storeId == null && widget.isDigitalPaymentActive ? Dimensions.paddingSizeSmall : 0),
 
-              widget.storeId == null && widget.isWalletActive ? PaymentButtonNew(
-                icon: Images.wallet,
-                title: 'wallet_payment'.tr,
-                isSelected: orderController.paymentMethodIndex == 2,
-                onTap: () {
-                  if(canSelectWallet) {
-                    orderController.setPaymentMethod(2);
-                    Get.back();
-                  }else{
-                    showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
-                    Get.back();
-                  }
-                },
-              ) : const SizedBox(),
+
             ]);
           }
         ),

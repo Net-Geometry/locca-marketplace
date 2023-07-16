@@ -18,28 +18,41 @@ class PaymentButtonNew extends StatelessWidget {
         padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
         child: InkWell(
           onTap: onTap as void Function()?,
-          child: Container(
-            decoration: BoxDecoration(
-              color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
-            ),
-            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-            child: Row(children: [
-              Image.asset(
-                icon, width: 20, height: 20,
-                color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor,
-              ),
-              const SizedBox(width: Dimensions.paddingSizeSmall),
-
-              Expanded(
-                child: Text(
-                  title,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor),
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.5))
                 ),
-              ),
-            ]),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
+                child: Row(children: [
+                  Image.asset(
+                    icon, width: 20, height: 20,
+                    color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                  ),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    ),
+                  ),
+                ]),
+
+              ),
+
+              isSelected ? Positioned(top: -7, right: -7, child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Theme.of(context).primaryColor,
+                ),
+                padding: const EdgeInsets.all(2),
+                child: const Icon(Icons.check, color: Colors.white, size: 18),
+              )) : const SizedBox(),
+            ],
           ),
         ),
       );

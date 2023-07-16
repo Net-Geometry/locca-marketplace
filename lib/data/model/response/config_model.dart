@@ -66,6 +66,7 @@ class ConfigModel {
   bool? additionalChargeStatus;
   String? additionalChargeName;
   double? additionCharge;
+  List<PaymentBody>? paymentMethodList;
 
   ConfigModel(
       {this.businessName,
@@ -133,6 +134,7 @@ class ConfigModel {
         this.additionalChargeStatus,
         this.additionalChargeName,
         this.additionCharge,
+        this.paymentMethodList,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -231,6 +233,12 @@ class ConfigModel {
     additionalChargeStatus = json['additional_charge_status'] == 1;
     additionalChargeName = json['additional_charge_name'];
     additionCharge = json['additional_charge']?.toDouble() ?? 0;
+    if (json['active_payment_method_list'] != null) {
+      paymentMethodList = <PaymentBody>[];
+      json['active_payment_method_list'].forEach((v) {
+        paymentMethodList!.add(PaymentBody.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -316,6 +324,9 @@ class ConfigModel {
     data['additional_charge_status'] = additionalChargeStatus;
     data['additional_charge_name'] = additionalChargeName;
     data['additional_charge'] = additionCharge;
+    if (paymentMethodList != null) {
+      data['active_payment_method_list'] = paymentMethodList!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -646,6 +657,25 @@ class SocialLogin {
     data['login_medium'] = loginMedium;
     data['status'] = status;
     data['client_id'] = clientId;
+    return data;
+  }
+}
+
+class PaymentBody {
+  String? getWay;
+  String? getWayImage;
+
+  PaymentBody({this.getWay, this.getWayImage});
+
+  PaymentBody.fromJson(Map<String, dynamic> json) {
+    getWay = json['gateway'];
+    getWayImage = json['gateway_image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['gateway'] = getWay;
+    data['gateway_image'] = getWayImage;
     return data;
   }
 }
