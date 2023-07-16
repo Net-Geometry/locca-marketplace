@@ -96,7 +96,7 @@ class _StoreScreenState extends State<StoreScreen> {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      backgroundColor: Theme.of(context).cardColor,
+      backgroundColor: Theme.of(context).colorScheme.background,
       body: GetBuilder<StoreController>(builder: (storeController) {
         return GetBuilder<CategoryController>(builder: (categoryController) {
           Store? store;
@@ -310,6 +310,7 @@ class _StoreScreenState extends State<StoreScreen> {
                               scrollDirection: Axis.horizontal,
                               itemCount: storeController.recommendedItemModel!.items!.length,
                               physics: const BouncingScrollPhysics(),
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                               itemBuilder: (context, index) {
                                 return Container(
                                   width:  225,
