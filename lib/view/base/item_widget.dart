@@ -101,8 +101,8 @@ class ItemWidget extends StatelessWidget {
               color: Theme.of(context).cardColor,
               boxShadow: ResponsiveHelper.isDesktop(context) ? [BoxShadow(
                 color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5,
-              )] : [BoxShadow(
-                color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(5, 5)
+              )] : [const BoxShadow(
+                color: Colors.black12, spreadRadius: 1, blurRadius: 5, offset: Offset(0, 0)
               )],
             ),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
