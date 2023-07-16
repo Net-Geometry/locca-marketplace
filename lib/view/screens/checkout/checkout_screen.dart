@@ -1038,10 +1038,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     );
   }
 
-  Widget bottomSection(OrderController orderController, double total, Module module,
+  Widget bottomSection( OrderController orderController, double total, Module module,
       double subTotal, double discount, CouponController couponController, bool taxIncluded, double tax,
       double deliveryCharge, StoreController storeController, LocationController locationController, bool todayClosed, bool tomorrowClosed,
-      double orderAmount, double? maxCodOrderAmount) {
+      double orderAmount, double? maxCodOrderAmount ) {
     bool takeAway = orderController.orderType == 'take_away';
 
     return Container(

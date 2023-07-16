@@ -134,7 +134,7 @@ class WebBottomSection extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
         // Coupon
-        storeId == null ? GetBuilder<CouponController>(
+        GetBuilder<CouponController>(
           builder: (couponController) {
             return Container(
               decoration: BoxDecoration(
@@ -145,7 +145,7 @@ class WebBottomSection extends StatelessWidget {
               child: Column(children: [
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('promo_code'.tr, style: robotoMedium),
+                  Text('promo_code'.tr, style: robotoMedium, ),
                   InkWell(
                     onTap: () {
                       if(ResponsiveHelper.isDesktop(context)){
@@ -190,9 +190,9 @@ class WebBottomSection extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.all(10.0),
                       child: Row(children: [
-                        Text('add_voucher'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                        Text('add_voucher'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor)),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
+                        Icon(Icons.add, size: 20, color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor),
                       ]),
                     ),
                   )
@@ -202,13 +202,14 @@ class WebBottomSection extends StatelessWidget {
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.2),
+                    border: Border.all(color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor, width: 0.2),
                   ),
                   child: Row(children: [
                     Expanded(
                       child: SizedBox(
                         height: 45,
                         child: TextField(
+                          enabled:  storeId == null,
                           controller: orderController.couponController,
                           style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
                           decoration: InputDecoration(
@@ -260,7 +261,7 @@ class WebBottomSection extends StatelessWidget {
                         alignment: Alignment.center,
                         margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                         decoration: BoxDecoration(
-                          color: (couponController.discount! <= 0 && !couponController.freeDelivery) ? Theme.of(context).primaryColor : Colors.transparent,
+                          color: (couponController.discount! <= 0 && !couponController.freeDelivery) ? storeId != null ? Theme.of(context).disabledColor :  Theme.of(context).primaryColor : Colors.transparent,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                         child: (couponController.discount! <= 0 && !couponController.freeDelivery) ? !couponController.isLoading ? Text(
@@ -275,12 +276,19 @@ class WebBottomSection extends StatelessWidget {
                     ),
                   ]),
                 ),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
+                storeId != null ?
+                Row(
+                  children: [
+                    const Icon(Icons.star_border_purple500, color: Colors.red, size: 5),
+                    Text('promo_is_not_available_for_prescription_order'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                  ],
+                ) : const SizedBox(),
               ]),
             );
           },
-        ) : const SizedBox(),
+        ),
 
         Container(
           decoration: BoxDecoration(
@@ -329,10 +337,20 @@ class WebBottomSection extends StatelessWidget {
             CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
-            ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text(
-                'total_amount'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+            ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Text( 'total_amount'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                      storeId == null? const SizedBox():
+                      Text( 'Once_your_order_is_confirmed_you_will_receive'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor)),
+                    ],
+                  ),
+                  storeId == null? const SizedBox():
+                  Text( 'a_notification_with_your_bill_total'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor)),
+                ],
               ),
               Text(
                 PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
