@@ -10,11 +10,13 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_search_field.dart';
+import 'package:sixam_mart/view/screens/chat/widget/chatting_shimmer.dart';
 import 'package:sixam_mart/view/screens/chat/widget/message_bubble.dart';
 import 'package:sixam_mart/view/screens/chat/widget/web_conversation_list_view.dart';
 
@@ -222,43 +224,88 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                     ),
                     child: Column(children: [
 
-                      GetBuilder<ChatController>(builder: (chatController) {
-                        return Expanded(child: chatController.notificationBody != null ? chatController.messageModel != null ? chatController.messageModel!.messages!.isNotEmpty ? SingleChildScrollView(
-                          controller: _scrollControllerChat,
-                          reverse: true,
-                          child: PaginatedListView(
-                            scrollController: _scrollControllerChat,
-                            reverse: true,
-                            totalSize: chatController.messageModel != null ? chatController.messageModel!.totalSize : null,
-                            offset: chatController.messageModel != null ? chatController.messageModel!.offset : null,
-                            onPaginate: (int? offset) async => await chatController.getMessages(
-                              offset!, NotificationBody(
-                              type: chatController.notificationBody!.type,
-                              notificationType: NotificationType.message,
-                              adminId: chatController.notificationBody!.type == AppConstants.admin ? 0 : null,
-                              restaurantId: chatController.notificationBody!.type == AppConstants.vendor ? user?.id : null,
-                              deliverymanId: chatController.notificationBody!.type == AppConstants.deliveryMan ? user?.id : null,
-                            ), user, chatController.notificationBody!.conversationId,
-                            ),
-                            itemView: ListView.builder(
-                              physics: const NeverScrollableScrollPhysics(),
-                              shrinkWrap: true,
-                              reverse: true,
-                              itemCount: chatController.messageModel!.messages!.length,
-                              itemBuilder: (context, index) {
-                                return MessageBubble(
-                                  message: chatController.messageModel!.messages![index],
-                                  user: chatController.messageModel!.conversation!.receiver,
-                                  userType: chatController.notificationBody!.adminId != null ? AppConstants.admin
-                                      : chatController.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
-                                );
-                              },
-                            ),
-                          ),
-                        ) : Center(child: Text('no_message_found'.tr)) : const Center(child: CircularProgressIndicator()) :  Center(child: Text('no_message_found'.tr)));
-                      }),
+                      /// Header
+                     if(widget.chatController.notificationBody != null) Container(
+                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
+                        child: Column(
+                          children: [
 
-                      (widget.chatController.messageModel != null && (widget.chatController.messageModel!.status! || widget.chatController.messageModel!.messages!.isEmpty)) ? Container(
+                            Row(children: [
+
+                              ClipOval(child: CustomImage(
+                                height: 50, width: 50,
+                                image: widget.chatController.notificationBody!.image!,
+                              )),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                              Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                Row(
+                                  children: [
+                                    
+                                    Flexible(
+                                      child: Text(
+                                        widget.chatController.notificationBody!.name!, style: robotoMedium, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    
+                                    Text('(${widget.chatController.notificationBody!.receiverType!.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
+                                  ],
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                Text(
+                                  widget.chatController.notificationBody!.receiverType!.tr,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                ),
+                              ])),
+                            ]),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
+                            
+                          ],
+                        ),
+                      ),
+
+                      /// Chat
+                      Expanded(child: widget.chatController.notificationBody != null ? widget.chatController.messageModel != null ? widget.chatController.messageModel!.messages!.isNotEmpty ? SingleChildScrollView(
+                        controller: _scrollControllerChat,
+                        reverse: true,
+                        child: PaginatedListView(
+                          scrollController: _scrollControllerChat,
+                          reverse: true,
+                          totalSize: widget.chatController.messageModel != null ? widget.chatController.messageModel!.totalSize : null,
+                          offset: widget.chatController.messageModel != null ? widget.chatController.messageModel!.offset : null,
+                          onPaginate: (int? offset) async => await widget.chatController.getMessages(
+                            offset!, NotificationBody(
+                            type: widget.chatController.notificationBody!.type,
+                            notificationType: NotificationType.message,
+                            adminId: widget.chatController.notificationBody!.type == AppConstants.admin ? 0 : null,
+                            restaurantId: widget.chatController.notificationBody!.type == AppConstants.vendor ? user?.id : null,
+                            deliverymanId: widget.chatController.notificationBody!.type == AppConstants.deliveryMan ? user?.id : null,
+                          ), user, widget.chatController.notificationBody!.conversationId,
+                          ),
+                          itemView: ListView.builder(
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            reverse: true,
+                            itemCount: widget.chatController.messageModel!.messages!.length,
+                            itemBuilder: (context, index) {
+                              return MessageBubble(
+                                message: widget.chatController.messageModel!.messages![index],
+                                user: widget.chatController.messageModel!.conversation!.receiver,
+                                userType: widget.chatController.notificationBody!.adminId != null ? AppConstants.admin
+                                    : widget.chatController.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
+                              );
+                            },
+                          ),
+                        ),
+                      ) : Center(child: Text('no_message_found'.tr)) : const ChattingShimmer() :  Center(child: Text('no_message_found'.tr))),
+
+
+                      /// Message Input
+                      if(widget.chatController.notificationBody != null) Container(
                         color: Theme.of(context).cardColor,
                         child: Column(children: [
 
@@ -381,7 +428,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
 
                           ]),
                         ]),
-                      ) : const SizedBox(),
+                      ),
                     ]),
                   ),
                 )

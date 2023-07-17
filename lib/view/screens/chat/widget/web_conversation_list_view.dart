@@ -75,6 +75,24 @@ class WebConversationListView extends StatelessWidget {
                 ),
                 child: CustomInkWell(
                   onTap: () {
+                    String? type;
+                    if(conversation!.conversations![index]!.senderType == AppConstants.user
+                        || conversation?.conversations![index]!.senderType == AppConstants.customer) {
+                      user = conversation?.conversations![index]!.receiver;
+                      type = conversation?.conversations![index]!.receiverType;
+                    }else {
+                      user = conversation?.conversations![index]!.sender;
+                      type = conversation?.conversations![index]!.senderType;
+                    }
+
+                    String? baseUrl = '';
+                    if(type == AppConstants.vendor) {
+                      baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
+                    }else if(type == AppConstants.deliveryMan) {
+                      baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
+                    }else if(type == AppConstants.admin){
+                      baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
+                    }
 
                     if(Get.find<AuthController>().isLoggedIn()) {
                       Get.find<ChatController>().getMessages(1, NotificationBody(
@@ -83,6 +101,7 @@ class WebConversationListView extends StatelessWidget {
                         adminId: type == AppConstants.admin ? 0 : null,
                         restaurantId: type == AppConstants.vendor ? user?.id : null,
                         deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
+
                       ), user, conversation?.conversations![index]!.id, firstLoad: true);
                       if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
                         Get.find<UserController>().getUserInfo();
@@ -96,8 +115,13 @@ class WebConversationListView extends StatelessWidget {
                           deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
                           conversationId: conversation?.conversations![index]!.id,
                           index: index,
+                          image: '$baseUrl/${user != null ? user?.image : ''}',
+                          name:  '${user?.fName} ${user?.lName}',
+                          receiverType: type,
                         ),
+
                       );
+
                     }
 
                   },
