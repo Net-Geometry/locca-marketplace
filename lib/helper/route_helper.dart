@@ -69,6 +69,7 @@ import 'package:sixam_mart/view/screens/store/review_screen.dart';
 import 'package:sixam_mart/view/screens/search/search_screen.dart';
 import 'package:sixam_mart/view/screens/splash/splash_screen.dart';
 import 'package:sixam_mart/view/screens/support/support_screen.dart';
+import 'package:sixam_mart/view/screens/support/widget/web_help_support_widget.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/booking_checkout_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_details_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';

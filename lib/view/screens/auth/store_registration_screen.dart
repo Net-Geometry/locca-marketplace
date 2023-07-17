@@ -20,6 +20,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:sixam_mart/view/screens/auth/widget/custom_time_picker.dart';
 import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 import 'package:sixam_mart/view/screens/auth/widget/select_location_view.dart';
@@ -31,7 +32,7 @@ class StoreRegistrationScreen extends StatefulWidget {
   State<StoreRegistrationScreen> createState() => _StoreRegistrationScreenState();
 }
 
-class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
+class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with TickerProviderStateMixin {
   final List<TextEditingController> _nameController = [];
   final List<TextEditingController> _addressController = [];
   final TextEditingController _vatController = TextEditingController();
@@ -54,11 +55,13 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
 
   String? _countryDialCode;
   bool firstTime = true;
+  TabController? _tabController;
+  List<Tab> _tabs =[];
 
   @override
   void initState() {
     super.initState();
-
+    _tabController = TabController(length: _languageList!.length, initialIndex: 0, vsync: this);
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     for (var language in _languageList!) {
       if (kDebugMode) {
@@ -72,6 +75,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     Get.find<AuthController>().storeStatusChange(0.4, isUpdate: false);
     Get.find<AuthController>().getZoneList();
     Get.find<AuthController>().selectModuleIndex(-1, canUpdate: false);
+
+    _languageList?.forEach((language) {
+      _tabs.add(Tab(text: language.value));
+    });
+
   }
 
   @override
@@ -93,6 +101,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
         }
 
         return Column(children: [
+          WebScreenTitleWidget(title: 'join_as_store'.tr),
 
           ResponsiveHelper.isDesktop(context) ? const SizedBox() : Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
@@ -412,90 +421,152 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
     );
   }
 
-  Widget webView(AuthController authController){
+  Widget webView(AuthController authController) {
     return Column(children: [
       Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
-          ),
-          padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-          margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          child: Column(children: [
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+        ),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+        child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+          Row(children: [
+            Container(
+              height:  40,
+              width: 500,
+              color: Colors.transparent,
+              child: TabBar(
+                controller: _tabController,
+                indicatorColor: Theme.of(context).primaryColor,
+                indicatorWeight: 3,
+                labelColor: Theme.of(context).primaryColor,
+                unselectedLabelColor: Theme.of(context).disabledColor,
+                unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                labelPadding: const EdgeInsets.symmetric(horizontal: Dimensions.radiusDefault, vertical: 0 ),
+                isScrollable: true,
+                indicatorSize: TabBarIndicatorSize.tab,
+                tabs: _tabs,
+                onTap: (int ? value) {
+                  setState(() {});
+                },
+              ),
+            ),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
 
-            Row(children: [
-              const Icon(Icons.person),
-              Text('general_information'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall))
-            ]),
-            const Divider(),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+          Row(children: [
 
-            Row(children: [
-              Expanded(child: Column(children: [
-                ListView.builder(
-                  itemCount: _languageList!.length,
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
-                      child: CustomTextField(
-                        titleText: '${'store_name'.tr} (${_languageList![index].value!})',
-                        controller: _nameController[index],
-                        focusNode: _nameFocus[index],
-                        nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
-                        inputType: TextInputType.name,
-                        capitalization: TextCapitalization.words,
-                        showTitle: true,
-                      ),
-                    );
-                  }
+            Expanded(
+              child: Column( children: [
+                CustomTextField(
+                  titleText: '${'store_name'.tr} (${_languageList![_tabController!.index].value!})',
+                  controller: _nameController[_tabController!.index],
+                  focusNode: _nameFocus[_tabController!.index],
+                  nextFocus: _tabController!.index != _languageList!.length-1 ? _addressFocus[_tabController!.index] : _addressFocus[0],
+                  inputType: TextInputType.name,
+                  capitalization: TextCapitalization.words,
+                  showTitle: true,
                 ),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Row(children: [
-                  Expanded(child: CustomTextField(
-                    titleText: 'vat_tax'.tr,
-                    controller: _vatController,
-                    focusNode: _vatFocus,
-                    inputAction: TextInputAction.done,
-                    inputType: TextInputType.number,
-                    isAmount: true,
-                    showTitle: true,
-                  )),
-                  const SizedBox(width: Dimensions.paddingSizeDefault),
+                CustomTextField(
+                  titleText: '${'store_address'.tr} (${_languageList![_tabController!.index].value!})',
+                  controller: _addressController[_tabController!.index],
+                  focusNode: _addressFocus[_tabController!.index],
+                  nextFocus: _tabController!.index != _languageList!.length-1 ? _addressFocus[_tabController!.index+1] : _vatFocus,
+                  inputType: TextInputType.text,
+                  capitalization: TextCapitalization.sentences,
+                  maxLines: 3,
+                  showTitle: ResponsiveHelper.isDesktop(context),
+                ),
+                ],
+              ),
+            ),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text('delivery_time'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                    const SizedBox(height: Dimensions.paddingSizeDefault),
+            Expanded(
+              child: Column( children: [
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+                authController.zoneList != null ? const SelectLocationView(fromView: true, mapView: true) : const Center(child: CircularProgressIndicator()),
+                ],
+              ),
+            )
+            ],
+          ),
+         // const SizedBox(height: Dimensions.paddingSizeSmall),
+        ]),
+      ),
 
-                    InkWell(
-                        onTap: () {
-                          Get.dialog(const CustomTimePicker());
-                        },
-                        child: Container(
-                          height: 50,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                          child: Row(children: [
-                            Expanded(child: Text(
-                              '${authController.storeMinTime} : ${authController.storeMaxTime} ${authController.storeTimeUnit}',
-                              style: robotoMedium,
-                            )),
-                            Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
-                          ]),
+      Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+        ),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+        child: Column(children: [
+
+          Row(children: [
+            const Icon(Icons.person),
+            Text('general_information'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall))
+          ]),
+          const Divider(),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+          Row(children: [
+            Expanded(child: Column(children: [
+              Row(children: [
+                Expanded(child: CustomTextField(
+                  titleText: 'vat_tax'.tr,
+                  controller: _vatController,
+                  focusNode: _vatFocus,
+                  inputAction: TextInputAction.done,
+                  inputType: TextInputType.number,
+                  isAmount: true,
+                  showTitle: true,
+                )),
+                const SizedBox(width: Dimensions.paddingSizeDefault),
+
+                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Text('delivery_time'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                  InkWell(
+                      onTap: () {
+                        Get.dialog(const CustomTimePicker());
+                      },
+                      child: Container(
+                        height: 50,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
                         ),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Row(children: [
+                          Expanded(child: Text(
+                            '${authController.storeMinTime} : ${authController.storeMaxTime} ${authController.storeTimeUnit}',
+                            style: robotoMedium,
+                          )),
+                          Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
+                        ]),
                       ),
-                  ])),
-                ]),
-              ])),
+                    ),
+                ])),
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+              authController.zoneList != null ? const SelectLocationView(fromView: true, zoneModuleView : true) : const Center(child: CircularProgressIndicator()),
+            ])),
 
-              Expanded(child:  Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                Expanded(flex: 4, child:  Align(alignment: Alignment.center, child: Stack(children: [
+            Expanded(child:  Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+              Expanded(flex: 4, child:  Align(alignment: Alignment.center, child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(mainAxisSize: MainAxisSize.min, children: [Text('logo'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)), Text(' (1:1)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)) ]),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                Stack(children: [
                   Padding(
                     padding: const EdgeInsets.all(5.0),
                     child: ClipRRect(
@@ -547,10 +618,14 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                       ),
                     ),
                   ),
-                ])),),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
+                ])],
+              ))),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                Expanded(flex: 6, child: Stack(children: [
+              Expanded(flex: 6, child: Column(  crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(mainAxisSize: MainAxisSize.min, children: [Text('cover_image'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)), Text(' (2:1)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor)) ]),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                Stack(children: [
                   Padding(
                     padding: const EdgeInsets.all(5.0),
                     child: ClipRRect(
@@ -602,44 +677,20 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
                       ),
                     ),
                   ),
-                ]),),
-              ]),),
+                ])],
+              )),
+            ])),
 
-            ]),
-
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-
-            authController.zoneList != null ? const SelectLocationView(fromView: true) : const Center(child: CircularProgressIndicator()),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-
-            ListView.builder(
-              itemCount: _languageList!.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge),
-                  child: CustomTextField(
-                    titleText: '${'store_address'.tr} (${_languageList![index].value!})',
-                    controller: _addressController[index],
-                    focusNode: _addressFocus[index],
-                    nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
-                    inputType: TextInputType.text,
-                    capitalization: TextCapitalization.sentences,
-                    maxLines: 3,
-                    showTitle: ResponsiveHelper.isDesktop(context),
-                  ),
-                );
-              }
-            ),
           ]),
-        ),
+
+        ]),
+      ),
 
       Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -701,7 +752,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
+          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -773,13 +824,55 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
         ]),
       ),
 
-      buttonView(),
+      Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+        Container(
+          decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              border: Border.all(color: Theme.of(context).hintColor)
+          ),
+          width: 165,
+          child: CustomButton(
+            transparent: true,
+            textColor: Theme.of(context).hintColor,
+            radius: Dimensions.radiusSmall,
+            onPressed: () {
+              _phoneController.text = '';
+              _emailController.text = '';
+              _fNameController.text = '';
+              _lNameController.text = '';
+              _lNameController.text = '';
+              _vatController.text = '';
+              _passwordController.text = '';
+              _confirmPasswordController.text = '';
+              for(int i =0; i< _nameController.length; i++ ){
+                _nameController[i].text = '';
+              }
+              for(int i =0; i< _addressController.length; i++ ){
+                _addressController[i].text = '';
+              }
+              authController.resetStoreRegistration();
+
+              //userController.initData(isUpdate: true);
+            },
+            buttonText: 'reset'.tr,
+            isBold: false,
+            fontSize: Dimensions.fontSizeSmall,
+          ),
+        ),
+
+        const SizedBox( width: Dimensions.paddingSizeLarge),
+        SizedBox(width: 165, child: buttonView()),
+      ])
+
+
     ]);
   }
 
   Widget buttonView(){
     return GetBuilder<AuthController>(builder: (authController){
       return CustomButton(
+        isBold: ResponsiveHelper.isDesktop(context) ? false : true,
+        radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
         isLoading: authController.isLoading,
         margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
         buttonText: authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
@@ -905,7 +998,6 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> {
               ));
             }
           }
-
         },
       );
     });

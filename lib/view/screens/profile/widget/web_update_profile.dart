@@ -175,7 +175,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
                       _lastNameController.text =  '';
                       _phoneController.text = '';
                       _emailController.text = '';
-                      userController.initData();
+                      userController.initData(isUpdate: true);
                     },
                     buttonText: 'reset'.tr,
                     isBold: false,

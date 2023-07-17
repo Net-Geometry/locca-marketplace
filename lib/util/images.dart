@@ -214,4 +214,12 @@ class Images {
   static const String stripe = 'assets/image/stripe.png';
   static const String storeLocationIcon = 'assets/image/store_location_icon.png';
   static const String storeDeliveryTimeIcon = 'assets/image/store_delivery_time_icon.png';
+  static const String helpAddress = 'assets/image/help_address.png';
+  static const String helpPhone = 'assets/image/help_phone.png';
+  static const String helpEmail = 'assets/image/help_phone.png';
+  static const String viver = 'assets/image/viver_icon.png';
+  static const String gmail = 'assets/image/mail_icon.png';
+  static const String whatsapp = 'assets/image/whatsapp_icon.png';
+  static const String messenger = 'assets/image/messenger_icon.png';
+  static const String copyCoupon = 'assets/image/copy_coupon.png';
 }

@@ -1,3 +1,4 @@
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/data/repository/coupon_repo.dart';
@@ -11,6 +12,7 @@ class CouponController extends GetxController implements GetxService {
 
   List<CouponModel>? _couponList;
   List<CouponModel>? _taxiCouponList;
+  List<JustTheController>? _toolTipController;
   CouponModel? _coupon;
   double? _discount = 0.0;
   bool _isLoading = false;
@@ -22,12 +24,17 @@ class CouponController extends GetxController implements GetxService {
   bool get freeDelivery => _freeDelivery;
   List<CouponModel>? get couponList => _couponList;
   List<CouponModel>? get taxiCouponList => _taxiCouponList;
+  List<JustTheController>? get toolTipController => _toolTipController;
 
   Future<void> getCouponList() async {
     Response response = await couponRepo.getCouponList();
     if (response.statusCode == 200) {
       _couponList = [];
-      response.body.forEach((category) => _couponList!.add(CouponModel.fromJson(category)));
+      _toolTipController = [];
+      response.body.forEach((category) {
+        _couponList!.add(CouponModel.fromJson(category));
+        _toolTipController!.add(JustTheController());
+      });
       update();
     } else {
       ApiChecker.checkApi(response);

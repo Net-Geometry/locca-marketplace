@@ -549,6 +549,26 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
+  void resetStoreRegistration(){
+    _pickedLogo = null;
+    _pickedCover = null;
+    _selectedModuleIndex = -1;
+    _selectedModuleIndex = -1;
+    _storeMinTime = '--';
+    _storeMaxTime = '--';
+    _storeTimeUnit = 'minute';
+    update();
+  }
+
+  void resetDeliveryRegistration(){
+    _identityTypeIndex = 0;
+    _dmTypeIndex = 0;
+    _selectedZoneIndex = -1;
+    _pickedImage = null;
+    _pickedIdentities = [];
+    update();
+  }
+
   // bool _checkIfValidMarker(LatLng tap, List<LatLng> vertices) {
   //   int intersectCount = 0;
   //   for (int j = 0; j < vertices.length - 1; j++) {

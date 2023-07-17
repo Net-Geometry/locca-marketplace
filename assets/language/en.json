@@ -957,5 +957,11 @@
   "promo_is_not_available_for_prescription_order": "promo is not available for prescription order",
   "Once_your_order_is_confirmed_you_will_receive": "(Once your order is confirmed,",
   "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)",
-  "update_profile": "Update Profile"
+  "update_profile": "Update Profile",
+  "how_we_can_help_you": "How We Can Help You?",
+  "hey_let_us_know_your_problem": "Hey, Let us know your problem here!",
+  "code_copied": "Code copied !",
+  "join_as_store": "Join as Store",
+  "cover_image": "Cover Image",
+  "join_as_delivery_man": "Join_ as delivery man"
 }

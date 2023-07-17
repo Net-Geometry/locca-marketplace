@@ -613,7 +613,7 @@ class _StoreScreenState extends State<StoreScreen> {
                           Text('all_products'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                           const Expanded(child: SizedBox()),
 
-                          ResponsiveHelper.isDesktop(context) ? InkWell(
+                          !ResponsiveHelper.isDesktop(context) ? InkWell(
                             onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
                             child: Container(
                               decoration: BoxDecoration(

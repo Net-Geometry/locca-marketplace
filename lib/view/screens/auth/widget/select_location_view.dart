@@ -18,8 +18,10 @@ import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.d
 
 class SelectLocationView extends StatefulWidget {
   final bool fromView;
+  final bool mapView;
+  final bool zoneModuleView;
   final GoogleMapController? mapController;
-  const SelectLocationView({Key? key, required this.fromView, this.mapController}) : super(key: key);
+  const SelectLocationView({Key? key, required this.fromView, this.mapController, this.mapView = false, this.zoneModuleView = false}) : super(key: key);
 
   @override
   State<SelectLocationView> createState() => _SelectLocationViewState();
@@ -95,27 +97,40 @@ class _SelectLocationViewState extends State<SelectLocationView> {
 
   Widget webView(AuthController authController, List<DropdownItem<int>> zoneList) {
     return Row(children: [
-      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+      (widget.fromView && widget.zoneModuleView) ?  Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
-        SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+        Expanded(
+          child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+              authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
+              SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+            ],
+          ),
+        ),
 
-        zoneSection(authController, zoneList),
-      ])),
-      const SizedBox(width: Dimensions.paddingSizeLarge),
+        (widget.fromView && widget.zoneModuleView) ? const SizedBox(width: Dimensions.paddingSizeLarge)  : const SizedBox(),
+        Expanded(
+          child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+              zoneSection(authController, zoneList),
+            ],
+          ),
+        ),
 
-      Expanded(child: Column(
+      ])) :  const SizedBox(),
+
+      (widget.fromView && widget.zoneModuleView) ?  const SizedBox() : const SizedBox(width: Dimensions.paddingSizeLarge),
+
+      (widget.fromView && widget.mapView) ?  Expanded(child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const SizedBox(height: Dimensions.paddingSizeLarge),
           mapView(authController),
         ],
-      )),
+      )) : const SizedBox(),
     ]);
   }
 

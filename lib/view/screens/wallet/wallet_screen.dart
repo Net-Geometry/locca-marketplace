@@ -211,7 +211,6 @@ class _WalletScreenState extends State<WalletScreen> {
                               ]),
 
                               Column(children: [
-
                                 Padding(
                                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
                                   child: TitleWidget(title: widget.fromWallet ? 'wallet_history'.tr : 'point_history'.tr),
