@@ -231,7 +231,7 @@
   "enter_your_name": "Enter your name",
   "enter_your_message": "Enter your message",
   "email_us": "Email Us",
-  "since_joining": "Since Joining",
+  "since_joining": "Days Since Joining",
   "dark_mode": "Dark Mode",
   "guest": "Guest",
   "days": "Days",
@@ -961,5 +961,11 @@
   "most_tipped": "Most Tipped",
   "click_one_of_the_option_below": "(click one of the option below)",
   "pay_via_online": "Pay Via Online",
-  "faster_and_secure_way_to_pay_bill": "(Faster & secure way to pay bill)"
+  "faster_and_secure_way_to_pay_bill": "(Faster & secure way to pay bill)",
+  "update_profile": "Update Profile",
+  "add_fund_to_wallet": "Add Fund to Wallet",
+  "please_provide_transfer_amount": "Please provide transfer amount",
+  "please_select_payment_method": "Please select payment method",
+  "do_you_want_to_cancel_this_add_fund": "Do you want to cancel this add fund?",
+  "cancel_add_fund": "Cancel Add Fund"
 }

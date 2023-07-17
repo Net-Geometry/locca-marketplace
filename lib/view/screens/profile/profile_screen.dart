@@ -20,6 +20,7 @@ import 'package:sixam_mart/view/screens/profile/widget/profile_button.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/profile/widget/web_profile_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
   const ProfileScreen({Key? key}) : super(key: key);
@@ -54,13 +55,12 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
             SingleChildScrollView(
               child: FooterView(
-                minHeight:isLoggedIn ? 0.6 : 0.35,
-                child: Container(
+                minHeight: isLoggedIn ?  ResponsiveHelper.isDesktop(context) ? 0.4 : 0.6 : 0.35,
+                child: ResponsiveHelper.isDesktop(context) ? const WebProfileWidget()   : Container(
                   color: Theme.of(context).primaryColor.withOpacity(0.2),
                   width: Dimensions.webMaxWidth, height: context.height,
                   child: Center(
                     child: Column(children: [
-
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraLarge),
                         child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -70,7 +70,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ) : const SizedBox(),
 
                           Text('profile'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-
                           const SizedBox(width: 50),
                         ]),
                       ),
@@ -111,7 +110,6 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                                 ),
                               ),
-
                             ]),
                           ),
 

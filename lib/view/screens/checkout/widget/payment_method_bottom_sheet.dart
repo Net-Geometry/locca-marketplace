@@ -149,7 +149,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
                       Text(
-                        Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!,
+                        Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWayTitle!,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
                       ),
                     ]),

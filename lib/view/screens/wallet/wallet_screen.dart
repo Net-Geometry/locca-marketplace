@@ -23,7 +23,8 @@ import 'package:sixam_mart/view/screens/wallet/widget/wallet_bottom_sheet.dart';
 
 class WalletScreen extends StatefulWidget {
   final bool fromWallet;
-  const WalletScreen({Key? key, required this.fromWallet}) : super(key: key);
+  final String? fundStatus;
+  const WalletScreen({Key? key, required this.fromWallet, this.fundStatus}) : super(key: key);
 
   @override
   State<WalletScreen> createState() => _WalletScreenState();
@@ -36,6 +37,13 @@ class _WalletScreenState extends State<WalletScreen> {
   @override
   void initState() {
     super.initState();
+
+    print('------------fund status : ${widget.fundStatus}');
+
+    if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
+      Future.delayed(const Duration(seconds: 2), () => Get.dialog(AddFundDialogue(status: widget.fundStatus)));
+    }
+
 
     initCall();
 
