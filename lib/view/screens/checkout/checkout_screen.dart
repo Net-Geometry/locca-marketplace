@@ -1115,7 +1115,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               Expanded(
                 child: Text(
                   orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : orderController.paymentMethodIndex == 1 ? 'digital_payment'.tr : 'wallet_payment'.tr,
+                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr : 'digital_payment'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
               ),
@@ -1281,7 +1281,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
       Get.find<OrderController>().stopLoader();
       HomeScreen.loadData(true);
-      if(Get.find<OrderController>().paymentMethodIndex == 1) {
+      if(Get.find<OrderController>().paymentMethodIndex == 2) {
         if(GetPlatform.isWeb) {
           Get.back();
           String? hostname = html.window.location.hostname;
@@ -1383,7 +1383,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             if(widget.storeId == null){
 
-              if(orderController.paymentMethodIndex == 2){
+              if(orderController.paymentMethodIndex == 1){
                 print('---------in wallet payment');
                 double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
                 print('-----=====--- $walletBalance /// ---===--- $total');
@@ -1429,7 +1429,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
                 orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
                 paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                    : orderController.paymentMethodIndex == 1 ? 'digital_payment' : 'wallet',
+                    : orderController.paymentMethodIndex == 1 ? 'wallet' : 'digital_payment',
                 couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                     && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
                 storeId: _cartList![0]!.item!.storeId,
