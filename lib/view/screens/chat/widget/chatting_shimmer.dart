@@ -9,10 +9,8 @@ class ChattingShimmer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Shimmer(
-      duration: const Duration(seconds: 5),
-      color: Colors.white,
+      duration: const Duration(seconds: 2),
       enabled: true,
-      direction: const ShimmerDirection.fromLTRB(),
       child: SizedBox(
         height: Get.height * 0.80,
         child: SingleChildScrollView(

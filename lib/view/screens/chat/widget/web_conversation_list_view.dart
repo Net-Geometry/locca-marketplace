@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -183,6 +184,49 @@ class WebConversationListView extends StatelessWidget {
           ),
         )),
       ),
-    ) : Center(child: Text('no_conversation_found'.tr)) : const Center(child: CircularProgressIndicator());
+    ) : Center(child: Text('no_conversation_found'.tr)) : const ConversationShimmer();
+  }
+}
+
+class ConversationShimmer extends StatelessWidget {
+  const ConversationShimmer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 3,
+      itemBuilder: (context, index) {
+        return Container(
+          margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+          ),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: Padding(
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              child: Row(children: [
+
+                ClipOval(child: Container(height: 50, width: 50, color: Colors.grey[300])),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                  Container(height: 10, width: Get.width * 0.5, color: Colors.grey[300]),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                  Container(height: 10, width: Get.width * 0.3, color: Colors.grey[300]),
+
+                ])),
+              ]),
+            ),
+          ),
+        );
+      }
+    );
   }
 }
