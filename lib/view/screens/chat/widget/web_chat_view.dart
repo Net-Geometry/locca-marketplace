@@ -162,7 +162,6 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                               ),
 
 
-
                               /// TabBarView
                               SizedBox(
                                 height: MediaQuery.of(context).size.height * 0.5,
@@ -201,7 +200,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                 ),
                 const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                /// Chat
+                /// ChatView
                 Expanded(
                   child: Container(
                     width: MediaQuery.of(context).size.width,
@@ -306,102 +305,109 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
 
                       /// Message Input
                       if(widget.chatController.notificationBody != null) Container(
-                        color: Theme.of(context).cardColor,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                          border: Border.all(color: Theme.of(context).primaryColor.withOpacity(.2)),
+                        ),
+
                         child: Column(children: [
 
-                          GetBuilder<ChatController>(builder: (chatController) {
+                          Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                            return chatController.chatImage.isNotEmpty ? SizedBox(height: 100,
-                              child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  itemCount: chatController.chatImage.length,
-                                  itemBuilder: (BuildContext context, index){
-                                    return  chatController.chatImage.isNotEmpty ? Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: Stack(children: [
+                            Expanded(
+                              child: Padding(
+                                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                                child: Column(
+                                  children: [
 
-                                        Container(width: 100, height: 100,
-                                          decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
-                                          child: ClipRRect(
-                                            borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
-                                            child: Image.memory(
-                                              chatController.chatRawImage[index], width: 100, height: 100, fit: BoxFit.cover,
-                                            ),
-                                          ),
-                                        ),
-
-                                        Positioned(top:0, right:0,
-                                          child: InkWell(
-                                            onTap : () => chatController.removeImage(index, _inputMessageController.text.trim()),
-                                            child: Container(
-                                              decoration: const BoxDecoration(
-                                                  color: Colors.white,
-                                                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
-                                              ),
-                                              child: const Padding(
-                                                padding: EdgeInsets.all(4.0),
-                                                child: Icon(Icons.clear, color: Colors.red, size: 15),
-                                              ),
-                                            ),
-                                          ),
-                                        )],
+                                    TextField(
+                                      inputFormatters: [LengthLimitingTextInputFormatter(Dimensions.messageInputLength)],
+                                      controller: _inputMessageController,
+                                      textCapitalization: TextCapitalization.sentences,
+                                      style: robotoRegular,
+                                      keyboardType: TextInputType.multiline,
+                                      maxLines: null,
+                                      decoration: InputDecoration(
+                                        border: InputBorder.none,
+                                        hintText: 'start_a_new_message'.tr,
+                                        hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeSmall),
                                       ),
-                                    ) : const SizedBox();
-                                  }),
-                            ) : const SizedBox();
-                          }),
+                                      onSubmitted: (String newText) {
+                                        if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
+                                          Get.find<ChatController>().toggleSendButtonActivity();
+                                        }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
+                                          Get.find<ChatController>().toggleSendButtonActivity();
+                                        }
+                                      },
+                                      onChanged: (String newText) {
+                                        if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
+                                          Get.find<ChatController>().toggleSendButtonActivity();
+                                        }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
+                                          Get.find<ChatController>().toggleSendButtonActivity();
+                                        }
+                                      },
+                                    ),
 
-                          Row(children: [
+                                    GetBuilder<ChatController>(builder: (chatController) {
+                                      return chatController.chatImage.isNotEmpty ? SizedBox(height: 100,
+                                        child: ListView.builder(
+                                            scrollDirection: Axis.horizontal,
+                                            itemCount: chatController.chatImage.length,
+                                            itemBuilder: (BuildContext context, index){
+                                              return  chatController.chatImage.isNotEmpty ? Padding(
+                                                padding: const EdgeInsets.only(top: 8.0, right: 8.0, bottom: 8.0),
+                                                child: Stack(children: [
+
+                                                  Container(width: 100, height: 100,
+                                                    decoration: const BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(20))),
+                                                    child: ClipRRect(
+                                                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault)),
+                                                      child: Image.memory(
+                                                        chatController.chatRawImage[index], width: 100, height: 100, fit: BoxFit.cover,
+                                                      ),
+                                                    ),
+                                                  ),
+
+                                                  Positioned(top:0, right:0,
+                                                    child: InkWell(
+                                                      onTap : () => chatController.removeImage(index, _inputMessageController.text.trim()),
+                                                      child: Container(
+                                                        decoration: const BoxDecoration(
+                                                            color: Colors.white,
+                                                            borderRadius: BorderRadius.all(Radius.circular(Dimensions.paddingSizeDefault))
+                                                        ),
+                                                        child: const Padding(
+                                                          padding: EdgeInsets.all(4.0),
+                                                          child: Icon(Icons.clear, color: Colors.red, size: 15),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  )],
+                                                ),
+                                              ) : const SizedBox();
+                                            }),
+                                      ) : const SizedBox();
+                                    }),
+
+                                  ],
+                                ),
+                              ),
+                            ),
 
                             InkWell(
                               onTap: () async {
                                 Get.find<ChatController>().pickImage(false);
                               },
                               child: Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                                child: Image.asset(Images.image, width: 25, height: 25, color: Theme.of(context).hintColor),
-                              ),
-                            ),
-
-                            SizedBox(
-                              height: 25,
-                              child: VerticalDivider(width: 0, thickness: 1, color: Theme.of(context).hintColor),
-                            ),
-                            const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                            Expanded(
-                              child: TextField(
-                                inputFormatters: [LengthLimitingTextInputFormatter(Dimensions.messageInputLength)],
-                                controller: _inputMessageController,
-                                textCapitalization: TextCapitalization.sentences,
-                                style: robotoRegular,
-                                keyboardType: TextInputType.multiline,
-                                maxLines: null,
-                                decoration: InputDecoration(
-                                  border: InputBorder.none,
-                                  hintText: 'type_here'.tr,
-                                  hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeLarge),
-                                ),
-                                onSubmitted: (String newText) {
-                                  if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
-                                    Get.find<ChatController>().toggleSendButtonActivity();
-                                  }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
-                                    Get.find<ChatController>().toggleSendButtonActivity();
-                                  }
-                                },
-                                onChanged: (String newText) {
-                                  if(newText.trim().isNotEmpty && !Get.find<ChatController>().isSendButtonActive) {
-                                    Get.find<ChatController>().toggleSendButtonActivity();
-                                  }else if(newText.isEmpty && Get.find<ChatController>().isSendButtonActive) {
-                                    Get.find<ChatController>().toggleSendButtonActivity();
-                                  }
-                                },
+                                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall),
+                                child: Image.asset(Images.image, width: 25, height: 25, color: widget.chatController.chatImage.isNotEmpty ? Theme.of(context).primaryColor : Theme.of(context).hintColor,),
                               ),
                             ),
 
                             GetBuilder<ChatController>(builder: (chatController) {
                               return chatController.isLoading ? const Padding(
-                                padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                padding: EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeSmall),
                                 child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()),
                               ) : InkWell(
                                 onTap: () async {
@@ -416,9 +422,9 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                   }
                                 },
                                 child: Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeSmall),
                                   child: Image.asset(
-                                    Images.send, width: 25, height: 25,
+                                    Images.sendIconWeb, width: 25, height: 25,
                                     color: chatController.isSendButtonActive ? Theme.of(context).primaryColor : Theme.of(context).hintColor,
                                   ),
                                 ),
