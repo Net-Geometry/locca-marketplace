@@ -399,7 +399,8 @@ class CheckoutButton extends StatelessWidget {
               ]) : const SizedBox(),
 
               ResponsiveHelper.isDesktop(context) ? const Divider(height: 1) : const SizedBox(),
-              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeExtraSmall) : const SizedBox(),
+              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
               Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                 child: Row(

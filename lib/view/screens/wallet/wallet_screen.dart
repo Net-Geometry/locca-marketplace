@@ -41,7 +41,7 @@ class _WalletScreenState extends State<WalletScreen> {
     print('------------fund status : ${widget.fundStatus}');
 
     if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
-      Future.delayed(const Duration(seconds: 2), () => Get.dialog(AddFundDialogue(status: widget.fundStatus)));
+      Future.delayed(const Duration(seconds: 2), () => Get.dialog(Center(child: AddFundDialogue(status: widget.fundStatus))));
     }
 
 

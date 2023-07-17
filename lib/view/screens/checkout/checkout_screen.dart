@@ -1443,6 +1443,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
+                partialPayment: orderController.isPartialPay ? 1 : 0,
               ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
             }else{
 

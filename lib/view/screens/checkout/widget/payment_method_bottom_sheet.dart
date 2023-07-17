@@ -94,7 +94,10 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                     onTap: () {
                       if(canSelectWallet) {
                         orderController.setPaymentMethod(1);
-                      }else{
+                      } else if(orderController.isPartialPay){
+                        showCustomSnackBar('you_can_not_user_wallet_in_partial_payment'.tr);
+                        Get.back();
+                      } else{
                         showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
                         Get.back();
                       }
