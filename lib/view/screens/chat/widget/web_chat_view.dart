@@ -300,7 +300,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                             },
                           ),
                         ),
-                      ) : Center(child: Text('no_message_found'.tr)) : const ChattingShimmer() :  Center(child: Text('no_message_found'.tr))),
+                      ) : Center(child: Text('no_message_found'.tr)) : const ChattingShimmer() :  Center(child: Text('no_conversation_selected'.tr))),
 
 
                       /// Message Input
@@ -417,6 +417,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                       conversationID: chatController.notificationBody!.conversationId, index: chatController.notificationBody!.index,
                                     );
                                     _inputMessageController.clear();
+                                    await Get.find<ChatController>().getConversationList(1);
                                   }else {
                                     showCustomSnackBar('write_something'.tr);
                                   }

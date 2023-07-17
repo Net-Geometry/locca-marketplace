@@ -956,5 +956,6 @@
   "spent_your_wallet_money": "Spent your wallet money",
   "messages" : "Messages",
   "search_" : "Search...",
-  "start_a_new_message" : "Start a new message"
+  "start_a_new_message" : "Start a new message",
+  "no_conversation_selected" : "No conversation selected"
 }

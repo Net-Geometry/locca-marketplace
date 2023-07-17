@@ -936,5 +936,6 @@
   "cart_list": "Lista de carritos",
   "messages" : "Mensajes",
   "search_" : "Buscar...",
-  "start_a_new_message" : "Iniciar un nuevo mensaje"
+  "start_a_new_message" : "Iniciar un nuevo mensaje",
+  "no_conversation_selected" : "No hay conversación seleccionada"
 }

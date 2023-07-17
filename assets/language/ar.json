@@ -945,5 +945,6 @@
   "cart_list": "قائمة عربة التسوق",
   "messages": "رسائل",
   "search_" : "بحث...",
-  "start_a_new_message" : "ابدأ رسالة جديدة"
+  "start_a_new_message" : "ابدأ رسالة جديدة",
+  "no_conversation_selected" : "لم يتم تحديد أي محادثة"
 }

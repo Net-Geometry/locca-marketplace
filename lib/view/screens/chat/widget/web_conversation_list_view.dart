@@ -146,8 +146,8 @@ class WebConversationListView extends StatelessWidget {
                               ) : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                              user != null ? Text(
-                                type!.tr,
+                              conversation!.conversations![index]!.lastMessage != null ? Text(
+                                conversation!.conversations![index]!.lastMessage!.message ?? '',
                                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                               ) : const SizedBox(),
                             ])),
@@ -155,10 +155,9 @@ class WebConversationListView extends StatelessWidget {
                         ),
 
                         Positioned(
-                          right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
+                          right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 15, left: Get.find<LocalizationController>().isLtr ? null : 5,
                           child: Text(
-                            DateConverter.localDateToIsoStringAMPM(DateConverter.dateTimeStringToDate(
-                                conversation!.conversations![index]!.lastMessageTime!)),
+                            DateConverter.convertOnlyTodayTime(conversation!.conversations![index]!.lastMessageTime!),
                             style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
                           ),
                         ),
@@ -166,7 +165,7 @@ class WebConversationListView extends StatelessWidget {
                         GetBuilder<UserController>(builder: (userController) {
                           return (userController.userInfoModel != null && userController.userInfoModel!.userInfo != null
                               && conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
-                              && conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 5, left: Get.find<LocalizationController>().isLtr ? null : 5,
+                              && conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 8, left: Get.find<LocalizationController>().isLtr ? null : 5,
                             child: Container(
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),

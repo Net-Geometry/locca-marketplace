@@ -933,5 +933,6 @@
   "type_your_address_here_to_pick_form_map": "ফর্ম ম্যাপ বাছাই করতে এখানে আপনার ঠিকানা টাইপ করুন",
   "messages" : "বার্তা",
   "search_" : "অনুসন্ধান করুন...",
-  "start_a_new_message" : "একটি নতুন বার্তা শুরু করুন"
+  "start_a_new_message" : "একটি নতুন বার্তা শুরু করুন",
+  "no_conversation_selected" : "কোন কথোপকথন নির্বাচিত হয়নি"
 }
