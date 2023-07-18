@@ -23,4 +23,8 @@ class WalletRepo {
     );
   }
 
+  Future<Response> getWalletBonusList() async {
+    return await apiClient.getData(AppConstants.walletBonusUri);
+  }
+
 }

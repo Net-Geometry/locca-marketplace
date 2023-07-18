@@ -215,4 +215,5 @@ class Images {
   static const String storeLocationIcon = 'assets/image/store_location_icon.png';
   static const String storeDeliveryTimeIcon = 'assets/image/store_delivery_time_icon.png';
   static const String partialWallet = 'assets/image/partial_wallet.png';
+  static const String walletBonus = 'assets/image/wallet_bonus.png';
 }

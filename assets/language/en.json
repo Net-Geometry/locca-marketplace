@@ -969,5 +969,9 @@
   "do_you_want_to_cancel_this_add_fund": "Do you want to cancel this add fund?",
   "cancel_add_fund": "Cancel Add Fund",
   "your_have_balance_in_your_wallet": "Your have balance in your wallet",
-  "you_can_not_user_wallet_in_partial_payment": "You can't user wallet in partial payment"
+  "you_can_not_user_wallet_in_partial_payment": "You can't user wallet in partial payment",
+  "valid_till": "Valid till",
+  "and_enjoy": "and enjoy",
+  "bonus": "bonus",
+  "add_fund_to_wallet_minimum": "Add Fund to Wallet minimum"
 }
