@@ -914,7 +914,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                             ),
                             child: Text(
-                              order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : order.paymentMethod == 'wallet' ? 'wallet_payment'.tr : 'digital_payment'.tr,
+                              order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : order.paymentMethod == 'wallet' ? 'wallet_payment'.tr 
+                                  : order.paymentMethod == 'partial_payment' ? 'partial_payment'.tr : 'digital_payment'.tr,
                               style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
                             ),
                           ),
@@ -1269,8 +1270,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             ),
                           ])),
 
-                          (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded')
-                              ? Row(children: [
+                          (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled'
+                          && order.orderStatus != 'refunded') ? Row(children: [
 
                             InkWell(
                               onTap: () async{
@@ -1316,7 +1317,10 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         Row(children: [
 
                           Image.asset(
-                            order.paymentMethod == 'cash_on_delivery' ? Images.codIcon : order.paymentMethod == 'wallet' ? Images.wallet : Images.digitalPayment,
+                            order.paymentMethod == 'cash_on_delivery' ? Images.codIcon
+                                : order.paymentMethod == 'wallet' ? Images.wallet
+                                : order.paymentMethod == 'partial_payment' ? Images.partialWallet
+                                : Images.digitalPayment,
                             width: 20, height: 20,
                             color: Theme.of(context).textTheme.bodyMedium!.color,
                           ),
@@ -1325,7 +1329,9 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           Expanded(
                             child: Text(
                               order.paymentMethod == 'cash_on_delivery' ? 'cash'.tr
-                                  : order.paymentMethod == 'wallet' ? 'wallet'.tr : 'digital'.tr,
+                                  : order.paymentMethod == 'wallet' ? 'wallet'.tr
+                                  : order.paymentMethod == 'partial_payment' ? 'partial_payment'.tr
+                                  : 'digital'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                             ),
                           ),

@@ -25,6 +25,9 @@ class PaymentMethodBottomSheet extends StatefulWidget {
 
 class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   bool canSelectWallet = true;
+  bool notHideCod = true;
+  bool notHideWallet = true;
+  bool notHideDigital = true;
 
   @override
   void initState() {
@@ -33,6 +36,19 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
     double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
     if(walletBalance < widget.totalPrice){
       canSelectWallet = false;
+    }
+    if(Get.find<OrderController>().isPartialPay){
+      notHideWallet = false;
+      if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'cod'){
+        notHideCod = true;
+        notHideDigital = false;
+      } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'digital_payment'){
+        notHideCod = false;
+        notHideDigital = true;
+      } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'both'){
+        notHideCod = true;
+        notHideDigital = true;
+      }
     }
   }
   @override
@@ -74,7 +90,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Row(children: [
-                widget.isCashOnDeliveryActive ? Expanded(
+                widget.isCashOnDeliveryActive && notHideCod ? Expanded(
                   child: PaymentButtonNew(
                     icon: Images.codIcon,
                     title: 'cash_on_delivery'.tr,
@@ -84,9 +100,9 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                     },
                   ),
                 ) : const SizedBox(),
-                SizedBox(width: widget.isCashOnDeliveryActive ? Dimensions.paddingSizeLarge : 0),
+                SizedBox(width: widget.isCashOnDeliveryActive && notHideCod ? Dimensions.paddingSizeLarge : 0),
 
-                widget.storeId == null && widget.isWalletActive ? Expanded(
+                widget.storeId == null && widget.isWalletActive && notHideWallet ? Expanded(
                   child: PaymentButtonNew(
                     icon: Images.wallet,
                     title: 'wallet_payment'.tr,
@@ -108,16 +124,16 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
               ]),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              widget.storeId == null && widget.isDigitalPaymentActive ? Row(children: [
+              widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Row(children: [
                 Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 Text(
                   'faster_and_secure_way_to_pay_bill'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                 ),
               ]) : const SizedBox(),
-              SizedBox(height: widget.storeId == null && widget.isDigitalPaymentActive ? Dimensions.paddingSizeLarge : 0),
+              SizedBox(height: widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Dimensions.paddingSizeLarge : 0),
 
-              widget.storeId == null && widget.isDigitalPaymentActive ? ListView.builder(
+              widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? ListView.builder(
                 itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),

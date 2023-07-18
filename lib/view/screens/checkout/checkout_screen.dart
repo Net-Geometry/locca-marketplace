@@ -105,6 +105,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
       Get.find<OrderController>().getDmTipMostTapped();
 
+      if(Get.find<OrderController>().isPartialPay){
+        Get.find<OrderController>().changePartialPayment(isUpdate: false);
+      }
+
       Get.find<LocationController>().getZone(
           Get.find<LocationController>().getUserAddress()!.latitude,
           Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
@@ -1383,14 +1387,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             if(widget.storeId == null){
 
-              if(orderController.paymentMethodIndex == 1){
-                print('---------in wallet payment');
-                double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
-                print('-----=====--- $walletBalance /// ---===--- $total');
-                if(walletBalance < total){
-                  print('-----wallet balance is not sufficent------');
-                }
-              }
               List<Cart> carts = [];
               for (int index = 0; index < _cartList!.length; index++) {
                 CartModel cart = _cartList![index]!;

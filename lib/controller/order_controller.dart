@@ -119,9 +119,11 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void changePartialPayment(){
+  void changePartialPayment({bool isUpdate = true}){
     _isPartialPay = !_isPartialPay;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void showTipsField(){
