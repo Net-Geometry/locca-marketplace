@@ -66,17 +66,13 @@ class _AddressScreenState extends State<AddressScreen> {
                   physics: const AlwaysScrollableScrollPhysics(),
                   child: Column(
                     children: [
-                      ResponsiveHelper.isDesktop(context) ? Container(
-                        height: 64,
-                        color: Theme.of(context).primaryColor.withOpacity(0.10),
-                        child: Center(child: Text('address'.tr, style: robotoMedium)),
-                      ) : const SizedBox(),
+                      WebScreenTitleWidget(title: 'address'.tr),
                       Center(child: FooterView(
                         child: SizedBox(
                           width: Dimensions.webMaxWidth,
                           child: Column(
                             children: [
-                              WebScreenTitleWidget(title: 'address'.tr),
+                              ResponsiveHelper.isDesktop(context) ? const SizedBox( height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
                               // locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
                               //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -175,7 +171,6 @@ class _AddressScreenState extends State<AddressScreen> {
                                   },
                                 ),
                               ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),
-
                             ],
                           ),
                         ),

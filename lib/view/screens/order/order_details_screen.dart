@@ -169,33 +169,82 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Stack(
                 children: [
 
-                ResponsiveHelper.isDesktop(context) ?
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  ResponsiveHelper.isDesktop(context) ?
+                  Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-/*                            SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                            ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
-                            && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
-                            && order.orderStatus != 'refund_request_canceled' ) ? 280 : 140 :
-                        parcel || prescriptionOrder || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery')
-                            || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce')
-                            || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy')
-                            ? 140 : 0),*/
+                        Column( children: [
+                          DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+                          ? ongoing ? Column(children: [
 
+                            ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
+                              order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                                  ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
+                            )),
+                            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                        Text('general_info'.tr, style: robotoMedium),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
+                            Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Center(
+                              child: Row(mainAxisSize: MainAxisSize.min, children: [
+
+                                Text(
+                                  DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
+                                      : '${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
+                                      '- ${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                Text('min'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                              ]),
+                            ),
+                            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                          ]) : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 150, width: double.infinity) : const SizedBox(),
+
+                          parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}', height: 160)) : const SizedBox(),
+
+                          prescriptionOrder ? ongoing ? Image.asset(
+                            order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                            ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity)
+                            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                            : const SizedBox(),
+
+                          orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
+                            ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                            : const SizedBox(),
+
+                          orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
+                            ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                            : const SizedBox(),
+
+                          orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
+                            ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                            : const SizedBox(),
+
+                        ]),
+
+                        ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+                        ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
+                        ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
                         Container(
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+                            borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+                            boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
                           ),
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge ),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                            !ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
+                            !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeLarge) :  const SizedBox(),
 
                             Row(children: [
                               Text(parcel ? 'delivery_id'.tr : 'order_id'.tr, style: robotoRegular),
@@ -244,7 +293,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                 ),
                               ),
                             ]),
-
                             Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
 
                             Padding(
@@ -272,18 +320,18 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                             ),
 
                             Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                                ? Column(children: [
-                                  Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
+                              ? Column(children: [
+                                Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
 
-                                  Row(children: [
-                                    Text('${'cutlery'.tr}: ', style: robotoRegular),
-                                    const Expanded(child: SizedBox()),
+                                Row(children: [
+                                  Text('${'cutlery'.tr}: ', style: robotoRegular),
+                                  const Expanded(child: SizedBox()),
 
-                                    Text(
-                                      order.cutlery! ? 'yes'.tr : 'no'.tr,
-                                      style: robotoRegular,
-                                    ),
-                                  ]),
+                                  Text(
+                                    order.cutlery! ? 'yes'.tr : 'no'.tr,
+                                    style: robotoRegular,
+                                  ),
+                                ]),
                             ]) : const SizedBox(),
 
                             order.unavailableItemNote != null ? Column(
@@ -327,14 +375,12 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                 ),
                               ),
-
                             ]) : const SizedBox(),
 
                             (order.orderStatus == 'refund_requested' || order.orderStatus == 'refund_request_canceled') ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
 
                               order.orderStatus == 'refund_requested' ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
                                 RichText(text: TextSpan(children: [
                                   TextSpan(text: '${'refund_note'.tr}:', style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
                                   TextSpan(text: '(${(order.refund != null) ? order.refund!.customerReason : ''})', style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
@@ -377,25 +423,271 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ]),
                         ),
 
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-                        Text('delivery_details'.tr, style: robotoMedium),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                        (!parcel && order.store != null) ? Container(
+                        !ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
+                        !ResponsiveHelper.isDesktop(context) ? (parcel || orderController.orderDetails!.isNotEmpty) ? Container(
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: parcel ? Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                            DetailsWidget(title: 'sender_details'.tr, address: order.deliveryAddress),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                            DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
+                          ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                            Text('item_info'.tr, style: robotoMedium),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            ListView.builder(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: orderController.orderDetails!.length,
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                              itemBuilder: (context, index) {
+                                return OrderItemWidget(order: order, orderDetails: orderController.orderDetails![index]);
+                              },
+                            ),
+                          ]),
+                        ) : const SizedBox() : const SizedBox(),
+
+
+                        (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                            && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+
+                        (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                            && order.orderAttachment!.isNotEmpty )  ? Text('prescription'.tr, style: robotoMedium) :  const SizedBox(),
+
+                        (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                            && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+
+                        (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                            && order.orderAttachment!.isNotEmpty) ? Container(
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+                                boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+                              ),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            !ResponsiveHelper.isDesktop(context) ? Text('prescription'.tr, style: robotoRegular) : const SizedBox(),
+                            !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+                              SizedBox(child: GridView.builder(
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  childAspectRatio: 1,
+                                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
+                                  mainAxisSpacing: 10,
+                                  crossAxisSpacing: 5,
+                                ),
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: order.orderAttachment!.length,
+                                itemBuilder: (BuildContext context, index) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(right: 8),
+                                    child: InkWell(
+                                      onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
+                                      child: Center(child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                        child: CustomImage(
+                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
+                                          width: 100, height: 100,
+                                        ),
+                                      )),
+                                    ),
+                                  );
+                                }),
+                              ),
+
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                            SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
+                                && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
+
+                            (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text('additional_note'.tr, style: robotoRegular),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                              InkWell(
+                                onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.orderNote), fromOrderDetails: true)),
+                                child: Text(
+                                  order.orderNote!, overflow: TextOverflow.ellipsis, maxLines: 3,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                ),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+                            ]) : const SizedBox(),
+                          ]),
+                        ) : const SizedBox(),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+                        (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? Text('delivery_man_details'.tr, style: robotoMedium) :  const SizedBox(),
+                        (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+                        order.deliveryMan != null ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+                            boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
                           ),
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text('delivery_man_details'.tr, style: robotoMedium),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Row(children: [
+
+                              ClipOval(child: CustomImage(
+                                image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${order.deliveryMan!.image}',
+                                height: 35, width: 35, fit: BoxFit.cover,
+                              )),
+                              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                Text(
+                                  '${order.deliveryMan!.fName} ${order.deliveryMan!.lName}', maxLines: 1, overflow: TextOverflow.ellipsis,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                ),
+                                RatingBar(
+                                  rating: order.deliveryMan!.avgRating, size: 10,
+                                  ratingCount: order.deliveryMan!.ratingCount,
+                                ),
+                              ])),
+
+                              (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded')
+                                  ? Row(children: [
+
+                                InkWell(
+                                  onTap: () async{
+                                    _timer?.cancel();
+                                    await Get.toNamed(RouteHelper.getChatRoute(
+                                      notificationBody: NotificationBody(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
+                                      user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, image: order.deliveryMan!.image),
+                                    ));
+                                    _startApiCall();
+                                  },
+                                  child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                InkWell(
+                                  onTap: () async {
+                                    if(await canLaunchUrlString('tel:${order.deliveryMan!.phone}')) {
+                                      launchUrlString('tel:${order.deliveryMan!.phone}', mode: LaunchMode.externalApplication);
+                                    }else {
+                                      showCustomSnackBar('${'can_not_launch'.tr} ${order.deliveryMan!.phone}');
+                                    }
+                                  },
+                                  child: Image.asset(Images.phoneOrderDetails, height: 20, width: 20),
+                                ),
+
+                              ]) : const SizedBox(),
+
+                            ]),
+                          ]),
+                        ) : const SizedBox(),
+                        SizedBox(height: order.deliveryMan != null ? Dimensions.paddingSizeLarge : 0),
+
+                        (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+                            && order.orderAttachment!.isNotEmpty) ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text('prescription'.tr, style: robotoRegular),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                            SizedBox(
+                              child: GridView.builder(
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    childAspectRatio: 1,
+                                    crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
+                                    mainAxisSpacing: 10,
+                                    crossAxisSpacing: 5,
+                                  ),
+                                  shrinkWrap: true,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemCount: order.orderAttachment!.length,
+                                  itemBuilder: (BuildContext context, index) {
+                                    return Padding(
+                                      padding: const EdgeInsets.only(right: 8),
+                                      child: InkWell(
+                                        onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
+                                        child: Center(child: ClipRRect(
+                                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                          child: CustomImage(
+                                            image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
+                                            width: 100, height: 100,
+                                          ),
+                                        )),
+                                      ),
+                                    );
+                                  }),
+                            ),
+
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                            SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
+                                && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
+
+                            (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text('additional_note'.tr, style: robotoRegular),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                              InkWell(
+                                onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.orderNote), fromOrderDetails: true)),
+                                child: Text(
+                                  order.orderNote!, overflow: TextOverflow.ellipsis, maxLines: 3,
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                ),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+                            ]) : const SizedBox(),
+                          ]),
+                        ) : const SizedBox(),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                        ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+                        (parcel &&  ResponsiveHelper.isDesktop(context)) ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+                            boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                            DetailsWidget(title: 'sender_details'.tr, address: order.deliveryAddress),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                            DetailsWidget(title: 'receiver_details'.tr, address: order.receiverDetails),
+                          ]),
+                        ) : const SizedBox(),
+
+                        (!parcel && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+                        (!parcel && ResponsiveHelper.isDesktop(context)) ? Text('delivery_details'.tr, style: robotoMedium) :  const SizedBox(),
+                        (!parcel && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+
+                        (!parcel && order.store != null) ? Container(
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).cardColor,
+                            borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+                            boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+                          ),
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            !ResponsiveHelper.isDesktop(context) ? Text('delivery_details'.tr, style: robotoMedium) : const SizedBox(),
+                            !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                             DeliveryDetails(from: true, address: order.store!.address),
+
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                             DeliveryDetails(from: false, address: order.deliveryAddress!.address),
                           ]),
                         ) : const SizedBox(),
                         SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
 
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
                         Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                         Container(
@@ -412,7 +704,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                               child: Text('no_restaurant_data_found'.tr, maxLines: 1, overflow: TextOverflow.ellipsis,
                                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             )) : Row(children: [
-
                               ClipOval(child: CustomImage(
                                 image: parcel ? '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}'
                                     : '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${order.store!.logo}',
@@ -509,133 +800,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ]),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
-
-
-
-                        (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-                        && order.orderAttachment!.isNotEmpty) ? Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text('prescription'.tr, style: robotoRegular),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                            SizedBox(
-                              child: GridView.builder(
-                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    childAspectRatio: 1,
-                                    crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
-                                    mainAxisSpacing: 10,
-                                    crossAxisSpacing: 5,
-                                  ),
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemCount: order.orderAttachment!.length,
-                                  itemBuilder: (BuildContext context, index) {
-                                    return Padding(
-                                      padding: const EdgeInsets.only(right: 8),
-                                      child: InkWell(
-                                        onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
-                                        child: Center(child: ClipRRect(
-                                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                          child: CustomImage(
-                                            image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
-                                            width: 100, height: 100,
-                                          ),
-                                        )),
-                                      ),
-                                    );
-                                  }),
-                            ),
-
-                            const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                            SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
-                                && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
-
-                            (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                              Text('additional_note'.tr, style: robotoRegular),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                              InkWell(
-                                onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.orderNote), fromOrderDetails: true)),
-                                child: Text(
-                                  order.orderNote!, overflow: TextOverflow.ellipsis, maxLines: 3,
-                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                ),
-                              ),
-                              const SizedBox(height: Dimensions.paddingSizeLarge),
-                            ]) : const SizedBox(),
-                          ]),
-                        ) : const SizedBox(),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        order.deliveryMan != null ? Container(
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-                          ),
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                            Text('delivery_man_details'.tr, style: robotoMedium),
-                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                            Row(children: [
-
-                              ClipOval(child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${order.deliveryMan!.image}',
-                                height: 35, width: 35, fit: BoxFit.cover,
-                              )),
-                              const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                              Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text(
-                                  '${order.deliveryMan!.fName} ${order.deliveryMan!.lName}', maxLines: 1, overflow: TextOverflow.ellipsis,
-                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                ),
-                                RatingBar(
-                                  rating: order.deliveryMan!.avgRating, size: 10,
-                                  ratingCount: order.deliveryMan!.ratingCount,
-                                ),
-                              ])),
-
-                              (order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded')
-                                  ? Row(children: [
-
-                                InkWell(
-                                  onTap: () async{
-                                    _timer?.cancel();
-                                    await Get.toNamed(RouteHelper.getChatRoute(
-                                      notificationBody: NotificationBody(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
-                                      user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, image: order.deliveryMan!.image),
-                                    ));
-                                    _startApiCall();
-                                  },
-                                  child: Image.asset(Images.chatOrderDetails, height: 20, width: 20),
-                                ),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                InkWell(
-                                  onTap: () async {
-                                    if(await canLaunchUrlString('tel:${order.deliveryMan!.phone}')) {
-                                      launchUrlString('tel:${order.deliveryMan!.phone}', mode: LaunchMode.externalApplication);
-                                    }else {
-                                      showCustomSnackBar('${'can_not_launch'.tr} ${order.deliveryMan!.phone}');
-                                    }
-                                  },
-                                  child: Image.asset(Images.phoneOrderDetails, height: 20, width: 20),
-                                ),
-
-                              ]) : const SizedBox(),
-
-                            ]),
-                          ]),
-                        ) : const SizedBox(),
-                        SizedBox(height: order.deliveryMan != null ? Dimensions.paddingSizeLarge : 0),
-
                       ]) ,
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -652,7 +816,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                           ),
                           child: Column(
                             children: [
-                              parcel || orderController.orderDetails!.isNotEmpty ? Container(
+                              (ResponsiveHelper.isDesktop(context) && orderController.orderDetails!.isNotEmpty) ? Container(
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
                                   boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -786,71 +950,71 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         ),
                       )
                     ),
-                  ],
-                ) : const SizedBox(),
+                    ],
+                  ) : const SizedBox(),
 
-
-              !ResponsiveHelper.isDesktop(context) ?
-              Column(children: [
-                DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                    ? ongoing ? Column(children: [
-
-                      ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
-                        order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
-                            ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
-                      )),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                      Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
-                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                      Center(
-                        child: Row(mainAxisSize: MainAxisSize.min, children: [
-
-                          Text(
-                            DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
-                                : '${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
-                                '- ${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
-                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                          Text('min'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
-                        ]),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                    ]) : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 150, width: double.infinity) : const SizedBox(),
-
-                    parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}', height: 160)) : const SizedBox(),
-
-                    prescriptionOrder ? ongoing ? Image.asset(
-                      order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
-                          ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity,
-                    )
-                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-                        : const SizedBox(),
-
-                    orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
-                        ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-                        : const SizedBox(),
-
-                    orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
-                        ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-                        : const SizedBox(),
-
-                    orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
-                        ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-                        : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-                        : const SizedBox(),
-
-                  ]) : const SizedBox(),
 
                   !ResponsiveHelper.isDesktop(context) ?
-                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Column(children: [
+                    DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+                      ? ongoing ? Column(children: [
 
+                        ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
+                          order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                              ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
+                        )),
+                        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                        Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                        Center(
+                          child: Row(mainAxisSize: MainAxisSize.min, children: [
+
+                            Text(
+                              DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
+                                  : '${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
+                                  '- ${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
+                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
+                            ),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                            Text('min'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
+                          ]),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      ]) : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 150, width: double.infinity) : const SizedBox(),
+
+                      parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}', height: 160)) : const SizedBox(),
+
+                      prescriptionOrder ? ongoing ? Image.asset(
+                        order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
+                            ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity,
+                      )
+                          : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                          : const SizedBox(),
+
+                      orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
+                          ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                          : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                          : const SizedBox(),
+
+                      orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
+                          ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                          : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                          : const SizedBox(),
+
+                      orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
+                          ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
+                          : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
+                          : const SizedBox(),
+
+                      ]) : const SizedBox(),
+                  
+
+                  !ResponsiveHelper.isDesktop(context) ?
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
                         ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
                         && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
@@ -947,18 +1111,18 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         ),
 
                         Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-                            ? Column(children: [
-                          const Divider(height: Dimensions.paddingSizeLarge),
+                          ? Column(children: [
+                            const Divider(height: Dimensions.paddingSizeLarge),
 
-                          Row(children: [
-                            Text('${'cutlery'.tr}: ', style: robotoRegular),
-                            const Expanded(child: SizedBox()),
+                            Row(children: [
+                              Text('${'cutlery'.tr}: ', style: robotoRegular),
+                              const Expanded(child: SizedBox()),
 
-                            Text(
-                              order.cutlery! ? 'yes'.tr : 'no'.tr,
-                              style: robotoRegular,
-                            ),
-                          ]),
+                              Text(
+                                order.cutlery! ? 'yes'.tr : 'no'.tr,
+                                style: robotoRegular,
+                              ),
+                            ]),
                         ]) : const SizedBox(),
 
                         order.unavailableItemNote != null ? Column(
