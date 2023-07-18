@@ -222,4 +222,5 @@ class Images {
   static const String whatsapp = 'assets/image/whatsapp_icon.png';
   static const String messenger = 'assets/image/messenger_icon.png';
   static const String copyCoupon = 'assets/image/copy_coupon.png';
+  static const String partialWallet = 'assets/image/partial_wallet.png';
 }

@@ -1,9 +1,11 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/wallet_model.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 
 class WalletController extends GetxController implements GetxService{
   final WalletRepo walletRepo;
@@ -14,11 +16,30 @@ class WalletController extends GetxController implements GetxService{
   int _offset = 1;
   int? _pageSize;
   bool _isLoading = false;
+  String? _digitalPaymentName;
+  bool _amountEmpty = true;
 
   List<Transaction>? get transactionList => _transactionList;
   int? get popularPageSize => _pageSize;
   bool get isLoading => _isLoading;
   int get offset => _offset;
+  String? get digitalPaymentName => _digitalPaymentName;
+  bool get amountEmpty => _amountEmpty;
+
+
+  void changeDigitalPaymentName(String name, {bool isUpdate = true}){
+    _digitalPaymentName = name;
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void isTextFieldEmpty(String value, {bool isUpdate = true}){
+    _amountEmpty = value.isNotEmpty;
+    if(isUpdate) {
+      update();
+    }
+  }
 
   void setOffset(int offset) {
     _offset = offset;
@@ -76,6 +97,24 @@ class WalletController extends GetxController implements GetxService{
       getWalletTransactionList('1', true, fromWallet);
       Get.find<UserController>().getUserInfo();
       showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<void> addFundToWallet(double amount, String paymentMethod) async {
+    _isLoading = true;
+    update();
+    Response response = await walletRepo.addFundToWallet(amount, paymentMethod);
+    if (response.statusCode == 200) {
+      Get.back();
+      print('---------sssss-------> ${response.body['redirect_link']}');
+      Get.to(PaymentWebViewScreen(orderModel: OrderModel(), isCashOnDelivery: false, addFundUrl: response.body['redirect_link']));
+      // getWalletTransactionList('1', true, true);
+      // Get.find<UserController>().getUserInfo();
+      // showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
     } else {
       ApiChecker.checkApi(response);
     }

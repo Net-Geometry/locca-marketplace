@@ -9,8 +9,10 @@ class AppConstants {
 
   static const String fontFamily = 'Roboto';
   static const bool payInWevView = false;
+  static const int balanceInputLen = 10;
 
   static const String baseUrl = 'https://6ammart.sixamtech.com/dev';
+  // static const String baseUrl = 'http://192.168.68.169/6amMart-Backend';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -108,6 +110,8 @@ class AppConstants {
   static const String orderCancellationUri = '/api/v1/customer/order/cancellation-reasons';
   static const String cartStoreSuggestedItemsUri = '/api/v1/items/suggested';
   static const String landingPageUri = '/api/v1/flutter-landing-page';
+  static const String mostTipsUri = '/api/v1/most-tips';
+  static const String addFundUri = '/api/v1/customer/wallet/add-fund';
 
   //MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

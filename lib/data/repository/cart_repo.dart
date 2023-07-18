@@ -38,7 +38,7 @@ class CartRepo{
       }
     }
     for(CartModel cartModel in cartProductList) {
-      cartStringList.add(jsonEncode(cartModel));
+      cartStringList.add(jsonEncode(cartModel.toJson()));
     }
     await sharedPreferences.setStringList(AppConstants.cartList, cartStringList);
   }

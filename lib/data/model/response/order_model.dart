@@ -89,6 +89,7 @@ class OrderModel {
   String? unavailableItemNote;
   String? deliveryInstruction;
   double? taxPercentage;
+  double? additionalCharge;
 
   OrderModel(
       {this.id,
@@ -142,6 +143,7 @@ class OrderModel {
         this.unavailableItemNote,
         this.deliveryInstruction,
         this.taxPercentage,
+        this.additionalCharge,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -212,6 +214,7 @@ class OrderModel {
     unavailableItemNote = json['unavailable_item_note'];
     deliveryInstruction = json['delivery_instruction'];
     taxPercentage = json['tax_percentage']?.toDouble();
+    additionalCharge = json['additional_charge']?.toDouble() ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -276,6 +279,7 @@ class OrderModel {
     data['cutlery'] = cutlery;
     data['unavailable_item_note'] = unavailableItemNote;
     data['delivery_instruction'] = deliveryInstruction;
+    data['additional_charge'] = additionalCharge;
     return data;
   }
 }

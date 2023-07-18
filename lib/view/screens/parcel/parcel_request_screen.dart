@@ -192,6 +192,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                             return TipsWidget(
                               title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                               isSelected: orderController.selectedTips == index,
+                              isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                               onTap: () {
                                 orderController.updateTips(index);
                                 if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
@@ -401,7 +402,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
-            cutlery: 0, unavailableItemNote: '', deliveryInstruction: ''
+            cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0,
           ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
         }
       } : null,

@@ -174,7 +174,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                   ) : const SizedBox(),
                   SizedBox(height: !ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
 
-                  Row(mainAxisAlignment: MainAxisAlignment.start, children: [
+                  Row(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       child: Column(children: [
                         CustomTextField(

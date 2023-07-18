@@ -73,6 +73,8 @@ class OrderController extends GetxController implements GetxService {
   final FocusNode houseNode = FocusNode();
   final FocusNode floorNode = FocusNode();
   bool _isExpand = false;
+  int? _mostDmTipAmount;
+  String? _digitalPaymentName;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -109,9 +111,13 @@ class OrderController extends GetxController implements GetxService {
   bool get canShowTipsField => _canShowTipsField;
   bool get isPartialPay => _isPartialPay;
   bool get isExpand => _isExpand;
+  int? get mostDmTipAmount => _mostDmTipAmount;
+  String? get digitalPaymentName => _digitalPaymentName;
 
-
-
+  void changeDigitalPaymentName(String name){
+    _digitalPaymentName = name;
+    update();
+  }
 
   void changePartialPayment(){
     _isPartialPay = !_isPartialPay;
@@ -223,6 +229,17 @@ class OrderController extends GetxController implements GetxService {
       for (var element in refundModel.refundReasons!) {
         _refundReasons!.add(element.reason);
       }
+    }else{
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getDmTipMostTapped()async {
+    _mostDmTipAmount = 0;
+    Response response = await orderRepo.getDmTipMostTapped();
+    if (response.statusCode == 200) {
+      _mostDmTipAmount = response.body['most_tips_amount'];
     }else{
       ApiChecker.checkApi(response);
     }

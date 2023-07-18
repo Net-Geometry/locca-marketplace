@@ -942,5 +942,16 @@
   "type_your_address_here_to_pick_form_map": "اكتب عنوانك هنا لاختيار خريطة النموذج",
   "or_continue_with": "أو تواصل مع",
   "i_agree_with_all_the": "أنا أتفق مع جميع",
-  "cart_list": "قائمة عربة التسوق"
+  "cart_list": "قائمة عربة التسوق",
+  "order_summary": "Order Summary",
+  "delivery_type": "Delivery Type",
+  "house_no": "House No.",
+  "floor_no": "Floor No.",
+  "easiest_way_to_payment": "Easiest way to payment",
+  "spent_your_wallet_money": "Spent your wallet money",
+  "promo_is_not_available_for_prescription_order": "promo is not available for prescription order",
+  "Once_your_order_is_confirmed_you_will_receive": "(Once your order is confirmed,",
+  "a_notification_with_your_bill_total": " you will receive a notification with your bill total.)",
+
+  "most_tipped": "Most Tipped"
 }

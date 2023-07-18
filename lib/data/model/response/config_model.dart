@@ -62,8 +62,12 @@ class ConfigModel {
   String? cookiesText;
   int? homeDeliveryStatus;
   int? takeawayStatus;
-  double? adminServiceCharge;
   bool? partialPaymentStatus;
+  String? partialPaymentMethod;
+  bool? additionalChargeStatus;
+  String? additionalChargeName;
+  double? additionCharge;
+  List<PaymentBody>? activePaymentMethodList;
 
   ConfigModel(
       {this.businessName,
@@ -127,8 +131,12 @@ class ConfigModel {
         this.cookiesText,
         this.homeDeliveryStatus,
         this.takeawayStatus,
-        this.adminServiceCharge,
         this.partialPaymentStatus,
+        this.partialPaymentMethod,
+        this.additionalChargeStatus,
+        this.additionalChargeName,
+        this.additionCharge,
+        this.activePaymentMethodList,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -223,8 +231,17 @@ class ConfigModel {
     cookiesText = json['cookies_text'];
     homeDeliveryStatus = json['home_delivery_status'];
     takeawayStatus = json['takeaway_status'];
-    adminServiceCharge = 20;
-    partialPaymentStatus = json['partial_payment'] ?? false;
+    partialPaymentStatus = json['partial_payment_status'] == 1;
+    partialPaymentMethod = json['partial_payment_method'];
+    additionalChargeStatus = json['additional_charge_status'] == 1;
+    additionalChargeName = json['additional_charge_name'];
+    additionCharge = json['additional_charge']?.toDouble() ?? 0;
+    if (json['active_payment_method_list'] != null) {
+      activePaymentMethodList = <PaymentBody>[];
+      json['active_payment_method_list'].forEach((v) {
+        activePaymentMethodList!.add(PaymentBody.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -306,8 +323,14 @@ class ConfigModel {
     data['cookies_text'] = cookiesText;
     data['home_delivery_status'] = homeDeliveryStatus;
     data['takeaway_status'] = takeawayStatus;
-    data['service_charge'] = adminServiceCharge;
-    data['partial_payment'] = partialPaymentStatus;
+    data['partial_payment_status'] = partialPaymentStatus;
+    data['partial_payment_method'] = partialPaymentMethod;
+    data['additional_charge_status'] = additionalChargeStatus;
+    data['additional_charge_name'] = additionalChargeName;
+    data['additional_charge'] = additionCharge;
+    if (activePaymentMethodList != null) {
+      data['active_payment_method_list'] = activePaymentMethodList!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -333,6 +356,7 @@ class BaseUrls {
   String? refundImageUrl;
   String? vehicleImageUrl;
   String? vehicleBrandImageUrl;
+  String? gatewayImageUrl;
 
   BaseUrls(
       {this.itemImageUrl,
@@ -355,6 +379,7 @@ class BaseUrls {
         this.refundImageUrl,
         this.vehicleImageUrl,
         this.vehicleBrandImageUrl,
+        this.gatewayImageUrl,
       });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -378,6 +403,7 @@ class BaseUrls {
     refundImageUrl = json['refund_image_url'];
     vehicleImageUrl = json['vehicle_image_url'];
     vehicleBrandImageUrl = json['vehicle_brand_image_url'];
+    gatewayImageUrl = json['gateway_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -402,6 +428,7 @@ class BaseUrls {
     data['refund_image_url'] = refundImageUrl;
     data['vehicle_image_url'] = vehicleImageUrl;
     data['vehicle_brand_image_url'] = vehicleBrandImageUrl;
+    data['gateway_image_url'] = gatewayImageUrl;
     return data;
   }
 }
@@ -638,6 +665,28 @@ class SocialLogin {
     data['login_medium'] = loginMedium;
     data['status'] = status;
     data['client_id'] = clientId;
+    return data;
+  }
+}
+
+class PaymentBody {
+  String? getWay;
+  String? getWayTitle;
+  String? getWayImage;
+
+  PaymentBody({this.getWay, this.getWayTitle, this.getWayImage});
+
+  PaymentBody.fromJson(Map<String, dynamic> json) {
+    getWay = json['gateway'];
+    getWayTitle = json['gateway_title'];
+    getWayImage = json['gateway_image'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['gateway'] = getWay;
+    data['gateway_title'] = getWayTitle;
+    data['gateway_image'] = getWayImage;
     return data;
   }
 }

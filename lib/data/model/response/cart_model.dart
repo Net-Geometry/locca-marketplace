@@ -118,7 +118,7 @@ class CartModel {
     data['is_campaign'] = _isCampaign;
     data['stock'] = _stock;
     data['item'] = _item!.toJson();
-    data['quantity_limit'] = _quantityLimit!.toString();
+    data['quantity_limit'] = _quantityLimit?.toString();
     return data;
   }
 }

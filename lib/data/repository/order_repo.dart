@@ -85,5 +85,7 @@ class OrderRepo {
     return await apiClient.getData('${AppConstants.orderCancellationUri}?offset=1&limit=30&type=customer');
   }
 
-
+  Future<Response> getDmTipMostTapped() async {
+    return await apiClient.getData(AppConstants.mostTipsUri);
+  }
 }

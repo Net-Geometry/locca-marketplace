@@ -18,4 +18,9 @@ class WalletRepo {
     return await apiClient.postData(AppConstants.loyaltyPointTransferUri, {"point": point});
   }
 
+  Future<Response> addFundToWallet(double amount, String paymentMethod) async {
+    return await apiClient.postData(AppConstants.addFundUri, {"amount": amount, "payment_method": paymentMethod},
+    );
+  }
+
 }

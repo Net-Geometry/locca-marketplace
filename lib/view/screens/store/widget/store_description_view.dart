@@ -89,13 +89,13 @@ class StoreDescriptionView extends StatelessWidget {
                 },
                 child: ResponsiveHelper.isDesktop(context) ? Container(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  decoration: BoxDecoration( borderRadius: BorderRadius.circular(Dimensions.radiusSmall),  border : Border.all(color: Theme.of(context).cardColor),  ),
+                  decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), border : Border.all(color: Colors.white)),
                   child: Center(
                     child: Row(
                       children: [
                         Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Colors.white, size: 14),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Text('wish_list'.tr, style: robotoRegular.copyWith(fontWeight: FontWeight.w200, color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                        Text('wish_list'.tr, style: robotoRegular.copyWith(fontWeight: FontWeight.w200, color: Colors.white, fontSize: Dimensions.fontSizeSmall)),
                       ],
                     ),
                   ),

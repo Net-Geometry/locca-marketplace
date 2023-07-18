@@ -11,13 +11,16 @@ import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/fund_payment_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class PaymentWebViewScreen extends StatefulWidget {
   final OrderModel orderModel;
   final bool isCashOnDelivery;
-  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery}) : super(key: key);
+  final String? addFundUrl;
+  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl}) : super(key: key);
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -34,17 +37,23 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   @override
   void initState() {
     super.initState();
-    selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
+    }else{
+      selectedUrl = widget.addFundUrl!;
+    }
 
     _initData();
   }
 
   void _initData() async {
-    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      for(Modules m in zData.modules!) {
-        if(m.id == Get.find<SplashController>().module!.id) {
-          _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
-          break;
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+        for(Modules m in zData.modules!) {
+          if(m.id == Get.find<SplashController>().module!.id) {
+            _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
+            break;
+          }
         }
       }
     }
@@ -127,16 +136,22 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   }
 
   Future<bool?> _exitApp() async {
-    return Get.dialog(PaymentFailedDialog(
-      orderID: widget.orderModel.id.toString(),
-      orderAmount: widget.orderModel.orderAmount,
-      maxCodOrderAmount: _maximumCodOrderAmount,
-      orderType: widget.orderModel.orderType,
-      isCashOnDelivery: widget.isCashOnDelivery,
-    ));
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      return Get.dialog(PaymentFailedDialog(
+        orderID: widget.orderModel.id.toString(),
+        orderAmount: widget.orderModel.orderAmount,
+        maxCodOrderAmount: _maximumCodOrderAmount,
+        orderType: widget.orderModel.orderType,
+        isCashOnDelivery: widget.isCashOnDelivery,
+      ));
+    }else{
+      return Get.dialog(const FundPaymentDialog());
+    }
+
   }
 
   void _redirect(String url) {
+    print('----4444---> $url');
     if(_canRedirect) {
       bool isSuccess = url.contains('success') && url.startsWith(AppConstants.baseUrl);
       bool isFailed = url.contains('fail') && url.startsWith(AppConstants.baseUrl);
@@ -144,11 +159,19 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
       if (isSuccess || isFailed || isCancel) {
         _canRedirect = false;
       }
-      if (isSuccess) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
-      } else if (isFailed || isCancel) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
+      if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+        if (isSuccess) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
+        } else if (isFailed || isCancel) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
+        }
+      }else{
+        if(isSuccess || isFailed || isCancel) {
+          Get.back();
+          Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
+        }
       }
+
     }
   }
 
