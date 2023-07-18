@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/add_fund_dialogue.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/wallet_bottom_sheet.dart';
 
 class WalletCardWidget extends StatelessWidget {
   final bool fromWallet;
@@ -18,13 +22,14 @@ class WalletCardWidget extends StatelessWidget {
     return GetBuilder<UserController>(
       builder: (userController) {
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Stack(children: [
               Container(
-                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+                padding: EdgeInsets.all( ResponsiveHelper.isDesktop(context) ? 35 : Dimensions.paddingSizeExtraLarge),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  color: fromWallet ? Theme.of(context).primaryColor : Theme.of(context).primaryColor.withOpacity(0.2),
+                  color: fromWallet ? Theme.of(context).primaryColor : Theme.of(context).disabledColor.withOpacity(0.2),
                 ),
                 child:  Row(mainAxisAlignment: fromWallet ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
 
@@ -63,7 +68,7 @@ class WalletCardWidget extends StatelessWidget {
                     ]),
                   ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                    Text(
+                    ResponsiveHelper.isDesktop(context) ? const SizedBox() : Text(
                       '${'loyalty_points'.tr} !',
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
                     ),
@@ -72,6 +77,11 @@ class WalletCardWidget extends StatelessWidget {
                       userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
                       style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
                     ),
+
+                    ResponsiveHelper.isDesktop(context) ? Text(
+                      '${'loyalty_points'.tr} !',
+                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyLarge!.color),
+                    ) : const SizedBox(),
 
                     const SizedBox(height: Dimensions.paddingSizeSmall),
                   ])
@@ -115,9 +125,189 @@ class WalletCardWidget extends StatelessWidget {
               //   ),
               // ) : const SizedBox(),
             ]),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeLarge),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
+
+            ResponsiveHelper.isDesktop(context) ? Text('how_to_use'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : const SizedBox(),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+
+            !ResponsiveHelper.isDesktop(context) ? const SizedBox() : fromWallet ? const WalletStepper() : LoyalityStepper(fromWallet: fromWallet),
           ],
         );
       }
     );
   }
 }
+
+
+
+class LoyalityStepper extends StatelessWidget {
+  final bool fromWallet;
+  const LoyalityStepper({Key? key, required this.fromWallet}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        SizedBox(
+          height: 70,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  Container(
+                    margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                    height: 15,
+                    width: 15,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                    ),
+                  ),
+
+                  Expanded(
+                    child: VerticalDivider(
+                      thickness: 3,
+                      color: Theme.of(context).primaryColor.withOpacity(0.30),
+                    ),
+                  ),
+
+                  Container(
+                    height: 15,
+                    width: 15,
+                    decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('convert_your_loyalty_point_to_wallet_money'.tr, style: robotoRegular),
+                    Text('minimun'.tr + ' ${Get.find<SplashController>().configModel!.loyaltyPointExchangeRate} '+ 'points_required_to_convert_into_currency'.tr, style: robotoRegular),
+                  ],
+                ),
+              ),
+
+            ],
+          ),
+        ),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+        CustomButton(
+          radius: Dimensions.radiusSmall,
+          isBold: true,
+          buttonText: 'convert_to_currency_now'.tr,
+          onPressed: () {
+            Get.dialog(
+              Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
+                fromWallet: fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+              )),
+            );
+          },
+        ),
+      ],
+    );
+  }
+}
+
+class WalletStepper extends StatelessWidget {
+  const WalletStepper({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 200,
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Column(
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Container(
+                margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                height: 15,
+                width: 15,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                ),
+              ),
+
+              Expanded(
+                child: VerticalDivider(
+                  thickness: 3,
+                  color: Theme.of(context).primaryColor.withOpacity(0.30),
+                ),
+              ),
+
+              Container(
+                height: 15,
+                width: 15,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                ),
+              ),
+
+              Expanded(
+                child: VerticalDivider(
+                  thickness: 3,
+                  color: Theme.of(context).primaryColor.withOpacity(0.30),
+                ),
+              ),
+
+              Container(
+                height: 15,
+                width: 15,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                ),
+              ),
+
+              Expanded(
+                child: VerticalDivider(
+                  thickness: 3,
+                  color: Theme.of(context).primaryColor.withOpacity(0.30),
+                ),
+              ),
+
+              Container(
+                height: 15,
+                width: 15,
+                decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: Theme.of(context).primaryColor, width: 2)
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('earn_money_to_your_wallet_by_completing_the_offer_challenged'.tr, style: robotoRegular),
+                Text('convert_your_loyalty_points_into_wallet_money'.tr, style: robotoRegular),
+                Text('amin_also_reward_their_top_customers_with_wallet_money'.tr, style: robotoRegular),
+                Text('send_your_wallet_money_while_order'.tr, style: robotoRegular),
+              ],
+            ),
+          ),
+
+        ],
+      ),
+    );
+  }
+}
+

@@ -21,6 +21,7 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/web_constrained_box.dart';
+import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/cart_item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -64,11 +65,7 @@ class _CartScreenState extends State<CartScreen> {
 
         return cartController.cartList.isNotEmpty ? Column(
           children: [
-            ResponsiveHelper.isDesktop(context) ? Container(
-              height: 64,
-              color: Theme.of(context).primaryColor.withOpacity(0.10),
-              child: Center(child: Text('cart_list'.tr, style: robotoMedium)),
-            ) : const SizedBox(),
+            WebScreenTitleWidget(title: 'cart_list'.tr),
 
              Expanded(
               child: Scrollbar(
@@ -156,7 +153,7 @@ class _CartScreenState extends State<CartScreen> {
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular( ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : Dimensions.radiusSmall),
-        boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
+        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ),
       child: GetBuilder<StoreController>(
         builder: (storeController) {

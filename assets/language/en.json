@@ -964,7 +964,6 @@
   "join_as_store": "Join as Store",
   "cover_image": "Cover Image",
   "join_as_delivery_man": "Join_ as delivery man",
-
   "most_tipped": "Most Tipped",
   "click_one_of_the_option_below": "(click one of the option below)",
   "pay_via_online": "Pay Via Online",
@@ -975,5 +974,14 @@
   "do_you_want_to_cancel_this_add_fund": "Do you want to cancel this add fund?",
   "cancel_add_fund": "Cancel Add Fund",
   "your_have_balance_in_your_wallet": "Your have balance in your wallet",
-  "you_can_not_user_wallet_in_partial_payment": "You can't user wallet in partial payment"
+  "you_can_not_user_wallet_in_partial_payment": "You can't user wallet in partial payment",
+  "convert_your_loyalty_point_to_wallet_money": "Convert your loyalty point to wallet money.",
+  "points_required_to_convert_into_currency": "points required to convert into currency",
+  "convert_to_currency_now": "Convert to Currency Now",
+  "earn_money_to_your_wallet_by_completing_the_offer_challenged": "Earn money to your wallet by completing the offer & challenged",
+  "convert_your_loyalty_points_into_wallet_money": "Convert your loyalty points into wallet money",
+  "amin_also_reward_their_top_customers_with_wallet_money": "Amin also reward their top customers with wallet money",
+  "send_your_wallet_money_while_order": "Send your wallet money while order"
+
+
 }

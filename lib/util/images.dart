@@ -223,4 +223,5 @@ class Images {
   static const String messenger = 'assets/image/messenger_icon.png';
   static const String copyCoupon = 'assets/image/copy_coupon.png';
   static const String partialWallet = 'assets/image/partial_wallet.png';
+  static const String loyaltyConvertIcon = 'assets/image/loyalty_convert_icon.png';
 }

@@ -19,15 +19,15 @@ class WalletHistoryWidget extends StatelessWidget {
       builder: (walletController) {
         return Column(children: [
           Padding(
-            padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+            padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeExtraLarge),
             child: TitleWidget(title: fromWallet ? 'wallet_history'.tr : 'point_history'.tr),
           ),
           walletController.transactionList != null ? walletController.transactionList!.isNotEmpty ? GridView.builder(
             key: UniqueKey(),
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisSpacing: 50,
-              mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-              childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.45,
+              mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0.01,
+              childAspectRatio: ResponsiveHelper.isDesktop(context) ? 7 : 4.45,
               crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 1,
             ),
             physics:  const NeverScrollableScrollPhysics(),
@@ -62,7 +62,7 @@ class WalletShimmer extends StatelessWidget {
         crossAxisSpacing: 50,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
         childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4.1,
-        crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
+        crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 1,
       ),
       physics:  const NeverScrollableScrollPhysics(),
       shrinkWrap:  true,

@@ -394,49 +394,53 @@ class _StoreScreenState extends State<StoreScreen> {
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
                               children: [
-                                Container(
-                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                  height: 45,
-                                  width: 430,
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                    border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      Expanded(
-                                        child: TextField(
-                                          controller: _searchController,
-                                          textInputAction: TextInputAction.search,
-                                          decoration: InputDecoration(
-                                            contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-                                            hintText: 'search_for_items'.tr,
-                                            hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
-                                            filled: true, fillColor:Theme.of(context).cardColor,
-                                            isDense: true,
-                                            prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
-                                            // suffixIcon: IconButton(
-                                            //   onPressed: widget.iconPressed as void Function()?,
-                                            //   icon: Icon(widget.suffixIcon, color: widget.iconColor ?? Theme.of(context).textTheme.bodyLarge!.color),
-                                            // ),
+                                InkWell(
+                                  onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
+                                  child: Container(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    height: 45,
+                                    width: 430,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: TextField(
+                                            enabled: false,
+                                            controller: _searchController,
+                                            textInputAction: TextInputAction.search,
+                                            decoration: InputDecoration(
+                                              contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                                              hintText: 'search_for_items'.tr,
+                                              hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
+                                              filled: true, fillColor:Theme.of(context).cardColor,
+                                              isDense: true,
+                                              prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
+                                              // suffixIcon: IconButton(
+                                              //   onPressed: widget.iconPressed as void Function()?,
+                                              //   icon: Icon(widget.suffixIcon, color: widget.iconColor ?? Theme.of(context).textTheme.bodyLarge!.color),
+                                              // ),
+                                            ),
+                                             onSubmitted: (String ? value) { } ,
+                                             onChanged: (String ? value) { } ,
                                           ),
-                                           onSubmitted: (String ? value) { } ,
-                                           onChanged: (String ? value) { } ,
                                         ),
-                                      ),
-                                      const SizedBox(width: Dimensions.paddingSizeSmall),
+                                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                      CustomButton(
-                                        radius: Dimensions.radiusSmall,
-                                        height: 40,
-                                        width: 74,
-                                        buttonText: 'search'.tr,
-                                        isBold: false,
-                                        fontSize: Dimensions.fontSizeSmall,
-                                        onPressed: () {},
-                                      ),
-                                    ],
+                                        CustomButton(
+                                          radius: Dimensions.radiusSmall,
+                                          height: 40,
+                                          width: 74,
+                                          buttonText: 'search'.tr,
+                                          isBold: false,
+                                          fontSize: Dimensions.fontSizeSmall,
+                                          onPressed: () {},
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                                 const SizedBox(width: Dimensions.paddingSizeSmall),

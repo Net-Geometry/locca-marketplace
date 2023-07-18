@@ -56,7 +56,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
             SingleChildScrollView(
               child: FooterView(
                 minHeight: isLoggedIn ?  ResponsiveHelper.isDesktop(context) ? 0.4 : 0.6 : 0.35,
-                child: ResponsiveHelper.isDesktop(context) ? const WebProfileWidget()   : Container(
+                child:(isLoggedIn && ResponsiveHelper.isDesktop(context)) ? const WebProfileWidget() : Container(
                   color: Theme.of(context).primaryColor.withOpacity(0.2),
                   width: Dimensions.webMaxWidth, height: context.height,
                   child: Center(

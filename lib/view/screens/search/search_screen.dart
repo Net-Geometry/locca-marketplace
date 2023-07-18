@@ -120,10 +120,12 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                   unselectedLabelColor: Theme.of(context).disabledColor,
                                   unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                                   labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                                  labelPadding: const EdgeInsets.symmetric(horizontal: Dimensions.radiusDefault, vertical: 0 ),
+                                  isScrollable: true,
+                                  indicatorSize: TabBarIndicatorSize.tab,
                                   tabs: [
                                     Tab(text: 'item'.tr),
-                                    Tab(text: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                        ? 'restaurants'.tr : 'stores'.tr),
+                                    Tab(text: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr),
                                   ],
                                 ),
                               ),
@@ -285,15 +287,14 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                     ) : Padding(padding: const EdgeInsets.only(top: 10), child: Text('no_suggestions_available'.tr)) : const SizedBox(),
                   ])),
                 ),
-              ) : SearchResultWidget(searchText: _searchController.text.trim(), tabController: ResponsiveHelper.isDesktop(context) ? _tabController : null)),
-
+                ) : SearchResultWidget(searchText: _searchController.text.trim(), tabController: ResponsiveHelper.isDesktop(context) ? _tabController : null)),
             ]);
           }),
         )),
 
-          bottomNavigationBar: GetBuilder<CartController>(builder: (cartController) {
-            return cartController.cartList.isNotEmpty && !ResponsiveHelper.isDesktop(context) ? const BottomCartWidget() : const SizedBox();
-          })
+        bottomNavigationBar: GetBuilder<CartController>(builder: (cartController) {
+          return cartController.cartList.isNotEmpty && !ResponsiveHelper.isDesktop(context) ? const BottomCartWidget() : const SizedBox();
+        })
       ),
     );
   }
