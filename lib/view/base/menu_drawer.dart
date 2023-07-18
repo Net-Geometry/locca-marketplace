@@ -11,6 +11,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart/view/base/hover/on_hover.dart';
 
 class MenuDrawer extends StatefulWidget {
   const MenuDrawer({Key? key}) : super(key: key);
@@ -168,16 +169,19 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-
             Container(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: 25),
-              margin: const EdgeInsets.only(right: 30),
+              //margin: const EdgeInsets.only(right: 30),
               decoration: BoxDecoration(
-                borderRadius: const BorderRadius.only(bottomRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                color: Theme.of(context).primaryColor,
+                //borderRadius: const BorderRadius.only(bottomRight: Radius.circular(Dimensions.radiusExtraLarge)),
+                color: Theme.of(context).primaryColor.withOpacity(0.10),
               ),
               alignment: Alignment.centerLeft,
-              child: Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20, color: Colors.white)),
+              child: Row( mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20 )),
+                  IconButton( padding: const EdgeInsets.all(0), onPressed: () => Get.back(), icon: const Icon(Icons.close))
+                ],
+              ),
             ),
 
             ListView.builder(
@@ -203,25 +207,28 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
                       ),
                     );
                   },
-                  child: InkWell(
-                    onTap: _menuList[index].onTap as void Function()?,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                      child: Row(children: [
-
-                        Container(
-                          height: 60, width: 60, alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                            color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).colorScheme.error : Colors.green,
+                  child: OnHover(
+                    isItem: true,
+                    fromMenu: true,
+                    child: InkWell(
+                      onTap: _menuList[index].onTap as void Function()?,
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                        child: Row(children: [
+                          Container(
+                            height: 55, width: 55, alignment: Alignment.center,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).colorScheme.error : Colors.green,
+                            ),
+                            child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
                           ),
-                          child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                        Expanded(child: Text(_menuList[index].title, style: robotoMedium, overflow: TextOverflow.ellipsis, maxLines: 1)),
+                          Expanded(child: Text(_menuList[index].title, style: robotoMedium, overflow: TextOverflow.ellipsis, maxLines: 1)),
 
-                      ]),
+                        ]),
+                      ),
                     ),
                   ),
                 );

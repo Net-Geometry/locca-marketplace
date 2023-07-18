@@ -140,7 +140,7 @@ class ItemWidget extends StatelessWidget {
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                        (!isStore && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
                             ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
                             height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
                       ]),

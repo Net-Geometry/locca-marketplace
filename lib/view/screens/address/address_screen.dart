@@ -11,6 +11,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_confirmation_dialogue.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:flutter/material.dart';
@@ -75,16 +76,7 @@ class _AddressScreenState extends State<AddressScreen> {
                           width: Dimensions.webMaxWidth,
                           child: Column(
                             children: [
-                              ResponsiveHelper.isDesktop(context) ? Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
-                                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,children: [
-                                  Text('address'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                                  TextButton.icon(
-                                    icon: const Icon(Icons.add), label: Text('add_address'.tr),
-                                    onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
-                                  ),
-                                ]),
-                              ) : const SizedBox.shrink(),
+                              WebScreenTitleWidget(title: 'address'.tr),
 
                               // locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
                               //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -143,7 +135,7 @@ class _AddressScreenState extends State<AddressScreen> {
                                         decoration:  BoxDecoration(
                                           color: Theme.of(context).cardColor,
                                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
+                                          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                         ),
                                         child: Column(
                                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -168,15 +160,15 @@ class _AddressScreenState extends State<AddressScreen> {
                                           Get.back();
                                         }
                                         Get.dialog(AddressConfirmDialogue(
-                                            icon: Images.locationConfirm,
-                                            title: 'are_you_sure'.tr,
-                                            description: 'you_want_to_delete_this_location'.tr,
-                                            onYesPressed: () {
-                                              locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
-                                                Get.back();
-                                                showCustomSnackBar(response.message, isError: !response.isSuccess);
-                                              });
-                                            }),
+                                          icon: Images.locationConfirm,
+                                          title: 'are_you_sure'.tr,
+                                          description: 'you_want_to_delete_this_location'.tr,
+                                          onYesPressed: () {
+                                            locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
+                                              Get.back();
+                                              showCustomSnackBar(response.message, isError: !response.isSuccess);
+                                            });
+                                          }),
                                         );
                                       },
                                     );

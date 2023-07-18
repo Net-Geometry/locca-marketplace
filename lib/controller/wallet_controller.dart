@@ -5,6 +5,7 @@ import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/wallet_model.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 
@@ -115,7 +116,7 @@ class WalletController extends GetxController implements GetxService{
     Response response = await walletRepo.addFundToWallet(amount, paymentMethod);
     if (response.statusCode == 200) {
       Get.back();
-      Get.to(PaymentWebViewScreen(orderModel: OrderModel(), isCashOnDelivery: false, addFundUrl: response.body['redirect_link']));
+      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, addFundUrl: response.body['redirect_link']));
     } else {
       ApiChecker.checkApi(response);
     }

@@ -65,7 +65,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           _emailController.text = userController.userInfoModel!.email ?? '';
         }
 
-        return isLoggedIn ? userController.userInfoModel != null ? ResponsiveHelper.isDesktop(context) ? const Center(child: WebUpdateProfileWidget()) :ProfileBgWidget(
+        return isLoggedIn ? userController.userInfoModel != null ? ProfileBgWidget(
           backButton: true,
           circularImage: ImagePickerWidget(
             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${userController.userInfoModel!.image}',

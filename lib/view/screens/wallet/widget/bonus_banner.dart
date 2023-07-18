@@ -33,44 +33,38 @@ class BonusBanner extends StatelessWidget {
                 ),
                 itemCount: walletController.fundBonusList!.length,
                 itemBuilder: (context, index, _) {
-                  print('#########=$index===>< ${walletController.fundBonusList![index].bonusType}');
-                  return InkWell(
-                    onTap: () async {
-
-                    },
-                    child: Container(
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: Border.all(color: Theme.of(context).primaryColor),
-                        color: Theme.of(context).primaryColor.withOpacity(0.03),
-                      ),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                      child: Row(children: [
-                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                          Text(
-                            walletController.fundBonusList![index].title!,
-                            maxLines: 1,
-                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor, overflow: TextOverflow.ellipsis),
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                          Text(
-                            '${'valid_till'.tr} ${DateConverter.stringToReadableString(walletController.fundBonusList![index].endDate!)}',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          ),
-                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                          Text(
-                            '${'add_fund_to_wallet_minimum'.tr} ${PriceConverter.convertPrice(walletController.fundBonusList![index].minimumAddAmount)} ${'and_enjoy'.tr} ${walletController.fundBonusList![index].bonusAmount} '
-                                '${walletController.fundBonusList![index].bonusType == 'amount' ? Get.find<SplashController>().configModel!.currencySymbol : '%'} ${'bonus'.tr}',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                          ),
-                        ])),
-
-                        Image.asset(Images.walletBonus, height: 65, width: 65,),
-                      ]),
+                  return Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      border: Border.all(color: Theme.of(context).primaryColor),
+                      color: Theme.of(context).primaryColor.withOpacity(0.03),
                     ),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    child: Row(children: [
+                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+
+                        Text(
+                          walletController.fundBonusList![index].title!,
+                          maxLines: 1,
+                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor, overflow: TextOverflow.ellipsis),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                        Text(
+                          '${'valid_till'.tr} ${DateConverter.stringToReadableString(walletController.fundBonusList![index].endDate!)}',
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                        Text(
+                          '${'add_fund_to_wallet_minimum'.tr} ${PriceConverter.convertPrice(walletController.fundBonusList![index].minimumAddAmount)} ${'and_enjoy'.tr} ${walletController.fundBonusList![index].bonusAmount} '
+                              '${walletController.fundBonusList![index].bonusType == 'amount' ? Get.find<SplashController>().configModel!.currencySymbol : '%'} ${'bonus'.tr}',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                        ),
+                      ])),
+
+                      Image.asset(Images.walletBonus, height: 65, width: 65,),
+                    ]),
                   );
                 },
               ),

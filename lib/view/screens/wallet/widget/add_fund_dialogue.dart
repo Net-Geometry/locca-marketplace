@@ -70,7 +70,6 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
               Text('add_fund_form_secured_digital_payment_gateways'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              // Text('select_payment_method'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
               TextField(inputFormatters: <TextInputFormatter>[
                 LengthLimitingTextInputFormatter(
                   Get.find<SplashController>().configModel!.currencySymbolDirection == 'left'

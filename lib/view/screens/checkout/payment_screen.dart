@@ -15,11 +15,13 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/fund_payment_dialog.dart';
 
 class PaymentScreen extends StatefulWidget {
   final OrderModel orderModel;
   final bool isCashOnDelivery;
-  const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery}) : super(key: key);
+  final String? addFundUrl;
+  const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl}) : super(key: key);
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -36,23 +38,28 @@ class PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
-    selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}';
-
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}';
+    } else{
+      selectedUrl = widget.addFundUrl!;
+    }
     print('``````````-----> $selectedUrl');
     _initData();
   }
 
   void _initData() async {
-    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      for(Modules m in zData.modules!) {
-        if(m.id == Get.find<SplashController>().module!.id) {
-          _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
-          break;
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+        for(Modules m in zData.modules!) {
+          if(m.id == Get.find<SplashController>().module!.id) {
+            _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
+            break;
+          }
         }
       }
     }
 
-    browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery);
+    browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl);
 
     if (Platform.isAndroid) {
       await AndroidInAppWebViewController.setWebContentsDebuggingEnabled(true);
@@ -119,7 +126,11 @@ class PaymentScreenState extends State<PaymentScreen> {
   }
 
   Future<bool?> _exitApp() async {
-    return Get.dialog(PaymentFailedDialog(orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType, isCashOnDelivery: widget.isCashOnDelivery));
+    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      return Get.dialog(PaymentFailedDialog(orderID: widget.orderModel.id.toString(), orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, orderType: widget.orderModel.orderType, isCashOnDelivery: widget.isCashOnDelivery));
+    } else{
+      return Get.dialog(const FundPaymentDialog());
+    }
   }
 
 }
@@ -130,7 +141,8 @@ class MyInAppBrowser extends InAppBrowser {
   final double? orderAmount;
   final double? maxCodOrderAmount;
   final bool isCashOnDelivery;
-  MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery, int? windowId, UnmodifiableListView<UserScript>? initialUserScripts})
+  final String? addFundUrl;
+  MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery, this.addFundUrl, int? windowId, UnmodifiableListView<UserScript>? initialUserScripts})
       : super(windowId: windowId, initialUserScripts: initialUserScripts);
 
   bool _canRedirect = true;
@@ -222,11 +234,22 @@ class MyInAppBrowser extends InAppBrowser {
         _canRedirect = false;
         close();
       }
-      if (isSuccess) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-      } else if (isFailed || isCancel) {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+      if(addFundUrl == null && addFundUrl!.isEmpty){
+        if (isSuccess) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        } else if (isFailed || isCancel) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        }
+      } else{
+        if(isSuccess || isFailed || isCancel) {
+          print('-----route : ${Get.currentRoute.contains(RouteHelper.payment)}');
+          if(Get.currentRoute.contains(RouteHelper.payment)) {
+            Get.back();
+          }
+          Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
+        }
       }
+
     }
   }
 

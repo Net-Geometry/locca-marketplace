@@ -65,12 +65,12 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class CheckoutScreenState extends State<CheckoutScreen> {
-  final TextEditingController _couponController = TextEditingController();
-  final TextEditingController _noteController = TextEditingController();
-  final TextEditingController _streetNumberController = TextEditingController();
-  final TextEditingController _houseController = TextEditingController();
-  final TextEditingController _floorController = TextEditingController();
-  final TextEditingController _tipController = TextEditingController();
+  // final TextEditingController _couponController = TextEditingController();
+  // final TextEditingController _noteController = TextEditingController();
+  // final TextEditingController _streetNumberController = TextEditingController();
+  // final TextEditingController _houseController = TextEditingController();
+  // final TextEditingController _floorController = TextEditingController();
+  // final TextEditingController _tipController = TextEditingController();
   final FocusNode _streetNode = FocusNode();
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
@@ -99,9 +99,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()) {
 
-      _streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
-      _houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
-      _floorController.text = Get.find<LocationController>().getUserAddress()!.floor ?? '';
+      Get.find<OrderController>().streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
+      Get.find<OrderController>().houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
+      Get.find<OrderController>().floorController.text = Get.find<LocationController>().getUserAddress()!.floor ?? '';
 
       Get.find<OrderController>().getDmTipMostTapped();
 
@@ -134,7 +134,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
-      _tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
+      Get.find<OrderController>().tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
 
     }
   }
@@ -142,9 +142,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   @override
   void dispose() {
     super.dispose();
-    _streetNumberController.dispose();
-    _houseController.dispose();
-    _floorController.dispose();
+    // _streetNumberController.dispose();
+    // _houseController.dispose();
+    // _floorController.dispose();
   }
 
 
@@ -321,6 +321,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
                   + additionalCharge ;
               total = PriceConverter.toFixed(total);
+              // double viewTotalPrice = total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0);
+              orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
@@ -378,10 +380,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               'total_amount'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
-                            Text(
-                              PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            PriceConverter.convertAnimationPrice(
+                              orderController.viewTotalPrice,
+                              textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
+                            // Text(
+                            //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                            //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            // ),
                           ]),
                         ),
 
@@ -589,9 +595,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       LatLng(double.parse(address.latitude), double.parse(address.longitude)),
                       LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
                     );
-                    _streetNumberController.text = address.streetNumber ?? '';
-                    _houseController.text = address.house ?? '';
-                    _floorController.text = address.floor ?? '';
+                    orderController.streetNumberController.text = address.streetNumber ?? '';
+                    orderController.houseController.text = address.house ?? '';
+                    orderController.floorController.text = address.floor ?? '';
                   }
                 },
                 icon: const Icon(Icons.add, size: 20),
@@ -618,9 +624,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   );
                   orderController.setAddressIndex(index);
 
-                  _streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
-                  _houseController.text = address[orderController.addressIndex!].house ?? '';
-                  _floorController.text = address[orderController.addressIndex!].floor ?? '';
+                  orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
+                  orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
+                  orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
 
                 },
                 dropdownButtonStyle: DropdownButtonStyle(
@@ -650,7 +656,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               inputType: TextInputType.streetAddress,
               focusNode: _streetNode,
               nextFocus: _houseNode,
-              controller: _streetNumberController,
+              controller: orderController.streetNumberController,
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -662,7 +668,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     inputType: TextInputType.text,
                     focusNode: _houseNode,
                     nextFocus: _floorNode,
-                    controller: _houseController,
+                    controller: orderController.houseController,
                   ),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -673,7 +679,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     inputType: TextInputType.text,
                     focusNode: _floorNode,
                     inputAction: TextInputAction.done,
-                    controller: _floorController,
+                    controller: orderController.floorController,
                   ),
                 ),
               ],
@@ -778,7 +784,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       if(ResponsiveHelper.isDesktop(context)){
                         Get.dialog(const Dialog(child: CouponBottomSheet())).then((value) {
                           if(value != null) {
-                            _couponController.text = value.toString();
+                            orderController.couponController.text = value.toString();
                           }
                         });
                       }else{
@@ -787,27 +793,27 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           builder: (con) => const CouponBottomSheet(),
                         ).then((value) {
                           if(value != null) {
-                            _couponController.text = value.toString();
+                            orderController.couponController.text = value.toString();
                           }
-                          if(_couponController.text.isNotEmpty){
+                          if(orderController.couponController.text.isNotEmpty){
                             if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                              if(_couponController.text.isNotEmpty && !couponController.isLoading) {
-                                couponController.applyCoupon(_couponController.text, (price-discount)+addOns, deliveryCharge,
+                              if(orderController.couponController.text.isNotEmpty && !couponController.isLoading) {
+                                couponController.applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
                                     storeController.store!.id).then((discount) {
                                   if (discount! > 0) {
-                                    _couponController.text = 'coupon_applied'.tr;
+                                    orderController.couponController.text = 'coupon_applied'.tr;
                                     showCustomSnackBar(
                                       '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                       isError: false,
                                     );
                                   }
                                 });
-                              } else if(_couponController.text.isEmpty) {
+                              } else if(orderController.couponController.text.isEmpty) {
                                 showCustomSnackBar('enter_a_coupon_code'.tr);
                               }
                             } else {
                               couponController.removeCouponData(true);
-                              _couponController.text = '';
+                              orderController.couponController.text = '';
                             }
                           }
 
@@ -836,7 +842,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       child: SizedBox(
                         height: 45,
                         child: TextField(
-                          controller: _couponController,
+                          controller: orderController.couponController,
                           style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
                           decoration: InputDecoration(
                               hintText: 'enter_promo_code'.tr,
@@ -862,7 +868,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                     InkWell(
                       onTap: () {
-                        String couponCode = _couponController.text.trim();
+                        String couponCode = orderController.couponController.text.trim();
                         if(couponController.discount! < 1 && !couponController.freeDelivery) {
                           if(couponCode.isNotEmpty && !couponController.isLoading) {
                             couponController.applyCoupon(couponCode, (price-discount)+addOns, deliveryCharge,
@@ -879,7 +885,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           }
                         } else {
                           couponController.removeCouponData(true);
-                          _couponController.text = '';
+                          orderController.couponController.text = '';
                         }
                       },
                       child: Container(
@@ -961,7 +967,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       if(orderController.selectedTips == AppConstants.tips.length-1) {
                         orderController.showTipsField();
                       }
-                      _tipController.text = orderController.tips.toString();
+                      orderController.tipController.text = orderController.tips.toString();
                     },
                   );
                 },
@@ -989,7 +995,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               Expanded(
                 child: CustomTextField(
                   titleText: 'enter_amount'.tr,
-                  controller: _tipController,
+                  controller: orderController.tipController,
                   inputAction: TextInputAction.done,
                   inputType: TextInputType.number,
                   onSubmit: (value) {
@@ -1123,10 +1129,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
               ),
-              Text(
-                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              PriceConverter.convertAnimationPrice(
+                orderController.viewTotalPrice,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
+              // Text(
+              //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              // ),
             ]),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -1149,7 +1159,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             CustomTextField(
-              controller: _noteController,
+              controller: orderController.noteController,
               titleText: 'please_provide_extra_napkin'.tr,
               maxLines: 3,
               inputType: TextInputType.multiline,
@@ -1250,10 +1260,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 'total_amount'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
-              Text(
-                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              PriceConverter.convertAnimationPrice(
+                total,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
+              // Text(
+              //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              // ),
             ]) : const SizedBox(),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -1356,7 +1370,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
             showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
-          }else if(_tipController.text.isNotEmpty && _tipController.text != 'not_now' && double.parse(_tipController.text.trim()) < 0) {
+          }else if(orderController.tipController.text.isNotEmpty && orderController.tipController.text != 'not_now' && double.parse(orderController.tipController.text.trim()) < 0) {
             showCustomSnackBar('tips_can_not_be_negative'.tr);
           }else if((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed)) {
             showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
@@ -1423,7 +1437,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
                 scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
                     && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
-                orderAmount: total, orderNote: _noteController.text, orderType: orderController.orderType,
+                orderAmount: total, orderNote: Get.find<OrderController>().noteController.text, orderType: orderController.orderType,
                 paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
                     : orderController.paymentMethodIndex == 1 ? 'wallet' : 'digital_payment',
                 couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
@@ -1433,9 +1447,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                     '${Get.find<UserController>().userInfoModel!.lName}',
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
-                streetNumber: _streetNumberController.text.trim(), house: _houseController.text.trim(), floor: _floorController.text.trim(),
+                streetNumber: orderController.streetNumberController.text.trim(), house: orderController.houseController.text.trim(), floor: orderController.floorController.text.trim(),
                 discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-                chargePayer: null, dmTips: (orderController.orderType == 'take_away' || _tipController.text == 'not_now') ? '' : _tipController.text.trim(),
+                chargePayer: null, dmTips: (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(),
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
@@ -1444,8 +1458,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             }else{
 
               orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, _noteController.text,
-                  storeController.pickedPrescriptions, _tipController.text.trim(), orderController.selectedInstruction != -1
+                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, orderController.noteController.text,
+                  storeController.pickedPrescriptions, orderController.tipController.text.trim(), orderController.selectedInstruction != -1
                       ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
               );
             }

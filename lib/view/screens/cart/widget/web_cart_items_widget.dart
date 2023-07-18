@@ -25,10 +25,7 @@ class WebCardItemsWidget extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: const  BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
               color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(
-                color: Theme.of(context).disabledColor.withOpacity(0.2),
-                blurRadius: 5, spreadRadius: 1,
-              )],
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
             ),
 
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

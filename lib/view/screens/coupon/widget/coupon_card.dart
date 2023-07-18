@@ -1,7 +1,9 @@
 import 'dart:math';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -102,12 +104,40 @@ class CouponCard extends StatelessWidget {
                   maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                 ),
               ]),
-
             ]),
           ),
-
         ]),
       ),
+
+
+      ResponsiveHelper.isDesktop(context) ?
+      Positioned(
+        top: Dimensions.paddingSizeSmall,
+        right: Dimensions.paddingSizeSmall,
+        child: JustTheTooltip(
+          backgroundColor: Theme.of(context).cardColor,
+          controller: couponController.toolTipController![index],
+          preferredDirection: AxisDirection.up,
+          tailLength: 14,
+          tailBaseWidth: 20,
+          triggerMode: TooltipTriggerMode.manual,
+          content: Padding(
+            padding: const EdgeInsets.all(8.0),
+            child: Text('code_copied'.tr,style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+          ),
+          child: InkWell(
+            onTap: () async {
+              couponController.toolTipController![index].showTooltip();
+              Clipboard.setData(ClipboardData(text: couponController.couponList![index].code!));
+
+              Future.delayed(const Duration(milliseconds: 750), () {
+                couponController.toolTipController![index].hideTooltip();
+              });
+            },
+            child: Image.asset(Images.copyCoupon, height: 20, width: 20),
+          ),
+        ),
+      ) : const SizedBox(),
 
     ]);
   }

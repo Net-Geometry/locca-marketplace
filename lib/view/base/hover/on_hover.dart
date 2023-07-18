@@ -4,7 +4,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 class OnHover extends StatefulWidget {
   final Widget child;
   final bool isItem;
-  const OnHover({Key? key, required this.child, this.isItem = false}) : super(key: key);
+  final bool fromMenu;
+  const OnHover({Key? key, required this.child, this.isItem = false, this.fromMenu = false}) : super(key: key);
 
   @override
   State<OnHover> createState() => _OnHoverState();
@@ -18,13 +19,14 @@ class _OnHoverState extends State<OnHover> {
     final transform = isHovered ? hoverTransformed : Matrix4.identity();
     final shadow1 = BoxDecoration(
       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-      color: Theme.of(context).cardColor,
-      boxShadow: const [
-        BoxShadow(
+      color: widget.fromMenu ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+      boxShadow: [
+        widget.fromMenu ? const BoxShadow(color: Colors.transparent) :
+        const BoxShadow(
           color: Colors.black26,
           blurRadius: 5,
           offset: Offset(0, 0),
-        )
+        ),
       ],
     );
     final shadow2 = BoxDecoration(

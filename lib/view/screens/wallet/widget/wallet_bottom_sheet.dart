@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -46,7 +47,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
     return Stack(
       children: [
         Container(
-          width: 550,
+          width: ResponsiveHelper.isDesktop(context) ? 400 : 550,
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -55,7 +56,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
           child: SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-              Image.asset(Images.creditIcon, height: 50, width: 50),
+              Image.asset(ResponsiveHelper.isDesktop(context) ? Images.loyaltyConvertIcon : Images.creditIcon, height: 50, width: 50),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
               !widget.fromWallet ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -86,22 +87,26 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
               ),
-              const SizedBox(height: Dimensions.paddingSizeLarge),
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge :  Dimensions.paddingSizeLarge),
 
-              CustomTextField(
-                titleText: 'enter_amount'.tr,
-                controller: _amountController,
-                inputType: TextInputType.phone,
-                maxLines: 1,
-                textAlign: TextAlign.center,
+              SizedBox(
+                width: ResponsiveHelper.isDesktop(context) ? 260 : null,
+                child: CustomTextField(
+                  titleText: 'enter_amount'.tr,
+                  controller: _amountController,
+                  inputType: TextInputType.phone,
+                  maxLines: 1,
+                  textAlign: TextAlign.center,
+                ),
               ),
 
-              const SizedBox(height: Dimensions.paddingSizeLarge),
+              SizedBox( height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
 
               GetBuilder<WalletController>(
                   builder: (walletController) {
                     return CustomButton(
-                      buttonText: widget.fromWallet ? 'add_fund'.tr : 'convert'.tr, width: context.width/3, radius: 50,
+                      width: ResponsiveHelper.isDesktop(context) ? 136 : context.width/3, isBold: false,
+                      buttonText: widget.fromWallet ? 'add_fund'.tr : 'convert'.tr, radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : 50,
                       isLoading: walletController.isLoading,
                       onPressed: () {
                         if(widget.fromWallet){
