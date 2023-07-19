@@ -175,7 +175,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
-                      child :  OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
+                      child : OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
