@@ -32,7 +32,7 @@ class OrderCalculationWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+      padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeSmall),
       child: Container(
         padding: EdgeInsets.symmetric(vertical: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault) ,
         decoration: BoxDecoration(
@@ -44,6 +44,7 @@ class OrderCalculationWidget extends StatelessWidget {
           children: [
             (ResponsiveHelper.isDesktop(context) && orderController.orderDetails!.isNotEmpty) ? Container(
               decoration: BoxDecoration(
+                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusDefault)),
                 color: Theme.of(context).cardColor,
                 boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
               ),
@@ -95,9 +96,7 @@ class OrderCalculationWidget extends StatelessWidget {
                       ],
                     ) : const SizedBox(),
 
-                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Divider(
-                      thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),
-                    ) : const SizedBox(),
+                    Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5),) : const SizedBox(),
 
                     Get.find<SplashController>().getModuleConfig(order.moduleType).addOn! ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -113,6 +112,12 @@ class OrderCalculationWidget extends StatelessWidget {
                       Text('(-) ${PriceConverter.convertPrice(discount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                     ]),
                     const SizedBox(height: 10),
+
+                    order.partiallyPaidAmount != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('partially_paid_amount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                      Text('(+) ${PriceConverter.convertPrice(order.partiallyPaidAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                    ]) : const SizedBox(),
+                    order.partiallyPaidAmount != null ? const SizedBox(height: 10) : const SizedBox(),
 
                     couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),

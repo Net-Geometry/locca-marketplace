@@ -992,5 +992,6 @@
   "confirmation_promo_code_apply": "Confirmation Promo Code Apply",
   "are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code": "Are you sure to remove your applied partial payment, then apply promo code",
   "not_choose": "Not choose",
-  "please_select_payment_method_first": "Please select payment method first"
+  "please_select_payment_method_first": "Please select payment method first",
+  "partially_paid_amount": "Partially paid amount"
 }

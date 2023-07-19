@@ -3,13 +3,9 @@ import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
-import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
-import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -19,23 +15,15 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/base/rating_bar.dart';
-import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/cancellation_dialogue.dart';
-import 'package:sixam_mart/view/screens/order/widget/delivery_details.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_calcuation_widget.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_info_widget.dart';
-import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
-import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/review/rate_review_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/store/widget/review_dialog.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class OrderDetailsScreen extends StatefulWidget {
   final OrderModel? orderModel;
@@ -175,7 +163,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
-                      child :  OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
+                      child : OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 

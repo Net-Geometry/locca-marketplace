@@ -90,6 +90,7 @@ class OrderModel {
   String? deliveryInstruction;
   double? taxPercentage;
   double? additionalCharge;
+  double? partiallyPaidAmount;
 
   OrderModel(
       {this.id,
@@ -144,6 +145,7 @@ class OrderModel {
         this.deliveryInstruction,
         this.taxPercentage,
         this.additionalCharge,
+        this.partiallyPaidAmount
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -215,6 +217,9 @@ class OrderModel {
     deliveryInstruction = json['delivery_instruction'];
     taxPercentage = json['tax_percentage']?.toDouble();
     additionalCharge = json['additional_charge']?.toDouble() ?? 0;
+    if(json['partially_paid_amount'] != null){
+      partiallyPaidAmount = double.parse(json['partially_paid_amount'].toString());
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -280,6 +285,7 @@ class OrderModel {
     data['unavailable_item_note'] = unavailableItemNote;
     data['delivery_instruction'] = deliveryInstruction;
     data['additional_charge'] = additionalCharge;
+    data['partially_paid_amount'] = partiallyPaidAmount;
     return data;
   }
 }
