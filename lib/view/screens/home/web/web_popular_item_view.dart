@@ -165,20 +165,20 @@ class WebCampaignShimmer extends StatelessWidget {
   Widget build(BuildContext context) {
     return GridView.builder(
       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 3, childAspectRatio: (1/0.35),
+        crossAxisCount: 4, childAspectRatio: (1/0.35),
         crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
       ),
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-      itemCount: 6,
+      itemCount: 8,
       itemBuilder: (context, index){
         return Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)],
+            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 1)],
           ),
           child: Shimmer(
             duration: const Duration(seconds: 2),

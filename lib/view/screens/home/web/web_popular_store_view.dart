@@ -1,7 +1,6 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -79,7 +78,7 @@ class WebPopularStoreView extends StatelessWidget {
                           discountType: storeController.getDiscountType(storeList[index]),
                           freeDelivery: storeList[index].freeDelivery,
                         ),
-                        storeController.isOpenNow(storeList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
+                        storeController.isOpenNow(storeList[index]) ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
                         Positioned(
                           top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
                           child: GetBuilder<WishListController>(builder: (wishController) {
@@ -191,9 +190,9 @@ class PopularStoreShimmer extends StatelessWidget {
         return Container(
           width: 500,
           decoration: BoxDecoration(
-              color: Colors.white,
+              color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)]
+              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10, spreadRadius: 1)]
           ),
           child: Shimmer(
             duration: const Duration(seconds: 2),

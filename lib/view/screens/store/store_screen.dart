@@ -345,49 +345,47 @@ class _StoreScreenState extends State<StoreScreen> {
                         children: [
                           SizedBox(
                             width: 175,
-                            child: Expanded(
-                              child: Column(
-                                children: [
-                                  ListView.builder(
-                                    shrinkWrap: true,
-                                    scrollDirection: Axis.vertical,
-                                    itemCount: storeController.categoryList!.length,
-                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    itemBuilder: (context, index) {
-                                      return InkWell(
-                                        onTap: () => storeController.setCategoryIndex(index),
-                                        child: Padding(
-                                          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                                            margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                                            decoration: BoxDecoration(
-                                              gradient: LinearGradient(
-                                                begin: Alignment.bottomRight,
-                                                end: Alignment.topLeft,
-                                                colors: <Color>[
-                                                  index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.50) : Colors.transparent,
-                                                  index == storeController.categoryIndex ? Theme.of(context).cardColor : Colors.transparent,
-                                                ]
-                                              )
-                                            ),
-                                            child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                              Text(
-                                                storeController.categoryList![index].name!,
-                                                maxLines: 1, overflow: TextOverflow.ellipsis,
-                                                style: index == storeController.categoryIndex
-                                                    ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
-                                                    : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                              ),
-                                            ]),
+                            child: Column(
+                              children: [
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  scrollDirection: Axis.vertical,
+                                  itemCount: storeController.categoryList!.length,
+                                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    return InkWell(
+                                      onTap: () => storeController.setCategoryIndex(index),
+                                      child: Padding(
+                                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                          decoration: BoxDecoration(
+                                            gradient: LinearGradient(
+                                              begin: Alignment.bottomRight,
+                                              end: Alignment.topLeft,
+                                              colors: <Color>[
+                                                index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.50) : Colors.transparent,
+                                                index == storeController.categoryIndex ? Theme.of(context).cardColor : Colors.transparent,
+                                              ]
+                                            )
                                           ),
+                                          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                            Text(
+                                              storeController.categoryList![index].name!,
+                                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                                              style: index == storeController.categoryIndex
+                                                  ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
+                                                  : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                            ),
+                                          ]),
                                         ),
-                                      );
-                                    },
-                                  )
-                                ],
-                              ),
+                                      ),
+                                    );
+                                  },
+                                )
+                              ],
                             ),
                           ),
 

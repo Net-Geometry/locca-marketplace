@@ -239,6 +239,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                       color: Theme.of(context).primaryColor.withOpacity(0.05)
                                   ),
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                                   child: Icon(
                                     wishList.wishItemIdList.contains(widget.item!.id) ? Icons.favorite : Icons.favorite_border,
                                     color: wishList.wishItemIdList.contains(widget.item!.id) ? Theme.of(context).primaryColor
@@ -512,75 +513,78 @@ class AddonView extends StatelessWidget {
                     itemController.addAddOn(false, index);
                   }
                 },
-                child: Row(children: [
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+                  child: Row(children: [
 
-                  Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                    Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-                    Checkbox(
-                      value: itemController.addOnActiveList[index],
-                      activeColor: Theme.of(context).primaryColor,
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                      onChanged:(bool? newValue) {
-                        if (!itemController.addOnActiveList[index]) {
-                          itemController.addAddOn(true, index);
-                        } else if (itemController.addOnQtyList[index] == 1) {
-                          itemController.addAddOn(false, index);
-                        }
-                      },
-                      visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
-                      side: BorderSide(width: 2, color: Theme.of(context).hintColor),
-                    ),
+                      Checkbox(
+                        value: itemController.addOnActiveList[index],
+                        activeColor: Theme.of(context).primaryColor,
+                        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+                        onChanged:(bool? newValue) {
+                          if (!itemController.addOnActiveList[index]) {
+                            itemController.addAddOn(true, index);
+                          } else if (itemController.addOnQtyList[index] == 1) {
+                            itemController.addAddOn(false, index);
+                          }
+                        },
+                        visualDensity: const VisualDensity(horizontal: -3, vertical: -3),
+                        side: BorderSide(width: 2, color: Theme.of(context).hintColor),
+                      ),
+
+                      Text(
+                        item.addOns![index].name!,
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                        style: itemController.addOnActiveList[index] ? robotoMedium : robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                      ),
+
+                    ]),
+
+                    const Spacer(),
 
                     Text(
-                      item.addOns![index].name!,
-                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                      style: itemController.addOnActiveList[index] ? robotoMedium : robotoRegular.copyWith(color: Theme.of(context).hintColor),
+                      item.addOns![index].price! > 0 ? PriceConverter.convertPrice(item.addOns![index].price) : 'free'.tr,
+                      maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
+                      style: itemController.addOnActiveList[index] ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)
+                          : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     ),
 
+                    itemController.addOnActiveList[index] ? Container(
+                      height: 25, width: 90,
+                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).cardColor),
+                      child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        Expanded(
+                          child: InkWell(
+                            onTap: () {
+                              if (itemController.addOnQtyList[index]! > 1) {
+                                itemController.setAddOnQuantity(false, index);
+                              } else {
+                                itemController.addAddOn(false, index);
+                              }
+                            },
+                            child: Center(child: Icon(
+                                (itemController.addOnQtyList[index]! > 1) ? Icons.remove : Icons.delete_outline_outlined, size: 18,
+                              color: (itemController.addOnQtyList[index]! > 1) ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error,
+                            )),
+                          ),
+                        ),
+                        Text(
+                          itemController.addOnQtyList[index].toString(),
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                        ),
+                        Expanded(
+                          child: InkWell(
+                            onTap: () => itemController.setAddOnQuantity(true, index),
+                            child: Center(child: Icon(Icons.add, size: 18, color: Theme.of(context).primaryColor)),
+                          ),
+                        ),
+                      ]),
+                    ) : const SizedBox(),
+
                   ]),
-
-                  const Spacer(),
-
-                  Text(
-                    item.addOns![index].price! > 0 ? PriceConverter.convertPrice(item.addOns![index].price) : 'free'.tr,
-                    maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
-                    style: itemController.addOnActiveList[index] ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)
-                        : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                  ),
-
-                  itemController.addOnActiveList[index] ? Container(
-                    height: 25, width: 90,
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).cardColor),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Expanded(
-                        child: InkWell(
-                          onTap: () {
-                            if (itemController.addOnQtyList[index]! > 1) {
-                              itemController.setAddOnQuantity(false, index);
-                            } else {
-                              itemController.addAddOn(false, index);
-                            }
-                          },
-                          child: Center(child: Icon(
-                              (itemController.addOnQtyList[index]! > 1) ? Icons.remove : Icons.delete_outline_outlined, size: 18,
-                            color: (itemController.addOnQtyList[index]! > 1) ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error,
-                          )),
-                        ),
-                      ),
-                      Text(
-                        itemController.addOnQtyList[index].toString(),
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                      ),
-                      Expanded(
-                        child: InkWell(
-                          onTap: () => itemController.setAddOnQuantity(true, index),
-                          child: Center(child: Icon(Icons.add, size: 18, color: Theme.of(context).primaryColor)),
-                        ),
-                      ),
-                    ]),
-                  ) : const SizedBox(),
-
-                ]),
+                ),
               );
 
           },
