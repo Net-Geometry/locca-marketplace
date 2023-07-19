@@ -206,7 +206,8 @@ class RouteHelper {
   static String getOrderSuccessRoute(String orderID) {
     return '$orderSuccess?id=$orderID';
   }
-  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery';
+  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, {String? addFundUrl}
+      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int? id) => '$orderTracking?id=$id';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -384,9 +385,13 @@ class RouteHelper {
         orderAmount: double.parse(Get.parameters['amount']!),
       );
       bool isCodActive = Get.parameters['cod-delivery'] == 'true';
+      String addFundUrl = '';
+      if(Get.parameters['add-fund-url'] != null && Get.parameters['add-fund-url'] != 'null'){
+        addFundUrl = Get.parameters['add-fund-url']!;
+      }
       return getRoute(AppConstants.payInWevView ? PaymentWebViewScreen(
-        orderModel: order, isCashOnDelivery: isCodActive,
-      ) : PaymentScreen(orderModel: order, isCashOnDelivery: isCodActive));
+        orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl,
+      ) : PaymentScreen(orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl));
     }),
     GetPage(name: checkout, page: () {
       CheckoutScreen? checkoutScreen = Get.arguments;

@@ -112,6 +112,7 @@ class AppConstants {
   static const String landingPageUri = '/api/v1/flutter-landing-page';
   static const String mostTipsUri = '/api/v1/most-tips';
   static const String addFundUri = '/api/v1/customer/wallet/add-fund';
+  static const String walletBonusUri = '/api/v1/customer/wallet/bonuses';
 
   //MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

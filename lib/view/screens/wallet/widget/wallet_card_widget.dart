@@ -104,29 +104,9 @@ class WalletCardWidget extends StatelessWidget {
                 ),
               ) : const SizedBox(),
 
-              // ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? Positioned(
-              //   top: 30, right: 20,
-              //   child: InkWell(
-              //     onTap: (){
-              //       Get.dialog(
-              //         Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
-              //           fromWallet: widget.fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
-              //         )),
-              //       );
-              //     },
-              //     child: Container(
-              //       decoration: BoxDecoration(
-              //         color: Theme.of(context).primaryColor,
-              //         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              //       ),
-              //       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-              //       child:  Text('convert_to_wallet_money'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-              //     ),
-              //   ),
-              // ) : const SizedBox(),
             ]),
             ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeLarge),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
+            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
 
             ResponsiveHelper.isDesktop(context) ? Text('how_to_use'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : const SizedBox(),
             ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
@@ -192,7 +172,7 @@ class LoyalityStepper extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('convert_your_loyalty_point_to_wallet_money'.tr, style: robotoRegular),
-                    Text('minimun'.tr + ' ${Get.find<SplashController>().configModel!.loyaltyPointExchangeRate} '+ 'points_required_to_convert_into_currency'.tr, style: robotoRegular),
+                    Text('${'minimun'.tr} ${Get.find<SplashController>().configModel!.loyaltyPointExchangeRate} ${'points_required_to_convert_into_currency'.tr}', style: robotoRegular),
                   ],
                 ),
               ),

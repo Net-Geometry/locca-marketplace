@@ -105,6 +105,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
       Get.find<OrderController>().getDmTipMostTapped();
 
+      if(Get.find<OrderController>().isPartialPay){
+        Get.find<OrderController>().changePartialPayment(isUpdate: false);
+      }
+
       Get.find<LocationController>().getZone(
           Get.find<LocationController>().getUserAddress()!.latitude,
           Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
@@ -317,6 +321,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
                   + additionalCharge ;
               total = PriceConverter.toFixed(total);
+              // double viewTotalPrice = total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0);
+              orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
@@ -374,10 +380,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               'total_amount'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
-                            Text(
-                              PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            PriceConverter.convertAnimationPrice(
+                              orderController.viewTotalPrice,
+                              textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
+                            // Text(
+                            //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                            //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                            // ),
                           ]),
                         ),
 
@@ -1119,10 +1129,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 ),
               ),
-              Text(
-                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              PriceConverter.convertAnimationPrice(
+                orderController.viewTotalPrice,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
+              // Text(
+              //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              // ),
             ]),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -1246,10 +1260,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 'total_amount'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
-              Text(
-                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              PriceConverter.convertAnimationPrice(
+                total,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               ),
+              // Text(
+              //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              // ),
             ]) : const SizedBox(),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -1383,14 +1401,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             if(widget.storeId == null){
 
-              if(orderController.paymentMethodIndex == 1){
-                print('---------in wallet payment');
-                double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
-                print('-----=====--- $walletBalance /// ---===--- $total');
-                if(walletBalance < total){
-                  print('-----wallet balance is not sufficent------');
-                }
-              }
               List<Cart> carts = [];
               for (int index = 0; index < _cartList!.length; index++) {
                 CartModel cart = _cartList![index]!;

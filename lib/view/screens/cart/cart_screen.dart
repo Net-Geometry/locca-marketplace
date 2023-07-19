@@ -244,13 +244,18 @@ class _CartScreenState extends State<CartScreen> {
               child: Column(children: [
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('item_price'.tr, style: robotoRegular),
-                  Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
+                  PriceConverter.convertAnimationPrice(cartController.itemPrice, textStyle: robotoRegular),
+                  // Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('discount'.tr, style: robotoRegular),
-                  Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                  storeController.store != null ? Row(children: [
+                    Text('(-)', style: robotoRegular),
+                    PriceConverter.convertAnimationPrice(cartController.itemDiscountPrice, textStyle: robotoRegular),
+                  ]) : Text('calculating'.tr, style: robotoRegular),
+                  // Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
                 ]),
                 SizedBox(height: Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? 10 : 0),
 
@@ -404,16 +409,17 @@ class CheckoutButton extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('subtotal'.tr, style: robotoMedium.copyWith(color:  ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).primaryColor)),
-                    Text(
-                      PriceConverter.convertPrice(cartController.subTotal),
-                      style: robotoMedium.copyWith(color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
-                    ),
+                    PriceConverter.convertAnimationPrice(cartController.subTotal, textStyle: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                    // Text(
+                    //   PriceConverter.convertPrice(cartController.subTotal),
+                    //   style: robotoMedium.copyWith(color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
+                    // ),
                   ],
                 ),
               ),
 
               ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(cartController.cartList[0].item!.moduleType).newVariation!
-                  && (storeController.store != null && storeController.store!.cutlery!) ? Padding(
+              && (storeController.store != null && storeController.store!.cutlery!) ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
                   Image.asset(Images.cutlery, height: 18, width: 18),

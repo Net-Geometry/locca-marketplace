@@ -1,9 +1,11 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/wallet_model.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 
@@ -18,6 +20,8 @@ class WalletController extends GetxController implements GetxService{
   bool _isLoading = false;
   String? _digitalPaymentName;
   bool _amountEmpty = true;
+  List<FundBonusBody>? _fundBonusList;
+  int _currentIndex = 0;
 
   List<Transaction>? get transactionList => _transactionList;
   int? get popularPageSize => _pageSize;
@@ -25,6 +29,8 @@ class WalletController extends GetxController implements GetxService{
   int get offset => _offset;
   String? get digitalPaymentName => _digitalPaymentName;
   bool get amountEmpty => _amountEmpty;
+  List<FundBonusBody>? get fundBonusList => _fundBonusList;
+  int get currentIndex => _currentIndex;
 
 
   void changeDigitalPaymentName(String name, {bool isUpdate = true}){
@@ -110,11 +116,7 @@ class WalletController extends GetxController implements GetxService{
     Response response = await walletRepo.addFundToWallet(amount, paymentMethod);
     if (response.statusCode == 200) {
       Get.back();
-      print('---------sssss-------> ${response.body['redirect_link']}');
-      Get.to(PaymentWebViewScreen(orderModel: OrderModel(), isCashOnDelivery: false, addFundUrl: response.body['redirect_link']));
-      // getWalletTransactionList('1', true, true);
-      // Get.find<UserController>().getUserInfo();
-      // showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
+      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, addFundUrl: response.body['redirect_link']));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -122,6 +124,36 @@ class WalletController extends GetxController implements GetxService{
     update();
   }
 
+  Future<void> getWalletBonusList() async {
+    _isLoading = true;
+    update();
 
+    Response response = await walletRepo.getWalletBonusList();
+    if (response.statusCode == 200) {
+      _fundBonusList = [];
+      print('@@@@@@@: ${response.body}');
+      response.body.forEach((value){
+        _fundBonusList!.add(FundBonusBody.fromJson(value));
+      });
+
+      print('-final list : ${_fundBonusList!.length}');
+      // _fundBonusList.addAll(FundBonusBody.fromJson(response.body));
+      //
+      // _transactionList!.addAll(WalletModel.fromJson(response.body).data!);
+      // _pageSize = WalletModel.fromJson(response.body).totalSize;
+
+      _isLoading = false;
+      update();
+    } else {
+      ApiChecker.checkApi(response);
+    }
+  }
+
+  void setCurrentIndex(int index, bool notify) {
+    _currentIndex = index;
+    if(notify) {
+      update();
+    }
+  }
 
 }

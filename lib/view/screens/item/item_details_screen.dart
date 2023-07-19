@@ -189,11 +189,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             onTap: () {
                               if(itemController.cartIndex != -1) {
                                 if(Get.find<CartController>().cartList[itemController.cartIndex].quantity! > 1) {
-                                  Get.find<CartController>().setQuantity(false, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantity );
+                                  Get.find<CartController>().setQuantity(false, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantity);
                                 }
                               }else {
                                 if(itemController.quantity! > 1) {
-                                  itemController.setQuantity(false, stock, itemController.item!.quantityLimit!);
+                                  itemController.setQuantity(false, stock, itemController.item!.quantityLimit);
                                 }
                               }
                             },
@@ -210,7 +210,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             );
                           }),
                           InkWell(
-                            onTap: () => itemController.cartIndex != -1 ? Get.find<CartController>().setQuantity(true, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantityLimit ) :  itemController.setQuantity(true, stock, itemController.item!.quantityLimit!),
+                            onTap: () => itemController.cartIndex != -1 ? Get.find<CartController>().setQuantity(true, itemController.cartIndex, stock, Get.find<CartController>().cartList[itemController.cartIndex].quantityLimit ) :  itemController.setQuantity(true, stock, itemController.item!.quantityLimit),
                             child: const Padding(
                               padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                               child: Icon(Icons.add, size: 20),

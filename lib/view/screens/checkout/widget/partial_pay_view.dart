@@ -17,6 +17,7 @@ class PartialPayView extends StatelessWidget {
     return GetBuilder<OrderController>(
       builder: (orderController) {
         return Get.find<SplashController>().configModel!.partialPaymentStatus!
+        && Get.find<UserController>().userInfoModel!.walletBalance! > 0
         && (Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice) ? Container(
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withOpacity(0.05),

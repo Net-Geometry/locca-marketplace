@@ -337,6 +337,8 @@ class WebBottomSection extends StatelessWidget {
               ],
             ) : const SizedBox(),
 
+            PartialPayView(totalPrice: total),
+
             const SizedBox(height: Dimensions.paddingSizeLarge),
             CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),
 

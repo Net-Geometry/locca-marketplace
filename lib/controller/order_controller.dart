@@ -75,6 +75,7 @@ class OrderController extends GetxController implements GetxService {
   bool _isExpand = false;
   int? _mostDmTipAmount;
   String? _digitalPaymentName;
+  double _viewTotalPrice = 0;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -113,15 +114,22 @@ class OrderController extends GetxController implements GetxService {
   bool get isExpand => _isExpand;
   int? get mostDmTipAmount => _mostDmTipAmount;
   String? get digitalPaymentName => _digitalPaymentName;
+  double? get viewTotalPrice => _viewTotalPrice;
+
+  void setTotalAmount(double amount){
+    _viewTotalPrice = amount;
+  }
 
   void changeDigitalPaymentName(String name){
     _digitalPaymentName = name;
     update();
   }
 
-  void changePartialPayment(){
+  void changePartialPayment({bool isUpdate = true}){
     _isPartialPay = !_isPartialPay;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void showTipsField(){

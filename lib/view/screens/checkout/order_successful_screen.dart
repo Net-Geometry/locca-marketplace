@@ -54,7 +54,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
           double? maximumCodOrderAmount;
           if(orderController.trackModel != null) {
             total = ((orderController.trackModel!.orderAmount! / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-            success = orderController.trackModel!.paymentStatus == 'paid' || orderController.trackModel!.paymentMethod == 'cash_on_delivery';
+            success = orderController.trackModel!.paymentStatus == 'paid' || orderController.trackModel!.paymentMethod == 'cash_on_delivery' || orderController.trackModel!.paymentMethod == 'partial_payment';
             parcel = orderController.trackModel!.paymentMethod == 'parcel';
             for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
               for(Modules m in zData.modules!) {
@@ -68,6 +68,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
               }
             }
 
+            print('----check-- order id: ${widget.orderID}--> ${!success} && ${!Get.isDialogOpen!} && ${orderController.trackModel!.orderStatus != 'canceled'}');
             if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
               Future.delayed(const Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);

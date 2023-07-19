@@ -9,6 +9,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -50,11 +51,66 @@ class _FooterViewState extends State<FooterView> {
                 Image.asset(Images.logo, width: 126, height: 40),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                SizedBox(
-                  width: 280,
-                  child: Text('Best information about the company gies here but now lorem ipsum is', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor))
-                ),
+                // SizedBox(
+                //   width: 280,
+                //   child: Text('Best information about the company gies here but now lorem ipsum is', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor))
+                // ),
+                // const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                // Text('news_letter'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                // const SizedBox(height: Dimensions.paddingSizeSmall),
+                //
+                Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeOverSmall)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                Container(
+                  width: 300,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 2)],
+                  ),
+                  child: Row(children: [
+                    const SizedBox(width: 20),
+                    Expanded(child: TextField(
+                      controller: _newsLetterController,
+                      expands: false,
+                      style: robotoMedium.copyWith(color: Colors.black, fontSize: Dimensions.fontSizeExtraSmall),
+                      decoration: InputDecoration(
+                        hintText: 'your_email_address'.tr,
+                        hintStyle: robotoRegular.copyWith(color: Colors.grey, fontSize: Dimensions.fontSizeExtraSmall),
+                        border: InputBorder.none,
+                        isCollapsed: true
+                      ),
+                      maxLines: 1,
+                    )),
+                    GetBuilder<SplashController>(builder: (splashController) {
+                      return InkWell(
+                        onTap: () {
+                          String email = _newsLetterController.text.trim().toString();
+                          if (email.isEmpty) {
+                            showCustomSnackBar('enter_email_address'.tr);
+                          }else if (!GetUtils.isEmail(email)) {
+                            showCustomSnackBar('enter_a_valid_email_address'.tr);
+                          }else{
+                            Get.find<SplashController>().subscribeMail(email).then((value) {
+                              if(value) {
+                                _newsLetterController.clear();
+                              }
+                            });
+                          }
+                        },
+                        child: Container(
+                          margin: const EdgeInsets.symmetric(horizontal: 2,vertical: 2),
+                          decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
+                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
+                          child: !splashController.isLoading ? Text('subscribe'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeExtraSmall))
+                              : const SizedBox(height: 15, width: 20, child: CircularProgressIndicator(color: Colors.white)),
+                        ),
+                      );
+                    }),
+                  ]),
+                ),
 
                 GetBuilder<SplashController>(
                   builder: (splashController) {
@@ -114,8 +170,12 @@ class _FooterViewState extends State<FooterView> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                       gradient: LinearGradient(colors: [
-                        Theme.of(context).disabledColor.withOpacity(0.2),
+                        Theme.of(context).disabledColor.withOpacity(0.03),
+                        Theme.of(context).disabledColor.withOpacity(0.05),
                         Theme.of(context).disabledColor.withOpacity(0.1),
+                        Theme.of(context).disabledColor.withOpacity(0.1),
+                        Theme.of(context).disabledColor.withOpacity(0.05),
+                        Theme.of(context).disabledColor.withOpacity(0.03),
                       ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
                     ),
                     child: Row(
@@ -244,7 +304,7 @@ class _FooterViewState extends State<FooterView> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      '© ' + (_config!.footerText ?? ''),
+                      '© ${_config!.footerText ?? ''}',
                       style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall, fontWeight: FontWeight.w100),
                     ),
 
@@ -255,13 +315,11 @@ class _FooterViewState extends State<FooterView> {
                         languageList.add(DropdownMenuItem(
                           value: index,
                           child: TextHover(builder: (hovered) {
-                            return Container(
-                              child: Row(children: [
-                                Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20, color: Colors.white,),
-                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Colors.black : Colors.white)),
-                              ]),
-                            );
+                            return Row(children: [
+                              Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20, color: Colors.white,),
+                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                              Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Colors.black : Colors.white)),
+                            ]);
                           }),
                         ));
                         if(AppConstants.languages[index].languageCode == localizationController.locale.languageCode) {
@@ -271,8 +329,9 @@ class _FooterViewState extends State<FooterView> {
                       return DropdownButton<int>(
                         value: index0,
                         items: languageList,
-                        dropdownColor: const Color(0xFF343434),
-                        icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white,),
+                        dropdownColor: const Color(0xFF414141),
+                        // dropdownColor: Theme.of(context).colorScheme.background,
+                        icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white),
                         elevation: 0, iconSize: 30, underline: const SizedBox(),
                         onChanged: (int? index) {
                           localizationController.setLanguage(Locale(AppConstants.languages[index!].languageCode!, AppConstants.languages[index].countryCode));

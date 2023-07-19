@@ -163,7 +163,6 @@ class Item {
     availableDateStarts = json['available_date_starts'];
     organic = json['organic'];
     quantityLimit = json['maximum_cart_quantity'];
-    print('------item quantity limit : ${json['maximum_cart_quantity']}');
   }
 
   Map<String, dynamic> toJson() {

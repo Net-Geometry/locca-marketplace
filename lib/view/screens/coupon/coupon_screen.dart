@@ -24,6 +24,7 @@ class CouponScreen extends StatefulWidget {
 
 class _CouponScreenState extends State<CouponScreen> {
 
+  ScrollController scrollController = ScrollController();
   @override
   void initState() {
     super.initState();
@@ -49,7 +50,8 @@ class _CouponScreenState extends State<CouponScreen> {
           onRefresh: () async {
             await couponController.getCouponList();
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+            controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
               children: [

@@ -322,8 +322,7 @@ class OrderInfoWidget extends StatelessWidget {
       (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
           && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
-      (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
-          && order.orderAttachment!.isNotEmpty) ? Container(
+      (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
@@ -627,7 +626,7 @@ class OrderInfoWidget extends StatelessWidget {
           ]),
         ]),
       ),
-      SizedBox(height: parcel ? Dimensions.paddingSizeDefault : 0),
+      const SizedBox(height: Dimensions.paddingSizeDefault),
 
       ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
       ResponsiveHelper.isDesktop(context) ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),

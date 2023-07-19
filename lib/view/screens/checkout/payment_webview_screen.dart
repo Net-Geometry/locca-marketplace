@@ -11,7 +11,6 @@ import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/fund_payment_dialog.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -151,7 +150,6 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   }
 
   void _redirect(String url) {
-    print('----4444---> $url');
     if(_canRedirect) {
       bool isSuccess = url.contains('success') && url.startsWith(AppConstants.baseUrl);
       bool isFailed = url.contains('fail') && url.startsWith(AppConstants.baseUrl);
@@ -167,7 +165,8 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
         }
       }else{
         if(isSuccess || isFailed || isCancel) {
-          Get.back();
+          print('-----route : ${Get.currentRoute}');
+          // Get.back();
           Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
         }
       }
