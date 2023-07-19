@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/bonus_banner.dart';
 
 import '../../../../util/dimensions.dart';
 import 'history_item.dart';
