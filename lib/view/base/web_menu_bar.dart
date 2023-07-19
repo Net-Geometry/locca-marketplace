@@ -2,7 +2,6 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -15,11 +14,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
-import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
-import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
-import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
-import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
 
 class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {
   const WebMenuBar({Key? key}) : super(key: key);
@@ -84,9 +78,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
             const SizedBox(width: 20),
             MenuButton(title: 'categories'.tr, onTap: () => Get.toNamed(RouteHelper.getCategoryRoute())),
             const SizedBox(width: 20),
-            MenuButton(title: 'stores'.tr, onTap: () {
-              //Get.dialog(const Center(child: SizedBox(height: 402, width : 500, child: OrderSuccessfulDialog( orderID: '100516'))));
-            }),
+            MenuButton(title: 'stores'.tr, onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular'))),
           ]
         ),
         const SizedBox(width: 20),

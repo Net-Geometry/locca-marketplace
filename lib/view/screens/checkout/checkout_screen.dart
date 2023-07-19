@@ -1215,6 +1215,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
 
+            orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('paid_by_wallet'.tr, style: robotoRegular),
+              Text('(-) ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
+
             widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} ($_taxPercent%)', style: robotoRegular),
               Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),

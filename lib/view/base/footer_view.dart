@@ -180,6 +180,7 @@ class _FooterViewState extends State<FooterView> {
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
 
                         Column(
@@ -192,14 +193,14 @@ class _FooterViewState extends State<FooterView> {
                             FooterButton(title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'find_stores'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+                            FooterButton(title: 'find_stores'.tr, route: RouteHelper.getAllStoreRoute('popular')),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'categories'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+                            FooterButton(title: 'categories'.tr, route: RouteHelper.getCategoryRoute()),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'blogs'.tr, route: RouteHelper.getHtmlRoute('about-us')),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                            // FooterButton(title: 'blogs'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+                            // const SizedBox(height: Dimensions.paddingSizeSmall),
                           ],
                         ),
 
@@ -207,20 +208,28 @@ class _FooterViewState extends State<FooterView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
 
-                              Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
-                              const SizedBox(height: Dimensions.paddingSizeLarge),
+                            Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                              FooterButton(title: 'help_center'.tr, route: RouteHelper.getSupportRoute()),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                            FooterButton(title: 'help_center'.tr, route: RouteHelper.getSupportRoute()),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                              FooterButton(title: 'money_refund'.tr, route: RouteHelper.getSupportRoute()),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                            _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getSupportRoute()) : const SizedBox(),
+                            SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-                              FooterButton(title: 'shipping'.tr, route: RouteHelper.getSupportRoute()),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                            _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping'.tr, route: RouteHelper.getSupportRoute()) : const SizedBox(),
+                            SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
                               FooterButton(title: 'contact_us'.tr, route: RouteHelper.getSupportRoute()),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+
                           ],
                         ),
 

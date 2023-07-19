@@ -39,16 +39,16 @@ class CustomButton extends StatelessWidget {
         style: flatButtonStyle,
         child: isLoading ?
         Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          SizedBox(
+          const SizedBox(
             height: 15, width: 15,
             child: CircularProgressIndicator(
-              valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).cardColor),
+              valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
               strokeWidth: 2,
             ),
         ),
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-          Text('loading'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor)),
+          Text('loading'.tr, style: robotoMedium.copyWith(color: Colors.white)),
         ]),
         ) : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           icon != null ? Padding(

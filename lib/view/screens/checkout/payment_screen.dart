@@ -38,12 +38,15 @@ class PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
-    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+    print('yhuue========> ${widget.addFundUrl}');
+    print('check========> ${widget.addFundUrl == '' } && ${widget.addFundUrl!.isEmpty}');
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
+      print('=====add funds have no url---------');
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}';
     } else{
       selectedUrl = widget.addFundUrl!;
     }
-    print('``````````-----> $selectedUrl');
+    print('check url-----> $selectedUrl');
     _initData();
   }
 
@@ -234,7 +237,7 @@ class MyInAppBrowser extends InAppBrowser {
         _canRedirect = false;
         close();
       }
-      if(addFundUrl == null && addFundUrl!.isEmpty){
+      if(addFundUrl == '' && addFundUrl!.isEmpty){
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         } else if (isFailed || isCancel) {

@@ -36,7 +36,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   @override
   void initState() {
     super.initState();
-    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
     }else{
       selectedUrl = widget.addFundUrl!;
@@ -46,7 +46,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   }
 
   void _initData() async {
-    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
       for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id) {
@@ -135,7 +135,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   }
 
   Future<bool?> _exitApp() async {
-    if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
       return Get.dialog(PaymentFailedDialog(
         orderID: widget.orderModel.id.toString(),
         orderAmount: widget.orderModel.orderAmount,
@@ -157,7 +157,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
       if (isSuccess || isFailed || isCancel) {
         _canRedirect = false;
       }
-      if(widget.addFundUrl == null && widget.addFundUrl!.isEmpty){
+      if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
         } else if (isFailed || isCancel) {
