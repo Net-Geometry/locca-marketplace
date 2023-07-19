@@ -80,14 +80,14 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
               Align(alignment: Alignment.center, child: Text('payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+              notHideCod ? Text('choose_payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)) : const SizedBox(),
+              SizedBox(height: notHideCod ? Dimensions.paddingSizeExtraSmall : 0),
 
-              Text(
+              notHideCod ? Text(
                 'click_one_of_the_option_below'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
-              ),
-              const SizedBox(height: Dimensions.paddingSizeLarge),
+              ) : const SizedBox(),
+              SizedBox(height: notHideCod ? Dimensions.paddingSizeLarge : 0),
 
               Row(children: [
                 widget.isCashOnDeliveryActive && notHideCod ? Expanded(
