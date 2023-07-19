@@ -53,7 +53,7 @@ dependencies:
   just_the_tooltip: ^0.0.12
   flutter_slidable: ^3.0.0
   meta_seo: ^3.0.5
-  animated_flip_counter: ^0.2.0
+  animated_flip_counter: ^0.2.5
 
 dependency_overrides:
   modal_bottom_sheet: ^3.0.0-pre
