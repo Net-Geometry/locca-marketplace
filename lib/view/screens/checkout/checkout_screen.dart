@@ -26,6 +26,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
@@ -84,7 +85,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   late bool _isWalletActive;
 
   List<AddressModel> address = [];
-  bool firstTime = true;
+  // bool firstTime = true;
   final tooltipController1 = JustTheController();
   final tooltipController2 = JustTheController();
   final tooltipController3 = JustTheController();
@@ -196,10 +197,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               if(zData.id ==  storeController.store!.zoneId){
                 _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
                 _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
-                if(firstTime){
-                  Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
-                  firstTime = false;
-                }
+                // if(firstTime){
+                //   Get.find<OrderController>().setPaymentMethod(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, isUpdate: false);
+                //   firstTime = false;
+                // }
               }
               for(Modules m in zData.modules!) {
                 if(m.id == Get.find<SplashController>().module!.id) {
@@ -781,6 +782,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   Text('promo_code'.tr, style: robotoMedium),
                   InkWell(
                     onTap: () {
+
                       if(ResponsiveHelper.isDesktop(context)){
                         Get.dialog(const Dialog(child: CouponBottomSheet())).then((value) {
                           if(value != null) {
@@ -792,30 +794,23 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                           builder: (con) => const CouponBottomSheet(),
                         ).then((value) {
-                          if(value != null) {
-                            orderController.couponController.text = value.toString();
+                          if(orderController.isPartialPay){
+                            Get.dialog(ConfirmationDialog(
+                                icon: Images.support,
+                                title: 'confirmation_promo_code_apply'.tr,
+                                description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
+                                onYesPressed: () {
+                                  orderController.changePartialPayment();
+                                  Get.back();
+
+                                  orderController.applyPromoCode(value, price, discount, addOns, deliveryCharge);
+
+                                }), useSafeArea: false,
+                            );
+                          } else{
+                            orderController.applyPromoCode(value, price, discount, addOns, deliveryCharge);
                           }
-                          if(orderController.couponController.text.isNotEmpty){
-                            if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                              if(orderController.couponController.text.isNotEmpty && !couponController.isLoading) {
-                                couponController.applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
-                                    storeController.store!.id).then((discount) {
-                                  if (discount! > 0) {
-                                    orderController.couponController.text = 'coupon_applied'.tr;
-                                    showCustomSnackBar(
-                                      '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                      isError: false,
-                                    );
-                                  }
-                                });
-                              } else if(orderController.couponController.text.isEmpty) {
-                                showCustomSnackBar('enter_a_coupon_code'.tr);
-                              }
-                            } else {
-                              couponController.removeCouponData(true);
-                              orderController.couponController.text = '';
-                            }
-                          }
+
 
                         });
                       }
@@ -867,26 +862,40 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       ),
                     ),
                     InkWell(
-                      onTap: () {
-                        String couponCode = orderController.couponController.text.trim();
-                        if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                          if(couponCode.isNotEmpty && !couponController.isLoading) {
-                            couponController.applyCoupon(couponCode, (price-discount)+addOns, deliveryCharge,
-                                storeController.store!.id).then((discount) {
-                              if (discount! > 0) {
-                                showCustomSnackBar(
-                                  '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                  isError: false,
-                                );
-                              }
-                            });
-                          } else if(couponCode.isEmpty) {
-                            showCustomSnackBar('enter_a_coupon_code'.tr);
-                          }
+                      onTap: () async {
+                        if(orderController.isPartialPay){
+                          Get.dialog(ConfirmationDialog(
+                              icon: Images.support,
+                              title: 'confirmation_promo_code_apply'.tr,
+                              description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
+                              onYesPressed: () {
+                                orderController.changePartialPayment();
+                                Get.back();
+
+                                orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge);
+                              }), useSafeArea: false);
                         } else {
-                          couponController.removeCouponData(true);
-                          orderController.couponController.text = '';
+                          orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge);
                         }
+                        // String couponCode = orderController.couponController.text.trim();
+                        // if(couponController.discount! < 1 && !couponController.freeDelivery) {
+                        //   if(couponCode.isNotEmpty && !couponController.isLoading) {
+                        //     couponController.applyCoupon(couponCode, (price-discount)+addOns, deliveryCharge,
+                        //         storeController.store!.id).then((discount) {
+                        //       if (discount! > 0) {
+                        //         showCustomSnackBar(
+                        //           '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                        //           isError: false,
+                        //         );
+                        //       }
+                        //     });
+                        //   } else if(couponCode.isEmpty) {
+                        //     showCustomSnackBar('enter_a_coupon_code'.tr);
+                        //   }
+                        // } else {
+                        //   couponController.removeCouponData(true);
+                        //   orderController.couponController.text = '';
+                        // }
                       },
                       child: Container(
                         height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
@@ -1114,20 +1123,26 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               )
 
             ]) : const SizedBox() : Row(children: [
-               Image.asset(
-                orderController.paymentMethodIndex == 0 ? Images.codIcon : orderController.paymentMethodIndex == 1
-                    ? Images.digitalPayment : Images.wallet,
+              orderController.paymentMethodIndex != -1 ? Image.asset(
+                orderController.paymentMethodIndex == 0 ? Images.codIcon
+                    : orderController.paymentMethodIndex == 1 ? Images.wallet
+                    : Images.digitalPayment,
                 width: 20, height: 20,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
-              ),
+              ) : Icon(Icons.warning, size: 18, color: Theme.of(context).colorScheme.error),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Expanded(
                 child: Text(
                   orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr : 'digital_payment'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                ),
+                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
+                      : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                      : 'not_choose'.tr,
+                  style: robotoMedium.copyWith(
+                    fontSize: Dimensions.fontSizeSmall,
+                    color: orderController.paymentMethodIndex == -1 ? Theme.of(context).colorScheme.error : Theme.of(context).disabledColor,
+                  ),
+                )
               ),
               PriceConverter.convertAnimationPrice(
                 orderController.viewTotalPrice,
@@ -1374,6 +1389,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
           if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
+          }else if(orderController.paymentMethodIndex == -1) {
+            showCustomSnackBar('please_select_payment_method_first'.tr);
           }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
             showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
           }else if(orderController.tipController.text.isNotEmpty && orderController.tipController.text != 'not_now' && double.parse(orderController.tipController.text.trim()) < 0) {

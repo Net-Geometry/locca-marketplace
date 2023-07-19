@@ -986,5 +986,11 @@
   "and_enjoy": "and enjoy",
   "bonus": "bonus",
   "add_fund_to_wallet_minimum": "Add Fund to Wallet minimum",
-  "paid_by_wallet": "Paid by wallet"
+  "paid_by_wallet": "Paid by wallet",
+  "fund_successfully_added_to_wallet": "Fund successfully added to wallet",
+  "fund_not_added_to_wallet": "Fund not added to wallet",
+  "confirmation_promo_code_apply": "Confirmation Promo Code Apply",
+  "are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code": "Are you sure to remove your applied partial payment, then apply promo code",
+  "not_choose": "Not choose",
+  "please_select_payment_method_first": "Please select payment method first"
 }

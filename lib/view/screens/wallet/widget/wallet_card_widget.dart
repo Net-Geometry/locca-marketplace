@@ -14,11 +14,11 @@ import 'package:sixam_mart/view/screens/wallet/widget/wallet_bottom_sheet.dart';
 
 class WalletCardWidget extends StatelessWidget {
   final bool fromWallet;
-  const WalletCardWidget({Key? key, required this.fromWallet}) : super(key: key);
+  final JustTheController tooltipController;
+  const WalletCardWidget({Key? key, required this.fromWallet, required this.tooltipController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    final tooltipController = JustTheController();
     return GetBuilder<UserController>(
       builder: (userController) {
         return Column(

@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
@@ -18,6 +20,7 @@ import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/order_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/network_info.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -32,7 +35,7 @@ class OrderController extends GetxController implements GetxService {
   PaginatedOrderModel? _runningOrderModel;
   PaginatedOrderModel? _historyOrderModel;
   List<OrderDetailsModel>? _orderDetails;
-  int _paymentMethodIndex = 0;
+  int _paymentMethodIndex = -1;
   OrderModel? _trackModel;
   ResponseModel? _responseModel;
   bool _isLoading = false;
@@ -154,6 +157,33 @@ class OrderController extends GetxController implements GetxService {
   void setPreferenceTimeForView(String time){
     _preferableTime = time;
     update();
+  }
+
+  void applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge){
+    if(value != null) {
+      couponController.text = value.toString();
+    }
+    if(couponController.text.isNotEmpty){
+      if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
+        if(couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
+          Get.find<CouponController>().applyCoupon(couponController.text, (price-discount)+addOns, deliveryCharge,
+             Get.find<StoreController>().store!.id).then((discount) {
+            if (discount! > 0) {
+              couponController.text = 'coupon_applied'.tr;
+              showCustomSnackBar(
+                '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                isError: false,
+              );
+            }
+          });
+        } else if(couponController.text.isEmpty) {
+          showCustomSnackBar('enter_a_coupon_code'.tr);
+        }
+      } else {
+        Get.find<CouponController>().removeCouponData(true);
+        couponController.text = '';
+      }
+    }
   }
 
   Future<void> getOrderCancelReasons()async {
@@ -453,15 +483,16 @@ class OrderController extends GetxController implements GetxService {
   void clearPrevData(int? zoneID) {
     _addressIndex = 0;
     _acceptTerms = true;
-    try {
-      ZoneData zoneData = Get.find<LocationController>().getUserAddress()!.zoneData!.firstWhere((element) => element.id == zoneID);
-      _paymentMethodIndex = zoneData.cashOnDelivery! ? 0 : zoneData.digitalPayment! ? 1
-          : Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? 2 : 0;
-    }catch(e) {
-      _paymentMethodIndex = Get.find<SplashController>().configModel!.cashOnDelivery! ? 0
-          : Get.find<SplashController>().configModel!.digitalPayment! ? 1
-          : Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? 2 : 0;
-    }
+    // try {
+    //   ZoneData zoneData = Get.find<LocationController>().getUserAddress()!.zoneData!.firstWhere((element) => element.id == zoneID);
+    //   _paymentMethodIndex = zoneData.cashOnDelivery! ? 0 : zoneData.digitalPayment! ? 1
+    //       : Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? 2 : 0;
+    // }catch(e) {
+    //   _paymentMethodIndex = Get.find<SplashController>().configModel!.cashOnDelivery! ? 0
+    //       : Get.find<SplashController>().configModel!.digitalPayment! ? 1
+    //       : Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? 2 : 0;
+    // }
+    _paymentMethodIndex = -1;
     _selectedDateSlot = 0;
     _selectedTimeSlot = 0;
     _distance = null;
