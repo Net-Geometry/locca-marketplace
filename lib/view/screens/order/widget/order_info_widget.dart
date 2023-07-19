@@ -553,7 +553,7 @@ class OrderInfoWidget extends StatelessWidget {
       Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0 ),
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
@@ -627,7 +627,7 @@ class OrderInfoWidget extends StatelessWidget {
           ]),
         ]),
       ),
-      SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
+      SizedBox(height: parcel ? Dimensions.paddingSizeDefault : 0),
 
       ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
       ResponsiveHelper.isDesktop(context) ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
@@ -662,7 +662,7 @@ class OrderInfoWidget extends StatelessWidget {
           ]),
         ]),
       ),
-      const SizedBox(height: Dimensions.paddingSizeLarge),
+      SizedBox(height: ResponsiveHelper.isDesktop(context) ?  Dimensions.paddingSizeLarge : 0 ),
     ]);
   }
 }

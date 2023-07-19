@@ -171,7 +171,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column (
                 children: [
 
-                  ResponsiveHelper.isDesktop(context) ?
+                ResponsiveHelper.isDesktop(context) ?
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
@@ -193,9 +193,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() :
                   OrderCalculationWidget(orderController: orderController, order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice, discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
                       bottomView: _bottomView(orderController, order, parcel, total)),
-
-
-
 
 
                 ],
