@@ -29,9 +29,9 @@ class OrderInfoWidget extends StatelessWidget {
   final bool parcel;
   final bool prescriptionOrder;
   final OrderController orderController;
-  Function timerCancel;
-  Function startApiCall;
-  OrderInfoWidget({Key? key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController, required this.timerCancel, required this.startApiCall}) : super(key: key);
+  final Function timerCancel;
+  final Function startApiCall;
+  const OrderInfoWidget({Key? key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController, required this.timerCancel, required this.startApiCall}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
