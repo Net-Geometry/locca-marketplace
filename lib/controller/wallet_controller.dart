@@ -134,6 +134,7 @@ class WalletController extends GetxController implements GetxService{
       print('@@@@@@@: ${response.body}');
       response.body.forEach((value){
         _fundBonusList!.add(FundBonusBody.fromJson(value));
+        _fundBonusList!.add(FundBonusBody.fromJson(value));
       });
 
       print('-final list : ${_fundBonusList!.length}');

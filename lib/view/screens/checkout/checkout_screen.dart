@@ -877,25 +877,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         } else {
                           orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge);
                         }
-                        // String couponCode = orderController.couponController.text.trim();
-                        // if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                        //   if(couponCode.isNotEmpty && !couponController.isLoading) {
-                        //     couponController.applyCoupon(couponCode, (price-discount)+addOns, deliveryCharge,
-                        //         storeController.store!.id).then((discount) {
-                        //       if (discount! > 0) {
-                        //         showCustomSnackBar(
-                        //           '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                        //           isError: false,
-                        //         );
-                        //       }
-                        //     });
-                        //   } else if(couponCode.isEmpty) {
-                        //     showCustomSnackBar('enter_a_coupon_code'.tr);
-                        //   }
-                        // } else {
-                        //   couponController.removeCouponData(true);
-                        //   orderController.couponController.text = '';
-                        // }
                       },
                       child: Container(
                         height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
@@ -969,6 +950,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     isSelected: orderController.selectedTips == index,
                     isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                     onTap: () {
+                      if(orderController.isPartialPay){
+                        orderController.changePartialPayment();
+                      }
                       orderController.updateTips(index);
                       if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
                         orderController.addTips(double.parse(AppConstants.tips[index]));

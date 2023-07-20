@@ -18,6 +18,7 @@ import 'package:sixam_mart/view/screens/wallet/widget/bonus_banner.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/wallet_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/wallet_card_widget.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/wallet_history_widget.dart';
+import 'package:sixam_mart/view/screens/wallet/widget/web_bonus_banner.dart';
 
 class WalletScreen extends StatefulWidget {
   final bool fromWallet;
@@ -101,10 +102,7 @@ class _WalletScreenState extends State<WalletScreen> {
       floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
       floatingActionButton: isLoggedIn && !ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? FloatingActionButton.extended(
         backgroundColor: Theme.of(context).primaryColor,
-        label: Text(
-          'convert_to_wallet_money'.tr,
-          style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault),
-        ),
+        label: Text( 'convert_to_wallet_money'.tr, style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault)),
         onPressed: (){
           Get.dialog(
             Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
@@ -148,6 +146,7 @@ class _WalletScreenState extends State<WalletScreen> {
                                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                                       Expanded (flex: 6, child: Column(children: [
+                                        widget.fromWallet ? const WebBonusBannerView() : const SizedBox(),
                                         Container(
                                           decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
                                             color: Theme.of(context).cardColor,
