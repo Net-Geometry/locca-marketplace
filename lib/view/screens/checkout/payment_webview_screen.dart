@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
@@ -19,7 +20,8 @@ class PaymentWebViewScreen extends StatefulWidget {
   final OrderModel orderModel;
   final bool isCashOnDelivery;
   final String? addFundUrl;
-  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl}) : super(key: key);
+  final String paymentMethod;
+  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod}) : super(key: key);
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -37,10 +39,12 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
   void initState() {
     super.initState();
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
-      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
+      print('------> parcel go to this route');
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
     }else{
       selectedUrl = widget.addFundUrl!;
     }
+    print('>>>>>selected url: ${selectedUrl}');
 
     _initData();
   }

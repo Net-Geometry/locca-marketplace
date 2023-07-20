@@ -21,7 +21,8 @@ class PaymentScreen extends StatefulWidget {
   final OrderModel orderModel;
   final bool isCashOnDelivery;
   final String? addFundUrl;
-  const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl}) : super(key: key);
+  final String paymentMethod;
+  const PaymentScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod}) : super(key: key);
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -42,7 +43,7 @@ class PaymentScreenState extends State<PaymentScreen> {
     print('check========> ${widget.addFundUrl == '' } && ${widget.addFundUrl!.isEmpty}');
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
       print('=====add funds have no url---------');
-      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}';
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
     } else{
       selectedUrl = widget.addFundUrl!;
     }

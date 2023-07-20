@@ -1314,7 +1314,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, _isCashOnDeliveryActive
+            orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, _isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName!
           ));
         }
       }else {

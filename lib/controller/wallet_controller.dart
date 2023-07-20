@@ -116,7 +116,7 @@ class WalletController extends GetxController implements GetxService{
     Response response = await walletRepo.addFundToWallet(amount, paymentMethod);
     if (response.statusCode == 200) {
       Get.back();
-      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, addFundUrl: response.body['redirect_link']));
+      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: response.body['redirect_link']));
     } else {
       ApiChecker.checkApi(response);
     }
@@ -131,17 +131,10 @@ class WalletController extends GetxController implements GetxService{
     Response response = await walletRepo.getWalletBonusList();
     if (response.statusCode == 200) {
       _fundBonusList = [];
-      print('@@@@@@@: ${response.body}');
       response.body.forEach((value){
         _fundBonusList!.add(FundBonusBody.fromJson(value));
         _fundBonusList!.add(FundBonusBody.fromJson(value));
       });
-
-      print('-final list : ${_fundBonusList!.length}');
-      // _fundBonusList.addAll(FundBonusBody.fromJson(response.body));
-      //
-      // _transactionList!.addAll(WalletModel.fromJson(response.body).data!);
-      // _pageSize = WalletModel.fromJson(response.body).totalSize;
 
       _isLoading = false;
       update();

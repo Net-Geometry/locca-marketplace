@@ -24,9 +24,10 @@ class ParcelController extends GetxController implements GetxService {
   double? _distance = -1;
   final List<String> _payerTypes = ['sender', 'receiver'];
   int _payerIndex = 0;
-  int _paymentIndex = 0;
+  int _paymentIndex = -1;
   bool _acceptTerms = true;
   double? _extraCharge;
+  String? _digitalPaymentName;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -40,6 +41,12 @@ class ParcelController extends GetxController implements GetxService {
   int get paymentIndex => _paymentIndex;
   bool get acceptTerms => _acceptTerms;
   double? get extraCharge => _extraCharge;
+  String? get digitalPaymentName => _digitalPaymentName;
+
+  void changeDigitalPaymentName(String name){
+    _digitalPaymentName = name;
+    update();
+  }
 
   void toggleTerms() {
     _acceptTerms = !_acceptTerms;
@@ -70,7 +77,6 @@ class ParcelController extends GetxController implements GetxService {
   }
 
   void setLocationFromPlace(String? placeID, String? address, bool? isPickedUp) async {
-    print('SetLocation---Controller');
     Response response = await parcelRepo.getPlaceDetails(placeID);
     if(response.statusCode == 200) {
       PlaceDetailsModel placeDetails = PlaceDetailsModel.fromJson(response.body);
