@@ -47,6 +47,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
+  bool? _isPluginPaymentActive = false;
 
   @override
   void initState() {
@@ -64,6 +65,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
           _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
           _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
+          _isPluginPaymentActive = Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!;
           // if(Get.find<ParcelController>().payerIndex == 0) {
           //   Get.find<ParcelController>().setPaymentIndex(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, false);
           // }else{
@@ -337,7 +339,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                (_isDigitalPaymentActive! && parcelController.payerIndex == 0) ? Column(children: [
+                (!_isPluginPaymentActive! && _isDigitalPaymentActive! && parcelController.payerIndex == 0) ? PaymentButton(
+                  icon: Images.digitalPayment,
+                  title: 'digital_payment'.tr,
+                  subtitle: 'faster_and_safe_way'.tr,
+                  isSelected: parcelController.paymentIndex == 2,
+                  onTap: () => parcelController.setPaymentIndex(2, true),
+                ) : const SizedBox(),
+
+                (_isPluginPaymentActive! && _isDigitalPaymentActive! && parcelController.payerIndex == 0) ? Column(children: [
                   Row(children: [
                     Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                     Text(
@@ -428,7 +438,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               .userInfoModel!.id}&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, _isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName!));
+          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, _isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName));
         }
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));

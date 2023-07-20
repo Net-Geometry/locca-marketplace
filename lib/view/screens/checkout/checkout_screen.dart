@@ -1074,6 +1074,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     Get.dialog(Dialog(child: PaymentMethodBottomSheet(
                       isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                       isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                      isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
                     )));
                   }else{
                     showModalBottomSheet(
@@ -1081,6 +1082,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       builder: (con) => PaymentMethodBottomSheet(
                         isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                         isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                        isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
                       ),
                     );
                   }
@@ -1309,12 +1311,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           Get.back();
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
-          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          String selectedUrl;
+          if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
+            selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+                .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          }else{
+            selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+                .userInfoModel!.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          }
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, _isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName!
+            orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, _isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName
           ));
         }
       }else {

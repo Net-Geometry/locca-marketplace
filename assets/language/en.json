@@ -982,6 +982,7 @@
   "convert_your_loyalty_points_into_wallet_money": "Convert your loyalty points into wallet money",
   "amin_also_reward_their_top_customers_with_wallet_money": "Amin also reward their top customers with wallet money",
   "send_your_wallet_money_while_order": "Send your wallet money while order",
+
   "valid_till": "Valid till",
   "and_enjoy": "and enjoy",
   "bonus": "bonus",
@@ -993,5 +994,6 @@
   "are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code": "Are you sure to remove your applied partial payment, then apply promo code",
   "not_choose": "Not choose",
   "please_select_payment_method_first": "Please select payment method first",
-  "partially_paid_amount": "Partially paid amount"
+  "partially_paid_amount": "Partially paid amount",
+  "pay_via_wallet": "Pay via Wallet"
 }

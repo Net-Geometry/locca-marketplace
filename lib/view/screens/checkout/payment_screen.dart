@@ -5,7 +5,6 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
@@ -41,12 +40,18 @@ class PaymentScreenState extends State<PaymentScreen> {
     super.initState();
     print('yhuue========> ${widget.addFundUrl}');
     print('check========> ${widget.addFundUrl == '' } && ${widget.addFundUrl!.isEmpty}');
-    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
-      print('=====add funds have no url---------');
-      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
-    } else{
-      selectedUrl = widget.addFundUrl!;
+
+    if(!Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
+      print('--------new module is off');
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
+    }else{
+      if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
+        selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+      } else{
+        selectedUrl = widget.addFundUrl!;
+      }
     }
+
     print('check url-----> $selectedUrl');
     _initData();
   }
@@ -238,21 +243,31 @@ class MyInAppBrowser extends InAppBrowser {
         _canRedirect = false;
         close();
       }
-      if(addFundUrl == '' && addFundUrl!.isEmpty){
+
+      if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
+        if((addFundUrl == '' && addFundUrl!.isEmpty)){
+          if (isSuccess) {
+            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          } else if (isFailed || isCancel) {
+            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          }
+        } else{
+          if(isSuccess || isFailed || isCancel) {
+            print('-----route : ${Get.currentRoute.contains(RouteHelper.payment)}');
+            if(Get.currentRoute.contains(RouteHelper.payment)) {
+              Get.back();
+            }
+            Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
+          }
+        }
+      } else{
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         } else if (isFailed || isCancel) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         }
-      } else{
-        if(isSuccess || isFailed || isCancel) {
-          print('-----route : ${Get.currentRoute.contains(RouteHelper.payment)}');
-          if(Get.currentRoute.contains(RouteHelper.payment)) {
-            Get.back();
-          }
-          Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
-        }
       }
+
 
     }
   }

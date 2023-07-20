@@ -69,7 +69,6 @@ import 'package:sixam_mart/view/screens/store/review_screen.dart';
 import 'package:sixam_mart/view/screens/search/search_screen.dart';
 import 'package:sixam_mart/view/screens/splash/splash_screen.dart';
 import 'package:sixam_mart/view/screens/support/support_screen.dart';
-import 'package:sixam_mart/view/screens/support/widget/web_help_support_widget.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/booking_checkout_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/car_details_screen/car_details_screen.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/order_status_screen/order_status_screen.dart';
@@ -206,7 +205,7 @@ class RouteHelper {
   static String getOrderSuccessRoute(String orderID) {
     return '$orderSuccess?id=$orderID';
   }
-  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String paymentMethod, {String? addFundUrl}
+  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {String? addFundUrl}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int? id) => '$orderTracking?id=$id';

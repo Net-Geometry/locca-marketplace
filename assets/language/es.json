@@ -981,5 +981,19 @@
   "earn_money_to_your_wallet_by_completing_the_offer_challenged": "Gane dinero a su billetera completando la oferta y desafiado",
   "convert_your_loyalty_points_into_wallet_money": "Convierta sus puntos de fidelización en dinero de la billetera",
   "amin_also_reward_their_top_customers_with_wallet_money": "Amin también recompensa a sus mejores clientes con dinero de billetera",
-  "send_your_wallet_money_while_order": "Envíe su dinero de su billetera mientras pedía"
+  "send_your_wallet_money_while_order": "Envíe su dinero de su billetera mientras pedía",
+
+  "valid_till": "Valid till",
+  "and_enjoy": "and enjoy",
+  "bonus": "bonus",
+  "add_fund_to_wallet_minimum": "Add Fund to Wallet minimum",
+  "paid_by_wallet": "Paid by wallet",
+  "fund_successfully_added_to_wallet": "Fund successfully added to wallet",
+  "fund_not_added_to_wallet": "Fund not added to wallet",
+  "confirmation_promo_code_apply": "Confirmation Promo Code Apply",
+  "are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code": "Are you sure to remove your applied partial payment, then apply promo code",
+  "not_choose": "Not choose",
+  "please_select_payment_method_first": "Please select payment method first",
+  "partially_paid_amount": "Partially paid amount",
+  "pay_via_wallet": "Pay via Wallet"
 }

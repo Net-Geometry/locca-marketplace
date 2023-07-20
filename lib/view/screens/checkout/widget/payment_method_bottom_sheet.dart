@@ -17,7 +17,9 @@ class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isWalletActive;
   final int? storeId;
   final double totalPrice;
-  const PaymentMethodBottomSheet({Key? key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive, required this.storeId, required this.totalPrice}) : super(key: key);
+  final bool isNewPluginGetWays;
+  const PaymentMethodBottomSheet({Key? key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
+    required this.isWalletActive, required this.storeId, required this.totalPrice, required this.isNewPluginGetWays}) : super(key: key);
 
   @override
   State<PaymentMethodBottomSheet> createState() => _PaymentMethodBottomSheetState();
@@ -105,7 +107,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                 widget.storeId == null && widget.isWalletActive && notHideWallet ? Expanded(
                   child: PaymentButtonNew(
                     icon: Images.wallet,
-                    title: 'wallet_payment'.tr,
+                    title: 'pay_via_wallet'.tr,
                     isSelected: orderController.paymentMethodIndex == 1,
                     onTap: () {
                       if(canSelectWallet) {
@@ -122,18 +124,28 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                 ) : const SizedBox(),
 
               ]),
+              SizedBox(height: !widget.isNewPluginGetWays && widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Dimensions.paddingSizeLarge : 0),
+
+              !widget.isNewPluginGetWays && widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? PaymentButtonNew(
+                icon: Images.digitalPayment,
+                title: 'digital_payment'.tr,
+                isSelected: orderController.paymentMethodIndex == 2,
+                onTap: (){
+                  orderController.setPaymentMethod(2);
+                },
+              ) : const SizedBox(),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Row(children: [
+              widget.isNewPluginGetWays && widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Row(children: [
                 Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                 Text(
                   'faster_and_secure_way_to_pay_bill'.tr,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                 ),
               ]) : const SizedBox(),
-              SizedBox(height: widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Dimensions.paddingSizeLarge : 0),
+              SizedBox(height: widget.isNewPluginGetWays && widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? Dimensions.paddingSizeLarge : 0),
 
-              widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? ListView.builder(
+              widget.isNewPluginGetWays && widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? ListView.builder(
                 itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),

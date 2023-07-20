@@ -68,6 +68,7 @@ class ConfigModel {
   String? additionalChargeName;
   double? additionCharge;
   List<PaymentBody>? activePaymentMethodList;
+  DigitalPaymentInfo? digitalPaymentInfo;
 
   ConfigModel(
       {this.businessName,
@@ -137,6 +138,7 @@ class ConfigModel {
         this.additionalChargeName,
         this.additionCharge,
         this.activePaymentMethodList,
+        this.digitalPaymentInfo,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -242,6 +244,7 @@ class ConfigModel {
         activePaymentMethodList!.add(PaymentBody.fromJson(v));
       });
     }
+    digitalPaymentInfo = json['digital_payment_info'] != null ? DigitalPaymentInfo.fromJson(json['digital_payment_info']) : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -330,6 +333,9 @@ class ConfigModel {
     data['additional_charge'] = additionCharge;
     if (activePaymentMethodList != null) {
       data['active_payment_method_list'] = activePaymentMethodList!.map((v) => v.toJson()).toList();
+    }
+    if (digitalPaymentInfo != null) {
+      data['digital_payment_info'] = digitalPaymentInfo!.toJson();
     }
     return data;
   }
@@ -687,6 +693,28 @@ class PaymentBody {
     data['gateway'] = getWay;
     data['gateway_title'] = getWayTitle;
     data['gateway_image'] = getWayImage;
+    return data;
+  }
+}
+
+class DigitalPaymentInfo {
+  bool? digitalPayment;
+  bool? pluginPaymentGateways;
+  bool? defaultPaymentGateways;
+
+  DigitalPaymentInfo({this.digitalPayment, this.pluginPaymentGateways, this.defaultPaymentGateways});
+
+  DigitalPaymentInfo.fromJson(Map<String, dynamic> json) {
+    digitalPayment =  json['digital_payment'];
+    pluginPaymentGateways = json['plugin_payment_gateways'];
+    defaultPaymentGateways = json['default_payment_gateways'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['digital_payment'] = digitalPayment;
+    data['plugin_payment_gateways'] = pluginPaymentGateways;
+    data['default_payment_gateways'] = defaultPaymentGateways;
     return data;
   }
 }
