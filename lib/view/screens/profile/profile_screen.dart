@@ -16,6 +16,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_button.dart';
 import 'package:sixam_mart/view/screens/profile/widget/profile_card.dart';
 import 'package:flutter/material.dart';
@@ -102,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   if(!ResponsiveHelper.isDesktop(context)) {
                                     await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                                   }else{
-                                    Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
+                                    Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
                                   }
                                 },
                                 child: Text(
@@ -129,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               if(!ResponsiveHelper.isDesktop(context)) {
                                 await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                               }else{
-                                Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: true));
+                                Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
                               }
                             },
                             child: Container(

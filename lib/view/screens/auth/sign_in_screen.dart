@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -115,13 +114,13 @@ class SignInScreenState extends State<SignInScreen> {
                   child: SingleChildScrollView(
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                      ResponsiveHelper.isDesktop(context) ? Align(
-                        alignment: Alignment.topRight,
-                        child: IconButton(
-                          onPressed: () => Get.back(),
-                          icon: const Icon(Icons.clear),
-                        ),
-                      ) : const SizedBox(),
+                      // ResponsiveHelper.isDesktop(context) ? Align(
+                      //   alignment: Alignment.topRight,
+                      //   child: IconButton(
+                      //     onPressed: () => Get.back(),
+                      //     icon: const Icon(Icons.clear),
+                      //   ),
+                      // ) : const SizedBox(),
 
                       Image.asset(Images.logo, width: 125),
                       // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
