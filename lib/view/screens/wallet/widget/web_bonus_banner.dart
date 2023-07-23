@@ -20,7 +20,6 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class WebBonusBannerView extends StatelessWidget {
-  // final BannerController bannerController;
   const WebBonusBannerView ({Key? key}) : super(key: key);
 
   @override
@@ -29,7 +28,6 @@ class WebBonusBannerView extends StatelessWidget {
     return GetBuilder <WalletController> (
       builder: (walletController) {
         return Container(
-          // color: const Color(0xFF171A29),
           padding: const EdgeInsets.symmetric( horizontal: 0, vertical: Dimensions.paddingSizeSmall),
           alignment: Alignment.center,
           child: SizedBox(width: 1210, height: 130, child: walletController.fundBonusList != null ? Stack(
@@ -38,7 +36,7 @@ class WebBonusBannerView extends StatelessWidget {
             children: [
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal : 0),
+                padding: const EdgeInsets.symmetric(horizontal : Dimensions.paddingSizeSmall),
                 child: PageView.builder(
 
                   controller: pageController,
@@ -85,7 +83,7 @@ class WebBonusBannerView extends StatelessWidget {
 
                           Image.asset(Images.walletBonus, height: 65, width: 65,),
                         ]),
-                      )
+                        )
                       ),
 
                       const SizedBox(width: Dimensions.paddingSizeLarge),
@@ -125,37 +123,37 @@ class WebBonusBannerView extends StatelessWidget {
 
                     ]);
                   },
-                  //onPageChanged: (int index) => bannerController.setCurrentIndex(index, true),
+                  onPageChanged: (int index) => walletController.setCurrentIndex(index, true),
                 ),
               ),
 
-              // bannerController.currentIndex != 0 ? Positioned(
-              //   top: 0, bottom: 0, left: 0,
-              //   child: InkWell(
-              //     onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-              //     child: Container(
-              //       height: 40, width: 40, alignment: Alignment.center,
-              //       decoration: BoxDecoration(
-              //         shape: BoxShape.circle, color: Theme.of(context).cardColor,
-              //       ),
-              //       child: const Icon(Icons.arrow_back),
-              //     ),
-              //   ),
-              // ) : const SizedBox(),
-              //
-              // bannerController.currentIndex != ((bannerController.bannerImageList!.length/2).ceil()-1) ? Positioned(
-              //   top: 0, bottom: 0, right: 0,
-              //   child: InkWell(
-              //     onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-              //     child: Container(
-              //       height: 40, width: 40, alignment: Alignment.center,
-              //       decoration: BoxDecoration(
-              //         shape: BoxShape.circle, color: Theme.of(context).cardColor,
-              //       ),
-              //       child: const Icon(Icons.arrow_forward),
-              //     ),
-              //   ),
-              // ) : const SizedBox(),
+              walletController.currentIndex != 0 ? Positioned(
+                top: 0, bottom: 0, left: 0,
+                child: InkWell(
+                  onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
+                  child: Container(
+                    height: 40, width: 40, alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                    ),
+                    child: const Icon(Icons.arrow_back),
+                  ),
+                ),
+              ) : const SizedBox(),
+
+              walletController.currentIndex != ((walletController.fundBonusList!.length/2).ceil()-1) ? Positioned(
+                top: 0, bottom: 0, right: 0,
+                child: InkWell(
+                  onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
+                  child: Container(
+                    height: 40, width: 40, alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                    ),
+                    child: const Icon(Icons.arrow_forward),
+                  ),
+                ),
+              ) : const SizedBox(),
 
             ],
           ) : WebBannerShimmer(walletController: walletController)),
