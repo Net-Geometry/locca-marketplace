@@ -33,6 +33,7 @@ class SplashController extends GetxController implements GetxService {
   int _selectedModuleIndex = 0;
   LandingModel? _landingModel;
   bool _savedCookiesData = false;
+  bool _webSuggestedLocation = false;
 
   ConfigModel? get configModel => _configModel;
   DateTime get currentTime => DateTime.now();
@@ -47,6 +48,7 @@ class SplashController extends GetxController implements GetxService {
   int get selectedModuleIndex => _selectedModuleIndex;
   LandingModel? get landingModel => _landingModel;
   bool get savedCookiesData => _savedCookiesData;
+  bool get webSuggestedLocation => _webSuggestedLocation;
 
   void selectModuleIndex(int index) {
     _selectedModuleIndex = index;
@@ -242,4 +244,13 @@ class SplashController extends GetxController implements GetxService {
   bool getAcceptCookiesStatus(String data) => splashRepo.getAcceptCookiesStatus(data);
 
 
+  void saveWebSuggestedLocationStatus(bool data) {
+    splashRepo.saveSuggestedLocationStatus(data);
+    _webSuggestedLocation = true;
+    update();
+  }
+
+  void getWebSuggestedLocationStatus(){
+    _webSuggestedLocation = splashRepo.getSuggestedLocationStatus();
+  }
 }

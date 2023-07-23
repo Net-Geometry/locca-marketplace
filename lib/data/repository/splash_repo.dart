@@ -47,8 +47,11 @@ class SplashRepo {
     if(!sharedPreferences.containsKey(AppConstants.notificationCount)) {
       sharedPreferences.setInt(AppConstants.notificationCount, 0);
     }
-    if(!sharedPreferences.containsKey(AppConstants.acceptCookies)) {
-      sharedPreferences.setBool(AppConstants.acceptCookies, false);
+    // if(!sharedPreferences.containsKey(AppConstants.acceptCookies)) {
+    //   sharedPreferences.setBool(AppConstants.acceptCookies, false);
+    // }
+    if(!sharedPreferences.containsKey(AppConstants.suggestedLocation)) {
+      sharedPreferences.setBool(AppConstants.suggestedLocation, false);
     }
 
     ModuleModel? module;
@@ -168,4 +171,17 @@ class SplashRepo {
   bool getAcceptCookiesStatus(String data) => sharedPreferences.getString(AppConstants.cookiesManagement) != null
       && sharedPreferences.getString(AppConstants.cookiesManagement) == data;
 
+
+  bool getSuggestedLocationStatus() {
+    return sharedPreferences.getBool(AppConstants.suggestedLocation)!;
+  }
+
+  Future<void> saveSuggestedLocationStatus(bool data) async {
+    try {
+      await sharedPreferences.setBool(AppConstants.suggestedLocation, data);
+
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

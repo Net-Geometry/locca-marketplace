@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -15,12 +14,12 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 
 class SignUpDialog extends StatefulWidget {
   const SignUpDialog({Key? key}) : super(key: key);
@@ -271,7 +270,7 @@ class SignUpDialogState extends State<SignUpDialog> {
                           onTap: () {
                             if(ResponsiveHelper.isDesktop(context)){
                               Get.back();
-                              Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
+                              Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: false));
                             }else{
                               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
                             }

@@ -67,7 +67,7 @@ class SocialLoginWidget extends StatelessWidget {
               borderRadius: const BorderRadius.all(Radius.circular(5)),
               boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, spreadRadius: 1, blurRadius: 5)],
             ),
-            child: Image.asset(Images.facebook),
+            child: Image.asset(Images.socialFacebook),
           ),
         ) : const SizedBox(),
         const SizedBox(width: Dimensions.paddingSizeSmall),

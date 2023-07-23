@@ -137,6 +137,7 @@ class AppConstants {
   static const String dmTipIndex = '6ammart_dm_tip_index';
   static const String earnPoint = '6ammart_earn_point';
   static const String acceptCookies = '6ammart_accept_cookies';
+  static const String suggestedLocation = '6ammart_suggested_location';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

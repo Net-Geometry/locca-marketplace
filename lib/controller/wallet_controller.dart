@@ -133,7 +133,6 @@ class WalletController extends GetxController implements GetxService{
       _fundBonusList = [];
       response.body.forEach((value){
         _fundBonusList!.add(FundBonusBody.fromJson(value));
-        _fundBonusList!.add(FundBonusBody.fromJson(value));
       });
 
       _isLoading = false;
@@ -149,5 +148,7 @@ class WalletController extends GetxController implements GetxService{
       update();
     }
   }
+
+
 
 }

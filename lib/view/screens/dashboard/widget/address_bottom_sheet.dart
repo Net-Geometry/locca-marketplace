@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -46,7 +47,7 @@ class AddressBottomSheet extends StatelessWidget {
               ]
             ) : const SizedBox(),
 
-            fromDialog ? SizedBox() :
+            fromDialog ? const SizedBox() :
             Center(
               child: Container(
                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
@@ -68,7 +69,6 @@ class AddressBottomSheet extends StatelessWidget {
 
                   locationController.addressList != null && locationController.addressList!.isEmpty ? Column( mainAxisSize: MainAxisSize.max,crossAxisAlignment: CrossAxisAlignment.center,children: [
                     Image.asset(Images.noAddress, width: fromDialog ? 180 : 150),
-                    Row(),
 
                     fromDialog ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
                     SizedBox(
@@ -100,7 +100,8 @@ class AddressBottomSheet extends StatelessWidget {
                           }else {
                             Get.back();
                             if(ResponsiveHelper.isDesktop(Get.context)) {
-                                Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
+                              Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
+                              Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
                             }else {
                               Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
                             }
@@ -148,6 +149,8 @@ class AddressBottomSheet extends StatelessWidget {
                             locationController.saveAddressAndNavigate(
                               address, false, null, false, ResponsiveHelper.isDesktop(context),
                             );
+
+                            Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
                           },
                         )));
                       },
@@ -157,7 +160,10 @@ class AddressBottomSheet extends StatelessWidget {
                   SizedBox(height: locationController.addressList != null && locationController.addressList!.isEmpty ? 0 : Dimensions.paddingSizeSmall),
 
                   locationController.addressList != null && locationController.addressList!.isNotEmpty ? TextButton.icon(
-                    onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
+                    onPressed: () {
+                      Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0));
+                      Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
+                    },
                     icon: const Icon(Icons.add_circle_outline_sharp),
                     label: Text('add_new_address'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
                   ) : const SizedBox(),

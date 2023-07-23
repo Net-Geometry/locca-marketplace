@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -11,6 +12,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -242,8 +244,22 @@ class _FooterViewState extends State<FooterView> {
                             Text('for_users'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                            FooterButton(title: 'login'.tr, route: RouteHelper.getSignInRoute('')),
+                            TextHover(builder: (hovered) {
+                              return InkWell(
+                                hoverColor: Colors.transparent,
+                                onTap: () {
+                                  if (Get.find<AuthController>().isLoggedIn()) {
+                                    Get.toNamed(RouteHelper.getProfileRoute());
+                                  }else{
+                                    Get.dialog(Center(child: SignInDialog(exitFromApp: false, backFromThis: Get.find<SplashController>().module != null)));
+                                  }
+                                },
+                                child: Text(Get.find<AuthController>().isLoggedIn() ? 'profile'.tr : 'login'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
+                                    : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                              );
+                            }),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
+
 
                             TextHover(builder: (hovered) {
                               return InkWell(

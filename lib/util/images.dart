@@ -225,4 +225,5 @@ class Images {
   static const String partialWallet = 'assets/image/partial_wallet.png';
   static const String walletBonus = 'assets/image/wallet_bonus.png';
   static const String loyaltyConvertIcon = 'assets/image/loyalty_convert_icon.png';
+  static const String socialFacebook = 'assets/image/social_facebook.png';
 }

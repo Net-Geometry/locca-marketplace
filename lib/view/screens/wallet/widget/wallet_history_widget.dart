@@ -44,6 +44,8 @@ class WalletHistoryWidget extends StatelessWidget {
             padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: CircularProgressIndicator(),
           )) : const SizedBox(),
+
+
         ]);
       }
     );
