@@ -53,6 +53,7 @@ class LocationController extends GetxController implements GetxService {
   List<PredictionModel> _predictionList = [];
   bool _updateAddAddressData = true;
   bool _showLocationSuggestion = true;
+  bool _showSearchField = false;
 
 
   List<PredictionModel> get predictionList => _predictionList;
@@ -71,6 +72,12 @@ class LocationController extends GetxController implements GetxService {
   bool get buttonDisabled => _buttonDisabled;
   bool get showLocationSuggestion => _showLocationSuggestion;
   GoogleMapController? get mapController => _mapController;
+  bool? get showSearchField => _showSearchField;
+
+  void hideShowSearch(){
+    _showSearchField = !_showSearchField;
+    update();
+  }
 
   void hideSuggestedLocation(){
     _showLocationSuggestion = !_showLocationSuggestion;

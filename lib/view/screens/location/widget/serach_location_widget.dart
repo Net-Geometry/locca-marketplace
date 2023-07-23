@@ -35,12 +35,12 @@ class SearchLocationWidget extends StatelessWidget {
           ) : null,
         ),
         child: Row(children: [
-          (fromDialog! && pickedAddress != null && pickedAddress!.isNotEmpty) ? Text('search_location'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)) :
-          Icon(
+          (fromDialog! && pickedAddress != null && pickedAddress!.isNotEmpty) ? Icon(
             Icons.location_on, size: 25,
             color: (isEnabled == null || isEnabled!) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-          ),
+          ) : Text('search_location'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
           Expanded(
             child: (pickedAddress != null && pickedAddress!.isNotEmpty) ? Text(
               pickedAddress!,
