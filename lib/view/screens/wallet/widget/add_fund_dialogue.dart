@@ -67,7 +67,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
               Text('add_fund_to_wallet'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Text('add_fund_form_secured_digital_payment_gateways'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+              Text('add_fund_form_secured_digital_payment_gateways'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               TextField(inputFormatters: <TextInputFormatter>[
@@ -120,7 +120,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                 Text('payment_method'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                Text('faster_and_secure_way_to_pay_bill'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor)),
+                Expanded(child: Text('faster_and_secure_way_to_pay_bill'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor))),
               ]) : const SizedBox(),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 

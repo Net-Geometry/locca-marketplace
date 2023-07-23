@@ -16,7 +16,7 @@ class BonusBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<WalletController>(
       builder: (walletController) {
-        return walletController.fundBonusList != null && walletController.fundBonusList!.isNotEmpty ? Column(
+        return walletController.fundBonusList != null && walletController.fundBonusList!.isNotEmpty && Get.find<SplashController>().configModel!.addFundStatus! ? Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(

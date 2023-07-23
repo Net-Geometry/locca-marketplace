@@ -47,7 +47,7 @@ class WalletCardWidget extends StatelessWidget {
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                      JustTheTooltip(
+                      Get.find<SplashController>().configModel!.addFundStatus! ? JustTheTooltip(
                         backgroundColor: Colors.black87,
                         controller: tooltipController,
                         preferredDirection: AxisDirection.right,
@@ -64,7 +64,7 @@ class WalletCardWidget extends StatelessWidget {
                           onTap: () => tooltipController.showTooltip(),
                           child: Icon(Icons.info_outline, color: Theme.of(context).cardColor),
                         ),
-                      ),
+                      ) : const SizedBox(),
                     ]),
                   ]) : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -88,7 +88,7 @@ class WalletCardWidget extends StatelessWidget {
                 ]),
               ),
 
-              fromWallet ? Positioned(
+              fromWallet && Get.find<SplashController>().configModel!.addFundStatus! ? Positioned(
                 top: 30, right: 20,
                 child: InkWell(
                   onTap: (){

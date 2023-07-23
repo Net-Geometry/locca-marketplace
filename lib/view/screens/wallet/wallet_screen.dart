@@ -39,19 +39,6 @@ class _WalletScreenState extends State<WalletScreen> {
 
     print('------------fund status : ${widget.fundStatus}');
 
-    if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
-      // Future.delayed(const Duration(seconds: 2), () => Get.dialog(Center(child: AddFundDialogue(status: widget.fundStatus))));
-      Future.delayed(const Duration(seconds: 2), (){
-        Get.snackbar(
-          widget.fundStatus!,
-          widget.fundStatus == 'success' ? 'fund_successfully_added_to_wallet'.tr : 'fund_not_added_to_wallet'.tr,
-          backgroundColor: Theme.of(context).primaryColor,
-          snackPosition: SnackPosition.BOTTOM,
-          colorText: Theme.of(context).cardColor,
-        );
-      });
-    }
-
 
     initCall();
 
@@ -59,6 +46,23 @@ class _WalletScreenState extends State<WalletScreen> {
 
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()){
+
+      if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
+        Future.delayed(const Duration(seconds: 2), (){
+
+          Get.showSnackbar(GetSnackBar(
+            backgroundColor: widget.fundStatus == 'fail' ? Colors.red : Colors.green,
+            message: widget.fundStatus == 'success' ? 'fund_successfully_added_to_wallet'.tr : 'fund_not_added_to_wallet'.tr,
+            maxWidth: 500,
+            duration: const Duration(seconds: 3),
+            snackStyle: SnackStyle.FLOATING,
+            margin: const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+            borderRadius: Dimensions.radiusExtraLarge,
+            isDismissible: true,
+            dismissDirection: DismissDirection.horizontal,
+          ));
+        });
+      }
       Get.find<UserController>().getUserInfo();
       if(widget.fromWallet){
         Get.find<WalletController>().getWalletBonusList();
