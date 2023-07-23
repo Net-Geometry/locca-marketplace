@@ -305,6 +305,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 orderAmount = (price - discount) + addOns - couponDiscount;
               }
 
+              if(widget.storeId != null){
+                orderController.setPaymentMethod(0, isUpdate: false);
+              }
+
               if (orderController.orderType == 'take_away' || (storeController.store != null && storeController.store!.freeDelivery!)
                   || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
                       >= Get.find<SplashController>().configModel!.freeDeliveryOver!) || couponController.freeDelivery) {

@@ -30,7 +30,6 @@ class PaymentButtonNew extends StatelessWidget {
                 child: Row(children: [
                   Image.asset(
                     icon, width: 20, height: 20,
-                    color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                   ),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 

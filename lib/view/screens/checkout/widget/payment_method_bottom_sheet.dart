@@ -106,7 +106,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
                 widget.storeId == null && widget.isWalletActive && notHideWallet ? Expanded(
                   child: PaymentButtonNew(
-                    icon: Images.wallet,
+                    icon: Images.partialWallet,
                     title: 'pay_via_wallet'.tr,
                     isSelected: orderController.paymentMethodIndex == 1,
                     onTap: () {
