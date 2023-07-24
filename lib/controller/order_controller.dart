@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
@@ -27,6 +28,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_dialog.dart';
 
 class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;
@@ -79,6 +81,7 @@ class OrderController extends GetxController implements GetxService {
   int? _mostDmTipAmount;
   String? _digitalPaymentName;
   double _viewTotalPrice = 0;
+  bool _canApplyPartialPayAfterCouponApply = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -118,6 +121,7 @@ class OrderController extends GetxController implements GetxService {
   int? get mostDmTipAmount => _mostDmTipAmount;
   String? get digitalPaymentName => _digitalPaymentName;
   double? get viewTotalPrice => _viewTotalPrice;
+  bool get canApplyPartialPayAfterCouponApply => _canApplyPartialPayAfterCouponApply;
 
   void setTotalAmount(double amount){
     _viewTotalPrice = amount;
@@ -159,7 +163,7 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge){
+  Future<double?> applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge, double totalPrice) async {
     if(value != null) {
       couponController.text = value.toString();
     }
@@ -174,6 +178,8 @@ class OrderController extends GetxController implements GetxService {
                 '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                 isError: false,
               );
+              // print('==s=fff=== > ${Get.find<CouponController>().discount!}');
+              // await canApplyPartialPay(totalPrice, discount);
             }
           });
         } else if(couponController.text.isEmpty) {
@@ -184,6 +190,24 @@ class OrderController extends GetxController implements GetxService {
         couponController.text = '';
       }
     }
+    return 1;
+  }
+
+  Future<bool> checkBalanceStatus(double totalPrice, double discount) async {
+    totalPrice = (totalPrice - discount);
+    if(Get.find<OrderController>().isPartialPay){
+      Get.find<OrderController>().changePartialPayment();
+    }
+    Get.find<OrderController>().setPaymentMethod(-1);
+    print('--total : $totalPrice , compare balance : ${Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice}');
+    if((Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice) && (Get.find<UserController>().userInfoModel!.walletBalance! != 0.0)){
+      Get.dialog(PartialPayDialog(isPartialPay: true, totalPrice: totalPrice), useSafeArea: false,);
+    }else{
+      Get.dialog(PartialPayDialog(isPartialPay: false, totalPrice: totalPrice), useSafeArea: false,);
+    }
+
+    update();
+    return _canApplyPartialPayAfterCouponApply;
   }
 
   Future<void> getOrderCancelReasons()async {
@@ -382,7 +406,7 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  void addTips(double tips){
+  Future<void> addTips(double tips)async {
     _tips = tips;
     update();
   }

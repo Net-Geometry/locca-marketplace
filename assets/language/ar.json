@@ -997,5 +997,16 @@
   "not_choose": "Not choose",
   "please_select_payment_method_first": "Please select payment method first",
   "partially_paid_amount": "Partially paid amount",
-  "pay_via_wallet": "Pay via Wallet"
+  "pay_via_wallet": "Pay via Wallet",
+  "applied": "Applied!",
+  "has_paid_by_your_wallet": "Has paid by your wallet.",
+  "due_payment": "Due Payment",
+  "note": "Note!",
+  "you_do_not_have_sufficient_balance_to_pay_full_amount_via_wallet": "You do not have sufficient balance to pay full amount via wallet.",
+  "want_to_pay_partially_with_wallet": "Want to pay partially with wallet ?",
+  "yes_pay": "Yes, Pay",
+  "can_be_paid_via_wallet": "Can be paid via wallet",
+  "remaining_wallet_balance": "Remaining Balance",
+  "want_to_pay_via_wallet": "Want to pay via wallet ?",
+  "you_can_pay_the_full_amount_with_your_wallet": "You can pay the full amount with your wallet."
 }

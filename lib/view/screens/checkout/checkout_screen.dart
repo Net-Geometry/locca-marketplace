@@ -42,6 +42,7 @@ import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
@@ -152,6 +153,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   @override
   Widget build(BuildContext context) {
+
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
 
@@ -326,6 +328,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
                   + additionalCharge ;
               total = PriceConverter.toFixed(total);
+              print('...>> total amount : $total');
               // double viewTotalPrice = total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0);
               orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
@@ -355,15 +358,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        // CheckoutTopSection(
-                        //     storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController: orderController,
-                        //   locationController: locationController, addressList: addressList, tomorrowClosed: tomorrowClosed, todayClosed: todayClosed,
-                        //   module: module, price: price, discount: discount, addOns: addOns, storeId: widget.storeId, streetNumberController: _streetNumberController,
-                        //   houseController: _houseController, floorController: _floorController, tooltipController1: tooltipController1, address: _address,streetNode: _streetNode,
-                        //   houseNode: _houseNode, floorNode: _floorNode, cartList: _cartList, tooltipController2: tooltipController2, tooltipController3: tooltipController3,
-                        //   couponTextEditingController: _couponController, tipController: _tipController,
-                        // ),
-                        topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns),
+                        topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns, total),
 
                         bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount),
 
@@ -382,7 +377,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
                           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                             Text(
-                              'total_amount'.tr,
+                              orderController.isPartialPay ? 'due_payment'.tr : 'total_amount'.tr,
                               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                             ),
                             PriceConverter.convertAnimationPrice(
@@ -417,9 +412,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   Widget topSection(StoreController storeController, double charge, double deliveryCharge, OrderController orderController,
       LocationController locationController, List<DropdownItem<int>> addressList, bool tomorrowClosed, bool todayClosed, Module? module,
-      double price, double discount, double addOns) {
+      double price, double discount, double addOns, double total) {
     bool takeAway = orderController.orderType == 'take_away';
 
+    print('----top section total : $total');
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -797,24 +793,36 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         showModalBottomSheet(
                           context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                           builder: (con) => const CouponBottomSheet(),
-                        ).then((value) {
-                          if(orderController.isPartialPay){
-                            Get.dialog(ConfirmationDialog(
-                                icon: Images.support,
-                                title: 'confirmation_promo_code_apply'.tr,
-                                description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
-                                onYesPressed: () {
-                                  orderController.changePartialPayment();
-                                  Get.back();
+                        ).then((value) async {
+                          if(value != null){
+                            if(value != null) {
+                              orderController.couponController.text = value.toString();
+                            }
+                            if(orderController.couponController.text.isNotEmpty){
+                              if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
+                                if(orderController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
+                                  Get.find<CouponController>().applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                                      Get.find<StoreController>().store!.id).then((discount) {
+                                    if (discount! > 0) {
+                                      orderController.couponController.text = 'coupon_applied'.tr;
+                                      showCustomSnackBar(
+                                        '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                                        isError: false,
+                                      );
 
-                                  orderController.applyPromoCode(value, price, discount, addOns, deliveryCharge);
+                                      orderController.checkBalanceStatus(total, discount);
+                                    }
+                                  });
+                                } else if(orderController.couponController.text.isEmpty) {
+                                  showCustomSnackBar('enter_a_coupon_code'.tr);
+                                }
+                              } else {
+                                Get.find<CouponController>().removeCouponData(true);
+                                orderController.couponController.text = '';
+                              }
+                            }
 
-                                }), useSafeArea: false,
-                            );
-                          } else{
-                            orderController.applyPromoCode(value, price, discount, addOns, deliveryCharge);
                           }
-
 
                         });
                       }
@@ -867,20 +875,47 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                     InkWell(
                       onTap: () async {
-                        if(orderController.isPartialPay){
-                          Get.dialog(ConfirmationDialog(
-                              icon: Images.support,
-                              title: 'confirmation_promo_code_apply'.tr,
-                              description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
-                              onYesPressed: () {
-                                orderController.changePartialPayment();
-                                Get.back();
+                        if(orderController.couponController.text.isNotEmpty){
+                          if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
+                            if(orderController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
+                              Get.find<CouponController>().applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                                  Get.find<StoreController>().store!.id).then((discount) {
+                                if (discount! > 0) {
+                                  orderController.couponController.text = 'coupon_applied'.tr;
+                                  showCustomSnackBar(
+                                    '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
+                                    isError: false,
+                                  );
 
-                                orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge);
-                              }), useSafeArea: false);
-                        } else {
-                          orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge);
+                                  orderController.checkBalanceStatus(total, discount);
+                                }
+                              });
+                            } else if(orderController.couponController.text.isEmpty) {
+                              showCustomSnackBar('enter_a_coupon_code'.tr);
+                            }
+                          } else {
+                            Get.find<CouponController>().removeCouponData(true);
+                            orderController.couponController.text = '';
+                            if(Get.find<OrderController>().isPartialPay){
+                              Get.find<OrderController>().changePartialPayment();
+                            }
+                            Get.find<OrderController>().setPaymentMethod(-1);
+                          }
                         }
+                        // if(orderController.isPartialPay){
+                        //   Get.dialog(ConfirmationDialog(
+                        //       icon: Images.support,
+                        //       title: 'confirmation_promo_code_apply'.tr,
+                        //       description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
+                        //       onYesPressed: () {
+                        //         orderController.changePartialPayment();
+                        //         Get.back();
+                        //
+                        //         orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge, total);
+                        //       }), useSafeArea: false);
+                        // } else {
+                        //   orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge, total);
+                        // }
                       },
                       child: Container(
                         height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
@@ -954,7 +989,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     isSelected: orderController.selectedTips == index,
                     isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                     onTap: () {
-                      if(orderController.isPartialPay){
+                      if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
                         orderController.changePartialPayment();
                       }
                       orderController.updateTips(index);
@@ -1006,10 +1041,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       orderController.addTips(0.0);
                     }
                   },
-                  onChanged: (String value) {
+
+                  onChanged: (String value) async {
                     if(value.isNotEmpty){
                       if(double.parse(value) >= 0){
-                        orderController.addTips(double.parse(value));
+                        total = total - orderController.tips;
+                        await orderController.addTips(double.parse(value));
+                        total = total + orderController.tips;
+                        print('--hay hay------>> $total ');
+                        print(' wallet check : ${Get.find<UserController>().userInfoModel!.walletBalance! < total} , wallet on : ${orderController.paymentMethodIndex == 1}');
+
+                        if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
+                          orderController.checkBalanceStatus(total, 0);
+                        }
                       }else{
                         showCustomSnackBar('tips_can_not_be_negative'.tr);
                       }
@@ -1054,6 +1098,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       double orderAmount, double? maxCodOrderAmount ) {
     bool takeAway = orderController.orderType == 'take_away';
 
+    print('------bottom section total : $total');
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -1114,25 +1159,32 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             ]) : const SizedBox() : Row(children: [
               orderController.paymentMethodIndex != -1 ? Image.asset(
-                orderController.paymentMethodIndex == 0 ? Images.codIcon
+                orderController.paymentMethodIndex == 0 ? Images.cash
                     : orderController.paymentMethodIndex == 1 ? Images.wallet
                     : Images.digitalPayment,
                 width: 20, height: 20,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
-              ) : Icon(Icons.warning, size: 18, color: Theme.of(context).colorScheme.error),
+              ) : Icon(Icons.wallet_outlined, size: 18, color: Theme.of(context).disabledColor),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
               Expanded(
-                child: Text(
-                  orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
-                      : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
-                      : 'not_choose'.tr,
-                  style: robotoMedium.copyWith(
-                    fontSize: Dimensions.fontSizeSmall,
-                    color: orderController.paymentMethodIndex == -1 ? Theme.of(context).colorScheme.error : Theme.of(context).disabledColor,
+                child: Row(children: [
+                  Text(
+                    orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
+                        : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
+                        : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                        : 'select_payment_method'.tr,
+                    style: robotoMedium.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                      color: Theme.of(context).disabledColor,
+                    ),
                   ),
-                )
+
+                  orderController.paymentMethodIndex == -1 ? Padding(
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                    child: Icon(Icons.error, size: 16, color: Theme.of(context).colorScheme.error),
+                  ) : const SizedBox(),
+                ])
               ),
               PriceConverter.convertAnimationPrice(
                 orderController.viewTotalPrice,
@@ -1220,12 +1272,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               const SizedBox(height: Dimensions.paddingSizeSmall),
             ]) : const SizedBox(),
 
-            orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('paid_by_wallet'.tr, style: robotoRegular),
-              Text('(-) ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!)}', style: robotoRegular, textDirection: TextDirection.ltr),
-            ]) : const SizedBox(),
-            SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
-
             widget.storeId == null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} ($_taxPercent%)', style: robotoRegular),
               Text((taxIncluded ? '' : '(+) ') + PriceConverter.convertPrice(tax), style: robotoRegular, textDirection: TextDirection.ltr),
@@ -1266,19 +1312,37 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
             ),
 
-            ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            (ResponsiveHelper.isDesktop(context) || orderController.isPartialPay) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(
                 'total_amount'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: orderController.isPartialPay ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
               ),
               PriceConverter.convertAnimationPrice(
                 total,
-                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: orderController.isPartialPay ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
               ),
               // Text(
               //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
               //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
               // ),
+            ]) : const SizedBox(),
+            SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
+
+            orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text('paid_by_wallet'.tr, style: robotoRegular),
+              Text('(-) ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!)}', style: robotoRegular, textDirection: TextDirection.ltr),
+            ]) : const SizedBox(),
+            SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
+
+            (ResponsiveHelper.isDesktop(context) || orderController.isPartialPay) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(
+                'due_payment'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
+              ),
+              PriceConverter.convertAnimationPrice(
+                orderController.viewTotalPrice,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
+              )
             ]) : const SizedBox(),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -1355,7 +1419,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       child: SafeArea(
         child: CustomButton(
           isLoading: orderController.isLoading,
-          buttonText: 'confirm_order'.tr,
+          buttonText: orderController.isPartialPay ? 'place_order'.tr : 'confirm_order'.tr,
           onPressed: orderController.acceptTerms ? () {
           bool isAvailable = true;
           DateTime scheduleStartDate = DateTime.now();
@@ -1386,7 +1450,23 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(orderController.paymentMethodIndex == -1) {
-            showCustomSnackBar('please_select_payment_method_first'.tr);
+            if(ResponsiveHelper.isDesktop(context)){
+              Get.dialog(Dialog(child: PaymentMethodBottomSheet(
+                isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
+                isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
+              )));
+            }else{
+              showModalBottomSheet(
+                context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                builder: (con) => PaymentMethodBottomSheet(
+                  isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
+                  isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                  isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
+                ),
+              );
+            }
+            // showCustomSnackBar('please_select_payment_method_first'.tr);
           }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
             showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
           }else if(orderController.tipController.text.isNotEmpty && orderController.tipController.text != 'not_now' && double.parse(orderController.tipController.text.trim()) < 0) {
