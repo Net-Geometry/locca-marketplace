@@ -67,19 +67,21 @@ class AddressBottomSheet extends StatelessWidget {
                   Text('${'hey_welcome_back'.tr}\n${'which_location_do_you_want_to_select'.tr}', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  locationController.addressList != null && locationController.addressList!.isEmpty ? Column( mainAxisSize: MainAxisSize.max,crossAxisAlignment: CrossAxisAlignment.center,children: [
-                    Image.asset(Images.noAddress, width: fromDialog ? 180 : 150),
+                  Center(
+                    child: locationController.addressList != null && locationController.addressList!.isEmpty ? Column(mainAxisSize: MainAxisSize.max,crossAxisAlignment: CrossAxisAlignment.center, children: [
+                      Image.asset(Images.noAddress, width: fromDialog ? 180 : 150),
 
-                    fromDialog ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
-                    SizedBox(
-                      width: 280,
-                      child: Text(
-                        'you_dont_have_any_saved_address_yet'.tr, textAlign: TextAlign.center,
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                      fromDialog ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+                      SizedBox(
+                        width: 280,
+                        child: Text(
+                          'you_dont_have_any_saved_address_yet'.tr, textAlign: TextAlign.center,
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                        ),
                       ),
-                    ),
 
-                  ]) : const SizedBox(),
+                    ]) : const SizedBox(),
+                  ),
 
                   locationController.addressList != null && locationController.addressList!.isEmpty
                       ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),

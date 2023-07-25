@@ -1,13 +1,13 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/wallet_filter_body.dart';
 import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/wallet_model.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 
 class WalletController extends GetxController implements GetxService{
   final WalletRepo walletRepo;
@@ -22,6 +22,8 @@ class WalletController extends GetxController implements GetxService{
   bool _amountEmpty = true;
   List<FundBonusBody>? _fundBonusList;
   int _currentIndex = 0;
+  String _type = 'all';
+  List<WalletFilterBody> _walletFilterList = [];
 
   List<Transaction>? get transactionList => _transactionList;
   int? get popularPageSize => _pageSize;
@@ -31,7 +33,23 @@ class WalletController extends GetxController implements GetxService{
   bool get amountEmpty => _amountEmpty;
   List<FundBonusBody>? get fundBonusList => _fundBonusList;
   int get currentIndex => _currentIndex;
+  String get type => _type;
+  List<WalletFilterBody> get walletFilterList => _walletFilterList;
 
+
+  void setWalletFilerType(String type, {bool isUpdate = true}) {
+    _type = type;
+    if(isUpdate) {
+      update();
+    }
+  }
+
+  void insertFilterList(){
+    _walletFilterList = [];
+    for(int i=0; i < AppConstants.walletTransactionSortingList.length; i++){
+      _walletFilterList.add(WalletFilterBody.fromJson(AppConstants.walletTransactionSortingList[i]));
+    }
+  }
 
   void changeDigitalPaymentName(String name, {bool isUpdate = true}){
     _digitalPaymentName = name;
@@ -55,7 +73,7 @@ class WalletController extends GetxController implements GetxService{
     update();
   }
 
-  Future<void> getWalletTransactionList(String offset, bool reload, bool isWallet) async {
+  Future<void> getWalletTransactionList(String offset, bool reload, bool isWallet, String walletType) async {
     if(offset == '1' || reload) {
       _offsetList = [];
       _offset = 1;
@@ -69,7 +87,7 @@ class WalletController extends GetxController implements GetxService{
       _offsetList.add(offset);
       Response response;
       if(isWallet){
-        response = await walletRepo.getWalletTransactionList(offset);
+        response = await walletRepo.getWalletTransactionList(offset, walletType);
       }else{
         response = await walletRepo.getLoyaltyTransactionList(offset);
       }
@@ -100,7 +118,8 @@ class WalletController extends GetxController implements GetxService{
     Response response = await walletRepo.pointToWallet(point: point);
     if (response.statusCode == 200) {
       Get.back();
-      getWalletTransactionList('1', true, fromWallet);
+      setWalletFilerType('all');
+      getWalletTransactionList('1', true, fromWallet, 'all');
       Get.find<UserController>().getUserInfo();
       showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
     } else {

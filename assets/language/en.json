@@ -1006,5 +1006,12 @@
   "can_be_paid_via_wallet": "Can be paid via wallet",
   "remaining_wallet_balance": "Remaining Wallet Balance",
   "want_to_pay_via_wallet": "Want to pay via wallet ?",
-  "you_can_pay_the_full_amount_with_your_wallet": "You can pay the full amount with your wallet."
+  "you_can_pay_the_full_amount_with_your_wallet": "You can pay the full amount with your wallet.",
+  "all_transactions": "All Transactions",
+  "order_transactions": "Order Transactions",
+  "converted_from_loyalty_point": "Converted from Loyalty Point",
+  "added_via_payment_method": "Added via Payment Method",
+  "earned_by_referral": "Earned by Referral",
+  "added_via": "Added via",
+  "spend_on_order": "Spend on Order"
 }

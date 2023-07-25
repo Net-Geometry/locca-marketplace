@@ -3,6 +3,8 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/wallet/widget/bonus_banner.dart';
@@ -18,10 +20,59 @@ class WalletHistoryWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<WalletController>(
       builder: (walletController) {
+        List<PopupMenuEntry> entryList = [];
+        if(fromWallet){
+          for(int i=0; i < walletController.walletFilterList.length; i++){
+            entryList.add(PopupMenuItem<int>(value: i, child: Text(
+              walletController.walletFilterList[i].title!.tr,
+              style: robotoMedium.copyWith(
+                color: walletController.walletFilterList[i].value == walletController.type
+                    ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor,
+              ),
+            )));
+          }
+        }
+
         return Column(children: [
           Padding(
             padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeExtraLarge),
-            child: TitleWidget(title: fromWallet ? 'wallet_history'.tr : 'point_history'.tr),
+            child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              Text(
+                fromWallet ? 'wallet_history'.tr : 'point_history'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+              ),
+
+              fromWallet ? PopupMenuButton<dynamic>(
+                offset: const Offset(-20, 20),
+                itemBuilder: (BuildContext context) => entryList,
+                onSelected: (dynamic value) {
+                  walletController.setWalletFilerType(walletController.walletFilterList[value].value!);
+                  walletController.getWalletTransactionList('1', false, fromWallet, walletController.type);
+                },
+                padding: const EdgeInsets.symmetric(horizontal: 2),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                ),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                    border: Border.all(color: Theme.of(context).disabledColor, width: 1),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 2),
+                    child: Row(children: [
+                      Text(
+                        'filter'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                      ),
+
+                      const Icon(Icons.arrow_drop_down, size: 18),
+                    ]),
+                  ),
+                ),
+              ) : const SizedBox(),
+
+            ]),
           ),
           walletController.transactionList != null ? walletController.transactionList!.isNotEmpty ? GridView.builder(
             key: UniqueKey(),

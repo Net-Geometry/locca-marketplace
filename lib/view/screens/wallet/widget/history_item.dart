@@ -43,20 +43,31 @@ class HistoryItem extends StatelessWidget {
               )]),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            Text(data![index].transactionType!.tr,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).disabledColor),
-                maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(
+              data![index].transactionType == 'add_fund' ? '${'added_via'.tr} ${data![index].reference!.replaceAll('_', ' ')}'
+                  : data![index].transactionType == 'partial_payment' ? '${'spend_on_order'.tr} # ${data![index].reference}'
+                  : data![index].transactionType == 'loyalty_point' ? 'converted_from_loyalty_point'.tr
+                  : data![index].transactionType == 'referrer' ? 'earned_by_referral'.tr
+                  : data![index].transactionType!.tr,
+              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).hintColor),
+              maxLines: 1, overflow: TextOverflow.ellipsis,
+            ),
           ]),
 
           Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-            Text(DateConverter.dateToDateAndTimeAm(data![index].createdAt!),style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).disabledColor),
-                maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(
+              DateConverter.dateToDateAndTimeAm(data![index].createdAt!),
+              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).hintColor),
+              maxLines: 1, overflow: TextOverflow.ellipsis,
+            ),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-            Text( fromWallet ? data![index].transactionType == 'order_place' ? 'debit'.tr : 'credit'.tr : data![index].transactionType == 'point_to_wallet' ? 'debit'.tr : 'credit'.tr,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: fromWallet ? data![index].transactionType == 'order_place'
-                    ? Colors.red : Colors.green : data![index].transactionType == 'point_to_wallet' ? Colors.red : Colors.green),
-                maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(
+              fromWallet ? data![index].transactionType == 'order_place' ? 'debit'.tr : 'credit'.tr : data![index].transactionType == 'point_to_wallet' ? 'debit'.tr : 'credit'.tr,
+              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: fromWallet ? data![index].transactionType == 'order_place'
+                  ? Colors.red : Colors.green : data![index].transactionType == 'point_to_wallet' ? Colors.red : Colors.green),
+              maxLines: 1, overflow: TextOverflow.ellipsis,
+            ),
           ]),
 
         ]),

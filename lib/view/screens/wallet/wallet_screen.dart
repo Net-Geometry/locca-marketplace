@@ -47,6 +47,9 @@ class _WalletScreenState extends State<WalletScreen> {
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()){
 
+      Get.find<WalletController>().insertFilterList();
+      Get.find<WalletController>().setWalletFilerType('all', isUpdate: false);
+
       if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
         Future.delayed(const Duration(seconds: 2), (){
 
@@ -67,7 +70,7 @@ class _WalletScreenState extends State<WalletScreen> {
       if(widget.fromWallet){
         Get.find<WalletController>().getWalletBonusList();
       }
-      Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet);
+      Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet, Get.find<WalletController>().type);
 
       Get.find<WalletController>().setOffset(1);
 
@@ -82,7 +85,7 @@ class _WalletScreenState extends State<WalletScreen> {
               print('end of the page');
             }
             Get.find<WalletController>().showBottomLoader();
-            Get.find<WalletController>().getWalletTransactionList(Get.find<WalletController>().offset.toString(), false, widget.fromWallet);
+            Get.find<WalletController>().getWalletTransactionList(Get.find<WalletController>().offset.toString(), false, widget.fromWallet, Get.find<WalletController>().type);
           }
         }
       });
@@ -120,7 +123,8 @@ class _WalletScreenState extends State<WalletScreen> {
             return isLoggedIn ? userController.userInfoModel != null ? SafeArea(
               child: RefreshIndicator(
                 onRefresh: () async{
-                  Get.find<WalletController>().getWalletTransactionList('1', true, widget.fromWallet);
+                  Get.find<WalletController>().setWalletFilerType('all');
+                  Get.find<WalletController>().getWalletTransactionList('1', true, widget.fromWallet, 'all');
                   Get.find<UserController>().getUserInfo();
                 },
                 child: SingleChildScrollView(
@@ -135,7 +139,7 @@ class _WalletScreenState extends State<WalletScreen> {
                               builder: (walletController) {
                                 return ResponsiveHelper.isDesktop(context) ? Padding( padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Expanded ( flex: 4 , child: Column(children: [
+                                      Expanded (flex: 4 , child: Column(children: [
                                           Container(
                                             decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
                                               color: Theme.of(context).cardColor,

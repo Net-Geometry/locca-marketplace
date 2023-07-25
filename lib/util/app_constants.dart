@@ -200,4 +200,27 @@ class AppConstants {
     'become_a_seller',
     'become_a_delivery_man'
   ];
+
+  static final List<Map<String, String>> walletTransactionSortingList = [
+    {
+      'title' : 'all_transactions',
+      'value' : 'all'
+    },
+    {
+      'title' : 'order_transactions',
+      'value' : 'order'
+    },
+    {
+      'title' : 'converted_from_loyalty_point',
+      'value' : 'loyalty_point'
+    },
+    {
+      'title' : 'added_via_payment_method',
+      'value' : 'add_fund'
+    },
+    {
+      'title' : 'earned_by_referral',
+      'value' : 'referrer'
+    },
+  ];
 }
