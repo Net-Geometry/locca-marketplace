@@ -81,7 +81,6 @@ class OrderController extends GetxController implements GetxService {
   int? _mostDmTipAmount;
   String? _digitalPaymentName;
   double _viewTotalPrice = 0;
-  bool _canApplyPartialPayAfterCouponApply = false;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -121,9 +120,9 @@ class OrderController extends GetxController implements GetxService {
   int? get mostDmTipAmount => _mostDmTipAmount;
   String? get digitalPaymentName => _digitalPaymentName;
   double? get viewTotalPrice => _viewTotalPrice;
-  bool get canApplyPartialPayAfterCouponApply => _canApplyPartialPayAfterCouponApply;
 
   void setTotalAmount(double amount){
+
     _viewTotalPrice = amount;
   }
 
@@ -207,7 +206,7 @@ class OrderController extends GetxController implements GetxService {
     }
 
     update();
-    return _canApplyPartialPayAfterCouponApply;
+    return true;
   }
 
   Future<void> getOrderCancelReasons()async {

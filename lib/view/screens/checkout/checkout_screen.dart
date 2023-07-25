@@ -90,6 +90,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   final tooltipController1 = JustTheController();
   final tooltipController2 = JustTheController();
   final tooltipController3 = JustTheController();
+  bool canCheckSmall = false;
 
   @override
   void initState() {
@@ -989,9 +990,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     isSelected: orderController.selectedTips == index,
                     isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                     onTap: () {
-                      if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
-                        orderController.changePartialPayment();
-                      }
+                      // if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
+                      //   orderController.changePartialPayment();
+                      // }
                       orderController.updateTips(index);
                       if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
                         orderController.addTips(double.parse(AppConstants.tips[index]));
@@ -1052,6 +1053,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         print(' wallet check : ${Get.find<UserController>().userInfoModel!.walletBalance! < total} , wallet on : ${orderController.paymentMethodIndex == 1}');
 
                         if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
+                          orderController.checkBalanceStatus(total, 0);
+                          canCheckSmall = true;
+                        } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
                           orderController.checkBalanceStatus(total, 0);
                         }
                       }else{
@@ -1186,10 +1190,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   ) : const SizedBox(),
                 ])
               ),
-              PriceConverter.convertAnimationPrice(
+              orderController.paymentMethodIndex != -1 ? PriceConverter.convertAnimationPrice(
                 orderController.viewTotalPrice,
                 textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-              ),
+              ) : const SizedBox(),
               // Text(
               //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
               //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
