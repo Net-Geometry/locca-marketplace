@@ -100,166 +100,184 @@ class SignInScreenState extends State<SignInScreen> {
         body: SafeArea(child: Scrollbar(
           child: Center(
             child: Container(
-              height: ResponsiveHelper.isDesktop(context) ? 750 : null,
+              height: ResponsiveHelper.isDesktop(context) ? 690 : null,
               width: context.width > 700 ? 500 : context.width,
-              padding: context.width > 700 ? const EdgeInsets.symmetric(horizontal: 50) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
-              margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
+              padding: context.width > 700 ? const EdgeInsets.symmetric(horizontal: 0) : const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
+              //margin: context.width > 700 ? const EdgeInsets.all(Dimensions.paddingSizeDefault) : EdgeInsets.zero,
               decoration: context.width > 700 ? BoxDecoration(
                 color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 boxShadow: ResponsiveHelper.isDesktop(context) ? null : [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
               ) : null,
               child: GetBuilder<AuthController>(builder: (authController) {
-
                 return Center(
-                  child: SingleChildScrollView(
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                      Image.asset(Images.logo, width: 125),
-                      // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                      // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                      Align(
-                        alignment: Get.find<LocalizationController>().isLtr ? Alignment.topLeft : Alignment.topRight,
-                        child: Text('sign_in'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                      CustomTextField(
-                        titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
-                        hintText: ' ',
-                        controller: _phoneController,
-                        focusNode: _phoneFocus,
-                        nextFocus: _passwordFocus,
-                        inputType: TextInputType.phone,
-                        isPhone: true,
-                        showTitle: ResponsiveHelper.isDesktop(context),
-                        onCountryChanged: (CountryCode countryCode) {
-                          _countryDialCode = countryCode.dialCode;
-                        },
-                        countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                      CustomTextField(
-                        titleText: ResponsiveHelper.isDesktop(context) ? 'password'.tr : 'enter_your_password'.tr,
-                        hintText: 'enter_your_password'.tr,
-                        controller: _passwordController,
-                        focusNode: _passwordFocus,
-                        inputAction: TextInputAction.done,
-                        inputType: TextInputType.visiblePassword,
-                        prefixIcon: Icons.lock,
-                        isPassword: true,
-                        showTitle: ResponsiveHelper.isDesktop(context),
-                        onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
-                        onChanged: (value){
-                          if(value != null && value.isNotEmpty){
-                            if(!authController.showPassView){
-                              authController.showHidePass();
-                            }
-                            authController.validPassCheck(value);
-                          }else{
-                            if(authController.showPassView){
-                              authController.showHidePass();
-                            }
-                          }
-                        },
-                      ),
-
-                      authController.showPassView ? const PassView() : const SizedBox(),
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
-
-
-                      Row(children: [
-                        Expanded(
-                          child: ListTile(
-                            onTap: () => authController.toggleRememberMe(),
-                            leading: Checkbox(
-                              visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-                              activeColor: Theme.of(context).primaryColor,
-                              value: authController.isActiveRememberMe,
-                              onChanged: (bool? isChecked) => authController.toggleRememberMe(),
+                    child: SingleChildScrollView(
+                      child: Stack(
+                        children: [
+                          ResponsiveHelper.isDesktop(context) ? Positioned(
+                            top: 0,
+                            right: 0,
+                            child: Align(
+                              alignment: Alignment.topRight,
+                              child: IconButton(
+                                padding: EdgeInsets.zero,
+                                onPressed: () => Get.back(),
+                                icon: const Icon(Icons.clear),
+                              ),
                             ),
-                            title: Text('remember_me'.tr),
-                            contentPadding: EdgeInsets.zero,
-                            visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-                            dense: true,
-                            horizontalTitleGap: 0,
-                          ),
-                        ),
-                        TextButton(
-                          onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute(false, null)),
-                          child: Text('${'forgot_password'.tr}?', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
-                        ),
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
+                          ) : const SizedBox(),
 
-                      Align(
-                        alignment: Alignment.center,
-                        child: ConditionCheckBox(authController: authController, fromSignUp: false)
+                          Padding(
+                            padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(40) : EdgeInsets.zero,
+                            child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Image.asset(Images.logo, width: 125),
+                              // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
+                              // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
+                              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                              Align(
+                                alignment: Get.find<LocalizationController>().isLtr ? Alignment.topLeft : Alignment.topRight,
+                                child: Text('sign_in'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                              CustomTextField(
+                                titleText: ResponsiveHelper.isDesktop(context) ? 'phone'.tr : 'enter_phone_number'.tr,
+                                hintText: ' ',
+                                controller: _phoneController,
+                                focusNode: _phoneFocus,
+                                nextFocus: _passwordFocus,
+                                inputType: TextInputType.phone,
+                                isPhone: true,
+                                showTitle: ResponsiveHelper.isDesktop(context),
+                                onCountryChanged: (CountryCode countryCode) {
+                                  _countryDialCode = countryCode.dialCode;
+                                },
+                                countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                              CustomTextField(
+                                titleText: ResponsiveHelper.isDesktop(context) ? 'password'.tr : 'enter_your_password'.tr,
+                                hintText: 'enter_your_password'.tr,
+                                controller: _passwordController,
+                                focusNode: _passwordFocus,
+                                inputAction: TextInputAction.done,
+                                inputType: TextInputType.visiblePassword,
+                                prefixIcon: Icons.lock,
+                                isPassword: true,
+                                showTitle: ResponsiveHelper.isDesktop(context),
+                                onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
+                                onChanged: (value){
+                                  if(value != null && value.isNotEmpty){
+                                    if(!authController.showPassView){
+                                      authController.showHidePass();
+                                    }
+                                    authController.validPassCheck(value);
+                                  }else{
+                                    if(authController.showPassView){
+                                      authController.showHidePass();
+                                    }
+                                  }
+                                },
+                              ),
+
+                              authController.showPassView ? const PassView() : const SizedBox(),
+                              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+
+
+                              Row(children: [
+                                Expanded(
+                                  child: ListTile(
+                                    onTap: () => authController.toggleRememberMe(),
+                                    leading: Checkbox(
+                                      visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                                      activeColor: Theme.of(context).primaryColor,
+                                      value: authController.isActiveRememberMe,
+                                      onChanged: (bool? isChecked) => authController.toggleRememberMe(),
+                                    ),
+                                    title: Text('remember_me'.tr),
+                                    contentPadding: EdgeInsets.zero,
+                                    visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+                                    dense: true,
+                                    horizontalTitleGap: 0,
+                                  ),
+                                ),
+                                TextButton(
+                                  onPressed: () => Get.toNamed(RouteHelper.getForgotPassRoute(false, null)),
+                                  child: Text('${'forgot_password'.tr}?', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                                ),
+                              ]),
+                              const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                              Align(
+                                  alignment: Alignment.center,
+                                  child: ConditionCheckBox(authController: authController, fromSignUp: false)
+                              ),
+
+                              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                              CustomButton(
+                                height: ResponsiveHelper.isDesktop(context) ? 45 : null,
+                                width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
+                                buttonText: ResponsiveHelper.isDesktop(context) ? 'login' : 'sign_in'.tr,
+                                onPressed: () => _login(authController, _countryDialCode!),
+                                isLoading: authController.isLoading,
+                                radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
+                                isBold: !ResponsiveHelper.isDesktop(context),
+                                fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                              ResponsiveHelper.isDesktop(context) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                                InkWell(
+                                  onTap: () {
+                                    if(ResponsiveHelper.isDesktop(context)){
+                                      Get.back();
+                                      Get.dialog(const SignUpScreen());
+                                    }else{
+                                      Get.toNamed(RouteHelper.getSignUpRoute());
+                                    }
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                                  ),
+                                ),
+                              ]),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                              const SocialLoginWidget(),
+
+                              ResponsiveHelper.isDesktop(context) ? const SizedBox() : const GuestButton(),
+
+                              ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+
+                                InkWell(
+                                  onTap: () {
+                                    if(ResponsiveHelper.isDesktop(context)){
+                                      Get.back();
+                                      Get.dialog(const SignUpScreen());
+                                    }else{
+                                      Get.toNamed(RouteHelper.getSignUpRoute());
+                                    }
+                                  },
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                                  ),
+                                ),
+                              ]) :  const SizedBox(),
+
+                            ]),
+                          )
+                        ],
                       ),
-
-                      const SizedBox(height: Dimensions.paddingSizeDefault),
-
-                      CustomButton(
-                        height: ResponsiveHelper.isDesktop(context) ? 45 : null,
-                        width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
-                        buttonText: ResponsiveHelper.isDesktop(context) ? 'login' : 'sign_in'.tr,
-                        onPressed: () => _login(authController, _countryDialCode!),
-                        isLoading: authController.isLoading,
-                        radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
-                        isBold: !ResponsiveHelper.isDesktop(context),
-                        fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeExtraSmall : null,
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                      ResponsiveHelper.isDesktop(context) ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                        InkWell(
-                          onTap: () {
-                            if(ResponsiveHelper.isDesktop(context)){
-                              Get.back();
-                              Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
-                            }else{
-                              Get.toNamed(RouteHelper.getSignUpRoute());
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                          ),
-                        ),
-                      ]),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                      const SocialLoginWidget(),
-
-                      ResponsiveHelper.isDesktop(context) ? const SizedBox() : const GuestButton(),
-
-                      ResponsiveHelper.isDesktop(context) ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text('do_not_have_account'.tr, style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-
-                        InkWell(
-                          onTap: () {
-                            if(ResponsiveHelper.isDesktop(context)){
-                              Get.back();
-                              Get.dialog(const SignUpScreen());
-                            }else{
-                              Get.toNamed(RouteHelper.getSignUpRoute());
-                            }
-                          },
-                          child: Padding(
-                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                            child: Text('sign_up'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                          ),
-                        ),
-                      ]) :  const SizedBox(),
-
-                    ]),
-                  ),
-                );
+                    ),
+                  );
               }),
             ),
           ),

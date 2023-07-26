@@ -13,6 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 
 class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {
@@ -89,7 +90,7 @@ class _WebMenuBarState extends State<WebMenuBar> {
               if (authController.isLoggedIn()) {
                 Get.toNamed(RouteHelper.getProfileRoute());
               }else{
-                Get.dialog(Center(child: SignInDialog(exitFromApp: false, backFromThis: Get.find<SplashController>().module != null)));
+                Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
               }
             },
             child: Container(

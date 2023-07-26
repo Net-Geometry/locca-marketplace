@@ -103,7 +103,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                   if(!ResponsiveHelper.isDesktop(context)) {
                                     await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                                   }else{
-                                    Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
+                                    Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                                   }
                                 },
                                 child: Text(
@@ -130,7 +130,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                               if(!ResponsiveHelper.isDesktop(context)) {
                                 await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                               }else{
-                                Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
+                                Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                               }
                             },
                             child: Container(

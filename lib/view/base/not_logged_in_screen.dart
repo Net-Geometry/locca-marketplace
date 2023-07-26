@@ -49,7 +49,7 @@ class NotLoggedInScreen extends StatelessWidget {
                 if(!ResponsiveHelper.isDesktop(context)) {
                   await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                 }else{
-                  Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true)).then((value) => callBack(true));
+                  Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                 }
                 if(Get.find<OrderController>().showBottomSheet) {
                   Get.find<OrderController>().showRunningOrders();

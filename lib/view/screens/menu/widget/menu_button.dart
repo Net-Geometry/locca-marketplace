@@ -13,6 +13,7 @@ import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
@@ -40,16 +41,15 @@ class MenuButton extends StatelessWidget {
               if(!ResponsiveHelper.isDesktop(context)) {
                 Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
               } else{
-                Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
+                Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
               }
-
             }), useSafeArea: false);
           }else {
             if (!ResponsiveHelper.isDesktop(context)) {
               Get.find<WishListController>().removeWishes();
               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
             } else{
-              Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
+              Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
             }
           }
         }else if(menu.route.startsWith('http')) {
