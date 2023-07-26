@@ -682,7 +682,7 @@ class _StoreScreenState extends State<StoreScreen> {
               SliverToBoxAdapter(child: FooterView(child: Container(
                 width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
+                  color: Theme.of(context).colorScheme.background,
                 ),
                 child: PaginatedListView(
                   scrollController: scrollController,

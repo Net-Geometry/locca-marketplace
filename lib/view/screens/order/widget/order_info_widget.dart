@@ -627,7 +627,7 @@ class OrderInfoWidget extends StatelessWidget {
                 ) : const SizedBox(),
 
                 (Get.find<SplashController>().configModel!.refundActiveStatus! && order.orderStatus == 'delivered' && !parcel
-                    && (parcel || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? InkWell(
+                && (parcel || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemCampaignId == null))) ? InkWell(
                   onTap: () => Get.toNamed(RouteHelper.getRefundRequestRoute(order.id.toString())),
                   child: Container(
                     decoration: BoxDecoration(
@@ -660,7 +660,7 @@ class OrderInfoWidget extends StatelessWidget {
 
               Row(children: [
                 Image.asset(
-                  order.paymentMethod == 'cash_on_delivery' ? Images.codIcon
+                  order.paymentMethod == 'cash_on_delivery' ? Images.cash
                       : order.paymentMethod == 'wallet' ? Images.wallet
                       : order.paymentMethod == 'partial_payment' ? Images.partialWallet
                       : Images.digitalPayment,

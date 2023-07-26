@@ -25,7 +25,7 @@ class OrderView extends StatelessWidget {
     final ScrollController scrollController = ScrollController();
 
     return Scaffold(
-      backgroundColor: Theme.of(context).colorScheme.background,
+      backgroundColor: ResponsiveHelper.isDesktop(context) ? Theme.of(context).colorScheme.background : Theme.of(context).cardColor.withOpacity(0.7),
       body: GetBuilder<OrderController>(builder: (orderController) {
         PaginatedOrderModel? paginatedOrderModel;
         if(orderController.runningOrderModel != null && orderController.historyOrderModel != null) {

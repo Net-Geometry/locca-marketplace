@@ -21,6 +21,7 @@ class WalletHistoryWidget extends StatelessWidget {
     return GetBuilder<WalletController>(
       builder: (walletController) {
         List<PopupMenuEntry> entryList = [];
+        String filterName = '';
         if(fromWallet){
           for(int i=0; i < walletController.walletFilterList.length; i++){
             entryList.add(PopupMenuItem<int>(value: i, child: Text(
@@ -30,6 +31,11 @@ class WalletHistoryWidget extends StatelessWidget {
                     ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor,
               ),
             )));
+            if(walletController.walletFilterList[i].value == walletController.type) {
+              filterName = walletController.walletFilterList[i].title!.tr;
+            } else if(walletController.type == 'all') {
+              filterName = '';
+            }
           }
         }
 
@@ -37,10 +43,20 @@ class WalletHistoryWidget extends StatelessWidget {
           Padding(
             padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeExtraLarge),
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text(
-                fromWallet ? 'wallet_history'.tr : 'point_history'.tr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-              ),
+
+              Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(
+                  fromWallet ? 'wallet_history'.tr : 'point_history'.tr,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                ),
+                fromWallet ? const SizedBox(height: Dimensions.paddingSizeExtraSmall) : const SizedBox(),
+
+                fromWallet ? Text(
+                  filterName,
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                ) : const SizedBox(),
+
+              ]),
 
               fromWallet ? PopupMenuButton<dynamic>(
                 offset: const Offset(-20, 20),

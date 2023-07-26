@@ -1102,7 +1102,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       double orderAmount, double? maxCodOrderAmount ) {
     bool takeAway = orderController.orderType == 'take_away';
 
-    print('------bottom section total : $total');
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -1147,7 +1146,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             const Divider(),
 
             widget.storeId != null ? orderController.paymentMethodIndex == 0 ? Row(children: [
-              Image.asset(Images.codIcon , width: 20, height: 20,
+              Image.asset(Images.cash , width: 20, height: 20,
                 color: Theme.of(context).textTheme.bodyMedium!.color,
               ),
               const SizedBox(width: Dimensions.paddingSizeSmall),

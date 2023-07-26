@@ -74,10 +74,7 @@ class PopularStoreView extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        boxShadow: [BoxShadow(
-                          color: Colors.grey[Get.find<ThemeController>().darkTheme ? 800 : 300]!,
-                          blurRadius: 5, spreadRadius: 1,
-                        )],
+                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                       ),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 

@@ -129,7 +129,6 @@ class _WalletScreenState extends State<WalletScreen> {
                 },
                 child: SingleChildScrollView(
                   controller: scrollController,
-                  // padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0.0 : Dimensions.paddingSizeLarge),
                   child: Column(
                     children: [
                       WebScreenTitleWidget(title:  widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr),
