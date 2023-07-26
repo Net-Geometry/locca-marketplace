@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -218,12 +219,7 @@ class SignInDialogState extends State<SignInDialog> {
 
                           InkWell(
                             onTap: () {
-                              if(ResponsiveHelper.isDesktop(context)){
-                                Get.back();
-                                Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
-                              }else{
-                                Get.toNamed(RouteHelper.getSignUpRoute());
-                              }
+                              Get.toNamed(RouteHelper.getSignUpRoute());
                             },
                             child: Padding(
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
@@ -244,7 +240,7 @@ class SignInDialogState extends State<SignInDialog> {
                             onTap: () {
                               if(ResponsiveHelper.isDesktop(context)){
                                 Get.back();
-                                Get.dialog(const SignUpScreen());
+                                Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
                               }else{
                                 Get.toNamed(RouteHelper.getSignUpRoute());
                               }

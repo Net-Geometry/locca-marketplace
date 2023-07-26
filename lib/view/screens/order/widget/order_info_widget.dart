@@ -601,8 +601,8 @@ class OrderInfoWidget extends StatelessWidget {
                 ])),
 
                 (!parcel && order.orderType == 'take_away' && (order.orderStatus == 'pending' || order.orderStatus == 'accepted'
-                    || order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover'
-                    || order.orderStatus == 'picked_up')) ? TextButton.icon(onPressed: () async {
+                || order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover'
+                || order.orderStatus == 'picked_up')) ? TextButton.icon(onPressed: () async {
                   if(!parcel) {
                     String url ='https://www.google.com/maps/dir/?api=1&destination=${order.store!.latitude}'
                         ',${order.store!.longitude}&mode=d';

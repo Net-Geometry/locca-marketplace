@@ -270,7 +270,7 @@ class SignUpDialogState extends State<SignUpDialog> {
                           onTap: () {
                             if(ResponsiveHelper.isDesktop(context)){
                               Get.back();
-                              Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: false));
+                              Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignInDialog(exitFromApp: false, backFromThis: false))));
                             }else{
                               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
                             }

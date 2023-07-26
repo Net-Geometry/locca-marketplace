@@ -163,25 +163,39 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                   Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Expanded(
                       flex: 6,
-                      child : OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
+                      child : OrderInfoWidget(
+                        order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder,
+                        timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
+                        orderController: orderController,
+                      ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                     Expanded(
                       flex: 4,
-                      child: OrderCalculationWidget(orderController: orderController, order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice, discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
-                        bottomView: _bottomView(orderController, order, parcel, total)),
+                      child: OrderCalculationWidget(
+                        orderController: orderController, order: order, ongoing: ongoing, parcel: parcel,
+                        prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
+                        discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips,
+                        taxIncluded: taxIncluded, subTotal: subTotal, total: total,
+                        bottomView: _bottomView(orderController, order, parcel, total),
+                      ),
                     ),
                     ],
                   ) : const SizedBox(),
 
-                  ResponsiveHelper.isDesktop(context) ? const SizedBox() :
-                  OrderInfoWidget(order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(), orderController: orderController),
+                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : OrderInfoWidget(
+                    order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder,
+                    timerCancel : () => _timer?.cancel(), startApiCall : () =>  _startApiCall(),
+                    orderController: orderController,
+                  ),
 
-                  ResponsiveHelper.isDesktop(context) ? const SizedBox() :
-                  OrderCalculationWidget(orderController: orderController, order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice, discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
-                      bottomView: _bottomView(orderController, order, parcel, total)),
-
+                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : OrderCalculationWidget(
+                      orderController: orderController, order: order, ongoing: ongoing, parcel: parcel,
+                      prescriptionOrder: prescriptionOrder, deliveryCharge: deliveryCharge, itemsPrice: itemsPrice,
+                      discount: discount, couponDiscount: couponDiscount, tax: tax, addOns: addOns, dmTips: dmTips, taxIncluded: taxIncluded, subTotal: subTotal, total: total,
+                      bottomView: _bottomView(orderController, order, parcel, total),
+                  ),
 
                 ],
               ))),
