@@ -146,7 +146,8 @@ class DetailsWebView extends StatelessWidget {
                           return Row(children: [
                             QuantityButton(
                               isIncrement: false, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
-                              stock: stock, isExistInCart : itemController.cartIndex != -1, cartIndex: itemController.cartIndex, quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit! : itemController.item!.quantityLimit!
+                              stock: stock, isExistInCart : itemController.cartIndex != -1, cartIndex: itemController.cartIndex,
+                              quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit! : itemController.item!.quantityLimit,
                             ),
                             const SizedBox(width: 30),
 
@@ -158,7 +159,8 @@ class DetailsWebView extends StatelessWidget {
 
                             QuantityButton(
                               isIncrement: true, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
-                              stock: stock, cartIndex: itemController.cartIndex, isExistInCart: itemController.cartIndex != -1, quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit! : itemController.item!.quantityLimit!
+                              stock: stock, cartIndex: itemController.cartIndex, isExistInCart: itemController.cartIndex != -1,
+                              quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit! : itemController.item!.quantityLimit,
                             ),
 
                           ]);

@@ -26,7 +26,6 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
@@ -42,7 +41,6 @@ import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
@@ -329,7 +327,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
                   + additionalCharge ;
               total = PriceConverter.toFixed(total);
-              print('...>> total amount : $total');
               // double viewTotalPrice = total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0);
               orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
@@ -349,13 +346,27 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       child: ResponsiveHelper.isDesktop(context) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                          // Expanded(child: topSection(storeController, charge!, deliveryCharge, orderController, locationController, addressList, tomorrowClosed, todayClosed, module, price, discount, addOns)),
-                          Expanded( flex: 6, child: WebTopSection(
-                              storeController : storeController, charge: charge!, deliveryCharge: deliveryCharge, orderController : orderController, locationController : locationController, addressList : addressList, tomorrowClosed : tomorrowClosed, todayClosed : todayClosed, module : module, price: price, discount : discount, addOns : addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId)),
+                          Expanded(flex: 6, child: WebTopSection(
+                              storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge,
+                              orderController: orderController, locationController: locationController, addressList: addressList,
+                              tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
+                              discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
+                              isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
+                              total: total,
+                          )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded( flex: 4, child: WebBottomSection(orderController: orderController, total: total, module: module!, subTotal: subTotal, discount: discount, couponController: couponController, taxIncluded: taxIncluded, tax: tax, deliveryCharge: deliveryCharge, storeController: storeController, locationController: locationController, todayClosed: todayClosed,tomorrowClosed: tomorrowClosed, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, storeId: widget.storeId, taxPercent: _taxPercent, price: price, addOns : addOns,
-                                  CheckoutBotton: _orderPlaceButton(orderController, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount) )),
+                          Expanded(flex: 4, child: WebBottomSection(
+                              orderController: orderController, total: total, module: module!, subTotal: subTotal,
+                              discount: discount, couponController: couponController, taxIncluded: taxIncluded, tax: tax,
+                              deliveryCharge: deliveryCharge, storeController: storeController, locationController: locationController,
+                              todayClosed: todayClosed,tomorrowClosed: tomorrowClosed, orderAmount: orderAmount,
+                              maxCodOrderAmount: maxCodOrderAmount, storeId: widget.storeId, taxPercent: _taxPercent, price: price, addOns : addOns,
+                              CheckoutBotton: _orderPlaceButton(
+                                  orderController, storeController, locationController, todayClosed, tomorrowClosed,
+                                  orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
+                              ),
+                          )),
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -990,9 +1001,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     isSelected: orderController.selectedTips == index,
                     isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                     onTap: () {
-                      // if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
-                      //   orderController.changePartialPayment();
-                      // }
+
                       orderController.updateTips(index);
                       if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
                         orderController.addTips(double.parse(AppConstants.tips[index]));

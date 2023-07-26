@@ -41,7 +41,10 @@ class AddressBottomSheet extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 IconButton(
-                  onPressed: () => Get.back(),
+                  onPressed: () {
+                    Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
+                    Get.back();
+                    },
                   icon: const Icon(Icons.clear),
                 )
               ]
