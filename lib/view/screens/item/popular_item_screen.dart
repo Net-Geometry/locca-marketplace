@@ -35,6 +35,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
     return GetBuilder<ItemController>(
       builder: (itemController) {
         return Scaffold(
+          backgroundColor: Theme.of(context).colorScheme.background,
           appBar: CustomAppBar(
             key: scaffoldKey,
             title: widget.isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, showCart: true,

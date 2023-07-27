@@ -8,6 +8,7 @@ import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:universal_html/html.dart' as html;
 
 class WalletController extends GetxController implements GetxService{
   final WalletRepo walletRepo;
@@ -134,8 +135,19 @@ class WalletController extends GetxController implements GetxService{
     update();
     Response response = await walletRepo.addFundToWallet(amount, paymentMethod);
     if (response.statusCode == 200) {
+      String redirectUrl = response.body['redirect_link'];
       Get.back();
-      Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: response.body['redirect_link']));
+      if(GetPlatform.isWeb) {
+        Get.back();
+        String? hostname = html.window.location.hostname;
+        String protocol = html.window.location.protocol;
+
+        redirectUrl = '$redirectUrl&&callback=$protocol//$hostname${RouteHelper.wallet}';
+
+        html.window.open(redirectUrl,"_self");
+      } else{
+        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: response.body['redirect_link']));
+      }
     } else {
       ApiChecker.checkApi(response);
     }

@@ -10,8 +10,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/item_widget.dart';
 
 class WebSuggestedItemView extends StatelessWidget {
-  List<CartModel> cartList;
-  WebSuggestedItemView({Key? key, required this.cartList}) : super(key: key);
+  final List<CartModel> cartList;
+  const WebSuggestedItemView({Key? key, required this.cartList}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -29,11 +29,7 @@ class WebSuggestedItemView extends StatelessWidget {
               cartIds.add(cartItem.item!.id!);
             }
             for (Item item in storeController.cartSuggestItemModel!.items!) {
-              if(cartIds.contains(item.id)){
-                // if (kDebugMode) {
-                //   print('it will not added -> ${storeController.cartSuggestItemModel!.items!.indexOf(item)}');
-                // }
-              }else{
+              if(!cartIds.contains(item.id)){
                 suggestedItems.add(item);
               }
             }
@@ -50,7 +46,7 @@ class WebSuggestedItemView extends StatelessWidget {
                   ),
 
                   SizedBox(
-                    height: ResponsiveHelper.isDesktop(context) ? 100 : 125,
+                    height: ResponsiveHelper.isDesktop(context) ? 110 : 125,
                     child: PageView.builder (
                       controller: pageController,
                       itemCount: (suggestedItems!.length/4).ceil(),
@@ -66,45 +62,47 @@ class WebSuggestedItemView extends StatelessWidget {
                           children: [
                             Row(
                               children: [
+
                                 Container(
                                   width: 282.5,
-                                    margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                                    child: ItemWidget(
+                                  margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                                  child: ItemWidget(
                                       imageHeight: 90, imageWidth: 90, isCornerTag: true,
-                                      isStore: false, item: suggestedItems![index1], fromCartSuggestion: true,
+                                      isStore: false, item: suggestedItems[index1], fromCartSuggestion: true,
                                       store: null, index: index, length: null, isCampaign: false, inStore: true,
                                     ),
                                 ),
 
-                                hasSecond ?
-                                Container(
+                                hasSecond ? Container(
                                   width: 282.5,
                                   margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                   child: ItemWidget(
                                   imageHeight: 90, imageWidth: 90, isCornerTag: true,
-                                  isStore: false, item: suggestedItems![index2], fromCartSuggestion: true,
+                                  isStore: false, item: suggestedItems[index2], fromCartSuggestion: true,
                                   store: null, index: index, length: null, isCampaign: false, inStore: true,
                                   ),
                                 ) : const SizedBox(),
 
-                                hasThird ?
-                                Container(
+                                hasThird ? Container(
                                   width: 282.5,
                                   margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                   child: ItemWidget(
                                   imageHeight: 90, imageWidth: 90, isCornerTag: true,
-                                  isStore: false, item: suggestedItems![index3], fromCartSuggestion: true,
+                                  isStore: false, item: suggestedItems[index3], fromCartSuggestion: true,
                                   store: null, index: index, length: null, isCampaign: false, inStore: true,
                                   ),
                                 ) : const SizedBox(),
 
-                                hasFourth ?
-                                Container(
+                                hasFourth ? Container(
                                   width: 282.5,
                                   margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                   child: ItemWidget(
                                   imageHeight: 90, imageWidth: 90, isCornerTag: true,
-                                  isStore: false, item: suggestedItems![index4], fromCartSuggestion: true,
+                                  isStore: false, item: suggestedItems[index4], fromCartSuggestion: true,
                                   store: null, index: index, length: null, isCampaign: false, inStore: true,
                                   ),
                                 ) : const SizedBox(),

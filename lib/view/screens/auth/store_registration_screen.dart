@@ -56,7 +56,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   String? _countryDialCode;
   bool firstTime = true;
   TabController? _tabController;
-  List<Tab> _tabs =[];
+  final List<Tab> _tabs =[];
 
   @override
   void initState() {

@@ -93,7 +93,7 @@ class WalletCardWidget extends StatelessWidget {
                 child: InkWell(
                   onTap: (){
                     Get.dialog(
-                      const Dialog(backgroundColor: Colors.transparent, child: AddFundDialogue()),
+                      const Dialog(backgroundColor: Colors.transparent, child: SizedBox(width: 500, child: AddFundDialogue())),
                     );
                   },
                   child: Container(
@@ -188,7 +188,8 @@ class LoyalityStepper extends StatelessWidget {
           onPressed: () {
             Get.dialog(
               Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheet(
-                fromWallet: fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+                fromWallet: fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null
+                  ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
               )),
             );
           },

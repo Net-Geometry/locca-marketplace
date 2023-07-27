@@ -163,81 +163,73 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
   Widget _buildContent() {
     return Align(alignment: Alignment.topRight, child: Container(
       width: 300,
-      decoration: BoxDecoration(borderRadius: const BorderRadius.only(bottomLeft: Radius.circular(30)), color: Theme.of(context).cardColor),
-      child: SingleChildScrollView(
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: 25),
-              //margin: const EdgeInsets.only(right: 30),
-              decoration: BoxDecoration(
-                //borderRadius: const BorderRadius.only(bottomRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                color: Theme.of(context).primaryColor.withOpacity(0.10),
-              ),
-              alignment: Alignment.centerLeft,
-              child: Row( mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20 )),
-                  IconButton( padding: const EdgeInsets.all(0), onPressed: () => Get.back(), icon: const Icon(Icons.close))
-                ],
-              ),
-            ),
+      decoration: BoxDecoration(color: Theme.of(context).cardColor),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Container(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: 25),
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor.withOpacity(0.10),
+          ),
+          alignment: Alignment.centerLeft,
+          child: Row( mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('menu'.tr, style: robotoBold.copyWith(fontSize: 20 )),
+            IconButton( padding: const EdgeInsets.all(0), onPressed: () => Get.back(), icon: const Icon(Icons.close))
+          ],
+          ),
+        ),
+        Expanded(
+          child: ListView.builder(
+            itemCount: _menuList.length,
+            physics: const AlwaysScrollableScrollPhysics(),
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+            itemBuilder: (context, index) {
+              return AnimatedBuilder(
+                animation: _staggeredController,
+                builder: (context, child) {
+                  final animationPercent = Curves.easeOut.transform(
+                    _itemSlideIntervals[index].transform(_staggeredController.value),
+                  );
+                  final opacity = animationPercent;
+                  final slideDistance = (1.0 - animationPercent) * 150;
 
-            ListView.builder(
-              itemCount: _menuList.length,
-              physics: const NeverScrollableScrollPhysics(),
-              shrinkWrap: true,
-              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-              itemBuilder: (context, index) {
-                return AnimatedBuilder(
-                  animation: _staggeredController,
-                  builder: (context, child) {
-                    final animationPercent = Curves.easeOut.transform(
-                      _itemSlideIntervals[index].transform(_staggeredController.value),
-                    );
-                    final opacity = animationPercent;
-                    final slideDistance = (1.0 - animationPercent) * 150;
-
-                    return Opacity(
-                      opacity: opacity,
-                      child: Transform.translate(
-                        offset: Offset(slideDistance, 0),
-                        child: child,
-                      ),
-                    );
-                  },
-                  child: OnHover(
-                    isItem: true,
-                    fromMenu: true,
-                    child: InkWell(
-                      onTap: _menuList[index].onTap as void Function()?,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                        child: Row(children: [
-                          Container(
-                            height: 55, width: 55, alignment: Alignment.center,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).colorScheme.error : Colors.green,
-                            ),
-                            child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
+                  return Opacity(
+                    opacity: opacity,
+                    child: Transform.translate(
+                      offset: Offset(slideDistance, 0),
+                      child: child,
+                    ),
+                  );
+                },
+                child: OnHover(
+                  isItem: true,
+                  fromMenu: true,
+                  child: InkWell(
+                    onTap: _menuList[index].onTap as void Function()?,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                      child: Row(children: [
+                        Container(
+                          height: 55, width: 55, alignment: Alignment.center,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: index != _menuList.length-1 ? Theme.of(context).primaryColor : Get.find<AuthController>().isLoggedIn() ? Theme.of(context).colorScheme.error : Colors.green,
                           ),
-                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                          child: Image.asset(_menuList[index].icon, color: Colors.white, height: 30, width: 30),
+                        ),
+                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          Expanded(child: Text(_menuList[index].title, style: robotoMedium, overflow: TextOverflow.ellipsis, maxLines: 1)),
+                        Expanded(child: Text(_menuList[index].title, style: robotoMedium, overflow: TextOverflow.ellipsis, maxLines: 1)),
 
-                        ]),
-                      ),
+                      ]),
                     ),
                   ),
-                );
-              },
-            ),
-
-          ],
+                ),
+              );
+            },
+          ),
         ),
-      ),
+      ]),
     ));
   }
 }

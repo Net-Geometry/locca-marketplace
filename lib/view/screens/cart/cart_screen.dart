@@ -69,6 +69,7 @@ class _CartScreenState extends State<CartScreen> {
 
              Expanded(
               child: Scrollbar(
+                controller: scrollController,
                 child: SingleChildScrollView(
                   controller: scrollController,
                   padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
@@ -302,11 +303,7 @@ class _CartScreenState extends State<CartScreen> {
               cartIds.add(cartItem.item!.id!);
             }
             for (Item item in storeController.cartSuggestItemModel!.items!) {
-              if(cartIds.contains(item.id)){
-                if (kDebugMode) {
-                  print('it will not added -> ${storeController.cartSuggestItemModel!.items!.indexOf(item)}');
-                }
-              }else{
+              if(!cartIds.contains(item.id)){
                 suggestedItems.add(item);
               }
             }
@@ -321,12 +318,12 @@ class _CartScreenState extends State<CartScreen> {
               ),
 
               SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? 150 : 125,
+                height: ResponsiveHelper.isDesktop(context) ? 160 : 125,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: suggestedItems.length,
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                  padding: EdgeInsets.only(left: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault),
                   itemBuilder: (context, index) {
                     return Padding(
                       padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: 20) : const EdgeInsets.symmetric(vertical: 10) ,

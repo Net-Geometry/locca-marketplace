@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/custom_text_field.dart';
 class AddFundDialogue extends StatefulWidget {
   final String? status;
   const AddFundDialogue({Key? key, this.status}) : super(key: key);
@@ -70,7 +71,19 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
               Text('add_fund_form_secured_digital_payment_gateways'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textAlign: TextAlign.center),
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              TextField(inputFormatters: <TextInputFormatter>[
+              CustomTextField(
+                hintText: 'enter_amount'.tr,
+                inputType: TextInputType.number,
+                focusNode: focusNode,
+                inputAction: TextInputAction.done,
+                controller: inputAmountController,
+                textAlign: TextAlign.center,
+                onChanged: (String value){
+                  walletController.isTextFieldEmpty(value);
+                },
+              ),
+
+              /*TextField(inputFormatters: <TextInputFormatter>[
                 LengthLimitingTextInputFormatter(
                   Get.find<SplashController>().configModel!.currencySymbolDirection == 'left'
                   ? AppConstants.balanceInputLen + (AppConstants.balanceInputLen / 3).floor()
@@ -113,7 +126,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                 onChanged: (String value){
                 walletController.isTextFieldEmpty(value);
                 },
-              ),
+              ),*/
               const SizedBox(height: Dimensions.paddingSizeLarge),
 
               walletController.amountEmpty ? Row(children: [

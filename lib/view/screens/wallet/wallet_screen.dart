@@ -37,9 +37,6 @@ class _WalletScreenState extends State<WalletScreen> {
   void initState() {
     super.initState();
 
-    print('------------fund status : ${widget.fundStatus}');
-
-
     initCall();
 
   }

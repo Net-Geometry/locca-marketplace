@@ -169,7 +169,7 @@ class StoreController extends GetxController implements GetxService {
       Response response = await storeRepo.getPopularStoreList(type);
       if (response.statusCode == 200) {
         _popularStoreList = [];
-        response.body.forEach((store) => _popularStoreList!.add(Store.fromJson(store)));
+        response.body['stores'].forEach((store) => _popularStoreList!.add(Store.fromJson(store)));
       } else {
         ApiChecker.checkApi(response);
       }
@@ -189,7 +189,7 @@ class StoreController extends GetxController implements GetxService {
       Response response = await storeRepo.getLatestStoreList(type);
       if (response.statusCode == 200) {
         _latestStoreList = [];
-        response.body.forEach((store) => _latestStoreList!.add(Store.fromJson(store)));
+        response.body['stores'].forEach((store) => _latestStoreList!.add(Store.fromJson(store)));
       } else {
         ApiChecker.checkApi(response);
       }

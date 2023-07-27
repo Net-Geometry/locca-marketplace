@@ -114,14 +114,9 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           }
         }
         if(authController.vehicles != null){
-          vehicleList.add(DropdownItem<int>(value: 0, child: SizedBox(
-            child: Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text('select_vehicle_type'.tr),
-            ),
-          )));
+
           for(int index=0; index<authController.vehicles!.length; index++) {
-            vehicleList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+            vehicleList.add(DropdownItem<int>(value: index, child: SizedBox(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Text('${authController.vehicles![index].type}'),
@@ -130,7 +125,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           }
         }
 
-        return SafeArea(child: ResponsiveHelper.isDesktop(context) ? webView(authController, zoneIndexList, dmTypeList) : Column(children: [
+        return SafeArea(child: ResponsiveHelper.isDesktop(context) ? webView(authController, zoneList, dmTypeList, vehicleList, identityTypeList) : Column(children: [
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(children: [
@@ -537,7 +532,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
 
   //
 
-  Widget webView(AuthController authController, List<int> zoneIndexList, List<DropdownItem<int>> typeList){
+  Widget webView(AuthController authController, List<DropdownItem<int>> zoneList, List<DropdownItem<int>> typeList,
+      List<DropdownItem<int>> vehicleList, List<DropdownItem<int>> identityTypeList) {
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -779,33 +775,36 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            Builder(
-                              builder: (context) {
-                                print('-------->> : ${authController.zoneList != null}');
-                                return authController.zoneList != null ? Container(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                                  decoration: BoxDecoration(
-                                      color: Theme.of(context).cardColor,
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                            authController.zoneIds != null ?  Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: Theme.of(context).cardColor,
+                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                              ),
+                              child: CustomDropdown<int>(
+                                onChange: (int? value, int index) {
+                                  authController.setZoneIndex(value);
+                                },
+                                dropdownButtonStyle: DropdownButtonStyle(
+                                  height: 45,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Dimensions.paddingSizeExtraSmall,
+                                    horizontal: Dimensions.paddingSizeExtraSmall,
                                   ),
-                                  child: DropdownButton<int>(
-                                    value: authController.selectedZoneIndex,
-                                    items: zoneIndexList.map((int value) {
-                                      return DropdownMenuItem<int>(
-                                        value: value,
-                                        child: Text(authController.zoneList![value].name!),
-                                      );
-                                    }).toList(),
-                                    onChanged: (value) {
-                                      authController.setZoneIndex(value);
-                                    },
-                                    isExpanded: true,
-                                    underline: const SizedBox(),
-                                  ),
-                                ) : const Center(child: CircularProgressIndicator());
-                              }
-                            ),
+                                  primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                                ),
+                                dropdownStyle: DropdownStyle(
+                                  elevation: 10,
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                ),
+                                items: zoneList,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: Text(authController.selectedZoneIndex == -1 ? 'select_zone'.tr : authController.zoneList![authController.selectedZoneIndex!].name.toString()),
+                                ),
+                              ),
+                            ) : Center(child: Text('service_not_available_in_this_area'.tr)),
                           ],
                         )),
                         const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -816,28 +815,59 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             Text('vehicle_type'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            authController.vehicleIds != null ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            authController.vehicleIds != null ?  Container(
                               decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor,
                                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                                  color: Theme.of(context).cardColor,
+                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
                               ),
-                              child: DropdownButton<int>(
-                                value: authController.vehicleIndex,
-                                items: authController.vehicleIds!.map((int? value) {
-                                  return DropdownMenuItem<int>(
-                                    value: authController.vehicleIds!.indexOf(value),
-                                    child: Text(value != 0 ? authController.vehicles![(authController.vehicleIds!.indexOf(value)-1)].type! : 'select_vehicle_type'.tr),
-                                  );
-                                }).toList(),
-                                onChanged: (int? value) {
+                              child: CustomDropdown<int>(
+                                onChange: (int? value, int index) {
                                   authController.setVehicleIndex(value, true);
                                 },
-                                isExpanded: true,
-                                underline: const SizedBox(),
+                                dropdownButtonStyle: DropdownButtonStyle(
+                                  height: 45,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Dimensions.paddingSizeExtraSmall,
+                                    horizontal: Dimensions.paddingSizeExtraSmall,
+                                  ),
+                                  primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                                ),
+                                dropdownStyle: DropdownStyle(
+                                  elevation: 10,
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                ),
+                                items: vehicleList,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(left: 8),
+                                  child: Text(authController.vehicles![authController.vehicleIndex!].type!),
+                                ),
                               ),
                             ) : const Center(child: CircularProgressIndicator()),
+
+                            // authController.vehicleIds != null ? Container(
+                            //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            //   decoration: BoxDecoration(
+                            //       color: Theme.of(context).cardColor,
+                            //       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            //       border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                            //   ),
+                            //   child: DropdownButton<int>(
+                            //     value: authController.vehicleIndex,
+                            //     items: authController.vehicleIds!.map((int? value) {
+                            //       return DropdownMenuItem<int>(
+                            //         value: authController.vehicleIds!.indexOf(value),
+                            //         child: Text(value != 0 ? authController.vehicles![(authController.vehicleIds!.indexOf(value)-1)].type! : 'select_vehicle_type'.tr),
+                            //       );
+                            //     }).toList(),
+                            //     onChanged: (int? value) {
+                            //       authController.setVehicleIndex(value, true);
+                            //     },
+                            //     isExpanded: true,
+                            //     underline: const SizedBox(),
+                            //   ),
+                            // ) : const Center(child: CircularProgressIndicator()),
                           ],
                         ),
                         ),
@@ -853,26 +883,54 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
                             Container(
-                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                                decoration: BoxDecoration(
-                                    color: Theme.of(context).cardColor,
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  color: Theme.of(context).cardColor,
+                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.3)
+                              ),
+                              child: CustomDropdown<int>(
+                                onChange: (int? value, int index) {
+                                  authController.setIdentityTypeIndex(authController.identityTypeList[index], true);
+                                },
+                                dropdownButtonStyle: DropdownButtonStyle(
+                                  height: 45,
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: Dimensions.paddingSizeExtraSmall,
+                                    horizontal: Dimensions.paddingSizeExtraSmall,
+                                  ),
+                                  primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
                                 ),
-                                child: DropdownButton<String>(
-                                  value: authController.identityTypeList[authController.identityTypeIndex],
-                                  items: authController.identityTypeList.map((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value.tr),
-                                    );
-                                  }).toList(),
-                                  onChanged: (value) {
-                                    authController.setIdentityTypeIndex(value, true);
-                                  },
-                                  isExpanded: true,
-                                  underline: const SizedBox(),
-                                )),
+                                dropdownStyle: DropdownStyle(
+                                  elevation: 10,
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                ),
+                                items: identityTypeList,
+                                child: Text(authController.identityTypeList[0].tr),
+                              ),
+                            ),
+
+                            // Container(
+                            //     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                            //     decoration: BoxDecoration(
+                            //         color: Theme.of(context).cardColor,
+                            //         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            //         border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                            //     ),
+                            //     child: DropdownButton<String>(
+                            //       value: authController.identityTypeList[authController.identityTypeIndex],
+                            //       items: authController.identityTypeList.map((String value) {
+                            //         return DropdownMenuItem<String>(
+                            //           value: value,
+                            //           child: Text(value.tr),
+                            //         );
+                            //       }).toList(),
+                            //       onChanged: (value) {
+                            //         authController.setIdentityTypeIndex(value, true);
+                            //       },
+                            //       isExpanded: true,
+                            //       underline: const SizedBox(),
+                            //     )),
                           ],
                         ),
                         ),

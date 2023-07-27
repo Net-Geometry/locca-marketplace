@@ -102,9 +102,8 @@ class CartItemWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [BoxShadow(
-                color: Theme.of(context).primaryColor.withOpacity(0.2),
-                blurRadius: 5, spreadRadius: 1,
+              boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
+                color: Colors.black12, blurRadius: 5, spreadRadius: 1,
               )],
             ),
             child: Column(
