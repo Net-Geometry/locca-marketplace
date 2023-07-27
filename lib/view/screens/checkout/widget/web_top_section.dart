@@ -14,20 +14,17 @@ import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_bottom_sheet.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/time_slot_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_delivery_instruction_view.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/web_payment_button_view.dart';
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'dart:io';
 
@@ -51,9 +48,6 @@ class WebTopSection extends StatelessWidget {
   final bool isDigitalPaymentActive;
   final bool isWalletActive;
   final double total;
-  // final TextEditingController? _streetNumberController;
-  // final TextEditingController? _houseController;
-  // final TextEditingController? _floorController;
 
   WebTopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
@@ -388,341 +382,36 @@ class WebTopSection extends StatelessWidget {
 
           ]),
         ) : const SizedBox(),
-        SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
+        SizedBox(height: !takeAway ? Dimensions.paddingSizeLarge : 0),
 
-        //delivery instruction
+        ///delivery instruction
         !takeAway ? const WebDeliveryInstructionView() : const SizedBox(),
 
         SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
 
-        // Time Slot
-        storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(children: [
-              Text('preference_time'.tr, style: robotoMedium),
-              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-              JustTheTooltip(
-                backgroundColor: Colors.black87,
-                controller: tooltipController2,
-                preferredDirection: AxisDirection.right,
-                tailLength: 14,
-                tailBaseWidth: 20,
-                content: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('schedule_time_tool_tip'.tr,style: robotoRegular.copyWith(color: Colors.white)),
-                ),
-                child: InkWell(
-                  onTap: () => tooltipController2.showTooltip(),
-                  child: const Icon(Icons.info_outline),
-                ),
-              ),
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            InkWell(
-              onTap: (){
-                showDialog( context: context, builder: (con) => Dialog(
-                  shape: RoundedRectangleBorder( borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
-                  child: TimeSlotBottomSheet(
-                    tomorrowClosed: tomorrowClosed,
-                    todayClosed: todayClosed, module: module,
-                  ),
-                ));
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                    border: Border.all(color: Theme.of(context).primaryColor, width: 0.3),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault)
-                ),
-                height: 50,
-                child: Row(children: [
-                  const SizedBox(width: Dimensions.paddingSizeLarge),
-                  Expanded(child: ((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed))
-                      ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr))
-                      : Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
-
-                  const Icon(Icons.arrow_drop_down, size: 28),
-                  Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                ]),
-              ),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-          ]),
-        ) : const SizedBox(),
-        SizedBox(height: storeId == null && storeController.store!.scheduleOrder! && _cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
-
+        /// Time Slot
+        TimeSlotSection(
+          storeId: storeId, storeController: storeController, cartList: _cartList, tooltipController2: tooltipController2,
+          tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module: module, orderController: orderController,
+        ),
         // SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
 
-        (!takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-          ),
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        ///DmTips..
+        DeliveryManTipsSection(
+          takeAway: takeAway, tooltipController3: tooltipController3, orderController: orderController,
+          totalPrice: total, onTotalChange: (double price) => total + price, storeId: storeId,
+        ),
+        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            Row(children: [
-              Text('delivery_man_tips'.tr, style: robotoMedium),
-
-              JustTheTooltip(
-                backgroundColor: Colors.black87,
-                controller: tooltipController3,
-                preferredDirection: AxisDirection.right,
-                tailLength: 14,
-                tailBaseWidth: 20,
-                content: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,style: robotoRegular.copyWith(color: Colors.white)),
-                ),
-                child: InkWell(
-                  onTap: () => tooltipController3.showTooltip(),
-                  child: const Icon(Icons.info_outline),
-                ),
-              ),
-
-            ]),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            SizedBox(
-              height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField
-                  ? 0 :  ResponsiveHelper.isDesktop(context) ? 80 : 40,
-              child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox()
-                  : ListView.builder(
-                    scrollDirection: Axis.horizontal,
-                    shrinkWrap: true,
-                    physics: const BouncingScrollPhysics(),
-                    itemCount: AppConstants.tips.length,
-                    itemBuilder: (context, index) {
-                      return TipsWidget(
-                        title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
-                        isSelected: orderController.selectedTips == index,
-                        isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
-                        onTap: () {
-                          orderController.updateTips(index);
-                          if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
-                            orderController.addTips(double.parse(AppConstants.tips[index]));
-                          }
-                          if(orderController.selectedTips == AppConstants.tips.length-1) {
-                            orderController.showTipsField();
-                          }
-                          orderController.tipController.text = orderController.tips.toString();
-                        },
-                      );
-                    },
-              ),
-            ),
-            SizedBox(height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
-
-            orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
-              onTap: () => orderController.toggleDmTipSave(),
-              leading: Checkbox(
-                visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-                activeColor: Theme.of(context).primaryColor,
-                value: orderController.isDmTipSave,
-                onChanged: (bool? isChecked) => orderController.toggleDmTipSave(),
-              ),
-              title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-              contentPadding: EdgeInsets.zero,
-              visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-              dense: true,
-              horizontalTitleGap: 0,
-            ),
-            SizedBox(height: orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
-
-            orderController.selectedTips == AppConstants.tips.length-1 ? SizedBox(
-              width: 443,
-              child: Row(children: [
-                Expanded(
-                  child: CustomTextField(
-                    titleText: 'enter_amount'.tr,
-                    controller: orderController.tipController,
-                    inputAction: TextInputAction.done,
-                    inputType: TextInputType.number,
-                    onSubmit: (value) {
-                      if(value.isNotEmpty){
-                        if(double.parse(value) >= 0){
-                          orderController.addTips(double.parse(value));
-                        }else{
-                          showCustomSnackBar('tips_can_not_be_negative'.tr);
-                        }
-                      }else{
-                        orderController.addTips(0.0);
-                      }
-                    },
-                    onChanged: (String value) {
-                      if(value.isNotEmpty){
-                        if(double.parse(value) >= 0){
-                          orderController.addTips(double.parse(value));
-                        }else{
-                          showCustomSnackBar('tips_can_not_be_negative'.tr);
-                        }
-                      }else{
-                        orderController.addTips(0.0);
-                      }
-                    },
-                  ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                InkWell(
-                  onTap: () {
-                    orderController.updateTips(0);
-                    orderController.showTipsField();
-                  },
-                  child: Container(
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: Theme.of(context).primaryColor.withOpacity(0.5),
-                    ),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: const Icon(Icons.clear),
-                  ),
-                ),
-
-              ]),
-            ) : const SizedBox(),
-
-          ]),
-        ) : const SizedBox.shrink(),
-        SizedBox(height: (!takeAway && storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1)
-            ? Dimensions.paddingSizeSmall : 0,),
-
+        ///Payment..
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-            Text(storeId != null ? 'payment_method'.tr : 'choose_payment_method'.tr, style: robotoMedium),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-            // Row(
-            //     children: [
-            //       storeId == null && isDigitalPaymentActive ? SizedBox(
-            //         width : 210,
-            //         child: WebPaymentButton(
-            //           subTitle: 'easiest_way_to_payment'.tr,
-            //           icon: Images.digitalPayment,
-            //           title: 'digital_payment'.tr,
-            //           isSelected: orderController.paymentMethodIndex == 1,
-            //           onTap: (){
-            //             orderController.setPaymentMethod(1);
-            //             Get.back();
-            //           },
-            //         ),
-            //       ) : const SizedBox(),
-            //       SizedBox(width: storeId == null && isDigitalPaymentActive ? Dimensions.paddingSizeSmall : 0),
-            //
-            //       isCashOnDeliveryActive ? SizedBox(
-            //         width : 210,
-            //         child: WebPaymentButton(
-            //           icon: Images.codIcon,
-            //           title: 'cash_on_delivery'.tr,
-            //           isSelected: orderController.paymentMethodIndex == 0,
-            //           subTitle: 'faster_and_safe_way'.tr,
-            //           onTap: () {
-            //             orderController.setPaymentMethod(0);
-            //             Get.back();
-            //           },
-            //         ),
-            //       ) : const SizedBox(),
-            //       SizedBox(width: isCashOnDeliveryActive ? Dimensions.paddingSizeSmall : 0),
-            //
-            //       storeId == null && isWalletActive ? SizedBox(
-            //         width : 210,
-            //         child: WebPaymentButton(
-            //           subTitle: 'spent_your_wallet_money'.tr,
-            //           icon: Images.wallet,
-            //           title: 'wallet_payment'.tr,
-            //           isSelected: orderController.paymentMethodIndex == 2,
-            //           onTap: () {
-            //             if(1==1) {
-            //               orderController.setPaymentMethod(2);
-            //               Get.back();
-            //             }else{
-            //               showCustomSnackBar('your_wallet_have_not_sufficient_balance'.tr);
-            //               Get.back();
-            //             }
-            //           },
-            //         ),
-            //       ) : const SizedBox(),
-            //     ],
-            //   ),
-            Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                color: Theme.of(context).cardColor,
-                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.3), width: 1),
-              ),
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.radiusDefault),
-              child: storeId != null ? orderController.paymentMethodIndex == 0 ? Row(children: [
-                Image.asset(Images.cash , width: 20, height: 20,
-                  color: Theme.of(context).textTheme.bodyMedium!.color,
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Expanded(child: Text('cash_on_delivery'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                )),
-
-                Text(
-                  PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                )
-
-              ]) : const SizedBox() : Row(children: [
-                orderController.paymentMethodIndex != -1 ? Image.asset(
-                  orderController.paymentMethodIndex == 0 ? Images.cash
-                      : orderController.paymentMethodIndex == 1 ? Images.wallet
-                      : Images.digitalPayment,
-                  width: 20, height: 20,
-                  color: Theme.of(context).textTheme.bodyMedium!.color,
-                ) : Icon(Icons.add_circle_outline_sharp, size: 18, color: Theme.of(context).primaryColor),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Expanded(
-                  child: Row(children: [
-                    Text(
-                      orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                          : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
-                          : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
-                          : 'add_payment_method'.tr,
-                      style: robotoMedium.copyWith(
-                        fontSize: Dimensions.fontSizeSmall,
-                        color: orderController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                      ),
-                    ),
-                  ])
-                ),
-                orderController.paymentMethodIndex != -1 ? PriceConverter.convertAnimationPrice(
-                  orderController.viewTotalPrice,
-                  textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                ) : const SizedBox(),
-                // Text(
-                //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                // ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                storeId == null ? InkWell(
-                  onTap: (){
-                    Get.dialog(Dialog(child: PaymentMethodBottomSheet(
-                      isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-                      isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-                      isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
-                    )));
-                  },
-                  child: Image.asset(Images.paymentSelect, height: 24, width: 24),
-                ) : const SizedBox(),
-              ]),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-          ]),
+          child: PaymentSection(
+            storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
+            isWalletActive: isWalletActive, total: total, orderController: orderController,
+          ),
         ),
+        const SizedBox(height: Dimensions.paddingSizeLarge)
 
       ]),
     );

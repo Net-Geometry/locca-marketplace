@@ -101,30 +101,32 @@ class TimeSlotBottomSheet extends StatelessWidget {
             ),
           ),
 
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeSmall),
-            child: Row(children: [
-              Expanded(
-                child: CustomButton(
-                  radius: ResponsiveHelper.isDesktop(context) ?  Dimensions.radiusSmall : Dimensions.radiusDefault,
-                  height: ResponsiveHelper.isDesktop(context) ? 50 : null,
-                  isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
-                  buttonText: 'cancel'.tr,
-                  color: Theme.of(context).disabledColor,
-                  onPressed: () => Get.back(),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeSmall),
+              child: Row(children: [
+                Expanded(
+                  child: CustomButton(
+                    radius: ResponsiveHelper.isDesktop(context) ?  Dimensions.radiusSmall : Dimensions.radiusDefault,
+                    height: ResponsiveHelper.isDesktop(context) ? 50 : null,
+                    isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
+                    buttonText: 'cancel'.tr,
+                    color: Theme.of(context).disabledColor,
+                    onPressed: () => Get.back(),
+                  ),
                 ),
-              ),
-              const SizedBox(width: Dimensions.paddingSizeSmall),
-              Expanded(
-                child: CustomButton(
-                  radius: ResponsiveHelper.isDesktop(context) ?  Dimensions.radiusSmall : Dimensions.radiusDefault,
-                  height: ResponsiveHelper.isDesktop(context) ? 50 : null,
-                  isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
-                  buttonText: 'schedule'.tr,
-                  onPressed: () => Get.back(),
+                const SizedBox(width: Dimensions.paddingSizeSmall),
+                Expanded(
+                  child: CustomButton(
+                    radius: ResponsiveHelper.isDesktop(context) ?  Dimensions.radiusSmall : Dimensions.radiusDefault,
+                    height: ResponsiveHelper.isDesktop(context) ? 50 : null,
+                    isBold:  ResponsiveHelper.isDesktop(context) ? false : true,
+                    buttonText: 'schedule'.tr,
+                    onPressed: () => Get.back(),
+                  ),
                 ),
-              ),
-            ]),
+              ]),
+            ),
           ),
         ],
       ),

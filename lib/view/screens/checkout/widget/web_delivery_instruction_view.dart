@@ -23,7 +23,7 @@ class _WebDeliveryInstructionViewState extends State<WebDeliveryInstructionView>
       child: Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+          // boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.20)),
         ),

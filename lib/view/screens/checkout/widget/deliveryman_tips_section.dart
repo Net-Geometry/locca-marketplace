@@ -1,0 +1,184 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
+class DeliveryManTipsSection extends StatefulWidget {
+  final bool takeAway;
+  final JustTheController tooltipController3;
+  final OrderController orderController;
+  final double totalPrice;
+  final Function(double x) onTotalChange;
+  final int? storeId;
+  const DeliveryManTipsSection({ Key? key, required this.takeAway, required this.tooltipController3, required this.orderController, required this.totalPrice, required this.onTotalChange, this.storeId}) : super(key: key);
+
+  @override
+  State<DeliveryManTipsSection> createState() => _DeliveryManTipsSectionState();
+}
+
+class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
+  bool canCheckSmall = false;
+
+  @override
+  Widget build(BuildContext context) {
+     double total = widget.totalPrice;
+    return Column(
+      children: [
+        (!widget.takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
+          ),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+            Row(children: [
+              Text('delivery_man_tips'.tr, style: robotoMedium),
+
+              JustTheTooltip(
+                backgroundColor: Colors.black87,
+                controller: widget.tooltipController3,
+                preferredDirection: AxisDirection.right,
+                tailLength: 14,
+                tailBaseWidth: 20,
+                content: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Text('it_s_a_great_way_to_show_your_appreciation_for_their_hard_work'.tr,style: robotoRegular.copyWith(color: Colors.white)),
+                ),
+                child: InkWell(
+                  onTap: () => widget.tooltipController3.showTooltip(),
+                  child: const Icon(Icons.info_outline),
+                ),
+              ),
+
+            ]),
+            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+            SizedBox(
+              height: (widget.orderController.selectedTips == AppConstants.tips.length-1) && widget.orderController.canShowTipsField
+                  ? 0 : ResponsiveHelper.isDesktop(context) ? 80 : 60,
+              child: (widget.orderController.selectedTips == AppConstants.tips.length-1) && widget.orderController.canShowTipsField
+              ? const SizedBox() : ListView.builder(
+                scrollDirection: Axis.horizontal,
+                shrinkWrap: true,
+                physics: const BouncingScrollPhysics(),
+                itemCount: AppConstants.tips.length,
+                itemBuilder: (context, index) {
+                  return TipsWidget(
+                    title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
+                    isSelected: widget.orderController.selectedTips == index,
+                    isSuggested: index != 0 && AppConstants.tips[index] == widget.orderController.mostDmTipAmount.toString(),
+                    onTap: () {
+
+                      widget.orderController.updateTips(index);
+                      if(widget.orderController.selectedTips != 0 && widget.orderController.selectedTips != AppConstants.tips.length-1) {
+                        widget.orderController.addTips(double.parse(AppConstants.tips[index]));
+                      }
+                      if(widget.orderController.selectedTips == AppConstants.tips.length-1) {
+                        widget.orderController.showTipsField();
+                      }
+                      widget.orderController.tipController.text = widget.orderController.tips.toString();
+                    },
+                  );
+                },
+              ),
+            ),
+            SizedBox(height: (widget.orderController.selectedTips == AppConstants.tips.length-1) && widget.orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
+
+            widget.orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
+              onTap: () => widget.orderController.toggleDmTipSave(),
+              leading: Checkbox(
+                visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                activeColor: Theme.of(context).primaryColor,
+                value: widget.orderController.isDmTipSave,
+                onChanged: (bool? isChecked) => widget.orderController.toggleDmTipSave(),
+              ),
+              title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+              contentPadding: EdgeInsets.zero,
+              visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+              dense: true,
+              horizontalTitleGap: 0,
+            ),
+            SizedBox(height: widget.orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
+
+            widget.orderController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+              Expanded(
+                child: CustomTextField(
+                  titleText: 'enter_amount'.tr,
+                  controller: widget.orderController.tipController,
+                  inputAction: TextInputAction.done,
+                  inputType: TextInputType.number,
+                  onSubmit: (value) {
+                    if(value.isNotEmpty){
+                      if(double.parse(value) >= 0){
+                        widget.orderController.addTips(double.parse(value));
+                      }else{
+                        showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      }
+                    }else{
+                      widget.orderController.addTips(0.0);
+                    }
+                  },
+
+                  onChanged: (String value) async {
+                    if(value.isNotEmpty){
+                      if(double.parse(value) >= 0){
+                        total = total - widget.orderController.tips;
+                        await widget.orderController.addTips(double.parse(value));
+                        total = total + widget.orderController.tips;
+                        print('--hay hay------>> $total ');
+                        print(' wallet check : ${Get.find<UserController>().userInfoModel!.walletBalance! < total} , wallet on : ${widget.orderController.paymentMethodIndex == 1}');
+
+                        widget.onTotalChange(total);
+                        if(Get.find<UserController>().userInfoModel!.walletBalance! < total && widget.orderController.paymentMethodIndex == 1){
+                          widget.orderController.checkBalanceStatus(total, 0);
+                          canCheckSmall = true;
+                        } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && widget.orderController.isPartialPay){
+                          widget.orderController.checkBalanceStatus(total, 0);
+                        }
+                      }else{
+                        showCustomSnackBar('tips_can_not_be_negative'.tr);
+                      }
+                    }else{
+                      widget.orderController.addTips(0.0);
+                    }
+                  },
+                ),
+              ),
+              const SizedBox(width: Dimensions.paddingSizeSmall),
+
+              InkWell(
+                onTap: () {
+                  widget.orderController.updateTips(0);
+                  widget.orderController.showTipsField();
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Theme.of(context).primaryColor.withOpacity(0.5),
+                  ),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  child: const Icon(Icons.clear),
+                ),
+              ),
+
+            ]) : const SizedBox(),
+
+          ]),
+        ) : const SizedBox.shrink(),
+
+        SizedBox(height: (!widget.takeAway && widget.storeId == null && Get.find<SplashController>().configModel!.dmTipsStatus == 1)
+            ? Dimensions.paddingSizeSmall : 0),
+      ],
+    );
+  }
+}

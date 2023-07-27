@@ -57,14 +57,18 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   Widget build(BuildContext context) {
     return SizedBox(
       width: 550,
-      child: Column(children: [
+      child: Column(mainAxisSize: MainAxisSize.min, children: [
 
         ResponsiveHelper.isDesktop(context) ? Align(
           alignment: Alignment.topRight,
-          child: Container(
-            height: 20, width: 20,
-            margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-            decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(10)),
+          child: InkWell(
+            onTap: () => Get.back(),
+            child: Container(
+              height: 30, width: 30,
+              margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(50)),
+              child: const Icon(Icons.clear),
+            ),
           ),
         ) : const SizedBox(),
 
@@ -74,7 +78,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge))
-                  : const BorderRadius.all(Radius.circular(Dimensions.radiusExtraLarge)),
+                  : const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
             ),
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge),
@@ -201,6 +205,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                       );
                     }) : const SizedBox(),
 
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
                     // widget.storeId == null && widget.isDigitalPaymentActive ? PaymentButtonNew(
                     //   icon: Images.digitalPayment,
                     //   title: 'digital_payment'.tr,
@@ -210,10 +215,13 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                     //   },
                     // ) : const SizedBox(),
 
-                    CustomButton(
-                      buttonText: 'select'.tr,
-                      onPressed: () => Get.back(),
+                    SafeArea(
+                      child: CustomButton(
+                        buttonText: 'select'.tr,
+                        onPressed: () => Get.back(),
+                      ),
                     ),
+
                   ]);
                 }
               ),

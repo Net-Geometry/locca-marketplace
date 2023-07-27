@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
@@ -11,13 +10,10 @@ import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/image_picker_widget.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/coupon_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/note_prescription_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 
 class WebBottomSection extends StatelessWidget {
@@ -40,8 +36,8 @@ class WebBottomSection extends StatelessWidget {
   final double? taxPercent;
   final  double price;
   final double addOns;
-  Widget ? CheckoutBotton;
-  WebBottomSection({Key? key, required this.orderController, required this.total, required this.module, required this.subTotal, required this.discount, required this.couponController, required this.taxIncluded, required this.tax, required this.deliveryCharge, required this.storeController, required this.locationController, required this.todayClosed, required this.tomorrowClosed, required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price, required this.addOns, this.CheckoutBotton}) : super(key: key);
+  final Widget? checkoutButton;
+  const WebBottomSection({Key? key, required this.orderController, required this.total, required this.module, required this.subTotal, required this.discount, required this.couponController, required this.taxIncluded, required this.tax, required this.deliveryCharge, required this.storeController, required this.locationController, required this.todayClosed, required this.tomorrowClosed, required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price, required this.addOns, this.checkoutButton}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -137,161 +133,10 @@ class WebBottomSection extends StatelessWidget {
         ),
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
-        // Coupon
-        GetBuilder<CouponController>(
-          builder: (couponController) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-              child: Column(children: [
-
-                Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text('promo_code'.tr, style: robotoMedium, ),
-                  InkWell(
-                    onTap: () {
-                      if(ResponsiveHelper.isDesktop(context)){
-                        Get.dialog(const Dialog(child: CouponBottomSheet())).then((value) {
-                          if(value != null) {
-                            orderController.couponController.text = value.toString();
-                          }
-                        });
-                      }else{
-                        showModalBottomSheet(
-                          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                          builder: (con) => const CouponBottomSheet(),
-                        ).then((value) {
-                          if(value != null) {
-                            orderController.couponController.text = value.toString();
-                          }
-                          if(orderController.couponController.text.isNotEmpty){
-                            if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                              if(orderController.couponController.text.isNotEmpty && !couponController.isLoading) {
-                                couponController.applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
-                                    storeController.store!.id).then((discount) {
-                                  if (discount! > 0) {
-                                    orderController.couponController.text = 'coupon_applied'.tr;
-                                    showCustomSnackBar(
-                                      '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                      isError: false,
-                                    );
-                                  }
-                                });
-                              } else if(orderController.couponController.text.isEmpty) {
-                                showCustomSnackBar('enter_a_coupon_code'.tr);
-                              }
-                            } else {
-                              couponController.removeCouponData(true);
-                              orderController.couponController.text = '';
-                            }
-                          }
-
-                        });
-                      }
-                    },
-                    child: Padding(
-                      padding: const EdgeInsets.all(10.0),
-                      child: Row(children: [
-                        Text('add_voucher'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor)),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Icon(Icons.add, size: 20, color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor),
-                      ]),
-                    ),
-                  )
-                ]),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                Container(
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    border: Border.all(color:  storeId != null ? Theme.of(context).disabledColor : Theme.of(context).primaryColor, width: 0.2),
-                  ),
-                  child: Row(children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 45,
-                        child: TextField(
-                          enabled:  storeId == null,
-                          controller: orderController.couponController,
-                          style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
-                          decoration: InputDecoration(
-                            hintText: 'enter_promo_code'.tr,
-                            hintStyle: robotoRegular.copyWith(color: Theme.of(context).hintColor),
-                            isDense: true,
-                            filled: true,
-                            enabled: couponController.discount == 0,
-                            fillColor: Theme.of(context).cardColor,
-                            border: OutlineInputBorder(
-                              borderRadius: BorderRadius.horizontal(
-                                left: Radius.circular(Get.find<LocalizationController>().isLtr ? 10 : 0),
-                                right: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : 10),
-                              ),
-                              borderSide: BorderSide.none,
-                            ),
-                            prefixIcon: Padding(
-                              padding: const EdgeInsets.all( 15),
-                              child: Image.asset(Images.couponIcon, height: 10, width: 20, color: Theme.of(context).primaryColor),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                    InkWell(
-                      onTap: () {
-                        String couponCode = orderController.couponController.text.trim();
-                        if(couponController.discount! < 1 && !couponController.freeDelivery) {
-                          if(couponCode.isNotEmpty && !couponController.isLoading) {
-                            couponController.applyCoupon(couponCode, (price-discount)+addOns, deliveryCharge,
-                                storeController.store!.id).then((discount) {
-                              if (discount! > 0) {
-                                showCustomSnackBar(
-                                  '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
-                                  isError: false,
-                                );
-                              }
-                            });
-                          } else if(couponCode.isEmpty) {
-                            showCustomSnackBar('enter_a_coupon_code'.tr);
-                          }
-                        } else {
-                          couponController.removeCouponData(true);
-                          orderController.couponController.text = '';
-                        }
-                      },
-                      child: Container(
-                        height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
-                        alignment: Alignment.center,
-                        margin: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                        decoration: BoxDecoration(
-                          color: (couponController.discount! <= 0 && !couponController.freeDelivery) ? storeId != null ? Theme.of(context).disabledColor :  Theme.of(context).primaryColor : Colors.transparent,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        ),
-                        child: (couponController.discount! <= 0 && !couponController.freeDelivery) ? !couponController.isLoading ? Text(
-                          'apply'.tr,
-                          style: robotoMedium.copyWith(color: Theme.of(context).cardColor),
-                        ) : const SizedBox(
-                          height: 30, width: 30,
-                          child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Colors.white)),
-                        )
-                            : Icon(Icons.clear, color: Theme.of(context).colorScheme.error),
-                      ),
-                    ),
-                  ]),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                storeId != null ?
-                Row(
-                  children: [
-                    const Icon(Icons.star_border_purple500, color: Colors.red, size: 5),
-                    Text('promo_is_not_available_for_prescription_order'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                  ],
-                ) : const SizedBox(),
-              ]),
-            );
-          },
+        /// Coupon
+        CouponSection(
+          storeId: storeId, orderController: orderController, total: total, price: price,
+          discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
         ),
 
         Container(
@@ -302,40 +147,8 @@ class WebBottomSection extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeLarge),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            Text('additional_note'.tr, style: robotoMedium),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            CustomTextField(
-              controller: orderController.noteController,
-              titleText: 'please_provide_extra_napkin'.tr,
-              maxLines: 3,
-              inputType: TextInputType.multiline,
-              inputAction: TextInputAction.done,
-              capitalization: TextCapitalization.sentences,
-            ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-
-            storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(children: [
-                  Text('prescription'.tr, style: robotoMedium),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text(
-                    '(${'max_size_2_mb'.tr})',
-                    style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeExtraSmall,
-                      color: Theme.of(context).colorScheme.error,
-                    ),
-                  ),
-                ]),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-                ImagePickerWidget(
-                  image: '', rawFile: orderController.rawAttachment,
-                  onTap: () => orderController.pickImage(),
-                ),
-              ],
-            ) : const SizedBox(),
+            ///Additional Note & prescription..
+            NoteAndPrescriptionSection(orderController: orderController, storeId: storeId),
 
             PartialPayView(totalPrice: total),
 
@@ -350,12 +163,22 @@ class WebBottomSection extends StatelessWidget {
                   Row(
                     children: [
                       Text( 'total_amount'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
-                      storeId == null? const SizedBox():
-                      Text( 'Once_your_order_is_confirmed_you_will_receive'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor)),
+                      storeId == null ? const SizedBox()
+                          : Text(
+                          'Once_your_order_is_confirmed_you_will_receive'.tr,
+                          style: robotoRegular.copyWith(
+                              fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor,
+                          ),
+                      ),
                     ],
                   ),
-                  storeId == null? const SizedBox():
-                  Text( 'a_notification_with_your_bill_total'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor)),
+                  storeId == null ? const SizedBox()
+                      : Text(
+                    'a_notification_with_your_bill_total'.tr,
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).disabledColor,
+                    ),
+                  ),
                 ],
               ),
               Text(
@@ -368,7 +191,7 @@ class WebBottomSection extends StatelessWidget {
 
         ResponsiveHelper.isDesktop(context) ? Padding(
           padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-          child: CheckoutBotton,
+          child: checkoutButton,
         ) : const SizedBox(),
 
       ]),

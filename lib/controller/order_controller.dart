@@ -157,9 +157,11 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void setPreferenceTimeForView(String time){
+  void setPreferenceTimeForView(String time, {bool isUpdate = true}){
     _preferableTime = time;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   Future<double?> applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge, double totalPrice) async {
