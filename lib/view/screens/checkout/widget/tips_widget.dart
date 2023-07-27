@@ -52,7 +52,7 @@ class TipsWidget extends StatelessWidget {
                 child: Text(
                   'most_tipped'.tr, style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeOverSmall),
                 ),
-              ) : const SizedBox(height: 10),
+              ) : SizedBox(height: ResponsiveHelper.isDesktop(context) ? 10 : 0),
             ]),
           ),
         ),

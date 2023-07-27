@@ -12,8 +12,8 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/text_hover.dart';
-import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
-import 'package:sixam_mart/view/screens/auth/widget/sign_up_dialog.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
+import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FooterView extends StatefulWidget {
@@ -251,7 +251,8 @@ class _FooterViewState extends State<FooterView> {
                                   if (Get.find<AuthController>().isLoggedIn()) {
                                     Get.toNamed(RouteHelper.getProfileRoute());
                                   }else{
-                                    Get.dialog(Center(child: SignInDialog(exitFromApp: false, backFromThis: Get.find<SplashController>().module != null)));
+                                   // Get.dialog(Center(child: SignInDialog(exitFromApp: false, backFromThis: Get.find<SplashController>().module != null)));
+                                    Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                                   }
                                 },
                                 child: Text(Get.find<AuthController>().isLoggedIn() ? 'profile'.tr : 'login'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
@@ -265,7 +266,11 @@ class _FooterViewState extends State<FooterView> {
                               return InkWell(
                                 hoverColor: Colors.transparent,
                                 onTap: () {
-                                  Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
+                                  // Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
+                                  // Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                                  // Get.dialog(const Center(child: SizedBox(child: SignInScreen( exitFromApp: true, backFromThis: true))));
+
+                                  Get.dialog(const SignUpScreen());
                                 },
                                 child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
                                     : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),

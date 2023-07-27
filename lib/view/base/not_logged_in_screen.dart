@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
-import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
 
 class NotLoggedInScreen extends StatelessWidget {
   final Function(bool success) callBack;
@@ -49,7 +48,7 @@ class NotLoggedInScreen extends StatelessWidget {
                 if(!ResponsiveHelper.isDesktop(context)) {
                   await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                 }else{
-                  Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true)).then((value) => callBack(true));
+                  Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                 }
                 if(Get.find<OrderController>().showBottomSheet) {
                   Get.find<OrderController>().showRunningOrders();

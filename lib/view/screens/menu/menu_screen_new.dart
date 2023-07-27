@@ -14,7 +14,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/screens/auth/widget/sign_in_dialog.dart';
+import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/menu/widget/portion_widget.dart';
 class MenuScreenNew extends StatefulWidget {
   const MenuScreenNew({Key? key}) : super(key: key);
@@ -75,7 +75,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                           if(!ResponsiveHelper.isDesktop(context)) {
                             await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                           }else{
-                            Get.dialog(const SignInDialog(exitFromApp: false, backFromThis: true));
+                            Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                           }
                         },
                         child: Text(

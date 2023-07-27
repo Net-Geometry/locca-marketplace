@@ -34,7 +34,7 @@ class AuthController extends GetxController implements GetxService {
   XFile? _pickedLogo;
   XFile? _pickedCover;
   List<ZoneModel>? _zoneList;
-  int? _selectedZoneIndex = -1;
+  int? _selectedZoneIndex = 0;
   LatLng? _restaurantLocation;
   List<int>? _zoneIds;
   XFile? _pickedImage;

@@ -779,28 +779,33 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                             Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            authController.zoneList != null ? Container(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
-                              ),
-                              child: DropdownButton<int>(
-                                value: authController.selectedZoneIndex,
-                                items: zoneIndexList.map((int value) {
-                                  return DropdownMenuItem<int>(
-                                    value: value,
-                                    child: Text(authController.zoneList![value].name!),
-                                  );
-                                }).toList(),
-                                onChanged: (value) {
-                                  authController.setZoneIndex(value);
-                                },
-                                isExpanded: true,
-                                underline: const SizedBox(),
-                              ),
-                            ) : const Center(child: CircularProgressIndicator()),
+                            Builder(
+                              builder: (context) {
+                                print('-------->> : ${authController.zoneList != null}');
+                                return authController.zoneList != null ? Container(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                                  decoration: BoxDecoration(
+                                      color: Theme.of(context).cardColor,
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      border: Border.all(color: Theme.of(context).primaryColor, width: 0.5)
+                                  ),
+                                  child: DropdownButton<int>(
+                                    value: authController.selectedZoneIndex,
+                                    items: zoneIndexList.map((int value) {
+                                      return DropdownMenuItem<int>(
+                                        value: value,
+                                        child: Text(authController.zoneList![value].name!),
+                                      );
+                                    }).toList(),
+                                    onChanged: (value) {
+                                      authController.setZoneIndex(value);
+                                    },
+                                    isExpanded: true,
+                                    underline: const SizedBox(),
+                                  ),
+                                ) : const Center(child: CircularProgressIndicator());
+                              }
+                            ),
                           ],
                         )),
                         const SizedBox(width: Dimensions.paddingSizeSmall),
