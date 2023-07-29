@@ -22,7 +22,6 @@ import 'package:sixam_mart/view/screens/auth/widget/guest_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 import 'package:sixam_mart/view/screens/auth/widget/social_login_widget.dart';
 
 class SignInScreen extends StatefulWidget {
@@ -179,10 +178,7 @@ class SignInScreenState extends State<SignInScreen> {
                                   }
                                 },
                               ),
-
-                              // authController.showPassView ? const PassView() : const SizedBox(),
-                              // const SizedBox(height: Dimensions.paddingSizeDefault),
-
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
 
 
                               Row(children: [

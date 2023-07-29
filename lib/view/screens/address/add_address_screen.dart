@@ -118,11 +118,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             SingleChildScrollView(
               child: Column(
                 children: [
-                  ResponsiveHelper.isDesktop(context) ? Container(
+                  Container(
                     height: 64,
                     color: Theme.of(context).primaryColor.withOpacity(0.10),
                     child: Center(child: Text('address'.tr, style: robotoMedium)),
-                  ) : const SizedBox(),
+                  ),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Center(
@@ -153,7 +153,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
                                         onTap: (latLng) {
                                           if(ResponsiveHelper.isDesktop(Get.context)) {
-                                            Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+
                                           }else {
                                             Get.toNamed(
                                               RouteHelper.getPickMapRoute('add-address', false),
@@ -204,7 +204,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                         child: InkWell(
                                           onTap: () {
                                             if(ResponsiveHelper.isDesktop(Get.context)) {
-                                              Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                                              showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                                                return SizedBox(
+                                                  height: 300, width: 300,
+                                                  child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController)
+                                                );
+                                              });
                                             }else {
                                               Get.toNamed(
                                                 RouteHelper.getPickMapRoute('add-address', false),
@@ -252,17 +257,26 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                       child: Container(
                                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                                         decoration: BoxDecoration(
-                                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: locationController.addressTypeIndex == index
-                                            ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
-                                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
-                                            border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
+                                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                            color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                                            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
+                                            // border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
                                         ),
-                                        child: SizedBox(
-                                          height: 24, width: 24,
-                                          child: Image.asset(
-                                            index == 0 ? Images.homeIcon : index == 1 ? Images.workIcon : Images.otherIcon,
-                                            color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                          ),
+                                        child: Row(
+                                          children: [
+                                            SizedBox(
+                                              height: 24, width: 24,
+                                              child: Image.asset(
+                                                index == 0 ? Images.homeIcon : index == 1 ? Images.workIcon : Images.otherIcon,
+                                                color: locationController.addressTypeIndex == index ? Theme.of(context).cardColor : Theme.of(context).disabledColor,
+                                              ),
+                                            ),
+                                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                            Text(index == 0 ? 'home'.tr : index == 1 ? 'office'.tr : 'others'.tr,
+                                              style: robotoRegular.copyWith(color: locationController.addressTypeIndex == index ? Theme.of(context).cardColor : Theme.of(context).disabledColor),
+                                            )
+                                          ],
                                         ),
                                       ),
                                     ),
@@ -412,7 +426,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                             locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
                                               if(response.isSuccess) {
                                                 print('Address-Added-Successfully');
-                                                Get.back(result: addressModel);
+                                                // Get.back(result: addressModel);
+                                                Get.offNamed(RouteHelper.getAddressRoute());
                                                 showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
                                               }else {
                                                 showCustomSnackBar(response.message);
@@ -443,8 +458,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   )
                 ],
               ),
-            ) :
-          Column(children: [
+            )
+          : Column(children: [
             Expanded(child: Scrollbar(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
@@ -465,7 +480,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
                         onTap: (latLng) {
                         if(ResponsiveHelper.isDesktop(Get.context)) {
-                          Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                          // Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
                         }else {
                           Get.toNamed(
                             RouteHelper.getPickMapRoute('add-address', false),
@@ -516,7 +531,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         child: InkWell(
                           onTap: () {
                             if(ResponsiveHelper.isDesktop(Get.context)) {
-                              Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
+                              showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                                return SizedBox(
+                                    height: 300, width: 300,
+                                    child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController)
+                                );
+                              });
                             }else {
                               Get.toNamed(
                                 RouteHelper.getPickMapRoute('add-address', false),
@@ -571,7 +591,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: locationController.addressTypeIndex == index
                             ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor,
-                          boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                          boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
                           border: Border.all(color: locationController.addressTypeIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)
                         ),
                         child: SizedBox(
