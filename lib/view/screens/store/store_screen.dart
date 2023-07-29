@@ -332,8 +332,7 @@ class _StoreScreenState extends State<StoreScreen> {
               ): const SliverToBoxAdapter(child: SizedBox()),
               const SliverToBoxAdapter(child: SizedBox(height: Dimensions.paddingSizeSmall)),
 
-              ResponsiveHelper.isDesktop(context) ?
-              SliverToBoxAdapter(
+              ResponsiveHelper.isDesktop(context) ? SliverToBoxAdapter(
                 child: FooterView(
                   child: SizedBox(
                     width: Dimensions.webMaxWidth,

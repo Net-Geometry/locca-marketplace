@@ -425,8 +425,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           if(widget.address == null) {
                                             locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
                                               if(response.isSuccess) {
-                                                print('Address-Added-Successfully');
-                                                // Get.back(result: addressModel);
                                                 Get.offNamed(RouteHelper.getAddressRoute());
                                                 showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
                                               }else {

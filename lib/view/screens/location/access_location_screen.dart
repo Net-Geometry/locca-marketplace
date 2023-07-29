@@ -155,7 +155,12 @@ class BottomButton extends StatelessWidget {
             }else {
               Get.back();
               if(ResponsiveHelper.isDesktop(Get.context)) {
-                Get.dialog(PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation));
+                showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
+                  return SizedBox(
+                      height: 300, width: 300,
+                      child: PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation)
+                  );
+                });
               }else {
                 Get.toNamed(RouteHelper.getPickMapRoute(route ?? RouteHelper.accessLocation, route != null));
                 showCustomSnackBar('service_not_available_in_current_location'.tr);

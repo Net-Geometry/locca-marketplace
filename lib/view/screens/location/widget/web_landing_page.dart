@@ -224,10 +224,6 @@ class _WebLandingPageState extends State<WebLandingPage> {
                         buttonText: 'pick_from_map'.tr,
                         onPressed: () {
                           if(ResponsiveHelper.isDesktop(Get.context)) {
-                            // Get.dialog(Center(child: PickMapDialog(
-                            //   fromSignUp: widget.fromSignUp, canRoute: widget.route != null, fromAddAddress: false, route: widget.route
-                            //     ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation),
-                            // )), );
 
                             showGeneralDialog(context: context, pageBuilder: (_,__,___) {
                               return SizedBox(
@@ -237,7 +233,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                     ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation),
                                 ),
                               );
-                            }, );
+                            });
                           }else {
                             Get.toNamed(RouteHelper.getPickMapRoute(
                               widget.route ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), widget.route != null,
