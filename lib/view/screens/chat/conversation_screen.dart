@@ -21,6 +21,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/view/screens/chat/widget/web_chat_view.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
 
 class ConversationScreen extends StatefulWidget {
@@ -76,11 +77,15 @@ class _ConversationScreenState extends State<ConversationScreen> {
             notificationType: NotificationType.message, adminId: 0,
           ))),
         ) : null,
-        body: Padding(
-          padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
+        body: ResponsiveHelper.isDesktop(context) ? WebChatView(
+          scrollController: _scrollController,
+          conversation: conversation,
+          chatController: chatController,
+          searchController: _searchController,
+          initCall: initCall,
+        ) : Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [
-
-            ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
             (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
             && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: SearchField(

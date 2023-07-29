@@ -307,11 +307,15 @@ class WebTopSection extends StatelessWidget {
                               children: [
                                 Container(
                                   height: 20, width: 20,
-                                  padding: const EdgeInsets.all(5),
+                                  padding: const EdgeInsets.all(3),
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle,
-                                    border: Border.all(color: Theme.of(context).primaryColor),
+                                    border: Border.all(color: orderController.addressIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
                                   ),
+                                  child: orderController.addressIndex == index ? Container(
+                                    height: 15, width: 15,
+                                    decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
+                                  ) : const SizedBox(),
                                 ),
 
                                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -321,7 +325,11 @@ class WebTopSection extends StatelessWidget {
                                     children: [
                                       Text(address[index].addressType!.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                                      Text(address[index].address!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
+
+                                      Text(
+                                        address[index].address!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                      ),
                                     ],
                                   ),
                                 ),

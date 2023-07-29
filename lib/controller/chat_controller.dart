@@ -32,6 +32,8 @@ class ChatController extends GetxController implements GetxService {
   ConversationsModel? _conversationModel;
   ConversationsModel? _searchConversationModel;
   bool _hasAdmin = true;
+  NotificationBody? _notificationBody;
+  int? _selectedIndex;
 
   bool get isLoading => _isLoading;
   List<bool>? get showDate => _showDate;
@@ -47,6 +49,8 @@ class ChatController extends GetxController implements GetxService {
   ConversationsModel? get conversationModel => _conversationModel;
   ConversationsModel? get searchConversationModel => _searchConversationModel;
   bool get hasAdmin => _hasAdmin;
+  NotificationBody? get notificationBody => _notificationBody;
+  int? get selectedIndex => _selectedIndex;
 
   Future<void> getConversationList(int offset) async {
     _hasAdmin = true;
@@ -337,5 +341,16 @@ class ChatController extends GetxController implements GetxService {
     }
     return XFile.fromData(output.rawBytes);
   }
+
+  void setNotificationBody(NotificationBody notificationBody) {
+    _notificationBody = notificationBody;
+    update();
+  }
+
+  void setSelectedIndex(int index) {
+    _selectedIndex = index;
+    update();
+  }
+
 
 }

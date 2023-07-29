@@ -1,3 +1,5 @@
+import 'dart:html';
+
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
@@ -393,57 +395,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                       ),
                                     ]),
                                     const SizedBox(height: Dimensions.paddingSizeLarge),
-                                    Container(
-                                      width: Dimensions.webMaxWidth,
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                      child: CustomButton(
-                                        radius: Dimensions.radiusSmall,
-                                        isBold: false,
-                                        isLoading: locationController.isLoading,
-                                        buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
-                                        onPressed: locationController.loading ? null : () {
 
-                                          String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
-                                          if(locationController.addressTypeIndex == 2){
-                                            addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
-                                          }
-
-                                          AddressModel addressModel = AddressModel(
-                                            id: widget.address != null ? widget.address!.id : null,
-                                            addressType: addressType,
-                                            contactPersonName: _contactPersonNameController.text,
-                                            contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
-                                            address: _addressController.text,
-                                            latitude: locationController.position.latitude.toString(),
-                                            longitude: locationController.position.longitude.toString(),
-                                            zoneId: locationController.zoneID,
-                                            streetNumber: _streetNumberController.text,
-                                            house: _houseController.text,
-                                            floor: _floorController.text,
-                                          );
-
-                                          if(widget.address == null) {
-                                            locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
-                                              if(response.isSuccess) {
-                                                Get.offNamed(RouteHelper.getAddressRoute());
-                                                showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
-                                              }else {
-                                                showCustomSnackBar(response.message);
-                                              }
-                                            });
-                                          }else {
-                                            locationController.updateAddress(addressModel, widget.address!.id).then((response) {
-                                              if(response.isSuccess) {
-                                                Get.back();
-                                                showCustomSnackBar(response.message, isError: false);
-                                              }else {
-                                                showCustomSnackBar(response.message);
-                                              }
-                                            });
-                                          }
-                                        },
-                                      ),
-                                    ),
+                                    button(locationController),
                                   ],
                                 ),
                               )
@@ -686,55 +639,56 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               ]))),
             ))),
 
-            Container(
-              width: Dimensions.webMaxWidth,
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: CustomButton(
-                isLoading: locationController.isLoading,
-                buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
-                onPressed: locationController.loading ? null : () {
-
-                  String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
-                  if(locationController.addressTypeIndex == 2){
-                    addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
-                  }
-
-                    AddressModel addressModel = AddressModel(
-                      id: widget.address != null ? widget.address!.id : null,
-                      addressType: addressType,
-                      contactPersonName: _contactPersonNameController.text,
-                      contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
-                      address: _addressController.text,
-                      latitude: locationController.position.latitude.toString(),
-                      longitude: locationController.position.longitude.toString(),
-                      zoneId: locationController.zoneID,
-                      streetNumber: _streetNumberController.text,
-                      house: _houseController.text,
-                      floor: _floorController.text,
-                    );
-
-                    if(widget.address == null) {
-                      locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
-                        if(response.isSuccess) {
-                          Get.back(result: addressModel);
-                          showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
-                        }else {
-                          showCustomSnackBar(response.message);
-                        }
-                      });
-                    }else {
-                      locationController.updateAddress(addressModel, widget.address!.id).then((response) {
-                        if(response.isSuccess) {
-                          Get.back();
-                          showCustomSnackBar(response.message, isError: false);
-                        }else {
-                          showCustomSnackBar(response.message);
-                        }
-                      });
-                    }
-                  },
-              ),
-            ),
+            button(locationController),
+            // Container(
+            //   width: Dimensions.webMaxWidth,
+            //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            //   child: CustomButton(
+            //     isLoading: locationController.isLoading,
+            //     buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
+            //     onPressed: locationController.loading ? null : () {
+            //
+            //       String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
+            //       if(locationController.addressTypeIndex == 2){
+            //         addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
+            //       }
+            //
+            //         AddressModel addressModel = AddressModel(
+            //           id: widget.address != null ? widget.address!.id : null,
+            //           addressType: addressType,
+            //           contactPersonName: _contactPersonNameController.text,
+            //           contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
+            //           address: _addressController.text,
+            //           latitude: locationController.position.latitude.toString(),
+            //           longitude: locationController.position.longitude.toString(),
+            //           zoneId: locationController.zoneID,
+            //           streetNumber: _streetNumberController.text,
+            //           house: _houseController.text,
+            //           floor: _floorController.text,
+            //         );
+            //
+            //         if(widget.address == null) {
+            //           locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
+            //             if(response.isSuccess) {
+            //               Get.back(result: addressModel);
+            //               showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+            //             }else {
+            //               showCustomSnackBar(response.message);
+            //             }
+            //           });
+            //         }else {
+            //           locationController.updateAddress(addressModel, widget.address!.id).then((response) {
+            //             if(response.isSuccess) {
+            //               Get.back();
+            //               showCustomSnackBar(response.message, isError: false);
+            //             }else {
+            //               showCustomSnackBar(response.message);
+            //             }
+            //           });
+            //         }
+            //       },
+            //   ),
+            // ),
           ]);
         });
       }) : NotLoggedInScreen(callBack: (value){
@@ -756,5 +710,67 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     }else {
       onTap();
     }
+  }
+
+  Widget button(LocationController locationController) {
+    return Container(
+      width: Dimensions.webMaxWidth,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+      child: CustomButton(
+        radius: Dimensions.radiusSmall,
+        isBold: false,
+        isLoading: locationController.isLoading,
+        buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
+        onPressed: locationController.loading ? null : () {
+
+          String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
+          if(locationController.addressTypeIndex == 2){
+            addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
+          }
+          if(_addressController.text.isEmpty) {
+            showCustomSnackBar('please_enter_the_delivery_address'.tr);
+          } else if(_contactPersonNameController.text.isEmpty) {
+            showCustomSnackBar('please_enter_the_contact_person_name'.tr);
+          } else if(_contactPersonNumberController.text.isEmpty) {
+            showCustomSnackBar('please_enter_the_phone_number'.tr);
+          } else {
+            AddressModel addressModel = AddressModel(
+              id: widget.address != null ? widget.address!.id : null,
+              addressType: addressType,
+              contactPersonName: _contactPersonNameController.text,
+              contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
+              address: _addressController.text,
+              latitude: locationController.position.latitude.toString(),
+              longitude: locationController.position.longitude.toString(),
+              zoneId: locationController.zoneID,
+              streetNumber: _streetNumberController.text,
+              house: _houseController.text,
+              floor: _floorController.text,
+            );
+
+            if(widget.address == null) {
+              locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
+                if(response.isSuccess) {
+                  Get.offNamed(RouteHelper.getAddressRoute());
+                  showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+                }else {
+                  showCustomSnackBar(response.message);
+                }
+              });
+            }else {
+              locationController.updateAddress(addressModel, widget.address!.id).then((response) {
+                if(response.isSuccess) {
+                  Get.back();
+                  showCustomSnackBar(response.message, isError: false);
+                }else {
+                  showCustomSnackBar(response.message);
+                }
+              });
+            }
+          }
+
+        },
+      ),
+    );
   }
 }

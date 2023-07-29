@@ -84,12 +84,11 @@ class WebItemWidget extends StatelessWidget {
       child: Stack(
         children: [
           Container(
-            //padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
             margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               color: Theme.of(context).cardColor,
-              boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
+              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
             ),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -104,15 +103,6 @@ class WebItemWidget extends StatelessWidget {
                       height: desktop ? 160 : length == null ? 100 : 65, width: desktop ? isStore ? 275 : 300 : 80, fit: BoxFit.cover,
                     ),
                   ),
-
-                  // isStore ? DiscountTag(
-                  //   discount: discount, discountType: discountType,
-                  //   freeDelivery: isStore ? store!.freeDelivery : false,
-                  // ) : const SizedBox(),
-                  //
-                  // !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
-                  //
-                  // isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
 
                   DiscountTag(
                     discount: item!.discount, discountType: item!.discountType,
@@ -189,18 +179,20 @@ class WebItemWidget extends StatelessWidget {
                           ),
 
                           Container(
-                            height: 20,
-                            width: 50,
-                            padding: const EdgeInsets.all(3),
+                            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
                             decoration: BoxDecoration(
                               color: Theme.of(context).primaryColor.withOpacity(0.10),
                               borderRadius: BorderRadius.circular(50)
                             ),
                             child: Row(
+                              mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
-                                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
+                                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                Text(item!.ratingCount.toString(), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).primaryColor)),
+                                Text(
+                                  item!.ratingCount.toString(),
+                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).primaryColor),
+                                ),
                               ],
                             ),
                           )

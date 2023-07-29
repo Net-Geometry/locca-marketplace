@@ -5,7 +5,6 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/item_shimmer.dart';
-import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/web_item_widget.dart';
@@ -64,14 +63,8 @@ class _WebItemsViewState extends State<WebItemsView> {
         itemCount: length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage, fromWebSearch: true) :
-         // Container(height: 250, width: 223, color: Colors.red);
-         //  Column(
-         //    children: [
-         //      Expanded(child: Container(height: 250, width: 223, color: Colors.red))
-         //    ],
-         //  );
-          WebItemWidget(
+          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage, fromWebSearch: true)
+              : WebItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
             inStore: widget.inStorePage,

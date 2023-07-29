@@ -347,6 +347,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       child: ResponsiveHelper.isDesktop(context) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
                           Expanded(flex: 6, child: WebTopSection(
                               storeController: storeController, charge: charge!, deliveryCharge: deliveryCharge,
                               orderController: orderController, locationController: locationController, addressList: addressList,
@@ -1028,6 +1029,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           else {
 
             AddressModel? finalAddress = address[orderController.addressIndex!];
+            if(finalAddress.contactPersonNumber == 'null'){
+              finalAddress.contactPersonNumber = Get.find<UserController>().userInfoModel!.phone;
+            }
 
             if(widget.storeId == null){
 

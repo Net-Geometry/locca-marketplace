@@ -344,49 +344,58 @@ class _StoreScreenState extends State<StoreScreen> {
                         children: [
                           SizedBox(
                             width: 175,
-                            child: Column(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  scrollDirection: Axis.vertical,
-                                  itemCount: storeController.categoryList!.length,
-                                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, index) {
-                                    return InkWell(
-                                      onTap: () => storeController.setCategoryIndex(index),
-                                      child: Padding(
-                                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                                          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-                                          decoration: BoxDecoration(
-                                            gradient: LinearGradient(
-                                              begin: Alignment.bottomRight,
-                                              end: Alignment.topLeft,
-                                              colors: <Color>[
-                                                index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.50) : Colors.transparent,
-                                                index == storeController.categoryIndex ? Theme.of(context).cardColor : Colors.transparent,
-                                              ]
-                                            )
-                                          ),
-                                          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                            Text(
-                                              storeController.categoryList![index].name!,
-                                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                                              style: index == storeController.categoryIndex
-                                                  ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
-                                                  : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                Expanded(
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    scrollDirection: Axis.vertical,
+                                    itemCount: storeController.categoryList!.length,
+                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemBuilder: (context, index) {
+                                      return InkWell(
+                                        onTap: () => storeController.setCategoryIndex(index),
+                                        child: Padding(
+                                          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                                          child: Container(
+                                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                            // margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
+                                            decoration: BoxDecoration(
+                                              gradient: LinearGradient(
+                                                begin: Alignment.bottomRight,
+                                                end: Alignment.topLeft,
+                                                colors: <Color>[
+                                                  index == storeController.categoryIndex ? Theme.of(context).primaryColor.withOpacity(0.50) : Colors.transparent,
+                                                  index == storeController.categoryIndex ? Theme.of(context).cardColor : Colors.transparent,
+                                                ]
+                                              )
                                             ),
-                                          ]),
+                                            child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                              Text(
+                                                storeController.categoryList![index].name!,
+                                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                                                style: index == storeController.categoryIndex
+                                                    ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)
+                                                    : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                              ),
+                                            ]),
+                                          ),
                                         ),
-                                      ),
-                                    );
-                                  },
-                                )
+                                      );
+                                    },
+                                  ),
+                                ),
+
+                                Container(
+                                  height: 500, width: 1,
+                                  color: Theme.of(context).disabledColor.withOpacity(0.5),
+                                ),
                               ],
                             ),
                           ),
+                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
                            Expanded(child: Column (
                             children: [
@@ -401,6 +410,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                       width: 430,
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        color: Theme.of(context).cardColor,
                                         border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
                                       ),
                                       child: Row(
@@ -436,7 +446,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                             buttonText: 'search'.tr,
                                             isBold: false,
                                             fontSize: Dimensions.fontSizeSmall,
-                                            onPressed: () {},
+                                            onPressed: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
                                           ),
                                         ],
                                       ),

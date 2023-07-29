@@ -228,4 +228,6 @@ class Images {
   static const String socialFacebook = 'assets/image/social_facebook.png';
   static const String cash = 'assets/image/cash.png';
   static const String note = 'assets/image/note.png';
+  static const String searchIcon = 'assets/image/search_icon.png';
+  static const String sendIconWeb = 'assets/image/send_icon_web.png';
 }
