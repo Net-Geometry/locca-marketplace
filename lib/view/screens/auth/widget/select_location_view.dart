@@ -57,13 +57,6 @@ class _SelectLocationViewState extends State<SelectLocationView> {
         padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
         child: SingleChildScrollView(
           child: ResponsiveHelper.isDesktop(context)? webView(authController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-            // widget.fromView ? Center(
-            //   child: Text(
-            //     'set_your_store_location'.tr,
-            //     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall),
-            //   ),
-            // ) : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Row(children: [
@@ -242,10 +235,10 @@ class _SelectLocationViewState extends State<SelectLocationView> {
               top: 10, right: 0,
               child: InkWell(
                 onTap: () {
-                  Get.to(Scaffold(
+                    Get.to(() => Scaffold(
                       appBar: CustomAppBar(title: 'set_your_store_location'.tr),
-                      body: SelectLocationView(fromView: false, mapController: _mapController)),
-                  );
+                      body: SelectLocationView(fromView: false, mapController: _mapController),
+                    ));
                 },
                 child: Container(
                   width: 30, height: 30,

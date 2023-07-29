@@ -61,7 +61,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
           padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
           child: Column(
             children: [
-              WebScreenTitleWidget(title: 'refer'.tr ),
+              WebScreenTitleWidget(title: 'refer_and_earn'.tr ),
               FooterView(
                 child: Center(
                   child: SizedBox(
@@ -167,63 +167,6 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           // ),
                           // const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          GetBuilder<SplashController>(
-                              builder: (splashController) {
-                                return SizedBox(height: 50, child: ListView.builder(
-                                  scrollDirection: Axis.horizontal,
-                                  shrinkWrap: true,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  padding: EdgeInsets.zero,
-                                  itemCount: splashController.configModel!.socialMedia!.length,
-                                  itemBuilder: (context, index) {
-                                    String? name = splashController.configModel!.socialMedia![index].name;
-                                    late String icon;
-                                    if(name == 'viber'){
-                                      print('viber');
-                                      icon = Images.viver;
-                                    }else if(name == 'gmail'){
-                                      print('gmail');
-                                      icon = Images.gmail;
-                                    } else if(name == 'messenger'){
-                                      print('messenger');
-                                      icon = Images.messenger;
-                                    }else if(name == 'whatsapp'){
-                                      print('whatsapp');
-                                      icon = Images.whatsapp;
-                                    } else if(name == 'facebook'){
-                                      icon = Images.facebook;
-                                    }else if(name == 'linkedin'){
-                                      icon = Images.linkedin;
-                                    } else if(name == 'youtube'){
-                                      icon = Images.youtube;
-                                    }else if(name == 'twitter'){
-                                      icon = Images.twitter;
-                                    }else if(name == 'instagram'){
-                                      icon = Images.instagram;
-                                    }else if(name == 'pinterest'){
-                                      icon = Images.pinterest;
-                                    }
-                                    return  Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
-                                      child: InkWell(
-                                        onTap: () async {
-                                          String url = splashController.configModel!.socialMedia![index].link!;
-                                          if(!url.startsWith('https://')) {
-                                            url = 'https://$url';
-                                          }
-                                          url = url.replaceFirst('www.', '');
-                                          if(await canLaunchUrlString(url)) {
-                                            _launchURL(url);
-                                          }
-                                        },
-                                        child: Image.asset(icon, height: 40, width: 40, fit: BoxFit.contain),
-                                      ),
-                                    );
-                                  },
-                                ));
-                              }
-                          ),
-
 
 
                           InkWell(
@@ -263,13 +206,5 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
       ),
     );
-  }
-
-  _launchURL(String url) async {
-    if (await canLaunchUrlString(url)) {
-      await launchUrlString(url, mode: LaunchMode.externalApplication);
-    } else {
-      throw 'Could not launch $url';
-    }
   }
 }
