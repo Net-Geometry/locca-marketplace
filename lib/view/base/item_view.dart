@@ -9,6 +9,7 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
+import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
 
 class ItemsView extends StatefulWidget {
   final List<Item?>? items;
@@ -54,15 +55,16 @@ class _ItemsViewState extends State<ItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : widget.showTheme1Store ? 2 : 3.5,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.7) : widget.showTheme1Store ? 2 : 3.5,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 4 : 2,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
         itemCount: length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage) : ItemWidget(
+          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage)
+              : ResponsiveHelper.isDesktop(context) ? WebStoreWidget(store: widget.stores![index]) : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
             inStore: widget.inStorePage,

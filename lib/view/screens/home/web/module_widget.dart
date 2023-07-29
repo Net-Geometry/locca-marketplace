@@ -14,10 +14,11 @@ class ModuleWidget extends StatelessWidget {
     return GetBuilder<SplashController>(builder: (splashController) {
       return (ResponsiveHelper.isDesktop(context) && splashController.configModel!.module == null && splashController.moduleList != null
       && splashController.moduleList!.length > 1) ? Container(
-        width: 70,
+        width: 90,
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.radiusDefault)),
+          borderRadius: const BorderRadius.horizontal(left: Radius.circular(Dimensions.radiusExtraLarge)),
           boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
         ),
         child: SingleChildScrollView(
@@ -41,15 +42,25 @@ class ModuleWidget extends StatelessWidget {
                   verticalOffset: 20,
                   child: InkWell(
                     onTap: () => splashController.switchModule(index, false),
-                    child: CircleAvatar(
-                      radius: 25,
-                      backgroundColor: Theme.of(context).primaryColor.withAlpha((splashController.module != null
-                          && splashController.moduleList![index].id == splashController.module!.id) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                        color: (splashController.module != null && splashController.moduleList![index].id == splashController.module!.id)
+                            ? Theme.of(context).primaryColor.withOpacity(0.3) : Theme.of(context).disabledColor.withOpacity(0.2),
+                        border: (splashController.module != null && splashController.moduleList![index].id == splashController.module!.id)
+                            ? Border.all(color: Theme.of(context).primaryColor) : null,
+                        // color: Theme.of(context).primaryColor.withAlpha((splashController.module != null
+                        //     && splashController.moduleList![index].id == splashController.module!.id) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
+                      ),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        child: CustomImage(
-                          image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
-                          height: 30, width: 30,
+                        child: SizedBox(
+                          height: 40, width: 40,
+                          child: CustomImage(
+                            image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
+                            height: 30, width: 30, fit: BoxFit.contain,
+                          ),
                         ),
                       ),
                     ),

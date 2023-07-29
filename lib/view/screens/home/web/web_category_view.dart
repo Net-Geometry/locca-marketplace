@@ -16,114 +16,106 @@ class WebCategoryView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      // width: 250,
-      // decoration: BoxDecoration(
-      //   color: Theme.of(context).cardColor,
-      //   borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusSmall)),
-      //   boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 200]!, blurRadius: 5, spreadRadius: 1)]
-      // ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-        Padding(
-          padding: EdgeInsets.only(
-            top: Dimensions.paddingSizeSmall,
-            left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeExtraSmall : 0,
-            right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeExtraSmall,
-          ),
-          child: Text('categories'.tr, style: robotoMedium.copyWith(fontSize: 24)),
+      Padding(
+        padding: EdgeInsets.only(
+          top: Dimensions.paddingSizeSmall,
+          left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeExtraSmall : 0,
+          right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeExtraSmall,
         ),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+        child: Text('categories'.tr, style: robotoMedium.copyWith(fontSize: 24)),
+      ),
+      const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        SizedBox(
-          height: 170,
-          child: categoryController.categoryList != null ? ListView.builder(
-            physics: const NeverScrollableScrollPhysics(),
-            shrinkWrap: true,
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-            itemCount: categoryController.categoryList!.length > 9 ? 10 : categoryController.categoryList!.length,
-            itemBuilder: (context, index) {
+      SizedBox(
+        height: 170,
+        child: categoryController.categoryList != null ? ListView.builder(
+          physics: const NeverScrollableScrollPhysics(),
+          shrinkWrap: true,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+          itemCount: categoryController.categoryList!.length > 9 ? 10 : categoryController.categoryList!.length,
+          itemBuilder: (context, index) {
 
-              if(index == 9) {
-                return InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getCategoryRoute()),
+            if(index == 9) {
+              return InkWell(
+                onTap: () => Get.toNamed(RouteHelper.getCategoryRoute()),
+                child: Container(
+                  width: 108,
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                  child: Column(children: [
+
+                    Container(
+                      height: 80, width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        color: Theme.of(context).primaryColor,
+                      ),
+                      child: Icon(Icons.arrow_forward, color: Theme.of(context).cardColor),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    Text(
+                      'view_all'.tr,
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      maxLines: 2, overflow: TextOverflow.ellipsis,
+                    ),
+
+                  ]),
+                ),
+              );
+            }
+
+            return Padding(
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
+              child: InkWell(
+                onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
+                  categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
+                )),
+                child: OnHover(
+                  isItem: true,
                   child: Container(
                     width: 108,
                     padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                    margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall)
+                    ),
                     child: Column(children: [
 
                       Container(
-                        height: 80, width: double.infinity,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          color: Theme.of(context).primaryColor,
+                          border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.5), width: 0.5)
                         ),
-                        child: Icon(Icons.arrow_forward, color: Theme.of(context).cardColor),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            height: 80, width: double.infinity, fit: BoxFit.cover,
+                          ),
+                        ),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      Text(
-                        'view_all'.tr,
+                      Expanded(child: Text(
+                        categoryController.categoryList![index].name!,
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                        maxLines: 2, overflow: TextOverflow.ellipsis,
-                      ),
+                        maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                      )),
 
                     ]),
                   ),
-                );
-              }
-
-              return Padding(
-                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
-                child: InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
-                    categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
-                  )),
-                  child: OnHover(
-                    isItem: true,
-                    child: Container(
-                      width: 108,
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                      decoration: BoxDecoration(
-                        color: Colors.transparent,
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall)
-                      ),
-                      child: Column(children: [
-
-                        Container(
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.5), width: 0.5)
-                          ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
-                              height: 80, width: double.infinity, fit: BoxFit.cover,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                        Expanded(child: Text(
-                          categoryController.categoryList![index].name!,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-                        )),
-
-                      ]),
-                    ),
-                  ),
                 ),
-              );
-            },
-          ) : WebCategoryShimmer(categoryController: categoryController),
-        ),
+              ),
+            );
+          },
+        ) : WebCategoryShimmer(categoryController: categoryController),
+      ),
 
-      ]),
-    );
+    ]);
   }
 }
 

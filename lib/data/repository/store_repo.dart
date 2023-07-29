@@ -14,7 +14,7 @@ class StoreRepo {
   StoreRepo({required this.sharedPreferences, required this.apiClient});
 
   Future<Response> getStoreList(int offset, String filterBy) async {
-    return await apiClient.getData('${AppConstants.storeUri}/$filterBy?offset=$offset&limit=10');
+    return await apiClient.getData('${AppConstants.storeUri}/$filterBy?offset=$offset&limit=12');
   }
 
   Future<Response> getPopularStoreList(String type) async {

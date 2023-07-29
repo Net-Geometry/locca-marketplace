@@ -14,6 +14,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -81,135 +82,139 @@ class WebItemWidget extends StatelessWidget {
           Get.find<ItemController>().navigateToItemPage(item, context, inStore: inStore, isCampaign: isCampaign);
         }
       },
-      child: Stack(
-        children: [
-          Container(
-            margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              color: Theme.of(context).cardColor,
-              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
-            ),
-            child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
+      child: OnHover(
+        isItem: true,
+        child: Stack(
+          children: [
+            Container(
+              margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                color: Theme.of(context).cardColor,
+                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+              ),
+              padding: const EdgeInsets.all(1),
+              child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Expanded(child: Column(children: [
-                Stack(children: [
-                  ClipRRect(
-                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
-                    child: CustomImage(
-                      image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
-                          : baseUrls!.itemImageUrl}'
-                          '/${isStore ? store != null ? store!.logo : '' : item!.image}',
-                      height: desktop ? 160 : length == null ? 100 : 65, width: desktop ? isStore ? 275 : 300 : 80, fit: BoxFit.cover,
+                Expanded(child: Column(children: [
+                  Stack(children: [
+                    ClipRRect(
+                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
+                      child: CustomImage(
+                        image: '${isCampaign ? baseUrls!.campaignImageUrl : isStore ? baseUrls!.storeImageUrl
+                            : baseUrls!.itemImageUrl}'
+                            '/${isStore ? store != null ? store!.logo : '' : item!.image}',
+                        height: desktop ? 160 : length == null ? 100 : 65, width: desktop ? isStore ? 275 : 300 : 80, fit: BoxFit.cover,
+                      ),
                     ),
-                  ),
 
-                  DiscountTag(
-                    discount: item!.discount, discountType: item!.discountType,
-                    inLeft: true,
-                  ),
-                ]),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
+                    DiscountTag(
+                      discount: item!.discount, discountType: item!.discountType,
+                      inLeft: true,
+                    ),
+                  ]),
+                  const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                    child: SizedBox(
-                      width: desktop ? isStore ? 275 :219 : 80,
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.max ,mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                      child: SizedBox(
+                        width: desktop ? isStore ? 275 :219 : 80,
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.max ,mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                        Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
-                          Text(
-                            isStore ? store!.name! : item!.name!,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                            maxLines: desktop ? 1 : 1, overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                          (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
-                              ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
-                              height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
-                        ]),
-                        SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
-
-                        (isStore ? store!.address != null : item!.storeName != null) ? Text(
-                          isStore ? store!.address ?? '' : item!.storeName ?? '',
-                          style: robotoRegular.copyWith(
-                            fontWeight: FontWeight.w300,
-                            fontSize: Dimensions.fontSizeOverSmall,
-                            color: Theme.of(context).disabledColor,
-                          ),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                        ) : const SizedBox(),
-                        SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 5 : 0),
-
-                        // !isStore ? RatingBar(
-                        //   rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
-                        //   ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
-                        // ) : const SizedBox(),
-                        // SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
-
-                        // (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
-                        //   '(${ item!.unitType ?? ''})',
-                        //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                        // ) : const SizedBox(),
-
-                        isStore ? RatingBar(
-                          rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
-                          ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
-                        ) : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall), textDirection: TextDirection.ltr,
-                              ),
-                              SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-
-                              discount > 0 ? Text(
-                                PriceConverter.convertPrice(item!.price),
-                                style: robotoMedium.copyWith(
-                                  fontSize: Dimensions.fontSizeOverSmall,
-                                  color: Theme.of(context).disabledColor,
-                                  decoration: TextDecoration.lineThrough,
-                                ), textDirection: TextDirection.ltr,
-                              ) : const SizedBox(),
-                            ],
-                          ),
-
-                          Container(
-                            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).primaryColor.withOpacity(0.10),
-                              borderRadius: BorderRadius.circular(50)
+                          Wrap(crossAxisAlignment: WrapCrossAlignment.center, children: [
+                            Text(
+                              isStore ? store!.name! : item!.name!,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                              maxLines: desktop ? 1 : 1, overflow: TextOverflow.ellipsis,
                             ),
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center,
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                            (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                                ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
+                                height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+                          ]),
+                          SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
+
+                          (isStore ? store!.address != null : item!.storeName != null) ? Text(
+                            isStore ? store!.address ?? '' : item!.storeName ?? '',
+                            style: robotoRegular.copyWith(
+                              fontWeight: FontWeight.w300,
+                              fontSize: Dimensions.fontSizeOverSmall,
+                              color: Theme.of(context).disabledColor,
+                            ),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ) : const SizedBox(),
+                          SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 5 : 0),
+
+                          // !isStore ? RatingBar(
+                          //   rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
+                          //   ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
+                          // ) : const SizedBox(),
+                          // SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
+
+                          // (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
+                          //   '(${ item!.unitType ?? ''})',
+                          //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                          // ) : const SizedBox(),
+
+                          isStore ? RatingBar(
+                            rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
+                            ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
+                          ) : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
                               children: [
-                                Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
-                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                 Text(
-                                  item!.ratingCount.toString(),
-                                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).primaryColor),
+                                  PriceConverter.convertPrice(item!.price, discount: discount, discountType: discountType),
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall), textDirection: TextDirection.ltr,
                                 ),
+                                SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+
+                                discount > 0 ? Text(
+                                  PriceConverter.convertPrice(item!.price),
+                                  style: robotoMedium.copyWith(
+                                    fontSize: Dimensions.fontSizeOverSmall,
+                                    color: Theme.of(context).disabledColor,
+                                    decoration: TextDecoration.lineThrough,
+                                  ), textDirection: TextDirection.ltr,
+                                ) : const SizedBox(),
                               ],
                             ),
-                          )
+
+                            Container(
+                              padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor.withOpacity(0.10),
+                                borderRadius: BorderRadius.circular(50)
+                              ),
+                              child: Row(
+                                mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.center,
+                                children: [
+                                  Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
+                                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                  Text(
+                                    item!.ratingCount.toString(),
+                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeOverSmall, color: Theme.of(context).primaryColor),
+                                  ),
+                                ],
+                              ),
+                            )
 
 
+                          ]),
                         ]),
-                      ]),
+                      ),
                     ),
                   ),
-                ),
 
-              ])),
+                ])),
 
-            ]),
-          ),
+              ]),
+            ),
 
-        ],
+          ],
+        ),
       ),
     );
   }

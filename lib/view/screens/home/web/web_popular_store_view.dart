@@ -10,6 +10,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
@@ -46,123 +47,128 @@ class WebPopularStoreView extends StatelessWidget {
           itemCount: storeList.length > 7 ? 8 : storeList.length,
           itemBuilder: (context, index){
 
-            return Stack(
-              children: [
-                InkWell(
-                  onTap: () {
-                    Get.toNamed(
-                      RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
-                      arguments: StoreScreen(store: storeList[index], fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
-                    );
-                  },
-                  child: Container(
-                    width: 500,
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                    ),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            return OnHover(
+              isItem: true,
+              child: Stack(
+                children: [
+                  InkWell(
+                    onTap: () {
+                      Get.toNamed(
+                        RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                        arguments: StoreScreen(store: storeList[index], fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
+                      );
+                    },
+                    child: Container(
+                      width: 500,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                        // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                      ),
+                      padding: const EdgeInsets.all(1),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                      Stack(children: [
-                        ClipRRect(
-                          borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
-                                '/${storeList[index].coverPhoto}',
-                            height: 120, width: 500, fit: BoxFit.cover,
+                        Stack(children: [
+                          ClipRRect(
+                            borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
+                                  '/${storeList[index].coverPhoto}',
+                              height: 120, width: 500, fit: BoxFit.cover,
+                            ),
+                          ),
+                          DiscountTag(
+                            discount: storeController.getDiscount(storeList[index]),
+                            discountType: storeController.getDiscountType(storeList[index]),
+                            freeDelivery: storeList[index].freeDelivery,
+                          ),
+                          storeController.isOpenNow(storeList[index]) ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
+                          Positioned(
+                            top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
+                            child: GetBuilder<WishListController>(builder: (wishController) {
+                              bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
+                              return InkWell(
+                                onTap: () {
+                                  if(Get.find<AuthController>().isLoggedIn()) {
+                                    isWished ? wishController.removeFromWishList(storeList[index].id, true)
+                                        : wishController.addToWishList(null, storeList[index], true);
+                                  }else {
+                                    showCustomSnackBar('you_are_not_logged_in'.tr);
+                                  }
+                                },
+                                child: Container(
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                  ),
+                                  child: Icon(
+                                    isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
+                                    color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                                  ),
+                                ),
+                              );
+                            }),
+                          ),
+                        ]),
+
+                        Expanded(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                              Text(
+                                storeList[index].name!,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                              Text(
+                                storeList[index].address!,
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                              RatingBar(
+                                rating: storeList[index].avgRating,
+                                ratingCount: storeList[index].ratingCount,
+                                size: 15,
+                              ),
+                            ]),
                           ),
                         ),
-                        DiscountTag(
-                          discount: storeController.getDiscount(storeList[index]),
-                          discountType: storeController.getDiscountType(storeList[index]),
-                          freeDelivery: storeList[index].freeDelivery,
-                        ),
-                        storeController.isOpenNow(storeList[index]) ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
-                        Positioned(
-                          top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
-                          child: GetBuilder<WishListController>(builder: (wishController) {
-                            bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
-                            return InkWell(
-                              onTap: () {
-                                if(Get.find<AuthController>().isLoggedIn()) {
-                                  isWished ? wishController.removeFromWishList(storeList[index].id, true)
-                                      : wishController.addToWishList(null, storeList[index], true);
-                                }else {
-                                  showCustomSnackBar('you_are_not_logged_in'.tr);
-                                }
-                              },
-                              child: Container(
-                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                ),
-                                child: Icon(
-                                  isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
-                                  color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                ),
-                              ),
-                            );
-                          }),
-                        ),
+
                       ]),
-
-                      Expanded(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Text(
-                              storeList[index].name!,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                            Text(
-                              storeList[index].address!,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                              maxLines: 1, overflow: TextOverflow.ellipsis,
-                            ),
-                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                            RatingBar(
-                              rating: storeList[index].avgRating,
-                              ratingCount: storeList[index].ratingCount,
-                              size: 15,
-                            ),
-                          ]),
-                        ),
-                      ),
-
-                    ]),
+                    ),
                   ),
-                ),
 
-                Visibility(
-                  visible: index == 7,
-                  child: Positioned(
-                    top: 0, bottom: 0, left: 0, right: 0,
-                    child: InkWell(
-                      onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                          gradient: LinearGradient(colors: [
-                            Theme.of(context).primaryColor.withOpacity(0.7),
-                            Theme.of(context).primaryColor.withOpacity(1),
-                          ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
-                        ),
-                        alignment: Alignment.center,
-                        child: Text(
-                          '+${storeList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
-                          style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
+                  Visibility(
+                    visible: index == 7,
+                    child: Positioned(
+                      top: 0, bottom: 0, left: 0, right: 0,
+                      child: InkWell(
+                        onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPopular ? 'popular' : 'latest')),
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                            gradient: LinearGradient(colors: [
+                              Theme.of(context).primaryColor.withOpacity(0.7),
+                              Theme.of(context).primaryColor.withOpacity(1),
+                            ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                          ),
+                          alignment: Alignment.center,
+                          child: Text(
+                            '+${storeList.length-5}\n${'more'.tr}', textAlign: TextAlign.center,
+                            style: robotoBold.copyWith(fontSize: 24, color: Theme.of(context).cardColor),
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                )
-              ],
+                  )
+                ],
+              ),
             );
           },
         ) : PopularStoreShimmer(storeController: storeController),

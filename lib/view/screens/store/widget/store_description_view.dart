@@ -106,12 +106,13 @@ class StoreDescriptionView extends StatelessWidget {
               );
             }),
           ]),
-          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
           Text(
             store!.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
             style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
           ),
-          SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
+          SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+
           Row(children: [
             Text('minimum_order_amount'.tr, style: robotoRegular.copyWith(
               fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,

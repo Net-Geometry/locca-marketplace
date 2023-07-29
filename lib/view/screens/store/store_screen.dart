@@ -361,7 +361,6 @@ class _StoreScreenState extends State<StoreScreen> {
                                           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                                           child: Container(
                                             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                                            // margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                             decoration: BoxDecoration(
                                               gradient: LinearGradient(
                                                 begin: Alignment.bottomRight,
@@ -428,10 +427,6 @@ class _StoreScreenState extends State<StoreScreen> {
                                                 filled: true, fillColor:Theme.of(context).cardColor,
                                                 isDense: true,
                                                 prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
-                                                // suffixIcon: IconButton(
-                                                //   onPressed: widget.iconPressed as void Function()?,
-                                                //   icon: Icon(widget.suffixIcon, color: widget.iconColor ?? Theme.of(context).textTheme.bodyLarge!.color),
-                                                // ),
                                               ),
                                                onSubmitted: (String ? value) { } ,
                                                onChanged: (String ? value) { } ,
@@ -454,8 +449,8 @@ class _StoreScreenState extends State<StoreScreen> {
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                  (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!) ?
-                                  SizedBox(
+                                  (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
+                                  ? SizedBox(
                                     width: 300,
                                     height:  30,
                                     child:  ListView.builder(
