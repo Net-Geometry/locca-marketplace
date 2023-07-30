@@ -22,7 +22,6 @@ import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/time_slot_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';

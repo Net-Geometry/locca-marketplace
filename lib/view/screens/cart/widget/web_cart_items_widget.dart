@@ -12,8 +12,8 @@ import 'package:sixam_mart/view/screens/cart/widget/cart_item_widget.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 class WebCardItemsWidget extends StatelessWidget {
-  List<CartModel> cartList;
-  WebCardItemsWidget({Key? key, required this.cartList}) : super(key: key);
+  final List<CartModel> cartList;
+  const WebCardItemsWidget({Key? key, required this.cartList}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

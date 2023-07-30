@@ -9,8 +9,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 class AddFundDialogue extends StatefulWidget {
-  final String? status;
-  const AddFundDialogue({Key? key, this.status}) : super(key: key);
+  const AddFundDialogue({Key? key}) : super(key: key);
 
   @override
   State<AddFundDialogue> createState() => _AddFundDialogueState();

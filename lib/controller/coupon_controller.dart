@@ -1,5 +1,4 @@
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/data/repository/coupon_repo.dart';

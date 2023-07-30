@@ -133,7 +133,8 @@ class _WalletScreenState extends State<WalletScreen> {
                         child: SizedBox(width: Dimensions.webMaxWidth,
                           child: GetBuilder<WalletController>(
                               builder: (walletController) {
-                                return ResponsiveHelper.isDesktop(context) ? Padding( padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                                return ResponsiveHelper.isDesktop(context) ? Padding(
+                                  padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
                                       Expanded (flex: 4 , child: Column(children: [
                                           Container(

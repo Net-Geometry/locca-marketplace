@@ -34,7 +34,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
   Widget build(BuildContext context) {
     return GetBuilder<UserController> (
         builder: (userController) {
-          bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+          // bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
           if(userController.userInfoModel != null && _phoneController.text.isEmpty) {
             _firstNameController.text = userController.userInfoModel!.fName ?? '';
             _lastNameController.text = userController.userInfoModel!.lName ?? '';

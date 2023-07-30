@@ -19,7 +19,6 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:sixam_mart/view/screens/refer_and_earn/widget/bottom_sheet_view.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 enum ShareType {
   facebook,

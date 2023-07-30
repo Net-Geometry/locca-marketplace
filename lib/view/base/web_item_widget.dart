@@ -1,11 +1,9 @@
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -35,22 +33,22 @@ class WebItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final bool ltr = Get.find<LocalizationController>().isLtr;
+    // final bool ltr = Get.find<LocalizationController>().isLtr;
     BaseUrls? baseUrls = Get.find<SplashController>().configModel!.baseUrls;
     bool desktop = ResponsiveHelper.isDesktop(context);
     double? discount;
     String? discountType;
-    bool isAvailable;
+    // bool isAvailable;
     if(isStore) {
       discount = store!.discount != null ? store!.discount!.discount : 0;
       discountType = store!.discount != null ? store!.discount!.discountType : 'percent';
       // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
       // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
-      isAvailable = store!.open == 1 && store!.active!;
+      // isAvailable = store!.open == 1 && store!.active!;
     }else {
       discount = (item!.storeDiscount == 0 || isCampaign) ? item!.discount : item!.storeDiscount;
       discountType = (item!.storeDiscount == 0 || isCampaign) ? item!.discountType : 'percent';
-      isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
+      // isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
     }
 
     return InkWell(

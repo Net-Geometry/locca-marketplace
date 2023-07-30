@@ -26,8 +26,8 @@ class OrderCalculationWidget extends StatelessWidget {
   final bool taxIncluded;
   final double subTotal;
   final double total;
-  Widget bottomView;
-  OrderCalculationWidget({Key? key, required this.orderController, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.deliveryCharge, required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax, required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal, required this.total, required this.bottomView}) : super(key: key);
+  final Widget bottomView;
+  const OrderCalculationWidget({Key? key, required this.orderController, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.deliveryCharge, required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax, required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal, required this.total, required this.bottomView}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

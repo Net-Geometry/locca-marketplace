@@ -4,7 +4,6 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class LanguageWidget extends StatelessWidget {
   final LanguageModel languageModel;

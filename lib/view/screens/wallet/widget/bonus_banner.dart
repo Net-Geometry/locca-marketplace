@@ -20,7 +20,7 @@ class BonusBanner extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: ResponsiveHelper.isDesktop(context) ? 110 : 90,
+              height: ResponsiveHelper.isDesktop(context) ? 110 : 95,
               child: CarouselSlider.builder(
                 options: CarouselOptions(
                   autoPlay: true,
@@ -45,8 +45,7 @@ class BonusBanner extends StatelessWidget {
                       Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                         Text(
-                          walletController.fundBonusList![index].title!,
-                          maxLines: 1,
+                          walletController.fundBonusList![index].title!, maxLines: 1,
                           style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor, overflow: TextOverflow.ellipsis),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -61,10 +60,11 @@ class BonusBanner extends StatelessWidget {
                           '${'add_fund_to_wallet_minimum'.tr} ${PriceConverter.convertPrice(walletController.fundBonusList![index].minimumAddAmount)} ${'and_enjoy'.tr} ${walletController.fundBonusList![index].bonusAmount} '
                               '${walletController.fundBonusList![index].bonusType == 'amount' ? Get.find<SplashController>().configModel!.currencySymbol : '%'} ${'bonus'.tr}',
                           style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                          maxLines: 2, overflow: TextOverflow.ellipsis,
                         ),
                       ])),
 
-                      Image.asset(Images.walletBonus, height: 65, width: 65,),
+                      Image.asset(Images.walletBonus, height: 65, width: 65),
                     ]),
                   );
                 },
