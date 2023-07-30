@@ -115,8 +115,8 @@ class WebBannerView extends StatelessWidget {
     }else if(bannerController.bannerDataList![index] is Store) {
       Store store = bannerController.bannerDataList![index];
       Get.toNamed(
-        RouteHelper.getStoreRoute(id: store.id, page: 'banner', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
-        arguments: StoreScreen(store: store, fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
+        RouteHelper.getStoreRoute(id: store.id, page: 'banner'),
+        arguments: StoreScreen(store: store, fromModule: false),
       );
     }else if(bannerController.bannerDataList![index] is BasicCampaignModel) {
       BasicCampaignModel campaign = bannerController.bannerDataList![index];

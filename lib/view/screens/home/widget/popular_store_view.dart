@@ -63,8 +63,8 @@ class PopularStoreView extends StatelessWidget {
                         }
                       }
                       Get.toNamed(
-                        RouteHelper.getStoreRoute(id: storeList[index].id, page: isFeatured ? 'module' : 'store', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
-                        arguments: StoreScreen(store: storeList[index], fromModule: isFeatured, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
+                        RouteHelper.getStoreRoute(id: storeList[index].id, page: isFeatured ? 'module' : 'store'),
+                        arguments: StoreScreen(store: storeList[index], fromModule: isFeatured),
                       );
                     },
                     child: Container(

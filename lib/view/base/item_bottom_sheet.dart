@@ -193,9 +193,9 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     Get.back();
                                     Get.find<CartController>().forcefullySetModule(widget.item!.moduleId!);
                                     Get.toNamed(
-                                      RouteHelper.getStoreRoute(id: widget.item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
+                                      RouteHelper.getStoreRoute(id: widget.item!.storeId, page: 'item'),
                                     );
-                                    Get.offNamed(RouteHelper.getStoreRoute(id: widget.item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false));
+                                    Get.offNamed(RouteHelper.getStoreRoute(id: widget.item!.storeId, page: 'item'));
                                   }
                                 },
                                 child: Padding(

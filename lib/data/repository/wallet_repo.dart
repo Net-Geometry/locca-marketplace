@@ -29,7 +29,7 @@ class WalletRepo {
           "amount": amount,
           "payment_method": paymentMethod,
           "payment_platform": GetPlatform.isWeb ? 'web' : '',
-          "callback": '$protocol//$hostname${RouteHelper.wallet}&status=',
+          "callback": '$protocol//$hostname${RouteHelper.wallet}',
         }
     );
   }

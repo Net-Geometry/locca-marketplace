@@ -138,15 +138,10 @@ class WalletController extends GetxController implements GetxService{
       String redirectUrl = response.body['redirect_link'];
       Get.back();
       if(GetPlatform.isWeb) {
-        Get.back();
-        // String? hostname = html.window.location.hostname;
-        // String protocol = html.window.location.protocol;
-        //
-        // redirectUrl = '$redirectUrl&&callback=$protocol//$hostname${RouteHelper.wallet}';
 
         html.window.open(redirectUrl,"_self");
       } else{
-        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: response.body['redirect_link']));
+        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: redirectUrl));
       }
     } else {
       ApiChecker.checkApi(response);

@@ -178,7 +178,7 @@ class RouteHelper {
   }
   static String getResetPasswordRoute(String? phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute({String? queryText}) => '$search?query=${queryText ?? ''}';
-  static String getStoreRoute({required int? id, required String page, required int? moduleId, required bool? fromShare}) {
+  static String getStoreRoute({required int? id, required String page, String? slug}) {
     if(kIsWeb) {
       // Define MetaSEO object
       MetaSEO meta = MetaSEO();
@@ -187,7 +187,7 @@ class RouteHelper {
       meta.description(description: 'This is Store screen. Here have all information of store');
       meta.keywords(keywords: 'Flutter, Dart, SEO, Meta, Web');
     }
-    return '$store?id=$id&page=$page&module-id=$moduleId&from-share=$fromShare';
+    return '$store?id=$id&page=$page&slug=$slug';
   }
   static String getOrderDetailsRoute(int? orderID, {bool? fromNotification}) {
     return '$orderDetails?id=$orderID&from=${fromNotification.toString()}';
@@ -357,11 +357,10 @@ class RouteHelper {
     GetPage(name: search, page: () => getRoute(SearchScreen(queryText: Get.parameters['query']))),
     GetPage(name: store, page: () {
       return getRoute(Get.arguments ?? StoreScreen(
-        store: Store(id: int.parse(Get.parameters['id']!)),
-        fromModule: Get.parameters['page'] == 'module',
-        moduleId: int.parse(Get.parameters['module-id']!),
-        fromShare: Get.parameters['from-share'] == 'true',
-      ));
+        store: Store(id: Get.parameters['id'] != 'null' && Get.parameters['id'] != null ? int.parse(Get.parameters['id']!) : null),
+        fromModule: Get.parameters['page'] != null && Get.parameters['page'] == 'module',
+        slug: Get.parameters['slug'] ?? '',
+      ), byPuss: Get.parameters['slug']?.isNotEmpty ?? false);
     }),
     GetPage(name: orderDetails, page: () {
       return getRoute(Get.arguments ?? OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true'));
@@ -451,8 +450,7 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () {
-      print('=====route status check : ${Get.parameters['status']}');
-      return getRoute(WalletScreen(fromWallet: Get.parameters['status'] != null || Get.parameters['page'] == 'wallet', fundStatus: Get.parameters['status'] ?? Get.parameters['payment_status']));
+      return getRoute(WalletScreen(fromWallet: Get.parameters['flag'] != null || Get.parameters['page'] == 'wallet', fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status']));
     }),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {
@@ -507,7 +505,7 @@ class RouteHelper {
     GetPage(name: digitalPaymentScreen, page: () => const DigitalPaymentScreen()),
   ];
 
-  static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen}) {
+  static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {
     double? minimumVersion = 0;
     if(GetPlatform.isAndroid) {
       minimumVersion = Get.find<SplashController>().configModel!.appMinimumVersionAndroid;
@@ -516,7 +514,7 @@ class RouteHelper {
     }
     return AppConstants.appVersion < minimumVersion! ? const UpdateScreen(isUpdate: true)
         : Get.find<SplashController>().configModel!.maintenanceMode! ? const UpdateScreen(isUpdate: false)
-        : Get.find<LocationController>().getUserAddress() == null
+        : (Get.find<LocationController>().getUserAddress() == null && !byPuss)
         ? AccessLocationScreen(fromSignUp: false, fromHome: false, route: Get.currentRoute) : navigateTo;
   }
 }

@@ -1,3 +1,4 @@
+import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -7,6 +8,7 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -14,6 +16,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:universal_html/html.dart' as html;
 
 class StoreDescriptionView extends StatelessWidget {
   final Store? store;
@@ -107,10 +110,32 @@ class StoreDescriptionView extends StatelessWidget {
             }),
           ]),
           const SizedBox(height: Dimensions.paddingSizeDefault),
-          Text(
-            store!.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-          ),
+          Row(children: [
+            Expanded(
+              child: Text(
+                store!.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+              ),
+            ),
+
+            InkWell(
+              onTap: (){
+                String? hostname = html.window.location.hostname;
+                String protocol = html.window.location.protocol;
+                String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
+                print(shareUrl);
+                Share.share(shareUrl);
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor.withOpacity(0.5),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                ),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                child: const Icon(Icons.share, size: 24, color: Colors.white),
+              ),
+            ),
+          ]),
           SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
 
           Row(children: [

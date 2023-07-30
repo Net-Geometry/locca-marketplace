@@ -41,8 +41,8 @@ class WebStoreWidget extends StatelessWidget {
                   }
                 }
                 Get.toNamed(
-                  RouteHelper.getStoreRoute(id: store!.id, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
-                  arguments: StoreScreen(store: store, fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
+                  RouteHelper.getStoreRoute(id: store!.id, page: 'item'),
+                  arguments: StoreScreen(store: store, fromModule: false),
                 );
               }
             },

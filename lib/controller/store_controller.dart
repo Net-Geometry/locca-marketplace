@@ -64,12 +64,16 @@ class StoreController extends GetxController implements GetxService {
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
 
-  String filteringUrl(String route){
-    List<String> routes = Get.currentRoute.split('&');
-    String route = routes[3].split('=')[1] = 'true';
-    String d = '${routes[3].split('=')[0]}=$route';
-    String finalRoute = '${routes[0]}&${routes[1]}&${routes[2]}&$d';
-    return finalRoute;
+  String filteringUrl(String slug){
+    print('---check route : ${Get.currentRoute}');
+    List<String> routes = Get.currentRoute.split('?');
+    String replace = '';
+    if(slug.isNotEmpty){
+      replace = '${routes[0]}?slug=$slug';
+    }else {
+      replace = '${routes[0]}?slug=${_store!.id}';
+    }
+    return replace;
   }
 
   void pickPrescriptionImage({required bool isRemove, required bool isCamera}) async {
@@ -252,14 +256,14 @@ class StoreController extends GetxController implements GetxService {
     Get.find<OrderController>().initializeTimeSlot(_store!);
   }
 
-  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, bool fromShare = false, int? moduleId}) async {
+  Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, String slug = ''}) async {
     _categoryIndex = 0;
     if(store.name != null) {
       _store = store;
     }else {
       _isLoading = true;
       _store = null;
-      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart, fromShare, moduleId);
+      Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart, slug);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);
@@ -271,6 +275,9 @@ class StoreController extends GetxController implements GetxService {
             ),
             LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)),
           );
+        }
+        if(slug.isNotEmpty){
+          Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
         }
         if(fromModule) {
           HomeScreen.loadData(true);
@@ -286,9 +293,6 @@ class StoreController extends GetxController implements GetxService {
 
       _isLoading = false;
       update();
-    }
-    if(fromShare){
-      Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
     }
     return _store;
   }

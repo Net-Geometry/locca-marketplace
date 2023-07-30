@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -109,8 +108,8 @@ class _CartScreenState extends State<CartScreen> {
                                         onPressed: (){
                                           cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
                                           Get.toNamed(
-                                            RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false),
-                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false, moduleId: Get.find<SplashController>().module!.id!, fromShare: false),
+                                            RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item'),
+                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
                                           );
                                         },
                                         icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),

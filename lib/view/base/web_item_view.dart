@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/web_item_widget.dart';
 import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
+import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
 
 class WebItemsView extends StatefulWidget {
   final List<Item?>? items;
@@ -79,8 +80,8 @@ class _WebItemsViewState extends State<WebItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : widget.showTheme1Store ? 1.9 : 4,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ?  widget.isStore ? 1.1 : 0.9 : widget.showTheme1Store ? 2 : 1,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : (widget.fromStore || widget.isStore)  ? 4 : 5,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
@@ -88,6 +89,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         padding: widget.padding,
         itemBuilder: (context, index) {
           return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
+              : ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),

@@ -15,7 +15,6 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -39,13 +38,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'widget/bottom_cart_widget.dart';
+import 'package:universal_html/html.dart' as html;
 
 class StoreScreen extends StatefulWidget {
   final Store? store;
   final bool fromModule;
-  final int moduleId;
-  final bool fromShare;
-  const StoreScreen({Key? key, required this.store, required this.fromModule, this.fromShare = false, required this.moduleId}) : super(key: key);
+  final String slug;
+  const StoreScreen({Key? key, required this.store, required this.fromModule, this.slug = ''}) : super(key: key);
 
   @override
   State<StoreScreen> createState() => _StoreScreenState();
@@ -59,15 +58,26 @@ class _StoreScreenState extends State<StoreScreen> {
   void initState() {
     super.initState();
 
+    initDataCall();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+
+    scrollController.dispose();
+  }
+
+  Future<void> initDataCall() async {
     Get.find<StoreController>().hideAnimation();
-    Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, fromShare: widget.fromShare, moduleId: widget.moduleId).then((value) {
+    await Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, slug: widget.slug).then((value) {
       Get.find<StoreController>().showButtonAnimation();
     });
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
-    Get.find<StoreController>().getRestaurantRecommendedItemList(widget.store!.id, false);
-    Get.find<StoreController>().getStoreItemList(widget.store!.id, 1, 'all', false);
+    Get.find<StoreController>().getRestaurantRecommendedItemList(widget.store!.id ?? Get.find<StoreController>().store!.id, false);
+    Get.find<StoreController>().getStoreItemList(widget.store!.id ?? Get.find<StoreController>().store!.id, 1, 'all', false);
 
     scrollController.addListener(() {
       if(scrollController.position.userScrollDirection == ScrollDirection.reverse){
@@ -85,13 +95,6 @@ class _StoreScreenState extends State<StoreScreen> {
   }
 
   @override
-  void dispose() {
-    super.dispose();
-
-    scrollController.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
@@ -102,8 +105,8 @@ class _StoreScreenState extends State<StoreScreen> {
           Store? store;
           if(storeController.store != null && storeController.store!.name != null && categoryController.categoryList != null) {
             store = storeController.store;
+            storeController.setCategoryList();
           }
-          storeController.setCategoryList();
 
           return (storeController.store != null && storeController.store!.name != null && categoryController.categoryList != null) ? CustomScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -255,7 +258,10 @@ class _StoreScreenState extends State<StoreScreen> {
 
                                 InkWell(
                                   onTap: (){
-                                    String shareUrl = '${AppConstants.baseUrl}${storeController.filteringUrl(Get.currentRoute)}';
+                                    String? hostname = html.window.location.hostname;
+                                    String protocol = html.window.location.protocol;
+                                    String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug!)}';
+
                                     Share.share(shareUrl);
                                   },
                                   child: Container(

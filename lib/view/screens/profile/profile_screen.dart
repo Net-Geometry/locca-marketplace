@@ -47,7 +47,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
     return Scaffold(
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-      backgroundColor: Theme.of(context).cardColor,
+      backgroundColor: Theme.of(context).colorScheme.background,
       key: UniqueKey(),
       body: GetBuilder<UserController>(builder: (userController) {
         bool isLoggedIn = Get.find<AuthController>().isLoggedIn();

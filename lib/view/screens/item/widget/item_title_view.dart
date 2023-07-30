@@ -63,7 +63,7 @@ class ItemTitleView extends StatelessWidget {
               if(inStorePage) {
                 Get.back();
               }else {
-                Get.offNamed(RouteHelper.getStoreRoute(id: item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false));
+                Get.offNamed(RouteHelper.getStoreRoute(id: item!.storeId, page: 'item'));
               }
             },
             child: Padding(
@@ -184,7 +184,7 @@ class ItemTitleView extends StatelessWidget {
                 if(inStorePage) {
                   Get.back();
                 }else {
-                  Get.offNamed(RouteHelper.getStoreRoute(id: item!.storeId, page: 'item', moduleId: Get.find<SplashController>().module!.id, fromShare: false));
+                  Get.offNamed(RouteHelper.getStoreRoute(id: item!.storeId, page: 'item'));
                 }
               },
               child: Padding(
