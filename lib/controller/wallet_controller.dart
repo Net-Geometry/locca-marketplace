@@ -139,10 +139,10 @@ class WalletController extends GetxController implements GetxService{
       Get.back();
       if(GetPlatform.isWeb) {
         Get.back();
-        String? hostname = html.window.location.hostname;
-        String protocol = html.window.location.protocol;
-
-        redirectUrl = '$redirectUrl&&callback=$protocol//$hostname${RouteHelper.wallet}';
+        // String? hostname = html.window.location.hostname;
+        // String protocol = html.window.location.protocol;
+        //
+        // redirectUrl = '$redirectUrl&&callback=$protocol//$hostname${RouteHelper.wallet}';
 
         html.window.open(redirectUrl,"_self");
       } else{
@@ -155,9 +155,11 @@ class WalletController extends GetxController implements GetxService{
     update();
   }
 
-  Future<void> getWalletBonusList() async {
+  Future<void> getWalletBonusList({bool isUpdate = true}) async {
     _isLoading = true;
-    update();
+    if(isUpdate) {
+      update();
+    }
 
     Response response = await walletRepo.getWalletBonusList();
     if (response.statusCode == 200) {

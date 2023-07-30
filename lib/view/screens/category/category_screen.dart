@@ -22,6 +22,8 @@ class CategoryScreen extends StatefulWidget {
 
 class _CategoryScreenState extends State<CategoryScreen> {
 
+  final ScrollController scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -35,7 +37,8 @@ class _CategoryScreenState extends State<CategoryScreen> {
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: CustomAppBar(title: 'categories'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: SafeArea(child: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
+      body: SafeArea(child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+        controller: scrollController, child: FooterView(child: SizedBox(
         width: Dimensions.webMaxWidth,
         child: GetBuilder<CategoryController>(builder: (catController) {
           return Column(

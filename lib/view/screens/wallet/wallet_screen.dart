@@ -65,7 +65,7 @@ class _WalletScreenState extends State<WalletScreen> {
       }
       Get.find<UserController>().getUserInfo();
       if(widget.fromWallet){
-        Get.find<WalletController>().getWalletBonusList();
+        Get.find<WalletController>().getWalletBonusList(isUpdate: false);
       }
       Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet, Get.find<WalletController>().type);
 

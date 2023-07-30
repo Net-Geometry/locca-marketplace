@@ -1,6 +1,8 @@
-import 'package:get/get_connect/http/src/response/response.dart';
+import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
+import 'package:universal_html/html.dart' as html;
 
 class WalletRepo {
   final ApiClient apiClient;
@@ -19,7 +21,16 @@ class WalletRepo {
   }
 
   Future<Response> addFundToWallet(double amount, String paymentMethod) async {
-    return await apiClient.postData(AppConstants.addFundUri, {"amount": amount, "payment_method": paymentMethod},
+    String? hostname = html.window.location.hostname;
+    String protocol = html.window.location.protocol;
+
+    return await apiClient.postData(AppConstants.addFundUri,
+        {
+          "amount": amount,
+          "payment_method": paymentMethod,
+          "payment_platform": GetPlatform.isWeb ? 'web' : '',
+          "callback": '$protocol//$hostname${RouteHelper.wallet}&status=',
+        }
     );
   }
 

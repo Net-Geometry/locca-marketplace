@@ -128,7 +128,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                         child: Text(
-                          splashController.landingModel!.fixedLocationTitle!, textAlign: TextAlign.center,
+                          splashController.landingModel?.fixedLocationTitle ?? '', textAlign: TextAlign.center,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                         ),
                       ),
@@ -252,11 +252,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
             const SizedBox(height: 40),
 
             Text(
-              splashController.landingModel!.fixedModuleTitle!,
+              splashController.landingModel?.fixedModuleTitle ?? '',
               style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
             ),
             Text(
-              splashController.landingModel!.fixedModuleSubTitle!,
+              splashController.landingModel?.fixedModuleSubTitle ?? '',
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor),
             ),
             const SizedBox(height: 40),
@@ -352,9 +352,10 @@ class _WebLandingPageState extends State<WebLandingPage> {
             SizedBox(height: AppConstants.whyChooseUsList.isNotEmpty ? 40 : 0),
 
             RegistrationCard(isStore: true, splashController: splashController),
-            SizedBox(height: splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' || splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1' ? 40 : 0),
+            SizedBox(height: splashController.landingModel != null && (splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' || splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1')
+                ? 40 : 0),
 
-            splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' || splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1'
+            splashController.landingModel != null && (splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' || splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1')
             ? Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
               CustomImage(
                 image: '${splashController.landingModel!.baseUrls!.downloadUserAppImage!}/${splashController.landingModel!.downloadUserAppImage}',
@@ -374,19 +375,19 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 Row(children: [
-                  splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' ? InkWell(
+                  splashController.landingModel != null && splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' ? InkWell(
                     onTap: () async {
-                      String url = splashController.landingModel!.downloadUserAppLinks!.playstoreUrl!;
+                      String url = splashController.landingModel?.downloadUserAppLinks?.playstoreUrl ?? '';
                       if(await canLaunchUrlString(url)){
                         launchUrlString(url);
                       }
                     },
                     child: Image.asset(Images.landingGooglePlay, height: 45),
                   ) : const SizedBox(),
-                  SizedBox(width: (splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' && splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1')
+                  SizedBox(width: splashController.landingModel != null && (splashController.landingModel!.downloadUserAppLinks!.playstoreUrlStatus == '1' && splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1')
                       ? Dimensions.paddingSizeLarge : 0),
 
-                  splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1' ? InkWell(
+                  splashController.landingModel != null && splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1' ? InkWell(
                     onTap: () async {
                       String url = splashController.landingModel!.downloadUserAppLinks!.appleStoreUrl!;
                       if(await canLaunchUrlString(url)){
@@ -411,7 +412,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
 
   List<Widget> _generateChooseUsList(SplashController splashController) {
     List<Widget> chooseUsList = [];
-    for(int index=0; index < (splashController.landingModel!.specialCriterias!.length > 4 ? 4 : splashController.landingModel!.specialCriterias!.length); index++) {
+    for(int index=0; index < (splashController.landingModel != null && splashController.landingModel!.specialCriterias!.length > 4 ? 4 : splashController.landingModel!.specialCriterias!.length); index++) {
       chooseUsList.add(Expanded(child: Row(children: [
         Expanded(child: LandingCard(icon: '${splashController.landingModel!.baseUrls!.specialCriteriaImage}/${splashController.landingModel!.specialCriterias![index].image}',
             title: splashController.landingModel!.specialCriterias![index].title!,

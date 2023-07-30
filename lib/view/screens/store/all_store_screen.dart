@@ -21,6 +21,8 @@ class AllStoreScreen extends StatefulWidget {
 
 class _AllStoreScreenState extends State<AllStoreScreen> {
 
+  final ScrollController scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -67,7 +69,8 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                 );
               }
             },
-            child: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
+            child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+              controller: scrollController, child: FooterView(child: SizedBox(
               width: Dimensions.webMaxWidth,
               child: Column(
                 children: [

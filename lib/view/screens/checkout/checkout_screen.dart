@@ -914,7 +914,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           String selectedUrl;
           if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
             selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-                .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+                .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           }else{
             selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
                 .userInfoModel!.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';

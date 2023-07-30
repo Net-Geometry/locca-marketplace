@@ -450,7 +450,10 @@ class RouteHelper {
     GetPage(name: searchStoreItem, page: () => getRoute(StoreItemSearchScreen(storeID: Get.parameters['id']))),
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
-    GetPage(name: wallet, page: () => getRoute(WalletScreen(fromWallet: Get.parameters['status'] != null || Get.parameters['page'] == 'wallet', fundStatus: Get.parameters['status'] ?? Get.parameters['payment_status']))),
+    GetPage(name: wallet, page: () {
+      print('=====route status check : ${Get.parameters['status']}');
+      return getRoute(WalletScreen(fromWallet: Get.parameters['status'] != null || Get.parameters['page'] == 'wallet', fundStatus: Get.parameters['status'] ?? Get.parameters['payment_status']));
+    }),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {
       NotificationBody? notificationBody;

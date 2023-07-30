@@ -14,7 +14,7 @@ class ModuleWidget extends StatelessWidget {
     return GetBuilder<SplashController>(builder: (splashController) {
       return (ResponsiveHelper.isDesktop(context) && splashController.configModel!.module == null && splashController.moduleList != null
       && splashController.moduleList!.length > 1) ? Container(
-        width: 90,
+        width: 70,
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
@@ -46,17 +46,15 @@ class ModuleWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                         color: (splashController.module != null && splashController.moduleList![index].id == splashController.module!.id)
-                            ? Theme.of(context).primaryColor.withOpacity(0.3) : Theme.of(context).disabledColor.withOpacity(0.2),
+                            ? Theme.of(context).primaryColor.withOpacity(0.2) : Theme.of(context).disabledColor.withOpacity(0.2),
                         border: (splashController.module != null && splashController.moduleList![index].id == splashController.module!.id)
                             ? Border.all(color: Theme.of(context).primaryColor) : null,
-                        // color: Theme.of(context).primaryColor.withAlpha((splashController.module != null
-                        //     && splashController.moduleList![index].id == splashController.module!.id) ? Get.isDarkMode ? 100 : 70 : Get.isDarkMode ? 70 : 20),
                       ),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: SizedBox(
-                          height: 40, width: 40,
+                          height: 25,
                           child: CustomImage(
                             image: '${splashController.configModel!.baseUrls!.moduleImageUrl}/${splashController.moduleList![index].icon}',
                             height: 30, width: 30, fit: BoxFit.contain,

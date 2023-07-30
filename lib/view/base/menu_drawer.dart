@@ -77,12 +77,18 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
 
     if(Get.find<SplashController>().configModel!.customerWalletStatus == 1) {
       _menuList.add(Menu(icon: Images.wallet, title: 'wallet'.tr, onTap: () {
+        print('----chack wallet: ${Get.currentRoute}');
+        if(Get.currentRoute.contains('wallet')){
+          print('=====its removing');
+          Get.back();
+        }
         Get.offNamed(RouteHelper.getWalletRoute(true));
       }));
     }
 
     if(Get.find<SplashController>().configModel!.loyaltyPointStatus == 1) {
       _menuList.add(Menu(icon: Images.loyal, title: 'loyalty_points'.tr, onTap: () {
+        print('----chack loyalty: ${Get.currentRoute}');
         Get.offNamed(RouteHelper.getWalletRoute(false));
       }));
     }
