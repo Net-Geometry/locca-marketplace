@@ -45,7 +45,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   void initCall(){
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
-      Get.find<ChatController>().getConversationList(1);
+      Get.find<ChatController>().getConversationList(1, type: ResponsiveHelper.isDesktop(Get.context) ? 'vendor' : '');
     }
   }
 
@@ -62,7 +62,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       return Scaffold(
         appBar: CustomAppBar(title: 'conversation_list'.tr),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-        floatingActionButton: (chatController.conversationModel != null && !chatController.hasAdmin) ? FloatingActionButton.extended(
+        floatingActionButton: (chatController.conversationModel != null && !chatController.hasAdmin) && !ResponsiveHelper.isDesktop(context) ? FloatingActionButton.extended(
           label: SizedBox(
             width: context.width * 0.75,
             child: Text(
@@ -161,7 +161,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
 
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
+                            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
                           ),
                           child: CustomInkWell(
                             onTap: () {

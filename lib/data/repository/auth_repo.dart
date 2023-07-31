@@ -106,9 +106,9 @@ class AuthRepo {
   }
 
   // for  user token
-  Future<bool> saveUserToken(String token, {bool alreadyInApp = false}) async {
+  Future<bool> saveUserToken(String token) async {
     apiClient.token = token;
-    if(alreadyInApp){
+    if(sharedPreferences.getString(AppConstants.userAddress) != null){
       AddressModel? addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
       apiClient.updateHeader(
           token, addressModel.zoneIds, addressModel.areaIds, sharedPreferences.getString(AppConstants.languageCode),

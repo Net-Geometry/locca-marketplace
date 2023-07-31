@@ -16,46 +16,61 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_ink_well.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 
-class WebConversationListView extends StatelessWidget {
+class WebConversationListView extends StatefulWidget {
   final ScrollController scrollController;
   final ConversationsModel? conversation;
   final ChatController chatController;
+  final String type;
 
+  const WebConversationListView({Key? key, required this.scrollController, required this.conversation, required this.chatController, required this.type, }) : super(key: key);
 
-  const WebConversationListView({Key? key, required this.scrollController, required this.conversation, required this.chatController, }) : super(key: key);
+  @override
+  State<WebConversationListView> createState() => _WebConversationListViewState();
+}
+
+class _WebConversationListViewState extends State<WebConversationListView> {
+
+  @override
+  void initState() {
+    super.initState();
+
+    // Get.find<ChatController>().setType(widget.type);
+    Get.find<ChatController>().getConversationList(1, type: widget.type);
+  }
 
   @override
   Widget build(BuildContext context) {
+
     User? user;
-    return (conversation != null && conversation?.conversations != null) ? conversation!.conversations!.isNotEmpty ? RefreshIndicator(
+    return (widget.conversation != null && widget.conversation?.conversations != null) ? widget.conversation!.conversations!.isNotEmpty ? RefreshIndicator(
         onRefresh: () async {
-        await Get.find<ChatController>().getConversationList(1);
+        await Get.find<ChatController>().getConversationList(1, type: widget.type);
       },
       child: SingleChildScrollView(
-        controller: scrollController,
+        controller: widget.scrollController,
         physics: const NeverScrollableScrollPhysics(),
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         child: SizedBox(width: Dimensions.webMaxWidth, child: PaginatedListView(
-          scrollController: scrollController,
-          onPaginate: (int? offset) => chatController.getConversationList(offset!),
-          totalSize: conversation!.totalSize,
-          offset: conversation!.offset,
-          enabledPagination: chatController.searchConversationModel == null,
+          scrollController: widget.scrollController,
+          onPaginate: (int? offset) => widget.chatController.getConversationList(offset!),
+          totalSize: widget.conversation!.totalSize,
+          offset: widget.conversation!.offset,
+          enabledPagination: widget.chatController.searchConversationModel == null,
           itemView: ListView.builder(
-            itemCount: conversation!.conversations!.length,
+            itemCount: widget.conversation!.conversations!.length,
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
             padding: EdgeInsets.zero,
             itemBuilder: (context, index) {
 
               String? type;
-              if(conversation!.conversations![index]!.senderType == AppConstants.user
-                  || conversation?.conversations![index]!.senderType == AppConstants.customer) {
-                user = conversation?.conversations![index]!.receiver;
-                type = conversation?.conversations![index]!.receiverType;
+              if(widget.conversation!.conversations![index]!.senderType == AppConstants.user
+                  || widget.conversation?.conversations![index]!.senderType == AppConstants.customer) {
+                user = widget.conversation?.conversations![index]!.receiver;
+                type = widget.conversation?.conversations![index]!.receiverType;
               }else {
-                user = conversation?.conversations![index]!.sender;
-                type = conversation?.conversations![index]!.senderType;
+                user = widget.conversation?.conversations![index]!.sender;
+                type = widget.conversation?.conversations![index]!.senderType;
               }
 
               String? baseUrl = '';
@@ -72,18 +87,19 @@ class WebConversationListView extends StatelessWidget {
 
                   Container(
                     decoration: BoxDecoration(
-                      color: chatController.selectedIndex == index ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      color: (widget.chatController.selectedIndex == index && widget.chatController.type == type) ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     ),
                     child: CustomInkWell(
                       onTap: () {
                         String? type;
-                        if(conversation!.conversations![index]!.senderType == AppConstants.user
-                            || conversation?.conversations![index]!.senderType == AppConstants.customer) {
-                          user = conversation?.conversations![index]!.receiver;
-                          type = conversation?.conversations![index]!.receiverType;
+                        if(widget.conversation!.conversations![index]!.senderType == AppConstants.user
+                            || widget.conversation?.conversations![index]!.senderType == AppConstants.customer) {
+                          user = widget.conversation?.conversations![index]!.receiver;
+                          type = widget.conversation?.conversations![index]!.receiverType;
                         }else {
-                          user = conversation?.conversations![index]!.sender;
-                          type = conversation?.conversations![index]!.senderType;
+                          user = widget.conversation?.conversations![index]!.sender;
+                          type = widget.conversation?.conversations![index]!.senderType;
                         }
 
                         String? baseUrl = '';
@@ -97,24 +113,24 @@ class WebConversationListView extends StatelessWidget {
 
                         if(Get.find<AuthController>().isLoggedIn()) {
                           Get.find<ChatController>().getMessages(1, NotificationBody(
-                            type: conversation!.conversations![index]!.senderType,
+                            type: widget.conversation!.conversations![index]!.senderType,
                             notificationType: NotificationType.message,
                             adminId: type == AppConstants.admin ? 0 : null,
                             restaurantId: type == AppConstants.vendor ? user?.id : null,
                             deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
 
-                          ), user, conversation?.conversations![index]!.id, firstLoad: true);
+                          ), user, widget.conversation?.conversations![index]!.id, firstLoad: true);
                           if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
                             Get.find<UserController>().getUserInfo();
                           }
-                          chatController.setNotificationBody(
+                          widget.chatController.setNotificationBody(
                             NotificationBody(
-                              type: conversation!.conversations![index]!.senderType,
+                              type: widget.conversation!.conversations![index]!.senderType,
                               notificationType: NotificationType.message,
                               adminId: type == AppConstants.admin ? 0 : null,
                               restaurantId: type == AppConstants.vendor ? user?.id : null,
                               deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
-                              conversationId: conversation?.conversations![index]!.id,
+                              conversationId: widget.conversation?.conversations![index]!.id,
                               index: index,
                               image: '$baseUrl/${user != null ? user?.image : ''}',
                               name:  '${user?.fName} ${user?.lName}',
@@ -122,7 +138,7 @@ class WebConversationListView extends StatelessWidget {
                             ),
                           );
 
-                          chatController.setSelectedIndex(index);
+                          widget.chatController.setSelectedIndex(index);
 
                         }
 
@@ -146,8 +162,8 @@ class WebConversationListView extends StatelessWidget {
                               ) : Text('${type!.tr} ${'deleted'.tr}', style: robotoMedium),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                              conversation!.conversations![index]!.lastMessage != null ? Text(
-                                conversation!.conversations![index]!.lastMessage!.message ?? '',
+                              widget.conversation!.conversations![index]!.lastMessage != null ? Text(
+                                widget.conversation!.conversations![index]!.lastMessage!.message ?? '',
                                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                               ) : const SizedBox(),
                             ])),
@@ -157,20 +173,20 @@ class WebConversationListView extends StatelessWidget {
                         Positioned(
                           right: Get.find<LocalizationController>().isLtr ? 5 : null, top: 15, left: Get.find<LocalizationController>().isLtr ? null : 5,
                           child: Text(
-                            DateConverter.convertOnlyTodayTime(conversation!.conversations![index]!.lastMessageTime!),
+                            DateConverter.convertOnlyTodayTime(widget.conversation!.conversations![index]!.lastMessageTime!),
                             style: robotoRegular.copyWith(color: Theme.of(context).hintColor, fontSize: Dimensions.fontSizeExtraSmall),
                           ),
                         ),
 
                         GetBuilder<UserController>(builder: (userController) {
                           return (userController.userInfoModel != null && userController.userInfoModel!.userInfo != null
-                              && conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
-                              && conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 8, left: Get.find<LocalizationController>().isLtr ? null : 5,
+                              && widget.conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
+                              && widget.conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 8, left: Get.find<LocalizationController>().isLtr ? null : 5,
                             child: Container(
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                               decoration: BoxDecoration(color: Theme.of(context).primaryColor, shape: BoxShape.circle),
                               child: Text(
-                                conversation!.conversations![index]!.unreadMessageCount.toString(),
+                                widget.conversation!.conversations![index]!.unreadMessageCount.toString(),
                                 style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeExtraSmall),
                               ),
                             ),
@@ -181,7 +197,7 @@ class WebConversationListView extends StatelessWidget {
                     ),
                   ),
 
-                  index + 1 == conversation!.conversations!.length ? const SizedBox() : Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
+                  index + 1 == widget.conversation!.conversations!.length ? const SizedBox() : Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
 
                 ],
               );

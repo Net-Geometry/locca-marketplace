@@ -4,6 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -97,7 +99,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
 
                       /// Search
                       (Get.find<AuthController>().isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
-                          && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
+                      && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
                         prefixWidget: widget.chatController.searchConversationModel != null ? null: Padding(
                           padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeSmall),
                           child: Image.asset(Images.searchIcon, height: 18, width: 18,),
@@ -136,11 +138,69 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                           child: Column(
                             children: [
                               /// admin conversationList
-                              WebConversationListView(
-                                chatController: widget.chatController,
-                                conversation: widget.conversation,
-                                scrollController: _scrollController1,
+
+                              InkWell(
+                                onTap: () {
+                                  Get.find<ChatController>().getMessages(1, NotificationBody(
+                                    type: 'admin',
+                                    notificationType: NotificationType.message,
+                                    adminId: 0,
+                                    restaurantId: null,
+                                    deliverymanId: null,
+                                  ), user, 0, firstLoad: true);
+                                  if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
+                                    Get.find<UserController>().getUserInfo();
+                                  }
+                                  widget.chatController.setNotificationBody(
+                                    NotificationBody(
+                                      type: 'admin',
+                                      notificationType: NotificationType.message,
+                                      adminId: 0,
+                                      restaurantId: null,
+                                      deliverymanId: null,
+                                      conversationId: 0,
+                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                      name: '${Get.find<SplashController>().configModel!.businessName}',
+                                      receiverType: 'admin',
+                                    ),
+                                  );
+
+                                  widget.chatController.setSelectedIndex(-1);
+                                },
+                                child: Builder(
+                                  builder: (context) {
+                                    return Container(
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        color: widget.chatController.selectedIndex == -1 ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                                      ),
+                                      margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                                      child: Column(children: [
+                                        Padding(
+                                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                          child: Row(children: [
+                                            ClipOval(child: CustomImage(
+                                              height: 50, width: 50,
+                                              image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                            )),
+                                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                            Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                              Text(
+                                                '${Get.find<SplashController>().configModel!.businessName}', style: robotoMedium,
+                                              ),
+                                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                            ])),
+                                          ]),
+                                        ),
+                                      ]),
+                                    );
+                                  }
+                                ),
                               ),
+                              Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
 
                               /// TabBar
                               Align(
@@ -158,6 +218,16 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                     Tab(text: 'store'.tr),
                                     Tab(text: 'delivery_man'.tr),
                                   ],
+                                  onTap: (int index){
+                                    print('--------fff----------$index');
+                                    if(index == 0){
+                                      widget.chatController.setType('vendor');
+                                      widget.chatController.setTabSelect();
+                                    } else {
+                                      widget.chatController.setType('delivery_man');
+                                      widget.chatController.setTabSelect();
+                                    }
+                                  },
                                 ),
                               ),
 
@@ -176,6 +246,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                       chatController: widget.chatController,
                                       conversation: widget.conversation,
                                       scrollController: _scrollController1,
+                                      type: 'vendor',
                                     ),
 
                                     /// Delivery Man
@@ -183,6 +254,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                       chatController: widget.chatController,
                                       conversation: widget.conversation,
                                       scrollController: _scrollController1,
+                                      type: 'delivery_man',
                                     ),
 
                                   ],

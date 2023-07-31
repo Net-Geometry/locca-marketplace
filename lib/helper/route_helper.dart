@@ -178,7 +178,7 @@ class RouteHelper {
   }
   static String getResetPasswordRoute(String? phone, String token, String page) => '$resetPassword?phone=$phone&token=$token&page=$page';
   static String getSearchRoute({String? queryText}) => '$search?query=${queryText ?? ''}';
-  static String getStoreRoute({required int? id, required String page, String? slug}) {
+  static String getStoreRoute({required int? id, required String page}) {
     if(kIsWeb) {
       // Define MetaSEO object
       MetaSEO meta = MetaSEO();
@@ -187,7 +187,7 @@ class RouteHelper {
       meta.description(description: 'This is Store screen. Here have all information of store');
       meta.keywords(keywords: 'Flutter, Dart, SEO, Meta, Web');
     }
-    return '$store?id=$id&page=$page&slug=$slug';
+    return '$store?id=$id&page=$page';
   }
   static String getOrderDetailsRoute(int? orderID, {bool? fromNotification}) {
     return '$orderDetails?id=$orderID&from=${fromNotification.toString()}';

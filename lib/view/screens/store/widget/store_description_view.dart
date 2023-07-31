@@ -8,7 +8,6 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -123,7 +122,7 @@ class StoreDescriptionView extends StatelessWidget {
                 String? hostname = html.window.location.hostname;
                 String protocol = html.window.location.protocol;
                 String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
-                print(shareUrl);
+
                 Share.share(shareUrl);
               },
               child: Container(

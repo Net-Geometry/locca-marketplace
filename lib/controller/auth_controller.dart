@@ -200,7 +200,7 @@ class AuthController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> login(String? phone, String password, {bool alreadyInApp = false}) async {
+  Future<ResponseModel> login(String? phone, String password) async {
     _isLoading = true;
     update();
     Response response = await authRepo.login(phone: phone, password: password);
@@ -209,7 +209,7 @@ class AuthController extends GetxController implements GetxService {
       if(Get.find<SplashController>().configModel!.customerVerification! && response.body['is_phone_verified'] == 0) {
 
       }else {
-        authRepo.saveUserToken(response.body['token'], alreadyInApp: alreadyInApp);
+        authRepo.saveUserToken(response.body['token']);
         await authRepo.updateToken();
         Get.find<UserController>().getUserInfo();
       }
