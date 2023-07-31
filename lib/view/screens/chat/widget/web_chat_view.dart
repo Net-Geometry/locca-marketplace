@@ -489,7 +489,7 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                       conversationID: chatController.notificationBody!.conversationId, index: chatController.notificationBody!.index,
                                     );
                                     _inputMessageController.clear();
-                                    await Get.find<ChatController>().getConversationList(1);
+                                    await Get.find<ChatController>().getConversationList(1, type: chatController.type!);
                                   }else {
                                     showCustomSnackBar('write_something'.tr);
                                   }

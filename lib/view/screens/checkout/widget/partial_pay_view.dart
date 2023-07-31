@@ -56,9 +56,12 @@ class PartialPayView extends StatelessWidget {
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                   ),
 
-                  orderController.paymentMethodIndex == 1 ? Text(
-                    '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                  orderController.paymentMethodIndex == 1 ? Expanded(
+                    child: Text(
+                      '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                      maxLines: 2, overflow: TextOverflow.ellipsis,
+                    ),
                   ) : const SizedBox(),
 
                 ])

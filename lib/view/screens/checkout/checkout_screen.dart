@@ -929,7 +929,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
        double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
        Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
        if (ResponsiveHelper.isDesktop(context)){
-         Get.dialog(Center(child: SizedBox(height: 402, width : 500, child: OrderSuccessfulDialog( orderID: orderID))));
+         Get.offNamed(RouteHelper.getInitialRoute());
+         Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
        } else {
          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
        }

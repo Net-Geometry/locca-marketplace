@@ -38,14 +38,13 @@ class _CategoryScreenState extends State<CategoryScreen> {
       appBar: CustomAppBar(title: 'categories'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: SafeArea(child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
-        controller: scrollController, child: FooterView(child: SizedBox(
-        width: Dimensions.webMaxWidth,
-        child: GetBuilder<CategoryController>(builder: (catController) {
-          return Column(
-            children: [
-              WebScreenTitleWidget(title: 'categories'.tr),
-
-              catController.categoryList != null ? catController.categoryList!.isNotEmpty ? GridView.builder(
+        controller: scrollController, child: FooterView(child: Column(
+          children: [
+            WebScreenTitleWidget(title: 'categories'.tr),
+            SizedBox(
+            width: Dimensions.webMaxWidth,
+            child: GetBuilder<CategoryController>(builder: (catController) {
+              return catController.categoryList != null ? catController.categoryList!.isNotEmpty ? GridView.builder(
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -89,11 +88,11 @@ class _CategoryScreenState extends State<CategoryScreen> {
                     ),
                   );
                 },
-              ) : NoDataScreen(text: 'no_category_found'.tr) : const Center(child: CircularProgressIndicator()),
-            ],
-          );
-        }),
-      ))))),
+              ) : NoDataScreen(text: 'no_category_found'.tr) : const Center(child: CircularProgressIndicator());
+            }),
+      ),
+          ],
+        ))))),
     );
   }
 }

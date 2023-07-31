@@ -38,7 +38,7 @@ class OrderCalculationWidget extends StatelessWidget {
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular( ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+          boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
         ),
         child: Column(
           children: [
@@ -67,6 +67,7 @@ class OrderCalculationWidget extends StatelessWidget {
             ) : const SizedBox(),
             SizedBox(height: parcel &&  orderController.orderDetails!.isNotEmpty ? Dimensions.paddingSizeLarge : 0),
 
+            SizedBox(height: (order.orderAttachment != null && order.orderAttachment!.isNotEmpty ) ? Dimensions.paddingSizeLarge : 0),
 
             Align(
                 alignment: Alignment.topLeft,

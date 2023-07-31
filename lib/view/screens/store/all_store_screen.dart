@@ -70,16 +70,15 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
               }
             },
             child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
-              controller: scrollController, child: FooterView(child: SizedBox(
-              width: Dimensions.webMaxWidth,
-              child: Column(
+              controller: scrollController, child: FooterView(child: Column(
                 children: [
                   WebScreenTitleWidget(title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
                       ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                       ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}',
                   ),
-
-                  GetBuilder<StoreController>(builder: (storeController) {
+                  SizedBox(
+                  width: Dimensions.webMaxWidth,
+                  child: GetBuilder<StoreController>(builder: (storeController) {
                     return ItemsView(
                       isStore: true, items: null, isFeatured: widget.isFeatured,
                       noDataText: widget.isFeatured ? 'no_store_available'.tr : Get.find<SplashController>().configModel!.moduleConfig!
@@ -88,9 +87,9 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                           : storeController.latestStoreList,
                     );
                   }),
+            ),
                 ],
-              ),
-            )))),
+              )))),
           ),
         );
       }

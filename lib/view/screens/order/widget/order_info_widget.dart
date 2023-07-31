@@ -464,65 +464,6 @@ class OrderInfoWidget extends StatelessWidget {
           ) : const SizedBox(),
           SizedBox(height: order.deliveryMan != null ? Dimensions.paddingSizeLarge : 0),
 
-          (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-            ),
-            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('prescription'.tr, style: robotoRegular),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
-              SizedBox(
-                child: GridView.builder(
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      childAspectRatio: 1,
-                      crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
-                      mainAxisSpacing: 10,
-                      crossAxisSpacing: 5,
-                    ),
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemCount: order.orderAttachment!.length,
-                    itemBuilder: (BuildContext context, index) {
-                      return Padding(
-                        padding: const EdgeInsets.only(right: 8),
-                        child: InkWell(
-                          onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}'),
-                          child: Center(child: ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderAttachment![index]}',
-                              width: 100, height: 100,
-                            ),
-                          )),
-                        ),
-                      );
-                    }),
-              ),
-
-              SizedBox(height: Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
-
-              SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
-                  && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
-
-              (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('additional_note'.tr, style: robotoRegular),
-                const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                InkWell(
-                  onTap: () => Get.dialog(ReviewDialog(review: ReviewModel(comment: order.orderNote), fromOrderDetails: true)),
-                  child: Text(
-                    order.orderNote!, overflow: TextOverflow.ellipsis, maxLines: 3,
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                  ),
-                ),
-                const SizedBox(height: Dimensions.paddingSizeLarge),
-              ]) : const SizedBox(),
-            ]),
-          ) : const SizedBox(),
-          const SizedBox(height: Dimensions.paddingSizeSmall),
-
           ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
           (parcel &&  ResponsiveHelper.isDesktop(context)) ? Container(
             decoration: BoxDecoration(
@@ -546,7 +487,7 @@ class OrderInfoWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -569,7 +510,7 @@ class OrderInfoWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0 ),
-              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -651,7 +592,7 @@ class OrderInfoWidget extends StatelessWidget {
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -685,11 +626,6 @@ class OrderInfoWidget extends StatelessWidget {
           SizedBox(height: ResponsiveHelper.isDesktop(context) ?  Dimensions.paddingSizeLarge : 0),
         ],
       ),
-
-
-
-
-
 
 
     ]);

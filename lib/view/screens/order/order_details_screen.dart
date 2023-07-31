@@ -39,6 +39,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Timer? _timer;
   double? _maxCodOrderAmount;
   bool? _isCashOnDeliveryActive = false;
+  final ScrollController scrollController = ScrollController();
 
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
@@ -154,7 +155,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: Center(child: Text('order_details'.tr, style: robotoMedium)),
             ) : const SizedBox(),
 
-            Expanded(child: Scrollbar(child: SingleChildScrollView(
+            Expanded(child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+              controller: scrollController,
               physics: const BouncingScrollPhysics(),
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column (
                 children: [

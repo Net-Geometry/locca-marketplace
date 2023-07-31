@@ -9,7 +9,6 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
 
 class OrderSuccessfulDialog extends StatefulWidget {
@@ -43,7 +42,8 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
           double? maximumCodOrderAmount;
           if(orderController.trackModel != null) {
             total = ((orderController.trackModel!.orderAmount! / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-            success = orderController.trackModel!.paymentStatus == 'paid' || orderController.trackModel!.paymentMethod == 'cash_on_delivery';
+            success = orderController.trackModel!.paymentStatus == 'paid' || orderController.trackModel!.paymentMethod == 'cash_on_delivery'
+                || orderController.trackModel!.paymentMethod == 'partial_payment';
             parcel = orderController.trackModel!.paymentMethod == 'parcel';
             for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
               for(Modules m in zData.modules!) {
@@ -100,12 +100,12 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
                     textAlign: TextAlign.center,
                   ),
                 ),
-                const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: CustomButton( width: 400, height: 55, buttonText: 'back_to_home'.tr, isBold: false, onPressed: () => Get.offAllNamed(RouteHelper.getInitialRoute())),
-                ),
+                // const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+                //
+                // Padding(
+                //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                //   child: CustomButton( width: 400, height: 55, buttonText: 'back_to_home'.tr, isBold: false, onPressed: () => Get.offAllNamed(RouteHelper.getInitialRoute())),
+                // ),
 
             ])),
           ) : const Center(child: CircularProgressIndicator());

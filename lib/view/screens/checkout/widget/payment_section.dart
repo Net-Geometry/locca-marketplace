@@ -62,61 +62,72 @@ class PaymentSection extends StatelessWidget {
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
           )
 
-        ]) : const SizedBox() : Row(children: [
-          orderController.paymentMethodIndex != -1 ? Image.asset(
-            orderController.paymentMethodIndex == 0 ? Images.cash
-                : orderController.paymentMethodIndex == 1 ? Images.wallet
-                : Images.digitalPayment,
-            width: 20, height: 20,
-            color: Theme.of(context).textTheme.bodyMedium!.color,
-          ) : Icon(
-            !ResponsiveHelper.isDesktop(context) ? Icons.wallet_outlined : Icons.add_circle_outline_sharp,
-            size: 18, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
-          ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
-
-          Expanded(
-              child: Row(children: [
-                Text(
-                  orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
-                      : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
-                      : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
-                  style: robotoMedium.copyWith(
-                    fontSize: Dimensions.fontSizeSmall,
-                    color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
-                        : orderController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
-                        : Theme.of(context).disabledColor,
-                  ),
-                ),
-
-                orderController.paymentMethodIndex == -1 && !ResponsiveHelper.isDesktop(context) ? Padding(
-                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                  child: Icon(Icons.error, size: 16, color: Theme.of(context).colorScheme.error),
-                ) : const SizedBox(),
-              ])
-          ),
-          orderController.paymentMethodIndex != -1 ? PriceConverter.convertAnimationPrice(
-            orderController.viewTotalPrice,
-            textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-          ) : const SizedBox(),
-          // Text(
-          //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-          //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-          // ),
-          SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
-
-          storeId == null && ResponsiveHelper.isDesktop(context) ? InkWell(
-            onTap: (){
+        ]) : const SizedBox() : InkWell(
+          onTap: (){
+            if(ResponsiveHelper.isDesktop(context) && orderController.paymentMethodIndex == -1){
               Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
                 isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
                 isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
               )));
-            },
-            child: Image.asset(Images.paymentSelect, height: 24, width: 24),
-          ) : const SizedBox(),
-        ]),
+            }
+          },
+          child: Row(children: [
+            orderController.paymentMethodIndex != -1 ? Image.asset(
+              orderController.paymentMethodIndex == 0 ? Images.cash
+                  : orderController.paymentMethodIndex == 1 ? Images.wallet
+                  : Images.digitalPayment,
+              width: 20, height: 20,
+              color: Theme.of(context).textTheme.bodyMedium!.color,
+            ) : Icon(
+              !ResponsiveHelper.isDesktop(context) ? Icons.wallet_outlined : Icons.add_circle_outline_sharp,
+              size: 18, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
+            ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+            Expanded(
+                child: Row(children: [
+                  Text(
+                    orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
+                        : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
+                        : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                        : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
+                    style: robotoMedium.copyWith(
+                      fontSize: Dimensions.fontSizeSmall,
+                      color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
+                          : orderController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
+                          : Theme.of(context).disabledColor,
+                    ),
+                  ),
+
+                  orderController.paymentMethodIndex == -1 && !ResponsiveHelper.isDesktop(context) ? Padding(
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                    child: Icon(Icons.error, size: 16, color: Theme.of(context).colorScheme.error),
+                  ) : const SizedBox(),
+                ])
+            ),
+            orderController.paymentMethodIndex != -1 ? PriceConverter.convertAnimationPrice(
+              orderController.viewTotalPrice,
+              textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+            ) : const SizedBox(),
+            // Text(
+            //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+            //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+            // ),
+            SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+
+            storeId == null && ResponsiveHelper.isDesktop(context) ? InkWell(
+              onTap: (){
+                Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
+                  isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
+                  isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+                  isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
+                )));
+              },
+              child: Image.asset(Images.paymentSelect, height: 24, width: 24),
+            ) : const SizedBox(),
+          ]),
+        ),
       ),
 
     ]);

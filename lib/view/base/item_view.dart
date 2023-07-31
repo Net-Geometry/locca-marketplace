@@ -9,7 +9,6 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
-import 'package:sixam_mart/view/screens/home/web/web_popular_store_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
 
 class ItemsView extends StatefulWidget {
@@ -79,16 +78,17 @@ class _ItemsViewState extends State<ItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.7) : widget.showTheme1Store ? 2 : 3,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null ? 4 : 3,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.7) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 4 : 3,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 4 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull) :
-          ResponsiveHelper.isDesktop(context) && widget.stores != null ? const WebStoreShimmer() : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
+          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
+              : ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
+              : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),
 
