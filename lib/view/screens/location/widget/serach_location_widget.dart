@@ -17,7 +17,6 @@ class SearchLocationWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('QQQQQQQb : ${fromDialog!} && ${pickedAddress != null} && ${pickedAddress!.isNotEmpty}');
     return InkWell(
       onTap: () {
         Get.dialog(LocationSearchDialog(mapController: mapController, isPickedUp: isPickedUp));

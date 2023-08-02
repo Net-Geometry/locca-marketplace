@@ -689,7 +689,7 @@ class _StoreScreenState extends State<StoreScreen> {
               ) : const SliverToBoxAdapter(child: SizedBox()),
 
               ResponsiveHelper.isDesktop(context) ? const SliverToBoxAdapter(child:SizedBox()) :
-              SliverToBoxAdapter(child: FooterView(child: Container(
+              SliverToBoxAdapter(child: Container(
                 width: Dimensions.webMaxWidth,
                 decoration: BoxDecoration(
                   color: Theme.of(context).colorScheme.background,
@@ -710,7 +710,7 @@ class _StoreScreenState extends State<StoreScreen> {
                     ),
                   ),
                 ),
-              ))),
+              )),
             ],
           ) : const Center(child: CircularProgressIndicator());
         });
