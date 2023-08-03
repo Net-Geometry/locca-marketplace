@@ -31,7 +31,8 @@ class _SupportScreenState extends State<SupportScreen> {
         padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
         child: Center(child: FooterView(
-          child: ResponsiveHelper.isDesktop(context) ? const SizedBox( width: double.infinity, height: 650, child: WebSupportScreen()):
+          child: ResponsiveHelper.isDesktop(context) ? const SizedBox( width: double.infinity, height: 650, child: WebSupportScreen())
+              :
           SizedBox(width: Dimensions.webMaxWidth, child: Column(children: [
             const SizedBox(height: Dimensions.paddingSizeSmall),
 

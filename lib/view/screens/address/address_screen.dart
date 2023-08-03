@@ -46,7 +46,7 @@ class _AddressScreenState extends State<AddressScreen> {
       builder: (locationController) {
         return Scaffold(
           appBar: CustomAppBar(title: 'my_address'.tr),
-          endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+          endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
           floatingActionButton: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? null : (locationController.addressList != null
           && locationController.addressList!.isEmpty) ? null : FloatingActionButton(
             backgroundColor: Theme.of(context).primaryColor,

@@ -110,8 +110,7 @@ class CouponCard extends StatelessWidget {
       ),
 
 
-      ResponsiveHelper.isDesktop(context) ?
-      Positioned(
+      ResponsiveHelper.isDesktop(context) ? Positioned(
         top: Dimensions.paddingSizeSmall,
         right: Dimensions.paddingSizeSmall,
         child: JustTheTooltip(
