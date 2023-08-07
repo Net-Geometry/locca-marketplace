@@ -38,6 +38,14 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
   bool _canExit = GetPlatform.isWeb ? true : false;
 
   @override
+  void initState() {
+    super.initState();
+    if(Get.find<AuthController>().isLoggedIn()) {
+      Get.find<LocationController>().getAddressList();
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
@@ -68,6 +76,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
       child: Scaffold(
         appBar: CustomAppBar(title: 'set_location'.tr, backButton: widget.fromHome),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
+        backgroundColor: Theme.of(context).colorScheme.background,
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: GetBuilder<LocationController>(builder: (locationController) {
@@ -183,7 +192,12 @@ class BottomButton extends StatelessWidget {
         ),
         onPressed: () {
           if(ResponsiveHelper.isDesktop(Get.context)) {
-            Get.dialog(PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation));
+            showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
+              return SizedBox(
+                  height: 300, width: 300,
+                  child: PickMapScreen(fromSignUp: fromSignUp, canRoute: route != null, fromAddAddress: false, route: route ?? RouteHelper.accessLocation)
+              );
+            });
           }else {
             Get.toNamed(RouteHelper.getPickMapRoute(
               route ?? (fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), route != null,

@@ -106,7 +106,13 @@ class AddressBottomSheet extends StatelessWidget {
                             Get.back();
                             if(ResponsiveHelper.isDesktop(Get.context)) {
                               Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
-                              Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
+                              showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
+                                return const SizedBox(
+                                    height: 300, width: 300,
+                                    child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null),
+                                );
+                              });
+                              // Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
                             }else {
                               Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
                             }

@@ -591,7 +591,12 @@ class LocationController extends GetxController implements GetxService {
       Get.back();
       if(Get.find<LocationController>().addressList != null && Get.find<LocationController>().addressList!.isEmpty) {
         if(ResponsiveHelper.isDesktop(Get.context)) {
-          Get.dialog(PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null));
+          showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
+            return SizedBox(
+                height: 300, width: 300,
+                child: PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null, googleMapController: mapController)
+            );
+          });
         } else {
           Get.toNamed(RouteHelper.getPickMapRoute(page, false));
         }
@@ -606,7 +611,12 @@ class LocationController extends GetxController implements GetxService {
       }
     }else {
       if(ResponsiveHelper.isDesktop(Get.context)) {
-        Get.dialog(PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null));
+        showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
+          return SizedBox(
+              height: 300, width: 300,
+              child: PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null, googleMapController: mapController)
+          );
+        });
       }else {
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
       }

@@ -81,17 +81,22 @@ class _ReceiverViewState extends State<ReceiverView> {
                   buttonText: 'set_from_map'.tr,
                   onPressed: () {
                     if(ResponsiveHelper.isDesktop(Get.context)) {
-                      Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) {
-                        if(parcelController.isPickedUp!) {
-                          parcelController.setPickupAddress(address, true);
-                          _streetNumberController.text = '';
-                          _houseController.text = '';
-                          _floorController.text = '';
-                        }else {
-                          parcelController.setDestinationAddress(address);
-                        }
-                      }
-                      ));
+                      showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                        return SizedBox(
+                            height: 300, width: 300,
+                            child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) {
+                              if(parcelController.isPickedUp!) {
+                                parcelController.setPickupAddress(address, true);
+                                _streetNumberController.text = '';
+                                _houseController.text = '';
+                                _floorController.text = '';
+                              }else {
+                                parcelController.setDestinationAddress(address);
+                              }
+                            }
+                            ),
+                        );
+                      });
                     } else {
                       Get.toNamed(RouteHelper.getPickMapRoute('parcel', false), arguments: PickMapScreen(
                         fromSignUp: false, fromAddAddress: false, canRoute: false, route: '', onPicked: (AddressModel address) {

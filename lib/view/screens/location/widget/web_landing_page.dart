@@ -85,11 +85,11 @@ class _WebLandingPageState extends State<WebLandingPage> {
                 const SizedBox(width: 40),
                 Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Text(splashController.landingModel!.fixedHeaderTitle!, style: robotoBold.copyWith(fontSize: 35)),
+                  Text(splashController.landingModel?.fixedHeaderTitle ?? '', style: robotoBold.copyWith(fontSize: 35)),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   Text(
-                    splashController.landingModel!.fixedHeaderSubTitle!,
+                    splashController.landingModel?.fixedHeaderSubTitle ?? '',
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
                   ),
                 ])),
@@ -99,7 +99,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                     left: _isRtl! ? const Radius.circular(Dimensions.radiusDefault) : const Radius.circular(0),
                   ),
                   child: CustomImage(
-                    image: '${splashController.landingModel!.baseUrls!.fixedHeaderImage}/${splashController.landingModel != null
+                    image: '${splashController.landingModel?.baseUrls?.fixedHeaderImage ?? ''}/${splashController.landingModel != null
                         ? splashController.landingModel!.fixedHeaderImage : ''}',
                     height: 270, fit: BoxFit.cover,
                   ),

@@ -431,6 +431,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                         minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
                         onTap: (latLng) {
                         if(ResponsiveHelper.isDesktop(Get.context)) {
+                          showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+                            return SizedBox(
+                                height: 300, width: 300,
+                                child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController)
+                            );
+                          });
                           // Get.dialog(PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null, googleMapController: locationController.mapController));
                         }else {
                           Get.toNamed(

@@ -262,21 +262,21 @@ class _FooterViewState extends State<FooterView> {
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
 
-                            TextHover(builder: (hovered) {
-                              return InkWell(
-                                hoverColor: Colors.transparent,
-                                onTap: () {
-                                  // Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
-                                  // Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-                                  // Get.dialog(const Center(child: SizedBox(child: SignInScreen( exitFromApp: true, backFromThis: true))));
-
-                                  Get.dialog(const SignUpScreen());
-                                },
-                                child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
-                                    : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
-                              );
-                            }),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                            // TextHover(builder: (hovered) {
+                            //   return InkWell(
+                            //     hoverColor: Colors.transparent,
+                            //     onTap: () {
+                            //       // Get.dialog(const Center(child: SizedBox(height: 780, width : 600, child: SignUpDialog())));
+                            //       // Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                            //       // Get.dialog(const Center(child: SizedBox(child: SignInScreen( exitFromApp: true, backFromThis: true))));
+                            //
+                            //       Get.dialog(const SignUpScreen());
+                            //     },
+                            //     child: Text('register'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
+                            //         : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                            //   );
+                            // }),
+                            // const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             FooterButton(title: 'settings'.tr, route: RouteHelper.getSupportRoute()),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
