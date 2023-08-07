@@ -83,28 +83,49 @@ class _WebHomeScreenState extends State<WebHomeScreen> {
               }),
 
               GetBuilder<StoreController>(builder: (storeController) {
-                return storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
-                    : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true);
+                return Column(children: [
+                  storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
+                      : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
+
+                  SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+                ]);
               }),
 
               GetBuilder<CampaignController>(builder: (campaignController) {
-                return campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
-                    : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController);
+                return Column(children: [
+                  campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
+                      : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
+
+                  SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+
+                ]);
               }),
 
               GetBuilder<ItemController>(builder: (itemController) {
-                return itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
-                    : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true);
+                return Column(children: [
+                  itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
+                      : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
+
+                  SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+                ]);
               }),
 
               GetBuilder<StoreController>(builder: (storeController) {
-                return storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
-                    : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false);
+                return Column(children: [
+                  storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
+                      : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
+
+                  SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+                ]);
               }),
 
               GetBuilder<ItemController>(builder: (itemController) {
-                return itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
-                    : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false);
+                return Column(children: [
+                  itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
+                      : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
+
+                  SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+                ]);
               }),
 
               Padding(
@@ -136,7 +157,7 @@ class _WebHomeScreenState extends State<WebHomeScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                       child: const Padding(
                         padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                        child: Icon(Icons.filter_list),
+                        child: Icon(Icons.tune_outlined),
                       ),
                       onSelected: (dynamic value) => storeController.setStoreType(value),
                     ) : const SizedBox(),

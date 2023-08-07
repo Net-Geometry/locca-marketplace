@@ -38,8 +38,8 @@ class WebPopularStoreView extends StatelessWidget {
 
         storeList != null ? GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4, childAspectRatio: (1/0.7),
-            crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
+            crossAxisCount: 4, childAspectRatio: (1/0.8),
+            crossAxisSpacing: Dimensions.paddingSizeExtremeLarge, mainAxisSpacing: Dimensions.paddingSizeExtremeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
           shrinkWrap: true,
@@ -114,7 +114,7 @@ class WebPopularStoreView extends StatelessWidget {
 
                         Expanded(
                           child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: Dimensions.paddingSizeExtraSmall),
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                               Text(
                                 storeList[index].name!,
@@ -125,7 +125,7 @@ class WebPopularStoreView extends StatelessWidget {
 
                               Text(
                                 storeList[index].address!,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),

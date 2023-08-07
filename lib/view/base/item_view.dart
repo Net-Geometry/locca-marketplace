@@ -53,9 +53,9 @@ class _ItemsViewState extends State<ItemsView> {
       !isNull ? length > 0 ? GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.7) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 4 : 3,
+          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : 0.01,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.8) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 4 : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 4 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),

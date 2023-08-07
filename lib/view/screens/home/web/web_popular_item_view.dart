@@ -17,10 +17,12 @@ import 'package:get/get.dart';
 class WebPopularItemView extends StatelessWidget {
   final bool isPopular;
   final ItemController itemController;
-  const WebPopularItemView({Key? key, required this.itemController, required this.isPopular}) : super(key: key);
+  final bool showInSlider;
+  const WebPopularItemView({Key? key, required this.itemController, required this.isPopular, this.showInSlider = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final PageController pageController = PageController();
     List<Item>? itemList = isPopular ? itemController.popularItemList : itemController.reviewedItemList;
 
     return Column(
@@ -33,9 +35,73 @@ class WebPopularItemView extends StatelessWidget {
           child: Text(isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, style: robotoMedium.copyWith(fontSize: 24)),
         ),
 
-        itemList != null ? GridView.builder(
+        itemList != null ? !isPopular ? SizedBox(
+          height: 110,
+          child: Stack(
+            clipBehavior: Clip.none,
+            fit: StackFit.expand,
+            children: [
+              PageView.builder(
+                controller: pageController,
+                itemCount: (itemList.length/4).ceil(),
+                onPageChanged: (int index) => itemController.setCurrentIndex(index, true),
+                itemBuilder: (context, index) {
+                  int index1 = index * 4;
+                  int index2 = (index * 4) + 1;
+                  int index3 = (index * 4) + 2;
+                  int index4 = (index * 4) + 3;
+                  return Row(children: [
+
+                    Expanded(child: index1 < itemList.length ? itemCartWidget(context, index1, itemController, itemList) : const SizedBox()),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    Expanded(child: index2 < itemList.length ? itemCartWidget(context, index2, itemController, itemList) : const SizedBox()),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    Expanded(child: index3 < itemList.length ? itemCartWidget(context, index3, itemController, itemList) : const SizedBox()),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    Expanded(child: index4 < itemList.length ? itemCartWidget(context, index4, itemController, itemList) : const SizedBox()),
+
+                  ]);
+                },
+              ),
+
+              itemController.currentIndex != 0 ? Positioned(
+                top: 0, bottom: 0, left: -10,
+                child: InkWell(
+                  onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
+                  child: Container(
+                    height: 40, width: 40, alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                    ),
+                    padding: const EdgeInsets.only(left: 10),
+                    child: const Icon(Icons.arrow_back_ios),
+                  ),
+                ),
+              ) : const SizedBox(),
+
+              itemController.currentIndex != ((itemList.length/4).ceil()-1) ? Positioned(
+                top: 0, bottom: 0, right: -10,
+                child: InkWell(
+                  onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
+                  child: Container(
+                    height: 40, width: 40, alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                    ),
+                    child: const Icon(Icons.arrow_forward_ios_sharp),
+                  ),
+                ),
+              ) : const SizedBox(),
+            ],
+          ),
+        ) : GridView.builder(
           gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 4, childAspectRatio: (1/0.35),
+            crossAxisCount: 4, childAspectRatio: (1/0.365),
             crossAxisSpacing: Dimensions.paddingSizeLarge, mainAxisSpacing: Dimensions.paddingSizeLarge,
           ),
           physics: const NeverScrollableScrollPhysics(),
@@ -63,12 +129,18 @@ class WebPopularItemView extends StatelessWidget {
                       child: Row(children: [
 
                         Stack(children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                                  '/${itemList[index].image}',
-                              height: 90, width: 90, fit: BoxFit.cover,
+                          Container(
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                              child: CustomImage(
+                                image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                                    '/${itemList[index].image}',
+                                height: 90, width: 90, fit: BoxFit.cover,
+                              ),
                             ),
                           ),
                           DiscountTag(
@@ -87,18 +159,20 @@ class WebPopularItemView extends StatelessWidget {
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
-                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                              const SizedBox(height: 8),
 
                               Text(
                                 itemList[index].storeName!,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               RatingBar(
                                 rating: itemList[index].avgRating, size: 15,
                                 ratingCount: itemList[index].ratingCount,
                               ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               Row(
                                 children: [
@@ -106,7 +180,7 @@ class WebPopularItemView extends StatelessWidget {
                                     PriceConverter.convertPrice(
                                       itemList[index].price, discount: itemList[index].discount, discountType: itemList[index].discountType,
                                     ), textDirection: TextDirection.ltr,
-                                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
                                   ),
                                   SizedBox(width: itemList[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
                                   itemList[index].discount! > 0 ? Expanded(child: Text(
@@ -159,6 +233,101 @@ class WebPopularItemView extends StatelessWidget {
       ],
     );
   }
+}
+
+Widget itemCartWidget(BuildContext context, int index, ItemController itemController, List<Item> itemList) {
+  return Padding(
+    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
+    child: OnHover(
+      isItem: true,
+      child: InkWell(
+        onTap: () {
+          Get.find<ItemController>().navigateToItemPage(itemList[index], context);
+        },
+        child: Container(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+            // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+          ),
+          child: Row(children: [
+
+            Stack(children: [
+              Container(
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: CustomImage(
+                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                        '/${itemList[index].image}',
+                    height: 90, width: 90, fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              DiscountTag(
+                discount: itemController.getDiscount(itemList[index]),
+                discountType: itemController.getDiscountType(itemList[index]),
+              ),
+              itemController.isAvailable(itemList[index]) ? const SizedBox() : const NotAvailableWidget(),
+            ]),
+
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Text(
+                    itemList[index].name!,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: 8),
+
+                  Text(
+                    itemList[index].storeName!,
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                  RatingBar(
+                    rating: itemList[index].avgRating, size: 15,
+                    ratingCount: itemList[index].ratingCount,
+                  ),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                  Row(
+                    children: [
+                      Text(
+                        PriceConverter.convertPrice(
+                          itemList[index].price, discount: itemList[index].discount, discountType: itemList[index].discountType,
+                        ), textDirection: TextDirection.ltr,
+                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+                      ),
+                      SizedBox(width: itemList[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                      itemList[index].discount! > 0 ? Expanded(child: Text(
+                        PriceConverter.convertPrice(itemController.getStartingPrice(itemList[index])),
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                          decoration: TextDecoration.lineThrough,
+                        ), textDirection: TextDirection.ltr,
+                      )) : const Expanded(child: SizedBox()),
+                      const Icon(Icons.add, size: 25),
+                    ],
+                  ),
+                ]),
+              ),
+            ),
+
+          ]),
+        ),
+      ),
+    ),
+  );
 }
 
 class WebCampaignShimmer extends StatelessWidget {

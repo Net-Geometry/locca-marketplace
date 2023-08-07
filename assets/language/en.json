@@ -1025,5 +1025,6 @@
   "please_enter_the_contact_person_name" : "Please enter the contact person name",
   "please_enter_the_phone_number" : "Please enter the phone number",
   "select" : "Select",
-  "you_can_not_add_zero_amount_in_wallet" : "You can't add zero amount in wallet"
+  "you_can_not_add_zero_amount_in_wallet" : "You can't add zero amount in wallet",
+  "special_offers" : "Special Offers"
 }

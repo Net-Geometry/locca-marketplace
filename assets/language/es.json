@@ -1025,5 +1025,6 @@
   "please_enter_the_contact_person_name": "Por favor ingresa el nombre de la persona de contacto",
   "please_enter_the_phone_number": "Por favor ingresa el número de teléfono",
   "select": "Seleccionar",
-  "you_can_not_add_zero_amount_in_wallet": "No puedes agregar un monto de cero en la billetera"
+  "you_can_not_add_zero_amount_in_wallet": "No puedes agregar un monto de cero en la billetera",
+  "special_offers" : "Special Offers"
 }
