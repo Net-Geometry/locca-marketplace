@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 
 class OnHover extends StatefulWidget {
@@ -22,10 +24,10 @@ class _OnHoverState extends State<OnHover> {
       color: widget.fromMenu ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
       boxShadow: [
         widget.fromMenu ? const BoxShadow(color: Colors.transparent) :
-        const BoxShadow(
-          color: Colors.black26,
-          blurRadius: 5,
-          offset: Offset(0, 0),
+        BoxShadow(
+          color: Get.find<ThemeController>().darkTheme ? const Color(0xFFBDBDBD).withOpacity(0.1) : Theme.of(context).primaryColor.withOpacity(0.05),
+          blurRadius: 10,
+          offset: const Offset(0, 10),
         ),
       ],
     );

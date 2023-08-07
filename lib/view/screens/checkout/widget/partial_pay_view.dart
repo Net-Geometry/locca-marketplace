@@ -17,7 +17,8 @@ class PartialPayView extends StatelessWidget {
     return GetBuilder<OrderController>(
       builder: (orderController) {
         return Get.find<SplashController>().configModel!.partialPaymentStatus!
-        && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? Container(
+        && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
+          duration: const Duration(seconds: 2),
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withOpacity(0.05),
             border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
@@ -50,21 +51,16 @@ class PartialPayView extends StatelessWidget {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Row(children: [
-                  Text(
-                    PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!),
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                  ),
+                Text(
+                  PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!),
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                ),
 
-                  orderController.paymentMethodIndex == 1 ? Expanded(
-                    child: Text(
-                      '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
-                      maxLines: 2, overflow: TextOverflow.ellipsis,
-                    ),
-                  ) : const SizedBox(),
-
-                ])
+                orderController.paymentMethodIndex == 1 ? Text(
+                  '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                ) : const SizedBox(),
               ]),
             ),
 

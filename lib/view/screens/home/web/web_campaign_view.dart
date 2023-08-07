@@ -221,18 +221,19 @@ class WebCampaignView extends StatelessWidget {
 
 Widget campaignCart(BuildContext context, int index, CampaignController campaignController) {
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
+    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
     child: OnHover(
       isItem: true,
       child: InkWell(
         onTap: () {
           Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
         },
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         child: Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
             // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
           ),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [

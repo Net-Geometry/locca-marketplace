@@ -46,12 +46,13 @@ class WebStoreWidget extends StatelessWidget {
                 );
               }
             },
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             child: Container(
               width: 500,
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
                 // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
               ),
               padding: const EdgeInsets.all(1),

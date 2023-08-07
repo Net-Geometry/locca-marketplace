@@ -75,11 +75,12 @@ class WebCategoryView extends StatelessWidget {
             }
 
             return Padding(
-              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
               child: InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                   categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
                 )),
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 child: OnHover(
                   isItem: true,
                   child: TextHover(

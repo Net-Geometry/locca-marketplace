@@ -118,13 +118,13 @@ class WebPopularItemView extends StatelessWidget {
                     onTap: () {
                       Get.find<ItemController>().navigateToItemPage(itemList[index], context);
                     },
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     child: Container(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
-                        // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                        border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
                       ),
                       child: Row(children: [
 
@@ -132,7 +132,7 @@ class WebPopularItemView extends StatelessWidget {
                           Container(
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                              border: Border.all(color: Theme.of(context).disabledColor, width: 0.1),
                             ),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -244,13 +244,13 @@ Widget itemCartWidget(BuildContext context, int index, ItemController itemContro
         onTap: () {
           Get.find<ItemController>().navigateToItemPage(itemList[index], context);
         },
+        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         child: Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
-            // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
           ),
           child: Row(children: [
 
@@ -258,7 +258,7 @@ Widget itemCartWidget(BuildContext context, int index, ItemController itemContro
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  border: Border.all(color: Theme.of(context).disabledColor, width: 0.2),
+                  border: Border.all(color: Theme.of(context).disabledColor, width: 0.1),
                 ),
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
