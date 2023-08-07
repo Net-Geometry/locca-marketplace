@@ -71,7 +71,7 @@ class WalletHistoryWidget extends StatelessWidget {
                     border: Border.all(color: Theme.of(context).disabledColor, width: 1),
                   ),
                   child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall, vertical: 2),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeExtraSmall, top: 2, bottom: 2),
                     child: Row(children: [
                       Text(
                         'filter'.tr,

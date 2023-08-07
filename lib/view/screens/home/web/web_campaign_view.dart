@@ -8,6 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:flutter/material.dart';
@@ -46,7 +47,8 @@ class WebCampaignView extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                    border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                    // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                   ),
                   alignment: Alignment.center,
                   child: Text(
@@ -57,78 +59,85 @@ class WebCampaignView extends StatelessWidget {
               );
             }
 
-            return InkWell(
-              onTap: () {
-                Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
-              },
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Theme.of(context).cardColor,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                  boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-                ),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+            return OnHover(
+              isItem: true,
+              child: InkWell(
+                onTap: () {
+                  Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
+                },
+                child: Container(
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).cardColor,
+                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                    // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+                  ),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                  Stack(children: [
-                    ClipRRect(
-                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
-                      child: CustomImage(
-                        image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
-                            '/${campaignController.itemCampaignList![index].image}',
-                        height: 135, fit: BoxFit.cover, width: context.width/4,
+                    Stack(children: [
+                      Padding(
+                        padding: const EdgeInsets.all(1),
+                        child: ClipRRect(
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
+                                '/${campaignController.itemCampaignList![index].image}',
+                            height: 135, fit: BoxFit.cover, width: context.width/4,
+                          ),
+                        ),
+                      ),
+                      DiscountTag(
+                        discount: campaignController.itemCampaignList![index].storeDiscount! > 0
+                            ? campaignController.itemCampaignList![index].storeDiscount
+                            : campaignController.itemCampaignList![index].discount,
+                        discountType: campaignController.itemCampaignList![index].storeDiscount! > 0 ? 'percent'
+                            : campaignController.itemCampaignList![index].discountType,
+                        fromTop: Dimensions.paddingSizeLarge, fontSize: Dimensions.fontSizeExtraSmall,
+                      ),
+                      Get.find<ItemController>().isAvailable(campaignController.itemCampaignList![index])
+                          ? const SizedBox() : const NotAvailableWidget(),
+                    ]),
+
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                          Text(
+                            campaignController.itemCampaignList![index].name!,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            maxLines: 2, overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          Text(
+                            campaignController.itemCampaignList![index].storeName!,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          Row( mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              Expanded(
+                                child: Text(
+                                  PriceConverter.convertPrice(campaignController.itemCampaignList![index].price),
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                                  textAlign: Get.find<LocalizationController>().isLtr ? TextAlign.left : TextAlign.right,
+                                ),
+                              ),
+                              Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
+                              Text(
+                                campaignController.itemCampaignList![index].avgRating!.toStringAsFixed(1),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                              ),
+                            ],
+                          ),
+                        ]),
                       ),
                     ),
-                    DiscountTag(
-                      discount: campaignController.itemCampaignList![index].storeDiscount! > 0
-                          ? campaignController.itemCampaignList![index].storeDiscount
-                          : campaignController.itemCampaignList![index].discount,
-                      discountType: campaignController.itemCampaignList![index].storeDiscount! > 0 ? 'percent'
-                          : campaignController.itemCampaignList![index].discountType,
-                      fromTop: Dimensions.paddingSizeLarge, fontSize: Dimensions.fontSizeExtraSmall,
-                    ),
-                    Get.find<ItemController>().isAvailable(campaignController.itemCampaignList![index])
-                        ? const SizedBox() : const NotAvailableWidget(),
+
                   ]),
-
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraSmall),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(
-                          campaignController.itemCampaignList![index].name!,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          maxLines: 2, overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                        Text(
-                          campaignController.itemCampaignList![index].storeName!,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                        Row( mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Expanded(
-                              child: Text(
-                                PriceConverter.convertPrice(campaignController.itemCampaignList![index].price),
-                                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
-                                textAlign: Get.find<LocalizationController>().isLtr ? TextAlign.left : TextAlign.right,
-                              ),
-                            ),
-                            Icon(Icons.star, color: Theme.of(context).primaryColor, size: 12),
-                            Text(
-                              campaignController.itemCampaignList![index].avgRating!.toStringAsFixed(1),
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                            ),
-                          ],
-                        ),
-                      ]),
-                    ),
-                  ),
-
-                ]),
+                ),
               ),
             );
           },

@@ -177,8 +177,9 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                     }) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                !walletController.isLoading ? CustomButton(
+                CustomButton(
                   buttonText: 'add_fund'.tr,
+                  isLoading: walletController.isLoading,
                   onPressed: (){
                     if(inputAmountController.text.isEmpty){
                       showCustomSnackBar('please_provide_transfer_amount'.tr);
@@ -191,7 +192,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                       walletController.addFundToWallet(amount, walletController.digitalPaymentName!);
                     }
                   },
-                ) : const Center(child: CircularProgressIndicator()),
+                ),
 
               ]),
             );

@@ -64,7 +64,6 @@ class WebTopSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool takeAway = (orderController.orderType == 'take_away');
-    List<CartModel?>? _cartList = cartList;
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -398,7 +397,7 @@ class WebTopSection extends StatelessWidget {
 
         /// Time Slot
         TimeSlotSection(
-          storeId: storeId, storeController: storeController, cartList: _cartList, tooltipController2: tooltipController2,
+          storeId: storeId, storeController: storeController, cartList: cartList, tooltipController2: tooltipController2,
           tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module: module, orderController: orderController,
         ),
         // SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
