@@ -1028,5 +1028,6 @@
   "please_enter_the_phone_number" : "الرجاء إدخال رقم الهاتف",
   "select" : "يختار",
   "you_can_not_add_zero_amount_in_wallet" : "لا يمكنك إضافة مبلغ صفر في المحفظة",
-  "special_offers" : "Special Offers"
+  "special_offers" : "Special Offers",
+  "due_amount" : "Due amount"
 }

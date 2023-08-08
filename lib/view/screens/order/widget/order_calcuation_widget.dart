@@ -1,3 +1,4 @@
+import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -114,11 +115,11 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]),
                     const SizedBox(height: 10),
 
-                    order.partiallyPaidAmount != null ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('partially_paid_amount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      Text('(+) ${PriceConverter.convertPrice(order.partiallyPaidAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                    (order.additionalCharge != null && order.additionalCharge! > 0) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                      Text('(+) ${PriceConverter.convertPrice(order.additionalCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
                     ]) : const SizedBox(),
-                    order.partiallyPaidAmount != null ? const SizedBox(height: 10) : const SizedBox(),
+                    (order.additionalCharge != null && order.additionalCharge! > 0) ? const SizedBox(height: 10) : const SizedBox(),
 
                     couponDiscount > 0 ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('coupon_discount'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
@@ -150,6 +151,44 @@ class OrderCalculationWidget extends StatelessWidget {
                         '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                       ) : Text('free'.tr, style: robotoRegular.copyWith( fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                     ]),
+                    SizedBox(height: order.paymentMethod == 'partial_payment' ? Dimensions.paddingSizeSmall : 0),
+
+                    order.paymentMethod == 'partial_payment' ? DottedBorder(
+                      color: Theme.of(context).primaryColor,
+                      strokeWidth: 1,
+                      strokeCap: StrokeCap.butt,
+                      dashPattern: const [8, 5],
+                      padding: const EdgeInsets.all(8),
+                      borderType: BorderType.RRect,
+                      radius: const Radius.circular(Dimensions.radiusDefault),
+                      child: Ink(
+                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                        color: Theme.of(context).primaryColor.withOpacity(0.05),
+                        child: Column(children: [
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text('paid_by_wallet'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                            Text(
+                              PriceConverter.convertPrice(order.payments![0].amount),
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            ),
+                          ]),
+                          const SizedBox(height: 10),
+
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text(
+                              '${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})',
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            ),
+                            Text(
+                              PriceConverter.convertPrice(order.payments![1].amount),
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                            ),
+                          ]),
+
+                        ]),
+                      ),
+                    ) : const SizedBox(),
                   ]),
                 ],
               ),

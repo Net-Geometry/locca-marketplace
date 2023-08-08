@@ -160,6 +160,9 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                 onTap: () {
                   widget.orderController.updateTips(0);
                   widget.orderController.showTipsField();
+                  if(widget.orderController.isPartialPay) {
+                    widget.orderController.changePartialPayment();
+                  }
                 },
                 child: Container(
                   decoration: BoxDecoration(

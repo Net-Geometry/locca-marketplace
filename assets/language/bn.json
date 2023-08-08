@@ -1026,5 +1026,6 @@
   "please_enter_the_phone_number" : "ফোন নম্বর লিখুন",
   "select" : "নির্বাচিত",
   "you_can_not_add_zero_amount_in_wallet" : "আপনি ওয়ালেটে শূন্য পরিমাণ যোগ করতে পারবেন না",
-  "special_offers" : "Special Offers"
+  "special_offers" : "Special Offers",
+  "due_amount" : "Due amount"
 }

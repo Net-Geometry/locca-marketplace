@@ -91,6 +91,7 @@ class OrderModel {
   double? taxPercentage;
   double? additionalCharge;
   double? partiallyPaidAmount;
+  List<Payments>? payments;
 
   OrderModel(
       {this.id,
@@ -145,7 +146,8 @@ class OrderModel {
         this.deliveryInstruction,
         this.taxPercentage,
         this.additionalCharge,
-        this.partiallyPaidAmount
+        this.partiallyPaidAmount,
+        this.payments,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -220,6 +222,12 @@ class OrderModel {
     if(json['partially_paid_amount'] != null){
       partiallyPaidAmount = double.parse(json['partially_paid_amount'].toString());
     }
+    if (json['payments'] != null) {
+      payments = <Payments>[];
+      json['payments'].forEach((v) {
+        payments!.add(Payments.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -286,6 +294,9 @@ class OrderModel {
     data['delivery_instruction'] = deliveryInstruction;
     data['additional_charge'] = additionalCharge;
     data['partially_paid_amount'] = partiallyPaidAmount;
+    if (payments != null) {
+      data['payments'] = payments!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }
@@ -356,6 +367,46 @@ class DeliveryMan {
     data['lat'] = lat;
     data['lng'] = lng;
     data['location'] = location;
+    return data;
+  }
+}
+
+class Payments {
+  int? id;
+  int? orderId;
+  double? amount;
+  String? paymentStatus;
+  String? paymentMethod;
+  String? createdAt;
+  String? updatedAt;
+
+  Payments({this.id,
+    this.orderId,
+    this.amount,
+    this.paymentStatus,
+    this.paymentMethod,
+    this.createdAt,
+    this.updatedAt});
+
+  Payments.fromJson(Map<String, dynamic> json) {
+    id = json['id'];
+    orderId = json['order_id'];
+    amount = json['amount']?.toDouble();
+    paymentStatus = json['payment_status'];
+    paymentMethod = json['payment_method'];
+    createdAt = json['created_at'];
+    updatedAt = json['updated_at'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['id'] = id;
+    data['order_id'] = orderId;
+    data['amount'] = amount;
+    data['payment_status'] = paymentStatus;
+    data['payment_method'] = paymentMethod;
+    data['created_at'] = createdAt;
+    data['updated_at'] = updatedAt;
     return data;
   }
 }
