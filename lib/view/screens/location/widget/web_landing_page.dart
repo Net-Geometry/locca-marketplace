@@ -21,7 +21,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
-import 'package:sixam_mart/view/screens/location/pick_map_dialog.dart';
+import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
 import 'package:universal_html/html.dart' as html;
@@ -228,7 +228,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                             showGeneralDialog(context: context, pageBuilder: (_,__,___) {
                               return SizedBox(
                                 height: 300, width: 300,
-                                child: PickMapDialog(
+                                child: PickMapScreen(
                                   fromSignUp: widget.fromSignUp, canRoute: widget.route != null, fromAddAddress: false, route: widget.route
                                     ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation),
                                 ),

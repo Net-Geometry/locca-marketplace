@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
