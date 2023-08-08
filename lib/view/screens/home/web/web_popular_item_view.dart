@@ -256,7 +256,7 @@ Widget itemCartWidget(BuildContext context, int index, ItemController itemContro
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
+            border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.15)),
           ),
           child: Row(children: [
 
@@ -351,7 +351,7 @@ class WebCampaignShimmer extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-      itemCount: isPopular ? 4 : 8,
+      itemCount: !isPopular ? 4 : 8,
       itemBuilder: (context, index){
         return Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
