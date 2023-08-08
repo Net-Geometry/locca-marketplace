@@ -167,7 +167,7 @@ class StoreDescriptionView extends StatelessWidget {
                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: textColor),
                ),
              ]),
-             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
              Text(
                '${store!.ratingCount} + ${'ratings'.tr}',
                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: textColor),
@@ -188,7 +188,7 @@ class StoreDescriptionView extends StatelessWidget {
            child: Column(children: [
              // Icon(Icons.location_on, color: Theme.of(context).primaryColor, size: 20),
              Image.asset(Images.storeLocationIcon, height: 20, width: 20),
-             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
              Text('location'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: textColor)),
            ]),
          ),
@@ -197,11 +197,9 @@ class StoreDescriptionView extends StatelessWidget {
          const Expanded(child: SizedBox()),
 
          Column(children: [
-           Row(children: [
-             Image.asset(Images.storeDeliveryTimeIcon, height: 20, width: 20),
-             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-           ]),
-           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+           Image.asset(Images.storeDeliveryTimeIcon, height: 20, width: 20),
+           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
            Text(store!.deliveryTime!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: textColor)),
          ]),
          (store!.delivery! && store!.freeDelivery!) ? const Expanded(child: SizedBox()) : const SizedBox(),

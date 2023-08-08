@@ -52,13 +52,13 @@ class StoreRepo {
 
   Future<Response> getStoreItemList(int? storeID, int offset, int? categoryID, String type) async {
     return await apiClient.getData(
-      '${AppConstants.storeItemUri}?store_id=$storeID&category_id=$categoryID&offset=$offset&limit=10&type=$type',
+      '${AppConstants.storeItemUri}?store_id=$storeID&category_id=$categoryID&offset=$offset&limit=13&type=$type',
     );
   }
 
-  Future<Response> getStoreSearchItemList(String searchText, String? storeID, int offset, String type) async {
+  Future<Response> getStoreSearchItemList(String searchText, String? storeID, int offset, String type, int? categoryID) async {
     return await apiClient.getData(
-      '${AppConstants.searchUri}items/search?store_id=$storeID&name=$searchText&offset=$offset&limit=10&type=$type',
+      '${AppConstants.searchUri}items/search?store_id=$storeID&name=$searchText&offset=$offset&limit=10&type=$type&category_id=${categoryID ?? ''}',
     );
   }
 

@@ -69,6 +69,9 @@ class _StoreScreenState extends State<StoreScreen> {
   }
 
   Future<void> initDataCall() async {
+    if(Get.find<StoreController>().isSearching) {
+      Get.find<StoreController>().changeSearchStatus(isUpdate: false);
+    }
     Get.find<StoreController>().hideAnimation();
     await Get.find<StoreController>().getStoreDetails(Store(id: widget.store!.id), widget.fromModule, slug: widget.slug).then((value) {
       Get.find<StoreController>().showButtonAnimation();
@@ -362,7 +365,9 @@ class _StoreScreenState extends State<StoreScreen> {
                                     physics: const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, index) {
                                       return InkWell(
-                                        onTap: () => storeController.setCategoryIndex(index),
+                                        onTap: () {
+                                          storeController.setCategoryIndex(index, itemSearching: storeController.isSearching);
+                                        },
                                         child: Padding(
                                           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                                           child: Container(
@@ -394,7 +399,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                 ),
 
                                 Container(
-                                  height: 500, width: 1,
+                                  height: storeController.categoryList!.length * 50, width: 1,
                                   color: Theme.of(context).disabledColor.withOpacity(0.5),
                                 ),
                               ],
@@ -407,50 +412,69 @@ class _StoreScreenState extends State<StoreScreen> {
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.end,
                                 children: [
-                                  InkWell(
-                                    onTap: ()=> Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
-                                    child: Container(
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                      height: 45,
-                                      width: 430,
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                        color: Theme.of(context).cardColor,
-                                        border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
-                                      ),
-                                      child: Row(
-                                        children: [
-                                          Expanded(
-                                            child: TextField(
-                                              enabled: false,
-                                              controller: _searchController,
-                                              textInputAction: TextInputAction.search,
-                                              decoration: InputDecoration(
-                                                contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-                                                hintText: 'search_for_items'.tr,
-                                                hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                                                border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
-                                                filled: true, fillColor:Theme.of(context).cardColor,
-                                                isDense: true,
-                                                prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
-                                              ),
-                                               onSubmitted: (String ? value) { } ,
-                                               onChanged: (String ? value) { } ,
+                                  Container(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    height: 45,
+                                    width: 430,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      color: Theme.of(context).cardColor,
+                                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.40)),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: TextField(
+                                            controller: _searchController,
+                                            textInputAction: TextInputAction.search,
+                                            decoration: InputDecoration(
+                                              contentPadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+                                              hintText: 'search_for_items'.tr,
+                                              hintStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), borderSide: BorderSide.none),
+                                              filled: true, fillColor:Theme.of(context).cardColor,
+                                              isDense: true,
+                                              prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
                                             ),
+                                             onSubmitted: (String? value) {
+                                              if(value!.isNotEmpty) {
+                                                Get.find<StoreController>().getStoreSearchItemList(
+                                                  _searchController.text.trim(), widget.store!.id.toString(), 1, storeController.type,
+                                                );
+                                              }
+                                             } ,
+                                             onChanged: (String? value) { } ,
                                           ),
-                                          const SizedBox(width: Dimensions.paddingSizeSmall),
+                                        ),
+                                        const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                                          CustomButton(
-                                            radius: Dimensions.radiusSmall,
-                                            height: 40,
-                                            width: 74,
-                                            buttonText: 'search'.tr,
-                                            isBold: false,
-                                            fontSize: Dimensions.fontSizeSmall,
-                                            onPressed: () => Get.toNamed(RouteHelper.getSearchStoreItemRoute(store!.id)),
+                                        !storeController.isSearching ? CustomButton(
+                                          radius: Dimensions.radiusSmall,
+                                          height: 40,
+                                          width: 74,
+                                          buttonText: 'search'.tr,
+                                          isBold: false,
+                                          fontSize: Dimensions.fontSizeSmall,
+                                          onPressed: () {
+                                            storeController.getStoreSearchItemList(
+                                              _searchController.text.trim(), widget.store!.id.toString(), 1, storeController.type,
+                                            );
+                                          },
+                                        ) : InkWell(onTap: () {
+                                          _searchController.text = '';
+                                          storeController.initSearchData();
+                                          storeController.changeSearchStatus();
+                                        },
+                                          child: Container(
+                                            decoration: BoxDecoration(
+                                              color: Theme.of(context).primaryColor,
+                                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall)
+                                            ),
+                                            padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
+                                            child: const Icon(Icons.clear, color: Colors.white),
                                           ),
-                                        ],
-                                      ),
+                                        ),
+                                      ],
                                     ),
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -467,14 +491,20 @@ class _StoreScreenState extends State<StoreScreen> {
                                       physics: const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, index) {
                                         return InkWell(
-                                          onTap: () => storeController.setCategoryIndex(index),
+                                          // onTap: () => storeController.setCategoryIndex(index),
                                           child: Padding(
                                             padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
                                             child:  CustomCheckBox(
                                               title: Get.find<ItemController>().itemTypeList[index].tr,
                                               value: storeController.type == Get.find<ItemController>().itemTypeList[index],
                                               onClick: () {
-                                                storeController.getStoreItemList(storeController.store!.id, 1, Get.find<ItemController>().itemTypeList[index], true);
+                                                if(storeController.isSearching){
+                                                  storeController.getStoreSearchItemList(
+                                                    storeController.searchText, widget.store!.id.toString(), 1, Get.find<ItemController>().itemTypeList[index],
+                                                  );
+                                                } else {
+                                                  storeController.getStoreItemList(storeController.store!.id, 1, Get.find<ItemController>().itemTypeList[index], true);
+                                                }
                                               },
                                             ),
                                           ),
@@ -488,13 +518,26 @@ class _StoreScreenState extends State<StoreScreen> {
 
                               PaginatedListView(
                                 scrollController: scrollController,
-                                onPaginate: (int? offset) => storeController.getStoreItemList(widget.store!.id, offset!, storeController.type, false),
-                                totalSize: storeController.storeItemModel != null ? storeController.storeItemModel!.totalSize : null,
-                                offset: storeController.storeItemModel != null ? storeController.storeItemModel!.offset : null,
+                                onPaginate: (int? offset) {
+                                  if(storeController.isSearching){
+                                    storeController.getStoreSearchItemList(
+                                      storeController.searchText, widget.store!.id.toString(), offset!, storeController.type,
+                                    );
+                                  } else {
+                                    storeController.getStoreItemList(widget.store!.id, offset!, storeController.type, false);
+                                  }
+                                },
+                                totalSize: storeController.isSearching
+                                    ? storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel!.totalSize : null
+                                    : storeController.storeItemModel != null ? storeController.storeItemModel!.totalSize : null,
+                                offset: storeController.isSearching
+                                    ? storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel!.offset : null
+                                    : storeController.storeItemModel != null ? storeController.storeItemModel!.offset : null,
                                 itemView: WebItemsView(
                                   isStore: false, stores: null, fromStore: true,
-                                  items: (storeController.categoryList!.isNotEmpty && storeController.storeItemModel != null)
-                                      ? storeController.storeItemModel!.items : null,
+                                  items: storeController.isSearching
+                                      ? storeController.storeSearchItemModel != null ? storeController.storeSearchItemModel!.items : null
+                                      : (storeController.categoryList!.isNotEmpty && storeController.storeItemModel != null) ? storeController.storeItemModel!.items : null,
                                   inStorePage: true,
                                   padding: const EdgeInsets.symmetric(
                                     horizontal: Dimensions.paddingSizeSmall,

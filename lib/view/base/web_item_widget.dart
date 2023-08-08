@@ -80,6 +80,7 @@ class WebItemWidget extends StatelessWidget {
           Get.find<ItemController>().navigateToItemPage(item, context, inStore: inStore, isCampaign: isCampaign);
         }
       },
+      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
       child: OnHover(
         isItem: true,
         child: Stack(
@@ -89,7 +90,7 @@ class WebItemWidget extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 color: Theme.of(context).cardColor,
-                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.5)),
+                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
               ),
               padding: const EdgeInsets.all(1),
               child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.start, children: [

@@ -42,6 +42,7 @@ class StoreController extends GetxController implements GetxService {
   List<XFile> _pickedPrescriptions = [];
   RecommendedItemModel? _recommendedItemModel;
   CartSuggestItemModel? _cartSuggestItemModel;
+  bool _isSearching = false;
 
   StoreModel? get storeModel => _storeModel;
   List<Store>? get popularStoreList => _popularStoreList;
@@ -63,6 +64,7 @@ class StoreController extends GetxController implements GetxService {
   List<XFile> get pickedPrescriptions => _pickedPrescriptions;
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
+  bool get isSearching => _isSearching;
 
   String filteringUrl(String slug){
     print('---check route : ${Get.currentRoute}');
@@ -328,13 +330,17 @@ class StoreController extends GetxController implements GetxService {
     if(searchText.isEmpty) {
       showCustomSnackBar('write_item_name'.tr);
     }else {
+      _isSearching = true;
       _searchText = searchText;
+      _type = type;
       if(offset == 1 || _storeSearchItemModel == null) {
         _searchType = type;
         _storeSearchItemModel = null;
         update();
       }
-      Response response = await storeRepo.getStoreSearchItemList(searchText, storeID, offset, type);
+      Response response = await storeRepo.getStoreSearchItemList(searchText, storeID, offset, type,
+          (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0)
+          ? _categoryList![_categoryIndex].id : 0);
       if (response.statusCode == 200) {
         if (offset == 1) {
           _storeSearchItemModel = ItemModel.fromJson(response.body);
@@ -350,15 +356,28 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
+  void changeSearchStatus({bool isUpdate = true}) {
+    _isSearching = !_isSearching;
+    if(isUpdate) {
+      update();
+    }
+  }
+
   void initSearchData() {
     _storeSearchItemModel = ItemModel(items: []);
     _searchText = '';
   }
 
-  void setCategoryIndex(int index) {
+  void setCategoryIndex(int index, {bool itemSearching = false}) {
     _categoryIndex = index;
-    _storeItemModel = null;
-    getStoreItemList(_store!.id, 1, Get.find<StoreController>().type, false);
+    if(itemSearching){
+      _storeSearchItemModel = null;
+      getStoreSearchItemList(_searchText, _store!.id.toString(), 1, type);
+    } else {
+      _storeItemModel = null;
+      getStoreItemList(_store!.id, 1, Get.find<StoreController>().type, false);
+    }
+
     update();
   }
 

@@ -36,7 +36,7 @@ class WebPopularItemView extends StatelessWidget {
         ),
 
         itemList != null ? !isPopular ? SizedBox(
-          height: 110,
+          height: 130,
           child: Stack(
             clipBehavior: Clip.none,
             fit: StackFit.expand,
@@ -71,14 +71,17 @@ class WebPopularItemView extends StatelessWidget {
                 top: 0, bottom: 0, left: -10,
                 child: InkWell(
                   onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-                  child: Container(
-                    height: 40, width: 40, alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
-                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                  hoverColor: Colors.transparent,
+                  child: OnHover(
+                    child: Container(
+                      height: 40, width: 40, alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                          boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                      ),
+                      padding: const EdgeInsets.only(left: 10),
+                      child: const Icon(Icons.arrow_back_ios),
                     ),
-                    padding: const EdgeInsets.only(left: 10),
-                    child: const Icon(Icons.arrow_back_ios),
                   ),
                 ),
               ) : const SizedBox(),
@@ -87,13 +90,16 @@ class WebPopularItemView extends StatelessWidget {
                 top: 0, bottom: 0, right: -10,
                 child: InkWell(
                   onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-                  child: Container(
-                    height: 40, width: 40, alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
-                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                  hoverColor: Colors.transparent,
+                  child: OnHover(
+                    child: Container(
+                      height: 40, width: 40, alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
+                      ),
+                      child: const Icon(Icons.arrow_forward_ios_sharp),
                     ),
-                    child: const Icon(Icons.arrow_forward_ios_sharp),
                   ),
                 ),
               ) : const SizedBox(),
@@ -229,7 +235,7 @@ class WebPopularItemView extends StatelessWidget {
               ),
             );
           },
-        ) : WebCampaignShimmer(enabled: itemList == null),
+        ) : WebCampaignShimmer(enabled: itemList == null, isPopular: isPopular),
       ],
     );
   }
@@ -237,7 +243,7 @@ class WebPopularItemView extends StatelessWidget {
 
 Widget itemCartWidget(BuildContext context, int index, ItemController itemController, List<Item> itemList) {
   return Padding(
-    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeExtraSmall),
+    padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeExtraSmall),
     child: OnHover(
       isItem: true,
       child: InkWell(
@@ -332,7 +338,8 @@ Widget itemCartWidget(BuildContext context, int index, ItemController itemContro
 
 class WebCampaignShimmer extends StatelessWidget {
   final bool enabled;
-  const WebCampaignShimmer({Key? key, required this.enabled}) : super(key: key);
+  final bool isPopular;
+  const WebCampaignShimmer({Key? key, required this.enabled, required this.isPopular}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -344,7 +351,7 @@ class WebCampaignShimmer extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-      itemCount: 8,
+      itemCount: isPopular ? 4 : 8,
       itemBuilder: (context, index){
         return Container(
           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
