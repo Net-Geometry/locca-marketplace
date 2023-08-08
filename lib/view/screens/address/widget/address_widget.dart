@@ -33,7 +33,7 @@ class AddressWidget extends StatelessWidget {
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             border: Border.all(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor, width: isSelected ? 0.5 : 0),
-            boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 5, spreadRadius: 1)],
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.start,
             children: [
@@ -61,9 +61,13 @@ class AddressWidget extends StatelessWidget {
                 ]),
               ),
 
+              fromAddress ? IconButton(
+                icon: const Icon(Icons.edit, color: Colors.blueGrey, size: 25),
+                onPressed: onEditPressed as void Function()?,
+              ) : const SizedBox(),
 
               fromAddress ? IconButton(
-                icon: Icon(Icons.delete_outline, color: Colors.red, size: ResponsiveHelper.isDesktop(context) ? 35 : 25),
+                icon: const Icon(Icons.delete_outline, color: Colors.red, size: 25),
                 onPressed: onRemovePressed as void Function()?,
               ) : const SizedBox(),
             ],

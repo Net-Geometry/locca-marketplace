@@ -25,6 +25,7 @@ class AddressScreen extends StatefulWidget {
 }
 
 class _AddressScreenState extends State<AddressScreen> {
+  final ScrollController scrollController = ScrollController();
 
   @override
   void initState() {
@@ -62,7 +63,8 @@ class _AddressScreenState extends State<AddressScreen> {
                 onRefresh: () async {
                   await locationController.getAddressList();
                 },
-                child: Scrollbar(child: SingleChildScrollView(
+                child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+                  controller: scrollController,
                   physics: const AlwaysScrollableScrollPhysics(),
                   child: Column(
                     children: [
