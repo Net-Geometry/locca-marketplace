@@ -334,29 +334,29 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
                   child: Column(children: [
 
-                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    Builder(
+                      builder: (context) {
+                       double? cost = PriceConverter.convertWithDiscount((price! * itemController.quantity!), discount, discountType);
+                       double withAddonCost = cost! + addonsCost;
+                        return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                          Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor)),
+                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      Row(children: [
-                        discount! > 0 ? Text(
-                          PriceConverter.convertPrice(
-                            (price * itemController.quantity!) + addonsCost,
-                          ), textDirection: TextDirection.ltr,
-                          style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
-                        ) : const SizedBox(),
-                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                        Text(
-                            PriceConverter.convertPrice(
+                          Row(children: [
+                            discount! > 0 ? PriceConverter.convertAnimationPrice(
                               (price * itemController.quantity!) + addonsCost,
-                              discount: discount, discountType: discountType,
-                            ),
-                            style: robotoBold.copyWith(color: Theme.of(context).primaryColor), textDirection: TextDirection.ltr,
-                          ),
+                              textStyle: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
+                            ) : const SizedBox(),
+                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      ]),
-                    ]),
+                            PriceConverter.convertAnimationPrice(
+                              withAddonCost,
+                              textStyle: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                            ),
+                          ]),
+                        ]);
+                      }
+                    ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     SafeArea(
