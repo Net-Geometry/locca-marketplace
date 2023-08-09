@@ -89,9 +89,8 @@ class DashboardScreenState extends State<DashboardScreen> {
   }
 
   Future<void> suggestAddressBottomSheet() async {
-
-    if(widget.fromSplash && Get.find<LocationController>().showLocationSuggestion) {
-      active = await Get.find<LocationController>().checkLocationActive();
+    active = await Get.find<LocationController>().checkLocationActive();
+    if(widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) {
       Future.delayed(const Duration(seconds: 1), () {
         showModalBottomSheet(
           context: context, isScrollControlled: true, backgroundColor: Colors.transparent,

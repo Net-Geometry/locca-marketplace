@@ -556,18 +556,25 @@ class LocationController extends GetxController implements GetxService {
     bool isActiveLocation = await Geolocator.isLocationServiceEnabled();
 
     if(isActiveLocation) {
-      AddressModel currentAddress = await getCurrentLocation(true);
-      AddressModel? selectedAddress = getUserAddress();
+      Position myPosition;
+      try {
+        myPosition = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
+      }catch(e) {
+        myPosition = Position(
+          latitude: double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lat ?? '0'),
+          longitude: double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
+          timestamp: DateTime.now(), accuracy: 1, altitude: 1, heading: 1, speed: 1, speedAccuracy: 1,
+        );
+      }
 
-      double? distance = await Get.find<OrderController>().getDistanceInKM(
-        LatLng(double.parse(currentAddress.latitude!), double.parse(currentAddress.longitude!)),
-        LatLng(double.parse(selectedAddress!.latitude!), double.parse(selectedAddress.longitude!)),
-        fromDashboard: true,
-      );
+      double distance = Geolocator.distanceBetween(
+        double.parse(getUserAddress()!.latitude!), double.parse(getUserAddress()!.longitude!), myPosition.latitude, myPosition.longitude,
+      ) / 1000;
+
       if (kDebugMode) {
         print('======== distance is : $distance');
       }
-      if(distance! > 1){
+      if(distance > 1){
         return true;
       }else{
         return false;
