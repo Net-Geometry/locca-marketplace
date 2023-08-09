@@ -5,10 +5,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_failed_dialog.dart';
@@ -46,8 +46,6 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
         selectedUrl = widget.addFundUrl!;
       }
     }
-
-    print('>>>>>selected url: ${selectedUrl}');
 
     _initData();
   }
@@ -98,7 +96,8 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
                 webViewController = controller;
               },
               onLoadStart: (controller, url) async {
-                _redirect(url.toString());
+                // _redirect(url.toString());
+                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString());
                 setState(() {
                   _isLoading = true;
                 });
@@ -118,7 +117,8 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
                 setState(() {
                   _isLoading = false;
                 });
-                _redirect(url.toString());
+                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString());
+                // _redirect(url.toString());
               },
               onProgressChanged: (controller, progress) {
                 if (progress == 100) {
@@ -154,42 +154,6 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
       return Get.dialog(const FundPaymentDialog());
     }
 
-  }
-
-  void _redirect(String url) {
-    if(_canRedirect) {
-      bool isSuccess = url.contains('success') && url.startsWith(AppConstants.baseUrl);
-      bool isFailed = url.contains('fail') && url.startsWith(AppConstants.baseUrl);
-      bool isCancel = url.contains('cancel') && url.startsWith(AppConstants.baseUrl);
-      if (isSuccess || isFailed || isCancel) {
-        _canRedirect = false;
-      }
-      if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-        if((widget.addFundUrl == '' && widget.addFundUrl!.isEmpty)){
-          if (isSuccess) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
-          } else if (isFailed || isCancel) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
-          }
-        }else{
-          if(isSuccess || isFailed || isCancel) {
-            print('-----route : ${Get.currentRoute.contains(RouteHelper.payment)}');
-            if(Get.currentRoute.contains(RouteHelper.payment)) {
-              Get.back();
-            }
-            Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
-          }
-        }
-      } else{
-        if (isSuccess) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
-        } else if (isFailed || isCancel) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(widget.orderModel.id.toString()));
-        }
-      }
-
-
-    }
   }
 
 }

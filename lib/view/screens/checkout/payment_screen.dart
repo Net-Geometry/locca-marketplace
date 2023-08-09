@@ -5,10 +5,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -38,11 +38,8 @@ class PaymentScreenState extends State<PaymentScreen> {
   @override
   void initState() {
     super.initState();
-    print('yhuue========> ${widget.addFundUrl}');
-    print('check========> ${widget.addFundUrl == '' } && ${widget.addFundUrl!.isEmpty}');
 
     if(!Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-      print('--------new module is off');
       selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
     }else{
       if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
@@ -52,7 +49,6 @@ class PaymentScreenState extends State<PaymentScreen> {
       }
     }
 
-    print('check url-----> $selectedUrl');
     _initData();
   }
 
@@ -168,8 +164,11 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nStarted: $url\n\n");
     }
-    _redirect(url.toString());
+    // _redirect(url.toString());
+    Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID);
+
   }
+
 
   @override
   Future onLoadStop(url) async {
@@ -177,7 +176,7 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nStopped: $url\n\n");
     }
-    _redirect(url.toString());
+    Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID);
   }
 
   @override
@@ -200,9 +199,9 @@ class MyInAppBrowser extends InAppBrowser {
 
   @override
   void onExit() {
-    if(_canRedirect) {
-      Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
-    }
+    // if(_canRedirect) {
+    //   Get.dialog(PaymentFailedDialog(orderID: orderID, orderAmount: orderAmount, maxCodOrderAmount: maxCodOrderAmount, orderType: orderType, isCashOnDelivery: isCashOnDelivery));
+    // }
     if (kDebugMode) {
       print("\n\nBrowser closed!\n\n");
     }
@@ -234,42 +233,5 @@ class MyInAppBrowser extends InAppBrowser {
     }
   }
 
-  void _redirect(String url) {
-    if(_canRedirect) {
-      bool isSuccess = url.contains('success') && url.contains(AppConstants.baseUrl);
-      bool isFailed = url.contains('fail') && url.contains(AppConstants.baseUrl);
-      bool isCancel = url.contains('cancel') && url.contains(AppConstants.baseUrl);
-      if (isSuccess || isFailed || isCancel) {
-        _canRedirect = false;
-        close();
-      }
-
-      if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-        if((addFundUrl == '' && addFundUrl!.isEmpty)){
-          if (isSuccess) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-          } else if (isFailed || isCancel) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-          }
-        } else{
-          if(isSuccess || isFailed || isCancel) {
-            print('-----route : ${Get.currentRoute.contains(RouteHelper.payment)}');
-            if(Get.currentRoute.contains(RouteHelper.payment)) {
-              Get.back();
-            }
-            Get.offNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
-          }
-        }
-      } else{
-        if (isSuccess) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-        } else if (isFailed || isCancel) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-        }
-      }
-
-
-    }
-  }
 
 }

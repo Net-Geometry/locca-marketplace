@@ -722,4 +722,48 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
+  void paymentRedirect({required String url, required bool canRedirect,
+    required Function onClose, required final String? addFundUrl, required final String orderID}) {
+
+    if(canRedirect) {
+      bool isSuccess = url.contains('success') && url.contains(AppConstants.baseUrl);
+      bool isFailed = url.contains('fail') && url.contains(AppConstants.baseUrl);
+      bool isCancel = url.contains('cancel') && url.contains(AppConstants.baseUrl);
+      if (isSuccess || isFailed || isCancel) {
+        canRedirect = false;
+        onClose();
+      }
+
+      if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
+        print('------step 1-----');
+        if((addFundUrl == '' && addFundUrl!.isEmpty)){
+          print('------step 2-----');
+          if (isSuccess) {
+            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          } else if (isFailed || isCancel) {
+            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          }
+        } else{
+          print('------step 3-----');
+          if(isSuccess || isFailed || isCancel) {
+            if(Get.currentRoute.contains(RouteHelper.payment)) {
+              Get.back();
+            }
+            Get.back();
+            Get.toNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
+          }
+        }
+      } else{
+        print('------step 4-----');
+        if (isSuccess) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        } else if (isFailed || isCancel) {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        }
+      }
+
+
+    }
+  }
+
 }
