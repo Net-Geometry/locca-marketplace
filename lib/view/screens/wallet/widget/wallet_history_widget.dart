@@ -99,7 +99,7 @@ class WalletHistoryWidget extends StatelessWidget {
             itemCount: walletController.transactionList!.length ,
             padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? 28 : 25),
             itemBuilder: (context, index) {
-              return HistoryItem(index: index,fromWallet: fromWallet, data: walletController.transactionList );
+              return HistoryItem(index: index, fromWallet: fromWallet, data: walletController.transactionList);
             },
           ) : NoDataScreen(text: 'no_data_found'.tr) : WalletShimmer(walletController: walletController),
 

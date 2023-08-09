@@ -21,10 +21,12 @@ class HistoryItem extends StatelessWidget {
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             fromWallet ? Row(children: [
 
-              data![index].transactionType == 'order_place' ? Image.asset(Images.debitIcon, height: 15, width: 15) : Image.asset(Images.creditIcon, height: 15, width: 15),
+              data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
+                  ? Image.asset(Images.debitIcon, height: 15, width: 15)
+                  : Image.asset(Images.creditIcon, height: 15, width: 15),
               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-              Text(data![index].transactionType == 'order_place'
+              Text(data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
                   ? '- ${PriceConverter.convertPrice(data![index].debit! + data![index].adminBonus!)}'
                   : '+ ${PriceConverter.convertPrice(data![index].credit! + data![index].adminBonus!)}',
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault), maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
@@ -63,8 +65,8 @@ class HistoryItem extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              fromWallet ? data![index].transactionType == 'order_place' ? 'debit'.tr : 'credit'.tr : data![index].transactionType == 'point_to_wallet' ? 'debit'.tr : 'credit'.tr,
-              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: fromWallet ? data![index].transactionType == 'order_place'
+              fromWallet ? data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment' ? 'debit'.tr : 'credit'.tr : data![index].transactionType == 'point_to_wallet' ? 'debit'.tr : 'credit'.tr,
+              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: fromWallet ? data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
                   ? Colors.red : Colors.green : data![index].transactionType == 'point_to_wallet' ? Colors.red : Colors.green),
               maxLines: 1, overflow: TextOverflow.ellipsis,
             ),
