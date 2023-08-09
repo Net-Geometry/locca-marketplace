@@ -173,44 +173,7 @@ class OrderCalculationWidget extends StatelessWidget {
                         '(+) ${PriceConverter.convertPrice(deliveryCharge)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                       ) : Text('free'.tr, style: robotoRegular.copyWith( fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
                     ]),
-                    SizedBox(height: order.paymentMethod == 'partial_payment' ? Dimensions.paddingSizeSmall : 0),
 
-                    order.paymentMethod == 'partial_payment' ? DottedBorder(
-                      color: Theme.of(context).primaryColor,
-                      strokeWidth: 1,
-                      strokeCap: StrokeCap.butt,
-                      dashPattern: const [8, 5],
-                      padding: const EdgeInsets.all(8),
-                      borderType: BorderType.RRect,
-                      radius: const Radius.circular(Dimensions.radiusDefault),
-                      child: Ink(
-                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                        color: Theme.of(context).primaryColor.withOpacity(0.05),
-                        child: Column(children: [
-
-                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text('paid_by_wallet'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                            Text(
-                              PriceConverter.convertPrice(order.payments![0].amount),
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                            ),
-                          ]),
-                          const SizedBox(height: 10),
-
-                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                            Text(
-                              '${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})',
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                            ),
-                            Text(
-                              PriceConverter.convertPrice(order.payments![1].amount),
-                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
-                            ),
-                          ]),
-
-                        ]),
-                      ),
-                    ) : const SizedBox(),
                   ]),
                 ],
               ),
@@ -221,7 +184,58 @@ class OrderCalculationWidget extends StatelessWidget {
               child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
             ),
 
-            Padding(
+            order.paymentMethod == 'partial_payment' ? Container(
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor.withOpacity(0.05),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                ),
+                child: DottedBorder(
+                  color: Theme.of(context).primaryColor,
+                  strokeWidth: 1,
+                  strokeCap: StrokeCap.butt,
+                  dashPattern: const [8, 5],
+                  padding: const EdgeInsets.all(8),
+                  borderType: BorderType.RRect,
+                  radius: const Radius.circular(Dimensions.radiusDefault),
+                  child: Column(children: [
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('total_amount'.tr, style: robotoMedium.copyWith(
+                        fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor,
+                      )),
+                      Text(
+                        PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
+                        style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.fontSizeDefault, color: Theme.of(context).primaryColor),
+                      ),
+                    ]),
+                    const SizedBox(height: 10),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('paid_by_wallet'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                      Text(
+                        PriceConverter.convertPrice(order.payments![0].amount),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      ),
+                    ]),
+                    const SizedBox(height: 10),
+
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text(
+                        '${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})',
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      ),
+                      Text(
+                        PriceConverter.convertPrice(order.payments![1].amount),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                      ),
+                    ]),
+
+                  ]),
+                ),
+              ),
+            ) : Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
               child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text('total_amount'.tr, style: robotoMedium.copyWith(
