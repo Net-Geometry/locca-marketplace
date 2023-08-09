@@ -59,7 +59,7 @@ class TipsWidget extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
         isSuggested && !ResponsiveHelper.isDesktop(context) ? Text(
-          'most_tipped'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+          'most_tipped'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
         ) : const SizedBox(),
       ]),
     );

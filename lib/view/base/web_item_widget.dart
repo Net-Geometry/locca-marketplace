@@ -4,6 +4,7 @@ import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -13,6 +14,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
+import 'package:sixam_mart/view/base/not_available_widget.dart';
+import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
@@ -38,17 +41,17 @@ class WebItemWidget extends StatelessWidget {
     bool desktop = ResponsiveHelper.isDesktop(context);
     double? discount;
     String? discountType;
-    // bool isAvailable;
+    bool isAvailable;
     if(isStore) {
       discount = store!.discount != null ? store!.discount!.discount : 0;
       discountType = store!.discount != null ? store!.discount!.discountType : 'percent';
       // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
       // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
-      // isAvailable = store!.open == 1 && store!.active!;
+      isAvailable = store!.open == 1 && store!.active!;
     }else {
       discount = (item!.storeDiscount == 0 || isCampaign) ? item!.discount : item!.storeDiscount;
       discountType = (item!.storeDiscount == 0 || isCampaign) ? item!.discountType : 'percent';
-      // isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
+      isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
     }
 
     return InkWell(
@@ -108,9 +111,13 @@ class WebItemWidget extends StatelessWidget {
                     ),
 
                     DiscountTag(
-                      discount: item!.discount, discountType: item!.discountType,
-                      inLeft: true,
+                      discount: discount, discountType: discountType,
+                      freeDelivery: isStore ? store!.freeDelivery : false,
                     ),
+
+                    !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
+
+                    isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
                   ]),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
 

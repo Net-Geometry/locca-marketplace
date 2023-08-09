@@ -58,6 +58,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   void initCall(){
     if(_isLoggedIn) {
+      Get.find<OrderController>().getDmTipMostTapped();
       Get.find<ParcelController>().setPaymentIndex(-1, false);
       Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
       Get.find<ParcelController>().setPayerIndex(0, false);
