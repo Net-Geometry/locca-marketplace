@@ -1026,7 +1026,8 @@
   "please_enter_the_phone_number" : "ফোন নম্বর লিখুন",
   "select" : "নির্বাচিত",
   "you_can_not_add_zero_amount_in_wallet" : "আপনি ওয়ালেটে শূন্য পরিমাণ যোগ করতে পারবেন না",
-  "special_offers" : "Special Offers",
-  "due_amount" : "Due amount",
-  "you_can_not_add_less_then_zero_amount_in_wallet" : "You can't add less then zero amount in wallet"
+  "special_offers" : "বিশেষ অফার",
+  "due_amount" : "বাকি টাকা",
+  "you_can_not_add_less_then_zero_amount_in_wallet" : "আপনি ওয়ালেটে শূন্যের চেয়ে কম পরিমাণ যোগ করতে পারবেন না",
+  "store_url_copied" : "স্টোর ইউআরএল কপি করা হয়েছে"
 }

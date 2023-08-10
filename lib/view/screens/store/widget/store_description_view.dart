@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -123,7 +124,10 @@ class StoreDescriptionView extends StatelessWidget {
                 String protocol = html.window.location.protocol;
                 String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
 
-                Share.share(shareUrl);
+                // Share.share(shareUrl);
+                Clipboard.setData(ClipboardData(text: shareUrl));
+                showCustomSnackBar('store_url_copied'.tr, isError: false);
+
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -131,7 +135,7 @@ class StoreDescriptionView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: const Icon(Icons.share, size: 24, color: Colors.white),
+                child: const Icon(Icons.copy_rounded, size: 24, color: Colors.white),
               ),
             ),
           ]),

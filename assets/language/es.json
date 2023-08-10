@@ -1026,7 +1026,8 @@
   "please_enter_the_phone_number": "Por favor ingresa el número de teléfono",
   "select": "Seleccionar",
   "you_can_not_add_zero_amount_in_wallet": "No puedes agregar un monto de cero en la billetera",
-  "special_offers" : "Special Offers",
-  "due_amount" : "Due amount",
-  "you_can_not_add_less_then_zero_amount_in_wallet" : "You can't add less then zero amount in wallet"
+  "special_offers" : "Ofertas especiales",
+  "due_amount" : "Cantidad debida",
+  "you_can_not_add_less_then_zero_amount_in_wallet" : "No puede agregar una cantidad inferior a cero en la billetera",
+  "store_url_copied" : "URL de la tienda copiada"
 }
