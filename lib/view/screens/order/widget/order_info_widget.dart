@@ -18,6 +18,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/delivery_details.dart';
+import 'package:sixam_mart/view/screens/order/widget/order_banner_view.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 import 'package:sixam_mart/view/screens/store/widget/review_dialog.dart';
@@ -37,78 +38,26 @@ class OrderInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Stack(children: [
 
-      Column( children: [
-        DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation! ? ongoing ? Column(children: [
-
-          ClipRRect(borderRadius: BorderRadius.circular(10), child: Image.asset(
-            order.orderStatus == 'pending' ? Images.pendingFoodOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
-                ? Images.preparingFoodOrderDetails : Images.ongoingAnimation, fit: BoxFit.contain, height: 200,
-          )),
-          const SizedBox(height: Dimensions.paddingSizeDefault),
-
-          Text('your_food_will_delivered_within'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).disabledColor)),
-          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-          Center(
-            child: Row(mainAxisSize: MainAxisSize.min, children: [
-
-              Text(
-                DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt) < 5 ? '1 - 5'
-                    : '${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)-5} '
-                    '- ${DateConverter.differenceInMinute(order.store!.deliveryTime, order.createdAt, order.processingTime, order.scheduleAt)}',
-                style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge), textDirection: TextDirection.ltr,
-              ),
-              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-              Text('min'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor)),
-            ]),
-          ),
-          const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-        ]) : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 150, width: double.infinity) : const SizedBox(),
-
-        parcel ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity) : Center(child: CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}/${order.parcelCategory!.image}', height: 160)) : const SizedBox(),
-
-        prescriptionOrder ? ongoing ? Image.asset(
-            order.orderStatus == 'pending' ? Images.pendingOrderDetails : (order.orderStatus == 'confirmed' || order.orderStatus == 'processing' || order.orderStatus == 'handover')
-                ? Images.preparingGroceryOrderDetails : Images.ongoingAnimation, height: 160, width: double.infinity)
-            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-            : const SizedBox(),
-
-        orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery'
-            ? (ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-            : const SizedBox(),
-
-        orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy'
-            ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-            : const SizedBox(),
-
-        orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce'
-            ?(ongoing && order.orderStatus == 'pending') ? Image.asset(Images.pendingOrderDetails, height: 160, width: double.infinity)
-            : CustomImage(image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}/${order.store!.coverPhoto}', height: 160, width: double.infinity)
-            : const SizedBox(),
-
-      ]),
-
-
+      !ResponsiveHelper.isDesktop(context) ? OrderBannerView(
+        order: order, orderController: orderController, ongoing: ongoing,
+        parcel: parcel, prescriptionOrder: prescriptionOrder,
+      ) : const SizedBox(),
 
 
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
-              ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
-              && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
-              && order.orderStatus != 'refund_request_canceled' ) ? 280 : 140 :
-          parcel || prescriptionOrder || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery')
-              || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce')
-              || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy')
-              ? 140 : 0),
+          // ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          // ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
+          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeExtraLarge) : const SizedBox(),
 
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+        !ResponsiveHelper.isDesktop(context) ? SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+            ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
+            && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
+            && order.orderStatus != 'refund_request_canceled' ) ? 280 : 140 :
+        parcel || prescriptionOrder || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'grocery')
+            || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'ecommerce')
+            || (orderController.orderDetails!.isNotEmpty && orderController.orderDetails![0].itemDetails!.moduleType == 'pharmacy')
+            ? 140 : 0) : const SizedBox(),
 
           Container(
             decoration: BoxDecoration(
@@ -119,8 +68,14 @@ class OrderInfoWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
-              !ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
-              !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeLarge) :  const SizedBox(),
+              ResponsiveHelper.isDesktop(context) ? OrderBannerView(
+                order: order, orderController: orderController, ongoing: ongoing,
+                parcel: parcel, prescriptionOrder: prescriptionOrder,
+              ) : const SizedBox(),
+              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+
+              Text('general_info'.tr, style: robotoMedium),
+              const SizedBox(height: Dimensions.paddingSizeLarge),
 
               Row(children: [
                 Text(parcel ? 'delivery_id'.tr : 'order_id'.tr, style: robotoRegular),

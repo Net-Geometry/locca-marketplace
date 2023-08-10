@@ -171,7 +171,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         orderController: orderController,
                       ),
                     ),
-                    const SizedBox(width: Dimensions.paddingSizeSmall),
+                    const SizedBox(width: Dimensions.paddingSizeLarge),
 
                     Expanded(
                       flex: 4,

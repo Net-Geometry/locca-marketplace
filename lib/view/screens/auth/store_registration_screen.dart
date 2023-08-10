@@ -80,6 +80,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       _tabs.add(Tab(text: language.value));
     });
 
+    if(Get.find<AuthController>().showPassView){
+      Get.find<AuthController>().showHidePass(isUpdate: false);
+    }
+
   }
 
   @override

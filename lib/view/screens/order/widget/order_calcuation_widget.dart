@@ -215,7 +215,7 @@ class OrderCalculationWidget extends StatelessWidget {
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('paid_by_wallet'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text(
-                        PriceConverter.convertPrice(order.payments![0].amount),
+                        PriceConverter.convertPrice(order.payments?[0].amount ?? 0),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
                     ]),
@@ -223,11 +223,11 @@ class OrderCalculationWidget extends StatelessWidget {
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(
-                        '${'due_amount'.tr} (${order.payments![1].paymentMethod?.tr})',
+                        '${'due_amount'.tr} (${order.payments?[1].paymentMethod?.tr})',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
                       Text(
-                        PriceConverter.convertPrice(order.payments![1].amount),
+                        PriceConverter.convertPrice(order.payments?[1].amount ?? 0),
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
                     ]),
