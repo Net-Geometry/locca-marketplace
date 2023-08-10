@@ -198,16 +198,16 @@ class WebTopSection extends StatelessWidget {
 
               storeId != null ? DeliveryOptionButton(
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge,
-                isFree: storeController.store!.freeDelivery, fromWeb: true,
+                isFree: storeController.store!.freeDelivery, fromWeb: true, total: total,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
                 Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && storeController.store!.delivery! ? DeliveryOptionButton(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge,
-                  isFree: storeController.store!.freeDelivery,  fromWeb: true,
+                  isFree: storeController.store!.freeDelivery,  fromWeb: true, total: total,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 Get.find<SplashController>().configModel!.takeawayStatus == 1 && storeController.store!.takeAway! ? DeliveryOptionButton(
-                  value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,  fromWeb: true,
+                  value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,  fromWeb: true, total: total,
                 ) : const SizedBox(),
               ]),
               ),

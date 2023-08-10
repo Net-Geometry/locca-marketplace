@@ -12,7 +12,8 @@ class DeliveryOptionButton extends StatefulWidget {
   final double? charge;
   final bool? isFree;
   final bool fromWeb;
-  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree, this.fromWeb = false}) : super(key: key);
+  final double total;
+  const DeliveryOptionButton({Key? key, required this.value, required this.title, required this.charge, required this.isFree, this.fromWeb = false, required this.total}) : super(key: key);
 
   @override
   State<DeliveryOptionButton> createState() => _DeliveryOptionButtonState();
@@ -38,6 +39,23 @@ class _DeliveryOptionButtonState extends State<DeliveryOptionButton> {
           onTap: () {
             orderController.setOrderType(widget.value);
             orderController.setInstruction(-1);
+
+            if(orderController.orderType == 'take_away') {
+              if(orderController.isPartialPay) {
+                double tips = 0;
+                try{
+                  tips = double.parse(orderController.tipController.text);
+                } catch(_) {}
+                orderController.checkBalanceStatus(widget.total, widget.charge! + tips);
+              }
+            } else {
+              if(orderController.isPartialPay){
+                orderController.changePartialPayment();
+              } else {
+                orderController.setPaymentMethod(-1);
+              }
+
+            }
           },
           child: Container(
             decoration: BoxDecoration(
