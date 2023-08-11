@@ -195,16 +195,23 @@ class LocationController extends GetxController implements GetxService {
   }
 
   Future<void> syncZoneData() async {
+    print('-------here--------');
     ZoneResponseModel response = await getZone(getUserAddress()!.latitude, getUserAddress()!.longitude, false, updateInAddress: true);
-    AddressModel address = getUserAddress()!;
-    address.zoneId = response.zoneIds[0];
-    address.zoneIds = [];
-    address.zoneIds!.addAll(response.zoneIds);
-    address.zoneData = [];
-    address.zoneData!.addAll(response.zoneData);
-    address.areaIds = [];
-    address.areaIds!.addAll(response.areaIds);
-    await saveUserAddress(address);
+    print('----------- mmmm ----- > : ${response.zoneIds}');
+    if(response.zoneIds.isEmpty) {
+      await saveUserAddress(AddressModel());
+      Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.splash));
+    } else {
+      AddressModel address = getUserAddress()!;
+      address.zoneId = response.zoneIds[0];
+      address.zoneIds = [];
+      address.zoneIds!.addAll(response.zoneIds);
+      address.zoneData = [];
+      address.zoneData!.addAll(response.zoneData);
+      address.areaIds = [];
+      address.areaIds!.addAll(response.areaIds);
+      await saveUserAddress(address);
+    }
     update();
   }
 
@@ -431,7 +438,9 @@ class LocationController extends GetxController implements GetxService {
     }
     await Get.find<LocationController>().saveUserAddress(address);
     if(Get.find<AuthController>().isLoggedIn()) {
-      await Get.find<WishListController>().getWishList();
+      if(Get.find<SplashController>().module != null) {
+        await Get.find<WishListController>().getWishList();
+      }
       Get.find<AuthController>().updateZone();
     }
     HomeScreen.loadData(true);

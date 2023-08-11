@@ -101,7 +101,9 @@ class _MyAppState extends State<MyApp> {
       if (isSuccess) {
         if (Get.find<AuthController>().isLoggedIn()) {
           Get.find<AuthController>().updateToken();
-          await Get.find<WishListController>().getWishList();
+          if(Get.find<SplashController>().module != null) {
+            await Get.find<WishListController>().getWishList();
+          }
         }
       }
     });

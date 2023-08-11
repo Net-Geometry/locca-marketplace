@@ -183,7 +183,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                   onPressed: (){
                     if(inputAmountController.text.isEmpty){
                       showCustomSnackBar('please_provide_transfer_amount'.tr);
-                    }else if(double.parse(inputAmountController.text) < 0){
+                    }else if(double.parse(inputAmountController.text) <= 0){
                       showCustomSnackBar('you_can_not_add_less_then_zero_amount_in_wallet'.tr);
                     }else if(inputAmountController.text == '0'){
                       showCustomSnackBar('you_can_not_add_zero_amount_in_wallet'.tr);

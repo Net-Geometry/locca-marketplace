@@ -99,6 +99,9 @@ class AddressBottomSheet extends StatelessWidget {
                           AddressModel address = await Get.find<LocationController>().getCurrentLocation(true);
                           ZoneResponseModel response = await locationController.getZone(address.latitude, address.longitude, false);
                           if(response.isSuccess) {
+                            if(ResponsiveHelper.isDesktop(Get.context)) {
+                              Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
+                            }
                             locationController.saveAddressAndNavigate(
                               address, false, '', false, ResponsiveHelper.isDesktop(Get.context),
                             );

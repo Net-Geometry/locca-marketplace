@@ -131,7 +131,9 @@ class SplashController extends GetxController implements GetxService {
       Get.find<CartController>().getCartData();
     }
     if(Get.find<AuthController>().isLoggedIn()) {
-      Get.find<WishListController>().getWishList();
+      if(Get.find<SplashController>().module != null) {
+         Get.find<WishListController>().getWishList();
+      }
     }
     if(notify) {
       update();

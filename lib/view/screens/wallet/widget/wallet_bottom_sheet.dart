@@ -102,9 +102,8 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
 
               SizedBox( height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
 
-              GetBuilder<WalletController>(
-                  builder: (walletController) {
-                    return CustomButton(
+              GetBuilder<WalletController>(builder: (walletController) {
+                return CustomButton(
                       width: ResponsiveHelper.isDesktop(context) ? 136 : context.width/3, isBold: false,
                       buttonText: widget.fromWallet ? 'add_fund'.tr : 'convert'.tr, radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : 50,
                       isLoading: walletController.isLoading,
@@ -139,8 +138,7 @@ class _WalletBottomSheetState extends State<WalletBottomSheet> {
 
                       },
                     );
-                  }
-              ),
+              }),
             ]),
           ),
         ),
