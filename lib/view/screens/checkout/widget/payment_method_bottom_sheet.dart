@@ -119,7 +119,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           },
                         ),
                       ) : const SizedBox(),
-                      SizedBox(width: widget.isCashOnDeliveryActive && notHideCod ? Dimensions.paddingSizeLarge : 0),
+                      SizedBox(width: widget.storeId == null && widget.isWalletActive && notHideWallet ? Dimensions.paddingSizeLarge : 0),
 
                       widget.storeId == null && widget.isWalletActive && notHideWallet ? Expanded(
                         child: PaymentButtonNew(

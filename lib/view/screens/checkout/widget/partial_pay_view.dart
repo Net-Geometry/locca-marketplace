@@ -17,6 +17,7 @@ class PartialPayView extends StatelessWidget {
     return GetBuilder<OrderController>(
       builder: (orderController) {
         return Get.find<SplashController>().configModel!.partialPaymentStatus!
+        && Get.find<SplashController>().configModel!.customerWalletStatus == 1
         && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
           duration: const Duration(seconds: 2),
           decoration: BoxDecoration(
