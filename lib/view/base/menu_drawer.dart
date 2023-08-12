@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -181,7 +182,7 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
   }
 
   Widget _buildContent() {
-    return Align(alignment: Alignment.topRight, child: Container(
+    return Align(alignment: Get.find<LocalizationController>().isLtr ? Alignment.topRight : Alignment.topLeft, child: Container(
       width: 300,
       decoration: BoxDecoration(color: Theme.of(context).cardColor),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
