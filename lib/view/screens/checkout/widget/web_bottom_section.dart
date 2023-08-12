@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -123,6 +124,24 @@ class WebBottomSection extends StatelessWidget {
                   style: robotoRegular, textDirection: TextDirection.ltr,
                 ),
               ]) : const SizedBox(),
+              SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
+
+              orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('paid_by_wallet'.tr, style: robotoRegular),
+                Text('(-) ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!)}', style: robotoRegular, textDirection: TextDirection.ltr),
+              ]) : const SizedBox(),
+              SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
+
+              orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text(
+                  'due_payment'.tr,
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
+                ),
+                PriceConverter.convertAnimationPrice(
+                  orderController.viewTotalPrice,
+                  textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
+                )
+              ]) : const SizedBox(),
 
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -181,10 +200,14 @@ class WebBottomSection extends StatelessWidget {
                   ),
                 ],
               ),
-              Text(
-                PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              PriceConverter.convertAnimationPrice(
+                orderController.viewTotalPrice,
+                textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: orderController.isPartialPay ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
               ),
+              // Text(
+              //   PriceConverter.convertPrice(orderController.viewTotalPrice), textDirection: TextDirection.ltr,
+              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+              // ),
             ]) : const SizedBox(),
           ]),
         ),

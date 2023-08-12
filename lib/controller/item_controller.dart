@@ -421,7 +421,7 @@ class ItemController extends GetxController implements GetxService {
       }
     }
     initData(_item, null);
-    setExistInCart(item, notify: false);
+    setExistInCart(_item, notify: true);
   }
 
   void setSelect(int select, bool notify){

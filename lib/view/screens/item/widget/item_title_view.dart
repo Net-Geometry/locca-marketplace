@@ -55,10 +55,12 @@ class ItemTitleView extends StatelessWidget {
             Expanded(
               child: Row(
                 children: [
-                  Text(
-                    item?.name ?? '',
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge),
-                    maxLines: 2, overflow: TextOverflow.ellipsis,
+                  Flexible(
+                    child: Text(
+                      item?.name ?? '',
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeOverLarge),
+                      maxLines: 2, overflow: TextOverflow.ellipsis,
+                    ),
                   ),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
@@ -71,6 +73,7 @@ class ItemTitleView extends StatelessWidget {
                 ],
               ),
             ),
+            const SizedBox(width: Dimensions.paddingSizeSmall),
 
             Container(
               padding: const EdgeInsets.all(8), alignment: Alignment.center,

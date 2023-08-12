@@ -62,20 +62,22 @@ class _ProfileScreenState extends State<ProfileScreen> {
                   child: Center(
                     child: Column(children: [
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraLarge),
-                        child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          !ResponsiveHelper.isDesktop(context) ? IconButton(
-                            onPressed: () => Get.back(),
-                            icon: const Icon(Icons.arrow_back_ios),
-                          ) : const SizedBox(),
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+                        child: SafeArea(
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            !ResponsiveHelper.isDesktop(context) ? IconButton(
+                              onPressed: () => Get.back(),
+                              icon: const Icon(Icons.arrow_back_ios),
+                            ) : const SizedBox(),
 
-                          Text('profile'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                          const SizedBox(width: 50),
-                        ]),
+                            Text('profile'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                            const SizedBox(width: 50),
+                          ]),
+                        ),
                       ),
 
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge, vertical: Dimensions.paddingSizeExtremeLarge),
+                        padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtremeLarge, right: Dimensions.paddingSizeExtremeLarge, bottom: Dimensions.paddingSizeLarge),
                         child: Row(children: [
 
                           ClipOval(child: CustomImage(

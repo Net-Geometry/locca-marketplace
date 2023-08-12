@@ -94,13 +94,13 @@ class CouponCard extends StatelessWidget {
               Row(children: [
                 Text(
                   '*${'min_purchase'.tr} ',
-                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall),
                   maxLines: 2, overflow: TextOverflow.ellipsis,
                 ),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text(
                   PriceConverter.convertPrice(couponController.couponList![index].minPurchase),
-                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall),
                   maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                 ),
               ]),

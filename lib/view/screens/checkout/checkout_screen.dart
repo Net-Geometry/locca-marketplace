@@ -867,7 +867,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             ]) : const SizedBox(),
             SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
 
-            (ResponsiveHelper.isDesktop(context) || orderController.isPartialPay) ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            orderController.isPartialPay ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(
                 'due_payment'.tr,
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),

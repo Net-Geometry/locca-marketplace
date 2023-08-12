@@ -20,7 +20,8 @@ class LocationSearchDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final TextEditingController controller = TextEditingController();
 
-    return Scrollable(viewportBuilder: (context,viewPortOffset) => Container(
+    return Container(
+      width: 500,
       margin: EdgeInsets.only(
         top: ResponsiveHelper.isDesktop(context) ? 180 : 0,
       ),
@@ -82,6 +83,6 @@ class LocationSearchDialog extends StatelessWidget {
           },
         )),
       ),
-    ));
+    );
   }
 }

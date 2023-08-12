@@ -99,6 +99,7 @@ class CouponSection extends StatelessWidget {
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 border: Border.all(color: Theme.of(context).primaryColor, width: 0.2),
               ),
+              padding: const EdgeInsets.only(left: 5),
               child: Row(children: [
                 Expanded(
                   child: SizedBox(
