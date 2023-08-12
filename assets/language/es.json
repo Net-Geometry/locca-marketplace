@@ -1031,5 +1031,6 @@
   "you_can_not_add_less_then_zero_amount_in_wallet" : "No puede agregar una cantidad inferior a cero en la billetera",
   "store_url_copied" : "URL de la tienda copiada",
   "read_less" : "Read less",
-  "read_more" : "Read more"
+  "read_more" : "Read more",
+  "no_payment_method_is_available" : "No payment method is available"
 }

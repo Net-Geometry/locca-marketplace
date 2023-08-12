@@ -20,7 +20,7 @@ class BonusBanner extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             SizedBox(
-              height: ResponsiveHelper.isDesktop(context) ? 110 : 95,
+              height: ResponsiveHelper.isDesktop(context) ? 110 : 105,
               child: CarouselSlider.builder(
                 options: CarouselOptions(
                   autoPlay: true,

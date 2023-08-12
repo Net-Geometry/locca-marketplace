@@ -39,7 +39,7 @@ class PopularItemView extends StatelessWidget {
           ),
 
           SizedBox(
-            height: 90,
+            height: Get.find<LocalizationController>().isLtr ? 90 : 100,
             child: itemList != null ? ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
@@ -56,7 +56,7 @@ class PopularItemView extends StatelessWidget {
                     child: Stack(
                       children: [
                         Container(
-                          height: 90, width: 250,
+                          height: Get.find<LocalizationController>().isLtr ? 90 : 100, width: 250,
                           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                           decoration: BoxDecoration(
                             color: Theme.of(context).cardColor,

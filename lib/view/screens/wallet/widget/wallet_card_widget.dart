@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -89,7 +90,8 @@ class WalletCardWidget extends StatelessWidget {
               ),
 
               fromWallet && Get.find<SplashController>().configModel!.addFundStatus! ? Positioned(
-                top: 30, right: 20,
+                top: 30, right: Get.find<LocalizationController>().isLtr ? 20 : null,
+                left: Get.find<LocalizationController>().isLtr ? null : 10,
                 child: InkWell(
                   onTap: (){
                     Get.dialog(

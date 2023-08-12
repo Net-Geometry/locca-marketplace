@@ -1031,5 +1031,6 @@
   "you_can_not_add_less_then_zero_amount_in_wallet" : "আপনি ওয়ালেটে শূন্যের চেয়ে কম পরিমাণ যোগ করতে পারবেন না",
   "store_url_copied" : "স্টোর ইউআরএল কপি করা হয়েছে",
   "read_less" : "Read less",
-  "read_more" : "Read more"
+  "read_more" : "Read more",
+  "no_payment_method_is_available" : "No payment method is available"
 }

@@ -421,7 +421,7 @@ class ItemController extends GetxController implements GetxService {
       }
     }
     initData(_item, null);
-    setExistInCart(_item, notify: true);
+    setExistInCart(_item, notify: ResponsiveHelper.isDesktop(Get.context));
   }
 
   void setSelect(int select, bool notify){

@@ -134,7 +134,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                 ]) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                walletController.amountEmpty ? ListView.builder(
+                walletController.amountEmpty ? Get.find<SplashController>().configModel!.activePaymentMethodList!.isNotEmpty ? ListView.builder(
                     itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -174,7 +174,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                           ]),
                         ),
                       );
-                    }) : const SizedBox(),
+                    }) : Text('no_payment_method_is_available'.tr, style: robotoMedium) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomButton(
