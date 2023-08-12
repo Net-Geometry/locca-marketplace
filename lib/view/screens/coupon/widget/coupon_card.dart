@@ -80,7 +80,7 @@ class CouponCard extends StatelessWidget {
 
               Text(
                 '${couponController.couponList![index].title}',
-                style: robotoRegular,
+                style: robotoRegular, textDirection: TextDirection.ltr,
                 maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),

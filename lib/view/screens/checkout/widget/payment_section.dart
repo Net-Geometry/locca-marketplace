@@ -30,7 +30,6 @@ class PaymentSection extends StatelessWidget {
               builder: (con) => PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
                 isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-                isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
               ),
             );
           },
@@ -63,12 +62,11 @@ class PaymentSection extends StatelessWidget {
           )
 
         ]) : const SizedBox() : InkWell(
-          onTap: (){
+          onTap: () {
             if(ResponsiveHelper.isDesktop(context) && orderController.paymentMethodIndex == -1){
               Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
                 isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-                isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
               )));
             }
           },
@@ -86,25 +84,25 @@ class PaymentSection extends StatelessWidget {
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
             Expanded(
-                child: Row(children: [
-                  Text(
-                    orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
-                        : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
-                        : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
-                        : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
-                    style: robotoMedium.copyWith(
-                      fontSize: Dimensions.fontSizeSmall,
-                      color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
-                          : orderController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
-                          : Theme.of(context).disabledColor,
-                    ),
+              child: Row(children: [
+                Text(
+                  orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
+                      : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
+                      : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                      : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
+                  style: robotoMedium.copyWith(
+                    fontSize: Dimensions.fontSizeSmall,
+                    color: !ResponsiveHelper.isDesktop(context) ? Theme.of(context).disabledColor
+                        : orderController.paymentMethodIndex == -1 ? Theme.of(context).primaryColor
+                        : Theme.of(context).disabledColor,
                   ),
+                ),
 
-                  orderController.paymentMethodIndex == -1 && !ResponsiveHelper.isDesktop(context) ? Padding(
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                    child: Icon(Icons.error, size: 16, color: Theme.of(context).colorScheme.error),
-                  ) : const SizedBox(),
-                ])
+                orderController.paymentMethodIndex == -1 && !ResponsiveHelper.isDesktop(context) ? Padding(
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                  child: Icon(Icons.error, size: 16, color: Theme.of(context).colorScheme.error),
+                ) : const SizedBox(),
+              ])
             ),
             orderController.paymentMethodIndex != -1 ? PriceConverter.convertAnimationPrice(
               orderController.viewTotalPrice,
@@ -121,7 +119,6 @@ class PaymentSection extends StatelessWidget {
                 Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                   isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
                   isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-                  isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
                 )));
               },
               child: Image.asset(Images.paymentSelect, height: 24, width: 24),

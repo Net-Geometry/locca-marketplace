@@ -913,13 +913,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
-          if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-            selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-                .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
-          }else{
-            selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-                .userInfoModel!.id}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
-          }
+          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+              .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
@@ -988,7 +984,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                 isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
-                isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
               )));
             }else{
               showModalBottomSheet(
@@ -996,7 +991,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 builder: (con) => PaymentMethodBottomSheet(
                   isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
                   isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
-                  isNewPluginGetWays: Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!,
                 ),
               );
             }

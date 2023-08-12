@@ -735,16 +735,13 @@ class OrderController extends GetxController implements GetxService {
       }
 
       if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-        print('------step 1-----');
         if((addFundUrl == '' && addFundUrl!.isEmpty)){
-          print('------step 2-----');
           if (isSuccess) {
             Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
           } else if (isFailed || isCancel) {
             Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
           }
         } else{
-          print('------step 3-----');
           if(isSuccess || isFailed || isCancel) {
             if(Get.currentRoute.contains(RouteHelper.payment)) {
               Get.back();
@@ -754,7 +751,6 @@ class OrderController extends GetxController implements GetxService {
           }
         }
       } else{
-        print('------step 4-----');
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         } else if (isFailed || isCancel) {

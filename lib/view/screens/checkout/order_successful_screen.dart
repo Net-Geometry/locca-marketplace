@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -121,7 +122,10 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
                 Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: CustomButton(buttonText: 'back_to_home'.tr, onPressed: () => Get.offAllNamed(RouteHelper.getInitialRoute())),
+                  child: CustomButton(buttonText: 'back_to_home'.tr, onPressed: () {
+                    Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+                    Get.offAllNamed(RouteHelper.getInitialRoute());
+                  }),
                 ),
               ]))),
             ),

@@ -39,14 +39,10 @@ class PaymentScreenState extends State<PaymentScreen> {
   void initState() {
     super.initState();
 
-    if(!Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}';
-    }else{
-      if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
-        selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
-      } else{
-        selectedUrl = widget.addFundUrl!;
-      }
+    if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+    } else{
+      selectedUrl = widget.addFundUrl!;
     }
 
     _initData();
