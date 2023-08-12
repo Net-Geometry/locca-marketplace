@@ -57,7 +57,13 @@ class _AddressScreenState extends State<AddressScreen> {
           floatingActionButtonLocation: ResponsiveHelper.isDesktop(context) ? FloatingActionButtonLocation.centerFloat : null,
           body: Container(
             height: context.height,
-            decoration: const BoxDecoration(image: DecorationImage(image: AssetImage(Images.city), alignment: Alignment.bottomCenter)),
+            decoration: BoxDecoration(image: DecorationImage(
+                image: AssetImage(ResponsiveHelper.isDesktop(context) ? Images.addressCity : Images.city),
+                alignment: ResponsiveHelper.isDesktop(context) ? Alignment.center : Alignment.bottomCenter,
+              fit: BoxFit.fitWidth,
+            ),
+
+            ),
             child: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
               return RefreshIndicator(
                 onRefresh: () async {

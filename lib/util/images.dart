@@ -230,4 +230,5 @@ class Images {
   static const String note = 'assets/image/note.png';
   static const String searchIcon = 'assets/image/search_icon.png';
   static const String sendIconWeb = 'assets/image/send_icon_web.png';
+  static const String addressCity = 'assets/image/address_city.png';
 }

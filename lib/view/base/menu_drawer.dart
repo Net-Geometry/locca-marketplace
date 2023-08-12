@@ -23,25 +23,32 @@ class MenuDrawer extends StatefulWidget {
 class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMixin {
   final List<Menu> _menuList = [
     Menu(icon: Images.profile, title: 'profile'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getProfileRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getProfileRoute());
     }),
     Menu(icon: Images.orders, title: 'my_orders'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getOrderRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getOrderRoute());
     }),
     Menu(icon: Images.location, title: 'my_address'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getAddressRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getAddressRoute());
     }),
     Menu(icon: Images.language, title: 'language'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getLanguageRoute('menu'));
+      Get.back();
+      Get.toNamed(RouteHelper.getLanguageRoute('menu'));
     }),
     Menu(icon: Images.coupon, title: 'coupon'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getCouponRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getCouponRoute());
     }),
     Menu(icon: Images.support, title: 'help_support'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getSupportRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getSupportRoute());
     }),
     Menu(icon: Images.chat, title: 'live_chat'.tr, onTap: () {
-      Get.offNamed(RouteHelper.getConversationRoute());
+      Get.back();
+      Get.toNamed(RouteHelper.getConversationRoute());
     }),
   ];
 
@@ -61,53 +68,60 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
 
     if(Get.find<SplashController>().configModel!.refundPolicyStatus == 1) {
       _menuList.add(Menu(icon: Images.refund, title: 'refund_policy'.tr, onTap: () {
-        Get.offNamed(RouteHelper.getHtmlRoute('refund-policy'));
+        Get.back();
+        Get.toNamed(RouteHelper.getHtmlRoute('refund-policy'));
       }));
     }
     if(Get.find<SplashController>().configModel!.cancellationPolicyStatus == 1) {
       _menuList.add(Menu(icon: Images.cancellation, title: 'cancellation_policy'.tr, onTap: () {
-        Get.offNamed(RouteHelper.getHtmlRoute('cancellation-policy'));
+        Get.back();
+        Get.toNamed(RouteHelper.getHtmlRoute('cancellation-policy'));
       }));
     }
     if(Get.find<SplashController>().configModel!.shippingPolicyStatus == 1) {
       _menuList.add(Menu(icon: Images.shippingPolicy, title: 'shipping_policy'.tr, onTap: () {
-        Get.offNamed(RouteHelper.getHtmlRoute('shipping-policy'));
+        Get.back();
+        Get.toNamed(RouteHelper.getHtmlRoute('shipping-policy'));
       }));
     }
 
     if(Get.find<SplashController>().configModel!.customerWalletStatus == 1) {
       _menuList.add(Menu(icon: Images.wallet, title: 'wallet'.tr, onTap: () {
-        print('----chack wallet: ${Get.currentRoute}');
         if(Get.currentRoute.contains('wallet')){
-          print('=====its removing');
           Get.back();
         }
-        Get.offNamed(RouteHelper.getWalletRoute(true));
+        Get.back();
+        Get.toNamed(RouteHelper.getWalletRoute(true));
       }));
     }
 
     if(Get.find<SplashController>().configModel!.loyaltyPointStatus == 1) {
       _menuList.add(Menu(icon: Images.loyal, title: 'loyalty_points'.tr, onTap: () {
-        print('----chack loyalty: ${Get.currentRoute}');
-        Get.offNamed(RouteHelper.getWalletRoute(false));
+        Get.back();
+        Get.toNamed(RouteHelper.getWalletRoute(false));
       }));
     }
     if(Get.find<SplashController>().configModel!.refEarningStatus == 1) {
       _menuList.add(Menu(icon: Images.referCode, title: 'refer_and_earn'.tr, onTap: () {
-        Get.offNamed(RouteHelper.getReferAndEarnRoute());
+        Get.back();
+        Get.toNamed(RouteHelper.getReferAndEarnRoute());
       }));
     }
     if(Get.find<SplashController>().configModel!.toggleDmRegistration!) {
       _menuList.add(Menu(
         icon: Images.deliveryManJoin, title: 'join_as_a_delivery_man'.tr,onTap: (){
-          Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
+        Get.back();
+        Get.toNamed(RouteHelper.getDeliverymanRegistrationRoute());
       }));
     }
     if(Get.find<SplashController>().configModel!.toggleStoreRegistration!) {
       _menuList.add(Menu(
         icon: Images.restaurantJoin, title: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
           ? 'join_as_a_restaurant'.tr : 'join_as_a_store'.tr,
-        onTap: () => Get.toNamed(RouteHelper.getRestaurantRegistrationRoute()),
+        onTap: () {
+          Get.back();
+          Get.toNamed(RouteHelper.getRestaurantRegistrationRoute());
+        },
       ));
     }
     _menuList.add(Menu(icon: Images.logOut, title: Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, onTap: () {

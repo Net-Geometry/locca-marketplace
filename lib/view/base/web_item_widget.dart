@@ -114,8 +114,9 @@ class WebItemWidget extends StatelessWidget {
                       discount: discount, discountType: discountType,
                       freeDelivery: isStore ? store!.freeDelivery : false,
                     ),
+                    const SizedBox(height:  Dimensions.paddingSizeSmall),
 
-                    !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
+                    !isStore ? OrganicTag(item: item!, placeInImage: false) : const SizedBox(),
 
                     isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
                   ]),

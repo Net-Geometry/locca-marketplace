@@ -50,8 +50,7 @@ class AddressBottomSheet extends StatelessWidget {
               ]
             ) : const SizedBox(),
 
-            fromDialog ? const SizedBox() :
-            Center(
+            fromDialog ? const SizedBox() : Center(
               child: Container(
                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
                 height: 3, width: 40,
@@ -91,7 +90,7 @@ class AddressBottomSheet extends StatelessWidget {
 
                   (locationController.addressList != null && fromDialog) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
                   Align(
-                    alignment: locationController.addressList != null && locationController.addressList!.isEmpty ? Alignment.center : Alignment.topLeft,
+                    alignment: locationController.addressList != null && locationController.addressList!.isEmpty && !fromDialog ? Alignment.center : Alignment.topLeft,
                     child: TextButton.icon(
                       onPressed: (){
                         Get.find<LocationController>().checkPermission(() async {
@@ -115,7 +114,6 @@ class AddressBottomSheet extends StatelessWidget {
                                     child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null),
                                 );
                               });
-                              // Get.dialog(const PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: true, route: null) );
                             }else {
                               Get.toNamed(RouteHelper.getPickMapRoute(RouteHelper.accessLocation, false));
                             }
@@ -126,7 +124,7 @@ class AddressBottomSheet extends StatelessWidget {
                       style: TextButton.styleFrom(
                         padding: EdgeInsets.zero,
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
-                        fixedSize: const Size(240, 40),
+                        fixedSize: const Size(200, 40),
                          backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
                         ? Theme.of(context).primaryColor : Colors.transparent,
                       ),
@@ -175,8 +173,8 @@ class AddressBottomSheet extends StatelessWidget {
 
                   locationController.addressList != null && locationController.addressList!.isNotEmpty ? TextButton.icon(
                     onPressed: () {
-                      Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0));
                       Get.find<SplashController>().saveWebSuggestedLocationStatus(true);
+                      Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0));
                     },
                     icon: const Icon(Icons.add_circle_outline_sharp),
                     label: Text('add_new_address'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
