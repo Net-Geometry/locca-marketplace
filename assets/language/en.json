@@ -1029,5 +1029,7 @@
   "special_offers" : "Special Offers",
   "due_amount" : "Due amount",
   "you_can_not_add_less_then_zero_amount_in_wallet" : "You can't add less then zero amount in wallet",
-  "store_url_copied" : "Store url copied"
+  "store_url_copied" : "Store url copied",
+  "read_less" : "Read less",
+  "read_more" : "Read more"
 }

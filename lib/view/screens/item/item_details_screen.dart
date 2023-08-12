@@ -343,12 +343,15 @@ class QuantityButton extends StatelessWidget {
       },
       child: Container(
         // padding: EdgeInsets.all(3),
-        height: 50,width: 50,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(5),color: Theme.of(context).primaryColor),
+        height: 30, width: 30,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: quantity! == 1 && !isIncrement ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
+        ),
         child: Center(
           child: Icon(
             isIncrement ? Icons.add : Icons.remove,
-            color: isIncrement ? Colors.white : quantity! > 1 ? Colors.white : Colors.white,
+            color: isIncrement ? Colors.white : quantity! == 1 ? Colors.black : Colors.white,
             size: isCartWidget ? 26 : 20,
           ),
         ),

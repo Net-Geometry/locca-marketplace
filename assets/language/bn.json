@@ -1029,5 +1029,7 @@
   "special_offers" : "বিশেষ অফার",
   "due_amount" : "বাকি টাকা",
   "you_can_not_add_less_then_zero_amount_in_wallet" : "আপনি ওয়ালেটে শূন্যের চেয়ে কম পরিমাণ যোগ করতে পারবেন না",
-  "store_url_copied" : "স্টোর ইউআরএল কপি করা হয়েছে"
+  "store_url_copied" : "স্টোর ইউআরএল কপি করা হয়েছে",
+  "read_less" : "Read less",
+  "read_more" : "Read more"
 }

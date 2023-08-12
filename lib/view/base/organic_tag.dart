@@ -18,13 +18,13 @@ class OrganicTag extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
       margin: EdgeInsets.only(bottom: fromDetails ? Dimensions.paddingSizeSmall : 0),
       decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor,
+        color: Theme.of(context).primaryColor.withOpacity(0.05),
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
       ),
       child: Text(
         'organic'.tr,
         style: robotoMedium.copyWith(
-          color: Colors.white,
+          color: Theme.of(context).primaryColor,
           fontSize: fontSize ?? (ResponsiveHelper.isMobile(context) ? 10 : 12),
         ),
         textAlign: TextAlign.center,

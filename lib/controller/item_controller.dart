@@ -40,6 +40,7 @@ class ItemController extends GetxController implements GetxService {
   int _imageSliderIndex = 0;
   List<bool> _collapsVariation = [];
   int _currentIndex = 0;
+  bool _isReadMore = false;
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
@@ -59,6 +60,12 @@ class ItemController extends GetxController implements GetxService {
   int get imageSliderIndex => _imageSliderIndex;
   List<bool> get collapsVariation => _collapsVariation;
   int get currentIndex => _currentIndex;
+  bool get isReadMore => _isReadMore;
+
+  void changeReadMore() {
+    _isReadMore = !_isReadMore;
+    update();
+  }
 
   void setCurrentIndex(int index, bool notify) {
     _currentIndex = index;
