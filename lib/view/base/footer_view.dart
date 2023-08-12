@@ -250,7 +250,6 @@ class _FooterViewState extends State<FooterView> {
                                   if (Get.find<AuthController>().isLoggedIn()) {
                                     Get.toNamed(RouteHelper.getProfileRoute());
                                   }else{
-                                   // Get.dialog(Center(child: SignInDialog(exitFromApp: false, backFromThis: Get.find<SplashController>().module != null)));
                                     Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                                   }
                                 },
@@ -277,10 +276,13 @@ class _FooterViewState extends State<FooterView> {
                             // }),
                             // const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'settings'.tr, route: RouteHelper.getSupportRoute()),
+                            FooterButton(title: 'live_chat'.tr, route: RouteHelper.getConversationRoute()),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            FooterButton(title: 'my_orders'.tr, route: RouteHelper.getSupportRoute()),
+                            FooterButton(title: 'my_orders'.tr, route: RouteHelper.getOrderRoute()),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'help_support'.tr, route: RouteHelper.getSupportRoute()),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                           ],
                         ),

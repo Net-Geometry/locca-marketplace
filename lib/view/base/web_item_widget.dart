@@ -114,9 +114,8 @@ class WebItemWidget extends StatelessWidget {
                       discount: discount, discountType: discountType,
                       freeDelivery: isStore ? store!.freeDelivery : false,
                     ),
-                    const SizedBox(height:  Dimensions.paddingSizeSmall),
 
-                    !isStore ? OrganicTag(item: item!, placeInImage: false) : const SizedBox(),
+                    !isStore ? OrganicTag(item: item!, placeInImage: false, placeTop: false) : const SizedBox(),
 
                     isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
                   ]),
@@ -148,7 +147,7 @@ class WebItemWidget extends StatelessWidget {
                             style: robotoRegular.copyWith(
                               fontWeight: FontWeight.w300,
                               fontSize: Dimensions.fontSizeOverSmall,
-                              color: Theme.of(context).disabledColor,
+                              color: isStore ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
                             ),
                             maxLines: 1, overflow: TextOverflow.ellipsis,
                           ) : const SizedBox(),
