@@ -169,7 +169,7 @@ class WebBottomSection extends StatelessWidget {
             ///Additional Note & prescription..
             NoteAndPrescriptionSection(orderController: orderController, storeId: storeId),
 
-            PartialPayView(totalPrice: total),
+            PartialPayView(totalPrice: total, isPrescription: storeId != null),
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
             CheckoutCondition(orderController: orderController, parcelController: Get.find<ParcelController>()),

@@ -404,7 +404,7 @@ class WebTopSection extends StatelessWidget {
 
         ///DmTips..
         DeliveryManTipsSection(
-          takeAway: takeAway, tooltipController3: tooltipController3, orderController: orderController,
+          takeAway: takeAway, tooltipController3: tooltipController3,
           totalPrice: total, onTotalChange: (double price) => total + price, storeId: storeId,
         ),
         const SizedBox(height: Dimensions.paddingSizeLarge),

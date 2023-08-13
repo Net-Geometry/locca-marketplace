@@ -158,7 +158,7 @@ class AppConstants {
   ];
 
   /// Delivery Tips
-  static List<String> tips = ['not_now' ,'15', '10', '20', '40', 'custom'];
+  static List<String> tips = ['0' ,'15', '10', '20', '40', 'custom'];
   static List<String> deliveryInstructionList = [
     'deliver_to_front_door'.tr,
     'deliver_the_reception_desk'.tr,

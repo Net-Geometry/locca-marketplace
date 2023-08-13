@@ -11,13 +11,14 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class PartialPayView extends StatelessWidget {
   final double totalPrice;
-  const PartialPayView({Key? key, required this.totalPrice}) : super(key: key);
+  final bool isPrescription;
+  const PartialPayView({Key? key, required this.totalPrice, required this.isPrescription}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(
       builder: (orderController) {
-        return Get.find<SplashController>().configModel!.partialPaymentStatus!
+        return Get.find<SplashController>().configModel!.partialPaymentStatus! && !isPrescription
         && Get.find<SplashController>().configModel!.customerWalletStatus == 1
         && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
           duration: const Duration(seconds: 2),

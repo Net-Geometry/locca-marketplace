@@ -723,7 +723,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
         ///DmTips..
         DeliveryManTipsSection(
-          takeAway: takeAway, tooltipController3: tooltipController3, orderController: orderController,
+          takeAway: takeAway, tooltipController3: tooltipController3,
           totalPrice: total, onTotalChange: (double price) => total + price, storeId: widget.storeId,
         ),
 
@@ -762,7 +762,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            PartialPayView(totalPrice: total),
+            PartialPayView(totalPrice: total, isPrescription: widget.storeId != null),
 
           ]),
         ),
