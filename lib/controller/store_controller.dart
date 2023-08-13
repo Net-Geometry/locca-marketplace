@@ -269,7 +269,7 @@ class StoreController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<OrderController>().initializeTimeSlot(_store!);
-        if(!fromCart){
+        if(!fromCart && slug.isEmpty){
           Get.find<OrderController>().getDistanceInKM(
             LatLng(
               double.parse(Get.find<LocationController>().getUserAddress()!.latitude!),
@@ -279,7 +279,7 @@ class StoreController extends GetxController implements GetxService {
           );
         }
         if(slug.isNotEmpty){
-          Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
+         await Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
         }
         if(fromModule) {
           HomeScreen.loadData(true);

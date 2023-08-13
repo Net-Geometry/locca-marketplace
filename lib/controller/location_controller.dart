@@ -5,9 +5,11 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
@@ -139,8 +141,16 @@ class LocationController extends GetxController implements GetxService {
       zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0, zoneIds: responseModel.zoneIds,
       address: addressFromGeocode, zoneData: responseModel.zoneData, areaIds: responseModel.areaIds,
     );
-
     await Get.find<LocationController>().saveUserAddress(addressModel);
+
+    await Get.find<SplashController>().getModules();
+    List<ModuleModel>? modules = Get.find<SplashController>().moduleList;
+    for(ModuleModel m in modules!){
+      if(m.id == Get.find<StoreController>().store!.moduleId) {
+        Get.find<SplashController>().setModule(m);
+      }
+    }
+
   }
 
   Future<ZoneResponseModel> getZone(String? lat, String? long, bool markerLoad, {bool updateInAddress = false}) async {
