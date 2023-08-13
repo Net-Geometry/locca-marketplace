@@ -64,8 +64,9 @@ class CouponSection extends StatelessWidget {
                                     '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                     isError: false,
                                   );
-
-                                  orderController.checkBalanceStatus(total, discount);
+                                  if(orderController.isPartialPay) {
+                                    orderController.checkBalanceStatus(total, discount);
+                                  }
                                 }
                               });
                             } else if(orderController.couponController.text.isEmpty) {
@@ -142,8 +143,9 @@ class CouponSection extends StatelessWidget {
                                 '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                 isError: false,
                               );
-
-                              orderController.checkBalanceStatus(total, discount);
+                              if(orderController.isPartialPay) {
+                                orderController.checkBalanceStatus(total, discount);
+                              }
                             }
                           });
                         } else if(orderController.couponController.text.isEmpty) {
@@ -153,25 +155,10 @@ class CouponSection extends StatelessWidget {
                         Get.find<CouponController>().removeCouponData(true);
                         orderController.couponController.text = '';
                         if(Get.find<OrderController>().isPartialPay){
-                          Get.find<OrderController>().changePartialPayment();
+                          orderController.checkBalanceStatus(total, discount);
                         }
-                        Get.find<OrderController>().setPaymentMethod(-1);
                       }
                     }
-                    // if(orderController.isPartialPay){
-                    //   Get.dialog(ConfirmationDialog(
-                    //       icon: Images.support,
-                    //       title: 'confirmation_promo_code_apply'.tr,
-                    //       description: 'are_you_sure_to_remove_your_applied_partial_payment_then_apply_promo_code'.tr,
-                    //       onYesPressed: () {
-                    //         orderController.changePartialPayment();
-                    //         Get.back();
-                    //
-                    //         orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge, total);
-                    //       }), useSafeArea: false);
-                    // } else {
-                    //   orderController.applyPromoCode(null, price, discount, addOns, deliveryCharge, total);
-                    // }
                   },
                   child: Container(
                     height: 45, width: (couponController.discount! <= 0 && !couponController.freeDelivery) ? 100 : 50,
