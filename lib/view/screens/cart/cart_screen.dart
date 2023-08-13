@@ -26,6 +26,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/cart/widget/web_cart_items_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/web_suggested_item_view.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 import 'widget/not_available_bottom_sheet.dart';
@@ -505,6 +506,7 @@ class CheckoutButton extends StatelessWidget {
                         }
                       }
                       Get.find<SplashController>().setModule(Get.find<SplashController>().moduleList![i]);
+                      HomeScreen.loadData(true);
                     }
                     Get.find<CouponController>().removeCouponData(false);
 

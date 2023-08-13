@@ -734,30 +734,21 @@ class OrderController extends GetxController implements GetxService {
         onClose();
       }
 
-      if(Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!){
-        if((addFundUrl == '' && addFundUrl!.isEmpty)){
-          if (isSuccess) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-          } else if (isFailed || isCancel) {
-            Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-          }
-        } else{
-          if(isSuccess || isFailed || isCancel) {
-            if(Get.currentRoute.contains(RouteHelper.payment)) {
-              Get.back();
-            }
-            Get.back();
-            Get.toNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
-          }
-        }
-      } else{
+      if((addFundUrl == '' && addFundUrl!.isEmpty)){
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         } else if (isFailed || isCancel) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
         }
+      } else{
+        if(isSuccess || isFailed || isCancel) {
+          if(Get.currentRoute.contains(RouteHelper.payment)) {
+            Get.back();
+          }
+          Get.back();
+          Get.toNamed(RouteHelper.getWalletRoute(true, fundStatus: isSuccess ? 'success' : isFailed ? 'fail' : 'cancel'));
+        }
       }
-
 
     }
   }

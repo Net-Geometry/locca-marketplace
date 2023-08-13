@@ -22,8 +22,8 @@ class HistoryItem extends StatelessWidget {
             fromWallet ? Row(children: [
 
               data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
-                  ? Image.asset(Images.debitIcon, height: 15, width: 15)
-                  : Image.asset(Images.creditIcon, height: 15, width: 15),
+                  ? Image.asset(Images.walletDebitIcon, height: 15, width: 15)
+                  : Image.asset(Images.walletCreditIcon, height: 15, width: 15),
               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
               Text(data![index].transactionType == 'order_place' || data![index].transactionType == 'partial_payment'
@@ -46,10 +46,11 @@ class HistoryItem extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Text(
-              data![index].transactionType == 'add_fund' ? '${'added_via'.tr} ${data![index].reference!.replaceAll('_', ' ')}'
+              data![index].transactionType == 'add_fund' ? '${'added_via'.tr} ${data![index].reference!.replaceAll('_', ' ')} ${data![index].adminBonus != 0 ? '(${'bonus'.tr} = ${data![index].adminBonus})' : '' }'
                   : data![index].transactionType == 'partial_payment' ? '${'spend_on_order'.tr} # ${data![index].reference}'
                   : data![index].transactionType == 'loyalty_point' ? 'converted_from_loyalty_point'.tr
                   : data![index].transactionType == 'referrer' ? 'earned_by_referral'.tr
+                  : data![index].transactionType == 'order_place' ? '${'order_place'.tr} # ${data![index].reference}'
                   : data![index].transactionType!.tr,
               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall,color: Theme.of(context).hintColor),
               maxLines: 1, overflow: TextOverflow.ellipsis,
