@@ -328,10 +328,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   + ((orderController.orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? orderController.tips : 0)
                   + additionalCharge ;
               total = PriceConverter.toFixed(total);
-              // double viewTotalPrice = total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0);
               orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
-              print('----delivery tips : ${orderController.tipController.text}');
               return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
                 children: [
                   ResponsiveHelper.isDesktop(context) ? Container(
@@ -854,10 +852,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 total,
                 textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: orderController.isPartialPay ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
               ),
-              // Text(
-              //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-              // ),
             ]) : const SizedBox(),
             SizedBox(height: orderController.isPartialPay ? Dimensions.paddingSizeSmall : 0),
 

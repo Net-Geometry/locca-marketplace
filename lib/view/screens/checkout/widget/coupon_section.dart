@@ -23,6 +23,7 @@ class CouponSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double totalPrice = total;
     return storeId == null ? GetBuilder<CouponController>(
       builder: (couponController) {
         return Container(
@@ -64,8 +65,9 @@ class CouponSection extends StatelessWidget {
                                     '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                     isError: false,
                                   );
-                                  if(orderController.isPartialPay) {
-                                    orderController.checkBalanceStatus(total, discount);
+                                  if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
+                                    totalPrice = totalPrice - discount;
+                                    orderController.checkBalanceStatus(totalPrice, 0);
                                   }
                                 }
                               });
@@ -143,8 +145,11 @@ class CouponSection extends StatelessWidget {
                                 '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                 isError: false,
                               );
-                              if(orderController.isPartialPay) {
-                                orderController.checkBalanceStatus(total, discount);
+                              if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
+                                print('---total check--->> total 1: $totalPrice / discount : $discount');
+                                totalPrice = totalPrice - discount;
+                                print('---total check--->> total 1: $totalPrice / discount : $discount');
+                                orderController.checkBalanceStatus(totalPrice, discount);
                               }
                             }
                           });
@@ -152,10 +157,11 @@ class CouponSection extends StatelessWidget {
                           showCustomSnackBar('enter_a_coupon_code'.tr);
                         }
                       } else {
+                        totalPrice = totalPrice + couponController.discount!;
                         Get.find<CouponController>().removeCouponData(true);
                         orderController.couponController.text = '';
-                        if(Get.find<OrderController>().isPartialPay){
-                          orderController.checkBalanceStatus(total, discount);
+                        if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
+                          orderController.checkBalanceStatus(totalPrice, 0);
                         }
                       }
                     }

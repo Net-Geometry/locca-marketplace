@@ -254,8 +254,8 @@ class ItemController extends GetxController implements GetxService {
       if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && _quantity! >= stock!) {
         showCustomSnackBar('out_of_stock'.tr);
       }else {
-        if(quantityLimit != null){
-          if(_quantity! >= quantityLimit) {
+        if(quantityLimit != null ){
+          if(_quantity! >= quantityLimit && quantityLimit != 0) {
             showCustomSnackBar('${'maximum_quantity_limit'.tr} $quantityLimit', getXSnackBar: getxSnackBar);
           } else {
             _quantity = _quantity! + 1;

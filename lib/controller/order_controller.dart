@@ -120,7 +120,6 @@ class OrderController extends GetxController implements GetxService {
   double? get viewTotalPrice => _viewTotalPrice;
 
   void setTotalAmount(double amount){
-
     _viewTotalPrice = amount;
   }
 
