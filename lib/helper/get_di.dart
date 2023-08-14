@@ -79,7 +79,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CampaignRepo(apiClient: Get.find()));
   Get.lazyPut(() => ParcelRepo(apiClient: Get.find()));
-  Get.lazyPut(() => WalletRepo(apiClient: Get.find()));
+  Get.lazyPut(() => WalletRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => RiderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CarSelectionRepo(apiClient: Get.find()));

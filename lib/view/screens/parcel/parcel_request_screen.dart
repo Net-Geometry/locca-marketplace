@@ -204,7 +204,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                 itemCount: AppConstants.tips.length,
                                 itemBuilder: (context, index) {
                                   return TipsWidget(
-                                    title: (index != 0 && index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
+                                    title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
                                     isSelected: orderController.selectedTips == index,
                                     isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
                                     onTap: () {

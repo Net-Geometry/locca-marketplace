@@ -110,6 +110,7 @@ class StoreDescriptionView extends StatelessWidget {
             }),
           ]),
           const SizedBox(height: Dimensions.paddingSizeDefault),
+
           Row(children: [
             Expanded(
               child: Text(
@@ -119,7 +120,7 @@ class StoreDescriptionView extends StatelessWidget {
             ),
 
             InkWell(
-              onTap: (){
+              onTap: () {
                 if(store!.slug != null || store!.slug!.isNotEmpty) {
                   String? hostname = html.window.location.hostname;
                   String protocol = html.window.location.protocol;
@@ -130,7 +131,6 @@ class StoreDescriptionView extends StatelessWidget {
                 } else {
                   showCustomSnackBar('you_can_not_copy_url_as_no_slug_available_for_the_store'.tr);
                 }
-
               },
               child: Container(
                 decoration: BoxDecoration(
@@ -138,7 +138,7 @@ class StoreDescriptionView extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                child: const Icon(Icons.copy_rounded, size: 24, color: Colors.white),
+                child: const Icon(Icons.share, size: 24, color: Colors.white),
               ),
             ),
           ]),
@@ -209,7 +209,11 @@ class StoreDescriptionView extends StatelessWidget {
 
            Text(store!.deliveryTime!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: textColor)),
          ]),
+
          (store!.delivery! && store!.freeDelivery!) ? const Expanded(child: SizedBox()) : const SizedBox(),
+         (store!.delivery! && store!.freeDelivery!) ? const VerticalDivider(color: Colors.white, thickness: 1) : const SizedBox(),
+         (store!.delivery! && store!.freeDelivery!) ? const Expanded(child: SizedBox()) : const SizedBox(),
+
          (store!.delivery! && store!.freeDelivery!) ? Column(children: [
            Icon(Icons.money_off, color: Theme.of(context).primaryColor, size: 20),
            const SizedBox(width: Dimensions.paddingSizeExtraSmall),

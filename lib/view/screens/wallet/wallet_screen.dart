@@ -23,7 +23,8 @@ import 'package:sixam_mart/view/screens/wallet/widget/web_bonus_banner.dart';
 class WalletScreen extends StatefulWidget {
   final bool fromWallet;
   final String? fundStatus;
-  const WalletScreen({Key? key, required this.fromWallet, this.fundStatus}) : super(key: key);
+  final String? token;
+  const WalletScreen({Key? key, required this.fromWallet, this.fundStatus, this.token}) : super(key: key);
 
   @override
   State<WalletScreen> createState() => _WalletScreenState();
@@ -47,8 +48,8 @@ class _WalletScreenState extends State<WalletScreen> {
       Get.find<WalletController>().insertFilterList();
       Get.find<WalletController>().setWalletFilerType('all', isUpdate: false);
 
-      if(widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel'){
-        Future.delayed(const Duration(seconds: 2), (){
+      if((widget.fundStatus == 'success' || widget.fundStatus == 'fail' || widget.fundStatus == 'cancel') && Get.find<WalletController>().getWalletAccessToken() != widget.token){
+        Future.delayed(const Duration(seconds: 2), () {
 
           Get.showSnackbar(GetSnackBar(
             backgroundColor: widget.fundStatus == 'fail' || widget.fundStatus == 'cancel' ? Colors.red : Colors.green,
@@ -61,6 +62,8 @@ class _WalletScreenState extends State<WalletScreen> {
             isDismissible: true,
             dismissDirection: DismissDirection.horizontal,
           ));
+        }).then((value) {
+          Get.find<WalletController>().setWalletAccessToken(widget.token ?? '');
         });
       }
       Get.find<UserController>().getUserInfo();

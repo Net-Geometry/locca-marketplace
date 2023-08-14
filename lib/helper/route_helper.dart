@@ -251,7 +251,7 @@ class RouteHelper {
   static String getSearchStoreItemRoute(int? storeID) => '$searchStoreItem?id=$storeID';
   static String getOrderRoute() => order;
   static String getItemDetailsRoute(int? itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
-  static String getWalletRoute(bool fromWallet, {String? fundStatus}) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}&payment_status=$fundStatus';
+  static String getWalletRoute(bool fromWallet, {String? fundStatus, String? token}) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}&payment_status=$fundStatus&token=$token';
   static String getReferAndEarnRoute() => referAndEarn;
   static String getChatRoute({required NotificationBody? notificationBody, User? user, int? conversationID, int? index, bool? fromNotification}) {
     String notificationBody0 = 'null';
@@ -450,7 +450,11 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () {
-      return getRoute(WalletScreen(fromWallet: Get.parameters['flag'] != null || Get.parameters['page'] == 'wallet', fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status']));
+      return getRoute(WalletScreen(
+        fromWallet: Get.parameters['flag'] != null || Get.parameters['page'] == 'wallet',
+        fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status'],
+        token: Get.parameters['token'],
+      ));
     }),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {

@@ -177,6 +177,12 @@ class WalletController extends GetxController implements GetxService{
     }
   }
 
+  void setWalletAccessToken(String accessToken){
+    walletRepo.setWalletAccessToken(accessToken);
+  }
 
+  String getWalletAccessToken (){
+    return walletRepo.getWalletAccessToken();
+  }
 
 }

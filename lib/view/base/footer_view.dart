@@ -212,16 +212,13 @@ class _FooterViewState extends State<FooterView> {
                             Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                            FooterButton(title: 'help_center'.tr, route: RouteHelper.getSupportRoute()),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-                            _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getSupportRoute()) : const SizedBox(),
+                            _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : const SizedBox(),
                             SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-                            _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping'.tr, route: RouteHelper.getSupportRoute()) : const SizedBox(),
+                            _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')) : const SizedBox(),
                             SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-                              FooterButton(title: 'contact_us'.tr, route: RouteHelper.getSupportRoute()),
+                              FooterButton(title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
