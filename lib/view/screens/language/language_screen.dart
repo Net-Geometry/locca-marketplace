@@ -71,19 +71,20 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
                             itemBuilder: (context, index) => ResponsiveHelper.isDesktop(context) ? WebLanguageWidget(
                               languageModel: localizationController.languages[index],
                               localizationController: localizationController, index: index,
-                            ) :
-                            LanguageWidget(
+                            ) : LanguageWidget(
                               languageModel: localizationController.languages[index],
                               localizationController: localizationController, index: index,
                             ),
                           ),
                         ),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                        const SizedBox(height: Dimensions.paddingSizeExtremeLarge),
 
-                        // ResponsiveHelper.isDesktop(context) ? Text(
-                        //   'you_can_change_language'.tr,
-                        //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                        // ) : const SizedBox.shrink(),
+                        !ResponsiveHelper.isDesktop(context) ? Center(
+                          child: Text(
+                            'you_can_change_language'.tr,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                          ),
+                        ) : const SizedBox.shrink(),
                         //
                         // ResponsiveHelper.isDesktop(context) ? Padding(
                         //   padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
@@ -113,13 +114,13 @@ class LanguageSaveButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      !ResponsiveHelper.isDesktop(context) ? Padding(
-        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-        child: Text(
-          'you_can_change_language'.tr,
-          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-        ),
-      ) : const SizedBox(),
+      // !ResponsiveHelper.isDesktop(context) ? Padding(
+      //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+      //   child: Text(
+      //     'you_can_change_language'.tr,
+      //     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+      //   ),
+      // ) : const SizedBox(),
 
       CustomButton(
           buttonText: 'save'.tr,

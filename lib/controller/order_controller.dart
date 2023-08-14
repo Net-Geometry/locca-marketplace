@@ -197,7 +197,6 @@ class OrderController extends GetxController implements GetxService {
       Get.find<OrderController>().changePartialPayment();
     }
     Get.find<OrderController>().setPaymentMethod(-1);
-    print('--total : $totalPrice , compare balance : ${Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice}');
     if((Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice) && (Get.find<UserController>().userInfoModel!.walletBalance! != 0.0)){
       Get.dialog(PartialPayDialog(isPartialPay: true, totalPrice: totalPrice), useSafeArea: false,);
     }else{
