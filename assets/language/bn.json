@@ -1033,5 +1033,6 @@
   "read_less": "আর না পড়ুন",
   "read_more": "আরও পড়ুন",
   "no_payment_method_is_available": "কোনও পেমেন্ট পদ্ধতি উপলব্ধ নেই",
-  "order_proof": "অর্ডার প্রুফ"
+  "order_proof": "অর্ডার প্রুফ",
+  "invalid_input" : "অবৈধ ইনপুট"
 }

@@ -1033,5 +1033,6 @@
   "read_less": "قراءة أقل",
   "read_more": "قراءة المزيد",
   "no_payment_method_is_available": "لا تتوفر وسيلة دفع",
-  "order_proof": "دليل الطلب"
+  "order_proof": "دليل الطلب",
+  "invalid_input" : "مدخل غير صالح"
 }

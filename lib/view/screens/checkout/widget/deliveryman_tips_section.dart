@@ -124,35 +124,30 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                       controller: orderController.tipController,
                       inputAction: TextInputAction.done,
                       inputType: TextInputType.number,
-                      onSubmit: (value) {
-                        if(value.isNotEmpty){
-                          if(double.parse(value) >= 0){
-                            orderController.addTips(double.parse(value));
-                          }else{
-                            showCustomSnackBar('tips_can_not_be_negative'.tr);
-                          }
-                        }else{
-                          orderController.addTips(0.0);
-                        }
-                      },
-
                       onChanged: (String value) async {
-                        if(value.isNotEmpty){
-                          if(double.parse(value) >= 0){
-                            total = total - orderController.tips;
-                            await orderController.addTips(double.parse(value));
-                            total = total + orderController.tips;
-                            widget.onTotalChange(total);
-                            if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
-                              orderController.checkBalanceStatus(total, 0);
-                              canCheckSmall = true;
-                            } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
-                              orderController.checkBalanceStatus(total, 0);
+                        if(value.isNotEmpty) {
+                          try {
+                            if(double.parse(value) >= 0){
+                              total = total - orderController.tips;
+                              await orderController.addTips(double.parse(value));
+                              total = total + orderController.tips;
+                              widget.onTotalChange(total);
+                              if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
+                                orderController.checkBalanceStatus(total, 0);
+                                canCheckSmall = true;
+                              } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
+                                orderController.checkBalanceStatus(total, 0);
+                              }
+                            }else{
+                              showCustomSnackBar('tips_can_not_be_negative'.tr);
                             }
-                          }else{
-                            showCustomSnackBar('tips_can_not_be_negative'.tr);
+                          }catch(e) {
+                            showCustomSnackBar('invalid_input'.tr);
+                            orderController.addTips(0.0);
+                            orderController.tipController.text = orderController.tipController.text.substring(0, orderController.tipController.text.length-1);
+                            orderController.tipController.selection = TextSelection.collapsed(offset: orderController.tipController.text.length);
                           }
-                        }else{
+                        }else {
                           orderController.addTips(0.0);
                         }
                       },

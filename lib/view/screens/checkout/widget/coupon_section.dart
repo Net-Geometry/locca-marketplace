@@ -40,7 +40,7 @@ class CouponSection extends StatelessWidget {
                 onTap: () {
 
                   if(ResponsiveHelper.isDesktop(context)){
-                    Get.dialog(Dialog(child: CouponBottomSheet(storeId: storeId))).then((value) {
+                    Get.dialog(Dialog(child: CouponBottomSheet(storeId: Get.find<StoreController>().store!.id))).then((value) {
                       if(value != null) {
                         orderController.couponController.text = value.toString();
                       }
@@ -48,7 +48,7 @@ class CouponSection extends StatelessWidget {
                   }else{
                     showModalBottomSheet(
                       context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                      builder: (con) => CouponBottomSheet(storeId: storeId),
+                      builder: (con) => CouponBottomSheet(storeId: Get.find<StoreController>().store!.id),
                     ).then((value) async {
                       if(value != null){
                         if(value != null) {

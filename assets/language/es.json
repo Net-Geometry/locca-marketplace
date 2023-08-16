@@ -1033,5 +1033,6 @@
   "read_less": "Leer menos",
   "read_more": "Leer más",
   "no_payment_method_is_available": "No hay método de pago disponible",
-  "order_proof": "Prueba de pedido"
+  "order_proof": "Prueba de pedido",
+  "invalid_input" : "Entrada inválida"
 }
