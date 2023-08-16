@@ -219,7 +219,6 @@ class _WebChatViewState extends State<WebChatView> with TickerProviderStateMixin
                                     Tab(text: 'delivery_man'.tr),
                                   ],
                                   onTap: (int index){
-                                    print('--------fff----------$index');
                                     if(index == 0){
                                       widget.chatController.setType('vendor');
                                       widget.chatController.setTabSelect();

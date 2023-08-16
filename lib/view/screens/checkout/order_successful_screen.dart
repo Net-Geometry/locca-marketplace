@@ -69,7 +69,6 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
               }
             }
 
-            print('----check-- order id: ${widget.orderID}--> ${!success} && ${!Get.isDialogOpen!} && ${orderController.trackModel!.orderStatus != 'canceled'}');
             if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
               Future.delayed(const Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);

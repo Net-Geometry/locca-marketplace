@@ -110,10 +110,10 @@ class _WebMenuBarState extends State<WebMenuBar> {
 
 
         GetBuilder<LocalizationController>(builder: (localizationController) {
-          int _index = 0;
-          List<DropdownMenuItem<int>> _languageList = [];
+          int index0 = 0;
+          List<DropdownMenuItem<int>> languageList = [];
           for(int index=0; index<AppConstants.joinDropdown.length; index++) {
-            _languageList.add(DropdownMenuItem(
+            languageList.add(DropdownMenuItem(
               value: index,
               child: TextHover(builder: (hovered) {
                 return  Row(
@@ -133,8 +133,8 @@ class _WebMenuBarState extends State<WebMenuBar> {
             width: 170,
             child: DropdownButton<int>(
 
-              value: _index,
-              items: _languageList,
+              value: index0,
+              items: languageList,
               dropdownColor: Theme.of(context).cardColor,
 
               icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 0.0),

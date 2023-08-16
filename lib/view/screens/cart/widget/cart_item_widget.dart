@@ -259,7 +259,7 @@ class CartItemWidget extends StatelessWidget {
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                     )),
                   ]),
-                ) : const SizedBox() : SizedBox(),
+                ) : const SizedBox() : const SizedBox(),
 
               ],
             ),

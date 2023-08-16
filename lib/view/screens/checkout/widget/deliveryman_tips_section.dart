@@ -142,9 +142,6 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                             total = total - orderController.tips;
                             await orderController.addTips(double.parse(value));
                             total = total + orderController.tips;
-                            print('--hay hay------>> $total ');
-                            print(' wallet check : ${Get.find<UserController>().userInfoModel!.walletBalance! < total} , wallet on : ${orderController.paymentMethodIndex == 1}');
-
                             widget.onTotalChange(total);
                             if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
                               orderController.checkBalanceStatus(total, 0);

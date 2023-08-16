@@ -29,7 +29,7 @@ class PaymentWebViewScreen extends StatefulWidget {
 class PaymentScreenState extends State<PaymentWebViewScreen> {
   late String selectedUrl;
   bool _isLoading = true;
-  bool _canRedirect = true;
+  final bool _canRedirect = true;
   double? _maximumCodOrderAmount;
   PullToRefreshController? pullToRefreshController;
   InAppWebViewController? webViewController;

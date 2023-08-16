@@ -152,11 +152,11 @@ class OrderCalculationWidget extends StatelessWidget {
                     ]) : const SizedBox(),
                     SizedBox(height: couponDiscount > 0 ? 10 : 0),
 
-                    !taxIncluded ?  Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                      Text('${'vat_tax'.tr} (${order.taxPercentage ?? 0}%)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Text('${'vat_tax'.tr} ${taxIncluded ? 'tax_included'.tr : ''} (${order.taxPercentage ?? 0}%)', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       Text('(+) ${PriceConverter.convertPrice(tax)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
-                    ]) : const SizedBox(),
-                    SizedBox(height: taxIncluded ? 0 : 10),
+                    ]),
+                    const SizedBox(height: 10),
 
                     (dmTips > 0) ? Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

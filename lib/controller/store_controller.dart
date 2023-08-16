@@ -67,7 +67,6 @@ class StoreController extends GetxController implements GetxService {
   bool get isSearching => _isSearching;
 
   String filteringUrl(String slug){
-    print('---check route : ${Get.currentRoute}');
     List<String> routes = Get.currentRoute.split('?');
     String replace = '';
     if(slug.isNotEmpty){

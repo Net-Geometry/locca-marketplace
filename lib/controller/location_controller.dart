@@ -205,9 +205,7 @@ class LocationController extends GetxController implements GetxService {
   }
 
   Future<void> syncZoneData() async {
-    print('-------here--------');
     ZoneResponseModel response = await getZone(getUserAddress()!.latitude, getUserAddress()!.longitude, false, updateInAddress: true);
-    print('----------- mmmm ----- > : ${response.zoneIds}');
     if(response.zoneIds.isEmpty) {
       await saveUserAddress(AddressModel());
       Get.toNamed(RouteHelper.getAccessLocationRoute(RouteHelper.splash));

@@ -146,7 +146,7 @@ class MyInAppBrowser extends InAppBrowser {
   MyInAppBrowser({required this.orderID, required this.orderType, required this.orderAmount, required this.maxCodOrderAmount, required this.isCashOnDelivery, this.addFundUrl, int? windowId, UnmodifiableListView<UserScript>? initialUserScripts})
       : super(windowId: windowId, initialUserScripts: initialUserScripts);
 
-  bool _canRedirect = true;
+  final bool _canRedirect = true;
 
   @override
   Future onBrowserCreated() async {

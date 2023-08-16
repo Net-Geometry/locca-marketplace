@@ -48,7 +48,6 @@ class _WebHomeScreenState extends State<WebHomeScreen> {
 
   Future<void> suggestAddressBottomSheet() async {
     active = await Get.find<LocationController>().checkLocationActive();
-    print('====web home page : $active , web suggested : ${!Get.find<SplashController>().webSuggestedLocation}');
     if(!Get.find<SplashController>().webSuggestedLocation && active){
       Future.delayed(const Duration(seconds: 1), () {
         Get.dialog( const Center(child: SizedBox(height: 470, width: 550, child: AddressBottomSheet(fromDialog: true))));

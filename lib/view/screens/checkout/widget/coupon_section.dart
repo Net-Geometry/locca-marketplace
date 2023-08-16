@@ -146,9 +146,7 @@ class CouponSection extends StatelessWidget {
                                 isError: false,
                               );
                               if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
-                                print('---total check--->> total 1: $totalPrice / discount : $discount');
                                 totalPrice = totalPrice - discount;
-                                print('---total check--->> total 1: $totalPrice / discount : $discount');
                                 orderController.checkBalanceStatus(totalPrice, discount);
                               }
                             }
