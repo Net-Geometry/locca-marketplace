@@ -496,7 +496,6 @@
 
   "your_account_remove_successfully": "تمت إزالة حسابك بنجاح",
   "there_is_a_problem_on_removing_your_account": "هناك مشكلة في إزالة حسابك",
-  "remove_account": "إزالة الحساب",
   "delete_account": "حذف الحساب",
   "are_you_sure_to_delete_account": "هل أنت متأكد من حذف حسابك?",
   "it_will_remove_your_all_information": "سوف يزيل كل المعلومات الخاصة بك.",
@@ -722,7 +721,6 @@
   "not_now": "ليس الآن",
   "cancel_booking": "إلغاء الحجز",
   "do_you_want_to_cancel_this_booking": "هل تريد إلغاء هذا الحجز؟",
-
   "use_coupon_when_select_your_car": "استخدم الكوبون عند اختيار سيارتك",
   "collect_coupon_by_inviting_people": "اجمع كوبون عن طريق دعوة الأشخاص",
   "confirm": "تأكيد",
@@ -1032,7 +1030,8 @@
   "due_amount" : "مبلغ مستحق",
   "you_can_not_add_less_then_zero_amount_in_wallet" : "لا يمكنك إضافة مبلغ أقل من صفر في المحفظة",
   "store_url_copied" : "تم نسخ عنوان url الخاص بالتخزين",
-  "read_less" : "Read less",
-  "read_more" : "Read more",
-  "no_payment_method_is_available" : "No payment method is available"
+  "read_less": "قراءة أقل",
+  "read_more": "قراءة المزيد",
+  "no_payment_method_is_available": "لا تتوفر وسيلة دفع",
+  "order_proof": "دليل الطلب"
 }

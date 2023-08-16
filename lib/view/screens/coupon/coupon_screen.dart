@@ -75,7 +75,7 @@ class _CouponScreenState extends State<CouponScreen> {
                             showCustomSnackBar('coupon_code_copied'.tr, isError: false);
                           }
                         },
-                        child: CouponCard(couponController: couponController, index: index),
+                        child: CouponCard(coupon: couponController.couponList![index], index: index),
                       );
                     },
                   )),

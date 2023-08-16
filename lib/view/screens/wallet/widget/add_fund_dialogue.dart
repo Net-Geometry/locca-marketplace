@@ -69,6 +69,7 @@ class _AddFundDialogueState extends State<AddFundDialogue> {
                 const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 CustomTextField(
+                  titleText: 'enter_amount'.tr,
                   hintText: 'enter_amount'.tr,
                   inputType: TextInputType.number,
                   focusNode: focusNode,

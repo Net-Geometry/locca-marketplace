@@ -336,6 +336,40 @@ class OrderInfoWidget extends StatelessWidget {
               SizedBox(width: (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment!
                   && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
 
+              (order.orderStatus == 'delivered' && order.orderProof != null && order.orderProof!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('order_proof'.tr, style: robotoRegular),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                GridView.builder(
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      childAspectRatio: 1.5,
+                      crossAxisCount: ResponsiveHelper.isTab(context) ? 5 : 3,
+                      mainAxisSpacing: 10,
+                      crossAxisSpacing: 5,
+                    ),
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: order.orderProof!.length,
+                    itemBuilder: (BuildContext context, index) {
+                      return Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: InkWell(
+                          onTap: () => openDialog(context, '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderProof![index]}'),
+                          child: Center(child: ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.orderAttachmentUrl}/${order.orderProof![index]}',
+                              width: 100, height: 100,
+                            ),
+                          )),
+                        ),
+                      );
+                    },
+                ),
+
+                const SizedBox(height: Dimensions.paddingSizeLarge),
+              ]) : const SizedBox(),
+
               (order.orderNote  != null && order.orderNote!.isNotEmpty) ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text('additional_note'.tr, style: robotoRegular),
                 const SizedBox(height: Dimensions.paddingSizeSmall),

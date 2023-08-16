@@ -4,10 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
+import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -16,9 +16,9 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class CouponCard extends StatelessWidget {
-  final CouponController couponController;
+  final CouponModel coupon;
   final int index;
-  const CouponCard({Key? key, required this.couponController, required this.index}) : super(key: key);
+  const CouponCard({Key? key, required this.coupon, required this.index}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -46,27 +46,24 @@ class CouponCard extends StatelessWidget {
             width: ResponsiveHelper.isDesktop(context) ? 150 : size.width * 0.3,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Image.asset(
-                couponController.couponList![index].discountType == 'percent' ? Images.percentCouponOffer : couponController.couponList![index].couponType
+                coupon.discountType == 'percent' ? Images.percentCouponOffer : coupon.couponType
                     == 'free_delivery' ? Images.freeDelivery : Images.money,
                 height: 25, width: 25,
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               Text(
-                '${couponController.couponList![index].discount}${couponController.couponList![index].discountType == 'percent' ? '%'
-                    : Get.find<SplashController>().configModel!.currencySymbol} ${'off'.tr}',
+                '${coupon.discount}${coupon.discountType == 'percent' ? '%' : Get.find<SplashController>().configModel!.currencySymbol} ${'off'.tr}',
                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-              couponController.couponList![index].store == null ?  Flexible(child: Text(
-                couponController.couponList![index].couponType == 'store_wise' ?
-                '${'on'.tr} ${couponController.couponList![index].data}' : 'on_all_store'.tr,
+              coupon.store == null ?  Flexible(child: Text(
+                coupon.couponType == 'store_wise' ? '${'on'.tr} ${coupon.data}' : 'on_all_store'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                 maxLines: 1, overflow: TextOverflow.ellipsis,
               )) : Flexible(child: Text(
-                couponController.couponList![index].couponType == 'default' ?
-                '${couponController.couponList![index].store!.name}' : '',
+                coupon.couponType == 'default' ? '${coupon.store!.name}' : '',
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                 maxLines: 1, overflow: TextOverflow.ellipsis,
               )),
@@ -79,14 +76,14 @@ class CouponCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
               Text(
-                '${couponController.couponList![index].title}',
+                '${coupon.title}',
                 style: robotoRegular, textDirection: TextDirection.ltr,
                 maxLines: 1, overflow: TextOverflow.ellipsis,
               ),
               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
               Text(
-                '${DateConverter.stringToReadableString(couponController.couponList![index].startDate!)} ${'to'.tr} ${DateConverter.stringToReadableString(couponController.couponList![index].expireDate!)}',
+                '${DateConverter.stringToReadableString(coupon.startDate!)} ${'to'.tr} ${DateConverter.stringToReadableString(coupon.expireDate!)}',
                 style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               ),
@@ -99,7 +96,7 @@ class CouponCard extends StatelessWidget {
                 ),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text(
-                  PriceConverter.convertPrice(couponController.couponList![index].minPurchase),
+                  PriceConverter.convertPrice(coupon.minPurchase),
                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall),
                   maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                 ),
@@ -115,7 +112,7 @@ class CouponCard extends StatelessWidget {
         right: Dimensions.paddingSizeSmall,
         child: JustTheTooltip(
           backgroundColor: Theme.of(context).cardColor,
-          controller: couponController.toolTipController![index],
+          controller: coupon.toolTip,
           preferredDirection: AxisDirection.up,
           tailLength: 14,
           tailBaseWidth: 20,
@@ -126,11 +123,11 @@ class CouponCard extends StatelessWidget {
           ),
           child: InkWell(
             onTap: () async {
-              couponController.toolTipController![index].showTooltip();
-              Clipboard.setData(ClipboardData(text: couponController.couponList![index].code!));
+              coupon.toolTip?.showTooltip();
+              Clipboard.setData(ClipboardData(text: coupon.code!));
 
               Future.delayed(const Duration(milliseconds: 750), () {
-                couponController.toolTipController![index].hideTooltip();
+                coupon.toolTip?.hideTooltip();
               });
             },
             child: Image.asset(Images.copyCoupon, height: 20, width: 20),

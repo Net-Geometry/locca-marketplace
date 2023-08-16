@@ -48,6 +48,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
   bool? _isPluginPaymentActive = false;
+  bool canCheckSmall = false;
 
   @override
   void initState() {
@@ -111,9 +112,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 if(parcelController.extraCharge != null){
                   charge = charge + parcelController.extraCharge!;
                 }
-                if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1) {
-                  dmTips = double.parse(_tipController.text);
-                }
+                dmTips = orderController.tips;
                 total = charge + dmTips + additionalCharge;
               }
 
@@ -248,9 +247,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                   inputType: TextInputType.number,
                                   onSubmit: (value) {
                                     if(value.isNotEmpty){
-                                      if(double.parse(value) >= 0){
+                                      if(double.parse(value) >= 0) {
                                         orderController.addTips(double.parse(value));
-                                      }else{
+                                      }else {
                                         showCustomSnackBar('tips_can_not_be_negative'.tr);
                                       }
                                     }else{
@@ -258,8 +257,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                     }
                                   },
                                   onChanged: (String value) {
-                                    if(value.isNotEmpty){
-                                      if(double.parse(value) >= 0){
+                                    if(value.isNotEmpty) {
+                                      if(double.parse(value) >= 0) {
                                         orderController.addTips(double.parse(value));
                                       }else{
                                         showCustomSnackBar('tips_can_not_be_negative'.tr);
@@ -509,7 +508,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       onPressed: parcelController.acceptTerms ? () {
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
-        }else if(_tipController.text.isNotEmpty && double.parse(_tipController.text.trim()) < 0) {
+        }else if(Get.find<OrderController>().tips < 0) {
           showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else if(parcelController.paymentIndex == -1) {
           showCustomSnackBar('please_select_payment_method_first'.tr);
@@ -526,7 +525,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             streetNumber: widget.pickedUpAddress.streetNumber ?? '', house: widget.pickedUpAddress.house ?? '',
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
-            chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: _tipController.text.trim(),
+            chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
             cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0,
           ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
         }

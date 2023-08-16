@@ -1032,5 +1032,6 @@
   "store_url_copied" : "Store url copied",
   "read_less" : "Read less",
   "read_more" : "Read more",
-  "no_payment_method_is_available" : "No payment method is available"
+  "no_payment_method_is_available" : "No payment method is available",
+  "order_proof" : "Order Proof"
 }

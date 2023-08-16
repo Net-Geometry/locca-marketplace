@@ -92,6 +92,7 @@ class OrderModel {
   double? additionalCharge;
   double? partiallyPaidAmount;
   List<Payments>? payments;
+  List<String>? orderProof;
 
   OrderModel(
       {this.id,
@@ -148,6 +149,7 @@ class OrderModel {
         this.additionalCharge,
         this.partiallyPaidAmount,
         this.payments,
+        this.orderProof,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -228,6 +230,23 @@ class OrderModel {
         payments!.add(Payments.fromJson(v));
       });
     }
+    if(json['order_proof'] != null){
+      if(json['order_proof'].toString().startsWith('[')){
+        orderProof = [];
+        if(json['order_proof'] is String) {
+          jsonDecode(json['order_proof']).forEach((v) {
+            orderProof!.add(v);
+          });
+        }else{
+          json['order_proof'].forEach((v) {
+            orderProof!.add(v);
+          });
+        }
+      }else{
+        orderProof = [];
+        orderProof!.add(json['order_proof'].toString());
+      }
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -297,6 +316,7 @@ class OrderModel {
     if (payments != null) {
       data['payments'] = payments!.map((v) => v.toJson()).toList();
     }
+    data['order_proof'] = orderProof;
     return data;
   }
 }
