@@ -196,7 +196,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           if(storeController.store != null) {
             for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
 
-              if(zData.id ==  storeController.store!.zoneId){
+              if(zData.id ==  storeController.store!.zoneId) {
                 _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
                 _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
                 // if(firstTime){
@@ -205,7 +205,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 // }
               }
               for(Modules m in zData.modules!) {
-                if(m.id == Get.find<SplashController>().module!.id) {
+                if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == storeController.store!.zoneId) {
                   moduleData = m.pivot;
                   break;
                 }
