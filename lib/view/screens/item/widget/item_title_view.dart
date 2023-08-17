@@ -75,7 +75,7 @@ class ItemTitleView extends StatelessWidget {
             ),
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
-            Container(
+            item!.availableTimeStarts != null ? const SizedBox() : Container(
               padding: const EdgeInsets.all(8), alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: Theme.of(context).primaryColor.withOpacity(0.05),
@@ -180,7 +180,7 @@ class ItemTitleView extends StatelessWidget {
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               )),
 
-              GetBuilder<WishListController>(
+              item!.availableTimeStarts != null ? const SizedBox() : GetBuilder<WishListController>(
                   builder: (wishController) {
                     return Row(
                       children: [
