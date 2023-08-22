@@ -120,7 +120,7 @@ class StoreDescriptionView extends StatelessWidget {
 
             InkWell(
               onTap: () {
-                if(store!.slug != null || store!.slug!.isNotEmpty) {
+                if(store!.slug != null && store!.slug!.isNotEmpty) {
                   String? hostname = html.window.location.hostname;
                   String protocol = html.window.location.protocol;
                   String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';

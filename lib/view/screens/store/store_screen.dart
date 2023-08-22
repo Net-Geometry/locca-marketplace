@@ -261,11 +261,16 @@ class _StoreScreenState extends State<StoreScreen> {
 
                                 InkWell(
                                   onTap: (){
-                                    String? hostname = html.window.location.hostname;
-                                    String protocol = html.window.location.protocol;
-                                    String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug!)}';
+                                    if(store!.slug != null && store.slug!.isNotEmpty) {
+                                      String? hostname = html.window.location.hostname;
+                                      String protocol = html.window.location.protocol;
+                                      String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug!)}';
 
-                                    Share.share(shareUrl);
+                                      Share.share(shareUrl);
+                                    } else {
+                                      showCustomSnackBar('you_can_not_copy_url_as_no_slug_available_for_the_store'.tr);
+                                    }
+
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

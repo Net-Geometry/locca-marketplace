@@ -689,7 +689,7 @@ class PaymentBody {
   PaymentBody.fromJson(Map<String, dynamic> json) {
     getWay = json['gateway'];
     getWayTitle = json['gateway_title'];
-    getWayImage = json['gateway_image'];
+    getWayImage = json['gateway_image'] ?? '';
   }
 
   Map<String, dynamic> toJson() {
