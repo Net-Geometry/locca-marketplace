@@ -15,6 +15,7 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -38,7 +39,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import 'widget/bottom_cart_widget.dart';
-import 'package:universal_html/html.dart' as html;
 
 class StoreScreen extends StatefulWidget {
   final Store? store;
@@ -261,16 +261,8 @@ class _StoreScreenState extends State<StoreScreen> {
 
                                 InkWell(
                                   onTap: (){
-                                    if(store!.slug != null && store.slug!.isNotEmpty) {
-                                      String? hostname = html.window.location.hostname;
-                                      String protocol = html.window.location.protocol;
-                                      String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug!)}';
-
-                                      Share.share(shareUrl);
-                                    } else {
-                                      showCustomSnackBar('you_can_not_copy_url_as_no_slug_available_for_the_store'.tr);
-                                    }
-
+                                    String shareUrl = '${AppConstants.webHostedUrl}${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
+                                    Share.share(shareUrl);
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

@@ -120,16 +120,12 @@ class StoreDescriptionView extends StatelessWidget {
 
             InkWell(
               onTap: () {
-                if(store!.slug != null && store!.slug!.isNotEmpty) {
-                  String? hostname = html.window.location.hostname;
-                  String protocol = html.window.location.protocol;
-                  String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
+                String? hostname = html.window.location.hostname;
+                String protocol = html.window.location.protocol;
+                String shareUrl = '$protocol//$hostname${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
 
-                  Clipboard.setData(ClipboardData(text: shareUrl));
-                  showCustomSnackBar('store_url_copied'.tr, isError: false);
-                } else {
-                  showCustomSnackBar('you_can_not_copy_url_as_no_slug_available_for_the_store'.tr);
-                }
+                Clipboard.setData(ClipboardData(text: shareUrl));
+                showCustomSnackBar('store_url_copied'.tr, isError: false);
               },
               child: Container(
                 decoration: BoxDecoration(
