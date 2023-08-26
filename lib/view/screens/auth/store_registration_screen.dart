@@ -996,7 +996,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               authController.registerStore(StoreBody(
                 translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
                 maxDeliveryTime: maxTime, lat: authController.restaurantLocation!.latitude.toString(), email: email,
-                lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: phone,
+                lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
                 password: password, zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),
                 moduleId: authController.moduleList![authController.selectedModuleIndex!].id.toString(),
                 deliveryTimeType: authController.storeTimeUnit,

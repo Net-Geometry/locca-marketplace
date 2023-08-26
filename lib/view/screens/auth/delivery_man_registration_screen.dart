@@ -1163,14 +1163,14 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       showCustomSnackBar('enter_delivery_man_identity_number'.tr);
     }else if(authController.pickedImage == null) {
       showCustomSnackBar('upload_delivery_man_image'.tr);
-    }else if(authController.vehicleIndex!-1 == -1) {
+    }else if(authController.vehicleIndex! == -1) {
       showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
     }else {
       authController.registerDeliveryMan(DeliveryManBody(
         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
         identityNumber: identityNumber, identityType: authController.identityTypeList[authController.identityTypeIndex],
         earning: authController.dmTypeIndex == 0 ? '1' : '0', zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),
-        vehicleId: authController.vehicles![authController.vehicleIndex! - 1].id.toString(),
+        vehicleId: authController.vehicles![authController.vehicleIndex!].id.toString(),
       ));
     }
   }
