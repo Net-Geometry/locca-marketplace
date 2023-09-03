@@ -144,10 +144,10 @@ class StoreDescriptionView extends StatelessWidget {
               fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
             )),
             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-            Text(
+            Expanded(child: Text(
               PriceConverter.convertPrice(store!.minimumOrder), textDirection: TextDirection.ltr,
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-            ),
+            )),
           ]),
         ])),
 

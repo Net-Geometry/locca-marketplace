@@ -17,7 +17,7 @@ class OrderShimmer extends StatelessWidget {
           gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
             mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : 0.01,
-            childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 4,
+            childAspectRatio: ResponsiveHelper.isDesktop(context) ? 5 : 3.8,
             crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 2,
           ),
           physics: const NeverScrollableScrollPhysics(),

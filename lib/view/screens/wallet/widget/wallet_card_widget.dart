@@ -93,9 +93,9 @@ class WalletCardWidget extends StatelessWidget {
                 top: 30, right: Get.find<LocalizationController>().isLtr ? 20 : null,
                 left: Get.find<LocalizationController>().isLtr ? null : 10,
                 child: InkWell(
-                  onTap: (){
+                  onTap: () {
                     Get.dialog(
-                      const Dialog(backgroundColor: Colors.transparent, child: SizedBox(width: 500, child: AddFundDialogue())),
+                      const Dialog(backgroundColor: Colors.transparent, child: SizedBox(width: 500, child: SingleChildScrollView(child: AddFundDialogue()))),
                     );
                   },
                   child: Container(
