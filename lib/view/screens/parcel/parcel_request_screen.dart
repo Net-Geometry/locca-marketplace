@@ -348,15 +348,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     ]),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                    (!_isPluginPaymentActive! && _isDigitalPaymentActive! && parcelController.payerIndex == 0) ? PaymentButton(
-                      icon: Images.digitalPayment,
-                      title: 'digital_payment'.tr,
-                      subtitle: 'faster_and_safe_way'.tr,
-                      isSelected: parcelController.paymentIndex == 2,
-                      onTap: () => parcelController.setPaymentIndex(2, true),
-                    ) : const SizedBox(),
-
-                    (_isPluginPaymentActive! && _isDigitalPaymentActive! && parcelController.payerIndex == 0) ? Column(children: [
+                    (_isDigitalPaymentActive! && parcelController.payerIndex == 0) ? Column(children: [
                       Row(children: [
                         Text('pay_via_online'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                         Text(
