@@ -3,8 +3,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/custom_triangle_shape.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_card.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/custom_triangle_shape.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/visit_again_card.dart';
 import 'dart:ui' as ui;
 
 class VisitAgainView extends StatefulWidget {
@@ -38,7 +38,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
                 itemCount: 10,
                 options: CarouselOptions(
                   autoPlay: true,
-                  aspectRatio: 2.3,
+                  aspectRatio: 2.2,
                   enlargeCenterPage: true,
                   disableCenter: true,
                   onPageChanged: (index, reason) {},

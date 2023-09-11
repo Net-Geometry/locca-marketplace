@@ -137,12 +137,18 @@ class CategoryShimmer extends StatelessWidget {
                 child: Shimmer(
                   duration: const Duration(seconds: 2),
                   enabled: categoryController.categoryList == null,
-                  child: Container(
-                    height: 65, width: 65,
-                    decoration: BoxDecoration(
-                      color: Colors.grey[300],
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    ),
+                  child: Column(
+                    children: [
+                      Container(
+                        height: 65, width: 65,
+                        decoration: BoxDecoration(
+                          color: Colors.grey[300],
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        ),
+                      ),
+                      const SizedBox(height: 7),
+                      Container(height: 20, width: 65, color: Colors.grey[300]),
+                    ],
                   ),
                 ),
               ),

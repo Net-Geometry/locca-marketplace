@@ -1,0 +1,51 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_card.dart';
+
+class SpecialOfferView extends StatefulWidget {
+  const SpecialOfferView({Key? key}) : super(key: key);
+
+  @override
+  State<SpecialOfferView> createState() => _SpecialOfferViewState();
+}
+
+class _SpecialOfferViewState extends State<SpecialOfferView> {
+  @override
+  Widget build(BuildContext context) {
+    const int cartQty = 0;
+    return Container(
+      color: Theme.of(context).disabledColor.withOpacity(0.1),
+      child: Column(children: [
+        Padding(
+          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          child: TitleWidget(
+            title: 'special_offer'.tr,
+            image: Images.discountOfferIcon,
+            onTap: () {},
+          ),
+        ),
+
+        SizedBox(
+          height: 285, width: Get.width,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            physics: const BouncingScrollPhysics(),
+            itemCount: 10,
+            itemBuilder: (context, index) {
+              return const Padding(
+                padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: ItemCard(cartQty: cartQty),
+              );
+              },
+          ),
+        ),
+        ],
+      ),
+    );
+  }
+}
+
+
