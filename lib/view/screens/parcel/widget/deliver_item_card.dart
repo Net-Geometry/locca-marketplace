@@ -1,0 +1,47 @@
+import 'package:flutter/material.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+
+class DeliverItemCard extends StatelessWidget {
+  final String image;
+  final String itemName;
+  final String description;
+  final bool isDeliverItem;
+  const DeliverItemCard({Key? key, required this.image, required this.itemName, required this.description, this.isDeliverItem = false}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+      decoration: BoxDecoration(
+        color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.03) : Theme.of(context).cardColor,
+        border: Border.all(color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor),
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+      ),
+      child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          CustomImage(
+            image: image,
+            height: 30, width: 30,
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+                Text(itemName, style: robotoMedium),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                Text(
+                  description,
+                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(width: Dimensions.paddingSizeSmall),
+        ],
+      ),
+    );
+  }
+}

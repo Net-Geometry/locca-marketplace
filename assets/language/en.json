@@ -1034,5 +1034,12 @@
   "read_more" : "Read more",
   "no_payment_method_is_available" : "No payment method is available",
   "order_proof" : "Order Proof",
-  "invalid_input" : "Invalid input"
+  "invalid_input" : "Invalid input",
+  "you_can_not_copy_url_as_no_slug_available_for_the_store" : "You can not copy url as no slug available for the store",
+
+
+  "what_deliver_everything" : "What Deliver Everything",
+  "what_are_you_wish_to_send" : "What are you wish to send?",
+  "easiest_way_to_get_services" : "Easiest way to get services",
+  "orders" : "Orders"
 }

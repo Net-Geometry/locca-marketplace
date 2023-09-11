@@ -11,9 +11,11 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/deliver_item_card.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/get_service_video.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/sevice_info_list.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
   const ParcelCategoryScreen({Key? key}) : super(key: key);
@@ -32,6 +34,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
       Get.find<UserController>().getUserInfo();
     }
   }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -44,85 +47,100 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
         return Stack(clipBehavior: Clip.none, children: [
 
           SingleChildScrollView(
-            padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
-            child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeLarge),
+            child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
+                child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
 
-              Center(child: Image.asset(Images.parcel, height: 200)),
-              const SizedBox(height: Dimensions.paddingSizeSmall),
+                  Center(child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      child: Container(
+                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                          child: Image.asset(Images.parcel, height: ResponsiveHelper.isDesktop(context) ? 395 : 150, width: Get.width)))),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              Center(child: Text('instant_same_day_delivery'.tr, style: robotoMedium)),
-              Center(child: Text(
-                'send_things_to_your_destination_instantly_and_safely'.tr,
-                style: robotoRegular, textAlign: TextAlign.center,
-              )),
-              const SizedBox(height: Dimensions.paddingSizeLarge),
+                  Text('what_deliver_everything'.tr,
+                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
 
-              Text('what_are_you_sending'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                  Text('what_are_you_wish_to_send'.tr, style: robotoRegular),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
-              parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
-                controller: ScrollController(),
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.205),
-                  crossAxisSpacing: Dimensions.paddingSizeSmall, mainAxisSpacing: Dimensions.paddingSizeSmall,
-                ),
-                itemCount: parcelController.parcelCategoryList!.length,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemBuilder: (context, index) {
-                  return InkWell(
-                    onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
-                    child: Container(
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      ),
-                      child: Row(children: [
-
-                        Container(
-                          height: 55, width: 55, alignment: Alignment.center,
-                          decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.2), shape: BoxShape.circle),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                            child: CustomImage(
-                              image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
-                                  '/${parcelController.parcelCategoryList![index].image}',
-                              height: 30, width: 30,
-                            ),
-                          ),
-                        ),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                        Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                          Text(parcelController.parcelCategoryList![index].name!, style: robotoMedium),
-                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                          Text(
-                            parcelController.parcelCategoryList![index].description!, maxLines: 2, overflow: TextOverflow.ellipsis,
-                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                          ),
-                        ])),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                        const Icon(Icons.keyboard_arrow_right),
-
-                      ]),
+                  parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
+                    controller: ScrollController(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
+                      childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.40),
+                      crossAxisSpacing: Dimensions.paddingSizeSmall, mainAxisSpacing: Dimensions.paddingSizeSmall,
                     ),
-                  );
-                },
-              ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                    itemCount: parcelController.parcelCategoryList!.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return InkWell(
+                        onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
+                        child: DeliverItemCard(
+                          isDeliverItem: true,
+                          image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
+                              '/${parcelController.parcelCategoryList![index].image}',
+                          itemName: parcelController.parcelCategoryList![index].name!,
+                          description: parcelController.parcelCategoryList![index].description!,
+                        ),
+                      );
+                    },
+                  ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
-            ]))),
-          ),
+                  parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
+                    controller: ScrollController(),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                      childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.25) : (1/0.20),
+                      crossAxisSpacing: Dimensions.paddingSizeSmall, mainAxisSpacing: Dimensions.paddingSizeSmall,
+                    ),
+                    itemCount: parcelController.parcelCategoryList!.length - 1,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return InkWell(
+                        onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
+                        child: DeliverItemCard(
+                          image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
+                              '/${parcelController.parcelCategoryList![index].image}',
+                          itemName: parcelController.parcelCategoryList![index].name!,
+                          description: parcelController.parcelCategoryList![index].description!,
+                        ),
+                      );
+                    },
+                  ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
 
-          ResponsiveHelper.isDesktop(context) ? const Positioned(top: 150, right: 0, child: ModuleWidget()) : const SizedBox(),
+                  Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text('easiest_way_to_get_services'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
+                  const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                  ResponsiveHelper.isDesktop(context) ? const Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                    Expanded(child: GetServiceVideo()),
+                    SizedBox(width: 125),
+                    Expanded(child: ServiceInfoList()),
+                  ]) : const Column(children: [
+                    GetServiceVideo(),
+                    SizedBox(height: Dimensions.paddingSizeLarge),
+                    ServiceInfoList(),
+                    ],
+                  ),
+
+                  SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 100),
+                ]))),
+              ),
+
+              ResponsiveHelper.isDesktop(context) ? const Positioned(top: 150, right: 0, child: ModuleWidget()) : const SizedBox(),
 
         ]);
       }),
     );
   }
 }
+
 
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
@@ -165,7 +183,7 @@ class ParcelShimmer extends StatelessWidget {
               ])),
               const SizedBox(width: Dimensions.paddingSizeSmall),
 
-              const Icon(Icons.keyboard_arrow_right),
+              //const Icon(Icons.keyboard_arrow_right),
 
             ]),
           ),
