@@ -1041,5 +1041,7 @@
   "what_deliver_everything" : "What Deliver Everything",
   "what_are_you_wish_to_send" : "What are you wish to send?",
   "easiest_way_to_get_services" : "Easiest way to get services",
-  "orders" : "Orders"
+  "orders" : "Orders",
+  "visit_again" : "Visit Again",
+  "get_your_recent_purchase_from_the_shop_you_recently_visited" : "Get your recent purchase from the shop you recently visited"
 }

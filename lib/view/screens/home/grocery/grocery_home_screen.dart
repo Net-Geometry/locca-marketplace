@@ -13,6 +13,7 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/best_reviewed_item_view.dart';
 import 'package:sixam_mart/view/screens/home/theme1/item_campaign_view1.dart';
@@ -141,6 +142,7 @@ class GroceryHomeScreen extends StatelessWidget {
 
               const BannerView(isFeatured: false),
               const CategoryView(),
+              const VisitAgainView(),
               const ItemCampaignView1(),
               const BestReviewedItemView(),
               const PopularStoreView1(isPopular: true, isFeatured: false),
