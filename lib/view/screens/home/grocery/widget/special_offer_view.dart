@@ -33,11 +33,12 @@ class _SpecialOfferViewState extends State<SpecialOfferView> {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             itemCount: 10,
             itemBuilder: (context, index) {
-              return const Padding(
-                padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
-                child: ItemCard(cartQty: cartQty),
+              return Padding(
+                padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                child: const ItemCard(cartQty: cartQty),
               );
               },
           ),

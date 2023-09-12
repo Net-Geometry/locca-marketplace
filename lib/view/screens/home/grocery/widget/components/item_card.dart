@@ -40,7 +40,7 @@ class ItemCard extends StatelessWidget {
             Positioned(
               top: 15, left: 20,
               child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 2),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
                   color: Theme.of(context).colorScheme.error.withOpacity(0.3),
