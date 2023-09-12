@@ -1,0 +1,236 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_dropdown.dart';
+import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
+
+class CheckoutHelper {
+
+  static double calculateOriginalDeliveryCharge({required Store? store, required AddressModel address, required double? distance, required double? extraCharge}) {
+    double deliveryCharge = -1;
+
+    Pivot? moduleData;
+    if(store != null) {
+      for(ZoneData zData in address.zoneData!) {
+
+        for(Modules m in zData.modules!) {
+          if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == store.zoneId) {
+            moduleData = m.pivot;
+            break;
+          }
+        }
+      }
+    }
+    double perKmCharge = 0;
+    double minimumCharge = 0;
+    double? maximumCharge = 0;
+    if(store != null && distance != null && distance != -1 && store.selfDeliverySystem == 1) {
+      perKmCharge = store.perKmShippingCharge!;
+      minimumCharge = store.minimumShippingCharge!;
+      maximumCharge = store.maximumShippingCharge;
+    }else if(store != null && distance != null && distance != -1) {
+      perKmCharge = moduleData!.perKmShippingCharge!;
+      minimumCharge = moduleData.minimumShippingCharge!;
+      maximumCharge = moduleData.maximumShippingCharge;
+    }
+    if(store != null && distance != null) {
+      deliveryCharge = distance * perKmCharge;
+
+      if(deliveryCharge < minimumCharge) {
+        deliveryCharge = minimumCharge;
+      }else if(maximumCharge != null && deliveryCharge > maximumCharge) {
+        deliveryCharge = maximumCharge;
+      }
+    }
+
+    if(store != null && store.selfDeliverySystem == 0 && extraCharge != null) {
+      deliveryCharge = deliveryCharge + extraCharge;
+    }
+
+    return deliveryCharge;
+  }
+
+  static double calculateDeliveryCharge({required Store? store, required AddressModel address, required double? distance, required double? extraCharge, required double orderAmount, required String orderType}) {
+    double deliveryCharge = calculateOriginalDeliveryCharge(store: store, address: address, distance: distance, extraCharge: extraCharge);
+
+    if (orderType == 'take_away' || (store != null && store.freeDelivery!)
+        || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
+            >= Get.find<SplashController>().configModel!.freeDeliveryOver!) || Get.find<CouponController>().freeDelivery) {
+      deliveryCharge = 0;
+    }
+
+    return PriceConverter.toFixed(deliveryCharge);
+  }
+
+  static List<DropdownItem<int>> getDropdownAddressList({required BuildContext context, required List<AddressModel>? addressList, required Store? store}) {
+    List<DropdownItem<int>> dropDownAddressList = [];
+
+    dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+      width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
+      child: AddressWidget(
+        address: Get.find<LocationController>().getUserAddress(),
+        fromAddress: false, fromCheckout: true,
+      ),
+    )));
+
+    if(addressList != null && store != null) {
+      for(int index=0; index<addressList.length; index++) {
+        if(addressList[index].zoneIds!.contains(store.zoneId)) {
+
+          dropDownAddressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+            width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
+            child: AddressWidget(
+              address: addressList[index],
+              fromAddress: false, fromCheckout: true,
+            ),
+          )));
+        }
+      }
+    }
+    return dropDownAddressList;
+  }
+
+  static List<AddressModel> getAddressList({required List<AddressModel>? addressList, required Store? store, }) {
+    List<AddressModel> address = [];
+
+    address.add(Get.find<LocationController>().getUserAddress()!);
+
+    if(addressList != null && store != null) {
+      for(int index=0; index<addressList.length; index++) {
+        if(addressList[index].zoneIds!.contains(store.zoneId)) {
+          address.add(addressList[index]);
+        }
+      }
+    }
+    return address;
+  }
+
+  static Pivot? getModuleData({required Store? store}) {
+    Pivot? moduleData;
+    if(store != null) {
+      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+        for(Modules m in zData.modules!) {
+          if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == store.zoneId) {
+            moduleData = m.pivot;
+            break;
+          }
+        }
+      }
+    }
+    return moduleData;
+  }
+
+  static bool checkCODActive({required Store? store}) {
+    bool isCashOnDeliveryActive = false;
+    if(store != null){
+      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+        if(zData.id ==  store.zoneId) {
+          isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
+        }
+      }
+    }
+    return isCashOnDeliveryActive;
+  }
+
+  static bool checkDigitalPaymentActive({required Store? store}) {
+    bool isDigitalPaymentActive = false;
+    if(store != null){
+      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+        if(zData.id ==  store.zoneId) {
+          isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
+        }
+      }
+    }
+    return isDigitalPaymentActive;
+  }
+
+  static double calculateAddonsPrice({required Store? store, required List<CartModel?>? cartList}) {
+    double addOns = 0;
+    if(store != null && cartList != null) {
+      for (var cartModel in cartList) {
+        List<AddOns> addOnList = [];
+        for (var addOnId in cartModel!.addOnIds!) {
+          for (AddOns addOns in cartModel.item!.addOns!) {
+            if (addOns.id == addOnId.id) {
+              addOnList.add(addOns);
+              break;
+            }
+          }
+        }
+        for (int index = 0; index < addOnList.length; index++) {
+          addOns = addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
+        }
+      }
+    }
+    return PriceConverter.toFixed(addOns);
+  }
+
+  static double calculatePrice({required List<CartModel?>? cartList}) {
+    double price = 0;
+    if(cartList != null) {
+      for (var cartModel in cartList) {
+        price = price + (cartModel!.price! * cartModel.quantity!);
+      }
+    }
+    return PriceConverter.toFixed(price);
+  }
+
+  static double calculateDiscount({required Store? store, required List<CartModel?>? cartList, required double price, required double addOns}) {
+    double discount = 0;
+    if (store != null && cartList != null) {
+      for (var cartModel in cartList) {
+        double? dis = (store.discount != null
+            && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
+            ? store.discount!.discount : cartModel!.item!.discount;
+        String? disType = (store.discount != null
+            && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
+            ? 'percent' : cartModel!.item!.discountType;
+        discount = discount + ((cartModel!.price! - PriceConverter.convertWithDiscount(cartModel.price, dis, disType)!) * cartModel.quantity!);
+      }
+    }
+
+    if (store != null && store.discount != null) {
+      if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
+        discount = store.discount!.maxDiscount!;
+      }
+      if (store.discount!.minPurchase != 0 && store.discount!.minPurchase! > (price + addOns)) {
+        discount = 0;
+      }
+    }
+    return PriceConverter.toFixed(discount);
+  }
+
+  static double calculateTax({required bool taxIncluded, required double orderAmount, required double? taxPercent}) {
+    double tax = 0;
+    if(taxIncluded){
+      tax = orderAmount * taxPercent! /(100 + taxPercent);
+    }else{
+      tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
+    }
+    return PriceConverter.toFixed(tax);
+  }
+
+  static double calculateTotal({
+    required double subTotal, required double deliveryCharge, required double discount,
+    required double couponDiscount, required bool taxIncluded, required double tax,
+    required String orderType, required double tips, required double additionalCharge,
+  }) {
+
+    return PriceConverter.toFixed(
+        subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
+        + ((orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? tips : 0)
+        + additionalCharge
+    );
+  }
+
+}

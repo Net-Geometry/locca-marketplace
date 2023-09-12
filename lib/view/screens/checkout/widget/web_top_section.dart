@@ -20,6 +20,8 @@ import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_section.dart';
@@ -64,6 +66,7 @@ class WebTopSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool takeAway = (orderController.orderType == 'take_away');
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -71,6 +74,7 @@ class WebTopSection extends StatelessWidget {
         boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
       ) : null,
       child: Column(children: [
+
         storeId != null ? Container(
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -255,9 +259,8 @@ class WebTopSection extends StatelessWidget {
             ]),
 
 
-            Stack(
-              children: [
-                Container(
+            isDesktop ?  Stack(children: [
+              Container(
                   constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? 90 : 75),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -276,7 +279,7 @@ class WebTopSection extends StatelessWidget {
                   ),
                 ),
 
-                Positioned.fill(
+              Positioned.fill(
                   child: Align(
                     alignment: Alignment.centerRight,
                     child: PopupMenuButton(
@@ -339,13 +342,64 @@ class WebTopSection extends StatelessWidget {
                     ),
                   ),
                 ),
-              ],
+            ]) : Container(
+              constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? 90 : 75),
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                color: Theme.of(context).primaryColor.withOpacity(0.1),
+              ),
+              child: CustomDropdown<int>(
+
+                onChange: (int? value, int index) {
+                  orderController.getDistanceInKM(
+                    LatLng(
+                      double.parse(address[index].latitude!),
+                      double.parse(address[index].longitude!),
+                    ),
+                    LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                  );
+                  orderController.setAddressIndex(index);
+
+                  orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
+                  orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
+                  orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
+
+                },
+                dropdownButtonStyle: DropdownButtonStyle(
+                  height: 45,
+                  padding: const EdgeInsets.symmetric(
+                    vertical: Dimensions.paddingSizeExtraSmall,
+                    horizontal: Dimensions.paddingSizeExtraSmall,
+                  ),
+                  primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
+                ),
+                dropdownStyle: DropdownStyle(
+                  elevation: 10,
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                ),
+                items: addressList,
+                child: AddressWidget(
+                  address: address[orderController.addressIndex!],
+                  fromAddress: false, fromCheckout: true,
+                ),
+              ),
             ),
             const SizedBox(height: Dimensions.paddingSizeLarge),
 
+            !isDesktop ? CustomTextField(
+              hintText: ' ',
+              titleText: 'street_number'.tr,
+              inputType: TextInputType.streetAddress,
+              focusNode: orderController.streetNode,
+              nextFocus: orderController.houseNode,
+              controller: orderController.streetNumberController,
+            ) : const SizedBox(),
+            SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
+
             Row(
               children: [
-                Expanded(
+                isDesktop ? Expanded(
                   child: CustomTextField(
                     showTitle: true,
                     hintText: ' ',
@@ -355,12 +409,12 @@ class WebTopSection extends StatelessWidget {
                     nextFocus: orderController.houseNode,
                     controller: orderController.streetNumberController,
                   ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
+                ) : const SizedBox(),
+                SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
 
                 Expanded(
                   child: CustomTextField(
-                    showTitle: true,
+                    showTitle: isDesktop,
                     hintText: ' ',
                     titleText: 'house'.tr,
                     inputType: TextInputType.text,
@@ -373,7 +427,7 @@ class WebTopSection extends StatelessWidget {
 
                 Expanded(
                   child: CustomTextField(
-                    showTitle: true,
+                    showTitle: isDesktop,
                     hintText: ' ',
                     titleText: 'floor'.tr,
                     inputType: TextInputType.text,
@@ -385,13 +439,13 @@ class WebTopSection extends StatelessWidget {
                 //const SizedBox(height: Dimensions.paddingSizeLarge),
               ]
             ),
-
+            const SizedBox(height: Dimensions.paddingSizeLarge),
           ]),
         ) : const SizedBox(),
-        SizedBox(height: !takeAway ? Dimensions.paddingSizeLarge : 0),
+        SizedBox(height: !takeAway ? isDesktop ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall : 0),
 
         ///delivery instruction
-        !takeAway ? const WebDeliveryInstructionView() : const SizedBox(),
+        !takeAway ? isDesktop ? const WebDeliveryInstructionView() : const DeliveryInstructionView() : const SizedBox(),
 
         SizedBox(height: !takeAway ? Dimensions.paddingSizeSmall : 0),
 
@@ -400,24 +454,29 @@ class WebTopSection extends StatelessWidget {
           storeId: storeId, storeController: storeController, cartList: cartList, tooltipController2: tooltipController2,
           tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module: module, orderController: orderController,
         ),
-        // SizedBox(height: widget.storeId == null ? Dimensions.paddingSizeSmall : 0),
+
+        /// Coupon..
+        !isDesktop ? CouponSection(
+          storeId: storeId, orderController: orderController, total: total, price: price,
+          discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
+        ) : const SizedBox(),
 
         ///DmTips..
         DeliveryManTipsSection(
           takeAway: takeAway, tooltipController3: tooltipController3,
           totalPrice: total, onTotalChange: (double price) => total + price, storeId: storeId,
         ),
-        const SizedBox(height: Dimensions.paddingSizeLarge),
+        SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
 
         ///Payment..
-        Padding(
+        isDesktop ? Padding(
           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
           child: PaymentSection(
             storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
             isWalletActive: isWalletActive, total: total, orderController: orderController,
           ),
-        ),
-        const SizedBox(height: Dimensions.paddingSizeLarge)
+        ) : const SizedBox(),
+        SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0)
 
       ]),
     );
