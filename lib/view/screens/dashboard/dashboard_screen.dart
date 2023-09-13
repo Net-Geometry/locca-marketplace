@@ -283,7 +283,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                               child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
                                 BottomNavItem(title: 'home'.tr, iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
                                 BottomNavItem(title: 'favourite'.tr, iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-                                Container(width: size.width * 0.10),
+                                Container(width: size.width * 0.2),
                                 BottomNavItem(title: 'orders'.tr, iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
                                 BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
                                 // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),

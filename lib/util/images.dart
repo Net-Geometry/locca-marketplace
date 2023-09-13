@@ -235,4 +235,7 @@ class Images {
   static const String sendIconWeb = 'assets/image/send_icon_web.png';
   static const String addressCity = 'assets/image/address_city.png';
   static const String discountOfferIcon = 'assets/image/discount_offer_icon.png';
+  static const String mostPopularIcon = 'assets/image/most_popular_icon.png';
+  static const String distanceLine = 'assets/image/distance_line.png';
+  static const String clockIcon = 'assets/image/clock.png';
 }

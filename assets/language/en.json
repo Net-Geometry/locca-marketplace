@@ -1048,5 +1048,12 @@
   "flash_sale" : "Flash Sale",
   "limited_time_offer" : "Limited Time Offer",
   "mins" : "mins",
-  "sec" : "sec"
+  "sec" : "sec",
+  "most_popular_items" : "Most Popular Items",
+  "from_you" : "From You",
+  "open_now" : "Open Now",
+  "item_that_you_love" : "Item that You’ll Love",
+  "best_store_nearby" : "Best Store Nearby",
+  "start_from": "Start From",
+  "just_for_you": "Just for You"
 }
