@@ -8,6 +8,7 @@ import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/distance_model.dart';
 import 'package:sixam_mart/data/model/response/order_cancellation_body.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
@@ -79,6 +80,7 @@ class OrderController extends GetxController implements GetxService {
   int? _mostDmTipAmount;
   String? _digitalPaymentName;
   double _viewTotalPrice = 0;
+  AddressModel? _guestAddress;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -118,9 +120,15 @@ class OrderController extends GetxController implements GetxService {
   int? get mostDmTipAmount => _mostDmTipAmount;
   String? get digitalPaymentName => _digitalPaymentName;
   double? get viewTotalPrice => _viewTotalPrice;
+  AddressModel? get guestAddress => _guestAddress;
 
   void setTotalAmount(double amount){
     _viewTotalPrice = amount;
+  }
+
+  void setGuestAddress(AddressModel address) {
+    _guestAddress = address;
+    update();
   }
 
   void changeDigitalPaymentName(String name){

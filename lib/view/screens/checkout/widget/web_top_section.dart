@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -15,6 +16,7 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
@@ -22,6 +24,7 @@ import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/delivery_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
@@ -68,6 +71,8 @@ class WebTopSection extends StatelessWidget {
   Widget build(BuildContext context) {
     bool takeAway = (orderController.orderType == 'take_away');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
+    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
+
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -222,7 +227,7 @@ class WebTopSection extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
         //Delivery_fee
-        !takeAway ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+        !takeAway && !isGuestLoggedIn ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('${'delivery_charge'.tr}: '),
           Text(
             storeController.store!.freeDelivery! ? 'free'.tr
@@ -230,219 +235,10 @@ class WebTopSection extends StatelessWidget {
             textDirection: TextDirection.ltr,
           ),
         ])) : const SizedBox(),
-        SizedBox(height: !takeAway ? Dimensions.paddingSizeLarge : 0),
+        SizedBox(height: !takeAway && !isGuestLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
-        !takeAway ? Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text('deliver_to'.tr, style: robotoMedium),
-              TextButton.icon(
-                onPressed: () async {
-                  var address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, false, storeController.store!.zoneId));
-                  if(address != null) {
-                    orderController.getDistanceInKM(
-                      LatLng(double.parse(address.latitude), double.parse(address.longitude)),
-                      LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                    );
-                    orderController.streetNumberController.text = address.streetNumber ?? '';
-                    orderController.houseController.text = address.house ?? '';
-                    orderController.floorController.text = address.floor ?? '';
-                  }
-                },
-                icon: const Icon(Icons.add, size: 20),
-                label: Text('add_new'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-              ),
-            ]),
+        DeliverySection(orderController: orderController, storeController: storeController, address: address, addressList: addressList),
 
-
-            isDesktop ?  Stack(children: [
-              Container(
-                  constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? 90 : 75),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    color: Theme.of(context).primaryColor.withOpacity(0.1),
-                  ),
-                  child: Container(
-                    height: 45,
-                    padding: const EdgeInsets.symmetric(
-                      vertical: Dimensions.paddingSizeExtraSmall,
-                      horizontal: Dimensions.paddingSizeExtraSmall,
-                    ),
-                    child: AddressWidget(
-                      address: address[orderController.addressIndex!],
-                      fromAddress: false, fromCheckout: true,
-                    ),
-                  ),
-                ),
-
-              Positioned.fill(
-                  child: Align(
-                    alignment: Alignment.centerRight,
-                    child: PopupMenuButton(
-                      position: PopupMenuPosition.under,
-                      icon: const Icon(Icons.keyboard_arrow_down),
-                      onSelected: (value) {},
-                      itemBuilder: (context)  => List.generate(
-                        address.length, (index) => PopupMenuItem(
-                          child: InkWell(
-                            onTap: () {
-                              orderController.getDistanceInKM(
-                                LatLng(
-                                  double.parse(address[index].latitude!),
-                                  double.parse(address[index].longitude!),
-                                ),
-                                LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                              );
-                              orderController.setAddressIndex(index);
-                              orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
-                              orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
-                              orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
-                              Navigator.pop(context);
-                            },
-                            child: Row(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: 20, width: 20,
-                                  padding: const EdgeInsets.all(3),
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    border: Border.all(color: orderController.addressIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
-                                  ),
-                                  child: orderController.addressIndex == index ? Container(
-                                    height: 15, width: 15,
-                                    decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
-                                  ) : const SizedBox(),
-                                ),
-
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-                                Expanded(
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Text(address[index].addressType!.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                                      Text(
-                                        address[index].address!, maxLines: 1, overflow: TextOverflow.ellipsis,
-                                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ]
-                            ),
-                          ),
-                        )
-                      )
-                    ),
-                  ),
-                ),
-            ]) : Container(
-              constraints: BoxConstraints(minHeight: ResponsiveHelper.isDesktop(context) ? 90 : 75),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                color: Theme.of(context).primaryColor.withOpacity(0.1),
-              ),
-              child: CustomDropdown<int>(
-
-                onChange: (int? value, int index) {
-                  orderController.getDistanceInKM(
-                    LatLng(
-                      double.parse(address[index].latitude!),
-                      double.parse(address[index].longitude!),
-                    ),
-                    LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
-                  );
-                  orderController.setAddressIndex(index);
-
-                  orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
-                  orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
-                  orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
-
-                },
-                dropdownButtonStyle: DropdownButtonStyle(
-                  height: 45,
-                  padding: const EdgeInsets.symmetric(
-                    vertical: Dimensions.paddingSizeExtraSmall,
-                    horizontal: Dimensions.paddingSizeExtraSmall,
-                  ),
-                  primaryColor: Theme.of(context).textTheme.bodyLarge!.color,
-                ),
-                dropdownStyle: DropdownStyle(
-                  elevation: 10,
-                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                ),
-                items: addressList,
-                child: AddressWidget(
-                  address: address[orderController.addressIndex!],
-                  fromAddress: false, fromCheckout: true,
-                ),
-              ),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-
-            !isDesktop ? CustomTextField(
-              hintText: ' ',
-              titleText: 'street_number'.tr,
-              inputType: TextInputType.streetAddress,
-              focusNode: orderController.streetNode,
-              nextFocus: orderController.houseNode,
-              controller: orderController.streetNumberController,
-            ) : const SizedBox(),
-            SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
-
-            Row(
-              children: [
-                isDesktop ? Expanded(
-                  child: CustomTextField(
-                    showTitle: true,
-                    hintText: ' ',
-                    titleText: 'street_number'.tr,
-                    inputType: TextInputType.streetAddress,
-                    focusNode: orderController.streetNode,
-                    nextFocus: orderController.houseNode,
-                    controller: orderController.streetNumberController,
-                  ),
-                ) : const SizedBox(),
-                SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
-
-                Expanded(
-                  child: CustomTextField(
-                    showTitle: isDesktop,
-                    hintText: ' ',
-                    titleText: 'house'.tr,
-                    inputType: TextInputType.text,
-                    focusNode: orderController.houseNode,
-                    nextFocus: orderController.floorNode,
-                    controller: orderController.houseController,
-                  ),
-                ),
-                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                Expanded(
-                  child: CustomTextField(
-                    showTitle: isDesktop,
-                    hintText: ' ',
-                    titleText: 'floor'.tr,
-                    inputType: TextInputType.text,
-                    focusNode: orderController.floorNode,
-                    inputAction: TextInputAction.done,
-                    controller: orderController.floorController,
-                  ),
-                ),
-                //const SizedBox(height: Dimensions.paddingSizeLarge),
-              ]
-            ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
-          ]),
-        ) : const SizedBox(),
         SizedBox(height: !takeAway ? isDesktop ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall : 0),
 
         ///delivery instruction
@@ -457,7 +253,7 @@ class WebTopSection extends StatelessWidget {
         ),
 
         /// Coupon..
-        !isDesktop ? CouponSection(
+        !isDesktop && !isGuestLoggedIn ? CouponSection(
           storeId: storeId, orderController: orderController, total: total, price: price,
           discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
         ) : const SizedBox(),
@@ -481,9 +277,9 @@ class WebTopSection extends StatelessWidget {
               storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
               isWalletActive: isWalletActive, total: total, orderController: orderController,
             ),
-            const SizedBox(height: Dimensions.paddingSizeLarge),
+            SizedBox(height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
 
-            !isDesktop ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
+            !isDesktop && !isGuestLoggedIn ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
 
           ]),
         ),

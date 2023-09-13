@@ -29,6 +29,7 @@ class AuthController extends GetxController implements GetxService {
   }
 
   bool _isLoading = false;
+  bool _guestLoading = false;
   bool _notification = true;
   bool _acceptTerms = true;
   XFile? _pickedLogo;
@@ -62,6 +63,7 @@ class AuthController extends GetxController implements GetxService {
   bool _showPassView = false;
 
   bool get isLoading => _isLoading;
+  bool get guestLoading => _guestLoading;
   bool get notification => _notification;
   bool get acceptTerms => _acceptTerms;
   XFile? get pickedLogo => _pickedLogo;
@@ -93,6 +95,23 @@ class AuthController extends GetxController implements GetxService {
   String get storeMaxTime => _storeMaxTime;
   String get storeTimeUnit => _storeTimeUnit;
   bool get showPassView => _showPassView;
+
+  Future<ResponseModel> guestLogin() async {
+    _guestLoading = true;
+    update();
+    Response response = await authRepo.guestLogin();
+    ResponseModel responseModel;
+    if (response.statusCode == 200) {
+      authRepo.saveGuestId(response.body['guest_id'].toString());
+
+      responseModel = ResponseModel(true, '${response.body['guest_id']}');
+    } else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    _guestLoading = false;
+    update();
+    return responseModel;
+  }
 
   void showHidePass({bool isUpdate = true}){
     _showPassView = ! _showPassView;
@@ -189,6 +208,7 @@ class AuthController extends GetxController implements GetxService {
       if(!Get.find<SplashController>().configModel!.customerVerification!) {
         authRepo.saveUserToken(response.body["token"]);
         await authRepo.updateToken();
+        authRepo.clearGuestId();
         Get.find<UserController>().getUserInfo();
       }
       responseModel = ResponseModel(true, response.body["token"]);
@@ -211,6 +231,7 @@ class AuthController extends GetxController implements GetxService {
       }else {
         authRepo.saveUserToken(response.body['token']);
         await authRepo.updateToken();
+        authRepo.clearGuestId();
         Get.find<UserController>().getUserInfo();
       }
       responseModel = ResponseModel(true, '${response.body['is_phone_verified']}${response.body['token']}');
@@ -234,6 +255,7 @@ class AuthController extends GetxController implements GetxService {
         }else {
           authRepo.saveUserToken(response.body['token']);
           await authRepo.updateToken();
+          authRepo.clearGuestId();
           Get.find<LocationController>().navigateToLocationScreen('sign-in');
         }
       }else {
@@ -259,6 +281,7 @@ class AuthController extends GetxController implements GetxService {
       }else {
         authRepo.saveUserToken(response.body['token']);
         await authRepo.updateToken();
+        authRepo.clearGuestId();
         Get.find<LocationController>().navigateToLocationScreen('sign-in');
       }
     } else {
@@ -341,6 +364,7 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       authRepo.saveUserToken(token);
       await authRepo.updateToken();
+      authRepo.clearGuestId();
       Get.find<UserController>().getUserInfo();
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
@@ -359,6 +383,7 @@ class AuthController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       authRepo.saveUserToken(token!);
       await authRepo.updateToken();
+      authRepo.clearGuestId();
       Get.find<UserController>().getUserInfo();
       responseModel = ResponseModel(true, response.body["message"]);
     } else {
@@ -404,6 +429,14 @@ class AuthController extends GetxController implements GetxService {
 
   bool isLoggedIn() {
     return authRepo.isLoggedIn();
+  }
+
+  bool isGuestLoggedIn() {
+    return authRepo.isGuestLoggedIn();
+  }
+
+  String getGuestId() {
+    return authRepo.getGuestId();
   }
 
   bool clearSharedData() {

@@ -33,6 +33,7 @@ class PlaceOrderBody {
   String? _deliveryInstruction;
   int? _cutlery;
   int? _partialPayment;
+  int? _guestId;
 
   PlaceOrderBody(
       {required List<Cart> cart,
@@ -64,6 +65,7 @@ class PlaceOrderBody {
         required String deliveryInstruction,
         required int cutlery,
         required int partialPayment,
+        required int guestId,
       }) {
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
@@ -94,6 +96,7 @@ class PlaceOrderBody {
     _deliveryInstruction = deliveryInstruction;
     _cutlery = cutlery;
     _partialPayment = partialPayment;
+    _guestId = guestId;
   }
 
   List<Cart>? get cart => _cart;
@@ -124,6 +127,7 @@ class PlaceOrderBody {
   String? get deliveryInstruction => _deliveryInstruction;
   int? get cutlery => _cutlery;
   int? get partialPayment => _partialPayment;
+  int? get guestId => _guestId;
 
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -160,6 +164,7 @@ class PlaceOrderBody {
     _deliveryInstruction = json['delivery_instruction'];
     _cutlery = json['cutlery'];
     _partialPayment = json['partial_payment'];
+    _guestId = json['guest_id'];
   }
 
   Map<String, String> toJson() {
@@ -213,6 +218,7 @@ class PlaceOrderBody {
       data['cutlery'] = _cutlery.toString();
     }
     data['partial_payment'] = _partialPayment.toString();
+    data['guest_id'] = _guestId.toString();
     return data;
   }
 }

@@ -156,6 +156,7 @@ class AuthRepo {
       apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'});
     }
     sharedPreferences.remove(AppConstants.token);
+    sharedPreferences.remove(AppConstants.guestId);
     sharedPreferences.setStringList(AppConstants.cartList, []);
     sharedPreferences.remove(AppConstants.userAddress);
     apiClient.token = null;
@@ -241,4 +242,25 @@ class AuthRepo {
   Future<Response> getVehicleList() async {
     return await apiClient.getData(AppConstants.vehiclesUri);
   }
+
+  Future<Response> guestLogin() async {
+    return await apiClient.postData(AppConstants.guestLoginUri, {});
+  }
+
+  Future<bool> saveGuestId(String id) async {
+    return await sharedPreferences.setString(AppConstants.guestId, id);
+  }
+
+  String getGuestId() {
+    return sharedPreferences.getString(AppConstants.guestId) ?? "";
+  }
+
+  Future<bool> clearGuestId() async {
+    return await sharedPreferences.remove(AppConstants.guestId);
+  }
+
+  bool isGuestLoggedIn() {
+    return sharedPreferences.containsKey(AppConstants.guestId);
+  }
+
 }

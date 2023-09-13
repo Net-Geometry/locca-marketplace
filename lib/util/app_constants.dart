@@ -114,6 +114,7 @@ class AppConstants {
   static const String mostTipsUri = '/api/v1/most-tips';
   static const String addFundUri = '/api/v1/customer/wallet/add-fund';
   static const String walletBonusUri = '/api/v1/customer/wallet/bonuses';
+  static const String guestLoginUri = '/api/v1/auth/guest/request';
 
   //MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
@@ -140,6 +141,7 @@ class AppConstants {
   static const String acceptCookies = '6ammart_accept_cookies';
   static const String suggestedLocation = '6ammart_suggested_location';
   static const String walletAccessToken = '6ammart_wallet_access_token';
+  static const String guestId = '6ammart_guest_id';
 
   static const String topic = 'all_zone_customer';
   static const String zoneId = 'zoneId';

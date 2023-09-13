@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -34,23 +35,26 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   void initState() {
     super.initState();
 
-    double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
-    if(walletBalance < widget.totalPrice){
-      canSelectWallet = false;
-    }
-    if(Get.find<OrderController>().isPartialPay){
-      notHideWallet = false;
-      if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'cod'){
-        notHideCod = true;
-        notHideDigital = false;
-      } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'digital_payment'){
-        notHideCod = false;
-        notHideDigital = true;
-      } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'both'){
-        notHideCod = true;
-        notHideDigital = true;
+    if(!Get.find<AuthController>().isGuestLoggedIn()) {
+      double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
+      if(walletBalance < widget.totalPrice){
+        canSelectWallet = false;
+      }
+      if(Get.find<OrderController>().isPartialPay){
+        notHideWallet = false;
+        if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'cod'){
+          notHideCod = true;
+          notHideDigital = false;
+        } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'digital_payment'){
+          notHideCod = false;
+          notHideDigital = true;
+        } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'both'){
+          notHideCod = true;
+          notHideDigital = true;
+        }
       }
     }
+
   }
   @override
   Widget build(BuildContext context) {

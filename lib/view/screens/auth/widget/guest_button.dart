@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -8,17 +9,25 @@ class GuestButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TextButton(
-      style: TextButton.styleFrom(
-        minimumSize: const Size(1, 40),
-      ),
-      onPressed: () {
-        Navigator.pushReplacementNamed(context, RouteHelper.getInitialRoute());
-      },
-      child: RichText(text: TextSpan(children: [
-        TextSpan(text: '${'continue_as'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-        TextSpan(text: 'guest'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
-      ])),
+    return GetBuilder<AuthController>(
+      builder: (authController) {
+        return !authController.guestLoading ? TextButton(
+          style: TextButton.styleFrom(
+            minimumSize: const Size(1, 40),
+          ),
+          onPressed: () {
+            authController.guestLogin().then((response) {
+              if(response.isSuccess) {
+                Navigator.pushReplacementNamed(context, RouteHelper.getInitialRoute());
+              }
+            });
+          },
+          child: RichText(text: TextSpan(children: [
+            TextSpan(text: '${'continue_as'.tr} ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+            TextSpan(text: 'guest'.tr, style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color)),
+          ])),
+        ) : const Center(child: SizedBox(height: 25, width: 25, child: CircularProgressIndicator()));
+      }
     );
   }
 }

@@ -30,7 +30,8 @@ class AddAddressScreen extends StatefulWidget {
   final bool fromRide;
   final AddressModel? address;
   final int? zoneId;
-  const AddAddressScreen({Key? key, required this.fromCheckout, required this.fromRide, this.address, this.zoneId}) : super(key: key);
+  final bool forGuest;
+  const AddAddressScreen({Key? key, required this.fromCheckout, required this.fromRide, this.address, this.zoneId, this.forGuest = false}) : super(key: key);
 
   @override
   State<AddAddressScreen> createState() => _AddAddressScreenState();
@@ -115,9 +116,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-      appBar: CustomAppBar(title: widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
+      appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
       body: SafeArea(
-        child: isLoggedIn ? GetBuilder<UserController>(builder: (userController) {
+        child: /*isLoggedIn ? */GetBuilder<UserController>(builder: (userController) {
           if(widget.address != null) {
             splitPhoneNumber(widget.address!.contactPersonNumber!);
             _contactPersonNameController.text = widget.address!.contactPersonName!;
@@ -667,61 +668,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               ))),
 
               button(locationController),
-              // Container(
-              //   width: Dimensions.webMaxWidth,
-              //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              //   child: CustomButton(
-              //     isLoading: locationController.isLoading,
-              //     buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
-              //     onPressed: locationController.loading ? null : () {
-              //
-              //       String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
-              //       if(locationController.addressTypeIndex == 2){
-              //         addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
-              //       }
-              //
-              //         AddressModel addressModel = AddressModel(
-              //           id: widget.address != null ? widget.address!.id : null,
-              //           addressType: addressType,
-              //           contactPersonName: _contactPersonNameController.text,
-              //           contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
-              //           address: _addressController.text,
-              //           latitude: locationController.position.latitude.toString(),
-              //           longitude: locationController.position.longitude.toString(),
-              //           zoneId: locationController.zoneID,
-              //           streetNumber: _streetNumberController.text,
-              //           house: _houseController.text,
-              //           floor: _floorController.text,
-              //         );
-              //
-              //         if(widget.address == null) {
-              //           locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
-              //             if(response.isSuccess) {
-              //               Get.back(result: addressModel);
-              //               showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
-              //             }else {
-              //               showCustomSnackBar(response.message);
-              //             }
-              //           });
-              //         }else {
-              //           locationController.updateAddress(addressModel, widget.address!.id).then((response) {
-              //             if(response.isSuccess) {
-              //               Get.back();
-              //               showCustomSnackBar(response.message, isError: false);
-              //             }else {
-              //               showCustomSnackBar(response.message);
-              //             }
-              //           });
-              //         }
-              //       },
-              //   ),
-              // ),
             ]);
           });
-        }) : NotLoggedInScreen(callBack: (value){
+        }) /*: NotLoggedInScreen(callBack: (value){
           initCall();
           setState(() {});
-        }),
+        }),*/
       ),
     );
   }
@@ -748,7 +700,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         radius: Dimensions.radiusSmall,
         isBold: false,
         isLoading: locationController.isLoading,
-        buttonText: widget.address == null ? 'save_location'.tr : 'update_address'.tr,
+        buttonText: widget.forGuest ? 'done'.tr : widget.address == null ? 'save_location'.tr : 'update_address'.tr,
         onPressed: locationController.loading ? null : () {
 
           String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
@@ -776,25 +728,30 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               floor: _floorController.text,
             );
 
-            if(widget.address == null) {
-              locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
-                if(response.isSuccess) {
-                  Get.offNamed(RouteHelper.getAddressRoute());
-                  showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
-                }else {
-                  showCustomSnackBar(response.message);
-                }
-              });
-            }else {
-              locationController.updateAddress(addressModel, widget.address!.id).then((response) {
-                if(response.isSuccess) {
-                  Get.back();
-                  showCustomSnackBar(response.message, isError: false);
-                }else {
-                  showCustomSnackBar(response.message);
-                }
-              });
+            if(widget.forGuest) {
+              Get.back(result: addressModel);
+            } else {
+              if(widget.address == null) {
+                locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
+                  if(response.isSuccess) {
+                    Get.offNamed(RouteHelper.getAddressRoute());
+                    showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+                  }else {
+                    showCustomSnackBar(response.message);
+                  }
+                });
+              }else {
+                locationController.updateAddress(addressModel, widget.address!.id).then((response) {
+                  if(response.isSuccess) {
+                    Get.back();
+                    showCustomSnackBar(response.message, isError: false);
+                  }else {
+                    showCustomSnackBar(response.message);
+                  }
+                });
+              }
             }
+
           }
 
         },

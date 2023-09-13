@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -44,6 +45,7 @@ class WebBottomSection extends StatelessWidget {
   Widget build(BuildContext context) {
     bool takeAway = orderController.orderType == 'take_away';
     bool isDesktop = ResponsiveHelper.isDesktop(context);
+    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -58,7 +60,7 @@ class WebBottomSection extends StatelessWidget {
         const SizedBox(height: Dimensions.paddingSizeSmall),
 
         /// Coupon
-        isDesktop ? CouponSection(
+        isDesktop && !isGuestLoggedIn ? CouponSection(
           storeId: storeId, orderController: orderController, total: total, price: price,
           discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
         ) : const SizedBox(),
@@ -74,7 +76,7 @@ class WebBottomSection extends StatelessWidget {
             ///Additional Note & prescription..
             NoteAndPrescriptionSection(orderController: orderController, storeId: storeId),
 
-            isDesktop ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
+            isDesktop && !isGuestLoggedIn ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
 
             !isDesktop ? pricingView(context: context, takeAway: takeAway) : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeLarge),

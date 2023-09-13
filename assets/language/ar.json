@@ -1035,5 +1035,11 @@
   "no_payment_method_is_available": "لا تتوفر وسيلة دفع",
   "order_proof": "دليل الطلب",
   "invalid_input" : "مدخل غير صالح",
-  "you_can_not_copy_url_as_no_slug_available_for_the_store" : "لا يمكنك نسخ عنوان url لأنه لا توجد سبيكة متوفرة في المتجر"
+  "you_can_not_copy_url_as_no_slug_available_for_the_store" : "لا يمكنك نسخ عنوان url لأنه لا توجد سبيكة متوفرة في المتجر",
+  "delivery_information" : "Delivery Information",
+  "please_update_your_delivery_info" : "Please update your delivery info",
+  "address_type" : "Address type",
+  "street" : "Street",
+  "set_address" : "Set Address",
+  "please_setup_your_delivery_address_first" : "Please setup your delivery address first"
 }

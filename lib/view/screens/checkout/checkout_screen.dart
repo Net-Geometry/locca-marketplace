@@ -1,13 +1,8 @@
-import 'dart:io';
-import 'package:dotted_border/dotted_border.dart';
-import 'package:image_picker/image_picker.dart';
-import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -27,29 +22,15 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
-import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
-import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/note_prescription_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/time_slot_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_bottom_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_top_section.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
-import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
 
@@ -64,9 +45,6 @@ class CheckoutScreen extends StatefulWidget {
 }
 
 class CheckoutScreenState extends State<CheckoutScreen> {
-  final FocusNode _streetNode = FocusNode();
-  final FocusNode _houseNode = FocusNode();
-  final FocusNode _floorNode = FocusNode();
 
   final ScrollController _scrollController = ScrollController();
 
@@ -77,9 +55,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   late bool _isWalletActive;
 
   List<AddressModel> address = [];
-  final tooltipController1 = JustTheController();
-  final tooltipController2 = JustTheController();
-  final tooltipController3 = JustTheController();
   bool canCheckSmall = false;
 
   @override
@@ -90,7 +65,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+      bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
       Get.find<OrderController>().streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       Get.find<OrderController>().houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
@@ -108,13 +83,19 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           Get.find<LocationController>().getUserAddress()!.latitude,
           Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
       );
-      if(Get.find<UserController>().userInfoModel == null) {
-        Get.find<UserController>().getUserInfo();
+
+      if(isLoggedIn) {
+        if(Get.find<UserController>().userInfoModel == null) {
+          Get.find<UserController>().getUserInfo();
+        }
+
+        Get.find<CouponController>().getCouponList();
+
+        if(Get.find<LocationController>().addressList == null) {
+          Get.find<LocationController>().getAddressList();
+        }
       }
-      Get.find<CouponController>().getCouponList();
-      if(Get.find<LocationController>().addressList == null) {
-        Get.find<LocationController>().getAddressList();
-      }
+
       if(widget.storeId == null){
         _cartList = [];
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
@@ -131,20 +112,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       );
       Get.find<OrderController>().tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
 
-    }
   }
 
 
   @override
   Widget build(BuildContext context) {
 
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
+      body: /*isLoggedIn ? */GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = CheckoutHelper.getDropdownAddressList(context: context, addressList: locationController.addressList, store: storeController.store);
           address = CheckoutHelper.getAddressList(addressList: locationController.addressList, store: storeController.store);
@@ -200,7 +179,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
               orderController.setTotalAmount(total - (orderController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
 
-              return (orderController.distance != null && locationController.addressList != null && storeController.store != null) ? Column(
+              return (orderController.distance != null && /*locationController.addressList != null &&*/ storeController.store != null) ? Column(
                 children: [
                   ResponsiveHelper.isDesktop(context) ? Container(
                     height: 64,
@@ -305,10 +284,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             });
           });
         });
-      }) :  NotLoggedInScreen(callBack: (value){
+      }) /*:  NotLoggedInScreen(callBack: (value){
         initCall();
         setState(() {});
-      }),
+      }),*/
     );
   }
 
@@ -837,6 +816,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           bool isAvailable = true;
           DateTime scheduleStartDate = DateTime.now();
           DateTime scheduleEndDate = DateTime.now();
+          bool isGuestLogIn = Get.find<AuthController>().isGuestLoggedIn();
           if(orderController.timeSlots == null || orderController.timeSlots!.isEmpty) {
             isAvailable = false;
           }else {
@@ -877,8 +857,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 ),
               );
             }
-            // showCustomSnackBar('please_select_payment_method_first'.tr);
-          }else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
+          } else if(isGuestLogIn && orderController.guestAddress == null) {
+            showCustomSnackBar('please_setup_your_delivery_address_first'.tr);
+          }
+          else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
             showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
           }else if(orderController.tipController.text.isNotEmpty && orderController.tipController.text != 'not_now' && double.parse(orderController.tipController.text.trim()) < 0) {
             showCustomSnackBar('tips_can_not_be_negative'.tr);
@@ -907,8 +889,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           }
           else {
 
-            AddressModel? finalAddress = address[orderController.addressIndex!];
-            if(finalAddress.contactPersonNumber == 'null'){
+            AddressModel? finalAddress = isGuestLogIn ? orderController.guestAddress : address[orderController.addressIndex!];
+            if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
               finalAddress.contactPersonNumber = Get.find<UserController>().userInfoModel!.phone;
             }
 
@@ -956,7 +938,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                     && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
                 storeId: _cartList![0]!.item!.storeId,
-                address: finalAddress.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+                address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
                 contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                     '${Get.find<UserController>().userInfoModel!.lName}',
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
@@ -966,12 +948,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
-                partialPayment: orderController.isPartialPay ? 1 : 0,
+                partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
               ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
             }else{
 
               orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
-                  finalAddress.address!, finalAddress.longitude!, finalAddress.latitude!, orderController.noteController.text,
+                  finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, orderController.noteController.text,
                   storeController.pickedPrescriptions, (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(), orderController.selectedInstruction != -1
                       ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', _callback, 0, 0
               );
