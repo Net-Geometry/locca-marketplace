@@ -23,6 +23,7 @@ import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart'
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/deliveryman_tips_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/time_slot_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_delivery_instruction_view.dart';
@@ -466,17 +467,28 @@ class WebTopSection extends StatelessWidget {
           takeAway: takeAway, tooltipController3: tooltipController3,
           totalPrice: total, onTotalChange: (double price) => total + price, storeId: storeId,
         ),
-        SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
 
         ///Payment..
-        isDesktop ? Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-          child: PaymentSection(
-            storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-            isWalletActive: isWalletActive, total: total, orderController: orderController,
+        Container(
+          decoration: isDesktop ? const BoxDecoration() : BoxDecoration(
+            color: Theme.of(context).cardColor,
+            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
           ),
-        ) : const SizedBox(),
-        SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0)
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeLarge),
+          child: Column(children: [
+
+            PaymentSection(
+              storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
+              isWalletActive: isWalletActive, total: total, orderController: orderController,
+            ),
+            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            !isDesktop ? PartialPayView(totalPrice: total, isPrescription: storeId != null) : const SizedBox(),
+
+          ]),
+        ),
+        SizedBox(height: isDesktop ? Dimensions.paddingSizeLarge : 0),
+
 
       ]),
     );
