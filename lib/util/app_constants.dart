@@ -116,13 +116,20 @@ class AppConstants {
   static const String walletBonusUri = '/api/v1/customer/wallet/bonuses';
   static const String guestLoginUri = '/api/v1/auth/guest/request';
 
-  //MESSAGING
+  /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
   static const String searchConversationListUri = '/api/v1/customer/message/search-list';
   static const String messageListUri = '/api/v1/customer/message/details';
   static const String sendMessageUri = '/api/v1/customer/message/send';
 
-  // Shared Key
+  /// Cart
+  static const String getCartListUri = '/api/v1/customer/cart/list';
+  static const String addCartUri = '/api/v1/customer/cart/add';
+  static const String updateCartUri = '/api/v1/customer/cart/update';
+  static const String removeAllCartUri = '/api/v1/customer/cart/remove';
+  static const String removeItemCartUri = '/api/v1/customer/cart/remove-item';
+
+  /// Shared Key
   static const String theme = '6ammart_theme';
   static const String token = '6ammart_token';
   static const String countryCode = '6ammart_country_code';

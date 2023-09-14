@@ -59,7 +59,7 @@ class CartModel {
 
   CartModel.fromJson(Map<String, dynamic> json) {
     _price = json['price'].toDouble();
-    _discountedPrice = json['discounted_price'].toDouble();
+    _discountedPrice = json['discounted_price']?.toDouble();
     if (json['variation'] != null) {
       _variation = [];
       json['variation'].forEach((v) {
@@ -75,14 +75,15 @@ class CartModel {
         }
       }
     }
-    _discountAmount = json['discount_amount'].toDouble();
+    _discountAmount = json['discount_amount']?.toDouble();
     _quantity = json['quantity'];
     _stock = json['stock'];
     if (json['add_on_ids'] != null) {
       _addOnIds = [];
-      json['add_on_ids'].forEach((v) {
-        _addOnIds!.add(AddOn.fromJson(v));
-      });
+      _addOnIds = json['add_on_ids'].cast<int>();
+      // json['add_on_ids'].forEach((v) {
+      //   _addOnIds!.add(AddOn.fromJson(v));
+      // });
     }
     if (json['add_ons'] != null) {
       _addOns = [];
@@ -110,7 +111,8 @@ class CartModel {
     data['discount_amount'] = _discountAmount;
     data['quantity'] = _quantity;
     if (_addOnIds != null) {
-      data['add_on_ids'] = _addOnIds!.map((v) => v.toJson()).toList();
+      data['add_on_ids'] = addOnIds;
+      // data['add_on_ids'] = _addOnIds!.map((v) => v.toJson()).toList();
     }
     if (_addOns != null) {
       data['add_ons'] = _addOns!.map((v) => v.toJson()).toList();

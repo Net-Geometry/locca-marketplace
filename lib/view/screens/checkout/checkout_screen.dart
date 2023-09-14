@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -924,7 +926,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   cart.discountedPrice.toString(), '',
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
-                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList,
+                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item'
                 ));
               }
 

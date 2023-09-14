@@ -2,13 +2,16 @@ import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CartRepo{
+  final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
-  CartRepo({required this.sharedPreferences});
+  CartRepo({required this.apiClient, required this.sharedPreferences});
 
   List<CartModel> getCartList() {
     List<String> carts = [];
@@ -45,6 +48,14 @@ class CartRepo{
 
   int getModuleId() {
     return Get.find<SplashController>().module?.id ?? Get.find<SplashController>().cacheModule?.id ?? 0;
+  }
+
+  Future<Response> addToCartOnline(Cart cart) async {
+    return apiClient.postData(AppConstants.addCartUri, cart.toJson());
+  }
+
+  Future<Response> getCartDataOnline() async {
+    return apiClient.getData(AppConstants.getCartListUri);
   }
 
 }

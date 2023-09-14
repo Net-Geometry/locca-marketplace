@@ -45,7 +45,14 @@ class _CartScreenState extends State<CartScreen> {
   void initState() {
     super.initState();
 
+    initCall();
+
+  }
+
+  Future<void> initCall() async {
+    await Get.find<CartController>().getCartDataOnline();
     if(Get.find<CartController>().cartList.isNotEmpty){
+      print('----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
       if(Get.find<CartController>().addCutlery){
         Get.find<CartController>().updateCutlery(isUpdate: false);
       }
@@ -53,7 +60,6 @@ class _CartScreenState extends State<CartScreen> {
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
     }
-
   }
 
   @override

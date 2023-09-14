@@ -234,18 +234,21 @@ class Cart {
   List<int?>? _addOnIds;
   List<AddOns>? _addOns;
   List<int?>? _addOnQtys;
+  String? _model;
 
   Cart(
       int? itemId,
       int? itemCampaignId,
-        String price,
-        String variant,
-        List<Variation>? variation,
-        List<OrderVariation>? variations,
-        int? quantity,
-        List<int?> addOnIds,
-        List<AddOns>? addOns,
-        List<int?> addOnQtys) {
+      String price,
+      String variant,
+      List<Variation>? variation,
+      List<OrderVariation>? variations,
+      int? quantity,
+      List<int?> addOnIds,
+      List<AddOns>? addOns,
+      List<int?> addOnQtys,
+      String model,
+      ) {
     _itemId = itemId;
     _itemCampaignId = itemCampaignId;
     _price = price;
@@ -256,6 +259,7 @@ class Cart {
     _addOnIds = addOnIds;
     _addOns = addOns;
     _addOnQtys = addOnQtys;
+    _model = model;
   }
 
   int? get itemId => _itemId;
@@ -267,6 +271,7 @@ class Cart {
   List<int?>? get addOnIds => _addOnIds;
   List<AddOns>? get addOns => _addOns;
   List<int?>? get addOnQtys => _addOnQtys;
+  String? get model => _model;
 
   Cart.fromJson(Map<String, dynamic> json) {
     _itemId = json['item_id'];
@@ -293,6 +298,7 @@ class Cart {
       });
     }
     _addOnQtys = json['add_on_qtys'].cast<int>();
+    _model = json['model'];
   }
 
   Map<String, dynamic> toJson() {
@@ -312,6 +318,7 @@ class Cart {
       data['add_ons'] = _addOns!.map((v) => v.toJson()).toList();
     }
     data['add_on_qtys'] = _addOnQtys;
+    data['model'] = _model;
     return data;
   }
 }

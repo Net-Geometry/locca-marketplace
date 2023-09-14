@@ -3,8 +3,10 @@ import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -416,6 +418,22 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                   (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
                                   itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
                                 );
+
+                                List<OrderVariation> variations = CartHelper.getSelectedVariations(
+                                  isFoodVariation: Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation!,
+                                  foodVariations: widget.item!.foodVariations!, selectedVariations: itemController.selectedVariations,
+                                );
+                                List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
+                                List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
+
+                                Cart cart = Cart(
+                                  widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
+                                  priceWithDiscount.toString(), '', null,
+                                  Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
+                                  itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
+                                );
+
+                                print('-------checkout cart body : ${cart.toJson()}');
                                 if(widget.isCampaign) {
                                   Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
                                     storeId: null, fromCart: false, cartList: [cartModel],
@@ -434,9 +452,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                       },
                                     ), barrierDismissible: false);
                                   } else {
+                                    Get.find<CartController>().addToCartOnline(cart);
                                     Get.find<CartController>().addToCart(
                                       cartModel, widget.cartIndex ?? itemController.cartIndex,
                                     );
+
                                     showCartSnackBar();
                                   }
                                 }

@@ -239,7 +239,7 @@ class Variation {
 
   Variation.fromJson(Map<String, dynamic> json) {
     type = json['type'];
-    price = json['price'].toDouble();
+    price = json['price']?.toDouble();
     stock = int.parse(json['stock'] != null ? json['stock'].toString() : '0');
   }
 

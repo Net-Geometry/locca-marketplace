@@ -1,5 +1,7 @@
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -24,6 +26,7 @@ class CartController extends GetxController implements GetxService {
   bool _addCutlery = false;
   int _notAvailableIndex = -1;
   int _currentIndex = 0;
+  bool _isLoading = false;
 
   List<CartModel> get cartList => _cartList;
   double get subTotal => _subTotal;
@@ -35,6 +38,7 @@ class CartController extends GetxController implements GetxService {
   bool get addCutlery => _addCutlery;
   int get notAvailableIndex => _notAvailableIndex;
   int get currentIndex => _currentIndex;
+  bool get isLoading => _isLoading;
 
 
   void setAvailableIndex(int index, {bool isUpdate = true}){
@@ -209,6 +213,39 @@ class CartController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
+  }
+
+  Future<void> addToCartOnline(Cart cart) async {
+    _isLoading = true;
+    update();
+    Response response = await cartRepo.addToCartOnline(cart);
+    if(response.statusCode == 200) {
+      print('-----response : ${response.body}');
+      _cartList = [];
+      response.body.forEach((cart) => _cartList.add(CartModel.fromJson(cart)));
+
+
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<void> getCartDataOnline() async {
+    _isLoading = true;
+    // update();
+    Response response = await cartRepo.getCartDataOnline();
+    if(response.statusCode == 200) {
+      print('-----response : ${response.body}');
+      _cartList = [];
+      response.body.forEach((cart) => _cartList.add(CartModel.fromJson(cart)));
+
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
   }
 
 }
