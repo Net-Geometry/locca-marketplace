@@ -129,11 +129,13 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                       Positioned(
                         bottom: -15, left: 0, right: 0,
                         child: Center(
-                          child: Container(alignment: Alignment.center,
-                              width: 65, height: 30,
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(112),
-                                  color: Theme.of(context).cardColor),
+                          child: Container(
+                            alignment: Alignment.center,
+                            width: 65, height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(112),
+                              color: Theme.of(context).cardColor,
+                            ),
                             child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
                           ),
                         ),

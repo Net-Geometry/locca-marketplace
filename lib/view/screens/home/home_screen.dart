@@ -21,6 +21,7 @@ import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/grocery/grocery_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
@@ -127,7 +128,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<StoreController>().getFeaturedStoreList();
               }
             },
-            child: ResponsiveHelper.isDesktop(context) ? WebHomeScreen(
+            child: ResponsiveHelper.isDesktop(context) ? WebNewHomeScreen(
               scrollController: _scrollController,
             ) : (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? GroceryHomeScreen(
               scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,

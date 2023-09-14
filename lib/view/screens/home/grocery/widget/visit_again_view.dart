@@ -5,7 +5,6 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/custom_triangle_shape.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/visit_again_card.dart';
-import 'dart:ui' as ui;
 
 class VisitAgainView extends StatefulWidget {
   const VisitAgainView({Key? key}) : super(key: key);

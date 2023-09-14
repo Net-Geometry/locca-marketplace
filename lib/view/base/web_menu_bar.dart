@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/base/hover/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 
 class WebMenuBar extends StatefulWidget implements PreferredSizeWidget {

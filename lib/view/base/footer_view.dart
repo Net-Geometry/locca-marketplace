@@ -11,7 +11,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/base/hover/text_hover.dart';
 import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 

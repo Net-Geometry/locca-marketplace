@@ -75,15 +75,16 @@ class VisitAgainCard extends StatelessWidget {
       Align(
         alignment: Alignment.topCenter,
         child: Container(
-            height: 54, width: 54,
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                color: Theme.of(context).cardColor,
-                border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2)
-            ),
-            child: ClipRRect(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                child: Image.network('https://picsum.photos/200/300?random=$index', fit: BoxFit.cover, height: 54, width: 54))
+          height: 54, width: 54,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            color: Theme.of(context).cardColor,
+            border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            child: Image.network('https://picsum.photos/200/300?random=$index', fit: BoxFit.cover, height: 54, width: 54),
+          ),
         ),
       ),
 
@@ -91,7 +92,7 @@ class VisitAgainCard extends StatelessWidget {
         top: 30, right: 10,
         child: InkWell(
             onTap: (){},
-            child: Icon(Icons.favorite_border, size: 20, color: Theme.of(context).disabledColor)),
+            child: Icon(Icons.favorite_border, size: 20, color: Theme.of(context).disabledColor),),
       ),
     ],
     );

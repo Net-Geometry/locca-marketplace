@@ -356,7 +356,7 @@
   "no_review_found": "No review found",
   "delivery_time": "Delivery Time",
   "minimum_order": "Minimum Order Amount",
-  "best_reviewed_item": "Best Reviewed item",
+  "best_reviewed_item": "Best Reviewed Items",
   "search": "Search",
   "no_internet_connection": "No internet connection",
   "retry": "Retry",
@@ -1055,5 +1055,6 @@
   "item_that_you_love" : "Item that You’ll Love",
   "best_store_nearby" : "Best Store Nearby",
   "start_from": "Start From",
-  "just_for_you": "Just for You"
+  "just_for_you": "Just for You",
+  "new" : "NEW"
 }

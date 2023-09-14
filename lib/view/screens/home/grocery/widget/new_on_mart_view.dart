@@ -84,8 +84,8 @@ class NewOnMartView extends StatelessWidget {
                             ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}''/${storeList[index].coverPhoto}',
-                                  height: 50, width: 50, fit: BoxFit.cover
+                                image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}''/${storeList[index].coverPhoto}',
+                                height: 50, width: 50, fit: BoxFit.cover,
                               ),
                             ),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -93,8 +93,7 @@ class NewOnMartView extends StatelessWidget {
                             Expanded(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                Text(storeList[index].name ?? '',
-                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                   maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
                                 //storeController.isOpenNow(storeList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),

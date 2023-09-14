@@ -15,7 +15,7 @@ import 'package:sixam_mart/view/screens/home/grocery/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/best_reviewed_item_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/coupon_nanner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/coupon_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/item_that_you_love_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/just_for_you_view.dart';
