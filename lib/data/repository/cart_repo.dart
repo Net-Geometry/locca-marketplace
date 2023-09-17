@@ -54,8 +54,20 @@ class CartRepo{
     return apiClient.postData(AppConstants.addCartUri, cart.toJson());
   }
 
+  Future<Response> updateCartOnline(Cart cart) async {
+    return apiClient.postData(AppConstants.updateCartUri, cart.toJson());
+  }
+
   Future<Response> getCartDataOnline() async {
     return apiClient.getData(AppConstants.getCartListUri);
+  }
+
+  Future<Response> removeCartItemOnline(int cartId) async {
+    return apiClient.deleteData('${AppConstants.removeItemCartUri}?cart_id=$cartId');
+  }
+
+  Future<Response> clearCartOnline() async {
+    return apiClient.deleteData(AppConstants.removeAllCartUri);
   }
 
 }

@@ -414,7 +414,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                               }else {
                                 Get.back();
                                 CartModel cartModel = CartModel(
-                                  price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
+                                  null, price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
                                   (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
                                   itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
                                 );
@@ -427,7 +427,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
                                 Cart cart = Cart(
-                                  widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
+                                  widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
                                   priceWithDiscount.toString(), '', null,
                                   Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
                                   itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
@@ -439,7 +439,10 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     storeId: null, fromCart: false, cartList: [cartModel],
                                   ));
                                 }else {
-                                  if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
+                                  if (Get.find<CartController>().existAnotherStoreItem(
+                                      cartModel.item!.storeId, Get.find<SplashController>().module != null
+                                      ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id,
+                                  )) {
                                     Get.dialog(ConfirmationDialog(
                                       icon: Images.warning,
                                       title: 'are_you_sure_to_reset'.tr,
@@ -447,12 +450,23 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                           ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
                                       onYesPressed: () {
                                         Get.back();
-                                        Get.find<CartController>().removeAllAndAddToCart(cartModel);
-                                        showCartSnackBar();
+                                        Get.find<CartController>().clearCartOnline().then((success) async {
+                                          if(success) {
+                                            await Get.find<CartController>().addToCartOnline(cart);
+                                            Get.find<CartController>().removeAllAndAddToCart(cartModel);
+                                            showCartSnackBar();
+                                          }
+                                        });
+
                                       },
                                     ), barrierDismissible: false);
                                   } else {
-                                    Get.find<CartController>().addToCartOnline(cart);
+                                    if(widget.cart != null || itemController.cartIndex != -1){
+                                      Get.find<CartController>().updateCartOnline(cart);
+                                    } else {
+                                      Get.find<CartController>().addToCartOnline(cart);
+                                    }
+
                                     Get.find<CartController>().addToCart(
                                       cartModel, widget.cartIndex ?? itemController.cartIndex,
                                     );

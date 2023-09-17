@@ -47,7 +47,6 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
-  bool? _isPluginPaymentActive = false;
   bool canCheckSmall = false;
 
   @override
@@ -67,12 +66,6 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
           _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
           _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
-          _isPluginPaymentActive = Get.find<SplashController>().configModel!.digitalPaymentInfo!.pluginPaymentGateways!;
-          // if(Get.find<ParcelController>().payerIndex == 0) {
-          //   Get.find<ParcelController>().setPaymentIndex(_isCashOnDeliveryActive! ? 0 : _isDigitalPaymentActive! ? 1 : 2, false);
-          // }else{
-          //   Get.find<ParcelController>().setPaymentIndex(0, false);
-          // }
 
         }
       }

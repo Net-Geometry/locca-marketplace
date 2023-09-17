@@ -224,6 +224,7 @@ class PlaceOrderBody {
 }
 
 class Cart {
+  int? _cartId;
   int? _itemId;
   int? _itemCampaignId;
   String? _price;
@@ -237,6 +238,7 @@ class Cart {
   String? _model;
 
   Cart(
+      int? cartId,
       int? itemId,
       int? itemCampaignId,
       String price,
@@ -249,6 +251,7 @@ class Cart {
       List<int?> addOnQtys,
       String model,
       ) {
+    _cartId = cartId;
     _itemId = itemId;
     _itemCampaignId = itemCampaignId;
     _price = price;
@@ -262,6 +265,7 @@ class Cart {
     _model = model;
   }
 
+  int? get cartId => _cartId;
   int? get itemId => _itemId;
   int? get itemCampaignId => _itemCampaignId;
   String? get price => _price;
@@ -274,6 +278,7 @@ class Cart {
   String? get model => _model;
 
   Cart.fromJson(Map<String, dynamic> json) {
+    _cartId = json['cart_id'];
     _itemId = json['item_id'];
     _itemCampaignId = json['item_campaign_id'];
     _price = json['price'];
@@ -304,6 +309,7 @@ class Cart {
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['item_id'] = _itemId;
+    data['cart_id'] = _cartId;
     data['item_campaign_id'] = _itemCampaignId;
     data['price'] = _price;
     data['variant'] = _variant;

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -5,8 +7,10 @@ import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
+import 'package:sixam_mart/data/model/response/online_cart_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
@@ -15,6 +19,7 @@ class CartController extends GetxController implements GetxService {
   CartController({required this.cartRepo});
 
   List<CartModel> _cartList = [];
+  List<OnlineCartModel> _onlineCartList = [];
 
   double _subTotal = 0;
   double _itemPrice = 0;
@@ -29,6 +34,7 @@ class CartController extends GetxController implements GetxService {
   bool _isLoading = false;
 
   List<CartModel> get cartList => _cartList;
+  List<OnlineCartModel> get onlineCartList => _onlineCartList;
   double get subTotal => _subTotal;
   double get itemPrice => _itemPrice;
   double get itemDiscountPrice => _itemDiscountPrice;
@@ -81,6 +87,7 @@ class CartController extends GetxController implements GetxService {
     for (var cartModel in cartList) {
 
       List<AddOns> addOnList = [];
+      print('==== check addonIds : ${cartModel.addOnIds}');
       for (var addOnId in cartModel.addOnIds!) {
         for(AddOns addOns in cartModel.item!.addOns!) {
           if(addOns.id == addOnId.id) {
@@ -224,6 +231,26 @@ class CartController extends GetxController implements GetxService {
       _cartList = [];
       response.body.forEach((cart) => _cartList.add(CartModel.fromJson(cart)));
 
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<void> updateCartOnline(Cart cart) async {
+    _isLoading = true;
+    update();
+    Response response = await cartRepo.updateCartOnline(cart);
+    if(response.statusCode == 200) {
+      print('-----response : ${response.body}');
+      _onlineCartList = [];
+      _cartList = [];
+      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
+
+      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+      calculationCart();
+
 
     }else {
       ApiChecker.checkApi(response);
@@ -234,18 +261,52 @@ class CartController extends GetxController implements GetxService {
 
   Future<void> getCartDataOnline() async {
     _isLoading = true;
-    // update();
     Response response = await cartRepo.getCartDataOnline();
     if(response.statusCode == 200) {
-      print('-----response : ${response.body}');
+      _onlineCartList = [];
       _cartList = [];
-      response.body.forEach((cart) => _cartList.add(CartModel.fromJson(cart)));
+      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
+
+      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+      calculationCart();
 
     }else {
       ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
+  }
+
+  Future<bool> removeCartItemOnline(int cartId) async {
+    _isLoading = true;
+    bool isSuccess = false;
+    update();
+    Response response = await cartRepo.removeCartItemOnline(cartId);
+    if(response.statusCode == 200) {
+      isSuccess = true;
+      getCartDataOnline();
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+    return isSuccess;
+  }
+
+  Future<bool> clearCartOnline() async {
+    _isLoading = true;
+    bool isSuccess = false;
+    update();
+    Response response = await cartRepo.clearCartOnline();
+    if(response.statusCode == 200) {
+      isSuccess = true;
+      getCartDataOnline();
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+    return isSuccess;
   }
 
 }

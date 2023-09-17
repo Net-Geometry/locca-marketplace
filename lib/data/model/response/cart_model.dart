@@ -1,6 +1,7 @@
 import 'package:sixam_mart/data/model/response/item_model.dart';
 
 class CartModel {
+  int? _id;
   double? _price;
   double? _discountedPrice;
   List<Variation>? _variation;
@@ -15,6 +16,7 @@ class CartModel {
   int? _quantityLimit;
 
   CartModel(
+      int? id,
         double? price,
         double discountedPrice,
         List<Variation> variation,
@@ -27,6 +29,7 @@ class CartModel {
         int? stock,
         Item? item,
         int? quantityLimit) {
+    _id = id;
     _price = price;
     _discountedPrice = discountedPrice;
     _variation = variation;
@@ -41,6 +44,7 @@ class CartModel {
     _quantityLimit = quantityLimit;
   }
 
+  int? get id => _id;
   double? get price => _price;
   double? get discountedPrice => _discountedPrice;
   List<Variation>? get variation => _variation;
@@ -58,6 +62,7 @@ class CartModel {
   int? get quantityLimit => _quantityLimit;
 
   CartModel.fromJson(Map<String, dynamic> json) {
+    _id = json['cart_id'];
     _price = json['price'].toDouble();
     _discountedPrice = json['discounted_price']?.toDouble();
     if (json['variation'] != null) {
@@ -80,10 +85,9 @@ class CartModel {
     _stock = json['stock'];
     if (json['add_on_ids'] != null) {
       _addOnIds = [];
-      _addOnIds = json['add_on_ids'].cast<int>();
-      // json['add_on_ids'].forEach((v) {
-      //   _addOnIds!.add(AddOn.fromJson(v));
-      // });
+      json['add_on_ids'].forEach((v) {
+        _addOnIds!.add(AddOn.fromJson(v));
+      });
     }
     if (json['add_ons'] != null) {
       _addOns = [];
@@ -102,6 +106,7 @@ class CartModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
+    data['cart_id'] = _id;
     data['price'] = _price;
     data['discounted_price'] = _discountedPrice;
     if (_variation != null) {
@@ -111,8 +116,8 @@ class CartModel {
     data['discount_amount'] = _discountAmount;
     data['quantity'] = _quantity;
     if (_addOnIds != null) {
-      data['add_on_ids'] = addOnIds;
-      // data['add_on_ids'] = _addOnIds!.map((v) => v.toJson()).toList();
+      // data['add_on_ids'] = addOnIds;
+      data['add_on_ids'] = _addOnIds!.map((v) => v.toJson()).toList();
     }
     if (_addOns != null) {
       data['add_ons'] = _addOns!.map((v) => v.toJson()).toList();
