@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -7,7 +8,9 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 
 
 class ItemCard extends StatelessWidget {
-  const ItemCard({Key? key, required this.cartQty}) : super(key: key);
+  //final Item item;
+  final bool isPopularItem;
+  const ItemCard({Key? key, required this.cartQty, /*required this.item, */this.isPopularItem = false}) : super(key: key);
 
   final int cartQty;
 
@@ -33,6 +36,17 @@ class ItemCard extends StatelessWidget {
                   image: '',
                   fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                 ),
+              ),
+            ),
+
+            //ToDo favorite icon
+            Positioned(
+              top: 15, right: 15,
+              child: InkWell(
+                onTap: () {
+
+                },
+                child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
               ),
             ),
 
@@ -118,7 +132,7 @@ class ItemCard extends StatelessWidget {
                       ),
                     ),
                   ]),
-                )
+                ),
             ),
           ],
           ),
@@ -129,21 +143,20 @@ class ItemCard extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+              crossAxisAlignment: isPopularItem ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text("Strawberry (100 gm)", style: robotoBold),
 
-              Row(children: [
+              Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
                 Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text("4.5", style: robotoRegular),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                 Text("(25+)", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-              ],
-              ),
+              ]),
 
               Text("500 Gram", style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
 
-              Row(children: [
+              Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
                 Flexible(child: Text(
                     PriceConverter.convertPrice(23),
                     style: robotoRegular.copyWith(

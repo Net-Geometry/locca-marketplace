@@ -19,8 +19,6 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/grocery/grocery_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/web_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';

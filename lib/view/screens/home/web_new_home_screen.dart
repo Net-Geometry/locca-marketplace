@@ -13,13 +13,14 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
-import 'package:sixam_mart/view/screens/home/web/web_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_review_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_reviewed_item_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_category_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_coupon_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_item_that_you_love_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_just_for_you_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_view.dart';
@@ -33,6 +34,7 @@ import 'package:sixam_mart/view/screens/home/web/web_popular_store_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/store_sorting_button.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_new_banner_view.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -82,12 +84,22 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
           physics: const AlwaysScrollableScrollPhysics(),
           child: Column(children: [
 
-            GetBuilder<BannerController>(builder: (bannerController) {
-              return bannerController.bannerImageList == null ? WebBannerView(bannerController: bannerController)
-                  : bannerController.bannerImageList!.isEmpty ? const SizedBox() : WebBannerView(bannerController: bannerController);
-            }),
-
             FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+              Row(crossAxisAlignment : CrossAxisAlignment.start, children: [
+                Expanded(
+                  flex: 2,
+                  child: GetBuilder<BannerController>(builder: (bannerController) {
+                    return bannerController.bannerImageList == null ?  const WebNewBannerView(isFeatured: false)
+                        : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerView(isFeatured: false);
+                  }),
+                ),
+
+                const Expanded(
+                  flex: 1,
+                    child: WebFlashSaleView(),
+                ),
+              ]),
 
               GetBuilder<CategoryController>(builder: (categoryController) {
                 return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)

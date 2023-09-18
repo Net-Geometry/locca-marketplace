@@ -69,7 +69,7 @@ class SplashController extends GetxController implements GetxService {
         setModule(GetPlatform.isWeb ? splashRepo.getModule() : _module);
       }
       if(loadLandingData){
-       await getLandingPageData();
+        await getLandingPageData();
       }
       isSuccess = true;
     }else {
@@ -132,7 +132,7 @@ class SplashController extends GetxController implements GetxService {
     }
     if(Get.find<AuthController>().isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
-         Get.find<WishListController>().getWishList();
+        Get.find<WishListController>().getWishList();
       }
     }
     if(notify) {

@@ -49,7 +49,11 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                  child: const ItemCard(cartQty: cartQty),
+                  child: ItemCard(
+                    cartQty: cartQty,
+                    isPopularItem: true,
+
+                  ),
                 );
               },
             ),

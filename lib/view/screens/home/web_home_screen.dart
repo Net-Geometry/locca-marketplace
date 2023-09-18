@@ -15,6 +15,7 @@ import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/web_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_new_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_category_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_campaign_view.dart';

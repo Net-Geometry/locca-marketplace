@@ -325,8 +325,6 @@ class _FooterViewState extends State<FooterView> {
 
                         ]),
 
-
-
                         /*Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [

@@ -112,32 +112,32 @@ class WebBannerView extends StatelessWidget {
 
           const SizedBox(height: Dimensions.paddingSizeLarge),
           bannerController.bannerImageList != null ? Builder(
-            builder: (context) {
-              List<String> finalBanner = [];
-              for(int i=0; i<bannerController.bannerImageList!.length; i++){
-                if(i%2==0){
-                  finalBanner.add(bannerController.bannerImageList![i]!);
+              builder: (context) {
+                List<String> finalBanner = [];
+                for(int i=0; i<bannerController.bannerImageList!.length; i++){
+                  if(i%2==0){
+                    finalBanner.add(bannerController.bannerImageList![i]!);
+                  }
                 }
+                int totalBanner = bannerController.bannerImageList!.length;
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: finalBanner.map((bnr) {
+                    int index = finalBanner.indexOf(bnr);
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 3),
+                      child: index == bannerController.currentIndex ? Container(
+                        decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
+                        padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
+                        child: Text('${(index*2) + 2}/$totalBanner', style: robotoRegular.copyWith(color: Colors.white, fontSize: 8)),
+                      ) : Container(
+                        height: 4.18, width: 5.57,
+                        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
+                      ),
+                    );
+                  }).toList(),
+                );
               }
-              int totalBanner = bannerController.bannerImageList!.length;
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: finalBanner.map((bnr) {
-                  int index = finalBanner.indexOf(bnr);
-                  return Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 3),
-                    child: index == bannerController.currentIndex ? Container(
-                      decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
-                      padding: const EdgeInsets.symmetric(horizontal: 3, vertical: 1),
-                      child: Text('${(index*2) + 2}/$totalBanner', style: robotoRegular.copyWith(color: Colors.white, fontSize: 8)),
-                    ) : Container(
-                      height: 4.18, width: 5.57,
-                      decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
-                    ),
-                  );
-                }).toList(),
-              );
-            }
           ) : const SizedBox(),
         ],
       ),
