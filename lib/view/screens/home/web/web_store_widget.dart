@@ -126,11 +126,9 @@ class WebStoreWidget extends StatelessWidget {
                     ]),
                   ),
                 ),
-
               ]),
             ),
           ),
-
         ],
       ),
     );

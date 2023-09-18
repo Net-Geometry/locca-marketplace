@@ -1,18 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/hover/text_hover.dart';
-import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class FooterView extends StatefulWidget {
@@ -26,8 +21,8 @@ class FooterView extends StatefulWidget {
 }
 
 class _FooterViewState extends State<FooterView> {
-  final TextEditingController _newsLetterController = TextEditingController();
-  final Color _color = Colors.white;
+  // final TextEditingController _newsLetterController = TextEditingController();
+  // final Color _color = Colors.white;
   final ConfigModel? _config = Get.find<SplashController>().configModel;
 
   @override
@@ -39,14 +34,22 @@ class _FooterViewState extends State<FooterView> {
       ),
 
       (widget.visibility && ResponsiveHelper.isDesktop(context)) ? Container(
-        color: const Color(0xFF414141),
+        color: Theme.of(context).primaryColor.withOpacity(0.1),
         width: context.width,
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
         child: Center(child: Column(children: [
 
-          SizedBox(
+          Container(
+            margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtremeLarge),
+            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor.withOpacity(0.85),
+              borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+            ),
             width: Dimensions.webMaxWidth,
             child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween,crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const SizedBox(width: Dimensions.paddingSizeExtraLarge),
+
               Expanded(flex: 4, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 const SizedBox(height: Dimensions.paddingSizeExtraLarge),
                 Image.asset(Images.logo, width: 126, height: 40),
@@ -61,10 +64,10 @@ class _FooterViewState extends State<FooterView> {
                 // Text('news_letter'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
                 // const SizedBox(height: Dimensions.paddingSizeSmall),
                 //
-                Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                Text('subscribe_to_out_new_channel_to_get_latest_updates'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Container(
+                /*Container(
                   width: 300,
                   decoration: BoxDecoration(
                     color: Colors.white,
@@ -111,7 +114,7 @@ class _FooterViewState extends State<FooterView> {
                       );
                     }),
                   ]),
-                ),
+                ),*/
 
                 GetBuilder<SplashController>(
                   builder: (splashController) {
@@ -150,66 +153,86 @@ class _FooterViewState extends State<FooterView> {
                                 _launchURL(url);
                               }
                             },
-                            child: Image.asset(icon, height: 30, width: 30, fit: BoxFit.contain),
+                            child: Image.asset(icon, height: 30, width: 30, fit: BoxFit.contain, color: Theme.of(context).primaryColor),
                           ),
                         );
                       },
                     ));
                   }
                 ),
+
+                Row(children: [
+
+                  _config!.landingPageLinks!.appUrlAndroidStatus == '1' ? InkWell(
+                    onTap: () => _launchURL(_config!.landingPageLinks!.appUrlAndroid ?? ''),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                      child: Image.asset(Images.landingGooglePlay, height: 40, fit: BoxFit.contain),
+                    ),
+                  ) : const SizedBox(),
+                  SizedBox(width: _config!.landingPageLinks!.appUrlAndroidStatus == '1' ? Dimensions.paddingSizeSmall : 0.0),
+
+                  _config!.landingPageLinks!.appUrlIosStatus == '1' ? InkWell(
+                    onTap: () => _launchURL(_config!.landingPageLinks!.appUrlIos ?? ''),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+                      child: Image.asset(Images.landingAppStore, height: 40, fit: BoxFit.contain),
+                    ),
+                  ) : const SizedBox(),
+                ]),
+
               ])),
-
-
-
 
               Expanded(
                 flex: 8,
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtremeLarge),
                   child: Container(
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                     decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      gradient: LinearGradient(colors: [
-                        Theme.of(context).disabledColor.withOpacity(0.03),
-                        Theme.of(context).disabledColor.withOpacity(0.05),
-                        Theme.of(context).disabledColor.withOpacity(0.1),
-                        Theme.of(context).disabledColor.withOpacity(0.1),
-                        Theme.of(context).disabledColor.withOpacity(0.05),
-                        Theme.of(context).disabledColor.withOpacity(0.03),
-                      ], begin: Alignment.topCenter, end: Alignment.bottomCenter),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Theme.of(context).primaryColor.withOpacity(0.05),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                      //crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
 
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
+                        Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment : MainAxisAlignment.spaceBetween, children: [
 
-                            Text('about'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
-                            const SizedBox(height: Dimensions.paddingSizeLarge),
+                            /*Text('about'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),*/
 
-                            FooterButton(title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                          FooterButton(title: 'become_a_store_owner'.tr, route: RouteHelper.getRestaurantRegistrationRoute()),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            FooterButton(title: 'find_stores'.tr, route: RouteHelper.getAllStoreRoute('popular')),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                          FooterButton(title: 'become_a_delivery_man'.tr, route: RouteHelper.getDeliverymanRegistrationRoute()),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            FooterButton(title: 'categories'.tr, route: RouteHelper.getCategoryRoute()),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                          FooterButton(title: 'help_support'.tr, route: RouteHelper.getSupportRoute()),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                          FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
+                          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                          FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+
+                            // FooterButton(title: 'about_us'.tr, route: RouteHelper.getHtmlRoute('about-us')),
+                            // const SizedBox(height: Dimensions.paddingSizeSmall),
+                            //
+                            // FooterButton(title: 'find_stores'.tr, route: RouteHelper.getAllStoreRoute('popular')),
+                            // const SizedBox(height: Dimensions.paddingSizeSmall),
+                            //
+                            // FooterButton(title: 'categories'.tr, route: RouteHelper.getCategoryRoute()),
+                            // const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             // FooterButton(title: 'blogs'.tr, route: RouteHelper.getHtmlRoute('about-us')),
                             // const SizedBox(height: Dimensions.paddingSizeSmall),
                           ],
                         ),
 
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-
-                            Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                        Column(children: [
+                            /*Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(height: Dimensions.paddingSizeLarge),
 
                             _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : const SizedBox(),
@@ -225,15 +248,86 @@ class _FooterViewState extends State<FooterView> {
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
                             FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),*/
+
+                          Image.asset(Images.sendUsMail, width: 50, height: 50),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text('send_us_mail'.tr, style: robotoBold),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text('contact@example.com', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+
+                        ]),
+
+                        Column(children: [
+                          /*Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                            _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : const SizedBox(),
+                            SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+
+                            _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')) : const SizedBox(),
+                            SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+
+                              FooterButton(title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
 
+                            FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),*/
 
-                          ],
-                        ),
+                          Image.asset(Images.contactUs, width: 50, height: 50),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text('contact_us'.tr, style: robotoBold),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text('+90-327-5345543', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+
+                        ]),
+
+                        Column(children: [
+                          /*Text('quick_links'.tr, style: robotoBold.copyWith(color: _color, fontSize: Dimensions.fontSizeSmall)),
+                            const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                            _config!.refundPolicyStatus == 1 ? FooterButton(title: 'money_refund'.tr, route: RouteHelper.getHtmlRoute('refund-policy')) : const SizedBox(),
+                            SizedBox(height: _config!.refundPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+
+                            _config!.shippingPolicyStatus == 1 ? FooterButton(title: 'shipping'.tr, route: RouteHelper.getHtmlRoute('shipping-policy')) : const SizedBox(),
+                            SizedBox(height: _config!.shippingPolicyStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+
+                              FooterButton(title: 'cancellation_policy'.tr, route: RouteHelper.getHtmlRoute('cancellation-policy')),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'privacy_policy'.tr, route: RouteHelper.getHtmlRoute('privacy-policy')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                            FooterButton(title: 'terms_and_condition'.tr, route: RouteHelper.getHtmlRoute('terms-and-condition')),
+                            const SizedBox(height: Dimensions.paddingSizeSmall),*/
+
+                          Image.asset(Images.findUsHere, width: 50, height: 50),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Text('find_us_here'.tr, style: robotoBold),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          SizedBox(
+                            width: 200,
+                            child: Text(
+                                '510 Kampong Bahru Rd Singapore 099446',
+                                textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+
+                          ),
+
+                        ]),
 
 
 
-                        Column(
+                        /*Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
 
@@ -282,11 +376,9 @@ class _FooterViewState extends State<FooterView> {
                             FooterButton(title: 'help_support'.tr, route: RouteHelper.getSupportRoute()),
                             const SizedBox(height: Dimensions.paddingSizeSmall),
                           ],
-                        ),
+                        ),*/
 
-
-
-                        Column(
+                        /*Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
 
@@ -309,7 +401,7 @@ class _FooterViewState extends State<FooterView> {
                               ),
                             ) : const SizedBox(),
                           ],
-                        ),
+                        ),*/
 
                       ],
                     ),
@@ -317,59 +409,23 @@ class _FooterViewState extends State<FooterView> {
                 ),
               )
 
-            ],
-            ),
+            ]),
           ),
           Divider(thickness: 0.5, color: Theme.of(context).disabledColor, indent: 0, height: 0,),
 
           Container(
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall ),
-            color: const Color(0xFF343434),
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
+            color: Theme.of(context).primaryColor.withOpacity(0.2),
             child: Center(
               child: SizedBox(
-                width: Dimensions.webMaxWidth,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text(
-                      '© ${_config!.footerText ?? ''}',
-                      style: robotoRegular.copyWith(color: _color, fontSize: Dimensions.fontSizeExtraSmall, fontWeight: FontWeight.w100),
-                    ),
-
-                    GetBuilder<LocalizationController>(builder: (localizationController) {
-                      int index0 = 0;
-                      List<DropdownMenuItem<int>> languageList = [];
-                      for(int index=0; index<AppConstants.languages.length; index++) {
-                        languageList.add(DropdownMenuItem(
-                          value: index,
-                          child: TextHover(builder: (hovered) {
-                            return Row(children: [
-                              Image.asset(AppConstants.languages[index].imageUrl!, height: 20, width: 20, color: Colors.white,),
-                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                              Text(AppConstants.languages[index].languageName!, style: robotoRegular.copyWith(color: hovered ? Colors.black : Colors.white)),
-                            ]);
-                          }),
-                        ));
-                        if(AppConstants.languages[index].languageCode == localizationController.locale.languageCode) {
-                          index0 = index;
-                        }
-                      }
-                      return DropdownButton<int>(
-                        value: index0,
-                        items: languageList,
-                        dropdownColor: const Color(0xFF414141),
-                        // dropdownColor: Theme.of(context).colorScheme.background,
-                        icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white),
-                        elevation: 0, iconSize: 30, underline: const SizedBox(),
-                        onChanged: (int? index) {
-                          localizationController.setLanguage(Locale(AppConstants.languages[index!].languageCode!, AppConstants.languages[index].countryCode));
-                        },
-                      );
-                    }),
-
-                  ],
+                width: Dimensions.webMaxWidth, height: 50,
+                child: Center(
+                  child: Text(
+                    '© ${_config!.footerText ?? ''}',
+                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w400),
+                  ),
                 ),
-              )
+              ),
             ),
           ),
 
@@ -409,7 +465,7 @@ class FooterButton extends StatelessWidget {
           }
         } : null,
         child: Text(title, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
-            : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
+            : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
       );
     });
   }

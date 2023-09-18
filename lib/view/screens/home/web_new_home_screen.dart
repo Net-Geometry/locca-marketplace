@@ -32,6 +32,7 @@ import 'package:sixam_mart/view/screens/home/web/web_campaign_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_popular_store_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/home/web/widgets/store_sorting_button.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -170,7 +171,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                           ? 'all_restaurants'.tr : 'all_stores'.tr,
                       style: robotoMedium.copyWith(fontSize: 24),
                     )),
-                    storeController.storeModel != null ? PopupMenuButton(
+                    /*storeController.storeModel != null ? PopupMenuButton(
                       itemBuilder: (context) {
                         return [
                           PopupMenuItem(value: 'all', textStyle: robotoMedium.copyWith(
@@ -193,7 +194,35 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                         child: Icon(Icons.tune_outlined),
                       ),
                       onSelected: (dynamic value) => storeController.setStoreType(value),
-                    ) : const SizedBox(),
+                    ) : const SizedBox(),*/
+
+                    storeController.storeModel != null ? Row(children: [
+                      InkWell(
+                        onTap: () => storeController.setStoreType('all'),
+                        child: StoreSortingButton(
+                          storeType: 'all',
+                          storeTypeText: 'all'.tr,
+                        ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      InkWell(
+                        onTap: () => storeController.setStoreType('delivery'),
+                        child: StoreSortingButton(
+                          storeType: 'delivery',
+                          storeTypeText: 'delivery'.tr,
+                        ),
+                      ),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      InkWell(
+                        onTap: () => storeController.setStoreType('take_away'),
+                        child: StoreSortingButton(
+                          storeType: 'take_away',
+                          storeTypeText: 'take_away'.tr,
+                        ),
+                      ),
+                    ]) : const SizedBox(),
                   ]);
                 }),
               ),
@@ -214,7 +243,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   ),
                 );
               }),
-
             ]))),
           ]),
         ),

@@ -238,4 +238,8 @@ class Images {
   static const String mostPopularIcon = 'assets/image/most_popular_icon.png';
   static const String distanceLine = 'assets/image/distance_line.png';
   static const String clockIcon = 'assets/image/clock.png';
+  static const String deliveryIcon = 'assets/image/delivery_icon.png';
+  static const String sendUsMail = 'assets/image/send_us_mail.png';
+  static const String contactUs = 'assets/image/contact_us.png';
+  static const String findUsHere = 'assets/image/find_us_here.png';
 }

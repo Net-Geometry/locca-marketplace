@@ -1056,5 +1056,9 @@
   "best_store_nearby" : "Best Store Nearby",
   "start_from": "Start From",
   "just_for_you": "Just for You",
-  "new" : "NEW"
+  "new" : "NEW",
+  "become_a_store_owner" : "Become a Store Owner",
+  "send_us_mail" : "Send us Mail",
+  "contact_us" : "Contact Us",
+  "find_us_here" : "Find us Here"
 }
