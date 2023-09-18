@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -87,7 +85,6 @@ class CartController extends GetxController implements GetxService {
     for (var cartModel in cartList) {
 
       List<AddOns> addOnList = [];
-      print('==== check addonIds : ${cartModel.addOnIds}');
       for (var addOnId in cartModel.addOnIds!) {
         for(AddOns addOns in cartModel.item!.addOns!) {
           if(addOns.id == addOnId.id) {

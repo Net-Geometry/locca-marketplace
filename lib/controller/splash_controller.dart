@@ -127,7 +127,7 @@ class SplashController extends GetxController implements GetxService {
       if(_configModel != null) {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
-      splashRepo.setCacheModule(module);
+      await splashRepo.setCacheModule(module);
       Get.find<CartController>().getCartData();
     }
     if(Get.find<AuthController>().isLoggedIn()) {
@@ -168,6 +168,10 @@ class SplashController extends GetxController implements GetxService {
         Get.find<CartController>().getCartData();
         HomeScreen.loadData(true);
     }
+  }
+
+  int getCacheModule() {
+    return splashRepo.getCacheModule()?.id ?? 0;
   }
 
   void setModuleIndex(int index) {

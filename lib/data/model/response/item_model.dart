@@ -130,8 +130,6 @@ class Item {
         foodVariations!.add(FoodVariation.fromJson(v));
       });
     }
-    print('-----------------------add_ons type : ${json['add_ons']},./////  ${json['addons']} ,'
-        '------${(json['add_ons'] != null && json['add_ons'].length > 0) ? json['add_ons'][0] == '['  : 'nai'}');
     if (json['add_ons'] != null) {
       addOns = [];
       if (json['add_ons'].length > 0 && json['add_ons'][0] != '[') {

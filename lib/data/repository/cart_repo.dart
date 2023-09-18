@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
@@ -51,15 +52,25 @@ class CartRepo{
   }
 
   Future<Response> addToCartOnline(Cart cart) async {
-    return apiClient.postData(AppConstants.addCartUri, cart.toJson());
+    return apiClient.postData('${AppConstants.addCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
   }
 
   Future<Response> updateCartOnline(Cart cart) async {
-    return apiClient.postData(AppConstants.updateCartUri, cart.toJson());
+    return apiClient.postData('${AppConstants.updateCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
   }
 
   Future<Response> getCartDataOnline() async {
-    return apiClient.getData(AppConstants.getCartListUri);
+    Map<String, String>? header ={
+      'Content-Type': 'application/json; charset=UTF-8',
+      AppConstants.localizationKey: AppConstants.languages[0].languageCode!,
+      AppConstants.moduleId: '${Get.find<SplashController>().getCacheModule()}',
+      'Authorization': 'Bearer ${sharedPreferences.getString(AppConstants.token)}'
+    };
+
+    return apiClient.getData(
+      '${AppConstants.getCartListUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}',
+      headers: Get.find<SplashController>().module?.id == null ? header : null,
+    );
   }
 
   Future<Response> removeCartItemOnline(int cartId) async {
