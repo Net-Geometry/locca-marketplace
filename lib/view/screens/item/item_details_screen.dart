@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -50,6 +52,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
       builder: (itemController) {
         int? stock = 0;
         CartModel? cartModel;
+        Cart? cart;
         double priceWithAddons = 0;
         if(itemController.item != null && itemController.variationIndex != null){
           List<String> variationList = [];
@@ -100,8 +103,19 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             itemController.quantity, addOnIdList, addOnsList, itemController.item!.availableDateStarts != null, stock, itemController.item,
             itemController.item!.quantityLimit != null ? itemController.item!.quantityLimit! : null
           );
+
+          List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
+          List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
+
+          cart = Cart(
+              null, widget.item!.id, null, priceWithDiscount.toString(), '',
+              variation != null ? [variation] : [], null,
+              itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
+          );
           priceWithAddons = priceWithQuantity + (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? addonsCost : 0);
         }
+
+        print('----------place cart blue print : ${cart!.toJson()}');
 
         return Scaffold(
           key: _globalKey,
@@ -226,7 +240,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                       return Row(children: [
                         Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                        Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ? (cartController.cartList[itemController.cartIndex].discountedPrice! * cartController.cartList[itemController.cartIndex].quantity!)
+                        Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ? ((cartController.cartList[itemController.cartIndex].discountedPrice ?? 0) * cartController.cartList[itemController.cartIndex].quantity!)
                             : priceWithAddons), textDirection: TextDirection.ltr, style:robotoBold.copyWith(
                           color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                         )),
@@ -255,7 +269,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     child: CustomButton(
                       buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
                           : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                      onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () {
+                      onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () async {
                         if(!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) {
                           if(itemController.item!.availableDateStarts != null) {
                             Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
@@ -270,13 +284,22 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                     ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
                                 onYesPressed: () {
                                   Get.back();
-                                  Get.find<CartController>().removeAllAndAddToCart(cartModel!);
-                                  showCartSnackBar();
+                                  Get.find<CartController>().clearCartOnline().then((success) async {
+                                    if(success) {
+                                      await Get.find<CartController>().addToCartOnline(cart!);
+                                      // Get.find<CartController>().removeAllAndAddToCart(cartModel!);
+                                      showCartSnackBar();
+                                    }
+                                  });
+
                                 },
                               ), barrierDismissible: false);
                             } else {
                               if(itemController.cartIndex == -1) {
-                                Get.find<CartController>().addToCart(cartModel, itemController.cartIndex);
+                               await Get.find<CartController>().addToCartOnline(cart!);
+                                // Get.find<CartController>().addToCart(cartModel, itemController.cartIndex);
+                              } else {
+                                await Get.find<CartController>().updateCartOnline(cart!);
                               }
                               _key.currentState!.shake();
                               showCartSnackBar();

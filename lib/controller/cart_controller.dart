@@ -104,7 +104,7 @@ class CartController extends GetxController implements GetxService {
         _addOns = _addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
       }
       _itemPrice = _itemPrice + (cartModel.price! * cartModel.quantity!);
-      _itemDiscountPrice = _itemDiscountPrice + ((cartModel.price! - cartModel.discountedPrice!) * cartModel.quantity!);
+      _itemDiscountPrice = _itemDiscountPrice + ((cartModel.price! - (cartModel.discountedPrice ?? 0)) * cartModel.quantity!);
     }
     _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns;
 
@@ -113,8 +113,9 @@ class CartController extends GetxController implements GetxService {
 
   void getCartData() {
     _cartList = [];
-    _cartList.addAll(cartRepo.getCartList());
-    calculationCart();
+    // _cartList.addAll(cartRepo.getCartList());
+    // calculationCart();
+    getCartDataOnline();
   }
 
   void addToCart(CartModel cartModel, int? index) {
@@ -227,10 +228,12 @@ class CartController extends GetxController implements GetxService {
     update();
     Response response = await cartRepo.addToCartOnline(cart);
     if(response.statusCode == 200) {
-      print('-----response : ${response.body}');
+      _onlineCartList = [];
       _cartList = [];
-      response.body.forEach((cart) => _cartList.add(CartModel.fromJson(cart)));
+      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
 
+      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+      calculationCart();
     }else {
       ApiChecker.checkApi(response);
     }
@@ -243,7 +246,6 @@ class CartController extends GetxController implements GetxService {
     update();
     Response response = await cartRepo.updateCartOnline(cart);
     if(response.statusCode == 200) {
-      print('-----response : ${response.body}');
       _onlineCartList = [];
       _cartList = [];
       response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));

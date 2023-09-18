@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -150,6 +152,7 @@ class ItemController extends GetxController implements GetxService {
         }
       }else {
         List<String> variationTypes = [];
+        print('========cart variation : ${jsonEncode(cart.variation)}');
         if(cart.variation!.isNotEmpty && cart.variation![0].type != null) {
           variationTypes.addAll(cart.variation![0].type!.split('-'));
         }

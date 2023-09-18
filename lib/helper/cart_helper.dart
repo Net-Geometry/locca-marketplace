@@ -72,18 +72,6 @@ class CartHelper {
         }
       }
 
-      print('-----====== food variation : $selectedFoodVariations');
-
-
-      // for (Variation variations in widget.item!.variations!) {
-      //   if (variations.type == variationType) {
-      //     price = variations.price;
-      //     variation = variations;
-      //     stock = variations.stock;
-      //     break;
-      //   }
-      // }
-
       List<AddOn> addOnIdList = [];
       List<AddOns> addOnsList = [];
       for (int index = 0; index < cart.addOnIds!.length; index++) {
@@ -99,7 +87,7 @@ class CartHelper {
 
       cartList.add(
         CartModel(
-          cart.id, price, discountedPrice, [], selectedFoodVariations, discountAmount, quantity,
+          cart.id, price, discountedPrice, cart.productVariation!, selectedFoodVariations, discountAmount, quantity,
           addOnIdList, addOnsList, false, stock, cart.item, quantityLimit,
         ),
       );

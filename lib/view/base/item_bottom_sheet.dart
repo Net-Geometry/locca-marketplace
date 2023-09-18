@@ -390,7 +390,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)
                                 ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
                                 : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                            onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () {
+                            onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () async {
                               String? invalid;
                               if(_newVariation) {
                                 for(int index=0; index<widget.item!.foodVariations!.length; index++) {
@@ -453,7 +453,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                         Get.find<CartController>().clearCartOnline().then((success) async {
                                           if(success) {
                                             await Get.find<CartController>().addToCartOnline(cart);
-                                            Get.find<CartController>().removeAllAndAddToCart(cartModel);
+                                            // Get.find<CartController>().removeAllAndAddToCart(cartModel);
                                             showCartSnackBar();
                                           }
                                         });
@@ -462,14 +462,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     ), barrierDismissible: false);
                                   } else {
                                     if(widget.cart != null || itemController.cartIndex != -1){
-                                      Get.find<CartController>().updateCartOnline(cart);
+                                      await Get.find<CartController>().updateCartOnline(cart);
                                     } else {
-                                      Get.find<CartController>().addToCartOnline(cart);
+                                      await Get.find<CartController>().addToCartOnline(cart);
                                     }
 
-                                    Get.find<CartController>().addToCart(
-                                      cartModel, widget.cartIndex ?? itemController.cartIndex,
-                                    );
+                                    // Get.find<CartController>().addToCart(
+                                    //   cartModel, widget.cartIndex ?? itemController.cartIndex,
+                                    // );
 
                                     showCartSnackBar();
                                   }
