@@ -23,7 +23,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
 
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-            child: Text('item_that_you_love'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.paddingSizeExtraLarge)),
+            child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
           CarouselSlider.builder(

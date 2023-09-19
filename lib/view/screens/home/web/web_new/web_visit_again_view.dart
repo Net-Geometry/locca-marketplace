@@ -15,8 +15,7 @@ class WebVisitAgainView extends StatefulWidget {
 }
 
 class _WebVisitAgainViewState extends State<WebVisitAgainView> {
-
-  CarouselController carouselController = CarouselController();
+  final CarouselController carouselController = CarouselController();
 
   @override
   Widget build(BuildContext context) {
@@ -57,12 +56,12 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
       ),
 
       const Positioned(
-        top: 20, left: 10,
+        top: 20, left: 172,
         child: TriangleWidget(),
       ),
 
       const Positioned(
-        top: 10, right: 100,
+        top: 10, right: 116,
         child: TriangleWidget(),
       ),
 

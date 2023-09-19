@@ -62,7 +62,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
       ),
 
       Positioned(
-        top: 150, right: 0,
+        top: 185, right: 0,
         child: ArrowIconButton(
           onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
         ),

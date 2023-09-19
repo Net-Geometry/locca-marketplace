@@ -22,7 +22,6 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
     return Container(
       width: Get.width,
       margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-      //padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor.withOpacity(0.1),
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -94,11 +93,11 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
         ]),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-        SizedBox(
-          width: Get.width * 0.7,
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge),
           child: LinearProgressIndicator(
             borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-            minHeight: 12,
+            minHeight: 5,
             value: 70 / 100,
             valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
             backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),

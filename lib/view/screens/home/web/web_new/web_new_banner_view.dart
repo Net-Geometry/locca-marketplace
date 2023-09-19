@@ -30,7 +30,7 @@ class WebNewBannerView extends StatelessWidget {
 
         return (bannerList != null && bannerList.isEmpty) ? const SizedBox() : Container(
           width: MediaQuery.of(context).size.width,
-          height: GetPlatform.isDesktop ? 420 : MediaQuery.of(context).size.width * 0.45,
+          height: GetPlatform.isDesktop ? 440 : MediaQuery.of(context).size.width * 0.45,
           padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
           child: bannerList != null ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -85,11 +85,11 @@ class WebNewBannerView extends StatelessWidget {
                       child: Container(
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
                         ),
                         child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: GetBuilder<SplashController>(builder: (splashController) {
                             return CustomImage(
                               image: '$baseUrl/${bannerList[index]}',
@@ -126,8 +126,8 @@ class WebNewBannerView extends StatelessWidget {
           ) : Shimmer(
             duration: const Duration(seconds: 2),
             enabled: bannerList == null,
-            child: Container(margin: const EdgeInsets.symmetric(horizontal: 10), decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+            child: Container(margin: const EdgeInsets.only(left: 10, right: 10, bottom: 20), decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               color: Colors.grey[300],
             )),
           ),

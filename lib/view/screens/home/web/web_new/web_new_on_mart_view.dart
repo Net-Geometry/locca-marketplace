@@ -21,12 +21,13 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class WebNewOnMartView extends StatelessWidget {
-  WebNewOnMartView({Key? key}) : super(key: key);
+  const WebNewOnMartView({Key? key}) : super(key: key);
 
-  final ScrollController scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    final ScrollController scrollController = ScrollController();
+
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? storeList = storeController.latestStoreList;
 

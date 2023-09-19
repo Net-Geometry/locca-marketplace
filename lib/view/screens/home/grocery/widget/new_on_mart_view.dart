@@ -181,7 +181,7 @@ class NewOnMartView extends StatelessWidget {
                   ),
                 ),
               );
-             },
+            },
           ) : PopularStoreShimmer(storeController: storeController),
         ),
       ]);

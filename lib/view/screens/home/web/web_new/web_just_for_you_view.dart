@@ -6,17 +6,17 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class WebJustForYouView extends StatelessWidget {
-  WebJustForYouView({Key? key}) : super(key: key);
-
-final ScrollController scrollController = ScrollController();
+  const WebJustForYouView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    final ScrollController scrollController = ScrollController();
+
     return Stack(children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-            child: Text('just_for_you'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.paddingSizeExtraLarge)),
+            child: Text('just_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
           SizedBox(

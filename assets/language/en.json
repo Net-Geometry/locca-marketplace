@@ -1059,6 +1059,20 @@
   "new" : "NEW",
   "become_a_store_owner" : "Become a Store Owner",
   "send_us_mail" : "Send us Mail",
-  "contact_us" : "Contact Us",
-  "find_us_here" : "Find us Here"
+  "find_us_here" : "Find us Here",
+  "basic_medicine_nearby" : "Basic Medicine Nearby",
+  "New" : "New",
+  "fever" : "Fever",
+  "baby_care" : "Baby Care",
+  "woman_care" : "womanes Care",
+  "mens" : "Mens",
+  "featured_store" : "Featured Store",
+  "visit" : "Visit",
+  "common_condition" : "Common Condition",
+  "cough_cold_flue" : "Cough, Cold & Flue",
+  "diabetes" : "Diabetes",
+  "eye_ear" : "Eye & Ear",
+  "recommended_stores" : "Recommended Stores !",
+  "recommended_restaurants" : "Recommended Restaurants !"
+
 }

@@ -35,7 +35,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
   Widget build(BuildContext context) {
     return Column(children: [
         AspectRatio(
-          aspectRatio: 1.5,
+          aspectRatio: 1.6,
           child: PageView.builder(
             //padEnds: false,
               itemCount: 10,

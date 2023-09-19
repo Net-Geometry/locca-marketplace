@@ -13,18 +13,23 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/middle_section_multiple_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_review_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_reviewed_item_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_category_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_common_condition_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_coupon_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_item_that_you_love_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_just_for_you_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_mart_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_recomanded_store_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_special_offer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_summer_campaign_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_visit_again_view.dart';
@@ -75,6 +80,10 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     Get.find<BannerController>().setCurrentIndex(0, false);
 
     return GetBuilder<SplashController>(builder: (splashController) {
+      bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == 'pharmacy';
+      bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == 'food';
+      bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
+
       return Stack(clipBehavior: Clip.none, children: [
 
         SizedBox(height: context.height),
@@ -86,7 +95,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Row(crossAxisAlignment : CrossAxisAlignment.start, children: [
+              Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
                 Expanded(
                   flex: 2,
                   child: GetBuilder<BannerController>(builder: (bannerController) {
@@ -108,36 +117,41 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
               const WebVisitAgainView(),
 
-              const WebSpecialOfferView(),
+              isPharmacy ? const BasicMedicineNearbyView() : isShop ? const WebMostPopularItemView() : const WebSpecialOfferView(),
 
-              const WebBestStoreNearbyView(),
+              (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView() : isFood ? WebBestReviewItemView() : const WebBestStoreNearbyView(),
 
-              const WebMostPopularItemView(),
+              isPharmacy ? const WebBestStoreNearbyView() : isFood ? const WebNewOnView() : isShop ? const WebSpecialOfferView() : const WebMostPopularItemView(),
 
-              WebBestReviewItemView(),
+              isPharmacy ? const WebJustForYouView() : isFood ? const WebItemThatYouLoveView() : isShop ? WebBestReviewItemView() : GetBuilder<BannerController>(builder: (bannerController) {
+                return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
+                    : bannerController.bannerImageList!.isEmpty ? const SizedBox() : WebMostPopularItemBannerView(bannerController: bannerController);
+              }),
 
-              const WebBestReviewItemBannerView(),
+              isPharmacy ? const WebNewOnView() : isFood ? const WebMostPopularItemView() : isShop ? const WebJustForYouView() : WebBestReviewItemView(),
 
-              WebJustForYouView(),
+              (isPharmacy || isShop) ? const WebCommonConditionView() : isFood ? const WebJustForYouView() : const WebBestReviewItemBannerView(),
 
-              const WebItemThatYouLoveView(),
+              isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
 
-              const WebCouponBannerView(),
+              (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
 
-              WebNewOnMartView(),
+              (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnMartView() : const WebCouponBannerView(),
 
-              const WebSummerCampaignBannerView(),
+              (isPharmacy || isFood || isShop) ? const SizedBox() : const WebNewOnMartView(),
 
-              GetBuilder<StoreController>(builder: (storeController) {
+              isFood ? const SizedBox() : const WebSummerCampaignBannerView(),
+
+              /*GetBuilder<StoreController>(builder: (storeController) {
                 return Column(children: [
                   storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
                       : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
 
                   SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),
+              }),*/
 
-              GetBuilder<CampaignController>(builder: (campaignController) {
+              /*GetBuilder<CampaignController>(builder: (campaignController) {
                 return Column(children: [
                   campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
                       : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
@@ -145,34 +159,34 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
 
                 ]);
-              }),
+              }),*/
 
-              GetBuilder<ItemController>(builder: (itemController) {
+              /*GetBuilder<ItemController>(builder: (itemController) {
                 return Column(children: [
                   itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
                       : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
 
                   SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
                 ]);
-              }),
+              }),*/
 
-              GetBuilder<StoreController>(builder: (storeController) {
+              /*GetBuilder<StoreController>(builder: (storeController) {
                 return Column(children: [
                   storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
                       : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
 
                   SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),
+              }),*/
 
-              GetBuilder<ItemController>(builder: (itemController) {
+              /*GetBuilder<ItemController>(builder: (itemController) {
                 return Column(children: [
                   itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
                       : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
 
                   SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),
+              }),*/
 
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
@@ -181,7 +195,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     Expanded(child: Text(
                       Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                           ? 'all_restaurants'.tr : 'all_stores'.tr,
-                      style: robotoMedium.copyWith(fontSize: 24),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                     )),
                     /*storeController.storeModel != null ? PopupMenuButton(
                       itemBuilder: (context) {

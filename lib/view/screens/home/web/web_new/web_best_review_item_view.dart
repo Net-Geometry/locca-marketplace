@@ -52,7 +52,7 @@ class WebBestReviewItemView extends StatelessWidget {
                       Expanded(
                         child: Stack(children: [
                           const Padding(
-                            padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall),
+                            padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                             child: ClipRRect(
                               borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                               child: CustomImage(

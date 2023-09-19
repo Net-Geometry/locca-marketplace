@@ -6,19 +6,13 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
-class WebSpecialOfferView extends StatefulWidget {
+class WebSpecialOfferView extends StatelessWidget {
   const WebSpecialOfferView({Key? key}) : super(key: key);
 
   @override
-  State<WebSpecialOfferView> createState() => _WebSpecialOfferViewState();
-}
-
-class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
-
-  ScrollController scrollController = ScrollController();
-
-  @override
   Widget build(BuildContext context) {
+    final ScrollController scrollController = ScrollController();
+
     const int cartQty = 0;
     return Stack(children: [
         Container(
@@ -48,7 +42,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: ItemCard(
+                    child: const ItemCard(
                       cartQty: cartQty,
                     ),
                   );
