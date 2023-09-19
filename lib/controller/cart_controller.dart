@@ -109,7 +109,7 @@ class CartController extends GetxController implements GetxService {
   }
 
   void getCartData() {
-    _cartList = [];
+    // _cartList = [];
     // _cartList.addAll(cartRepo.getCartList());
     // calculationCart();
     getCartDataOnline();

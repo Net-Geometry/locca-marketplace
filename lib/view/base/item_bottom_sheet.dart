@@ -383,99 +383,105 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                           ]),
                           const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                          Expanded(child: CustomButton(
-                            width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
-                            /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
-                                      ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
-                            buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)
-                                ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
-                                : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                            onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () async {
-                              String? invalid;
-                              if(_newVariation) {
-                                for(int index=0; index<widget.item!.foodVariations!.length; index++) {
-                                  if(!widget.item!.foodVariations![index].multiSelect! && widget.item!.foodVariations![index].required!
-                                      && !itemController.selectedVariations[index].contains(true)) {
-                                    invalid = '${'choose_a_variation_from'.tr} ${widget.item!.foodVariations![index].name}';
-                                    break;
-                                  }else if(widget.item!.foodVariations![index].multiSelect! && (widget.item!.foodVariations![index].required!
-                                      || itemController.selectedVariations[index].contains(true)) && widget.item!.foodVariations![index].min!
-                                      > itemController.selectedVariationLength(itemController.selectedVariations, index)) {
-                                    invalid = '${'select_minimum'.tr} ${widget.item!.foodVariations![index].min} '
-                                        '${'and_up_to'.tr} ${widget.item!.foodVariations![index].max} ${'options_from'.tr}'
-                                        ' ${widget.item!.foodVariations![index].name} ${'variation'.tr}';
-                                    break;
-                                  }
-                                }
-                              }
-
-                              if(invalid != null) {
-                                showCustomSnackBar(invalid, getXSnackBar: true);
-                              }else {
-                                Get.back();
-                                CartModel cartModel = CartModel(
-                                  null, price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
-                                  (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
-                                  itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
-                                );
-
-                                List<OrderVariation> variations = CartHelper.getSelectedVariations(
-                                  isFoodVariation: Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation!,
-                                  foodVariations: widget.item!.foodVariations!, selectedVariations: itemController.selectedVariations,
-                                );
-                                List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
-                                List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
-
-                                Cart cart = Cart(
-                                  widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
-                                  priceWithDiscount.toString(), '', null,
-                                  Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
-                                  itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
-                                );
-
-                                print('-------checkout cart body : ${cart.toJson()}');
-                                if(widget.isCampaign) {
-                                  Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                                    storeId: null, fromCart: false, cartList: [cartModel],
-                                  ));
-                                }else {
-                                  if (Get.find<CartController>().existAnotherStoreItem(
-                                      cartModel.item!.storeId, Get.find<SplashController>().module != null
-                                      ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id,
-                                  )) {
-                                    Get.dialog(ConfirmationDialog(
-                                      icon: Images.warning,
-                                      title: 'are_you_sure_to_reset'.tr,
-                                      description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                          ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
-                                      onYesPressed: () {
-                                        Get.back();
-                                        Get.find<CartController>().clearCartOnline().then((success) async {
-                                          if(success) {
-                                            await Get.find<CartController>().addToCartOnline(cart);
-                                            // Get.find<CartController>().removeAllAndAddToCart(cartModel);
-                                            showCartSnackBar();
-                                          }
-                                        });
-
-                                      },
-                                    ), barrierDismissible: false);
-                                  } else {
-                                    if(widget.cart != null || itemController.cartIndex != -1){
-                                      await Get.find<CartController>().updateCartOnline(cart);
-                                    } else {
-                                      await Get.find<CartController>().addToCartOnline(cart);
+                          Expanded(child: GetBuilder<CartController>(
+                            builder: (cartController) {
+                              return CustomButton(
+                                width: ResponsiveHelper.isDesktop(context) ? MediaQuery.of(context).size.width / 2.0 : null,
+                                /*buttonText: isCampaign ? 'order_now'.tr : isExistInCart ? 'already_added_in_cart'.tr : fromCart
+                                          ? 'update_in_cart'.tr : 'add_to_cart'.tr,*/
+                                isLoading: cartController.isLoading,
+                                buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0)
+                                    ? 'out_of_stock'.tr : widget.isCampaign ? 'order_now'.tr
+                                    : (widget.cart != null || itemController.cartIndex != -1) ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                                onPressed: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? null : () async {
+                                  String? invalid;
+                                  if(_newVariation) {
+                                    for(int index=0; index<widget.item!.foodVariations!.length; index++) {
+                                      if(!widget.item!.foodVariations![index].multiSelect! && widget.item!.foodVariations![index].required!
+                                          && !itemController.selectedVariations[index].contains(true)) {
+                                        invalid = '${'choose_a_variation_from'.tr} ${widget.item!.foodVariations![index].name}';
+                                        break;
+                                      }else if(widget.item!.foodVariations![index].multiSelect! && (widget.item!.foodVariations![index].required!
+                                          || itemController.selectedVariations[index].contains(true)) && widget.item!.foodVariations![index].min!
+                                          > itemController.selectedVariationLength(itemController.selectedVariations, index)) {
+                                        invalid = '${'select_minimum'.tr} ${widget.item!.foodVariations![index].min} '
+                                            '${'and_up_to'.tr} ${widget.item!.foodVariations![index].max} ${'options_from'.tr}'
+                                            ' ${widget.item!.foodVariations![index].name} ${'variation'.tr}';
+                                        break;
+                                      }
                                     }
-
-                                    // Get.find<CartController>().addToCart(
-                                    //   cartModel, widget.cartIndex ?? itemController.cartIndex,
-                                    // );
-
-                                    showCartSnackBar();
                                   }
-                                }
-                              }
-                            },
+
+                                  if(invalid != null) {
+                                    showCustomSnackBar(invalid, getXSnackBar: true);
+                                  }else {
+                                    // Get.back();
+                                    CartModel cartModel = CartModel(
+                                      null, price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
+                                      (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
+                                      itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
+                                    );
+
+                                    List<OrderVariation> variations = CartHelper.getSelectedVariations(
+                                      isFoodVariation: Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation!,
+                                      foodVariations: widget.item!.foodVariations!, selectedVariations: itemController.selectedVariations,
+                                    );
+                                    List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
+                                    List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
+
+                                    Cart cart = Cart(
+                                      widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
+                                      priceWithDiscount.toString(), '', null,
+                                      Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
+                                      itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
+                                    );
+
+                                    print('-------checkout cart body : ${cart.toJson()}');
+                                    if(widget.isCampaign) {
+                                      Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                                        storeId: null, fromCart: false, cartList: [cartModel],
+                                      ));
+                                    }else {
+                                      if (Get.find<CartController>().existAnotherStoreItem(
+                                          cartModel.item!.storeId, Get.find<SplashController>().module != null
+                                          ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id,
+                                      )) {
+                                        Get.dialog(ConfirmationDialog(
+                                          icon: Images.warning,
+                                          title: 'are_you_sure_to_reset'.tr,
+                                          description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                                              ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                          onYesPressed: () {
+                                            Get.find<CartController>().clearCartOnline().then((success) async {
+                                              if(success) {
+                                                await Get.find<CartController>().addToCartOnline(cart);
+                                                // Get.find<CartController>().removeAllAndAddToCart(cartModel);
+                                                Get.back();
+                                                showCartSnackBar();
+                                              }
+                                            });
+
+                                          },
+                                        ), barrierDismissible: false);
+                                      } else {
+                                        if(widget.cart != null || itemController.cartIndex != -1){
+                                          await Get.find<CartController>().updateCartOnline(cart);
+                                        } else {
+                                          await Get.find<CartController>().addToCartOnline(cart);
+                                        }
+
+                                        // Get.find<CartController>().addToCart(
+                                        //   cartModel, widget.cartIndex ?? itemController.cartIndex,
+                                        // );
+                                        Get.back();
+
+                                        showCartSnackBar();
+                                      }
+                                    }
+                                  }
+                                },
+                              );
+                            }
                           )),
                         ]),
                     ),

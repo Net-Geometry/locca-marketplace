@@ -25,6 +25,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
+import 'package:sixam_mart/view/screens/checkout/offline_payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
@@ -51,6 +52,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double? _taxPercent = 0;
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
+  bool _isOfflinePaymentActive = false;
   List<CartModel?>? _cartList;
   late bool _isWalletActive;
 
@@ -75,6 +77,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       Get.find<OrderController>().getDmTipMostTapped();
       Get.find<OrderController>().setPreferenceTimeForView('', isUpdate: false);
 
+      Get.find<OrderController>().getOfflineMethodList();
+
       if(Get.find<OrderController>().isPartialPay){
         Get.find<OrderController>().changePartialPayment(isUpdate: false);
       }
@@ -96,6 +100,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
       }
 
+      print('-------cart list = ${Get.find<CartController>().cartList}');
       if(widget.storeId == null){
         _cartList = [];
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
@@ -134,6 +139,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           Pivot? moduleData = CheckoutHelper.getModuleData(store: storeController.store);
           _isCashOnDeliveryActive = CheckoutHelper.checkCODActive(store: storeController.store);
           _isDigitalPaymentActive = CheckoutHelper.checkDigitalPaymentActive(store: storeController.store);
+          _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!;
           if(storeController.store != null) {
             todayClosed = storeController.isStoreClosed(true, storeController.store!.active!, storeController.store!.schedules);
             tomorrowClosed = storeController.isStoreClosed(false, storeController.store!.active!, storeController.store!.schedules);
@@ -203,7 +209,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                               tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
                               discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
                               isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
-                              total: total,
+                              total: total, isOfflinePaymentActive: _isOfflinePaymentActive,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -228,7 +234,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
                           discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
                           isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
-                          total: total,
+                          total: total, isOfflinePaymentActive: _isOfflinePaymentActive,
                         ),
 
                         // bottomSection(orderController, total, module!, subTotal, discount, couponController, taxIncluded, tax, deliveryCharge, storeController, locationController, todayClosed, tomorrowClosed, orderAmount, maxCodOrderAmount),
@@ -850,14 +856,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             if(ResponsiveHelper.isDesktop(context)){
               Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
-                isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total, isOfflinePaymentActive: _isOfflinePaymentActive!,
               )));
             }else{
               showModalBottomSheet(
                 context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
                 builder: (con) => PaymentMethodBottomSheet(
                   isCashOnDeliveryActive: _isCashOnDeliveryActive!, isDigitalPaymentActive: _isDigitalPaymentActive!,
-                  isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total,
+                  isWalletActive: _isWalletActive, storeId: widget.storeId, totalPrice: total, isOfflinePaymentActive: _isOfflinePaymentActive,
                 ),
               );
             }
@@ -929,28 +935,33 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 ));
               }
 
-              orderController.placeOrder(PlaceOrderBody(
-                cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
-                scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
-                    && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
-                orderAmount: total, orderNote: Get.find<OrderController>().noteController.text, orderType: orderController.orderType,
-                paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
-                    : orderController.paymentMethodIndex == 1 ? 'wallet' : 'digital_payment',
-                couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
-                    && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
-                storeId: _cartList![0]!.item!.storeId,
-                address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
-                contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
-                    '${Get.find<UserController>().userInfoModel!.lName}',
-                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
-                streetNumber: orderController.streetNumberController.text.trim(), house: orderController.houseController.text.trim(), floor: orderController.floorController.text.trim(),
-                discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
-                chargePayer: null, dmTips: (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(),
-                cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
-                unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
-                deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
-                partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
-              ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
+              if(orderController.paymentMethodIndex == 3){
+                Get.to(() => OfflinePaymentScreen(amount: total));
+              }
+
+              // orderController.placeOrder(PlaceOrderBody(
+              //   cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
+              //   scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
+              //       && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
+              //   orderAmount: total, orderNote: Get.find<OrderController>().noteController.text, orderType: orderController.orderType,
+              //   paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+              //       : orderController.paymentMethodIndex == 1 ? 'wallet'
+              //       : orderController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
+              //   couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
+              //       && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
+              //   storeId: _cartList![0]!.item!.storeId,
+              //   address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+              //   contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
+              //       '${Get.find<UserController>().userInfoModel!.lName}',
+              //   contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+              //   streetNumber: orderController.streetNumberController.text.trim(), house: orderController.houseController.text.trim(), floor: orderController.floorController.text.trim(),
+              //   discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
+              //   chargePayer: null, dmTips: (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(),
+              //   cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
+              //   unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
+              //   deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
+              //   partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
+              // ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
             }else{
 
               orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,

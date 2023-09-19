@@ -50,7 +50,9 @@ class _CartScreenState extends State<CartScreen> {
   }
 
   Future<void> initCall() async {
-    await Get.find<CartController>().getCartDataOnline();
+    if(Get.find<CartController>().cartList.isEmpty) {
+      await Get.find<CartController>().getCartDataOnline();
+    }
     if(Get.find<CartController>().cartList.isNotEmpty){
       print('----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
       if(Get.find<CartController>().addCutlery){

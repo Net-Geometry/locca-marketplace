@@ -14,7 +14,11 @@ class PaymentSection extends StatelessWidget {
   final bool isWalletActive;
   final double total;
   final OrderController orderController;
-  const PaymentSection({Key? key, this.storeId, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive, required this.total, required this.orderController, }) : super(key: key);
+  final bool isOfflinePaymentActive;
+  const PaymentSection({
+    Key? key, this.storeId, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
+    required this.isWalletActive, required this.total, required this.orderController, required this.isOfflinePaymentActive,
+  }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -24,13 +28,27 @@ class PaymentSection extends StatelessWidget {
 
         storeId == null && !ResponsiveHelper.isDesktop(context) ? InkWell(
           onTap: (){
-            showModalBottomSheet(
-              context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-              builder: (con) => PaymentMethodBottomSheet(
+            // showModalBottomSheet(
+            //   context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+            //   builder: (con) => PaymentMethodBottomSheet(
+            //     isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
+            //     isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+            //   ),
+            // );
+            Get.bottomSheet(
+              PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-                isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+                isWalletActive: isWalletActive, storeId: storeId, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
               ),
+              backgroundColor: Colors.transparent, isScrollControlled: true,
             );
+
+            // Get.dialog(
+            //   Dialog(child: PaymentMethodBottomSheet(
+            //     isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
+            //     isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+            //   ),),
+            // );
           },
           child: Image.asset(Images.paymentSelect, height: 24, width: 24),
         ) : const SizedBox(),
@@ -65,7 +83,7 @@ class PaymentSection extends StatelessWidget {
             if(ResponsiveHelper.isDesktop(context) && orderController.paymentMethodIndex == -1){
               Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-                isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+                isWalletActive: isWalletActive, storeId: storeId, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
               )));
             }
           },
@@ -73,7 +91,8 @@ class PaymentSection extends StatelessWidget {
             orderController.paymentMethodIndex != -1 ? Image.asset(
               orderController.paymentMethodIndex == 0 ? Images.cash
                   : orderController.paymentMethodIndex == 1 ? Images.wallet
-                  : Images.digitalPayment,
+                  : orderController.paymentMethodIndex == 2 ? Images.digitalPayment
+                  : Images.cash,
               width: 20, height: 20,
               color: Theme.of(context).textTheme.bodyMedium!.color,
             ) : Icon(
@@ -88,6 +107,7 @@ class PaymentSection extends StatelessWidget {
                   orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'.tr
                       : orderController.paymentMethodIndex == 1 ? 'wallet_payment'.tr
                       : orderController.paymentMethodIndex == 2 ? 'digital_payment'.tr
+                      : orderController.paymentMethodIndex == 3 ? '${'offline_payment'.tr}(${orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodName})'
                       : !ResponsiveHelper.isDesktop(context) ? 'select_payment_method'.tr : 'add_payment_method'.tr,
                   style: robotoMedium.copyWith(
                     fontSize: Dimensions.fontSizeSmall,
@@ -117,7 +137,7 @@ class PaymentSection extends StatelessWidget {
               onTap: (){
                 Get.dialog(Dialog(backgroundColor: Colors.transparent, child: PaymentMethodBottomSheet(
                   isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-                  isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
+                  isWalletActive: isWalletActive, storeId: storeId, totalPrice: total, isOfflinePaymentActive: isOfflinePaymentActive,
                 )));
               },
               child: Image.asset(Images.paymentSelect, height: 24, width: 24),

@@ -218,7 +218,9 @@ class PlaceOrderBody {
       data['cutlery'] = _cutlery.toString();
     }
     data['partial_payment'] = _partialPayment.toString();
-    data['guest_id'] = _guestId.toString();
+    if(_guestId != 0) {
+      data['guest_id'] = _guestId.toString();
+    }
     return data;
   }
 }

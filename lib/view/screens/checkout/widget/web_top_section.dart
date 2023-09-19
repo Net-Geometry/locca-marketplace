@@ -53,13 +53,15 @@ class WebTopSection extends StatelessWidget {
   final bool isDigitalPaymentActive;
   final bool isWalletActive;
   final double total;
+  final bool isOfflinePaymentActive;
 
   WebTopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
     required this.addressList, required this.storeController, required this.orderController,
     required this.locationController, this.module, this.storeId, required this.address, required this.cartList,
-    required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive, required this.total,
+    required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
+    required this.total, required this.isOfflinePaymentActive,
   }) : super(key: key);
 
   final tooltipController1 = JustTheController();
@@ -275,7 +277,7 @@ class WebTopSection extends StatelessWidget {
 
             PaymentSection(
               storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-              isWalletActive: isWalletActive, total: total, orderController: orderController,
+              isWalletActive: isWalletActive, total: total, orderController: orderController, isOfflinePaymentActive: isOfflinePaymentActive,
             ),
             SizedBox(height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
 

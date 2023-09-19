@@ -11,6 +11,7 @@ import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/distance_model.dart';
+import 'package:sixam_mart/data/model/response/offline_method_model.dart';
 import 'package:sixam_mart/data/model/response/order_cancellation_body.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
@@ -82,6 +83,8 @@ class OrderController extends GetxController implements GetxService {
   String? _digitalPaymentName;
   double _viewTotalPrice = 0;
   AddressModel? _guestAddress;
+  List<OfflineMethodModel>? _offlineMethodList;
+  int _selectedOfflineBankIndex = 0;
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -122,6 +125,13 @@ class OrderController extends GetxController implements GetxService {
   String? get digitalPaymentName => _digitalPaymentName;
   double? get viewTotalPrice => _viewTotalPrice;
   AddressModel? get guestAddress => _guestAddress;
+  List<OfflineMethodModel>? get offlineMethodList => _offlineMethodList;
+  int get selectedOfflineBankIndex => _selectedOfflineBankIndex;
+
+  void selectOfflineBank(int index){
+    _selectedOfflineBankIndex = index;
+    update();
+  }
 
   void setTotalAmount(double amount){
     _viewTotalPrice = amount;
@@ -168,6 +178,20 @@ class OrderController extends GetxController implements GetxService {
     if(isUpdate) {
       update();
     }
+  }
+
+  Future<void> getOfflineMethodList()async {
+    Response response = await orderRepo.getOfflineMethodList();
+    if (response.statusCode == 200) {
+      _offlineMethodList = [];
+
+      response.body.forEach((method) => _offlineMethodList!.add(OfflineMethodModel.fromJson(method)));
+      print('--offline method list : $_offlineMethodList');
+
+    }else{
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   Future<double?> applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge, double totalPrice) async {

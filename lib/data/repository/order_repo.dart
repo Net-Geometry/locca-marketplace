@@ -88,4 +88,8 @@ class OrderRepo {
   Future<Response> getDmTipMostTapped() async {
     return await apiClient.getData(AppConstants.mostTipsUri);
   }
+
+  Future<Response> getOfflineMethodList() async {
+    return await apiClient.getData(AppConstants.offlineMethodListUri);
+  }
 }

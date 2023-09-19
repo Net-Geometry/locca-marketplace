@@ -14,6 +14,7 @@ class AppConstants {
 
   static const String baseUrl = 'https://6ammart.sixamtech.com/dev';
   // static const String baseUrl = 'https://6ammart-admin.6amtech.com';
+  // static const String baseUrl = 'http://192.168.68.196/mart';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -115,6 +116,7 @@ class AppConstants {
   static const String addFundUri = '/api/v1/customer/wallet/add-fund';
   static const String walletBonusUri = '/api/v1/customer/wallet/bonuses';
   static const String guestLoginUri = '/api/v1/auth/guest/request';
+  static const String offlineMethodListUri = '/api/v1/offline_payment_method_list';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

@@ -236,4 +236,5 @@ class Images {
   static const String addressCity = 'assets/image/address_city.png';
   static const String truck = 'assets/image/truck.png';
   static const String editDelivery = 'assets/image/edit_delivery.png';
+  static const String offlinePayment = 'assets/image/offline_payment.png';
 }

@@ -1041,5 +1041,9 @@
   "address_type" : "Address type",
   "street" : "Street",
   "set_address" : "Set Address",
-  "please_setup_your_delivery_address_first" : "Please setup your delivery address first"
+  "please_setup_your_delivery_address_first" : "Please setup your delivery address first",
+  "pay_offline" : "Pay Offline",
+  "offline_payment" : "Offline Payment",
+  "pay_your_bill_using_the_info" : "Pay your bill using any of the payment method below and input the required information in the form",
+  "bank_info" : "Bank Info"
 }
