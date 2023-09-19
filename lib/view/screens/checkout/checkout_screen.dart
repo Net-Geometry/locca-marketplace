@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -101,16 +99,17 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       if(widget.storeId == null){
         _cartList = [];
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
-        Get.find<StoreController>().initCheckoutData2(_cartList![0]!.item!.storeId);
+        Get.find<StoreController>().initCheckoutData(_cartList![0]!.item!.storeId);
       }
       if(widget.storeId != null){
-        Get.find<StoreController>().initCheckoutData2(widget.storeId);
+        Get.find<StoreController>().initCheckoutData(widget.storeId);
         Get.find<StoreController>().pickPrescriptionImage(isRemove: true, isCamera: false);
         Get.find<CouponController>().removeCouponData(false);
       }
       _isWalletActive = Get.find<SplashController>().configModel!.customerWalletStatus == 1;
       Get.find<OrderController>().updateTips(
-        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
+        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0,
+        notify: false,
       );
       Get.find<OrderController>().tipController.text = Get.find<OrderController>().selectedTips != -1 ? AppConstants.tips[Get.find<OrderController>().selectedTips] : '';
 
@@ -842,7 +841,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
             }
           }
-          if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
+
+          if(isGuestLogIn && orderController.guestAddress == null) {
+            showCustomSnackBar('please_setup_your_delivery_address_first'.tr);
+          } else if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(orderController.paymentMethodIndex == -1) {
             if(ResponsiveHelper.isDesktop(context)){
@@ -859,10 +861,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 ),
               );
             }
-          } else if(isGuestLogIn && orderController.guestAddress == null) {
-            showCustomSnackBar('please_setup_your_delivery_address_first'.tr);
-          }
-          else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
+          } else if(orderAmount < storeController.store!.minimumOrder! && widget.storeId == null) {
             showCustomSnackBar('${'minimum_order_amount_is'.tr} ${storeController.store!.minimumOrder}');
           }else if(orderController.tipController.text.isNotEmpty && orderController.tipController.text != 'not_now' && double.parse(orderController.tipController.text.trim()) < 0) {
             showCustomSnackBar('tips_can_not_be_negative'.tr);

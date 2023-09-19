@@ -47,8 +47,10 @@ class DeliverySection extends StatelessWidget {
                   fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
                   address: orderController.guestAddress,
                 ));
-                orderController.setGuestAddress(address);
+                print('-----address is : $address');
+
                 if(address != null) {
+                  orderController.setGuestAddress(address);
                   orderController.getDistanceInKM(
                     LatLng(double.parse(address.latitude), double.parse(address.longitude)),
                     LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
@@ -93,9 +95,10 @@ class DeliverySection extends StatelessWidget {
               Expanded(child: Column(children: [
                 addressInfo('address_type'.tr, orderController.guestAddress!.addressType!),
                 addressInfo('name'.tr, orderController.guestAddress!.contactPersonName!),
-                addressInfo('street'.tr, orderController.guestAddress!.streetNumber!),
+                addressInfo('phone'.tr, orderController.guestAddress!.contactPersonNumber!),
               ])),
               Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
+                addressInfo('street'.tr, orderController.guestAddress!.streetNumber!),
                 addressInfo('house'.tr, orderController.guestAddress!.house!),
                 addressInfo('floor'.tr, orderController.guestAddress!.floor!),
               ])),
@@ -322,7 +325,7 @@ class DeliverySection extends StatelessWidget {
       padding: const EdgeInsets.all(5.0),
       child: Row(children: [
         Text('$key: ', style: robotoRegular.copyWith(color: Theme.of(Get.context!).disabledColor)),
-        Text(value, style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
+        Flexible(child: Text(value, style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis)),
       ]),
     );
   }

@@ -239,18 +239,7 @@ class StoreController extends GetxController implements GetxService {
     }
   }
 
-  ///it changes to initCheckoutData2 for test
-  // void initCheckoutData(int? storeID) {
-  //   if(_store == null || _store!.id != storeID || Get.find<OrderController>().distance == null) {
-  //     Get.find<CouponController>().removeCouponData(false);
-  //     Get.find<OrderController>().clearPrevData(null);
-  //     Get.find<StoreController>().getStoreDetails(Store(id: storeID), false);
-  //   }else {
-  //     Get.find<OrderController>().initializeTimeSlot(_store!);
-  //   }
-  // }
-
-  Future<void> initCheckoutData2(int? storeId) async {
+  Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
     Get.find<OrderController>().clearPrevData(null);
     await Get.find<StoreController>().getStoreDetails(Store(id: storeId), false);

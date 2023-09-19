@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -425,7 +426,7 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
     if(orderModel == null) {
       _isLoading = true;
-      Response response = await orderRepo.trackOrder(orderID);
+      Response response = await orderRepo.trackOrder(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
       if (response.statusCode == 200) {
         _trackModel = OrderModel.fromJson(response.body);
         _responseModel = ResponseModel(true, response.body.toString());
@@ -445,7 +446,7 @@ class OrderController extends GetxController implements GetxService {
   Future<ResponseModel?> timerTrackOrder(String orderID) async {
     _showCancelled = false;
 
-    Response response = await orderRepo.trackOrder(orderID);
+    Response response = await orderRepo.trackOrder(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
     if (response.statusCode == 200) {
       _trackModel = OrderModel.fromJson(response.body);
       _responseModel = ResponseModel(true, response.body.toString());

@@ -78,7 +78,7 @@ class CartRepo{
   }
 
   Future<Response> clearCartOnline() async {
-    return apiClient.deleteData(AppConstants.removeAllCartUri);
+    return apiClient.deleteData('${AppConstants.removeAllCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}');
   }
 
 }

@@ -64,7 +64,7 @@ class WebTopSection extends StatelessWidget {
 
   final tooltipController1 = JustTheController();
   final tooltipController2 = JustTheController();
-  final tooltipController3 = JustTheController();
+  final dmTipsTooltipController = JustTheController();
 
 
   @override
@@ -260,7 +260,7 @@ class WebTopSection extends StatelessWidget {
 
         ///DmTips..
         DeliveryManTipsSection(
-          takeAway: takeAway, tooltipController3: tooltipController3,
+          takeAway: takeAway, tooltipController3: dmTipsTooltipController,
           totalPrice: total, onTotalChange: (double price) => total + price, storeId: storeId,
         ),
 

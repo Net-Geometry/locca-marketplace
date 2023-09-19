@@ -185,7 +185,8 @@ class WebBottomSection extends StatelessWidget {
             ) : const SizedBox.shrink(),
             SizedBox(height: !takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            (Get.find<AuthController>().isGuestLoggedIn() && orderController.guestAddress == null)
+            ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('delivery_fee'.tr, style: robotoRegular),
               orderController.distance == -1 ? Text(
                 'calculating'.tr, style: robotoRegular.copyWith(color: Colors.red),
@@ -196,7 +197,7 @@ class WebBottomSection extends StatelessWidget {
               ),
             ]),
 
-            SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! ? Dimensions.paddingSizeSmall : 0),
+            SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! && !(Get.find<AuthController>().isGuestLoggedIn() && orderController.guestAddress == null) ? Dimensions.paddingSizeSmall : 0),
 
             Get.find<SplashController>().configModel!.additionalChargeStatus! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),
