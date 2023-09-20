@@ -15,9 +15,11 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
+import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/offline_success_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/cancellation_dialogue.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_calcuation_widget.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_info_widget.dart';
@@ -29,7 +31,8 @@ class OrderDetailsScreen extends StatefulWidget {
   final OrderModel? orderModel;
   final int? orderId;
   final bool fromNotification;
-  const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false}) : super(key: key);
+  final bool fromOfflinePayment;
+  const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false, this.fromOfflinePayment = false}) : super(key: key);
 
   @override
   OrderDetailsScreenState createState() => OrderDetailsScreenState();
@@ -42,7 +45,11 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   final ScrollController scrollController = ScrollController();
 
   void _loadData(BuildContext context, bool reload) async {
-    await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false);
+    await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false).then((value) {
+      if(widget.fromOfflinePayment) {
+        showAnimatedDialog(context, const OfflineSuccessDialog());
+      }
+    });
     Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
     Get.find<OrderController>().getOrderDetails(widget.orderId.toString());
   }
@@ -58,6 +65,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     super.initState();
 
     _loadData(context, false);
+
     _startApiCall();
   }
 
@@ -72,7 +80,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   Widget build(BuildContext context) {
     return WillPopScope(
       onWillPop: () async {
-        if(widget.fromNotification) {
+        if(widget.fromNotification || widget.fromOfflinePayment) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
           return true;
         } else {
@@ -82,7 +90,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
       },
       child: Scaffold(
         appBar: CustomAppBar(title: 'order_details'.tr, onBackPressed: () {
-          if(widget.fromNotification) {
+          if(widget.fromNotification || widget.fromOfflinePayment) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           } else {
             Get.back();

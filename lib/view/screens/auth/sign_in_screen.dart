@@ -206,8 +206,8 @@ class SignInScreenState extends State<SignInScreen> {
                               const SizedBox(height: Dimensions.paddingSizeLarge),
 
                               Align(
-                                  alignment: Alignment.center,
-                                  child: ConditionCheckBox(authController: authController, fromSignUp: false)
+                                alignment: Alignment.center,
+                                child: ConditionCheckBox(authController: authController, fromSignUp: false)
                               ),
 
                               const SizedBox(height: Dimensions.paddingSizeDefault),

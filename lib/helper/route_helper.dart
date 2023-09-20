@@ -192,8 +192,8 @@ class RouteHelper {
     }
     return '$store?id=$id&page=$page';
   }
-  static String getOrderDetailsRoute(int? orderID, {bool? fromNotification}) {
-    return '$orderDetails?id=$orderID&from=${fromNotification.toString()}';
+  static String getOrderDetailsRoute(int? orderID, {bool? fromNotification, bool? fromOffline}) {
+    return '$orderDetails?id=$orderID&from=${fromNotification.toString()}&from_offline=$fromOffline';
   }
   static String getProfileRoute() => profile;
   static String getUpdateProfileRoute() => updateProfile;
@@ -375,7 +375,7 @@ class RouteHelper {
       ), byPuss: Get.parameters['slug']?.isNotEmpty ?? false);
     }),
     GetPage(name: orderDetails, page: () {
-      return getRoute(Get.arguments ?? OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true'));
+      return getRoute(Get.arguments ?? OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true', fromOfflinePayment: Get.parameters['from_offline'] == 'true'));
     }),
     GetPage(name: profile, page: () => getRoute(const ProfileScreen())),
     GetPage(name: updateProfile, page: () => getRoute(const UpdateProfileScreen())),

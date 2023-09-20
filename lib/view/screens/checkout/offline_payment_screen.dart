@@ -173,12 +173,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                     }
 
                     if(complete) {
-                      print('completely done');
                       String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
 
                      String orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true);
-                     print('-----------order id----------> $orderId');
-                     print('-----------method id----------> $methodId');
 
                      Map<String, String> data = {
                        "_method": "put",
@@ -193,11 +190,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                         });
                       }
 
-                      print('---------->> $data');
-
                       orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
                         if(success){
-                          Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId)));
+                          Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true));
                         }
                       });
 
