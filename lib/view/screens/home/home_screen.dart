@@ -18,7 +18,25 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
-import 'package:sixam_mart/view/screens/home/grocery/grocery_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/modules/food_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/modules/grocery_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/basic_medicine_nearby_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/common_condition_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/store_wise_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/best_reviewed_item_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/best_store_nearby_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/promo_code_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/item_that_you_love_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/just_for_you_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/most_popular_item_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/new_on_mart_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/middle_section_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/special_offer_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
+import 'package:sixam_mart/view/screens/home/modules/pharmacy_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
@@ -94,6 +112,9 @@ class _HomeScreenState extends State<HomeScreen> {
     return GetBuilder<SplashController>(builder: (splashController) {
       bool showMobileModule = !ResponsiveHelper.isDesktop(context) && splashController.module == null && splashController.configModel!.module == null;
       bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
+      bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == 'pharmacy';
+      bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == 'food';
+      bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
       // bool isTaxiBooking = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isTaxi!;
 
       return Scaffold(
@@ -184,7 +205,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       InkWell(
                         child: GetBuilder<NotificationController>(builder: (notificationController) {
                           return Stack(children: [
-                            Icon(Icons.notifications, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
+                            Icon(Icons.notifications_none, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                             notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                               height: 10, width: 10, decoration: BoxDecoration(
                               color: Theme.of(context).primaryColor, shape: BoxShape.circle,
@@ -213,7 +234,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
+                          borderRadius: BorderRadius.circular(25),
                           boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
                         ),
                         child: Row(children: [
@@ -240,13 +262,15 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      const BannerView(isFeatured: false),
-                      const CategoryView(),
-                      const PopularStoreView(isPopular: true, isFeatured: false),
-                      const ItemCampaignView(),
-                      const PopularItemView(isPopular: true),
-                      const PopularStoreView(isPopular: false, isFeatured: false),
-                      const PopularItemView(isPopular: false),
+                      isPharmacy ? const PharmacyHomeScreen() : isFood ? const FoodHomeScreen() : isShop ? const ShopHomeScreen() : const SizedBox(),
+
+                      // const BannerView(isFeatured: false),
+                      // const CategoryView(),
+                      // const PopularStoreView(isPopular: true, isFeatured: false),
+                      // const ItemCampaignView(),
+                      // const PopularItemView(isPopular: true),
+                      // const PopularStoreView(isPopular: false, isFeatured: false),
+                      // const PopularItemView(isPopular: false),
 
                       Padding(
                         padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),

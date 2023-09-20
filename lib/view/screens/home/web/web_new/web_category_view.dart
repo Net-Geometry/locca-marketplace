@@ -132,40 +132,36 @@ class PharmacyCategoryView extends StatelessWidget {
                       categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
                     )),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    child: TextHover(
-                        builder: (hovered) {
-                          return Container(
-                            width: 130,
-                            decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  Theme.of(context).primaryColor.withOpacity(0.3),
-                                  Theme.of(context).cardColor.withOpacity(0.3),
-                                ],
-                              ),
-                            ),
-                            child: Column(children: [
+                    child: Container(
+                      width: 100,
+                      decoration: BoxDecoration(
+                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
+                        gradient: LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [
+                            Theme.of(context).primaryColor.withOpacity(0.3),
+                            Theme.of(context).cardColor.withOpacity(0.3),
+                          ],
+                        ),
+                      ),
+                      child: Column(children: [
 
-                              ClipRRect(
-                                borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
-                                child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
-                                  height: 80, width: double.infinity, fit: BoxFit.cover,
-                                ),
-                              ),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                        ClipRRect(
+                          borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            height: 80, width: double.infinity, fit: BoxFit.cover,
+                          ),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                              Expanded(child: Text(
-                                categoryController.categoryList![index].name!,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
-                                maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-                              )),
-                            ]),
-                          );
-                        }
+                        Expanded(child: Text(
+                          categoryController.categoryList![index].name!,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
+                          maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                        )),
+                      ]),
                     ),
                   ),
                 );
@@ -218,32 +214,28 @@ class FoodCategoryView extends StatelessWidget {
                       categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
                     )),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    child: TextHover(
-                        builder: (hovered) {
-                          return Container(
-                            width: 120,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                            ),
-                            child: Column(children: [
+                    child: Container(
+                      width: 120,
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).cardColor,
+                      ),
+                      child: Column(children: [
 
-                              ClipRRect(
-                                borderRadius: const BorderRadius.all(Radius.circular(100)),
-                                child: CustomImage(
-                                  image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
-                                  height: 120, width: double.infinity, fit: BoxFit.cover,
-                                ),
-                              ),
-                              const SizedBox(height: Dimensions.paddingSizeSmall),
+                        ClipRRect(
+                          borderRadius: const BorderRadius.all(Radius.circular(100)),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            height: 120, width: double.infinity, fit: BoxFit.cover,
+                          ),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                              Expanded(child: Text(
-                                categoryController.categoryList![index].name!,
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
-                                maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-                              )),
-                            ]),
-                          );
-                        }
+                        Expanded(child: Text(
+                          categoryController.categoryList![index].name!,
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
+                          maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                        )),
+                      ]),
                     ),
                   ),
                 );
@@ -253,14 +245,14 @@ class FoodCategoryView extends StatelessWidget {
         ]),
 
       Positioned(
-        top: 80, right: 0,
+        top: 60, right: 0,
         child: ArrowIconButton(
           onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
         ),
       ),
 
       Positioned(
-        top: 80, left: 0,
+        top: 60, left: 0,
         child: ArrowIconButton(
           onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
           isRight: false,

@@ -1,9 +1,14 @@
 import 'dart:math';
+import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/categories_item_card.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_that_you_love_card.dart';
 
 class ItemThatYouLoveView extends StatefulWidget {
@@ -14,6 +19,8 @@ class ItemThatYouLoveView extends StatefulWidget {
 }
 
 class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
+  final SwiperController swiperController = SwiperController();
+
   late PageController _pageController;
   final int _currentPage = 1;
 
@@ -31,33 +38,76 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
 
   @override
   Widget build(BuildContext context) {
-    return Column(children: [
+    return GetBuilder<SplashController>(builder: (splashController) {
+      bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
 
-      Padding(
-        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-        child: TitleWidget(
-          title: 'item_that_you_love'.tr,
-          onTap: () {},
-        ),
-      ),
+        return Column(children: [
 
-      AspectRatio(
-        aspectRatio: 1.1,
-        child: PageView.builder(
-          //padEnds: false,
-          itemCount: 10,
-          allowImplicitScrolling: true,
-          physics: const ClampingScrollPhysics(),
-          controller: _pageController,
-          itemBuilder: (context, index) {
-            return Container(
-                margin: EdgeInsets.zero,
-                child: carouselView(index),
-            );
-          },
-        ),
-      ),
-    ]);
+          Padding(
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+            child: isShop ? Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)) : TitleWidget(
+              title: 'item_that_you_love'.tr,
+              onTap: () {},
+            ),
+          ),
+
+          isShop ? Padding(
+            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+            child: Stack(
+              children: [
+                SizedBox(
+                  height: 300, width: Get.width,
+                  child: Swiper(
+                    controller: swiperController,
+                    itemBuilder: (BuildContext context, int index) {
+                      const int cartQty = 0;
+                      return const CategoriesItemCard(
+                        cartQty: cartQty,
+                      );
+                    },
+                    itemCount: 10,
+                    itemWidth: 250,
+                    itemHeight: 300,
+                    layout: SwiperLayout.TINDER,
+                  ),
+                ),
+
+                Positioned(
+                  top: 150, right: 10,
+                  child: InkWell(
+                    onTap: () => swiperController.next(),
+                    child: Icon(Icons.arrow_forward, color: Theme.of(context).primaryColor),
+                  ),
+                ),
+
+                Positioned(
+                  top: 150, left: 10,
+                  child: InkWell(
+                    onTap: () => swiperController.previous(),
+                    child: Icon(Icons.arrow_back, color: Theme.of(context).primaryColor),
+                  ),
+                ),
+              ],
+            ),
+          ) : AspectRatio(
+            aspectRatio: 1.05,
+            child: PageView.builder(
+              //padEnds: false,
+              itemCount: 10,
+              allowImplicitScrolling: true,
+              physics: const ClampingScrollPhysics(),
+              controller: _pageController,
+              itemBuilder: (context, index) {
+                return Container(
+                    margin: EdgeInsets.zero,
+                    child: carouselView(index),
+                );
+              },
+            ),
+          ),
+        ]);
+      }
+    );
   }
 
   Widget carouselView(int index) {

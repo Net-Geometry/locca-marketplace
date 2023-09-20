@@ -1073,6 +1073,14 @@
   "diabetes" : "Diabetes",
   "eye_ear" : "Eye & Ear",
   "recommended_stores" : "Recommended Stores !",
-  "recommended_restaurants" : "Recommended Restaurants !"
+  "recommended_restaurants" : "Recommended Restaurants !",
+  "see_all" : "See All",
+  "best_reviewed_products" : "Best Reviewed Products",
+  "featured_categories" : "Featured Categories",
+  "most_popular_products" : "Most Popular Products",
+  "beauty" : "Beauty",
+  "men_fashion" : "Men's Fashion",
+  "women_fashion" : "Women’s Fashion",
+  "electronics" : "Electronics",
 
 }

@@ -8,6 +8,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -75,30 +76,16 @@ class WebMostPopularItemBannerView extends StatelessWidget {
 
               bannerController.currentIndex != 0 ? Positioned(
                 top: 0, bottom: 0, left: 0,
-                child: InkWell(
+                child: ArrowIconButton(
+                  isRight: false,
                   onTap: () => pageController.previousPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-                  child: Container(
-                    height: 40, width: 40, alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
-                    ),
-                    padding: const EdgeInsets.only(left: 10),
-                    child: const Icon(Icons.arrow_back_ios),
-                  ),
                 ),
               ) : const SizedBox(),
 
               bannerController.currentIndex != ((bannerController.bannerImageList!.length/2).ceil()-1) ? Positioned(
                 top: 0, bottom: 0, right: 0,
-                child: InkWell(
+                child: ArrowIconButton(
                   onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-                  child: Container(
-                    height: 40, width: 40, alignment: Alignment.center,
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle, color: Theme.of(context).cardColor,
-                    ),
-                    child: const Icon(Icons.arrow_forward_ios),
-                  ),
                 ),
               ) : const SizedBox(),
 

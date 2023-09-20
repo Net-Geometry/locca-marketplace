@@ -12,18 +12,18 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/best_reviewed_item_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/store_wise_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/coupon_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/promo_code_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/item_that_you_love_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/just_for_you_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/most_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/new_on_mart_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/popular_item_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/middle_section_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/special_offer_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/summer_campaign_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/best_reviewed_item_view.dart';
@@ -158,19 +158,19 @@ class GroceryHomeScreen extends StatelessWidget {
               const FlashSaleView(),
               const BestStoreNearbyView(),
               const MostPopularItemView(),
-              const PopularItemBannerView(),
+              const MiddleSectionBannerView(),
               const BestReviewedItemView(),
-              const BestReviewItemBannerView(),
+              const StoreWiseBannerView(),
               const JustForYouView(),
               const ItemThatYouLoveView(),
-              const CouponBannerView(),
+              const PromoCodeBannerView(),
               const NewOnMartView(),
-              const SummerCampaignBannerView(),
-              const ItemCampaignView1(),
+              const PromotionalBannerView(),
+              //const ItemCampaignView1(),
               //const BestReviewedItemView(),
-              const PopularStoreView1(isPopular: true, isFeatured: false),
-              const PopularItemView1(isPopular: true),
-              const PopularStoreView1(isPopular: false, isFeatured: false),
+              //const PopularStoreView1(isPopular: true, isFeatured: false),
+              //const PopularItemView1(isPopular: true),
+              //const PopularStoreView1(isPopular: false, isFeatured: false),
 
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),

@@ -117,7 +117,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
               const WebVisitAgainView(),
 
-              isPharmacy ? const BasicMedicineNearbyView() : isShop ? const WebMostPopularItemView() : const WebSpecialOfferView(),
+              isPharmacy ? const WebBasicMedicineNearbyView() : isShop ? const WebMostPopularItemView() : const WebSpecialOfferView(),
 
               (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView() : isFood ? WebBestReviewItemView() : const WebBestStoreNearbyView(),
 

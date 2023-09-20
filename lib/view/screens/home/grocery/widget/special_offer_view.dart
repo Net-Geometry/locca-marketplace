@@ -16,34 +16,36 @@ class _SpecialOfferViewState extends State<SpecialOfferView> {
   @override
   Widget build(BuildContext context) {
     const int cartQty = 0;
-    return Container(
-      color: Theme.of(context).disabledColor.withOpacity(0.1),
-      child: Column(children: [
-        Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: TitleWidget(
-            title: 'special_offer'.tr,
-            image: Images.discountOfferIcon,
-            onTap: () {},
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      child: Container(
+        color: Theme.of(context).disabledColor.withOpacity(0.1),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+            child: TitleWidget(
+              title: 'special_offer'.tr,
+              image: Images.discountOfferIcon,
+              onTap: () {},
+            ),
           ),
-        ),
 
-        SizedBox(
-          height: 285, width: Get.width,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            itemCount: 10,
-            itemBuilder: (context, index) {
-              return Padding(
-                padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                child: const ItemCard(cartQty: cartQty),
-              );
-              },
+          SizedBox(
+            height: 285, width: Get.width,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                  child: const ItemCard(cartQty: cartQty),
+                );
+                },
+            ),
           ),
-        ),
-        ],
+        ]),
       ),
     );
   }
