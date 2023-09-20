@@ -1045,5 +1045,8 @@
   "pay_offline" : "Pay Offline",
   "offline_payment" : "Offline Payment",
   "pay_your_bill_using_the_info" : "Pay your bill using any of the payment method below and input the required information in the form",
-  "bank_info" : "Bank Info"
+  "bank_info" : "Bank Info",
+  "pay_on_this_account" : "Pay on this account",
+  "amount" : "Amount",
+  "write_your_note" : "Write your note"
 }

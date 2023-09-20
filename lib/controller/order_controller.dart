@@ -2,7 +2,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -23,13 +25,17 @@ import 'package:sixam_mart/data/repository/order_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_dialog.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:universal_html/html.dart' as html;
 
 class OrderController extends GetxController implements GetxService {
   final OrderRepo orderRepo;
@@ -186,7 +192,6 @@ class OrderController extends GetxController implements GetxService {
       _offlineMethodList = [];
 
       response.body.forEach((method) => _offlineMethodList!.add(OfflineMethodModel.fromJson(method)));
-      print('--offline method list : $_offlineMethodList');
 
     }else{
       ApiChecker.checkApi(response);
@@ -483,29 +488,136 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<void> placeOrder(PlaceOrderBody placeOrderBody, int? zoneID, Function(bool isSuccess, String? message, String orderID, int? zoneID, double amount, double? maximumCodOrderAmount) callback, double amount, double? maximumCodOrderAmount) async {
+  Future<String> placeOrder(PlaceOrderBody placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, {bool forParcel = false, bool isOfflinePay = false}) async {
     _isLoading = true;
-    update();
-    Response response = await orderRepo.placeOrder( placeOrderBody, _orderAttachment );
+    if(!isOfflinePay) {
+      update();
+    }
+    String orderID = '';
+    Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment );
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body['message'];
-      String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount);
+      orderID = response.body['order_id'].toString();
+      if(!isOfflinePay) {
+        if(forParcel) {
+          parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
+        } else {
+          callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive);
+        }
+      }
       _orderAttachment = null;
       _rawAttachment = null;
       if (kDebugMode) {
         print('-------- Order placed successfully $orderID ----------');
       }
     } else {
-      callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount);
+      if(!isOfflinePay) {
+        if(forParcel){
+          parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
+        } else {
+          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive);
+        }
+      }
+    }
+    if(!isOfflinePay){
+      update();
+    }
+
+    return orderID;
+  }
+
+  void parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive) {
+    Get.find<ParcelController>().startLoader(false);
+    if(isSuccess) {
+      if(Get.find<OrderController>().isDmTipSave){
+        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
+      }
+      if(Get.find<ParcelController>().paymentIndex == 2) {
+        if(GetPlatform.isWeb) {
+          Get.back();
+          String? hostname = html.window.location.hostname;
+          String protocol = html.window.location.protocol;
+          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+              .userInfoModel!.id}&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          html.window.open(selectedUrl,"_self");
+        } else{
+          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName));
+        }
+      }else {
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+      }
+      Get.find<OrderController>().updateTips(-1, notify: false);
+    }else {
+      showCustomSnackBar(message);
+    }
+  }
+
+  void callback(bool isSuccess, String? message, String orderID, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive) async {
+    if(isSuccess) {
+      if(fromCart) {
+        Get.find<CartController>().clearCartList();
+      }
+      if(!Get.find<OrderController>().showBottomSheet){
+        Get.find<OrderController>().showRunningOrders();
+      }
+      if(Get.find<OrderController>().isDmTipSave){
+        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
+      }
+      Get.find<OrderController>().stopLoader();
+      HomeScreen.loadData(true);
+      if(Get.find<OrderController>().paymentMethodIndex == 2) {
+        if(GetPlatform.isWeb) {
+          Get.back();
+          String? hostname = html.window.location.hostname;
+          String protocol = html.window.location.protocol;
+          String selectedUrl;
+          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
+              .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+
+          html.window.open(selectedUrl,"_self");
+        } else{
+          Get.offNamed(RouteHelper.getPaymentRoute(
+              orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName
+          ));
+        }
+      } else if(Get.find<OrderController>().paymentMethodIndex == 3) {
+
+      } else {
+        double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
+        Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+        if (ResponsiveHelper.isDesktop(Get.context)){
+          Get.offNamed(RouteHelper.getInitialRoute());
+          Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
+        } else {
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        }
+      }
+      Get.find<OrderController>().clearPrevData(zoneID);
+      Get.find<CouponController>().removeCouponData(false);
+      Get.find<OrderController>().updateTips(Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false);
+    }else {
+      showCustomSnackBar(message);
+    }
+  }
+
+  Future<bool> saveOfflineInfo(String data) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    Response response = await orderRepo.saveOfflineInfo(data);
+    _isLoading = false;
+    if (response.statusCode == 200) {
+      success = true;
+    } else {
+      ApiChecker.checkApi(response);
     }
     update();
+    return success;
   }
 
   Future<void> placePrescriptionOrder(int? storeId, int? zoneID, double? distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
-      String dmTips, String deliveryInstruction,
-      Function(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double maxCodAmount) callback,  double orderAmount, double maxCodAmount) async {
+      String dmTips, String deliveryInstruction, double orderAmount, double maxCodAmount, bool fromCart, bool isCashOnDeliveryActive) async {
     List<MultipartBody> multiParts = [];
     for(XFile file in orderAttachment) {
       multiParts.add(MultipartBody('order_attachment[]', file));
@@ -517,14 +629,14 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String? message = response.body['message'];
       String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount);
+      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive);
       _orderAttachment = null;
       _rawAttachment = null;
       if (kDebugMode) {
         print('-------- Order placed successfully $orderID ----------');
       }
     } else {
-      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount);
+      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive);
     }
     update();
   }
@@ -783,5 +895,31 @@ class OrderController extends GetxController implements GetxService {
 
     }
   }
+
+  // void placeOrder() {
+  //   orderController.placeOrder(PlaceOrderBody(
+  //     cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,
+  //     scheduleAt: !storeController.store!.scheduleOrder! ? null : (orderController.selectedDateSlot == 0
+  //         && orderController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
+  //     orderAmount: total, orderNote: Get.find<OrderController>().noteController.text, orderType: orderController.orderType,
+  //     paymentMethod: orderController.paymentMethodIndex == 0 ? 'cash_on_delivery'
+  //         : orderController.paymentMethodIndex == 1 ? 'wallet'
+  //         : orderController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',
+  //     couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
+  //         && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
+  //     storeId: _cartList![0]!.item!.storeId,
+  //     address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+  //     contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
+  //         '${Get.find<UserController>().userInfoModel!.lName}',
+  //     contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+  //     streetNumber: orderController.streetNumberController.text.trim(), house: orderController.houseController.text.trim(), floor: orderController.floorController.text.trim(),
+  //     discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
+  //     chargePayer: null, dmTips: (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(),
+  //     cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
+  //     unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
+  //     deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
+  //     partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
+  //   ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
+  // }
 
 }

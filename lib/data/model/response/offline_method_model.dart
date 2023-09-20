@@ -77,14 +77,14 @@ class MethodFields {
 class MethodInformations {
   String? customerInput;
   String? customerPlaceholder;
-  int? isRequired;
+  bool? isRequired;
 
   MethodInformations({this.customerInput, this.customerPlaceholder, this.isRequired});
 
   MethodInformations.fromJson(Map<String, dynamic> json) {
     customerInput = json['customer_input'];
     customerPlaceholder = json['customer_placeholder'];
-    isRequired = json['is_required'];
+    isRequired = json['is_required'] == 1;
   }
 
   Map<String, dynamic> toJson() {

@@ -459,32 +459,6 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     );
   }
 
-  void orderCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount) {
-    Get.find<ParcelController>().startLoader(false);
-    if(isSuccess) {
-      if(Get.find<OrderController>().isDmTipSave){
-        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
-      }
-      if(Get.find<ParcelController>().paymentIndex == 2) {
-        if(GetPlatform.isWeb) {
-          Get.back();
-          String? hostname = html.window.location.hostname;
-          String protocol = html.window.location.protocol;
-          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel!.id}&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
-          html.window.open(selectedUrl,"_self");
-        } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, _isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName));
-        }
-      }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
-      }
-      Get.find<OrderController>().updateTips(-1, notify: false);
-    }else {
-      showCustomSnackBar(message);
-    }
-  }
-
   Widget _bottomButton(ParcelController parcelController, double charge) {
     return CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
@@ -512,7 +486,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
             cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0, guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0
-          ), widget.pickedUpAddress.zoneId, orderCallback, 0, 0);
+          ), widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
         }
       } : null,
     );

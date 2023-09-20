@@ -117,6 +117,7 @@ class AppConstants {
   static const String walletBonusUri = '/api/v1/customer/wallet/bonuses';
   static const String guestLoginUri = '/api/v1/auth/guest/request';
   static const String offlineMethodListUri = '/api/v1/offline_payment_method_list';
+  static const String offlinePaymentSaveInfoUri = '/api/v1/customer/order/offline-payment';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
@@ -91,5 +93,9 @@ class OrderRepo {
 
   Future<Response> getOfflineMethodList() async {
     return await apiClient.getData(AppConstants.offlineMethodListUri);
+  }
+
+  Future<Response> saveOfflineInfo(String data) async {
+    return await apiClient.postData(AppConstants.offlinePaymentSaveInfoUri, jsonDecode(data));
   }
 }

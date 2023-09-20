@@ -5,6 +5,7 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
@@ -31,6 +32,7 @@ import 'package:sixam_mart/view/screens/category/category_screen.dart';
 import 'package:sixam_mart/view/screens/chat/chat_screen.dart';
 import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
+import 'package:sixam_mart/view/screens/checkout/offline_payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
@@ -147,6 +149,7 @@ class RouteHelper {
   static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
   static const String taxiCouponScreen = '/taxi-coupon-screen';
   static const String digitalPaymentScreen = '/digital-payment-screen';
+  static const String offlinePaymentScreen = '/offline-payment-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -300,6 +303,15 @@ class RouteHelper {
   static String getTripCompletedConfirmationScreen() => tripCompletedConfirmationScreen;
   static String getTaxiCouponScreen() => taxiCouponScreen;
   static String getDigitalPaymentScreen() => digitalPaymentScreen;
+  static String getOfflinePaymentScreen({
+    required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
+    required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
+  }) {
+    // String orderBody = base64Url.encode(utf8.encode(jsonEncode(placeOrderBody.toJson())));
+    List<int> encoded = utf8.encode(jsonEncode(placeOrderBody.toJson()));
+    String data = base64Encode(encoded);
+    return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
+  }
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -507,6 +519,18 @@ class RouteHelper {
     GetPage(name: tripCompletedConfirmationScreen, page: () => const TripCompletedConfirmationScreen()),
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
     GetPage(name: digitalPaymentScreen, page: () => const DigitalPaymentScreen()),
+    GetPage(name: offlinePaymentScreen, page: () {
+      List<int> decode = base64Decode(Get.parameters['order_body']!.replaceAll(' ', '+'));
+      PlaceOrderBody orderBody = PlaceOrderBody.fromJson(jsonDecode(utf8.decode(decode)));
+
+      return OfflinePaymentScreen(
+        placeOrderBody: orderBody, zoneId: int.parse(Get.parameters['zone_id']!),
+        total: double.parse(Get.parameters['total']!),
+        maxCodOrderAmount: (Get.parameters['max_cod_amount'] != null && Get.parameters['max_cod_amount'] != 'null') ? double.parse(Get.parameters['max_cod_amount']!) : null,
+        fromCart: Get.parameters['from_cart'] == 'true', isCashOnDeliveryActive: Get.parameters['cod_active'] == 'true',
+      );
+    },
+    ),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

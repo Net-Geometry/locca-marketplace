@@ -132,21 +132,21 @@ class PlaceOrderBody {
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
       _cart = [];
-      json['cart'].forEach((v) {
+      jsonDecode(json['cart']).forEach((v) {
         _cart!.add(Cart.fromJson(v));
       });
     }
-    _couponDiscountAmount = json['coupon_discount_amount'];
-    _orderAmount = json['order_amount'];
+    _couponDiscountAmount = double.parse(json['coupon_discount_amount'].toString());
+    _orderAmount = double.parse(json['order_amount'].toString());
     _orderType = json['order_type'];
     _paymentMethod = json['payment_method'];
     _orderNote = json['order_note'];
     _couponCode = json['coupon_code'];
-    _storeId = json['store_id'];
-    _distance = json['distance'];
+    _storeId = int.parse(json['store_id'].toString());
+    _distance = double.parse(json['distance'].toString());
     _scheduleAt = json['schedule_at'];
-    _discountAmount = json['discount_amount'].toDouble();
-    _taxAmount = json['tax_amount'].toDouble();
+    _discountAmount = double.parse(json['discount_amount'].toString());
+    _taxAmount = double.parse(json['tax_amount'].toString());
     _address = json['address'];
     _receiverDetails = json['receiver_details'] != null ? AddressModel.fromJson(json['receiver_details']) : null;
     _latitude = json['latitude'];
@@ -162,9 +162,9 @@ class PlaceOrderBody {
     _dmTips = json['dm_tips'];
     _unavailableItemNote = json['unavailable_item_note'];
     _deliveryInstruction = json['delivery_instruction'];
-    _cutlery = json['cutlery'];
-    _partialPayment = json['partial_payment'];
-    _guestId = json['guest_id'];
+    _cutlery = int.parse(json['cutlery'].toString());
+    _partialPayment = int.parse(json['partial_payment'].toString());
+    _guestId = json['guest_id'] != null ? int.parse(json['guest_id'].toString()) : null;
   }
 
   Map<String, String> toJson() {
@@ -208,12 +208,12 @@ class PlaceOrderBody {
     if (_chargePayer != null) {
       data['charge_payer'] = _chargePayer!;
     }
-    data['road'] = _streetNumber!;
-    data['house'] = _house!;
-    data['floor'] = _floor!;
-    data['dm_tips'] = _dmTips!;
-    data['unavailable_item_note'] = _unavailableItemNote!;
-    data['delivery_instruction'] = _deliveryInstruction!;
+    data['road'] = _streetNumber.toString();
+    data['house'] = _house.toString();
+    data['floor'] = _floor.toString();
+    data['dm_tips'] = _dmTips.toString();
+    data['unavailable_item_note'] = _unavailableItemNote.toString();
+    data['delivery_instruction'] = _deliveryInstruction.toString();
     if(_cutlery != null){
       data['cutlery'] = _cutlery.toString();
     }
