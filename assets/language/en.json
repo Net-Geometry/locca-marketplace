@@ -1057,5 +1057,6 @@
   "my_payment_info" : "My Payment Info",
   "edit_details" : "Edit Details",
   "update_payment_info" : "Update Payment Info",
-  "please_provide_every_information" : "Please provide every information"
+  "please_provide_every_information" : "Please provide every information",
+  "your_order" : "YOUR ORDER"
 }

@@ -448,7 +448,8 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel?> trackOrder(String? orderID, OrderModel? orderModel, bool fromTracking) async {
+  Future<ResponseModel?> trackOrder(String? orderID, OrderModel? orderModel, bool fromTracking,
+      {String? contactNumber}) async {
     _trackModel = null;
     _responseModel = null;
     if(!fromTracking) {
@@ -457,7 +458,10 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
     if(orderModel == null) {
       _isLoading = true;
-      Response response = await orderRepo.trackOrder(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
+      Response response = await orderRepo.trackOrder(
+        orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
+        contactNumber: contactNumber,
+      );
       if (response.statusCode == 200) {
         _trackModel = OrderModel.fromJson(response.body);
         _responseModel = ResponseModel(true, response.body.toString());
@@ -474,10 +478,13 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<ResponseModel?> timerTrackOrder(String orderID) async {
+  Future<ResponseModel?> timerTrackOrder(String orderID, {String? contactNumber}) async {
     _showCancelled = false;
 
-    Response response = await orderRepo.trackOrder(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
+    Response response = await orderRepo.trackOrder(
+      orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
+      contactNumber: contactNumber,
+    );
     if (response.statusCode == 200) {
       _trackModel = OrderModel.fromJson(response.body);
       _responseModel = ResponseModel(true, response.body.toString());
@@ -503,7 +510,7 @@ class OrderController extends GetxController implements GetxService {
         if(forParcel) {
           parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
         } else {
-          callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive);
+          callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
       } else {
         Get.find<CartController>().getCartDataOnline();
@@ -518,7 +525,7 @@ class OrderController extends GetxController implements GetxService {
         if(forParcel){
           parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
         } else {
-          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive);
+          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
       }
     }
@@ -545,7 +552,7 @@ class OrderController extends GetxController implements GetxService {
           Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
       }
       Get.find<OrderController>().updateTips(-1, notify: false);
     }else {
@@ -553,7 +560,10 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
-  void callback(bool isSuccess, String? message, String orderID, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive) async {
+  void callback(
+      bool isSuccess, String? message, String orderID, int? zoneID, double amount,
+      double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, String? contactNumber,
+      ) async {
     if(isSuccess) {
       if(fromCart) {
         Get.find<CartController>().clearCartList();
@@ -590,7 +600,7 @@ class OrderController extends GetxController implements GetxService {
           Get.offNamed(RouteHelper.getInitialRoute());
           Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
         } else {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
         }
       }
       Get.find<OrderController>().clearPrevData(zoneID);
@@ -644,14 +654,14 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       String? message = response.body['message'];
       String orderID = response.body['order_id'].toString();
-      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive);
+      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive, null);
       _orderAttachment = null;
       _rawAttachment = null;
       if (kDebugMode) {
         print('-------- Order placed successfully $orderID ----------');
       }
     } else {
-      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive);
+      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive, null);
     }
     update();
   }
@@ -894,9 +904,9 @@ class OrderController extends GetxController implements GetxService {
 
       if((addFundUrl == '' && addFundUrl!.isEmpty)){
         if (isSuccess) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
         } else if (isFailed || isCancel) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
         }
       } else{
         if(isSuccess || isFailed || isCancel) {

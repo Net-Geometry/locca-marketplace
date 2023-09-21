@@ -192,8 +192,8 @@ class RouteHelper {
     }
     return '$store?id=$id&page=$page';
   }
-  static String getOrderDetailsRoute(int? orderID, {bool? fromNotification, bool? fromOffline}) {
-    return '$orderDetails?id=$orderID&from=${fromNotification.toString()}&from_offline=$fromOffline';
+  static String getOrderDetailsRoute(int? orderID, {bool? fromNotification, bool? fromOffline, String? contactNumber}) {
+    return '$orderDetails?id=$orderID&from=${fromNotification.toString()}&from_offline=$fromOffline&contact=$contactNumber';
   }
   static String getProfileRoute() => profile;
   static String getUpdateProfileRoute() => updateProfile;
@@ -205,8 +205,8 @@ class RouteHelper {
     return '$map?address=$data&page=$page&module=$isFood';
   }
   static String getAddressRoute() => address;
-  static String getOrderSuccessRoute(String orderID) {
-    return '$orderSuccess?id=$orderID';
+  static String getOrderSuccessRoute(String orderID, String? contactNumber) {
+    return '$orderSuccess?id=$orderID&contact_number=$contactNumber';
   }
   static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {String? addFundUrl}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod';
@@ -375,7 +375,10 @@ class RouteHelper {
       ), byPuss: Get.parameters['slug']?.isNotEmpty ?? false);
     }),
     GetPage(name: orderDetails, page: () {
-      return getRoute(Get.arguments ?? OrderDetailsScreen(orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true', fromOfflinePayment: Get.parameters['from_offline'] == 'true'));
+      return getRoute(Get.arguments ?? OrderDetailsScreen(
+        orderId: int.parse(Get.parameters['id'] ?? '0'), orderModel: null, fromNotification: Get.parameters['from'] == 'true',
+        fromOfflinePayment: Get.parameters['from_offline'] == 'true', contactNumber: Get.parameters['contact'],
+      ),);
     }),
     GetPage(name: profile, page: () => getRoute(const ProfileScreen())),
     GetPage(name: updateProfile, page: () => getRoute(const UpdateProfileScreen())),
@@ -387,7 +390,10 @@ class RouteHelper {
       return getRoute(MapScreen(fromStore: Get.parameters['page'] == 'store', address: data, isFood: Get.parameters['module'] == 'true'));
     }),
     GetPage(name: address, page: () => getRoute(const AddressScreen())),
-    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(orderID: Get.parameters['id']),
+    GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(
+      orderID: Get.parameters['id'],
+      contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null' ? Get.parameters['contact_number'] : null,
+    ),
     )),
     GetPage(name: payment, page: () {
       OrderModel order = OrderModel(

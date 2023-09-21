@@ -30,8 +30,12 @@ class OrderRepo {
     return await apiClient.postData(AppConstants.orderCancelUri, {'_method': 'put', 'order_id': orderID, 'reason': reason});
   }
 
-  Future<Response> trackOrder(String? orderID, String? guestId) async {
-    return await apiClient.getData('${AppConstants.trackUri}$orderID${guestId != null ? '&guest_id=$guestId' : ''}');
+  Future<Response> trackOrder(String? orderID, String? guestId, {String? contactNumber}) async {
+    return await apiClient.getData(
+      '${AppConstants.trackUri}$orderID'
+          '${guestId != null ? '&guest_id=$guestId' : ''}'
+          '${contactNumber != null ? '&contact_number=$contactNumber' : ''}',
+    );
   }
 
   Future<Response> placeOrder(PlaceOrderBody orderBody, XFile? orderAttachment) async {

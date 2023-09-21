@@ -32,7 +32,8 @@ class OrderDetailsScreen extends StatefulWidget {
   final int? orderId;
   final bool fromNotification;
   final bool fromOfflinePayment;
-  const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false, this.fromOfflinePayment = false}) : super(key: key);
+  final String? contactNumber;
+  const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false, this.fromOfflinePayment = false, this.contactNumber}) : super(key: key);
 
   @override
   OrderDetailsScreenState createState() => OrderDetailsScreenState();
@@ -45,7 +46,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   final ScrollController scrollController = ScrollController();
 
   void _loadData(BuildContext context, bool reload) async {
-    await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false).then((value) {
+    await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false, contactNumber: widget.contactNumber).then((value) {
       if(widget.fromOfflinePayment) {
         showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId));
       }

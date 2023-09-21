@@ -20,7 +20,8 @@ import 'package:get/get.dart';
 
 class OrderSuccessfulScreen extends StatefulWidget {
   final String? orderID;
-  const OrderSuccessfulScreen({Key? key, required this.orderID}) : super(key: key);
+  final String? contactPersonNumber;
+  const OrderSuccessfulScreen({Key? key, required this.orderID, this.contactPersonNumber}) : super(key: key);
 
   @override
   State<OrderSuccessfulScreen> createState() => _OrderSuccessfulScreenState();
@@ -34,7 +35,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
   void initState() {
     super.initState();
 
-    Get.find<OrderController>().trackOrder(widget.orderID.toString(), null, false);
+    Get.find<OrderController>().trackOrder(widget.orderID.toString(), null, false, contactNumber: widget.contactPersonNumber);
   }
 
   @override

@@ -6,12 +6,15 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
+import 'package:sixam_mart/view/screens/order/guest_track_order_input_view.dart';
+import 'package:sixam_mart/view/screens/order/widget/guest_track_order_view.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderScreen extends StatefulWidget {
-  const OrderScreen({Key? key}) : super(key: key);
+  final String? orderId;
+  const OrderScreen({Key? key, this.orderId}) : super(key: key);
 
   @override
   OrderScreenState createState() => OrderScreenState();
@@ -43,9 +46,9 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: CustomAppBar(title: 'my_orders'.tr, backButton: ResponsiveHelper.isDesktop(context)),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-      body: _isLoggedIn ? GetBuilder<OrderController>(
+      body:  GetBuilder<OrderController>(
         builder: (orderController) {
-          return Column(children: [
+          return _isLoggedIn ? Column(children: [
 
             Container(
               color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
@@ -91,12 +94,11 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
               ],
             )),
 
-          ]);
+          ])
+              : widget.orderId != null ? GuestTrackOrderView(orderId: widget.orderId!)
+              : const GuestTrackOrderInputView();
         },
-      ) : NotLoggedInScreen(callBack: (value){
-        initCall();
-        setState(() {});
-      }),
+      ),
     );
   }
 }

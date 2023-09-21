@@ -118,7 +118,7 @@ class AppConstants {
   static const String guestLoginUri = '/api/v1/auth/guest/request';
   static const String offlineMethodListUri = '/api/v1/offline_payment_method_list';
   static const String offlinePaymentSaveInfoUri = '/api/v1/customer/order/offline-payment';
-  static const String offlinePaymentUpdateInfoUri = '/api/v1/customer/order/offline-payment-upadte';
+  static const String offlinePaymentUpdateInfoUri = '/api/v1/customer/order/offline-payment-update';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
@@ -195,6 +195,7 @@ class AppConstants {
   static const String confirmed = 'confirmed';
   static const String handover = 'handover';
   static const String pickedUp = 'picked_up';
+  static const String delivered = 'delivered';
 
   ///user type..
   static const String user = 'user';

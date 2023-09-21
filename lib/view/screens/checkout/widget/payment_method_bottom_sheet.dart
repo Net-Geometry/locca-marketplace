@@ -161,6 +161,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                       widget.storeId == null && widget.isDigitalPaymentActive && notHideDigital ? ListView.builder(
                           physics: const NeverScrollableScrollPhysics(),
                           shrinkWrap: true,
+                          padding: EdgeInsets.zero,
                           itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                           itemBuilder: (context, index) {
                             bool isSelected = orderController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == orderController.digitalPaymentName;
