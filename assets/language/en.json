@@ -1052,5 +1052,10 @@
   "order_placed_successfully" : "Order Placed Successfully!",
   "your_payment_has_been_successfully_processed_and_your_order" : "Your payment has been successfully processed, and your order",
   "has_been_placed" : "has been placed.",
-  "offline_order_note" : "If you accidentally provided incorrect payment information, you can edit the details in the order details section while the order is still pending."
+  "offline_order_note" : "If you accidentally provided incorrect payment information, you can edit the details in the order details section while the order is still pending.",
+  "seller_payment_info" : "Seller Payment Info",
+  "my_payment_info" : "My Payment Info",
+  "edit_details" : "Edit Details",
+  "update_payment_info" : "Update Payment Info",
+  "please_provide_every_information" : "Please provide every information"
 }

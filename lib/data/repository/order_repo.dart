@@ -98,4 +98,8 @@ class OrderRepo {
   Future<Response> saveOfflineInfo(String data) async {
     return await apiClient.postData(AppConstants.offlinePaymentSaveInfoUri, jsonDecode(data));
   }
+
+  Future<Response> updateOfflineInfo(String data) async {
+    return await apiClient.postData(AppConstants.offlinePaymentUpdateInfoUri, jsonDecode(data));
+  }
 }

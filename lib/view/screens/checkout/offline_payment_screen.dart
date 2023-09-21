@@ -34,9 +34,7 @@ class OfflinePaymentScreen extends StatefulWidget {
 
 class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
   PageController pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<OrderController>().selectedOfflineBankIndex);
-  List<TextEditingController> _informationControllerList = [];
   final TextEditingController _customerNoteController = TextEditingController();
-  List<FocusNode> _informationFocusList = [];
   final FocusNode _customerNoteNode = FocusNode();
 
   @override
@@ -46,10 +44,12 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
     if(Get.find<OrderController>().offlineMethodList != null && Get.find<OrderController>().offlineMethodList!.isEmpty){
       Get.find<OrderController>().getOfflineMethodList();
     }
+    Get.find<OrderController>().informationControllerList = [];
+    Get.find<OrderController>().informationFocusList = [];
     if(Get.find<OrderController>().offlineMethodList != null && Get.find<OrderController>().offlineMethodList!.isNotEmpty) {
       for(int index=0; index<Get.find<OrderController>().offlineMethodList![Get.find<OrderController>().selectedOfflineBankIndex].methodInformations!.length; index++) {
-        _informationControllerList.add(TextEditingController(text: Get.find<OrderController>().offlineMethodList![Get.find<OrderController>().selectedOfflineBankIndex].methodInformations![index].customerPlaceholder));
-        _informationFocusList.add(FocusNode());
+        Get.find<OrderController>().informationControllerList.add(TextEditingController());
+        Get.find<OrderController>().informationFocusList.add(FocusNode());
       }
     }
   }
@@ -62,14 +62,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
         child: GetBuilder<OrderController>(
           builder: (orderController) {
             List<MethodInformations>? methodInformation = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations!;
-            if(orderController.offlineMethodList != null && orderController.offlineMethodList!.isNotEmpty) {
-              _informationControllerList = [];
-              _informationFocusList = [];
-              for(int index=0; index<methodInformation.length; index++) {
-                _informationControllerList.add(TextEditingController());
-                _informationFocusList.add(FocusNode());
-              }
-            }
+            // if(orderController.offlineMethodList != null && orderController.offlineMethodList!.isNotEmpty) {
+            //
+            // }
             return Column(children: [
               Expanded(child: SingleChildScrollView(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -88,6 +83,12 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                     child: PageView.builder(
                       onPageChanged: (int pageIndex) {
                         orderController.selectOfflineBank(pageIndex);
+                        orderController.informationControllerList = [];
+                        orderController.informationFocusList = [];
+                        for(int index=0; index<methodInformation.length; index++) {
+                          orderController.informationControllerList.add(TextEditingController());
+                          orderController.informationFocusList.add(FocusNode());
+                        }
                       },
                       scrollDirection: Axis.horizontal,
                         controller: pageController,
@@ -117,7 +118,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                       ),
 
                       ListView.builder(
-                        itemCount: _informationControllerList.length,
+                        itemCount: orderController.informationControllerList.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -127,10 +128,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                             child: CustomTextField(
                               titleText: methodInformation[i].customerPlaceholder!,
                               inputType: TextInputType.none,
-                              controller: _informationControllerList[i],
-                              focusNode: _informationFocusList[i],
-                              nextFocus: i != _informationControllerList.length-1 ? _informationFocusList[i+1] : _customerNoteNode,
-                              // inputAction: i != _informationControllerList.length-1 ? TextInputAction.next : TextInputAction.done,
+                              controller: orderController.informationControllerList[i],
+                              focusNode: orderController.informationFocusList[i],
+                              nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
                             ),
                           );
                         },
@@ -155,12 +155,13 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: CustomButton(
                   buttonText: 'complete'.tr,
+                  isLoading: orderController.isLoading,
                   onPressed: () async {
                     bool complete = false;
                     String text = '';
                     for(int i=0; i<methodInformation.length; i++){
                       if(methodInformation[i].isRequired!) {
-                        if(_informationControllerList[i].text.isEmpty){
+                        if(orderController.informationControllerList[i].text.isEmpty){
                           complete = false;
                           text = methodInformation[i].customerPlaceholder!;
                           break;
@@ -186,7 +187,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
                       for(int i=0; i<methodInformation.length; i++){
                         data.addAll({
-                          methodInformation[i].customerInput! : _informationControllerList[i].text,
+                          methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
                         });
                       }
 
@@ -243,7 +244,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
             padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
             child: Row(children: [
               Text(
-                '${offlineMethodList[index].methodFields![i].inputName!} : ',
+                '${offlineMethodList[index].methodFields![i].inputName!.toString().replaceAll('_', ' ')} : ',
                 style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.5)),
               ),
               Text(offlineMethodList[index].methodFields![i].inputData!, style: robotoMedium),

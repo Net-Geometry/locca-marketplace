@@ -91,6 +91,8 @@ class OrderController extends GetxController implements GetxService {
   AddressModel? _guestAddress;
   List<OfflineMethodModel>? _offlineMethodList;
   int _selectedOfflineBankIndex = 0;
+  List<TextEditingController> informationControllerList = [];
+  List<FocusNode> informationFocusList = [];
 
   PaginatedOrderModel? get runningOrderModel => _runningOrderModel;
   PaginatedOrderModel? get historyOrderModel => _historyOrderModel;
@@ -490,9 +492,7 @@ class OrderController extends GetxController implements GetxService {
 
   Future<String> placeOrder(PlaceOrderBody placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, {bool forParcel = false, bool isOfflinePay = false}) async {
     _isLoading = true;
-    if(!isOfflinePay) {
-      update();
-    }
+    update();
     String orderID = '';
     Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment );
     _isLoading = false;
@@ -505,6 +505,8 @@ class OrderController extends GetxController implements GetxService {
         } else {
           callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive);
         }
+      } else {
+        Get.find<CartController>().getCartDataOnline();
       }
       _orderAttachment = null;
       _rawAttachment = null;
@@ -520,9 +522,7 @@ class OrderController extends GetxController implements GetxService {
         }
       }
     }
-    if(!isOfflinePay){
-      update();
-    }
+    update();
 
     return orderID;
   }
@@ -606,9 +606,24 @@ class OrderController extends GetxController implements GetxService {
     bool success = false;
     update();
     Response response = await orderRepo.saveOfflineInfo(data);
-    _isLoading = false;
     if (response.statusCode == 200) {
       success = true;
+      _isLoading = false;
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+    return success;
+  }
+
+  Future<bool> updateOfflineInfo(String data) async {
+    _isLoading = true;
+    bool success = false;
+    update();
+    Response response = await orderRepo.updateOfflineInfo(data);
+    if (response.statusCode == 200) {
+      success = true;
+      _isLoading = false;
     } else {
       ApiChecker.checkApi(response);
     }

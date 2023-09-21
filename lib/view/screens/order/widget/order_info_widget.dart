@@ -18,6 +18,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/delivery_details.dart';
+import 'package:sixam_mart/view/screens/order/widget/offline_info_edit_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_banner_view.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_item_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
@@ -36,10 +37,12 @@ class OrderInfoWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    print('========${(order.orderStatus == 'delivered' && order.orderProof != null && order.orderProof!.isNotEmpty)}');
+    ExpansionTileController controller = ExpansionTileController();
+    print('====payment method====${order.paymentMethod}');
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Stack(children: [
 
-      !ResponsiveHelper.isDesktop(context) ? OrderBannerView(
+      !isDesktop ? OrderBannerView(
         order: order, orderController: orderController, ongoing: ongoing,
         parcel: parcel, prescriptionOrder: prescriptionOrder,
       ) : const SizedBox(),
@@ -47,11 +50,11 @@ class OrderInfoWidget extends StatelessWidget {
 
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          // ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          // ResponsiveHelper.isDesktop(context) ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeExtraLarge) : const SizedBox(),
+          // isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          // isDesktop ? Text('general_info'.tr, style: robotoMedium) : const SizedBox(),
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeExtraLarge) : const SizedBox(),
 
-        !ResponsiveHelper.isDesktop(context) ? SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
+        !isDesktop ? SizedBox(height: DateConverter.isBeforeTime(order.scheduleAt) && Get.find<SplashController>().getModuleConfig(order.moduleType).newVariation!
             ? (order.orderStatus != 'delivered' && order.orderStatus != 'failed'
             && order.orderStatus != 'canceled' && order.orderStatus != 'refund_requested' && order.orderStatus != 'refunded'
             && order.orderStatus != 'refund_request_canceled' ) ? 280 : 140 :
@@ -63,17 +66,17 @@ class OrderInfoWidget extends StatelessWidget {
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)) : BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+              borderRadius: ResponsiveHelper.isMobile(context) ? const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusExtraLarge)) : BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
+              boxShadow: [isDesktop ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
-              ResponsiveHelper.isDesktop(context) ? OrderBannerView(
+              isDesktop ? OrderBannerView(
                 order: order, orderController: orderController, ongoing: ongoing,
                 parcel: parcel, prescriptionOrder: prescriptionOrder,
               ) : const SizedBox(),
-              ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+              isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
               Text('general_info'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -119,8 +122,10 @@ class OrderInfoWidget extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor.withOpacity(0.1), borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   ),
-                  child: Text( order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr : order.paymentMethod == 'wallet' ? 'wallet_payment'.tr
-                      : order.paymentMethod == 'partial_payment' ? 'partial_payment'.tr : 'digital_payment'.tr,
+                  child: Text( order.paymentMethod == 'cash_on_delivery' ? 'cash_on_delivery'.tr
+                      : order.paymentMethod == 'wallet' ? 'wallet_payment'.tr
+                      : order.paymentMethod == 'partial_payment' ? 'partial_payment'.tr
+                      : order.paymentMethod == 'offline_payment' ? 'offline_payment'.tr : 'digital_payment'.tr,
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
                   ),
                 ),
@@ -257,8 +262,8 @@ class OrderInfoWidget extends StatelessWidget {
 
 
 
-          ResponsiveHelper.isDesktop(context) ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
-          !ResponsiveHelper.isDesktop(context) ? (parcel || orderController.orderDetails!.isNotEmpty) ? Container(
+          isDesktop ? const SizedBox() : const SizedBox(height: Dimensions.paddingSizeSmall),
+          !isDesktop ? (parcel || orderController.orderDetails!.isNotEmpty) ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -286,29 +291,29 @@ class OrderInfoWidget extends StatelessWidget {
           ) : const SizedBox() : const SizedBox(),
 
 
-          (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
               && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-          (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
               && order.orderAttachment!.isNotEmpty )  ? Text('prescription'.tr, style: robotoMedium) :  const SizedBox(),
 
-          (ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
+          (isDesktop && Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null
               && order.orderAttachment!.isNotEmpty ) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
           (Get.find<SplashController>().getModuleConfig(order.moduleType).orderAttachment! && order.orderAttachment != null && order.orderAttachment!.isNotEmpty) ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
+              boxShadow: [isDesktop ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              !ResponsiveHelper.isDesktop(context) ? Text('prescription'.tr, style: robotoRegular) : const SizedBox(),
-              !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+              !isDesktop ? Text('prescription'.tr, style: robotoRegular) : const SizedBox(),
+              !isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
               SizedBox(child: GridView.builder(
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     childAspectRatio: 1,
-                    crossAxisCount: ResponsiveHelper.isDesktop(context) ? 8 : 3,
+                    crossAxisCount: isDesktop ? 8 : 3,
                     mainAxisSpacing: 10,
                     crossAxisSpacing: 5,
                   ),
@@ -396,14 +401,14 @@ class OrderInfoWidget extends StatelessWidget {
           ]),
         ) : const SizedBox(),
 
-          (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? Text('delivery_man_details'.tr, style: robotoMedium) :  const SizedBox(),
-          (order.deliveryMan != null && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+          (order.deliveryMan != null && isDesktop) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          (order.deliveryMan != null && isDesktop) ? Text('delivery_man_details'.tr, style: robotoMedium) :  const SizedBox(),
+          (order.deliveryMan != null && isDesktop) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
           order.deliveryMan != null ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: [ResponsiveHelper.isDesktop(context) ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
+              boxShadow: [isDesktop ? const BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1) : const BoxShadow()],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -462,11 +467,11 @@ class OrderInfoWidget extends StatelessWidget {
           ) : const SizedBox(),
           SizedBox(height: order.deliveryMan != null ? Dimensions.paddingSizeLarge : 0),
 
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          (parcel &&  ResponsiveHelper.isDesktop(context)) ? Container(
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          (parcel &&  isDesktop) ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
               boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
@@ -477,20 +482,20 @@ class OrderInfoWidget extends StatelessWidget {
             ]),
           ) : const SizedBox(),
 
-          (!parcel && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          (!parcel && ResponsiveHelper.isDesktop(context)) ? Text('delivery_details'.tr, style: robotoMedium) :  const SizedBox(),
-          (!parcel && ResponsiveHelper.isDesktop(context)) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+          (!parcel && isDesktop) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          (!parcel && isDesktop) ? Text('delivery_details'.tr, style: robotoMedium) :  const SizedBox(),
+          (!parcel && isDesktop) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
           (!parcel && order.store != null) ? Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
+              boxShadow: isDesktop ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              !ResponsiveHelper.isDesktop(context) ? Text('delivery_details'.tr, style: robotoMedium) : const SizedBox(),
-              !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+              !isDesktop ? Text('delivery_details'.tr, style: robotoMedium) : const SizedBox(),
+              !isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
               const SizedBox(height: Dimensions.paddingSizeSmall),
               DeliveryDetails(from: true, address: order.store!.address),
@@ -501,19 +506,19 @@ class OrderInfoWidget extends StatelessWidget {
           ) : const SizedBox(),
           SizedBox(height: !parcel ? Dimensions.paddingSizeSmall : 0),
 
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium)  : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
+          isDesktop ? Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium)  : const SizedBox(),
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0 ),
-              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0 ),
+              boxShadow: isDesktop ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              !ResponsiveHelper.isDesktop(context)  ? Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium) : const SizedBox(),
-              !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+              !isDesktop  ? Text(parcel ? 'parcel_category'.tr : Get.find<SplashController>().getModuleConfig(order.moduleType).showRestaurantText! ? 'restaurant_details'.tr : 'store_details'.tr, style: robotoMedium) : const SizedBox(),
+              !isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
               (parcel && order.parcelCategory == null) ? Text(
                   'no_parcel_category_data_found'.tr, style: robotoMedium
@@ -583,21 +588,21 @@ class OrderInfoWidget extends StatelessWidget {
           ),
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
-          ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+          isDesktop ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
+          isDesktop ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
           Container(
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 0),
-              boxShadow: ResponsiveHelper.isDesktop(context) ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
+              borderRadius: BorderRadius.circular(isDesktop ? Dimensions.radiusDefault : 0),
+              boxShadow: isDesktop ? const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)] : [],
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              !ResponsiveHelper.isDesktop(context) ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
-              !ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
+              !isDesktop ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
+              (!isDesktop && order.paymentMethod != 'offline_payment') ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-              Row(children: [
+              order.paymentMethod == 'offline_payment' ? offlineView(context, orderController, controller) : Row(children: [
                 Image.asset(
                   order.paymentMethod == 'cash_on_delivery' ? Images.cash
                       : order.paymentMethod == 'wallet' ? Images.wallet
@@ -619,9 +624,10 @@ class OrderInfoWidget extends StatelessWidget {
                 ),
 
               ]),
+
             ]),
           ),
-          SizedBox(height: ResponsiveHelper.isDesktop(context) ?  Dimensions.paddingSizeLarge : 0),
+          SizedBox(height: isDesktop ?  Dimensions.paddingSizeLarge : 0),
         ],
       ),
 
@@ -630,6 +636,83 @@ class OrderInfoWidget extends StatelessWidget {
   }
 }
 
+Widget offlineView(BuildContext context, OrderController orderController, ExpansionTileController controller) {
+  return ListTileTheme(
+    contentPadding: const EdgeInsets.all(0),
+    dense: true,
+    horizontalTitleGap: 5.0,
+    minLeadingWidth: 0,
+    child: ExpansionTile(
+      controller: controller,
+      leading: Image.asset(
+        Images.cash, width: 20, height: 20,
+        color: Theme.of(context).textTheme.bodyMedium!.color,
+      ),
+      title: Text(
+        'offline_payment'.tr,
+        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+      ),
+      trailing: Icon(orderController.isExpanded ? Icons.expand_less : Icons.expand_more, size: 18),
+      tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+      onExpansionChanged: (value) => orderController.expandedUpdate(value),
+
+      children: [
+        const Divider(),
+
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text('seller_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+          const SizedBox(),
+        ]),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+        ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: 4,
+          itemBuilder: (context, index){
+            return Padding(
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+              child: Row(children: [
+                Text('name : ', style: robotoRegular,),
+                Text('Jhon doe', style: robotoRegular,),
+              ]),
+            );
+          },
+        ),
+        const Divider(),
+
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          Text('my_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+
+          InkWell(
+            onTap: (){
+              Get.dialog(OfflineInfoEditDialog(offlinePayment: orderController.trackModel!.offlinePayment!, orderId: orderController.trackModel!.id!), barrierDismissible: true);
+            },
+            child: Text('edit_details'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+          ),
+        ]),
+        const SizedBox(height: Dimensions.paddingSizeDefault),
+
+        orderController.trackModel!.offlinePayment != null ? ListView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: orderController.trackModel!.offlinePayment!.input!.length,
+          itemBuilder: (context, index){
+            Input data = orderController.trackModel!.offlinePayment!.input![index];
+            return Padding(
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+              child: Row(children: [
+                Text('${data.userInput.toString().replaceAll('_', ' ')}: ', style: robotoRegular),
+                Text(data.userData.toString(), style: robotoRegular),
+              ]),
+            );
+          },
+        ) : const SizedBox(),
+        // const SizedBox(height: Dimensions.paddingSizeSmall),
+      ],
+    ),
+  );
+}
 
 void openDialog(BuildContext context, String imageUrl) => showDialog(
   context: context,
