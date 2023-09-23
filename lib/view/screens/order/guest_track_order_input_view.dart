@@ -72,6 +72,7 @@ class _GuestTrackOrderInputViewState extends State<GuestTrackOrderInputView> {
           builder: (orderController) {
             return CustomButton(
               buttonText: 'track_order'.tr,
+              isLoading: orderController.isLoading,
               onPressed: () async {
                 String phone = _phoneNumberController.text.trim();
                 String orderId = _orderIdController.text.trim();

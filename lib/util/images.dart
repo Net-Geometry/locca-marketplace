@@ -237,4 +237,9 @@ class Images {
   static const String truck = 'assets/image/truck.png';
   static const String editDelivery = 'assets/image/edit_delivery.png';
   static const String offlinePayment = 'assets/image/offline_payment.png';
+  static const String trackOrderPlace = 'assets/image/track_order_place.png';
+  static const String trackOrderAccept = 'assets/image/track_order_accept.png';
+  static const String trackOrderPreparing = 'assets/image/track_preparing.png';
+  static const String trackOrderOnTheWay = 'assets/image/track_on_the_way.png';
+  static const String trackOrderDelivered = 'assets/image/track_delivered.png';
 }

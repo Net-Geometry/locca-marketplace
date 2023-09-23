@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -8,7 +10,11 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/order/widget/guest_custom_stepper.dart';
+import 'package:sixam_mart/view/screens/order/widget/traking_map_widget.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:url_launcher/url_launcher_string.dart';
 class GuestTrackOrderView extends StatelessWidget {
   final String orderId;
   const GuestTrackOrderView({Key? key, required this.orderId}) : super(key: key);
@@ -23,6 +29,7 @@ class GuestTrackOrderView extends StatelessWidget {
         if(orderController.trackModel != null) {
           status = orderController.trackModel?.orderStatus;
         }
+        print('--------status : $status');
         OrderModel? order = orderController.trackModel;
         return Container(
           margin: ResponsiveHelper.isDesktop(context) ? EdgeInsets.symmetric(horizontal: (width - 1170) / 2) : null,
@@ -52,85 +59,100 @@ class GuestTrackOrderView extends StatelessWidget {
                         || status == AppConstants.confirmed
                         || status == AppConstants.processing
                         || status == AppConstants.pickedUp
+                        || status == AppConstants.handover
                         || status == AppConstants.delivered,
                     isActive: status == AppConstants.pending,
                     haveTopBar: false,
-                    statusImage: Images.orders,
+                    statusImage: Images.trackOrderPlace,
                     subTitle: DateConverter.dateTimeStringToDateTime(order!.scheduleAt!),
                   ),
 
                   GuestCustomStepper(
-                    title: 'confirmed'.tr,
+                    title: 'order_accepted'.tr,
                     isComplete: status == AppConstants.pending
                         || status == AppConstants.confirmed
                         || status == AppConstants.processing
                         || status == AppConstants.pickedUp
+                        || status == AppConstants.handover
                         || status == AppConstants.delivered,
                     isActive: status == AppConstants.confirmed,
-                    statusImage: Images.checked,
+                    statusImage: Images.trackOrderAccept,
                   ),
 
                   GuestCustomStepper(
                     title: 'preparing_item'.tr,
                     isComplete: status == AppConstants.processing
                         || status == AppConstants.pickedUp
+                        || status == AppConstants.handover
                         ||status == AppConstants.delivered,
                     isActive: status == AppConstants.processing,
-                    statusImage: Images.processingGif,
+                    statusImage: Images.trackOrderPreparing,
                   ),
 
                   GuestCustomStepper(
-                    title: 'preparing_item'.tr,
-                    isComplete: status == AppConstants.processing
-                        || status == AppConstants.pickedUp
-                        ||status == AppConstants.delivered,
-                    statusImage: Images.processingGif,
-                    isActive: status == AppConstants.processing,
+                    title: 'order_is_on_the_way'.tr,
+                    isComplete: status == AppConstants.pending
+                        || status == AppConstants.confirmed
+                        || status == AppConstants.processing
+                        || status == AppConstants.handover
+                        || status == AppConstants.pickedUp,
+                    statusImage: Images.trackOrderOnTheWay,
+                    isActive: status == AppConstants.handover,
                     subTitle: 'your_delivery_man_is_coming'.tr,
+                    trailing: orderController.trackModel?.deliveryMan?.phone != null ? InkWell(
+                      onTap: () async {
+
+                        if(await canLaunchUrlString('tel:${orderController.trackModel?.deliveryMan?.phone}')) {
+                          launchUrlString('tel:${orderController.trackModel?.deliveryMan?.phone}');
+                        }else {
+                          showCustomSnackBar('${'can_not_launch'.tr} ${orderController.trackModel?.deliveryMan?.phone}');
+                        }
+
+                      },
+                      child: const Icon(Icons.phone_in_talk),
+                    ) : const SizedBox(),
+                    // child: Container(height: 20, width: 100, color: Colors.green,),
+                    child: orderController.trackModel?.deliveryMan != null ? TrackingMapWidget(
+                      track: orderController.trackModel,
+                    ) : const SizedBox(),
                   ),
 
-                  // Consumer<LocationProvider>(builder: (context, locationProvider, _) {
-                  //   AddressModel? address;
-                  //   if(locationProvider.addressList != null){
-                  //     for(int i = 0 ; i< locationProvider.addressList!.length; i++) {
-                  //       if(locationProvider.addressList![i].id == orderController.trackModel!.deliveryAddressId) {
-                  //         address = locationProvider.addressList![i];
-                  //       }
-                  //     }
-                  //   }
-                  //   return CustomStepper(
-                  //     title: getTranslated('order_is_on_the_way', context),
-                  //     isComplete: status == OrderStatus.outForDelivery || status == OrderStatus.delivered,
-                  //     statusImage: Images.outForDelivery,
-                  //     height: orderController.trackModel?.deliveryMan == null ? 30 : 130,
-                  //     isActive: status == OrderStatus.outForDelivery,
-                  //     trailing: orderController.trackModel?.deliveryMan?.phone != null ? InkWell(
-                  //       onTap: () async {
-                  //         Uri uri = Uri.parse('${orderController.trackModel?.deliveryMan?.phone}');
-                  //         if (await canLaunchUrl(uri)) {
-                  //           await launchUrl(uri);
-                  //         } else {
-                  //           if(context.mounted){
-                  //             showCustomSnackBar(getTranslated('phone_number_not_found', context));
-                  //           }
-                  //         }
-                  //       },
-                  //       child: const Icon(Icons.phone_in_talk),
-                  //     ) : const SizedBox(),
-                  //     child: orderController.deliveryManModel != null ? TrackingMapWidget(
-                  //       deliveryManModel: orderController.deliveryManModel,
-                  //       orderID: '${orderController.trackModel?.id}',
-                  //       addressModel: address,
-                  //     ) : const SizedBox(),
-                  //   );
-                  // }),
+                  GetBuilder<LocationController>(builder: (locationController) {
+                    // AddressModel? address = ;
+
+                    return GuestCustomStepper(
+                      title: 'order_is_on_the_way'.tr,
+                      isComplete: status == AppConstants.pickedUp || status == AppConstants.delivered,
+                      statusImage: Images.trackOrderOnTheWay,
+                      height: orderController.trackModel?.deliveryMan == null ? 30 : 130,
+                      isActive: status == AppConstants.pickedUp,
+                      trailing: orderController.trackModel?.deliveryMan?.phone != null ? InkWell(
+                        onTap: () async {
+                          // Uri uri = Uri.parse('${orderController.trackModel?.deliveryMan?.phone}');
+                          // if (await canLaunchUrl(uri)) {
+                          //   await launchUrl(uri);
+                          // } else {
+                          //   if(context.mounted){
+                          //     showCustomSnackBar(getTranslated('phone_number_not_found', context));
+                          //   }
+                          // }
+                        },
+                        child: const Icon(Icons.phone_in_talk),
+                      ) : const SizedBox(),
+                      // child: orderController.deliveryManModel != null ? TrackingMapWidget(
+                      //   deliveryManModel: orderController.deliveryManModel,
+                      //   orderID: '${orderController.trackModel?.id}',
+                      //   addressModel: address,
+                      // ) : const SizedBox(),
+                    );
+                  }),
 
 
                   GuestCustomStepper(
                     title: 'order_delivered'.tr,
                     isComplete: status == AppConstants.delivered,
                     isActive: status == AppConstants.delivered,
-                    statusImage: Images.checked,
+                    statusImage: Images.trackOrderDelivered,
                   ),
                 ]),
               ]) : const Center(child: Padding(

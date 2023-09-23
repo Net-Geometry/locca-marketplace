@@ -1058,5 +1058,9 @@
   "edit_details" : "Edit Details",
   "update_payment_info" : "Update Payment Info",
   "please_provide_every_information" : "Please provide every information",
-  "your_order" : "YOUR ORDER"
+  "your_order" : "YOUR ORDER",
+  "order_accepted" : "Order Accepted",
+  "order_is_on_the_way" : "Order is On the Way",
+  "your_delivery_man_is_coming" : "Your delivery man is coming",
+  "order_delivered" : "Order Delivered"
 }

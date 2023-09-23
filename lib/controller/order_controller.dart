@@ -458,6 +458,9 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
     if(orderModel == null) {
       _isLoading = true;
+      if(contactNumber != null) {
+        update();
+      }
       Response response = await orderRepo.trackOrder(
         orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
         contactNumber: contactNumber,
