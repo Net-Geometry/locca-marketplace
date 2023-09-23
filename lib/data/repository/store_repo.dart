@@ -81,4 +81,8 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.cartStoreSuggestedItemsUri}?recommended=1&store_id=$storeId&offset=1&limit=50', headers: header);
   }
 
+  Future<Response> getStoreBannerList(int? storeId) async {
+    return await apiClient.getData('${AppConstants.storeBannersUri}$storeId');
+  }
+
 }

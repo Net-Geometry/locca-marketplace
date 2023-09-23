@@ -72,6 +72,8 @@ class Store {
   bool? prescriptionOrder;
   bool? cutlery;
   String? slug;
+  bool? announcementActive;
+  String? announcementMessage;
 
   Store(
       {this.id,
@@ -113,6 +115,8 @@ class Store {
         this.prescriptionOrder,
         this.cutlery,
         this.slug,
+        this.announcementActive,
+        this.announcementMessage,
       });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -160,6 +164,8 @@ class Store {
     prescriptionOrder = json['prescription_order'] ?? false;
     cutlery = json['cutlery'];
     slug = json['slug'];
+    announcementActive = json['announcement'] == 1;
+    announcementMessage = json['announcement_message'];
   }
 
   Map<String, dynamic> toJson() {
@@ -207,6 +213,8 @@ class Store {
     data['prescription_order'] = prescriptionOrder;
     data['cutlery'] = cutlery;
     data['slug'] = slug;
+    data['announcement'] = announcementActive;
+    data['announcement_message'] = announcementMessage;
     return data;
   }
 }

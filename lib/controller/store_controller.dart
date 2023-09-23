@@ -8,6 +8,7 @@ import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/recommended_product_model.dart';
+import 'package:sixam_mart/data/model/response/store_banner_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
@@ -43,6 +44,7 @@ class StoreController extends GetxController implements GetxService {
   RecommendedItemModel? _recommendedItemModel;
   CartSuggestItemModel? _cartSuggestItemModel;
   bool _isSearching = false;
+  List<StoreBannerModel>? _storeBanners;
 
   StoreModel? get storeModel => _storeModel;
   List<Store>? get popularStoreList => _popularStoreList;
@@ -65,6 +67,7 @@ class StoreController extends GetxController implements GetxService {
   RecommendedItemModel? get recommendedItemModel => _recommendedItemModel;
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
   bool get isSearching => _isSearching;
+  List<StoreBannerModel>? get  storeBanners => _storeBanners;
 
   String filteringUrl(String slug){
     List<String> routes = Get.currentRoute.split('?');
@@ -131,6 +134,17 @@ class StoreController extends GetxController implements GetxService {
     Response response = await storeRepo.getCartStoreSuggestedItemList(storeId);
     if (response.statusCode == 200) {
       _cartSuggestItemModel = CartSuggestItemModel.fromJson(response.body);
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getStoreBannerList(int? storeId) async {
+    Response response = await storeRepo.getStoreBannerList(storeId);
+    if (response.statusCode == 200) {
+      _storeBanners = [];
+      response.body.forEach((banner) => _storeBanners!.add(StoreBannerModel.fromJson(banner)));
     } else {
       ApiChecker.checkApi(response);
     }

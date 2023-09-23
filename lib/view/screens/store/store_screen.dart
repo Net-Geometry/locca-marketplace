@@ -34,6 +34,7 @@ import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/search/widget/custom_check_box.dart';
 import 'package:sixam_mart/view/screens/store/widget/customizable_space_bar.dart';
+import 'package:sixam_mart/view/screens/store/widget/store_banner.dart';
 import 'package:sixam_mart/view/screens/store/widget/store_description_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -79,6 +80,7 @@ class _StoreScreenState extends State<StoreScreen> {
     if(Get.find<CategoryController>().categoryList == null) {
       Get.find<CategoryController>().getCategoryList(true);
     }
+    Get.find<StoreController>().getStoreBannerList(widget.store!.id ?? Get.find<StoreController>().store!.id);
     Get.find<StoreController>().getRestaurantRecommendedItemList(widget.store!.id ?? Get.find<StoreController>().store!.id, false);
     Get.find<StoreController>().getStoreItemList(widget.store!.id ?? Get.find<StoreController>().store!.id, 1, 'all', false);
 
@@ -559,10 +561,11 @@ class _StoreScreenState extends State<StoreScreen> {
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : StoreDescriptionView(store: store),
+
                   store.discount != null ? Container(
                     width: context.width,
                     margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusSmall), color: Theme.of(context).primaryColor),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: Theme.of(context).primaryColor),
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
@@ -617,6 +620,25 @@ class _StoreScreenState extends State<StoreScreen> {
                       ),
                     ]),
                   ) : const SizedBox(),
+
+                  store.announcementActive! ? Container(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                    ),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                    child: Row(children: [
+                      Image.asset(Images.announcement, height: 20, width: 20),
+                      const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                      Flexible(child: Text(store.announcementMessage!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall))),
+                    ]),
+                  ) : const SizedBox(),
+
+                  StoreBanner(storeController: storeController),
+
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   (!ResponsiveHelper.isDesktop(context) && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty) ? Column(

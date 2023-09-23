@@ -242,4 +242,5 @@ class Images {
   static const String trackOrderPreparing = 'assets/image/track_preparing.png';
   static const String trackOrderOnTheWay = 'assets/image/track_on_the_way.png';
   static const String trackOrderDelivered = 'assets/image/track_delivered.png';
+  static const String announcement = 'assets/image/announcement.png';
 }
