@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
@@ -13,8 +14,13 @@ import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/view/base/cart_snackbar.dart';
+import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
@@ -472,6 +478,57 @@ class ItemController extends GetxController implements GetxService {
       );
     }else {
       Get.toNamed(RouteHelper.getItemDetailsRoute(item.id, inStore), arguments: ItemDetailsScreen(item: item, inStorePage: inStore));
+    }
+  }
+
+  void itemDirectlyAddToCart(Item? item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
+
+    if(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! || item!.moduleType == AppConstants.food) {
+
+      if (item!.foodVariations == null || (item.variations != null && item.variations!.isEmpty)) {
+        double price = item.price!;
+        double discount = item.discount!;
+        double discountPrice = PriceConverter.convertWithDiscount(price, discount, item.discountType)!;
+
+        CartModel cartModel = CartModel(
+          null, price, discount, [], [], (price - discountPrice), 1, [], [], isCampaign,
+          item.stock, item, item.quantityLimit != null ? item.quantityLimit! : null,
+        );
+
+        OnlineCart onlineCart = OnlineCart(
+            null, isCampaign ? null : item.id, isCampaign ? item.id : null, discount.toString(),
+            '', null, Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? [] : null,
+            1, [], [], [], 'Item',
+        );
+        if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null
+            ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
+          Get.dialog(ConfirmationDialog(
+            icon: Images.warning,
+            title: 'are_you_sure_to_reset'.tr,
+            description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+            onYesPressed: () {
+              Get.find<CartController>().clearCartOnline().then((success) async {
+                if (success) {
+                  await Get.find<CartController>().addToCartOnline(onlineCart);
+                  Get.back();
+                  showCartSnackBar();
+                }
+              });
+            },
+          ), barrierDismissible: false);
+        } else {
+          Get.find<CartController>().addToCartOnline(onlineCart);
+          showCartSnackBar();
+        }
+      } else {
+        ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
+          ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
+          backgroundColor: Colors.transparent, isScrollControlled: true,
+        ) : Get.dialog(
+          Dialog(child: ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
+        );
+      }
     }
   }
 

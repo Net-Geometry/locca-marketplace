@@ -4,7 +4,7 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 
 class PlaceOrderBody {
-  List<Cart>? _cart;
+  List<OnlineCart>? _cart;
   double? _couponDiscountAmount;
   double? _orderAmount;
   String? _orderType;
@@ -36,7 +36,7 @@ class PlaceOrderBody {
   int? _guestId;
 
   PlaceOrderBody(
-      {required List<Cart> cart,
+      {required List<OnlineCart> cart,
         required double? couponDiscountAmount,
         required String? couponCode,
         required double orderAmount,
@@ -99,7 +99,7 @@ class PlaceOrderBody {
     _guestId = guestId;
   }
 
-  List<Cart>? get cart => _cart;
+  List<OnlineCart>? get cart => _cart;
   double? get couponDiscountAmount => _couponDiscountAmount;
   double? get orderAmount => _orderAmount;
   String? get orderType => _orderType;
@@ -133,7 +133,7 @@ class PlaceOrderBody {
     if (json['cart'] != null) {
       _cart = [];
       jsonDecode(json['cart']).forEach((v) {
-        _cart!.add(Cart.fromJson(v));
+        _cart!.add(OnlineCart.fromJson(v));
       });
     }
     _couponDiscountAmount = double.parse(json['coupon_discount_amount'].toString());
@@ -225,7 +225,7 @@ class PlaceOrderBody {
   }
 }
 
-class Cart {
+class OnlineCart {
   int? _cartId;
   int? _itemId;
   int? _itemCampaignId;
@@ -239,7 +239,7 @@ class Cart {
   List<int?>? _addOnQtys;
   String? _model;
 
-  Cart(
+  OnlineCart(
       int? cartId,
       int? itemId,
       int? itemCampaignId,
@@ -279,7 +279,7 @@ class Cart {
   List<int?>? get addOnQtys => _addOnQtys;
   String? get model => _model;
 
-  Cart.fromJson(Map<String, dynamic> json) {
+  OnlineCart.fromJson(Map<String, dynamic> json) {
     _cartId = json['cart_id'];
     _itemId = json['item_id'];
     _itemCampaignId = json['item_campaign_id'];

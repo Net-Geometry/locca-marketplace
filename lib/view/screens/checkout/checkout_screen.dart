@@ -857,7 +857,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
             if(widget.storeId == null){
 
-              List<Cart> carts = [];
+              List<OnlineCart> carts = [];
               for (int index = 0; index < _cartList!.length; index++) {
                 CartModel cart = _cartList![index]!;
                 List<int?> addOnIdList = [];
@@ -880,7 +880,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     }
                   }
                 }
-                carts.add(Cart(
+                carts.add(OnlineCart(
                   cart.id, cart.isCampaign! ? null : cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
                   cart.discountedPrice.toString(), '',
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,

@@ -51,12 +51,21 @@ class CartRepo{
     return Get.find<SplashController>().module?.id ?? Get.find<SplashController>().cacheModule?.id ?? 0;
   }
 
-  Future<Response> addToCartOnline(Cart cart) async {
+  Future<Response> addToCartOnline(OnlineCart cart) async {
     return apiClient.postData('${AppConstants.addCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
   }
 
-  Future<Response> updateCartOnline(Cart cart) async {
+  Future<Response> updateCartOnline(OnlineCart cart) async {
     return apiClient.postData('${AppConstants.updateCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
+  }
+
+  Future<Response> updateCartQuantityOnline(int cartId, double price, int quantity) async {
+    Map<String, dynamic> data = {
+      "cart_id": cartId,
+      "price": price,
+      "quantity": quantity,
+    };
+    return apiClient.postData('${AppConstants.updateCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', data);
   }
 
   Future<Response> getCartDataOnline() async {

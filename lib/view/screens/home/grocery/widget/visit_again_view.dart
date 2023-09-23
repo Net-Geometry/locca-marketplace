@@ -38,7 +38,6 @@ class _VisitAgainViewState extends State<VisitAgainView> {
                 CarouselSlider.builder(
                   itemCount: 10,
                   options: CarouselOptions(
-                    // autoPlay: true,
                     aspectRatio: 2.2,
                     enlargeCenterPage: true,
                     disableCenter: true,

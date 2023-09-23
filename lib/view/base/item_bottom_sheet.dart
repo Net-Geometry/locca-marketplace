@@ -429,14 +429,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
                                     List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
-                                    Cart cart = Cart(
+                                    OnlineCart onlineCart = OnlineCart(
                                       widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
                                       priceWithDiscount.toString(), '', null,
                                       Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
                                       itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
                                     );
 
-                                    print('-------checkout cart body : ${cart.toJson()}');
+                                    print('-------checkout cart body : ${onlineCart.toJson()}');
                                     if(widget.isCampaign) {
                                       Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
                                         storeId: null, fromCart: false, cartList: [cartModel],
@@ -454,7 +454,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                           onYesPressed: () {
                                             Get.find<CartController>().clearCartOnline().then((success) async {
                                               if(success) {
-                                                await Get.find<CartController>().addToCartOnline(cart);
+                                                await Get.find<CartController>().addToCartOnline(onlineCart);
                                                 // Get.find<CartController>().removeAllAndAddToCart(cartModel);
                                                 Get.back();
                                                 showCartSnackBar();
@@ -465,9 +465,9 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                         ), barrierDismissible: false);
                                       } else {
                                         if(widget.cart != null || itemController.cartIndex != -1){
-                                          await Get.find<CartController>().updateCartOnline(cart);
+                                          await Get.find<CartController>().updateCartOnline(onlineCart);
                                         } else {
-                                          await Get.find<CartController>().addToCartOnline(cart);
+                                          await Get.find<CartController>().addToCartOnline(onlineCart);
                                         }
 
                                         // Get.find<CartController>().addToCart(

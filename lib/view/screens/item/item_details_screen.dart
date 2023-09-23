@@ -52,7 +52,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
       builder: (itemController) {
         int? stock = 0;
         CartModel? cartModel;
-        Cart? cart;
+        OnlineCart? cart;
         double priceWithAddons = 0;
         if(itemController.item != null && itemController.variationIndex != null){
           List<String> variationList = [];
@@ -107,7 +107,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
           List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
           List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
-          cart = Cart(
+          cart = OnlineCart(
               null, widget.item!.id, null, priceWithDiscount.toString(), '',
               variation != null ? [variation] : [], null,
               itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'

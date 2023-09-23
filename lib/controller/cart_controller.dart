@@ -148,6 +148,8 @@ class CartController extends GetxController implements GetxService {
 
     calculationCart();
 
+    updateCartQuantityOnline(_cartList[cartIndex].id!, _cartList[cartIndex].price!, _cartList[cartIndex].quantity!);
+
     update();
   }
 
@@ -220,7 +222,7 @@ class CartController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> addToCartOnline(Cart cart) async {
+  Future<void> addToCartOnline(OnlineCart cart) async {
     _isLoading = true;
     update();
     Response response = await cartRepo.addToCartOnline(cart);
@@ -238,7 +240,7 @@ class CartController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> updateCartOnline(Cart cart) async {
+  Future<void> updateCartOnline(OnlineCart cart) async {
     _isLoading = true;
     update();
     Response response = await cartRepo.updateCartOnline(cart);
@@ -250,6 +252,21 @@ class CartController extends GetxController implements GetxService {
       _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
       calculationCart();
 
+
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    _isLoading = false;
+    update();
+  }
+
+  Future<void> updateCartQuantityOnline(int cartId, double price, int quantity) async {
+    _isLoading = true;
+    update();
+    Response response = await cartRepo.updateCartQuantityOnline(cartId, price, quantity);
+    if(response.statusCode == 200) {
+      getCartDataOnline();
+      calculationCart();
 
     }else {
       ApiChecker.checkApi(response);
@@ -306,6 +323,16 @@ class CartController extends GetxController implements GetxService {
     _isLoading = false;
     update();
     return isSuccess;
+  }
+
+  int cartQuantity(int itemId) {
+    int quantity = 0;
+    for(CartModel cart in _cartList) {
+      if(cart.item!.id == itemId) {
+        quantity += cart.quantity!;
+      }
+    }
+    return quantity;
   }
 
 }
