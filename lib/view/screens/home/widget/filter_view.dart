@@ -28,9 +28,17 @@ class FilterView extends StatelessWidget {
           ];
         },
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-        child: const Padding(
-          padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-          child: Icon(Icons.filter_list),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+          child: Container(
+            height: 40, width: 40,
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              border: Border.all(color: Theme.of(context).primaryColor),
+            ),
+            child: Icon(Icons.filter_list, color: Theme.of(context).primaryColor),
+          ),
         ),
         onSelected: (dynamic value) => storeController.setStoreType(value),
       ) : const SizedBox();

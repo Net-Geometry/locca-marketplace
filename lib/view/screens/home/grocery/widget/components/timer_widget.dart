@@ -1,0 +1,27 @@
+import 'package:flutter/material.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
+
+class TimerWidget extends StatelessWidget {
+  final String timeCount;
+  final String timeUnit;
+  const TimerWidget({Key? key, required this.timeUnit, required this.timeCount}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      children: [
+        Container(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          ),
+          child: Text(timeCount, style: robotoBold.copyWith(color: Colors.white)),
+        ),
+        const SizedBox(height: Dimensions.paddingSizeSmall),
+        Text(timeUnit, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, fontWeight: FontWeight.w500)),
+      ],
+    );
+  }
+}

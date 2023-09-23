@@ -9,7 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
-import 'package:sixam_mart/view/base/text_hover.dart';
+import 'package:sixam_mart/view/base/hover/text_hover.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
 class WebCategoryView extends StatelessWidget {

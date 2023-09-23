@@ -275,7 +275,7 @@ class _MenuScreenNewState extends State<MenuScreenNew> {
                     ),
                   ),
 
-                  const SizedBox(height: Dimensions.paddingSizeExtremeLarge)
+                  SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : 100),
 
                 ]),
               ),

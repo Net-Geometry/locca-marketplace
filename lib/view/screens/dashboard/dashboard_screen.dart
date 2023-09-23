@@ -14,6 +14,7 @@ import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/congratulation_dialogue.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/bottom_nav_item.dart';
+import 'package:sixam_mart/view/screens/dashboard/widget/navbar_custom_painter.dart';
 import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
 import 'package:sixam_mart/view/screens/home/home_screen.dart';
 import 'package:sixam_mart/view/screens/menu/menu_screen_new.dart';
@@ -105,6 +106,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final Size size = MediaQuery.of(context).size;
     return WillPopScope(
       onWillPop: () async {
         if (_pageIndex != 0) {
@@ -145,52 +147,123 @@ class DashboardScreenState extends State<DashboardScreen> {
 
             // endDrawer: const MenuScreenNew(),
 
-            floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
-                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty)
-                ? const SizedBox() : FloatingActionButton(
-                  elevation: 5,
-                  backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-                  onPressed: () {
-                      // _setPage(2);
-                    Get.toNamed(RouteHelper.getCartRoute());
-                  },
-                  child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
-                ),
-            floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+            // floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
+            //     : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty)
+            //     ? const SizedBox() : FloatingActionButton(
+            //       elevation: 5,
+            //       backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+            //       onPressed: () {
+            //           // _setPage(2);
+            //         Get.toNamed(RouteHelper.getCartRoute());
+            //       },
+            //       child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
+            //     ),
+            // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
+            // //
+            // bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
+            //     : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Stack(children: [
+            //       CustomPaint(
+            //       size: Size(size.width, 85), painter: BNBCustomPainter()),
+            //       const Padding(
+            //         padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
+            //         child: Row(children: [
+            //           BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+            //           BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+            //           const Expanded(child: SizedBox()),
+            //           BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
+            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
+            //             Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+            //           }),
+            //         ]),
+            //       ),
+            //     ],
+            //     ),
 
-            bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
-                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() :  BottomAppBar(
-                  elevation: 5,
-                  notchMargin: 5,
-                  color: Theme.of(context).cardColor,
-                  clipBehavior: Clip.antiAlias,
-                  shape: const CircularNotchedRectangle(),
-                  child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                    child: Row(children: [
-                      BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-                      BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-                      const Expanded(child: SizedBox()),
-                      BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                      BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-                      // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
-                      // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-                      //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
-                      // }),
-                    ]),
-                  ),
-                ),
+
+
+            // BottomAppBar(
+                  // elevation: 5,
+                  // notchMargin: 5,
+                  // color: Theme.of(context).cardColor,
+                  // clipBehavior: Clip.antiAlias,
+                  // shape: const CircularNotchedRectangle(),
+                  // child: Padding(
+                  //   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  //   child: Row(children: [
+                  //     BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+                  //     BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+                  //     const Expanded(child: SizedBox()),
+                  //     BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+                  //     BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                  //     // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
+                  //     // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
+                  //     //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+                  //     // }),
+                  //   ]),
+                  // ),
+               // ),
             body: ExpandableBottomSheet(
-              background: PageView.builder(
-                  controller: _pageController,
-                  itemCount: _screens.length,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemBuilder: (context, index) {
-                    return _screens[index];
-                  },
-                ),
+              background: Stack(children: [
+                PageView.builder(
+                    controller: _pageController,
+                    itemCount: _screens.length,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return _screens[index];
+                    },
+                  ),
 
-              persistentContentHeight:  (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : 100 ,
+                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : Align(
+                    alignment: Alignment.bottomCenter,
+                    child: SizedBox(
+                      width: size.width, height: 95,
+                      child: Stack(children: [
+                        CustomPaint(size: Size(size.width, 95), painter: BNBCustomPainter()),
+
+                        Center(
+                          heightFactor: 0.6,
+                          child: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
+                            : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Container(
+                              width: 60, height: 60,
+                              decoration: BoxDecoration(
+                                border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+                                borderRadius: BorderRadius.circular(30),
+                              ),
+                              child: FloatingActionButton(
+                                backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                                onPressed: () {
+                                  Get.toNamed(RouteHelper.getCartRoute());
+                                },
+                                elevation: 5,
+                                child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).primaryColor, size: 30),
+                              ),
+                          ),
+                        ),
+                        ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
+                        : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Center(
+                          child: Container(
+                              margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                              width: size.width, height: 85,
+                              child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                                BottomNavItem(title: 'home'.tr, iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+                                BottomNavItem(title: 'favourite'.tr, iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+                                Container(width: size.width * 0.2),
+                                BottomNavItem(title: 'orders'.tr, iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+                                BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                                // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
+                                // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
+                                //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
+                              ])),
+                        ),
+                      ],
+                      ),
+                    ),
+                  ),
+                ]),
+
+              persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : 100 ,
 
               onIsContractedCallback: () {
                 if(!orderController.showOneOrder) {

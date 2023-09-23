@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
-import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
+import 'package:sixam_mart/view/screens/home/web/widgets/web_store_card_widget.dart';
 
 class ItemsView extends StatefulWidget {
   final List<Item?>? items;
@@ -55,8 +55,8 @@ class _ItemsViewState extends State<ItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.8) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 3.8 : 3,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 4 : 3,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.6) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 3.8 : 3,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
@@ -64,7 +64,7 @@ class _ItemsViewState extends State<ItemsView> {
         padding: widget.padding,
         itemBuilder: (context, index) {
           return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage)
-              : ResponsiveHelper.isDesktop(context) && widget.stores != null ? WebStoreWidget(store: widget.stores![index]) : ItemWidget(
+              : ResponsiveHelper.isDesktop(context) && widget.stores != null ? /*WebStoreWidget(store: widget.stores![index])*/ WebStoreCardWidget(store: widget.stores![index]) : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
             inStore: widget.inStorePage,
@@ -79,7 +79,7 @@ class _ItemsViewState extends State<ItemsView> {
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
           childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.7) : widget.showTheme1Store ? 2 : ResponsiveHelper.isMobile(context) ? 4 : 3,
-          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 4 : 3,
+          crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
         shrinkWrap: widget.isScrollable ? false : true,
@@ -87,7 +87,7 @@ class _ItemsViewState extends State<ItemsView> {
         padding: widget.padding,
         itemBuilder: (context, index) {
           return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
-              : ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
+              : ResponsiveHelper.isDesktop(context) ?  const WebStoreCardShimmer()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),

@@ -7,22 +7,29 @@ import 'package:get/utils.dart';
 class TitleWidget extends StatelessWidget {
   final String title;
   final Function? onTap;
-  const TitleWidget({Key? key, required this.title, this.onTap}) : super(key: key);
+  final String? image;
+  const TitleWidget({Key? key, required this.title, this.onTap, this.image}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-      Text(title, style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.fontSizeLarge)),
-      (onTap != null && !ResponsiveHelper.isDesktop(context)) ? InkWell(
+      Row(children: [
+        Text(title, style: robotoBold.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeLarge : Dimensions.fontSizeLarge)),
+        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+        image != null ? Image.asset(image!, height: 20, width: 20) : const SizedBox(),
+        ],
+      ),
+      /*(onTap != null && !ResponsiveHelper.isDesktop(context)) ?*/ InkWell(
         onTap: onTap as void Function()?,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
           child: Text(
-            'view_all'.tr,
+            'see_all'.tr,
             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
           ),
         ),
-      ) : const SizedBox(),
+      ) /*: const SizedBox(),*/
     ]);
   }
 }
