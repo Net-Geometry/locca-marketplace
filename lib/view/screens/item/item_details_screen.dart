@@ -261,12 +261,13 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                 )))),
             )),
 
-            Builder(
-                builder: (context) {
+            GetBuilder<CartController>(
+                builder: (cartController) {
                   return Container(
                     width: 1170,
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     child: CustomButton(
+                      isLoading: cartController.isLoading,
                       buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
                           : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
                       onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () async {
@@ -276,7 +277,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               storeId: null, fromCart: false, cartList: [cartModel],
                             ));
                           }else {
-                            if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id)) {
+                            if (cartController.existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id)) {
                               Get.dialog(ConfirmationDialog(
                                 icon: Images.warning,
                                 title: 'are_you_sure_to_reset'.tr,
@@ -284,9 +285,9 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                     ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
                                 onYesPressed: () {
                                   Get.back();
-                                  Get.find<CartController>().clearCartOnline().then((success) async {
+                                  cartController.clearCartOnline().then((success) async {
                                     if(success) {
-                                      await Get.find<CartController>().addToCartOnline(cart!);
+                                      await cartController.addToCartOnline(cart!);
                                       // Get.find<CartController>().removeAllAndAddToCart(cartModel!);
                                       showCartSnackBar();
                                     }
@@ -296,10 +297,10 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                               ), barrierDismissible: false);
                             } else {
                               if(itemController.cartIndex == -1) {
-                               await Get.find<CartController>().addToCartOnline(cart!);
+                               await cartController.addToCartOnline(cart!);
                                 // Get.find<CartController>().addToCart(cartModel, itemController.cartIndex);
                               } else {
-                                await Get.find<CartController>().updateCartOnline(cart!);
+                                await cartController.updateCartOnline(cart!);
                               }
                               _key.currentState!.shake();
                               showCartSnackBar();

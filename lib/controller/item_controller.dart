@@ -483,9 +483,9 @@ class ItemController extends GetxController implements GetxService {
 
   void itemDirectlyAddToCart(Item? item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
 
-    if(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! || item!.moduleType == AppConstants.food) {
-
-      if (item!.foodVariations == null || (item.variations != null && item.variations!.isEmpty)) {
+    print('------check : ${item!.foodVariations == null } || ${(item.variations != null && item.variations!.isEmpty)}');
+    print('------check item : ${item.toJson()}');
+      if (item.foodVariations == null || (item.variations != null && item.variations!.isEmpty)) {
         double price = item.price!;
         double discount = item.discount!;
         double discountPrice = PriceConverter.convertWithDiscount(price, discount, item.discountType)!;
@@ -496,7 +496,7 @@ class ItemController extends GetxController implements GetxService {
         );
 
         OnlineCart onlineCart = OnlineCart(
-            null, isCampaign ? null : item.id, isCampaign ? item.id : null, discount.toString(),
+            null, isCampaign ? null : item.id, isCampaign ? item.id : null, price.toString(),
             '', null, Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? [] : null,
             1, [], [], [], 'Item',
         );
@@ -521,15 +521,17 @@ class ItemController extends GetxController implements GetxService {
           Get.find<CartController>().addToCartOnline(onlineCart);
           showCartSnackBar();
         }
-      } else {
+      } else if(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! || item.moduleType == AppConstants.food){
         ResponsiveHelper.isMobile(context) ? Get.bottomSheet(
           ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign),
           backgroundColor: Colors.transparent, isScrollControlled: true,
         ) : Get.dialog(
           Dialog(child: ItemBottomSheet(item: item, inStorePage: inStore, isCampaign: isCampaign)),
         );
+      } else {
+        Get.toNamed(RouteHelper.getItemDetailsRoute(item.id, inStore), arguments: ItemDetailsScreen(item: item, inStorePage: inStore));
       }
-    }
+
   }
 
 }

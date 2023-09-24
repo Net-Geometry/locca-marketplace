@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
@@ -149,13 +150,74 @@ class BestReviewedItemView extends StatelessWidget {
                                 ]),
                               ]),
                             ),
-                            Positioned(bottom: 0, right: 0, child: Container(
-                              height: 25, width: 25,
-                              decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                  color: Theme.of(context).primaryColor
-                              ),
-                              child: const Icon(Icons.add, size: 20, color: Colors.white),
+                            Positioned(bottom: 0, right: 0, child: GetBuilder<CartController>(
+                              builder: (cartController) {
+                                int cartQty = cartController.cartQuantity(itemList[index].id!);
+                                int cartIndex = cartController.isExistInCart(itemList[index].id, '', false, null);
+                                return cartQty != 0 ? Container(
+                                  decoration: BoxDecoration(
+                                    color: Theme.of(context).primaryColor,
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                  ),
+                                  child: Row(children: [
+                                    InkWell(
+                                      onTap: () {
+                                        if (cartController.cartList[cartIndex].quantity! > 1) {
+                                          cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
+                                        }else {
+                                          cartController.removeFromCart(cartIndex);
+                                        }
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                            color: Theme.of(context).cardColor,
+                                            shape: BoxShape.circle,
+                                            border: Border.all(color: Theme.of(context).primaryColor)
+                                        ),
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                        child: Icon(
+                                          Icons.remove, size: 16, color: Theme.of(context).primaryColor,
+                                        ),
+                                      ),
+                                    ),
+
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                                      child: Text(
+                                        cartQty.toString(),
+                                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                                      ),
+                                    ),
+
+                                    InkWell(
+                                      onTap: () {
+                                        cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).cardColor,
+                                          shape: BoxShape.circle,
+                                          border: Border.all(color: Theme.of(context).primaryColor),
+                                        ),
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                        child: Icon(
+                                          Icons.add, size: 16, color: Theme.of(context).primaryColor,
+                                        ),
+                                      ),
+                                    ),
+                                  ]),
+                                ) : InkWell(
+                                  onTap: () => Get.find<ItemController>().itemDirectlyAddToCart(itemList[index], context),
+                                  child: Container(
+                                    height: 25, width: 25,
+                                    decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
+                                        color: Theme.of(context).primaryColor
+                                    ),
+                                    child: const Icon(Icons.add, size: 20, color: Colors.white),
+                                  ),
+                                );
+                              }
                             )),
                           ]),
                         ),

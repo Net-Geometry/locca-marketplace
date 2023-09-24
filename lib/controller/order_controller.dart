@@ -211,7 +211,6 @@ class OrderController extends GetxController implements GetxService {
       informationControllerList.add(TextEditingController());
       informationFocusList.add(FocusNode());
     }
-
     update();
 
   }
@@ -257,7 +256,6 @@ class OrderController extends GetxController implements GetxService {
     }else{
       Get.dialog(PartialPayDialog(isPartialPay: false, totalPrice: totalPrice), useSafeArea: false,);
     }
-
     update();
     return true;
   }
@@ -310,9 +308,11 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void showRunningOrders(){
+  void showRunningOrders({bool canUpdate = true}){
     _showBottomSheet = !_showBottomSheet;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
   void pickRefundImage(bool isRemove) async {
@@ -330,7 +330,7 @@ class OrderController extends GetxController implements GetxService {
   //     _prescriptionImage = await NetworkInfo.compressImage(_prescriptionImage);
   //     _rawPrescription = await _prescriptionImage.readAsBytes();
   //   }
-  //   update();
+  //   update();print("update - 1");
   // }
 
   Future<void> getRefundReasons()async {
@@ -474,7 +474,7 @@ class OrderController extends GetxController implements GetxService {
     if(orderModel == null) {
       _isLoading = true;
       if(contactNumber != null) {
-        update();
+        // update();
       }
       Response response = await orderRepo.trackOrder(
         orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
@@ -547,7 +547,7 @@ class OrderController extends GetxController implements GetxService {
         }
       }
     }
-    update();
+    // update();print("update - 1");
 
     return orderID;
   }
@@ -587,12 +587,12 @@ class OrderController extends GetxController implements GetxService {
         Get.find<CartController>().clearCartList();
       }
       if(!Get.find<OrderController>().showBottomSheet){
-        Get.find<OrderController>().showRunningOrders();
+        Get.find<OrderController>().showRunningOrders(canUpdate: false);
       }
       if(Get.find<OrderController>().isDmTipSave){
         Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
       }
-      Get.find<OrderController>().stopLoader();
+      Get.find<OrderController>().stopLoader(canUpdate: false);
       HomeScreen.loadData(true);
       if(Get.find<OrderController>().paymentMethodIndex == 2) {
         if(GetPlatform.isWeb) {
@@ -609,8 +609,6 @@ class OrderController extends GetxController implements GetxService {
               orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName
           ));
         }
-      } else if(Get.find<OrderController>().paymentMethodIndex == 3) {
-
       } else {
         double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
         Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
@@ -623,7 +621,10 @@ class OrderController extends GetxController implements GetxService {
       }
       Get.find<OrderController>().clearPrevData(zoneID);
       Get.find<CouponController>().removeCouponData(false);
-      Get.find<OrderController>().updateTips(Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false);
+      Get.find<OrderController>().updateTips(
+        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0,
+        notify: false,
+      );
     }else {
       showCustomSnackBar(message);
     }
@@ -684,9 +685,11 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void stopLoader() {
+  void stopLoader({bool canUpdate = true}) {
     _isLoading = false;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
   void clearPrevData(int? zoneID) {
@@ -872,7 +875,6 @@ class OrderController extends GetxController implements GetxService {
     if(!fromDashboard) {
       await getExtraCharge(_distance);
     }
-
     update();
     return _distance;
   }

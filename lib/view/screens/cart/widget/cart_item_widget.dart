@@ -217,12 +217,7 @@ class CartItemWidget extends StatelessWidget {
                         if (cart.quantity! > 1) {
                           Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
                         }else {
-                          Get.find<CartController>().removeCartItemOnline(cart.id!).then((success) {
-                            if(success) {
-                              Get.find<CartController>().removeFromCart(cartIndex);
-                            }
-                          });
-
+                          Get.find<CartController>().removeFromCart(cartIndex);
                         }
                       },
                       isIncrement: false,
@@ -233,7 +228,7 @@ class CartItemWidget extends StatelessWidget {
                     QuantityButton(
                       onTap: () {
                         Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
-                        Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit );
+                        Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit);
                       },
                       isIncrement: true,
                     ),

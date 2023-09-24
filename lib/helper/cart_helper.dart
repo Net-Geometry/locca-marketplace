@@ -87,7 +87,7 @@ class CartHelper {
 
       cartList.add(
         CartModel(
-          cart.id, price, discountedPrice, cart.productVariation!, selectedFoodVariations, discountAmount, quantity,
+          cart.id, price, discountedPrice, cart.productVariation?? [], selectedFoodVariations, discountAmount, quantity,
           addOnIdList, addOnsList, false, stock, cart.item, quantityLimit,
         ),
       );
