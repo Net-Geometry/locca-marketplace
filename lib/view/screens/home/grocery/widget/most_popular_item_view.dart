@@ -14,7 +14,6 @@ class MostPopularItemView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const int cartQty = 0;
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -40,13 +39,13 @@ class MostPopularItemView extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                  itemCount: 10,
+                  itemCount: itemList!.length,
                   itemBuilder: (context, index) {
                     return Padding(
                       padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
                       child: ItemCard(
                         isPopularItem: true,
-                        item: Item(),
+                        item: itemList[index],
                       ),
                     );
                   },
