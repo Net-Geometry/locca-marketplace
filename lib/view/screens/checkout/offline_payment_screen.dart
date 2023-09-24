@@ -62,9 +62,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
         child: GetBuilder<OrderController>(
           builder: (orderController) {
             List<MethodInformations>? methodInformation = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations!;
-            // if(orderController.offlineMethodList != null && orderController.offlineMethodList!.isNotEmpty) {
-            //
-            // }
+
             return Column(children: [
               Expanded(child: SingleChildScrollView(
                 child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -83,12 +81,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                     child: PageView.builder(
                       onPageChanged: (int pageIndex) {
                         orderController.selectOfflineBank(pageIndex);
-                        orderController.informationControllerList = [];
-                        orderController.informationFocusList = [];
-                        for(int index=0; index<methodInformation.length; index++) {
-                          orderController.informationControllerList.add(TextEditingController());
-                          orderController.informationFocusList.add(FocusNode());
-                        }
+                        orderController.changesMethod();
                       },
                       scrollDirection: Axis.horizontal,
                         controller: pageController,

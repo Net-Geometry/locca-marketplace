@@ -201,6 +201,21 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
+  void changesMethod() {
+    List<MethodInformations>? methodInformation = offlineMethodList![selectedOfflineBankIndex].methodInformations!;
+
+    informationControllerList = [];
+    informationFocusList = [];
+
+    for(int index=0; index<methodInformation.length; index++) {
+      informationControllerList.add(TextEditingController());
+      informationFocusList.add(FocusNode());
+    }
+
+    update();
+
+  }
+
   Future<double?> applyPromoCode(dynamic value, double price, double discount, double addOns, double deliveryCharge, double totalPrice) async {
     if(value != null) {
       couponController.text = value.toString();

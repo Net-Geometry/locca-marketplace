@@ -48,7 +48,8 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   void _loadData(BuildContext context, bool reload) async {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false, contactNumber: widget.contactNumber).then((value) {
       if(widget.fromOfflinePayment) {
-        showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId));
+        Future.delayed(const Duration(seconds: 2), () => showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId)));
+        // showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId));
       }
     });
     Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
