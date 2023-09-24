@@ -79,7 +79,7 @@ class FlashSaleDetailsScreen extends StatelessWidget {
                     ),
                     physics: const BouncingScrollPhysics(),
                     shrinkWrap: true,
-                    itemCount: 10,
+                    itemCount: 17,
                     padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeDefault),
                     itemBuilder: (context, index) {
                       return Container(
