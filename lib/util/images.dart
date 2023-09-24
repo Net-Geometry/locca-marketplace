@@ -251,4 +251,5 @@ class Images {
   static const String sendUsMail = 'assets/image/send_us_mail.png';
   static const String contactUs = 'assets/image/contact_us.png';
   static const String findUsHere = 'assets/image/find_us_here.png';
+  static const String bannerBg = 'assets/image/banner_bg.png';
 }

@@ -76,6 +76,14 @@ class LocationController extends GetxController implements GetxService {
   GoogleMapController? get mapController => _mapController;
   bool? get showSearchField => _showSearchField;
 
+  double getRestaurantDistance(LatLng storeLatLng){
+    double distance = 0;
+    distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
+        double.parse(getUserAddress()!.latitude!), double.parse(getUserAddress()!.longitude!)) / 1000;
+
+    return distance;
+  }
+
   void hideShowSearch(){
     _showSearchField = !_showSearchField;
     update();

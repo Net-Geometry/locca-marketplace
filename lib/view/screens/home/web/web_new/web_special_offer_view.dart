@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_card.dart';
+import 'package:sixam_mart/view/base/card_design/item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class WebSpecialOfferView extends StatelessWidget {
@@ -42,8 +43,8 @@ class WebSpecialOfferView extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: const ItemCard(
-                      cartQty: cartQty,
+                    child: ItemCard(
+                      item: Item(),
                     ),
                   );
                 },

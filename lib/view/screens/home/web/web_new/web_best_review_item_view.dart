@@ -11,12 +11,13 @@ import 'package:sixam_mart/view/screens/home/grocery/widget/components/categorie
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class WebBestReviewItemView extends StatelessWidget {
-  WebBestReviewItemView({Key? key}) : super(key: key);
+  const WebBestReviewItemView({Key? key}) : super(key: key);
 
-  ScrollController scrollController = ScrollController();
 
   @override
   Widget build(BuildContext context) {
+    ScrollController scrollController = ScrollController();
+
     const int cartQty = 0;
     return Stack(children: [
       Container(

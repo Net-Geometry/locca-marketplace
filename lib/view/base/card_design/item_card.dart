@@ -11,11 +11,9 @@ import 'package:sixam_mart/view/base/hover/on_hover.dart';
 
 
 class ItemCard extends StatelessWidget {
-  //final Item item;
+  final Item? item;
   final bool isPopularItem;
-  const ItemCard({Key? key, required this.cartQty, /*required this.item, */this.isPopularItem = false}) : super(key: key);
-
-  final int cartQty;
+  const ItemCard({Key? key, required this.item, this.isPopularItem = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -90,7 +88,7 @@ class ItemCard extends StatelessWidget {
                     //TODO: Place Add to cart button
                     Positioned(
                         bottom: 10, right: 20,
-                        child: cartQty == 1 ? Container(
+                        child: false ? Container(
                           height: 24, width: 24,
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
@@ -122,7 +120,7 @@ class ItemCard extends StatelessWidget {
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                               child: Text(
-                                cartQty.toString(),
+                                '1',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
                               ),
                             ),
