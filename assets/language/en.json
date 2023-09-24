@@ -1108,6 +1108,8 @@
   "beauty" : "Beauty",
   "men_fashion" : "Men's Fashion",
   "women_fashion" : "Women’s Fashion",
-  "electronics" : "Electronics"
+  "electronics" : "Electronics",
+  "on_all_products" : "on All Products",
+  "after_minimum_purchase" : "after Minimum Purchase"
 
 }
