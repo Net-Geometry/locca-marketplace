@@ -1,8 +1,7 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/flash_sale_card.dart';
@@ -31,12 +30,14 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
         Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           child: Row(children: [
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            InkWell(
+              onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen()),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-              Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-            ],
+                Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+              ]),
             ),
             const Spacer(),
 

@@ -39,6 +39,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
@@ -150,6 +151,7 @@ class RouteHelper {
   static const String taxiCouponScreen = '/taxi-coupon-screen';
   static const String digitalPaymentScreen = '/digital-payment-screen';
   static const String offlinePaymentScreen = '/offline-payment-screen';
+  static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -312,6 +314,7 @@ class RouteHelper {
     String data = base64Encode(encoded);
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
   }
+  static String getFlashSaleDetailsScreen() => flashSaleDetailsScreen;
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -537,6 +540,7 @@ class RouteHelper {
       );
     },
     ),
+    GetPage(name: flashSaleDetailsScreen, page: () => const FlashSaleDetailsScreen()),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {
@@ -551,4 +555,6 @@ class RouteHelper {
         : (Get.find<LocationController>().getUserAddress() == null && !byPuss)
         ? AccessLocationScreen(fromSignUp: false, fromHome: false, route: Get.currentRoute) : navigateTo;
   }
+
+
 }

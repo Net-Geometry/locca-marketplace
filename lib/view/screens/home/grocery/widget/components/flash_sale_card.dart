@@ -57,12 +57,12 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
       animation: _pageController,
       builder: (context, child) {
         double value = 0.0;
-        print("===============" "${_pageController.position.haveDimensions}/index $index");
-
-        value = index.toDouble() - (_pageController.page ?? 0);
-        value = (value * 0.038).clamp(-1, 1);
-        if (kDebugMode) {
-          print("value $value index $index");
+        if (_pageController.position.haveDimensions) {
+          value = index.toDouble() - (_pageController.page ?? 0);
+          value = (value * 0.038).clamp(-1, 1);
+          if (kDebugMode) {
+            print("value $value index $index");
+          }
         }
         return Transform.rotate(
             angle: pi * value,
