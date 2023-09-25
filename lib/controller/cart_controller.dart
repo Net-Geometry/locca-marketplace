@@ -160,8 +160,8 @@ class CartController extends GetxController implements GetxService {
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().setExistInCart(Get.find<ItemController>().item, notify: true);
     }
-    calculationCart();
-    update();
+    // calculationCart();
+    // update();
 
   }
 

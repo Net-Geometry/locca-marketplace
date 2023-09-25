@@ -137,7 +137,7 @@ class ItemController extends GetxController implements GetxService {
       Response response = await itemRepo.getRecommendedItemList(type);
       if (response.statusCode == 200) {
         _recommendedItemList = [];
-        response.body['items'].forEach((item) => _recommendedItemList!.add(item));
+        _recommendedItemList!.addAll(ItemModel.fromJson(response.body).items!);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -505,9 +505,9 @@ class ItemController extends GetxController implements GetxService {
 
   void itemDirectlyAddToCart(Item? item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
 
-    print('------check : ${item!.foodVariations == null } || ${(item.variations != null && item.variations!.isEmpty)}');
+    print('------check : (${(item!.foodVariations != null && item.foodVariations!.isEmpty)} && ${item.moduleType == AppConstants.food}) || (${(item.variations != null && item.variations!.isEmpty)} && ${item.moduleType != AppConstants.food})');
     print('------check item : ${item.toJson()}');
-      if (item.foodVariations == null || (item.variations != null && item.variations!.isEmpty)) {
+      if (((item.foodVariations != null && item.foodVariations!.isEmpty) && item.moduleType == AppConstants.food) || (item.variations != null && item.variations!.isEmpty && item.moduleType != AppConstants.food)) {
         double price = item.price!;
         double discount = item.discount!;
         double discountPrice = PriceConverter.convertWithDiscount(price, discount, item.discountType)!;

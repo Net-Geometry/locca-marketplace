@@ -63,58 +63,61 @@ class ItemThatYouLoveCard extends StatelessWidget {
                     builder: (cartController) {
                       int cartQty = cartController.cartQuantity(item.id!);
                       int cartIndex = cartController.isExistInCart(item.id, '', false, null);
-                      return cartQty != 0 ? Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                      return cartQty != 0 ? Center(
+                        child: Container(
+                          width: 100,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                          ),
+                          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            InkWell(
+                              onTap: () {
+                                if (cartController.cartList[cartIndex].quantity! > 1) {
+                                  cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
+                                }else {
+                                  cartController.removeFromCart(cartIndex);
+                                }
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Theme.of(context).primaryColor),
+                                ),
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                child: Icon(
+                                  Icons.remove, size: 16, color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                            ),
+
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                              child: Text(
+                                cartQty.toString(),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                              ),
+                            ),
+
+                            InkWell(
+                              onTap: () {
+                                cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
+                              },
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).cardColor,
+                                  shape: BoxShape.circle,
+                                  border: Border.all(color: Theme.of(context).primaryColor),
+                                ),
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                child: Icon(
+                                  Icons.add, size: 16, color: Theme.of(context).primaryColor,
+                                ),
+                              ),
+                            ),
+                          ]),
                         ),
-                        child: Row(children: [
-                          InkWell(
-                            onTap: () {
-                              if (cartController.cartList[cartIndex].quantity! > 1) {
-                                cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
-                              }else {
-                                cartController.removeFromCart(cartIndex);
-                              }
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Theme.of(context).primaryColor),
-                              ),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Icon(
-                                Icons.remove, size: 16, color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                          ),
-
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                            child: Text(
-                              cartQty.toString(),
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                            ),
-                          ),
-
-                          InkWell(
-                            onTap: () {
-                              cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Theme.of(context).primaryColor),
-                              ),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Icon(
-                                Icons.add, size: 16, color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                          ),
-                        ]),
                       ) : Center(
                         child: InkWell(
                           onTap: () => Get.find<ItemController>().itemDirectlyAddToCart(item, context),
