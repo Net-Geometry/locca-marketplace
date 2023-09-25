@@ -256,7 +256,15 @@ class _FooterViewState extends State<FooterView> {
                           Text('send_us_mail'.tr, style: robotoBold),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                          Text('contact@example.com', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          InkWell(
+                            onTap: () async {
+                              String url = 'mailto:${_config!.email ?? ''}';
+                              if(await canLaunchUrlString(url)) {
+                                _launchURL(url);
+                              }
+                            },
+                            child: Text(_config!.email ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          ),
 
                         ]),
 
@@ -285,7 +293,7 @@ class _FooterViewState extends State<FooterView> {
                           Text('contact_us'.tr, style: robotoBold),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                          Text('+90-327-5345543', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          Text(_config!.phone ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
 
                         ]),
 
@@ -317,10 +325,10 @@ class _FooterViewState extends State<FooterView> {
                           SizedBox(
                             width: 200,
                             child: Text(
-                                '510 Kampong Bahru Rd Singapore 099446',
-                                textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-                                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
-
+                              _config!.address ?? '',
+                              textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
+                            ),
                           ),
 
                         ]),

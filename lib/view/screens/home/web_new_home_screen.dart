@@ -142,16 +142,16 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
               isFood ? const SizedBox() : const WebSummerCampaignBannerView(),
 
-              /*GetBuilder<StoreController>(builder: (storeController) {
+              GetBuilder<StoreController>(builder: (storeController) {
                 return Column(children: [
                   storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
                       : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
 
                   SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),*/
+              }),
 
-              /*GetBuilder<CampaignController>(builder: (campaignController) {
+              GetBuilder<CampaignController>(builder: (campaignController) {
                 return Column(children: [
                   campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
                       : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
@@ -159,34 +159,34 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
 
                 ]);
-              }),*/
+              }),
 
-              /*GetBuilder<ItemController>(builder: (itemController) {
+              GetBuilder<ItemController>(builder: (itemController) {
                 return Column(children: [
                   itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
                       : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
 
                   SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
                 ]);
-              }),*/
+              }),
 
-              /*GetBuilder<StoreController>(builder: (storeController) {
+              GetBuilder<StoreController>(builder: (storeController) {
                 return Column(children: [
                   storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
                       : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
 
                   SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),*/
+              }),
 
-              /*GetBuilder<ItemController>(builder: (itemController) {
+              GetBuilder<ItemController>(builder: (itemController) {
                 return Column(children: [
                   itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
                       : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
 
                   SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
                 ]);
-              }),*/
+              }),
 
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
