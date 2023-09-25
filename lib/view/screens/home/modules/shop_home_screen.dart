@@ -35,8 +35,8 @@ class ShopHomeScreen extends StatelessWidget {
       JustForYouView(),
       FeaturedCategoriesView(),
       StoreWiseBannerView(),
-      ItemThatYouLoveView(),
-      NewOnMartView(),
+      ItemThatYouLoveView(forShop: true,),
+      NewOnMartView(isShop: true,isPharmacy: false),
       PromotionalBannerView(),
     ]);
   }

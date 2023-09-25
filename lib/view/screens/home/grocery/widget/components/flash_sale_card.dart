@@ -17,11 +17,17 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
 
   late PageController _pageController;
   final int _currentPage = 1;
+  bool isFirstTime = false;
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
+
+    Future.delayed(const Duration(seconds: 1), () {
+      setState(() {});
+    });
+
   }
 
   @override
@@ -36,39 +42,29 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
         AspectRatio(
           aspectRatio: 1.6,
           child: PageView.builder(
-            //padEnds: false,
               itemCount: 10,
               allowImplicitScrolling: true,
               physics: const ClampingScrollPhysics(),
               controller: _pageController,
               itemBuilder: (context, index) {
                 return Container(
-                    margin: EdgeInsets.zero,
-                    //color: Colors.blue,
-                    child: carouselView(index));
+                  margin: EdgeInsets.zero,
+                  child: AnimatedBuilder(
+                    animation: _pageController,
+                    builder: (context, child) {
+                      double value = 0.0;
+                      value = index.toDouble() - (_pageController.page ?? 0);
+                      value = (value * 0.038).clamp(-1, 1);
+                      return Transform.rotate(
+                          angle: pi * value,
+                          child: carouselCard(index)
+                      );
+                    },
+                  ),
+                );
               }),
         )
       ],
-    );
-  }
-
-  Widget carouselView(int index) {
-    return AnimatedBuilder(
-      animation: _pageController,
-      builder: (context, child) {
-        double value = 0.0;
-        if (_pageController.position.haveDimensions) {
-          value = index.toDouble() - (_pageController.page ?? 0);
-          value = (value * 0.038).clamp(-1, 1);
-          if (kDebugMode) {
-            print("value $value index $index");
-          }
-        }
-        return Transform.rotate(
-            angle: pi * value,
-            child: carouselCard(index)
-        );
-      },
     );
   }
 

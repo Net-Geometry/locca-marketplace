@@ -22,10 +22,10 @@ class FoodHomeScreen extends StatelessWidget {
       SpecialOfferView(),
       BestReviewedItemView(),
       BestStoreNearbyView(),
-      ItemThatYouLoveView(),
+      ItemThatYouLoveView(forShop: false),
       MostPopularItemView(),
       JustForYouView(),
-      NewOnMartView(),
+      NewOnMartView(isNewStore: true, isPharmacy: false, isShop: false),
     ]);
   }
 }

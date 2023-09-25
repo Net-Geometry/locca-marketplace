@@ -32,6 +32,7 @@ class ItemController extends GetxController implements GetxService {
   // Latest products
   List<Item>? _popularItemList;
   List<Item>? _reviewedItemList;
+  List<Item>? _recommendedItemList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -52,6 +53,7 @@ class ItemController extends GetxController implements GetxService {
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
+  List<Item>? get recommendedItemList => _recommendedItemList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -116,6 +118,26 @@ class ItemController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _reviewedItemList = [];
         _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _isLoading = false;
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getRecommendedItemList(bool reload, String type, bool notify) async {
+    if(reload) {
+      _recommendedItemList = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_recommendedItemList == null || reload) {
+      Response response = await itemRepo.getRecommendedItemList(type);
+      if (response.statusCode == 200) {
+        _recommendedItemList = [];
+        _recommendedItemList!.addAll(ItemModel.fromJson(response.body).items!);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
@@ -483,9 +505,9 @@ class ItemController extends GetxController implements GetxService {
 
   void itemDirectlyAddToCart(Item? item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
 
-    print('------check : ${item!.foodVariations == null } || ${(item.variations != null && item.variations!.isEmpty)}');
+    print('------check : (${(item!.foodVariations != null && item.foodVariations!.isEmpty)} && ${item.moduleType == AppConstants.food}) || (${(item.variations != null && item.variations!.isEmpty)} && ${item.moduleType != AppConstants.food})');
     print('------check item : ${item.toJson()}');
-      if (item.foodVariations == null || (item.variations != null && item.variations!.isEmpty)) {
+      if (((item.foodVariations != null && item.foodVariations!.isEmpty) && item.moduleType == AppConstants.food) || (item.variations != null && item.variations!.isEmpty && item.moduleType != AppConstants.food)) {
         double price = item.price!;
         double discount = item.discount!;
         double discountPrice = PriceConverter.convertWithDiscount(price, discount, item.discountType)!;

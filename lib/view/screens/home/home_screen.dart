@@ -21,34 +21,16 @@ import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:sixam_mart/view/screens/home/modules/food_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/grocery_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/basic_medicine_nearby_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/common_condition_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/store_wise_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/best_reviewed_item_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/best_store_nearby_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/promo_code_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/item_that_you_love_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/just_for_you_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/most_popular_item_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/new_on_mart_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/middle_section_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/special_offer_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -65,6 +47,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getPopularItemList(reload, 'all', false);
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
       Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
+      Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<StoreController>().getStoreList(1, reload);
     }
     if(Get.find<AuthController>().isLoggedIn()) {
@@ -274,8 +257,8 @@ class _HomeScreenState extends State<HomeScreen> {
                       // const CategoryView(),
                       // const PopularStoreView(isPopular: true, isFeatured: false),
                       // const ItemCampaignView(),
-                      const PopularItemView(isPopular: true),
-                      // const PopularStoreView(isPopular: false, isFeatured: false),
+                      // const PopularItemView(isPopular: true),
+                      const PopularStoreView(isPopular: false, isFeatured: false),
                       // const PopularItemView(isPopular: false),
 
                       Padding(

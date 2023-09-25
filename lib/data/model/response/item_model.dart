@@ -23,6 +23,16 @@ class ItemModel {
         }
       });
     }
+    if (json['items'] != null) {
+      items = [];
+      json['items'].forEach((v) {
+        if(v['module_type'] == null || !Get.find<SplashController>().getModuleConfig(v['module_type']).newVariation!
+            || v['variations'] == null || v['variations'].isEmpty
+            || (v['food_variations'] != null && v['food_variations'].isNotEmpty)) {
+          items!.add(Item.fromJson(v));
+        }
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {

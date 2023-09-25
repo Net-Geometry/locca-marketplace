@@ -16,7 +16,7 @@ class SpecialOfferView extends StatefulWidget {
 class _SpecialOfferViewState extends State<SpecialOfferView> {
   @override
   Widget build(BuildContext context) {
-    const int cartQty = 0;
+    List<Item>? specialItemList = [];
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
       child: Container(
@@ -37,7 +37,7 @@ class _SpecialOfferViewState extends State<SpecialOfferView> {
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-              itemCount: 10,
+              itemCount: specialItemList.length,
               itemBuilder: (context, index) {
                 return Padding(
                   padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
