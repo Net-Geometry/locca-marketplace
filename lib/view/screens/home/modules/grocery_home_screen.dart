@@ -164,7 +164,7 @@ class GroceryHomeScreen extends StatelessWidget {
               const JustForYouView(),
               const ItemThatYouLoveView(forShop: false),
               const PromoCodeBannerView(),
-              const NewOnMartView(),
+              const NewOnMartView(isPharmacy: false, isShop: false),
               const PromotionalBannerView(),
               //const ItemCampaignView1(),
               //const BestReviewedItemView(),

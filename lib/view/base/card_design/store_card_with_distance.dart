@@ -25,6 +25,9 @@ class StoreCardWithDistance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double distance = Get.find<LocationController>().getRestaurantDistance(
+      LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
+    );
     return Padding(
       padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
       child: Stack(
@@ -127,9 +130,7 @@ class StoreCardWithDistance extends StatelessWidget {
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                             Text(
-                              '${Get.find<LocationController>().getRestaurantDistance(
-                              LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
-                              ).toStringAsFixed(2)} ${'km'.tr}',
+                              '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
                               style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall),
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),

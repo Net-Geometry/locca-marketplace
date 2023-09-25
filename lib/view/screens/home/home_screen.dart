@@ -30,6 +30,7 @@ import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -257,7 +258,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       // const PopularStoreView(isPopular: true, isFeatured: false),
                       // const ItemCampaignView(),
                       // const PopularItemView(isPopular: true),
-                      // const PopularStoreView(isPopular: false, isFeatured: false),
+                      const PopularStoreView(isPopular: false, isFeatured: false),
                       // const PopularItemView(isPopular: false),
 
                       Padding(
