@@ -122,6 +122,7 @@ class AppConstants {
   static const String storeBannersUri = '/api/v1/banners/';
   static const String recommendedItemsUri = '/api/v1/items/recommended?filter=';
   static const String visitAgainStoreUri = '/api/v1/customer/visit-again';
+  static const String discountedItemsUri = '/api/v1/items/discounted';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

@@ -10,7 +10,9 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/base/card_design/item_card.dart';
 
 class MostPopularItemView extends StatelessWidget {
-  const MostPopularItemView({Key? key}) : super(key: key);
+  final bool isFood;
+  final bool isShop;
+  const MostPopularItemView({Key? key, required this.isFood, required this.isShop}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -39,13 +41,15 @@ class MostPopularItemView extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                  itemCount: itemList!.length,
+                  itemCount: itemList.length,
                   itemBuilder: (context, index) {
                     return Padding(
                       padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
                       child: ItemCard(
                         isPopularItem: true,
                         item: itemList[index],
+                        isShop: isShop,
+                        isFood: isFood,
                       ),
                     );
                   },

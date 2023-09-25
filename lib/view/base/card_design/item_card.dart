@@ -23,13 +23,12 @@ import 'package:sixam_mart/view/base/organic_tag.dart';
 class ItemCard extends StatelessWidget {
   final Item item;
   final bool isPopularItem;
-  const ItemCard({Key? key, required this.item, this.isPopularItem = false}) : super(key: key);
+  final bool isFood;
+  final bool isShop;
+  const ItemCard({Key? key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
-    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
-
     double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
     String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
 
@@ -50,9 +49,14 @@ class ItemCard extends StatelessWidget {
                 flex: 5,
                 child: Stack(children: [
                   Padding(
-                    padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall, left: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall),
+                    padding: EdgeInsets.only(top: isPopularItem ? Dimensions.paddingSizeExtraSmall : 0, left: isPopularItem ? Dimensions.paddingSizeExtraSmall : 0, right: isPopularItem ? Dimensions.paddingSizeExtraSmall : 0),
                     child: ClipRRect(
-                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusLarge)),
+                      borderRadius: BorderRadius.only(
+                        topLeft: const Radius.circular(Dimensions.radiusLarge),
+                        topRight: const Radius.circular(Dimensions.radiusLarge),
+                        bottomLeft: Radius.circular(isPopularItem ? Dimensions.radiusLarge : 0),
+                        bottomRight: Radius.circular(isPopularItem ? Dimensions.radiusLarge : 0),
+                      ),
                       child: CustomImage(
                         placeholder: Images.placeholder,
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
@@ -86,9 +90,7 @@ class ItemCard extends StatelessWidget {
                     freeDelivery: false,
                   ),
 
-                  Get.find<ItemController>().isAvailable(item) ? const SizedBox() : const NotAvailableWidget(),
-
-                  OrganicTag(item: item, placeInImage: true),
+                  OrganicTag(item: item, placeInImage: false),
 
                   Positioned(
                     bottom: 10, right: 20,
@@ -159,8 +161,10 @@ class ItemCard extends StatelessWidget {
                       );
                     }),
                   ),
-                ],
-                ),
+
+                  Get.find<ItemController>().isAvailable(item) ? const SizedBox() : NotAvailableWidget(radius: Dimensions.radiusLarge, isAllSideRound: isPopularItem),
+
+                ]),
               ),
 
               Expanded(

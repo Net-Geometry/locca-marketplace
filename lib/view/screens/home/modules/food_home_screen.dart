@@ -19,11 +19,11 @@ class FoodHomeScreen extends StatelessWidget {
       BannerView(isFeatured: false),
       CategoryView(),
       VisitAgainView(fromFood: true),
-      SpecialOfferView(),
+      SpecialOfferView(isFood: true, isShop: false),
       BestReviewedItemView(),
       BestStoreNearbyView(),
       ItemThatYouLoveView(forShop: false),
-      MostPopularItemView(),
+      MostPopularItemView(isFood: true, isShop: false),
       JustForYouView(),
       NewOnMartView(isNewStore: true, isPharmacy: false, isShop: false),
     ]);

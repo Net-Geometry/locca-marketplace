@@ -117,18 +117,32 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
               const WebVisitAgainView(),
 
-              isPharmacy ? const WebBasicMedicineNearbyView() : isShop ? const WebMostPopularItemView() : const WebSpecialOfferView(),
+              isPharmacy ? const WebBasicMedicineNearbyView()
+                  : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false,)
+                  : const WebSpecialOfferView(),
 
-              (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView() : isFood ? WebBestReviewItemView() : const WebBestStoreNearbyView(),
+              (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()
+                  : isFood ? const WebBestReviewItemView()
+                  : const WebBestStoreNearbyView(),
 
-              isPharmacy ? const WebBestStoreNearbyView() : isFood ? const WebNewOnView() : isShop ? const WebSpecialOfferView() : const WebMostPopularItemView(),
+              isPharmacy ? const WebBestStoreNearbyView()
+                  : isFood ? const WebNewOnView()
+                  : isShop ? const WebSpecialOfferView()
+                  : const WebMostPopularItemView(isFood: false, isShop: false),
 
-              isPharmacy ? const WebJustForYouView() : isFood ? const WebItemThatYouLoveView() : isShop ? WebBestReviewItemView() : GetBuilder<BannerController>(builder: (bannerController) {
-                return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
-                    : bannerController.bannerImageList!.isEmpty ? const SizedBox() : WebMostPopularItemBannerView(bannerController: bannerController);
+              isPharmacy ? const WebJustForYouView()
+                  : isFood ? const WebItemThatYouLoveView()
+                  : isShop ? const WebBestReviewItemView()
+                  : GetBuilder<BannerController>(builder: (bannerController) {
+                    return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
+                    : bannerController.bannerImageList!.isEmpty ? const SizedBox()
+                        : WebMostPopularItemBannerView(bannerController: bannerController);
               }),
 
-              isPharmacy ? const WebNewOnView() : isFood ? const WebMostPopularItemView() : isShop ? const WebJustForYouView() : WebBestReviewItemView(),
+              isPharmacy ? const WebNewOnView()
+                  : isFood ? const WebMostPopularItemView(isFood: true, isShop: false)
+                  : isShop ? const WebJustForYouView()
+                  : const WebBestReviewItemView(),
 
               (isPharmacy || isShop) ? const WebCommonConditionView() : isFood ? const WebJustForYouView() : const WebBestReviewItemBannerView(),
 

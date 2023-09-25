@@ -19,6 +19,10 @@ class ItemRepo extends GetxService {
     return await apiClient.getData('${AppConstants.recommendedItemsUri}$type&limit=30');
   }
 
+  Future<Response> getDiscountedItemList() async {
+    return await apiClient.getData('${AppConstants.discountedItemsUri}?offset=1&limit=50');
+  }
+
   Future<Response> submitReview(ReviewBody reviewBody) async {
     return await apiClient.postData(AppConstants.reviewUri, reviewBody.toJson());
   }

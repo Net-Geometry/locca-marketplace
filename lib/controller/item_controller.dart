@@ -33,6 +33,7 @@ class ItemController extends GetxController implements GetxService {
   List<Item>? _popularItemList;
   List<Item>? _reviewedItemList;
   List<Item>? _recommendedItemList;
+  List<Item>? _discountedItemList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -54,6 +55,7 @@ class ItemController extends GetxController implements GetxService {
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
+  List<Item>? get discountedItemList => _discountedItemList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -138,6 +140,26 @@ class ItemController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _recommendedItemList = [];
         _recommendedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _isLoading = false;
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getDiscountedItemList(bool reload, bool notify) async {
+    if(reload) {
+      _discountedItemList = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_discountedItemList == null || reload) {
+      Response response = await itemRepo.getDiscountedItemList();
+      if (response.statusCode == 200) {
+        _discountedItemList = [];
+        _discountedItemList!.addAll(ItemModel.fromJson(response.body).items!);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);

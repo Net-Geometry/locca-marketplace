@@ -8,7 +8,9 @@ import 'package:sixam_mart/view/base/card_design/item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class WebMostPopularItemView extends StatefulWidget {
-  const WebMostPopularItemView({Key? key}) : super(key: key);
+  final bool isFood;
+  final bool isShop;
+  const WebMostPopularItemView({Key? key, required this.isFood, required this.isShop}) : super(key: key);
 
   @override
   State<WebMostPopularItemView> createState() => _WebMostPopularItemViewState();
@@ -53,6 +55,8 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
                   child: ItemCard(
                     isPopularItem: true,
                     item: Item(),
+                    isFood: widget.isFood,
+                    isShop: widget.isShop,
                   ),
                 );
               },
