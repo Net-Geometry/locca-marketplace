@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -20,39 +23,41 @@ class WebJustForYouView extends StatelessWidget {
             child: Text('just_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
-          SizedBox(
-            height: 185, width: Get.width,
-            child: ListView.builder(
-              controller: scrollController,
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                  child: OnHover(
-                    isItem: true,
-                    child: Container(
-                      height: 185, width: 185,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        child: /*const CustomImage(
-                          image: '',
-                          fit: BoxFit.cover, height: 185, width: 185,
-                        ),*/
-                        Image.network('https://picsum.photos/185/185?random=$index', fit: BoxFit.cover, height: 185, width: 185),
+          GetBuilder<CampaignController>(builder: (campaignController) {
+            return SizedBox(
+              height: 185, width: Get.width,
+              child: campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty ? ListView.builder(
+                controller: scrollController,
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                itemCount: campaignController.itemCampaignList!.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                    child: OnHover(
+                      isItem: true,
+                      child: Container(
+                        height: 185, width: 185,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
+                                '/${campaignController.itemCampaignList![index].image}',
+                            fit: BoxFit.cover, height: 185, width: 185,
+                          ),
+                        ),
                       ),
                     ),
-                  ),
-                );
-              },
-            ),
-          ),
+                  );
+                },
+              ) : WebJustForYouShimmerView(campaignController: campaignController),
+            );
+          }),
         ]),
 
       Positioned(
@@ -62,5 +67,36 @@ class WebJustForYouView extends StatelessWidget {
         ),
       ),
     ]);
+  }
+}
+
+class WebJustForYouShimmerView extends StatelessWidget {
+  final CampaignController campaignController;
+  const WebJustForYouShimmerView({Key? key, required this.campaignController}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      itemCount: 8,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: Container(
+              height: 185, width: 185,
+              decoration: BoxDecoration(
+                color: Colors.grey.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }

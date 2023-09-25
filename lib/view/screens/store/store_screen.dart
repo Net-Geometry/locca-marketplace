@@ -143,7 +143,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   ))),
                 ),
               ) : SliverAppBar(
-                expandedHeight: 250, toolbarHeight: 100,
+                expandedHeight: 300, toolbarHeight: 100,
                 pinned: true, floating: false, elevation: 0.5,
                 backgroundColor: Theme.of(context).cardColor,
                 leading: IconButton(
@@ -162,126 +162,150 @@ class _StoreScreenState extends State<StoreScreen> {
                   title: CustomizableSpaceBar(
                     builder: (context, scrollingRate) {
                       return Container(
-                        height: 100,
-                        color: Theme.of(context).cardColor,
-                        child: Container(
-                          color: Theme.of(context).cardColor.withOpacity(scrollingRate),
-                          padding: EdgeInsets.only(
-                            bottom: 0,
-                            left: Get.find<LocalizationController>().isLtr ? 40 * scrollingRate : 0,
-                            right: Get.find<LocalizationController>().isLtr ? 0 : 40 * scrollingRate,
-                          ),
-                          child: Align(
-                            alignment: Alignment.bottomLeft,
-                            child: Container(
-                              height: 100, color: Theme.of(context).cardColor.withOpacity(scrollingRate == 0.0 ? 1 : 0),
-                              padding: EdgeInsets.only(
-                                left: Get.find<LocalizationController>().isLtr ? 20 : 0,
-                                right: Get.find<LocalizationController>().isLtr ? 0 : 20,
+                        height: store!.discount != null ? 145 : 100,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+                        ),
+                        child: Column(
+                          children: [
+                            store.discount != null ? Container(
+                              width: double.infinity,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor.withOpacity(1 - scrollingRate),
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
                               ),
-                              child: Row(children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  child: Stack(children: [
-                                    CustomImage(
-                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store!.logo}',
-                                      height: 60 - (scrollingRate * 15), width: 70 - (scrollingRate * 15), fit: BoxFit.cover,
-                                    ),
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                              child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
+                                  : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
+                                  '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
+                                  ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
+                                  '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
+                              ),
+                            ) : const SizedBox(),
 
-                                    storeController.isStoreOpenNow(store.active!, store.schedules) ? const SizedBox() : Positioned(
-                                      bottom: 0, left: 0, right: 0,
-                                      child: Container(
-                                        height: 30,
-                                        alignment: Alignment.center,
-                                        decoration: BoxDecoration(
-                                          borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusSmall)),
-                                          color: Colors.black.withOpacity(0.6),
+                            Container(
+                              color: Theme.of(context).cardColor.withOpacity(scrollingRate),
+                              padding: EdgeInsets.only(
+                                bottom: 0,
+                                left: Get.find<LocalizationController>().isLtr ? 40 * scrollingRate : 0,
+                                right: Get.find<LocalizationController>().isLtr ? 0 : 40 * scrollingRate,
+                              ),
+                              child: Align(
+                                alignment: Alignment.bottomLeft,
+                                child: Container(
+                                  height: 100, color: Theme.of(context).cardColor.withOpacity(scrollingRate == 0.0 ? 1 : 0),
+                                  padding: EdgeInsets.only(
+                                    left: Get.find<LocalizationController>().isLtr ? 20 : 0,
+                                    right: Get.find<LocalizationController>().isLtr ? 0 : 20,
+                                  ),
+                                  child: Row(children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                      child: Stack(children: [
+                                        CustomImage(
+                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store!.logo}',
+                                          height: 60 - (scrollingRate * 15), width: 70 - (scrollingRate * 15), fit: BoxFit.cover,
                                         ),
-                                        child: Text(
-                                          'closed_now'.tr, textAlign: TextAlign.center,
-                                          style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
+
+                                        storeController.isStoreOpenNow(store.active!, store.schedules) ? const SizedBox() : Positioned(
+                                          bottom: 0, left: 0, right: 0,
+                                          child: Container(
+                                            height: 30,
+                                            alignment: Alignment.center,
+                                            decoration: BoxDecoration(
+                                              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusSmall)),
+                                              color: Colors.black.withOpacity(0.6),
+                                            ),
+                                            child: Text(
+                                              'closed_now'.tr, textAlign: TextAlign.center,
+                                              style: robotoRegular.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeSmall),
+                                            ),
+                                          ),
+                                        ),
+                                      ]),
+                                    ),
+                                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                    Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,mainAxisAlignment: MainAxisAlignment.center, children: [
+                                      Row(children: [
+                                        Expanded(child: Text(
+                                          store.name!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge - (scrollingRate * 3), color: Theme.of(context).textTheme.bodyMedium!.color),
+                                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        )),
+                                        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                      ]),
+                                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                                      Text(
+                                        store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
+                                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor),
+                                      ),
+                                      SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
+                                      Row(children: [
+                                        Text('minimum_order'.tr, style: robotoRegular.copyWith(
+                                          fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor,
+                                        )),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                        Text(
+                                          PriceConverter.convertPrice(store.minimumOrder), textDirection: TextDirection.ltr,
+                                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).primaryColor),
+                                        ),
+                                      ]),
+                                    ])),
+
+                                    GetBuilder<WishListController>(builder: (wishController) {
+                                      bool isWished = wishController.wishStoreIdList.contains(store!.id);
+                                      return InkWell(
+                                        onTap: () {
+                                          if(Get.find<AuthController>().isLoggedIn()) {
+                                            isWished ? wishController.removeFromWishList(store!.id, true)
+                                                : wishController.addToWishList(null, store, true);
+                                          }else {
+                                            showCustomSnackBar('you_are_not_logged_in'.tr);
+                                          }
+                                        },
+                                        child: Container(
+                                          decoration: BoxDecoration(
+                                            color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                          ),
+                                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                          child: Icon(
+                                            isWished ? Icons.favorite : Icons.favorite_border,
+                                            color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                                            size: 24  - (scrollingRate * 4),
+                                          ),
+                                        ),
+                                      );
+                                    }),
+                                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                    InkWell(
+                                      onTap: (){
+                                        String shareUrl = '${AppConstants.webHostedUrl}${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
+                                        Share.share(shareUrl);
+                                      },
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        ),
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                        child: Icon(
+                                          Icons.share, size: 24  - (scrollingRate * 4),
                                         ),
                                       ),
                                     ),
-                                  ]),
-                                ),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,mainAxisAlignment: MainAxisAlignment.center, children: [
-                                  Row(children: [
-                                    Expanded(child: Text(
-                                      store.name!, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge - (scrollingRate * 3), color: Theme.of(context).textTheme.bodyMedium!.color),
-                                      maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    )),
                                     const SizedBox(width: Dimensions.paddingSizeSmall),
 
                                   ]),
-                                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                                  Text(
-                                    store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
-                                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor),
-                                  ),
-                                  SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0),
-                                  Row(children: [
-                                    Text('minimum_order'.tr, style: robotoRegular.copyWith(
-                                      fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).disabledColor,
-                                    )),
-                                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                    Text(
-                                      PriceConverter.convertPrice(store.minimumOrder), textDirection: TextDirection.ltr,
-                                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall - (scrollingRate * 2), color: Theme.of(context).primaryColor),
-                                    ),
-                                  ]),
-                                ])),
-
-                                GetBuilder<WishListController>(builder: (wishController) {
-                                  bool isWished = wishController.wishStoreIdList.contains(store!.id);
-                                  return InkWell(
-                                    onTap: () {
-                                      if(Get.find<AuthController>().isLoggedIn()) {
-                                        isWished ? wishController.removeFromWishList(store!.id, true)
-                                            : wishController.addToWishList(null, store, true);
-                                      }else {
-                                        showCustomSnackBar('you_are_not_logged_in'.tr);
-                                      }
-                                    },
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                      ),
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                      child: Icon(
-                                        isWished ? Icons.favorite : Icons.favorite_border,
-                                        color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                        size: 24  - (scrollingRate * 4),
-                                      ),
-                                    ),
-                                  );
-                                }),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                InkWell(
-                                  onTap: (){
-                                    String shareUrl = '${AppConstants.webHostedUrl}${Get.find<StoreController>().filteringUrl(store!.slug ?? '')}';
-                                    Share.share(shareUrl);
-                                  },
-                                  child: Container(
-                                    decoration: BoxDecoration(
-                                      color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                    ),
-                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                    child: Icon(
-                                      Icons.share, size: 24  - (scrollingRate * 4),
-                                    ),
-                                  ),
                                 ),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                              ]),
+                              ),
                             ),
-                          ),
+                          ],
                         ),
                       );
                     },
@@ -296,8 +320,8 @@ class _StoreScreenState extends State<StoreScreen> {
                 ],
               ),
 
-              (ResponsiveHelper.isDesktop(context)  && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty) ?
-              SliverToBoxAdapter(
+              (ResponsiveHelper.isDesktop(context)  && storeController.recommendedItemModel != null && storeController.recommendedItemModel!.items!.isNotEmpty)
+              ? SliverToBoxAdapter(
                 child: Container(
                   color: Theme.of(context).primaryColor.withOpacity(0.10),
                   child: Center(
@@ -562,70 +586,11 @@ class _StoreScreenState extends State<StoreScreen> {
                 child: Column(children: [
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : StoreDescriptionView(store: store),
 
-                  store.discount != null ? Container(
-                    width: context.width,
-                    margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.radiusDefault), color: Theme.of(context).primaryColor),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(
-                        store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
-                            : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).cardColor),
-                          textDirection: TextDirection.ltr,
-                      ),
-                      store.discount!.discountType == 'percent' ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(
-                          'enjoy'.tr,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                        ),
-
-                        Text(
-                            '${store.discount!.discount}% ',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
-                          ),
-                        Text(
-                            'off_on_all_categories'.tr,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                          ),
-                        ],
-                      ) : Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                        Text(
-                          'enjoy'.tr,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                        ),
-
-                        Text(
-                          PriceConverter.convertPrice(store.discount!.discount),
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
-                        ),
-                        Text(
-                          ' ${'off_on_all_categories'.tr}',
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                        ),
-                      ]),
-                      SizedBox(height: (store.discount!.minPurchase != 0 || store.discount!.maxDiscount != 0) ? 5 : 0),
-                      store.discount!.minPurchase != 0 ? Text(
-                        '[ ${'minimum_purchase'.tr}: ${PriceConverter.convertPrice(store.discount!.minPurchase)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
-                      ) : const SizedBox(),
-                      store.discount!.maxDiscount != 0 ? Text(
-                        '[ ${'maximum_discount'.tr}: ${PriceConverter.convertPrice(store.discount!.maxDiscount)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor), textDirection: TextDirection.ltr,
-                      ) : const SizedBox(),
-                      Text(
-                        '[ ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
-                            '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)} ]',
-                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor),
-                      ),
-                    ]),
-                  ) : const SizedBox(),
-
                   store.announcementActive! ? Container(
                     decoration: BoxDecoration(
-                      color: Theme.of(context).primaryColor.withOpacity(0.1),
+                      color: Theme.of(context).primaryColor.withOpacity(0.05),
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.5)),
+                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2)),
                     ),
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),

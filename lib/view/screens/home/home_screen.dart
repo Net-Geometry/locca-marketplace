@@ -274,7 +274,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       // const CategoryView(),
                       // const PopularStoreView(isPopular: true, isFeatured: false),
                       // const ItemCampaignView(),
-                      // const PopularItemView(isPopular: true),
+                      const PopularItemView(isPopular: true),
                       // const PopularStoreView(isPopular: false, isFeatured: false),
                       // const PopularItemView(isPopular: false),
 

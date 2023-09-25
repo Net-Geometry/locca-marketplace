@@ -1,21 +1,24 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_card.dart';
+import 'package:sixam_mart/view/base/card_design/item_card.dart';
 
 class MostPopularItemView extends StatelessWidget {
   const MostPopularItemView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    const int cartQty = 0;
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-      child: GetBuilder<SplashController>(builder: (splashController) {
-        bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
+      child: GetBuilder<ItemController>(builder: (itemController) {
+        List<Item>? itemList = itemController.popularItemList;
 
           return Container(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -36,13 +39,13 @@ class MostPopularItemView extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                  itemCount: 10,
+                  itemCount: itemList!.length,
                   itemBuilder: (context, index) {
                     return Padding(
                       padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                      child: const ItemCard(
+                      child: ItemCard(
                         isPopularItem: true,
-                        cartQty: cartQty,
+                        item: itemList[index],
                       ),
                     );
                   },

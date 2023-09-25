@@ -154,13 +154,15 @@ class CartController extends GetxController implements GetxService {
   }
 
   void removeFromCart(int index) {
-    _cartList.removeAt(index);
-    cartRepo.addToCartList(_cartList);
+    removeCartItemOnline(_cartList[index].id!);
+    // _cartList.removeAt(index);
+    // cartRepo.addToCartList(_cartList);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().setExistInCart(Get.find<ItemController>().item, notify: true);
     }
     calculationCart();
     update();
+
   }
 
   void removeAddOn(int index, int addOnIndex) {
@@ -171,10 +173,11 @@ class CartController extends GetxController implements GetxService {
   }
 
   void clearCartList() {
-    _cartList = [];
-    cartRepo.addToCartList(_cartList);
-    calculationCart();
-    update();
+    // _cartList = [];
+    // cartRepo.addToCartList(_cartList);
+    // calculationCart();
+    // update();
+    clearCartOnline();
   }
 
   int isExistInCart(int? itemID, String variationType, bool isUpdate, int? cartIndex) {
