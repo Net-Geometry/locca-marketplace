@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -25,6 +26,10 @@ class ItemCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
+    String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
+    bool isAvailable = DateConverter.isAvailable(item.availableTimeStarts, item.availableTimeEnds);
+
     return GetBuilder<SplashController>(builder: (splashController) {
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == 'food';
       bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
@@ -78,23 +83,11 @@ class ItemCard extends StatelessWidget {
                       ),
 
                       DiscountTag(
-                        discount: it.getDiscount(store),
-                        discountType: storeController.getDiscountType(store),
-                        freeDelivery: store.freeDelivery,
+                        discount: discount,
+                        discountType: discountType,
+                        freeDelivery: false,
                       ),
-                      //TODO: Place Offer Tag
-                      Positioned(
-                        top: 15, left: (isFood || isShop) ? 0 : 20,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.only(topLeft: Radius.circular((isFood || isShop) ? 0 : Dimensions.radiusExtraLarge), topRight: Radius.circular((isFood || isShop) ? Dimensions.radiusSmall : Dimensions.radiusExtraLarge),
-                                bottomLeft: Radius.circular((isFood || isShop) ? 0 : Dimensions.radiusExtraLarge), bottomRight: Radius.circular((isFood || isShop) ? Dimensions.radiusSmall : Dimensions.radiusExtraLarge)),
-                            color: Theme.of(context).colorScheme.error.withOpacity((isFood || isShop) ? 0.8 : 0.3),
-                          ),
-                          child: Text("-23%", style: robotoBold.copyWith(color: (isFood || isShop) ? Theme.of(context).cardColor : Theme.of(context).colorScheme.error.withOpacity(0.6))),
-                        ),
-                      ),
+
                       Get.find<ItemController>().isAvailable(item) ? const SizedBox() : const NotAvailableWidget(),
 
                       OrganicTag(item: item, placeInImage: true),
