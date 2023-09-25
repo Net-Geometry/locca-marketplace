@@ -1,5 +1,9 @@
 import 'dart:convert';
 
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -74,6 +78,7 @@ class Store {
   String? slug;
   bool? announcementActive;
   String? announcementMessage;
+  List<Item>? items;
 
   Store(
       {this.id,
@@ -117,6 +122,7 @@ class Store {
         this.slug,
         this.announcementActive,
         this.announcementMessage,
+        this.items,
       });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -166,6 +172,16 @@ class Store {
     slug = json['slug'];
     announcementActive = json['announcement'] == 1;
     announcementMessage = json['announcement_message'];
+    if (json['items'] != null) {
+      items = [];
+      json['items'].forEach((v) {
+        if(v['module_type'] == null || !Get.find<SplashController>().getModuleConfig(v['module_type']).newVariation!
+            || v['variations'] == null || v['variations'].isEmpty
+            || (v['food_variations'] != null && v['food_variations'].isNotEmpty)) {
+          items!.add(Item.fromJson(v));
+        }
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -215,6 +231,9 @@ class Store {
     data['slug'] = slug;
     data['announcement'] = announcementActive;
     data['announcement_message'] = announcementMessage;
+    if (items != null) {
+      data['items'] = items!.map((v) => v.toJson()).toList();
+    }
     return data;
   }
 }

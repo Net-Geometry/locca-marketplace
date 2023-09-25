@@ -26,6 +26,7 @@ import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -258,7 +259,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       // const PopularStoreView(isPopular: true, isFeatured: false),
                       // const ItemCampaignView(),
                       // const PopularItemView(isPopular: true),
-                      const PopularStoreView(isPopular: false, isFeatured: false),
+                      // const PopularStoreView(isPopular: false, isFeatured: false),
                       // const PopularItemView(isPopular: false),
 
                       Padding(

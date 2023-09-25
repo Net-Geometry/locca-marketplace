@@ -168,9 +168,9 @@ class BestStoreNearbyView extends StatelessWidget {
                   physics: const BouncingScrollPhysics(),
                   scrollDirection: Axis.horizontal,
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
-                  itemCount: 10,
+                  itemCount: storeList!.length,
                   itemBuilder: (context, index){
-                    return StoreCardWithDistance(store: storeList![index], storeController: storeController);
+                    return StoreCardWithDistance(store: storeList[index], storeController: storeController);
                   }),
             ) : SizedBox(
               height: 160, width: Get.width,
