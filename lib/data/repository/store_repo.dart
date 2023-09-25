@@ -29,6 +29,10 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.storeUri}/all?featured=1&offset=1&limit=50');
   }
 
+  Future<Response> getVisitAgainStoreList() async {
+    return await apiClient.getData(AppConstants.visitAgainStoreUri);
+  }
+
   Future<Response> getStoreDetails(String storeID, bool fromCart, String slug) async {
     Map<String, String>? header ;
     if(fromCart){

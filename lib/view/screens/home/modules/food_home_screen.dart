@@ -18,7 +18,7 @@ class FoodHomeScreen extends StatelessWidget {
     return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       BannerView(isFeatured: false),
       CategoryView(),
-      VisitAgainView(),
+      VisitAgainView(fromFood: true),
       SpecialOfferView(),
       BestReviewedItemView(),
       BestStoreNearbyView(),

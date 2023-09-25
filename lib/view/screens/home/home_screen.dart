@@ -54,6 +54,7 @@ class HomeScreen extends StatefulWidget {
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
+      Get.find<StoreController>().getVisitAgainStoreList();
     }
     Get.find<SplashController>().getModules();
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null) {

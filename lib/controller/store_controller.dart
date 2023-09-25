@@ -28,6 +28,7 @@ class StoreController extends GetxController implements GetxService {
   List<Store>? _popularStoreList;
   List<Store>? _latestStoreList;
   List<Store>? _featuredStoreList;
+  List<Store>? _visitAgainStoreList;
   Store? _store;
   ItemModel? _storeItemModel;
   ItemModel? _storeSearchItemModel;
@@ -51,6 +52,7 @@ class StoreController extends GetxController implements GetxService {
   List<Store>? get popularStoreList => _popularStoreList;
   List<Store>? get latestStoreList => _latestStoreList;
   List<Store>? get featuredStoreList => _featuredStoreList;
+  List<Store>? get visitAgainStoreList => _visitAgainStoreList;
   Store? get store => _store;
   ItemModel? get storeItemModel => _storeItemModel;
   ItemModel? get storeSearchItemModel => _storeSearchItemModel;
@@ -236,6 +238,32 @@ class StoreController extends GetxController implements GetxService {
           }
         }
       });
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getVisitAgainStoreList() async {
+    Response response = await storeRepo.getVisitAgainStoreList();
+    if (response.statusCode == 200) {
+      _visitAgainStoreList = [];
+      List<Modules> moduleList = [];
+      for (ZoneData zone in Get.find<LocationController>().getUserAddress()!.zoneData ?? []) {
+        for (Modules module in zone.modules ?? []) {
+          moduleList.add(module);
+        }
+      }
+      response.body.forEach((store) {
+        for (var module in moduleList) {
+          if(module.id == Store.fromJson(store).moduleId){
+            if(module.pivot!.zoneId == Store.fromJson(store).zoneId){
+              _visitAgainStoreList!.add(Store.fromJson(store));
+            }
+          }
+        }
+      });
+      print('---------ss-------$_visitAgainStoreList');
     } else {
       ApiChecker.checkApi(response);
     }
