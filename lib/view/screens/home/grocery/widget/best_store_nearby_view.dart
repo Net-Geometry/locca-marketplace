@@ -36,7 +36,7 @@ class BestStoreNearbyView extends StatelessWidget {
               ),
             ),
 
-            isPharmacy ? SizedBox(
+            storeList != null ? isPharmacy ? SizedBox(
               height: 130, width: Get.width,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -304,7 +304,7 @@ class BestStoreNearbyView extends StatelessWidget {
                   );
                 },
               ),
-            ),
+            ) : const SizedBox(),
           ]),
         ),
       );

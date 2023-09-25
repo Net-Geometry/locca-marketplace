@@ -115,10 +115,10 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     : categoryController.categoryList!.isEmpty ? const SizedBox() : WebCategoryView(categoryController: categoryController);
               }),
 
-              const WebVisitAgainView(),
+              WebVisitAgainView(fromFood: isFood),
 
               isPharmacy ? const WebBasicMedicineNearbyView()
-                  : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false,)
+                  : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
                   : const WebSpecialOfferView(),
 
               (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()
@@ -144,7 +144,9 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   : isShop ? const WebJustForYouView()
                   : const WebBestReviewItemView(),
 
-              (isPharmacy || isShop) ? const WebCommonConditionView() : isFood ? const WebJustForYouView() : const WebBestReviewItemBannerView(),
+              (isPharmacy || isShop) ? const WebCommonConditionView()
+                  : isFood ? const WebJustForYouView()
+                  : const WebBestReviewItemBannerView(),
 
               isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
 
