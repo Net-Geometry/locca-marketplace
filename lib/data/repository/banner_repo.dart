@@ -17,4 +17,8 @@ class BannerRepo {
     return await apiClient.getData('${AppConstants.bannerUri}?featured=1');
   }
 
+  Future<Response> getOtherBannerList() async {
+    return await apiClient.getData(AppConstants.otherBannerUri);
+  }
+
 }

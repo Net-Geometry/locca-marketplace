@@ -121,6 +121,9 @@ class AppConstants {
   static const String offlinePaymentUpdateInfoUri = '/api/v1/customer/order/offline-payment-update';
   static const String storeBannersUri = '/api/v1/banners/';
   static const String recommendedItemsUri = '/api/v1/items/recommended?filter=';
+  static const String otherBannerUri = '/api/v1/other-banners';
+  static const String whyChooseUri = '/api/v1/other-banners/why-choose';
+  static const String videoContentUri = '/api/v1/other-banners/video-content';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
