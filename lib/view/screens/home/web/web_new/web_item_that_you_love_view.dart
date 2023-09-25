@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_that_you_love_card.dart';
@@ -40,9 +41,9 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
               onPageChanged: (index, reason) {},
             ),
             itemBuilder: (BuildContext context, int index, int realIndex) {
-              return const Padding(
-                padding: EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                child: ItemThatYouLoveCard(),
+              return Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                child: ItemThatYouLoveCard(item: Item()),
               );
             },
           ),

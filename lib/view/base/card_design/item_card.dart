@@ -178,7 +178,7 @@ class ItemCard extends StatelessWidget {
                         style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                     )
-                        : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                    : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
                       Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

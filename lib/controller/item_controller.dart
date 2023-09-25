@@ -32,6 +32,7 @@ class ItemController extends GetxController implements GetxService {
   // Latest products
   List<Item>? _popularItemList;
   List<Item>? _reviewedItemList;
+  List<Item>? _recommendedItemList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -52,6 +53,7 @@ class ItemController extends GetxController implements GetxService {
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
+  List<Item>? get recommendedItemList => _recommendedItemList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -116,6 +118,26 @@ class ItemController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _reviewedItemList = [];
         _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _isLoading = false;
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getRecommendedItemList(bool reload, String type, bool notify) async {
+    if(reload) {
+      _recommendedItemList = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_recommendedItemList == null || reload) {
+      Response response = await itemRepo.getRecommendedItemList(type);
+      if (response.statusCode == 200) {
+        _recommendedItemList = [];
+        response.body['items'].forEach((item) => _recommendedItemList!.add(item));
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);
