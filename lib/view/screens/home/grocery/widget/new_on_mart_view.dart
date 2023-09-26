@@ -13,6 +13,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/card_design/store_card.dart';
+import 'package:sixam_mart/view/base/card_design/store_card_with_distance.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -33,7 +34,7 @@ class NewOnMartView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? storeList = isPharmacy ? [] : isShop ? [] : isNewStore! ? storeController.latestStoreList : storeController.popularStoreList;
+      List<Store>? storeList = isShop ? [] : (isNewStore! || isPharmacy) ? storeController.latestStoreList : storeController.popularStoreList;
 
       return (storeList != null && storeList.isEmpty) ? const SizedBox() : Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -58,155 +59,156 @@ class NewOnMartView extends StatelessWidget {
                 itemBuilder: (context, index){
                   return Padding(
                     padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                    child: Stack(
-                      children: [
-                        Container(
-                          width: 245,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor,
-                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 7, offset: const Offset(0, 1))],
-                          ),
-                          child: Column(children: [
-                            Expanded(
-                              flex: 1,
-                              child: ClipRRect(
-                                borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
-                                child: Stack(clipBehavior: Clip.none, children: [
-                                  const CustomImage(
-                                    image: '',
-                                    fit: BoxFit.cover, height: double.infinity, width: double.infinity,
-                                  ),
-
-                                  Positioned(
-                                    top: 15, left: 0,
-                                    child: Container(
-                                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                                      decoration: BoxDecoration(
-                                        borderRadius: const BorderRadius.only(topRight: Radius.circular(Dimensions.radiusSmall), bottomRight: Radius.circular(Dimensions.radiusSmall)),
-                                        color: Theme.of(context).colorScheme.error.withOpacity(0.8),
-                                      ),
-                                      child: Text('New'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-                                    ),
-                                  ),
-
-                                  Positioned(
-                                    top: 15, right: 15,
-                                    child: Container(
-                                      padding: const EdgeInsets.all(2),
-                                      decoration: BoxDecoration(
-                                        shape: BoxShape.circle,
-                                        color: Theme.of(context).cardColor.withOpacity(0.8),
-                                      ),
-                                      child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                                    ),
-                                  ),
-                                ]),
-                              ),
-                            ),
-
-                            Expanded(
-                              flex: 1,
-                              child: Column(children: [
-                                Expanded(
-                                  flex: 2,
-                                  child: Padding(
-                                    padding: const EdgeInsets.only(left: 95),
-                                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                      Expanded(child: Text('Peoples Care Pharmacy', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium)),
-                                      const SizedBox(height: 2),
-
-                                      Row(children: [
-                                        const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),
-                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                                        Expanded(child: Text('76A eighth evenue, New', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall))),
-                                      ]),
-                                    ]),
-                                  ),
-                                ),
-
-                                Expanded(
-                                  flex: 3,
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                                      Container(
-                                        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeExtraSmall),
-                                        decoration: BoxDecoration(
-                                          color: Theme.of(context).primaryColor.withOpacity(0.1),
-                                          borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-                                          boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
-                                        ),
-                                        child: Row(children: [
-
-                                          Image.asset(Images.distanceLine, height: 15, width: 15),
-                                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                                          Text("8 km", style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
-                                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                                          Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
-                                        ]),
-                                      ),
-
-                                      CustomButton(
-                                        height: 30, width: 65,
-                                        radius: Dimensions.radiusSmall,
-                                        onPressed: () {},
-                                        buttonText: 'visit'.tr,
-                                        color: Theme.of(context).primaryColor,
-                                        textColor: Theme.of(context).cardColor,
-                                        fontSize: Dimensions.fontSizeSmall,
-                                      ),
-                                    ]),
-                                  ),
-                                ),
-                              ]),
-                            ),
-                          ]),
-                        ),
-
-                        Positioned(
-                          top: 60, left: 15,
-                          child: Stack(
-                            clipBehavior: Clip.none,
-                            children: [
-                              Container(
-                                height: 65, width: 65,
-                                padding: const EdgeInsets.all(2),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor.withOpacity(0.5),
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                ),
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                  child: const CustomImage(
-                                    image: '',
-                                    fit: BoxFit.cover, height: double.infinity, width: double.infinity,
-                                  ),
-                                ),
-                              ),
-
-                              Positioned(
-                                bottom: -5, right: 5, left: 5,
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Theme.of(context).cardColor,
-                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                  ),
-                                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                    Text('4.5', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                                    const SizedBox(width: 3),
-
-                                    Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
-                                  ]),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+                    child: StoreCardWithDistance(store: storeList[index], storeController: storeController),
+                    // child: Stack(
+                    //   children: [
+                    //     Container(
+                    //       width: 245,
+                    //       decoration: BoxDecoration(
+                    //         color: Theme.of(context).cardColor,
+                    //         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    //         boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 7, offset: const Offset(0, 1))],
+                    //       ),
+                    //       child: Column(children: [
+                    //         Expanded(
+                    //           flex: 1,
+                    //           child: ClipRRect(
+                    //             borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                    //             child: Stack(clipBehavior: Clip.none, children: [
+                    //               const CustomImage(
+                    //                 image: '',
+                    //                 fit: BoxFit.cover, height: double.infinity, width: double.infinity,
+                    //               ),
+                    //
+                    //               Positioned(
+                    //                 top: 15, left: 0,
+                    //                 child: Container(
+                    //                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
+                    //                   decoration: BoxDecoration(
+                    //                     borderRadius: const BorderRadius.only(topRight: Radius.circular(Dimensions.radiusSmall), bottomRight: Radius.circular(Dimensions.radiusSmall)),
+                    //                     color: Theme.of(context).colorScheme.error.withOpacity(0.8),
+                    //                   ),
+                    //                   child: Text('New'.tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                    //                 ),
+                    //               ),
+                    //
+                    //               Positioned(
+                    //                 top: 15, right: 15,
+                    //                 child: Container(
+                    //                   padding: const EdgeInsets.all(2),
+                    //                   decoration: BoxDecoration(
+                    //                     shape: BoxShape.circle,
+                    //                     color: Theme.of(context).cardColor.withOpacity(0.8),
+                    //                   ),
+                    //                   child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                    //                 ),
+                    //               ),
+                    //             ]),
+                    //           ),
+                    //         ),
+                    //
+                    //         Expanded(
+                    //           flex: 1,
+                    //           child: Column(children: [
+                    //             Expanded(
+                    //               flex: 2,
+                    //               child: Padding(
+                    //                 padding: const EdgeInsets.only(left: 95),
+                    //                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    //                   Expanded(child: Text('Peoples Care Pharmacy', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium)),
+                    //                   const SizedBox(height: 2),
+                    //
+                    //                   Row(children: [
+                    //                     const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),
+                    //                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    //                     Expanded(child: Text('76A eighth evenue, New', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall))),
+                    //                   ]),
+                    //                 ]),
+                    //               ),
+                    //             ),
+                    //
+                    //             Expanded(
+                    //               flex: 3,
+                    //               child: Padding(
+                    //                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                    //                 child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    //                   Container(
+                    //                     padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeExtraSmall),
+                    //                     decoration: BoxDecoration(
+                    //                       color: Theme.of(context).primaryColor.withOpacity(0.1),
+                    //                       borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                    //                       boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+                    //                     ),
+                    //                     child: Row(children: [
+                    //
+                    //                       Image.asset(Images.distanceLine, height: 15, width: 15),
+                    //                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    //
+                    //                       Text("8 km", style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                    //                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    //
+                    //                       Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                    //                     ]),
+                    //                   ),
+                    //
+                    //                   CustomButton(
+                    //                     height: 30, width: 65,
+                    //                     radius: Dimensions.radiusSmall,
+                    //                     onPressed: () {},
+                    //                     buttonText: 'visit'.tr,
+                    //                     color: Theme.of(context).primaryColor,
+                    //                     textColor: Theme.of(context).cardColor,
+                    //                     fontSize: Dimensions.fontSizeSmall,
+                    //                   ),
+                    //                 ]),
+                    //               ),
+                    //             ),
+                    //           ]),
+                    //         ),
+                    //       ]),
+                    //     ),
+                    //
+                    //     Positioned(
+                    //       top: 60, left: 15,
+                    //       child: Stack(
+                    //         clipBehavior: Clip.none,
+                    //         children: [
+                    //           Container(
+                    //             height: 65, width: 65,
+                    //             padding: const EdgeInsets.all(2),
+                    //             decoration: BoxDecoration(
+                    //               color: Theme.of(context).cardColor.withOpacity(0.5),
+                    //               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    //             ),
+                    //             child: ClipRRect(
+                    //               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    //               child: const CustomImage(
+                    //                 image: '',
+                    //                 fit: BoxFit.cover, height: double.infinity, width: double.infinity,
+                    //               ),
+                    //             ),
+                    //           ),
+                    //
+                    //           Positioned(
+                    //             bottom: -5, right: 5, left: 5,
+                    //             child: Container(
+                    //               decoration: BoxDecoration(
+                    //                 color: Theme.of(context).cardColor,
+                    //                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    //               ),
+                    //               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    //                 Text('4.5', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    //                 const SizedBox(width: 3),
+                    //
+                    //                 Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
+                    //               ]),
+                    //             ),
+                    //           ),
+                    //         ],
+                    //       ),
+                    //     ),
+                    //   ],
+                    // ),
                   );
                 }),
           ) : SizedBox(
