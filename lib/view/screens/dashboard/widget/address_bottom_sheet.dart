@@ -55,8 +55,8 @@ class AddressBottomSheet extends StatelessWidget {
                 margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
                 height: 3, width: 40,
                 decoration: BoxDecoration(
-                    color: Theme.of(context).highlightColor,
-                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall)
+                  color: Theme.of(context).highlightColor,
+                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
                 ),
               ),
             ),
@@ -145,6 +145,7 @@ class AddressBottomSheet extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeSmall),
                     child: ListView.builder(
                       physics: const NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
                       shrinkWrap: true,
                       itemCount: locationController.addressList!.length > 5 ? 5 : locationController.addressList!.length,
                       itemBuilder: (context, index) {

@@ -47,10 +47,7 @@ class WebNewOnView extends StatelessWidget {
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
                     child: Stack(
                       children: [
-                        OnHover(
-                          isItem: true,
-                          child: StoreCardWithDistance(store: storeList[index], storeController: storeController),
-                        ),
+                        StoreCardWithDistance(store: storeList[index], storeController: storeController),
 
                         Positioned(
                             top: 60, left: 15,

@@ -245,6 +245,7 @@ class StoreController extends GetxController implements GetxService {
   }
 
   Future<void> getVisitAgainStoreList() async {
+    _visitAgainStoreList = null;
     Response response = await storeRepo.getVisitAgainStoreList();
     if (response.statusCode == 200) {
       _visitAgainStoreList = [];
