@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/banner_model.dart';
 import 'package:sixam_mart/data/model/response/others_banner_model.dart';
+import 'package:sixam_mart/data/model/response/promotional_banner_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/banner_repo.dart';
 import 'package:get/get.dart';
@@ -18,7 +19,8 @@ class BannerController extends GetxController implements GetxService {
   List<dynamic>? _taxiBannerDataList;
   List<dynamic>? _featuredBannerDataList;
   int _currentIndex = 0;
-  OtherBannerModel? _otherBannerModel;
+  ParcelOtherBannerModel? _parcelOtherBannerModel;
+  PromotionalBanner? _promotionalBanner;
 
   List<String?>? get bannerImageList => _bannerImageList;
   List<String?>? get featuredBannerList => _featuredBannerList;
@@ -27,7 +29,8 @@ class BannerController extends GetxController implements GetxService {
   int get currentIndex => _currentIndex;
   List<String?>? get taxiBannerImageList => _taxiBannerImageList;
   List<dynamic>? get taxiBannerDataList => _taxiBannerDataList;
-  OtherBannerModel? get otherBannerModel => _otherBannerModel;
+  ParcelOtherBannerModel? get parcelOtherBannerModel => _parcelOtherBannerModel;
+  PromotionalBanner? get promotionalBanner => _promotionalBanner;
 
   Future<void> getFeaturedBanner() async {
     Response response = await bannerRepo.getFeaturedBannerList();
@@ -133,11 +136,25 @@ class BannerController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getOtherBannerList(bool reload) async {
-    if(_otherBannerModel == null || reload) {
-      Response response = await bannerRepo.getOtherBannerList();
+  Future<void> getParcelOtherBannerList(bool reload) async {
+    if(_parcelOtherBannerModel == null || reload) {
+      Response response = await bannerRepo.getParcelOtherBannerList();
       if (response.statusCode == 200) {
-        _otherBannerModel = OtherBannerModel.fromJson(response.body);
+        _parcelOtherBannerModel = ParcelOtherBannerModel.fromJson(response.body);
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getPromotionalBanner(bool reload) async {
+
+    if(_promotionalBanner == null || reload) {
+
+      Response response = await bannerRepo.getPromotionalBanner();
+      if (response.statusCode == 200) {
+        _promotionalBanner = PromotionalBanner.fromJson(response.body);
       } else {
         ApiChecker.checkApi(response);
       }

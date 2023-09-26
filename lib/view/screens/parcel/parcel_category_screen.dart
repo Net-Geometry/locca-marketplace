@@ -37,7 +37,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
     if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
-    Get.find<BannerController>().getOtherBannerList(true);
+    Get.find<BannerController>().getParcelOtherBannerList(true);
     Get.find<ParcelController>().getWhyChooseDetails();
     Get.find<ParcelController>().getVideoContentDetails();
   }
@@ -59,8 +59,8 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
                   child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
 
-                    bannerController.otherBannerModel != null ? CarouselSlider.builder(
-                      itemCount: bannerController.otherBannerModel!.banners!.length,
+                    bannerController.parcelOtherBannerModel != null ? CarouselSlider.builder(
+                      itemCount: bannerController.parcelOtherBannerModel!.banners!.length,
                       options: CarouselOptions(
                         autoPlay: true,
                         height: ResponsiveHelper.isDesktop(context) ? 395 : 105,
@@ -76,7 +76,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         return ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           child: CustomImage(
-                            image: '${bannerController.otherBannerModel!.promotionalBannerUrl}''/${bannerController.otherBannerModel!.banners![index].image}',
+                            image: '${bannerController.parcelOtherBannerModel!.promotionalBannerUrl}''/${bannerController.parcelOtherBannerModel!.banners![index].image}',
                           ),
                         );
                       },

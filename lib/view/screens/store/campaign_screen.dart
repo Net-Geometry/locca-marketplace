@@ -59,7 +59,12 @@ class _CampaignScreenState extends State<CampaignScreen> {
               pinned: true,
               floating: false,
               backgroundColor: Theme.of(context).primaryColor,
-              leading: IconButton(icon: const Icon(Icons.chevron_left, color: Colors.white), onPressed: () => Get.back()),
+              leading: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle, color: Theme.of(context).primaryColor,
+                ),
+                child: IconButton(icon: const Icon(Icons.chevron_left, color: Colors.white), onPressed: () => Get.back()),
+              ),
               flexibleSpace: FlexibleSpaceBar(
                 title: Text(
                   widget.campaign.title!,
@@ -70,6 +75,9 @@ class _CampaignScreenState extends State<CampaignScreen> {
                   image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}/${widget.campaign.image}',
                 ),
               ),
+              actions: const [
+                SizedBox(),
+              ],
             ),
 
             SliverToBoxAdapter(child: FooterView(child: Container(

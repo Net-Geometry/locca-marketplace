@@ -26,12 +26,9 @@ import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/item_campaign_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/popular_item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/widget/module_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/popular_store_view.dart';
 import 'package:sixam_mart/view/screens/parcel/parcel_category_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -42,8 +39,10 @@ class HomeScreen extends StatefulWidget {
     Get.find<LocationController>().syncZoneData();
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
       Get.find<BannerController>().getBannerList(reload);
+      Get.find<BannerController>().getPromotionalBanner(reload);
       Get.find<CategoryController>().getCategoryList(reload);
       Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
+      Get.find<CampaignController>().getBasicCampaignList(reload);
       Get.find<CampaignController>().getItemCampaignList(reload);
       Get.find<ItemController>().getPopularItemList(reload, 'all', false);
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
@@ -116,9 +115,11 @@ class _HomeScreenState extends State<HomeScreen> {
               if(Get.find<SplashController>().module != null) {
                 await Get.find<LocationController>().syncZoneData();
                 await Get.find<BannerController>().getBannerList(true);
+                await Get.find<BannerController>().getPromotionalBanner(true);
                 await Get.find<CategoryController>().getCategoryList(true);
                 await Get.find<StoreController>().getPopularStoreList(true, 'all', false);
                 await Get.find<CampaignController>().getItemCampaignList(true);
+                Get.find<CampaignController>().getBasicCampaignList(true);
                 await Get.find<ItemController>().getPopularItemList(true, 'all', false);
                 await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
                 await Get.find<ItemController>().getReviewedItemList(true, 'all', false);

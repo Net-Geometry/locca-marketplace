@@ -1,10 +1,10 @@
-class OtherBannerModel {
+class ParcelOtherBannerModel {
   String? promotionalBannerUrl;
   List<Banners>? banners;
 
-  OtherBannerModel({this.promotionalBannerUrl, this.banners});
+  ParcelOtherBannerModel({this.promotionalBannerUrl, this.banners});
 
-  OtherBannerModel.fromJson(Map<String, dynamic> json) {
+  ParcelOtherBannerModel.fromJson(Map<String, dynamic> json) {
     promotionalBannerUrl = json['promotional_banner_url'];
     if (json['banners'] != null) {
       banners = <Banners>[];
