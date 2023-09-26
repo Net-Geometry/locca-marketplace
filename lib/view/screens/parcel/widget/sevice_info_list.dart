@@ -12,11 +12,11 @@ class ServiceInfoList extends StatelessWidget {
     return ListView.builder(
       physics: const ScrollPhysics(),
       shrinkWrap: true,
-      itemCount: parcelController.videoContentDetails?.bannerContents!.length,
+      itemCount: parcelController.videoContentDetails!.bannerContents!.length,
       itemBuilder: (context, index) {
         return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Row(children: [
 
+          Row(children: [
             Container(
               height: 14, width: 14,
               decoration: BoxDecoration(
@@ -28,6 +28,7 @@ class ServiceInfoList extends StatelessWidget {
 
             Text(parcelController.videoContentDetails!.bannerContents![index].key!, style: robotoBold),
           ]),
+
           Container(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 22.5),
             margin: const EdgeInsets.only(left: 7),

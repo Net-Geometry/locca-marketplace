@@ -155,8 +155,9 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text('easiest_way_to_get_services'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))),
+                      alignment: Alignment.centerLeft,
+                      child: Text('easiest_way_to_get_services'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    ),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
