@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/screens/home/grocery/widget/new_on_mart_view.dar
 import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
 
 class PharmacyHomeScreen extends StatelessWidget {
   const PharmacyHomeScreen({Key? key}) : super(key: key);

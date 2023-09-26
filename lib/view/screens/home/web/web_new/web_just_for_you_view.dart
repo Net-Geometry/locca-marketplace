@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -71,6 +72,37 @@ class WebJustForYouView extends StatelessWidget {
           ),
         ]) : const SizedBox();
       }
+    );
+  }
+}
+
+class WebJustForYouShimmerView extends StatelessWidget {
+  final CampaignController campaignController;
+  const WebJustForYouShimmerView({Key? key, required this.campaignController}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      physics: const BouncingScrollPhysics(),
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      itemCount: 8,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: Container(
+              height: 185, width: 185,
+              decoration: BoxDecoration(
+                color: Colors.grey.withOpacity(0.3),
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 }

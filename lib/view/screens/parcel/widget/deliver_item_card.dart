@@ -15,8 +15,8 @@ class DeliverItemCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       decoration: BoxDecoration(
-        color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.03) : Theme.of(context).cardColor,
-        border: Border.all(color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.1) : Theme.of(context).cardColor),
+        color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.05) : Theme.of(context).cardColor,
+        border: Border.all(color: isDeliverItem ? Theme.of(context).primaryColor.withOpacity(0.3) : Theme.of(context).cardColor),
         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
       ),
       child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -28,7 +28,7 @@ class DeliverItemCard extends StatelessWidget {
 
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-                Text(itemName, style: robotoMedium),
+                Text(itemName, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 Text(

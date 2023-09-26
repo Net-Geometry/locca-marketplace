@@ -7,6 +7,8 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
+import 'package:sixam_mart/data/model/response/video_content_model.dart';
+import 'package:sixam_mart/data/model/response/why_choose_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/parcel_repo.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -28,6 +30,8 @@ class ParcelController extends GetxController implements GetxService {
   bool _acceptTerms = true;
   double? _extraCharge;
   String? _digitalPaymentName;
+  WhyChooseModel? _whyChooseDetails;
+  VideoContentModel? _videoContentDetails;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -42,6 +46,8 @@ class ParcelController extends GetxController implements GetxService {
   bool get acceptTerms => _acceptTerms;
   double? get extraCharge => _extraCharge;
   String? get digitalPaymentName => _digitalPaymentName;
+  WhyChooseModel? get whyChooseDetails => _whyChooseDetails;
+  VideoContentModel? get videoContentDetails => _videoContentDetails;
 
   void changeDigitalPaymentName(String name){
     _digitalPaymentName = name;
@@ -113,6 +119,28 @@ class ParcelController extends GetxController implements GetxService {
         } else {
           showCustomSnackBar(response0.message);
         }
+      }
+    }
+  }
+
+  Future<void> getWhyChooseDetails() async {
+    if(_whyChooseDetails == null) {
+      Response response = await parcelRepo.getWhyChooseDetails();
+      if(response.statusCode == 200) {
+        _whyChooseDetails = WhyChooseModel.fromJson(response.body);
+      }else {
+        ApiChecker.checkApi(response);
+      }
+    }
+  }
+
+  Future<void> getVideoContentDetails() async {
+    if(_videoContentDetails == null) {
+      Response response = await parcelRepo.getVideoContentDetails();
+      if(response.statusCode == 200) {
+        _videoContentDetails = VideoContentModel.fromJson(response.body);
+      }else {
+        ApiChecker.checkApi(response);
       }
     }
   }

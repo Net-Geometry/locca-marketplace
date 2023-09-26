@@ -3,10 +3,10 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/widget/category_pop_up.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -20,8 +20,8 @@ class CategoryView extends StatelessWidget {
     ScrollController scrollController = ScrollController();
 
     return GetBuilder<SplashController>(builder: (splashController) {
-      bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == 'pharmacy';
-      bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == 'food';
+      bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.pharmacy;
+      bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
 
       return GetBuilder<CategoryController>(builder: (categoryController) {
         return (categoryController.categoryList != null && categoryController.categoryList!.isEmpty) ? const SizedBox() : isPharmacy ? PharmacyCategoryView(categoryController: categoryController) : isFood ? FoodCategoryView(categoryController: categoryController) : Column(
@@ -102,7 +102,7 @@ class CategoryView extends StatelessWidget {
                     ),
                     const SizedBox(height: 10,)
                   ],
-                ): CategoryAllShimmer(categoryController: categoryController)
+                ): CategoryShimmer(categoryController: categoryController),
               ],
             ),
 
@@ -173,7 +173,7 @@ class PharmacyCategoryView extends StatelessWidget {
               ),
             );
           },
-        ) : CategoryShimmer(categoryController: categoryController),
+        ) : PharmacyCategoryShimmer(categoryController: categoryController),
       ),
     ]);
   }
@@ -228,7 +228,7 @@ class FoodCategoryView extends StatelessWidget {
                 ),
               );
             },
-          ) : CategoryShimmer(categoryController: categoryController),
+          ) : FoodCategoryShimmer(categoryController: categoryController),
         ),
       ]),
 
@@ -242,65 +242,143 @@ class CategoryShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 75,
-      child: ListView.builder(
-        itemCount: 14,
-        padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-        physics: const BouncingScrollPhysics(),
-        shrinkWrap: true,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          return Padding(
-            padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-            child: Shimmer(
-              duration: const Duration(seconds: 2),
-              enabled: categoryController.categoryList == null,
+    return ListView.builder(
+      itemCount: 8,
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeDefault),
+      physics: const NeverScrollableScrollPhysics(),
+      scrollDirection: Axis.horizontal,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 1, vertical: Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: SizedBox(
+              width: 60,
               child: Column(children: [
                 Container(
                   height: 50, width: 50,
+                  margin: EdgeInsets.only(
+                    left: index == 0 ? 0 : Dimensions.paddingSizeExtraSmall,
+                    right: Dimensions.paddingSizeExtraSmall,
+                  ),
                   decoration: BoxDecoration(
-                    color: Colors.grey[300],
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    color: Colors.grey[300],
+                  )
+                ),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                Padding(
+                  padding: EdgeInsets.only(right: index == 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                  child: Container(
+                    height: 10, width: 50,
+                    color: Colors.grey[300],
                   ),
                 ),
-                const SizedBox(height: 5),
-                Container(height: 10, width: 50, color: Colors.grey[300]),
+
               ]),
             ),
-          );
-        },
-      ),
+          ),
+        );
+      },
     );
   }
 }
 
-class CategoryAllShimmer extends StatelessWidget {
+class FoodCategoryShimmer extends StatelessWidget {
   final CategoryController categoryController;
-  const CategoryAllShimmer({Key? key, required this.categoryController}) : super(key: key);
+  const FoodCategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 75,
-      child: Padding(
-        padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall),
-        child: Shimmer(
-          duration: const Duration(seconds: 2),
-          enabled: categoryController.categoryList == null,
-          child: Column(children: [
-            Container(
-              height: 50, width: 50,
-              decoration: BoxDecoration(
-                color: Colors.grey[300],
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              ),
+    return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      itemCount: 8,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: SizedBox(
+              width: 60,
+              child: Column(children: [
+
+                Container(
+                  height: 60, width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.all(Radius.circular(100)),
+                    color: Colors.grey[300],
+                  )
+                ),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                Expanded(
+                  child: Container(
+                    height: 10, width: 50,
+                    color: Colors.grey[300],
+                  ),
+                ),
+              ]),
             ),
-            const SizedBox(height: 5),
-            Container(height: 10, width: 50, color: Colors.grey[300]),
-          ]),
-        ),
-      ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class PharmacyCategoryShimmer extends StatelessWidget {
+  final CategoryController categoryController;
+  const PharmacyCategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      itemCount: 8,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: Container(
+              width: 70,
+              decoration: const BoxDecoration(
+                borderRadius: BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
+              ),
+              child: Column(children: [
+
+                Container(
+                  height: 60, width: double.infinity,
+                  margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+                  decoration: BoxDecoration(
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
+                    color: Colors.grey[300],
+                  )
+                ),
+                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                Expanded(
+                  child: Container(
+                    height: 10, width: 50,
+                    color: Colors.grey[300],
+                  ),
+                ),
+              ]),
+            ),
+          ),
+        );
+      },
     );
   }
 }

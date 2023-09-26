@@ -14,4 +14,14 @@ class ParcelRepo {
     return await apiClient.getData('${AppConstants.placeDetailsUri}?placeid=$placeID');
   }
 
+  Future<Response> getWhyChooseDetails() async {
+    return await apiClient.getData(AppConstants.whyChooseUri);
+  }
+
+  //get video content uri
+  Future<Response> getVideoContentDetails() async {
+    return await apiClient.getData(AppConstants.videoContentUri);
+  }
+
+
 }

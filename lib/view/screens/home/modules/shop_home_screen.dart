@@ -14,9 +14,9 @@ import 'package:sixam_mart/view/screens/home/grocery/widget/middle_section_banne
 import 'package:sixam_mart/view/screens/home/grocery/widget/special_offer_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
-import 'package:sixam_mart/view/screens/home/theme1/best_reviewed_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
-import 'package:sixam_mart/view/screens/home/widget/category_view.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
+
 class ShopHomeScreen extends StatelessWidget {
   const ShopHomeScreen({Key? key}) : super(key: key);
 

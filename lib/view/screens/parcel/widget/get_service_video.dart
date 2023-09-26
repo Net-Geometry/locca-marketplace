@@ -3,7 +3,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:video_player/video_player.dart';
 
 class GetServiceVideo extends StatefulWidget {
-  const GetServiceVideo({Key? key}) : super(key: key);
+  final String videoUrl;
+  const GetServiceVideo({Key? key, required this.videoUrl}) : super(key: key);
 
   @override
   State<GetServiceVideo> createState() => _GetServiceVideoState();
@@ -15,11 +16,9 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
   @override
   void initState() {
     super.initState();
-    _controller = VideoPlayerController.networkUrl(Uri.parse(
-        'https://flutter.github.io/assets-for-api-docs/assets/videos/bee.mp4'))
-      ..initialize().then((_) {
-        // Ensure the first frame is shown after the video is initialized, even before the play button has been pressed.
-        setState(() {});
+    print('--dsf--${widget.videoUrl}');
+    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl))
+      ..initialize().then((_) {setState(() {});
       });
   }
 
@@ -30,23 +29,23 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
         child: AspectRatio(
           aspectRatio: _controller.value.aspectRatio,
           child: Stack(children: [
-            // Align(
-            //   alignment: Alignment.center,
-            //   child: Container(
-            //     color: Colors.black,
-            //     child: FloatingActionButton(
-            //         onPressed: () {
-            //           setState(() {
-            //             _controller.value.isPlaying ? _controller.pause() : _controller.play();
-            //           });
-            //         },
-            //         child: Icon(
-            //           _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
-            //         )
-            //     ),
-            //   ),
-            // ),
             VideoPlayer(_controller),
+            Align(
+              alignment: Alignment.center,
+              child: FloatingActionButton(
+                  backgroundColor: Theme.of(context).cardColor,
+                  onPressed: () {
+                    setState(() {
+                      _controller.value.isPlaying ? _controller.pause() : _controller.play();
+                    });
+                  },
+                  child: Icon(
+                    _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
+                    color: Theme.of(context).primaryColor,
+                  )
+              ),
+            ),
+
           ],
           ),
         )) : const SizedBox();
