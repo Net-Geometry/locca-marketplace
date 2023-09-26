@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:video_player/video_player.dart';
+import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 class GetServiceVideo extends StatefulWidget {
   final String videoUrl;
@@ -11,20 +11,28 @@ class GetServiceVideo extends StatefulWidget {
 }
 
 class _GetServiceVideoState extends State<GetServiceVideo> {
-  late VideoPlayerController _controller;
-
-  @override
-  void initState() {
-    super.initState();
-    print('--dsf--${widget.videoUrl}');
-    _controller = VideoPlayerController.networkUrl(Uri.parse(widget.videoUrl))
-      ..initialize().then((_) {setState(() {});
-      });
-  }
+  late YoutubePlayerController _controller;
 
   @override
   Widget build(BuildContext context) {
-    return _controller.value.isInitialized ? ClipRRect(
+    String url = widget.videoUrl;
+    _controller = YoutubePlayerController(params: const YoutubePlayerParams(
+      enableCaption: false, showControls: true, showVideoAnnotations: false, showFullscreenButton: false, loop: true,
+    ))..onInit = () {
+      _controller.loadVideo(url);
+    };
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+      child: YoutubePlayer(
+        controller: _controller,
+        backgroundColor: Colors.transparent,
+      ),
+    );
+  }
+}
+
+/*_controller.value.isInitialized ? ClipRRect(
         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
         child: AspectRatio(
           aspectRatio: _controller.value.aspectRatio,
@@ -42,18 +50,8 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
                   child: Icon(
                     _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
                     color: Theme.of(context).primaryColor,
-                  )
+                  ),
               ),
             ),
-
-          ],
-          ),
-        )) : const SizedBox();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-    _controller.dispose();
-  }
-}
+          ]),
+        )) : const SizedBox();*/

@@ -39,7 +39,6 @@ class DeliverItemCard extends StatelessWidget {
               ],
             ),
           ),
-          const SizedBox(width: Dimensions.paddingSizeSmall),
         ],
       ),
     );

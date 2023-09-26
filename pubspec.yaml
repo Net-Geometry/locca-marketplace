@@ -55,6 +55,7 @@ dependencies:
   meta_seo: ^3.0.5
   animated_flip_counter: ^0.2.5
   video_player: ^2.7.1
+  youtube_player_iframe: ^3.1.0
   card_swiper: ^3.0.1
 
 dependency_overrides:
