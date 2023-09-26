@@ -8,6 +8,7 @@ import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/data/model/response/common_condition_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
@@ -53,6 +54,9 @@ class ItemController extends GetxController implements GetxService {
   int _currentIndex = 0;
   bool _isReadMore = false;
   BasicMedicineModel? _basicMedicineModel;
+  List<CommonConditionModel>? _commonConditions;
+  int _selectedCommonCondition = 0;
+  List<Item>? _conditionWiseProduct;
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
@@ -76,6 +80,15 @@ class ItemController extends GetxController implements GetxService {
   int get currentIndex => _currentIndex;
   bool get isReadMore => _isReadMore;
   BasicMedicineModel? get basicMedicineModel => _basicMedicineModel;
+  List<CommonConditionModel>? get commonConditions => _commonConditions;
+  int get selectedCommonCondition => _selectedCommonCondition;
+  List<Item>? get conditionWiseProduct => _conditionWiseProduct;
+
+  void selectCommonCondition(int index) {
+    _selectedCommonCondition = index;
+    getConditionsWiseItem(_commonConditions![index].id!, true);
+    update();
+  }
 
   void changeReadMore() {
     _isReadMore = !_isReadMore;
@@ -168,6 +181,38 @@ class ItemController extends GetxController implements GetxService {
       }
       update();
     }
+  }
+
+  Future<void> getConditionsWiseItem(int id, bool notify) async {
+    _conditionWiseProduct = null;
+    if(notify) {
+      update();
+    }
+    Response response = await itemRepo.getConditionsWiseItem(id);
+    if (response.statusCode == 200) {
+      _conditionWiseProduct = [];
+      _conditionWiseProduct!.addAll(ItemModel.fromJson(response.body).items!);
+      print('-------condition wise items : $_conditionWiseProduct');
+      _isLoading = false;
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  Future<void> getCommonConditions(bool notify) async {
+    _commonConditions = [];
+    if(notify) {
+      update();
+    }
+    Response response = await itemRepo.getCommonConditions();
+    if (response.statusCode == 200) {
+      response.body.forEach((condition) => _commonConditions!.add(CommonConditionModel.fromJson(condition)));
+      _isLoading = false;
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   Future<void> getDiscountedItemList(bool reload, bool notify) async {
@@ -513,7 +558,7 @@ class ItemController extends GetxController implements GetxService {
 
   double? getStartingPrice(Item item) {
     double? startingPrice = 0;
-    if (item.choiceOptions!.isNotEmpty) {
+    if (item.choiceOptions != null && item.choiceOptions!.isNotEmpty) {
       List<double?> priceList = [];
       for (var variation in item.variations!) {
         priceList.add(variation.price);

@@ -1111,6 +1111,7 @@
   "electronics" : "Electronics",
   "on_all_products" : "on All Products",
   "after_minimum_purchase" : "after Minimum Purchase",
-  "wanna_try_again" : "Wanna Try Again"
+  "wanna_try_again" : "Wanna Try Again",
+  "no_product_available" : "No Product Available"
 
 }

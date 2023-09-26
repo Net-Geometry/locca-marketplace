@@ -39,5 +39,13 @@ class ItemRepo extends GetxService {
     return apiClient.getData('${AppConstants.basicMedicineUri}?offset=1&limit=50');
   }
 
+  Future<Response> getCommonConditions() async {
+    return apiClient.getData(AppConstants.commonConditionUri);
+  }
+
+  Future<Response> getConditionsWiseItem(int id) async {
+    return apiClient.getData('${AppConstants.conditionWiseItemUri}$id?limit=15&offset=1');
+  }
+
   
 }
