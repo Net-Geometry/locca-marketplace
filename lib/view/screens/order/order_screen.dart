@@ -43,16 +43,18 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
   @override
   Widget build(BuildContext context) {
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    print('--check : ${(!ResponsiveHelper.isDesktop(context) && widget.orderId == null)}');
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
-      appBar: CustomAppBar(title: 'my_orders'.tr, /*backButton: (ResponsiveHelper.isDesktop(context) && widget.orderId != null), */onBackPressed: (!ResponsiveHelper.isDesktop(context) && widget.orderId == null) ? null : () {
-        if(ResponsiveHelper.isDesktop(context)) {
-          Get.back();
-        } else if (!_isLoggedIn && widget.orderId != null) {
-          Get.toNamed(RouteHelper.getInitialRoute());
-        }
-      }),
+      appBar: CustomAppBar(
+          title: 'my_orders'.tr, /*backButton: (ResponsiveHelper.isDesktop(context) && widget.orderId != null), */
+          onBackPressed: (!ResponsiveHelper.isDesktop(context) && widget.orderId == null) ? null : () {
+            if(ResponsiveHelper.isDesktop(context)) {
+              Get.back();
+            } else if (!_isLoggedIn && widget.orderId != null) {
+              Get.toNamed(RouteHelper.getInitialRoute());
+            }
+        },
+      ),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body:  GetBuilder<OrderController>(
         builder: (orderController) {
