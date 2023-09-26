@@ -38,7 +38,6 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
               products.add(product);
             }
           }
-          // products = itemController.basicMedicineModel!.products;
         }
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
