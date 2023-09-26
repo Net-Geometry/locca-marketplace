@@ -127,6 +127,7 @@ class AppConstants {
   static const String whyChooseUri = '/api/v1/other-banners/why-choose';
   static const String videoContentUri = '/api/v1/other-banners/video-content';
   static const String promotionalBannerUri = '/api/v1/other-banners/';
+  static const String basicMedicineUri = '/api/v1/items/basic';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

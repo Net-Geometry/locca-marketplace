@@ -50,6 +50,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<StoreController>().getStoreList(1, reload);
+
     }
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
@@ -66,6 +67,9 @@ class HomeScreen extends StatefulWidget {
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
       Get.find<ParcelController>().getParcelCategoryList();
+    }
+    if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy) {
+      Get.find<ItemController>().getBasicMedicine(reload, false);
     }
   }
 
@@ -127,6 +131,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 if(Get.find<AuthController>().isLoggedIn()) {
                   await Get.find<UserController>().getUserInfo();
                   await Get.find<NotificationController>().getNotificationList(true);
+                }
+                if(isPharmacy) {
+                  Get.find<ItemController>().getBasicMedicine(true, true);
                 }
               }else {
                 await Get.find<BannerController>().getFeaturedBanner();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
@@ -72,10 +73,9 @@ class WebBasicMedicineNearbyView extends StatelessWidget {
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               itemCount: 10,
               itemBuilder: (context, index) {
-                const int cartQty = 0;
                 return Padding(
                   padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                  child: const MedicineItemCard(cartQty: cartQty),
+                  child: MedicineItemCard(item: Item()),
                 );
               },
             ),

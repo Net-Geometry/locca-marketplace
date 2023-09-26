@@ -1,88 +1,133 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
-class BasicMedicineNearbyView extends StatelessWidget {
+class BasicMedicineNearbyView extends StatefulWidget {
   const BasicMedicineNearbyView({Key? key}) : super(key: key);
 
   @override
+  State<BasicMedicineNearbyView> createState() => _BasicMedicineNearbyViewState();
+}
+
+class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
+  int selectedCategory = 0;
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
 
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-      child: Column(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+    return GetBuilder<ItemController>(
+      builder: (itemController) {
+        List<Categories>? categories = [];
+        List<Item>? products = [];
+        if(itemController.basicMedicineModel != null){
+          categories.add(Categories(name: 'all'.tr, id: 0));
+          for (var category in itemController.basicMedicineModel!.categories!) {
+            categories.add(category);
+          }
+          for (var product in itemController.basicMedicineModel!.products!) {
+            if(selectedCategory == 0) {
+              products.add(product);
+            }
+            if(categories[selectedCategory].id == product.categoryId){
+              products.add(product);
+            }
+          }
+          // products = itemController.basicMedicineModel!.products;
+        }
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            Row(mainAxisAlignment : MainAxisAlignment.spaceBetween, children: [
-              SortingTextButton(
-                title: 'all'.tr,
-                onTap: () {},
+            Padding(
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeLarge),
+              child: Text('basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+            ),
+
+            Stack(children: [
+              Container(
+                decoration: BoxDecoration(
+                  color: Theme.of(context).primaryColor.withOpacity(0.1),
+                ),
+                padding: const EdgeInsets.only(top: 40),
+                child: SizedBox(
+                  height: ResponsiveHelper.isDesktop(context) ? 250 : 200, width: Get.width,
+                  child: ListView.builder(
+                    scrollDirection: Axis.horizontal,
+                    physics: const BouncingScrollPhysics(),
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                    itemCount: products!.length,
+                    itemBuilder: (context, index) {
+                      return Padding(
+                        padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                        child: MedicineItemCard(item: products![index]),
+                      );
+                    },
+                  ),
+                ),
               ),
 
-              SortingTextButton(
-                title: 'New'.tr,
-                onTap: () {},
-              ),
+              Positioned(
+                top: 0, left: 0, right: 0,
+                child: Container(
+                  height: 35, color: Theme.of(context).cardColor,
+                  child: ListView.builder(
+                      itemCount: categories.length,
+                      shrinkWrap: true,
+                      physics: const BouncingScrollPhysics(),
+                      scrollDirection: Axis.horizontal,
+                      itemBuilder: (context, index) {
+                        bool isSelected = selectedCategory == index;
+                        return Stack(
+                          clipBehavior: Clip.none,
+                          children: [
+                            InkWell(
+                              onTap: () {
+                                setState(() {
+                                  selectedCategory = index;
+                                });
+                              },
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
+                              ),
+                            ),
 
-              SortingTextButton(
-                title: 'fever'.tr,
-                onTap: () {},
-              ),
+                            Visibility(
+                              visible: isSelected,
+                              child: Positioned(
+                                bottom: -10, left: 0, right: 0,
+                                child: Container(
+                                  decoration: BoxDecoration(
+                                    shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                                  ),
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  child: Container(
+                                    height: 10, width: 10,
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle, color: Theme.of(context).primaryColor,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ],
+                        );
 
-              SortingTextButton(
-                title: 'baby_care'.tr,
-                onTap: () {},
-              ),
-
-              SortingTextButton(
-                title: 'woman_care'.tr,
-                onTap: () {},
-              ),
-
-              SortingTextButton(
-                title: 'mens'.tr,
-                onTap: () {},
-              ),
+                      },
+                  ),
+                ),
+              )
             ]),
+
           ]),
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Theme.of(context).primaryColor.withOpacity(0.1),
-            ),
-            child: SizedBox(
-              height: ResponsiveHelper.isDesktop(context) ? 250 : 200, width: Get.width,
-              child: ListView.builder(
-                controller: scrollController,
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                itemCount: 10,
-                itemBuilder: (context, index) {
-                  const int cartQty = 0;
-                  return Padding(
-                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: const MedicineItemCard(cartQty: cartQty),
-                  );
-                },
-              ),
-            ),
-          ),
-        ),
-
-      ]),
+        );
+      }
     );
   }
 }

@@ -35,5 +35,9 @@ class ItemRepo extends GetxService {
     return apiClient.getData('${AppConstants.itemDetailsUri}$itemID');
   }
 
+  Future<Response> getBasicMedicine() async {
+    return apiClient.getData('${AppConstants.basicMedicineUri}?offset=1&limit=50');
+  }
+
   
 }

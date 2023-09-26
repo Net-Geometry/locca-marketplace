@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
+import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -51,6 +52,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> _collapsVariation = [];
   int _currentIndex = 0;
   bool _isReadMore = false;
+  BasicMedicineModel? _basicMedicineModel;
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
@@ -73,6 +75,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> get collapsVariation => _collapsVariation;
   int get currentIndex => _currentIndex;
   bool get isReadMore => _isReadMore;
+  BasicMedicineModel? get basicMedicineModel => _basicMedicineModel;
 
   void changeReadMore() {
     _isReadMore = !_isReadMore;
@@ -140,6 +143,25 @@ class ItemController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _recommendedItemList = [];
         _recommendedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _isLoading = false;
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getBasicMedicine(bool reload, bool notify) async {
+    if(reload) {
+      _basicMedicineModel = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_basicMedicineModel == null || reload) {
+      Response response = await itemRepo.getBasicMedicine();
+      if (response.statusCode == 200) {
+        _basicMedicineModel = BasicMedicineModel.fromJson(response.body);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);

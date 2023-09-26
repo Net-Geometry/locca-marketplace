@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
@@ -73,8 +74,7 @@ class CommonConditionView extends StatelessWidget {
               itemCount: 4,
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
-                const int cartQty = 0;
-                return const MedicineItemCard(cartQty: cartQty);
+                return MedicineItemCard(item: Item());
               },
             ),
           ),
