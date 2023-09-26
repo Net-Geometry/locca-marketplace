@@ -124,25 +124,23 @@ class ParcelController extends GetxController implements GetxService {
   }
 
   Future<void> getWhyChooseDetails() async {
-    if(_whyChooseDetails == null) {
-      Response response = await parcelRepo.getWhyChooseDetails();
-      if(response.statusCode == 200) {
-        _whyChooseDetails = WhyChooseModel.fromJson(response.body);
-      }else {
-        ApiChecker.checkApi(response);
-      }
+    Response response = await parcelRepo.getWhyChooseDetails();
+    if(response.statusCode == 200) {
+      _whyChooseDetails = WhyChooseModel.fromJson(response.body);
+    }else {
+      ApiChecker.checkApi(response);
     }
+    update();
   }
 
   Future<void> getVideoContentDetails() async {
-    if(_videoContentDetails == null) {
-      Response response = await parcelRepo.getVideoContentDetails();
-      if(response.statusCode == 200) {
-        _videoContentDetails = VideoContentModel.fromJson(response.body);
-      }else {
-        ApiChecker.checkApi(response);
-      }
+    Response response = await parcelRepo.getVideoContentDetails();
+    if(response.statusCode == 200) {
+      _videoContentDetails = VideoContentModel.fromJson(response.body);
+    }else {
+      ApiChecker.checkApi(response);
     }
+    update();
   }
 
   void setIsPickedUp(bool? isPickedUp, bool notify) {

@@ -1,4 +1,6 @@
+import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
@@ -20,6 +22,8 @@ import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
+
+import '../../../../base/not_available_widget.dart';
 
 class WebNewOnMartView extends StatelessWidget {
   const WebNewOnMartView({Key? key}) : super(key: key);
@@ -51,6 +55,9 @@ class WebNewOnMartView extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 itemCount: storeList.length > 10 ? 10 : storeList.length,
                 itemBuilder: (context, index){
+                  double distance = Get.find<LocationController>().getRestaurantDistance(
+                    LatLng(double.parse(storeList[index].latitude!), double.parse(storeList[index].longitude!)),
+                  );
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeExtraSmall),
                     child: InkWell(
@@ -101,7 +108,6 @@ class WebNewOnMartView extends StatelessWidget {
                                           Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                                             maxLines: 1, overflow: TextOverflow.ellipsis,
                                           ),
-                                          //storeController.isOpenNow(storeList[index]) ? const SizedBox() : const NotAvailableWidget(isStore: true),
 
                                           RatingBar(
                                             rating: storeList[index].avgRating,
@@ -112,10 +118,10 @@ class WebNewOnMartView extends StatelessWidget {
                                           //TODO : This is open now part or close now part
                                           Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                                            Image.asset(Images.clockIcon, height: 15, width: 15),
+                                            Image.asset(Images.clockIcon, height: 15, width: 15, color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
                                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                            Text('open_now'.tr, style: robotoRegular.copyWith(color: const Color(0xffECA507), fontSize: Dimensions.fontSizeSmall)),
+                                            Text(storeController.isOpenNow(storeList[index]) ? 'open_now'.tr : 'closed_now'.tr, style: robotoRegular.copyWith(color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
                                           ]),
 
                                           Row(children: [
@@ -160,7 +166,6 @@ class WebNewOnMartView extends StatelessWidget {
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                //TODO : This is distance part
                                 Expanded(
                                   flex: 2,
                                   child: Row(children: [
@@ -176,7 +181,10 @@ class WebNewOnMartView extends StatelessWidget {
                                         Image.asset(Images.distanceLine, height: 15, width: 15),
                                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                        Text("8 km", style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                                        Text(
+                                          '${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}',
+                                          style: robotoBold.copyWith(color: Theme.of(context).primaryColor),
+                                        ),
                                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                                         Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),

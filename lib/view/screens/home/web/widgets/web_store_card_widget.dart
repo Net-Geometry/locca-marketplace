@@ -55,7 +55,6 @@ class WebStoreCardWidget extends StatelessWidget {
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                 border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
-                // boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
               ),
               padding: const EdgeInsets.all(1),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -71,7 +70,6 @@ class WebStoreCardWidget extends StatelessWidget {
                   ),
                   DiscountTag(
                     discount: discount, discountType: discountType,
-                    freeDelivery: store!.freeDelivery,
                   ),
                   isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
                   Positioned(
@@ -108,6 +106,7 @@ class WebStoreCardWidget extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: const BorderRadius.all(Radius.circular(100)),
+                        boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                       ),
                       child: Row(children: [
                         Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
@@ -133,7 +132,7 @@ class WebStoreCardWidget extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
-                        store!.name!,
+                        store!.name ?? '',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
@@ -144,7 +143,7 @@ class WebStoreCardWidget extends StatelessWidget {
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                         Text(
-                          store!.address!,
+                          store!.address ?? '',
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
@@ -152,7 +151,7 @@ class WebStoreCardWidget extends StatelessWidget {
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Row(children: [
-                        Row(children: [
+                        store!.freeDelivery! ? Row(children: [
                           Image.asset(Images.deliveryIcon, height: 15, width: 15, color: Theme.of(context).primaryColor),
                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
@@ -160,8 +159,8 @@ class WebStoreCardWidget extends StatelessWidget {
                             'free_delivery'.tr,
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           ),
-                        ]),
-                        const SizedBox(width: Dimensions.paddingSizeSmall),
+                        ]) : const SizedBox(),
+                        SizedBox(width: store!.freeDelivery! ? Dimensions.paddingSizeSmall : 0),
 
                         Row(children: [
                           Icon(Icons.timer, size: 15, color: Theme.of(context).primaryColor),
@@ -185,7 +184,6 @@ class WebStoreCardWidget extends StatelessWidget {
   }
 }
 
-///Todo WebStoreCardShimmer
 class WebStoreCardShimmer extends StatelessWidget {
   const WebStoreCardShimmer({Key? key}) : super(key: key);
 
