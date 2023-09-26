@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -15,60 +16,146 @@ class WebSpecialOfferView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScrollController scrollController = ScrollController();
 
-    return GetBuilder<ItemController>(
-      builder: (itemController) {
-        List<Item>? discountedItemList = itemController.discountedItemList;
-        return (discountedItemList != null && discountedItemList.isNotEmpty) ? Stack(children: [
-            Container(
-              decoration: BoxDecoration(
-                color: Theme.of(context).disabledColor.withOpacity(0.1),
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+    return GetBuilder<ItemController>(builder: (itemController) {
+      List<Item>? discountedItemList = itemController.discountedItemList;
+
+      return (discountedItemList != null && discountedItemList.isNotEmpty) ? Stack(children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            ),
+            child: Column(children: [
+
+              Padding(
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: TitleWidget(
+                  title: 'special_offer'.tr,
+                  image: Images.discountOfferIcon,
+                  onTap: () {},
+                ),
               ),
-              child: Column(children: [
 
-                Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: TitleWidget(
-                    title: 'special_offer'.tr,
-                    image: Images.discountOfferIcon,
-                    onTap: () {},
-                  ),
+              SizedBox(
+                height: 285, width: Get.width,
+                child: ListView.builder(
+                  controller: scrollController,
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  itemCount: discountedItemList.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                      child: ItemCard(
+                        item: discountedItemList[index],
+                        isShop: false,
+                        isFood: false,
+                      ),
+                    );
+                  },
                 ),
-
-                SizedBox(
-                  height: 285, width: Get.width,
-                  child: ListView.builder(
-                    controller: scrollController,
-                    scrollDirection: Axis.horizontal,
-                    physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                    itemCount: discountedItemList.length,
-                    itemBuilder: (context, index) {
-                      return Padding(
-                        padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                        child: ItemCard(
-                          item: discountedItemList[index],
-                          isShop: false,
-                          isFood: false,
-                        ),
-                      );
-                    },
-                  ),
-                ),
-
-              ]),
-            ),
-
-          Positioned(
-            top: 150, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
-            ),
+              ),
+            ]),
           ),
-        ]) : const SizedBox();
-      }
-    );
+
+        Positioned(
+          top: 150, right: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          ),
+        ),
+      ]) : WebItemShimmerView(itemController: itemController);
+    });
   }
 }
 
+class WebItemShimmerView extends StatelessWidget {
+  final ItemController itemController;
+  final bool isPopularItem;
+  const WebItemShimmerView({Key? key, required this.itemController, this.isPopularItem = false}) : super(key: key);
 
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Stack(
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).disabledColor.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+              Padding(
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: TitleWidget(
+                  title: isPopularItem ? 'most_popular_items'.tr : 'special_offer'.tr,
+                  image: isPopularItem ? Images.mostPopularIcon : Images.discountOfferIcon,
+                ),
+              ),
+
+              SizedBox(
+                height: 285, width: Get.width,
+                child: ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  itemCount: 6,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                      child: Container(
+                        height: 285, width: 200,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                        ),
+                        child: Column(children: [
+
+                          Container(
+                            height: 150, width: double.infinity,
+                            decoration: BoxDecoration(
+                              color: Colors.grey[300],
+                              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                            ),
+                          ),
+
+                          Padding(
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                            child: Column(children: [
+
+                              Container(
+                                height: 20, width: 100,
+                                color: Colors.grey[300],
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                              Container(
+                                height: 20, width: 200,
+                                color: Colors.grey[300],
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                              Container(
+                                height: 20, width: 100,
+                                color: Colors.grey[300],
+                              ),
+
+                            ]),
+                          ),
+                        ]),
+                      ),
+                    );
+                  },
+                ),
+              ),
+            ]),
+          ),
+        ],
+      ),
+    );
+  }
+}

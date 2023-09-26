@@ -17,62 +17,60 @@ class WebJustForYouView extends StatelessWidget {
   Widget build(BuildContext context) {
     final ScrollController scrollController = ScrollController();
 
-    return GetBuilder<CampaignController>(
-      builder: (campaignController) {
-        return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Stack(children: [
-            Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                child: Text('just_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-              ),
+    return GetBuilder<CampaignController>(builder: (campaignController) {
+      return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Stack(children: [
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+            child: Text('just_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+          ),
 
-              SizedBox(
-                height: 185, width: Get.width,
-                child: ListView.builder(
-                  controller: scrollController,
-                  scrollDirection: Axis.horizontal,
-                  physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-                  itemCount: campaignController.itemCampaignList!.length,
-                  itemBuilder: (context, index) {
-                    return Padding(
-                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                      child: OnHover(
-                        isItem: true,
-                        child: InkWell(
-                          onTap: () => Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true),
-                          child: Container(
-                            height: 185, width: 185,
-                            decoration: BoxDecoration(
-                              color: Theme.of(context).cardColor,
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                            ),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                              child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
-                                    '/${campaignController.itemCampaignList![index].image}',
-                                fit: BoxFit.cover, height: 185, width: 185,
-                              ),
-                            ),
+          SizedBox(
+            height: 185, width: Get.width,
+            child: ListView.builder(
+              controller: scrollController,
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+              itemCount: campaignController.itemCampaignList!.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                  child: OnHover(
+                    isItem: true,
+                    child: InkWell(
+                      onTap: () => Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true),
+                      child: Container(
+                        height: 185, width: 185,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          child: CustomImage(
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
+                                '/${campaignController.itemCampaignList![index].image}',
+                            fit: BoxFit.cover, height: 185, width: 185,
                           ),
                         ),
                       ),
-                    );
-                  },
-                ),
-              ),
-            ]),
-
-          Positioned(
-            top: 130, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                    ),
+                  ),
+                );
+              },
             ),
           ),
-        ]) : const SizedBox();
-      }
-    );
+        ]),
+
+        Positioned(
+          top: 130, right: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          ),
+        ),
+      ]) : WebJustForYouShimmerView(campaignController: campaignController);
+    });
   }
 }
 
@@ -82,27 +80,39 @@ class WebJustForYouShimmerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-      itemCount: 8,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-          child: Shimmer(
-            duration: const Duration(seconds: 2),
-            enabled: true,
-            child: Container(
-              height: 185, width: 185,
-              decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.3),
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              ),
-            ),
+    return Stack(children: [
+      Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+          child: Text('just_for_you'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        ),
+
+        SizedBox(
+          height: 185, width: Get.width,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            physics: const NeverScrollableScrollPhysics(),
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+            itemCount: 8,
+            itemBuilder: (context, index) {
+              return Padding(
+                padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                child: Shimmer(
+                  duration: const Duration(seconds: 2),
+                  enabled: true,
+                  child: Container(
+                    height: 185, width: 185,
+                    decoration: BoxDecoration(
+                      color: Colors.grey.withOpacity(0.3),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
+                  ),
+                ),
+              );
+            },
           ),
-        );
-      },
-    );
+        ),
+      ]),
+    ]);
   }
 }
