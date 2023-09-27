@@ -39,7 +39,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_details_screen.dart';
+import 'package:sixam_mart/view/screens/home/widget/flash_sale_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';

@@ -6,6 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/flash_sale_card.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/timer_widget.dart';
+import 'package:sixam_mart/view/screens/home/widget/flash_sale_timer_view.dart';
 
 class WebFlashSaleView extends StatefulWidget {
   const WebFlashSaleView({Key? key}) : super(key: key);
@@ -41,36 +42,11 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
             ),
             const Spacer(),
 
-            Row(children: [
-                TimerWidget(
-                  timeCount: '06',
-                  timeUnit: 'days'.tr
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '12',
-                  timeUnit: 'hours'.tr
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '45',
-                  timeUnit: 'mins'.tr
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '30',
-                  timeUnit: 'sec'.tr
-                ),
-              ],
-            ),
-            ],
-          ),
+            FlashSaleTimerView()
+          ]),
         ),
 
-        const FlashSaleCard(),
+         // FlashSaleCard(),
         
         Text("Fresh lettuce Imported 1 Kg (± 50 gm)", style: robotoRegular),
         const SizedBox(height: Dimensions.paddingSizeExtraSmall),

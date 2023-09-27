@@ -8,6 +8,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/timer_widget.dart';
+import 'package:sixam_mart/view/screens/home/widget/flash_sale_timer_view.dart';
 
 class FlashSaleDetailsScreen extends StatelessWidget {
   const FlashSaleDetailsScreen({Key? key}) : super(key: key);
@@ -38,30 +39,7 @@ class FlashSaleDetailsScreen extends StatelessWidget {
               ]),
               const Spacer(),
 
-              Row(children: [
-                TimerWidget(
-                  timeCount: '06',
-                  timeUnit: 'days'.tr,
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '12',
-                  timeUnit: 'hours'.tr,
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '45',
-                  timeUnit: 'mins'.tr,
-                ),
-                const SizedBox(width: Dimensions.paddingSizeDefault),
-
-                TimerWidget(
-                  timeCount: '30',
-                  timeUnit: 'sec'.tr,
-                ),
-              ]),
+              FlashSaleTimerView(eventDuration: null),
             ]),
           ),
 

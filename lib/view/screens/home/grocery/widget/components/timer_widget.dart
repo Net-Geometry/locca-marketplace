@@ -3,7 +3,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class TimerWidget extends StatelessWidget {
-  final String timeCount;
+  final int timeCount;
   final String timeUnit;
   const TimerWidget({Key? key, required this.timeUnit, required this.timeCount}) : super(key: key);
 
@@ -17,7 +17,7 @@ class TimerWidget extends StatelessWidget {
             color: Theme.of(context).primaryColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
           ),
-          child: Text(timeCount, style: robotoBold.copyWith(color: Colors.white)),
+          child: Text(timeCount.toString(), style: robotoBold.copyWith(color: Colors.white)),
         ),
         const SizedBox(height: Dimensions.paddingSizeSmall),
         Text(timeUnit, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, fontWeight: FontWeight.w500)),

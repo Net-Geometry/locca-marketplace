@@ -2,12 +2,20 @@ import 'dart:math';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/controller/flash_sale_controller.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/organic_tag.dart';
 
 class FlashSaleCard extends StatefulWidget {
-  const FlashSaleCard({Key? key}) : super(key: key);
+  final List<ActiveProducts> activeProducts;
+  const FlashSaleCard({Key? key, required this.activeProducts}) : super(key: key);
 
   @override
   State<FlashSaleCard> createState() => _FlashSaleCardState();
@@ -24,7 +32,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
     super.initState();
     _pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
 
-    Future.delayed(const Duration(seconds: 1), () {
+    Future.delayed(const Duration(milliseconds: 500), () {
       setState(() {});
     });
 
@@ -42,10 +50,13 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
         AspectRatio(
           aspectRatio: 1.6,
           child: PageView.builder(
-              itemCount: 10,
+              itemCount: widget.activeProducts.length,
               allowImplicitScrolling: true,
               physics: const ClampingScrollPhysics(),
               controller: _pageController,
+              onPageChanged: (int pageIndex) {
+                Get.find<FlashSaleController>().setPageIndex(pageIndex);
+              },
               itemBuilder: (context, index) {
                 return Container(
                   margin: EdgeInsets.zero,
@@ -57,7 +68,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                       value = (value * 0.038).clamp(-1, 1);
                       return Transform.rotate(
                           angle: pi * value,
-                          child: carouselCard(index)
+                          child: carouselCard(index, widget.activeProducts[index])
                       );
                     },
                   ),
@@ -68,72 +79,121 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
     );
   }
 
-  Widget carouselCard(int index) {
+  Widget carouselCard(int index, ActiveProducts activeProduct) {
+    double? discount = activeProduct.item!.storeDiscount == 0 ? activeProduct.item!.discount : activeProduct.item!.storeDiscount;
+    String? discountType = activeProduct.item!.storeDiscount == 0 ? activeProduct.item!.discountType : 'percent';
     return Column(children: [
         Expanded(
           child: Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
             child: Hero(
               tag: "image$index",
-              child: GestureDetector(
-                onTap: () {},
+              child: InkWell(
+                onTap: () => Get.find<ItemController>().navigateToItemPage(activeProduct.item, context),
                 child: Container(
                   decoration: BoxDecoration(
-                      //color: Theme.of(context).cardColor,
-                      border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    color: Theme.of(context).cardColor,
                   ),
-
                   child: Stack(
                     clipBehavior: Clip.none,
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        child: const CustomImage(
-                          image: '',
+                        child: CustomImage(
+                          image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl!}/${activeProduct.item!.image}',
                           fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                         ),
                       ),
 
-                      //TODO: Place Offer Tag
-                      Positioned(
-                        top: 15, left: 20,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                            color: Theme.of(context).colorScheme.error.withOpacity(0.3),
-                          ),
-                          child: Text("-23%", style: robotoBold.copyWith(color: Theme.of(context).colorScheme.error.withOpacity(0.6))),
-                        ),
+                      DiscountTag(
+                        discount: discount,
+                        discountType: discountType,
+                        freeDelivery: false,
+                        isFloating: true,
                       ),
 
-                      //TODO: Place Organic Tag
-                      Positioned(
-                        top: 40, left: 20,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 2),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                            color: Theme.of(context).primaryColor.withOpacity(0.8),
-                          ),
-                          child: Text("Organic", style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
-                        ),
-                      ),
+                      OrganicTag(item: activeProduct.item!, placeInImage: false),
 
                       Positioned(
                         bottom: -15, left: 0, right: 0,
-                        child: Center(
-                          child: Container(
-                            alignment: Alignment.center,
-                            width: 65, height: 30,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(112),
-                              color: Theme.of(context).cardColor,
+                        child: GetBuilder<CartController>(builder: (cartController) {
+                          int cartQty = cartController.cartQuantity(activeProduct.item!.id!);
+                          int cartIndex = cartController.isExistInCart(activeProduct.item!.id, '', false, null);
+                          return cartQty != 0 ? Center(
+                            child: Container(
+                              width: 100,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).primaryColor,
+                                borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                              ),
+                              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                InkWell(
+                                  onTap: () {
+                                    if (cartController.cartList[cartIndex].quantity! > 1) {
+                                      cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
+                                    }else {
+                                      cartController.removeFromCart(cartIndex);
+                                    }
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).cardColor,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: Theme.of(context).primaryColor),
+                                    ),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    child: Icon(
+                                      Icons.remove, size: 16, color: Theme.of(context).primaryColor,
+                                    ),
+                                  ),
+                                ),
+
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                                  child: Text(
+                                    cartQty.toString(),
+                                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
+                                  ),
+                                ),
+
+                                InkWell(
+                                  onTap: () {
+                                    cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
+                                  },
+                                  child: Container(
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).cardColor,
+                                      shape: BoxShape.circle,
+                                      border: Border.all(color: Theme.of(context).primaryColor),
+                                    ),
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                    child: Icon(
+                                      Icons.add, size: 16, color: Theme.of(context).primaryColor,
+                                    ),
+                                  ),
+                                ),
+                              ]),
                             ),
-                            child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-                          ),
-                        ),
+                          ) : InkWell(
+                            onTap: () {
+                              Get.find<ItemController>().itemDirectlyAddToCart(activeProduct.item!, context);
+                            },
+                            child: Center(
+                              child: Container(
+                                alignment: Alignment.center,
+                                width: 65, height: 30,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(112),
+                                  color: Theme.of(context).cardColor,
+                                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
+                                ),
+                                child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                              ),
+                            ),
+                          );
+                        }),
                       ),
                     ],
                   ),
