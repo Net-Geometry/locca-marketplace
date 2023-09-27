@@ -87,17 +87,27 @@ class WebCategoryView extends StatelessWidget {
       Positioned(
         top: 60, right: 0,
         child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          onTap: () {
+            scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+          }
         ),
       ),
 
-      Positioned(
+
+      (
+      // when
+      scrollController.hasClients && scrollController.offset + Dimensions.webMaxWidth <0
+      ) ? Positioned(
         top: 60, left: 0,
         child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          onTap: () {
+            scrollController.animateTo(scrollController.position.minScrollExtent,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+          },
           isRight: false,
         ),
-      ),
+      ) : const SizedBox(),
     ]);
   }
 }

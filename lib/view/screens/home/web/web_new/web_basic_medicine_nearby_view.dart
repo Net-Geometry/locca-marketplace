@@ -1,99 +1,198 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
-class WebBasicMedicineNearbyView extends StatelessWidget {
+class WebBasicMedicineNearbyView extends StatefulWidget {
   const WebBasicMedicineNearbyView({Key? key}) : super(key: key);
 
+  @override
+  State<WebBasicMedicineNearbyView> createState() => _WebBasicMedicineNearbyViewState();
+}
+
+class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView> {
+  int selectedCategory = 0;
   @override
   Widget build(BuildContext context) {
     final ScrollController scrollController = ScrollController();
 
-    return Column(children: [
-      Padding(
-        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
-        child: Row(children: [
-          Text('basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-          const Spacer(),
+    return GetBuilder<ItemController>(builder: (itemController) {
+      List<Categories>? categories = [];
+      List<Item>? products = [];
 
-          SortingTextButton(
-            title: 'all'.tr,
-            onTap: () {},
-          ),
-          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+      if(itemController.basicMedicineModel != null){
+        categories.add(Categories(name: 'all'.tr, id: 0));
+        for (var category in itemController.basicMedicineModel!.categories!) {
+          categories.add(category);
+        }
+        for (var product in itemController.basicMedicineModel!.products!) {
+          if(selectedCategory == 0) {
+            products.add(product);
+          }
+          if(categories[selectedCategory].id == product.categoryId){
+            products.add(product);
+          }
+        }
+      }
 
-          SortingTextButton(
-            title: 'New'.tr,
-            onTap: () {},
-          ),
-          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+      return Column(children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
+          child: Row(children: [
+            Text('basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+            const Spacer(),
 
-          SortingTextButton(
-            title: 'fever'.tr,
-            onTap: () {},
-          ),
-          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+            Container(
+              height: 20, color: Theme.of(context).cardColor,
+              child: ListView.builder(
+                itemCount: categories.length,
+                shrinkWrap: true,
+                physics: const BouncingScrollPhysics(),
+                scrollDirection: Axis.horizontal,
+                itemBuilder: (context, index) {
+                  bool isSelected = selectedCategory == index;
+                  return Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      InkWell(
+                        onTap: () {
+                          setState(() {
+                            selectedCategory = index;
+                          });
+                        },
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                          child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
+                        ),
+                      ),
+                    ],
+                  );
 
-          SortingTextButton(
-            title: 'baby_care'.tr,
-            onTap: () {},
-          ),
-          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                },
+              ),
+            ),
+          ]),
+        ),
 
-          SortingTextButton(
-            title: 'woman_care'.tr,
-            onTap: () {},
-          ),
-          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-          SortingTextButton(
-            title: 'mens'.tr,
-            onTap: () {},
-          ),
-        ]),
-      ),
-
-      Stack(children: [
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor.withOpacity(0.1),
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-          ),
-          child: SizedBox(
-            height: 250, width: Get.width,
-            child: ListView.builder(
-              controller: scrollController,
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                  child: MedicineItemCard(item: Item()),
-                );
-              },
+        Stack(children: [
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            ),
+            child: SizedBox(
+              height: 250, width: Get.width,
+              child: itemController.basicMedicineModel != null ?  ListView.builder(
+                controller: scrollController,
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                itemCount: products.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                    child: MedicineItemCard(item: products[index]),
+                  );
+                },
+              ) : BasicMedicineNearbyShimmer(itemController: itemController),
             ),
           ),
-        ),
 
-        Positioned(
-          top: 100, right: 0,
-          child: ArrowIconButton(
-            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          Positioned(
+            top: 100, right: 0,
+            child: ArrowIconButton(
+              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
           ),
-        ),
-      ]),
+        ]),
 
-    ]);
+      ]);
+    });
   }
 }
 
+
+class BasicMedicineNearbyShimmer extends StatelessWidget {
+  final ItemController itemController;
+  const BasicMedicineNearbyShimmer({Key? key, required this.itemController}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      physics: const NeverScrollableScrollPhysics(),
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      itemCount: 8,
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: Container(
+              width: ResponsiveHelper.isDesktop(context) ? 200 : 160, height: ResponsiveHelper.isDesktop(context) ? 250 : 200,
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+              ),
+              child: Column(children: [
+                Container(
+                  height: ResponsiveHelper.isDesktop(context) ? 150 : 100,
+                  decoration: BoxDecoration(
+                    color: Theme.of(context).disabledColor.withOpacity(0.2),
+                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
+                  ),
+                ),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Container(
+                          height: 10, width: 100,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).disabledColor.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          ),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                        Container(
+                          height: 10, width: 50,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).disabledColor.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          ),
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                        Container(
+                          height: 10, width: 80,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).disabledColor.withOpacity(0.2),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ]),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
 
 
 

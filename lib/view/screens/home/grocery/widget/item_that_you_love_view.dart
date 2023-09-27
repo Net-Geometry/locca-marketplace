@@ -8,9 +8,8 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/categories_item_card.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_that_you_love_card.dart';
 
 class ItemThatYouLoveView extends StatefulWidget {
@@ -65,9 +64,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
                 child: Swiper(
                   controller: swiperController,
                   itemBuilder: (BuildContext context, int index) {
-                    const int cartQty = 0;
-                    return const CategoriesItemCard(
-                      cartQty: cartQty,
+                    return const ReviewItemCard(
                     );
                   },
                   itemCount: 10,

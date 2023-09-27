@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/categories_item_card.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class FeaturedCategoriesView extends StatelessWidget {
@@ -70,9 +70,8 @@ class FeaturedCategoriesView extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               itemBuilder: (context, index) {
                 const int cartQty = 0;
-                return const CategoriesItemCard(
+                return const ReviewItemCard(
                   isFeatured: true,
-                  cartQty: cartQty,
                 );
               },
             ),

@@ -7,7 +7,6 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
-import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class BasicMedicineNearbyView extends StatefulWidget {
   const BasicMedicineNearbyView({Key? key}) : super(key: key);
@@ -60,11 +59,11 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
                     padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                    itemCount: products!.length,
+                    itemCount: products.length,
                     itemBuilder: (context, index) {
                       return Padding(
                         padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                        child: MedicineItemCard(item: products![index]),
+                        child: MedicineItemCard(item: products[index]),
                       );
                     },
                   ),
