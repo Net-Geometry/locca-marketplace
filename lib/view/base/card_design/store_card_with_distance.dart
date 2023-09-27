@@ -91,13 +91,12 @@ class StoreCardWithDistance extends StatelessWidget {
               flex: 1,
               child: Column(children: [
                 Expanded(
-                  flex: 2,
+                  flex: 3,
                   child: Padding(
                     padding: const EdgeInsets.only(left: 95),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Expanded(child: Text(store.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium)),
-                      const SizedBox(height: 2),
 
                       Row(children: [
                         const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),

@@ -10,6 +10,7 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -17,15 +18,18 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
+
 class StoreCard extends StatelessWidget {
   final Store store;
   const StoreCard({Key? key, required this.store, }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
+    bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     double distance = Get.find<LocationController>().getRestaurantDistance(
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
+
     return InkWell(
       onTap: () {
         if(Get.find<SplashController>().moduleList != null) {
@@ -72,17 +76,38 @@ class StoreCard extends StatelessWidget {
                   ),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  RatingBar(
+                  !isPharmacy ? RatingBar(
                     rating: store.avgRating,
                     ratingCount: store.ratingCount,
                     size: 12,
-                  ),
+                  ) : Row(children: [
+
+                    Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                    Expanded(
+                      child: Text(store.address ?? '',
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+
+                  ]),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  Text(store.address ?? '',
-                    style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                    maxLines: 1, overflow: TextOverflow.ellipsis,
-                  ),
+                  !isPharmacy ? Row(children: [
+
+                    Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                    Expanded(
+                      child: Text(store.address ?? '',
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+
+                  ]) : Text('${store.itemCount} items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
 
                 ]),
               ),
@@ -126,10 +151,10 @@ class StoreCard extends StatelessWidget {
                   Image.asset(Images.distanceLine, height: 15, width: 15),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                  Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                  Text('${distance > 100 ? '100+' : distance.toStringAsFixed(2)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                  Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                  Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
                 ]),
               ),
               const Spacer(),
@@ -142,10 +167,10 @@ class StoreCard extends StatelessWidget {
                 ),
                 child: Row(children: [
 
-                  Image.asset(Images.clockIcon, height: 15, width: 15),
+                  Image.asset(Images.clockIcon, height: 15, width: 15, color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                  Text(Get.find<StoreController>().isOpenNow(store) ? 'open_now'.tr : 'closed_now'.tr, style: robotoBold.copyWith(color: const Color(0xffECA507))),
+                  Text(Get.find<StoreController>().isOpenNow(store) ? 'open_now'.tr : 'closed_now'.tr, style: robotoBold.copyWith(color: Get.find<StoreController>().isOpenNow(store) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error, fontSize: Dimensions.fontSizeSmall)),
                 ]),
               ),
             ]),

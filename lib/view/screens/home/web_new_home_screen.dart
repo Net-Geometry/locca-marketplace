@@ -23,6 +23,7 @@ import 'package:sixam_mart/view/screens/home/web/web_new/web_best_store_nearby_v
 import 'package:sixam_mart/view/screens/home/web/web_new/web_category_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_common_condition_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_coupon_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_featured_categories_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_item_that_you_love_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_just_for_you_view.dart';
@@ -31,7 +32,7 @@ import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_v
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_mart_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_special_offer_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_new/web_summer_campaign_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_campaign_view.dart';
@@ -113,7 +114,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                   : categoryController.categoryList!.isEmpty ? const SizedBox() : WebCategoryView(categoryController: categoryController);
             }),
 
-             _isLogin ?  WebVisitAgainView(fromFood: isFood) : const SizedBox(),
+            _isLogin ?  WebVisitAgainView(fromFood: isFood) : const SizedBox(),
 
             isPharmacy ? const WebBasicMedicineNearbyView()
                 : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
@@ -142,19 +143,20 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 : isShop ? const WebJustForYouView()
                 : const WebBestReviewItemView(),
 
-            (isPharmacy || isShop) ? const WebCommonConditionView()
+            isPharmacy ? const WebCommonConditionView()
                 : isFood ? const WebJustForYouView()
+                /*: isShop ? const WebFeaturedCategoriesView()*/
                 : const WebBestReviewItemBannerView(),
 
             isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
 
             (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
 
-            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnMartView() : const WebCouponBannerView(),
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnView() : const WebCouponBannerView(),
 
             (isPharmacy || isFood || isShop) ? const SizedBox() : const WebNewOnMartView(),
 
-            isFood ? const SizedBox() : const WebSummerCampaignBannerView(),
+            isFood ? const SizedBox() : const WebPromotionalBannerView(),
 
             GetBuilder<StoreController>(builder: (storeController) {
               return Column(children: [

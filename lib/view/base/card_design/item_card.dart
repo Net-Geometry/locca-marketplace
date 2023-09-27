@@ -76,7 +76,7 @@ class ItemCard extends StatelessWidget {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }
                         },
-                        child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).cardColor, size: 20),
+                        child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
                       );
                     }),
                   ),
@@ -171,22 +171,21 @@ class ItemCard extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: isPopularItem ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                     (isFood || isShop) ? Text(item.storeName ?? '', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor))
-                        : Text("Strawberry (100 gm)", style: robotoBold),
+                        : Text(item.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
 
                     (isFood || isShop) ? Flexible(
                       child: Text(
                         item.name ?? '',
                         style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
-                    )
-                    : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                    ) : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
                       Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      Text("4.5", style: robotoRegular),
+                      Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular),
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                      Text("(25+)", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                      Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                     ]),
 
                     (isFood || isShop) ? Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
@@ -197,6 +196,7 @@ class ItemCard extends StatelessWidget {
                       const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                       Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+
                     ]) : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
                       '(${ item.unitType ?? ''})',
                       style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),

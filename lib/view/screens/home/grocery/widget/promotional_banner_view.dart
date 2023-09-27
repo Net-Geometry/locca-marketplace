@@ -11,26 +11,25 @@ class PromotionalBannerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<BannerController>(
-      builder: (bannerController) {
-        return Padding(
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
-          child: Container(
-            height: 90, width: double.infinity,
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-            ),
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-              child: CustomImage(
-                image: '${bannerController.promotionalBanner!.promotionalBannerUrl}/${bannerController.promotionalBanner!.bottomSectionBanner}',
-                fit: BoxFit.cover, height: 80, width: double.infinity,
-              ),
+    return GetBuilder<BannerController>(builder: (bannerController) {
+
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
+        child: Container(
+          height: 90, width: double.infinity,
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+            child: CustomImage(
+              image: '${bannerController.promotionalBanner!.promotionalBannerUrl}/${bannerController.promotionalBanner!.bottomSectionBanner}',
+              fit: BoxFit.cover, height: 80, width: double.infinity,
             ),
           ),
-        );
-      }
-    );
+        ),
+      );
+    });
   }
 }

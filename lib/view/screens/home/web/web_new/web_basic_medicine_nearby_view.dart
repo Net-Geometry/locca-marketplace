@@ -102,7 +102,7 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
                     child: MedicineItemCard(item: products[index]),
                   );
                 },
-              ) : BasicMedicineNearbyShimmer(itemController: itemController),
+              ) : MedicineCardShimmer(itemController: itemController),
             ),
           ),
 
@@ -120,9 +120,9 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
 }
 
 
-class BasicMedicineNearbyShimmer extends StatelessWidget {
+class MedicineCardShimmer extends StatelessWidget {
   final ItemController itemController;
-  const BasicMedicineNearbyShimmer({Key? key, required this.itemController}) : super(key: key);
+  const MedicineCardShimmer({Key? key, required this.itemController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

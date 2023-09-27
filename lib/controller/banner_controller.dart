@@ -149,9 +149,7 @@ class BannerController extends GetxController implements GetxService {
   }
 
   Future<void> getPromotionalBanner(bool reload) async {
-
     if(_promotionalBanner == null || reload) {
-
       Response response = await bannerRepo.getPromotionalBanner();
       if (response.statusCode == 200) {
         _promotionalBanner = PromotionalBanner.fromJson(response.body);

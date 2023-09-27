@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 
 class CommonConditionView extends StatefulWidget {
@@ -80,9 +80,9 @@ class _CommonConditionViewState extends State<CommonConditionView> {
                   return MedicineItemCard(item: itemController.conditionWiseProduct![index]);
                 },
               ) : Center(child: Padding(
-                padding: const EdgeInsets.all(10.0),
+                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                 child: Text('no_product_available'.tr),
-              )) : const Center(child: CircularProgressIndicator()),
+              )) : MedicineCardShimmer(itemController: itemController),
 
             ]),
           ),

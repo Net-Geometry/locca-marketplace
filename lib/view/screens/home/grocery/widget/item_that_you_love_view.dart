@@ -64,10 +64,9 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
                 child: Swiper(
                   controller: swiperController,
                   itemBuilder: (BuildContext context, int index) {
-                    return const ReviewItemCard(
-                    );
+                    return ReviewItemCard(item: recommendItems[index]);
                   },
-                  itemCount: 10,
+                  itemCount: recommendItems.length,
                   itemWidth: 250,
                   itemHeight: 300,
                   layout: SwiperLayout.TINDER,

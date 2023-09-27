@@ -2,10 +2,19 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/discount_tag.dart';
+import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_that_you_love_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
@@ -21,8 +30,11 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
 
   @override
   Widget build(BuildContext context) {
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? recommendItems = itemController.recommendedItemList;
+
+      print('recommendItems: $recommendItems');
 
       return recommendItems != null ? Stack(children: [
           Column(children: [
@@ -32,7 +44,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
               child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
             ),
 
-            CarouselSlider.builder(
+            !isShop ? CarouselSlider.builder(
               itemCount: recommendItems.length,
               carouselController: carouselController,
               options: CarouselOptions(
@@ -49,6 +61,128 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
                   child: ItemThatYouLoveCard(item: recommendItems[index]),
                 );
               },
+            ) : SizedBox(
+              height: 285,
+              child: ListView.builder(
+                //controller: scrollController,
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                itemCount: recommendItems.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                    child: OnHover(
+                      isItem: true,
+                      child: InkWell(
+                        onTap: () =>  Get.find<ItemController>().navigateToItemPage(recommendItems[index], context),
+                        child: Container(
+                          width: 210, height: 285,
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            color: Theme.of(context).errorColor,
+                          ),
+                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                            Expanded(
+                              child: Stack(children: [
+                                Padding(
+                                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                  child: ClipRRect(
+                                    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+                                    child: CustomImage(
+                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                                          '/${recommendItems[index].image}',
+                                      fit: BoxFit.cover, width: double.infinity, height: double.infinity,
+                                    ),
+                                  ),
+                                ),
+
+                                Positioned(
+                                  top: 10, right: 10,
+                                  child: GetBuilder<WishListController>(builder: (wishController) {
+                                    bool isWished = wishController.wishItemIdList.contains(recommendItems[index].id);
+                                    return InkWell(
+                                      onTap: () {
+                                        if(Get.find<AuthController>().isLoggedIn()) {
+                                          isWished ? wishController.removeFromWishList(recommendItems[index].id, false)
+                                              : wishController.addToWishList(recommendItems[index], null, false);
+                                        }else {
+                                          showCustomSnackBar('you_are_not_logged_in'.tr);
+                                        }
+                                      },
+                                      child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                                    );
+                                  }),
+                                ),
+
+                                DiscountTag(
+                                  discount: Get.find<ItemController>().getDiscount(recommendItems[index]),
+                                  discountType: Get.find<ItemController>().getDiscountType(recommendItems[index]),
+                                ),
+
+                                Positioned(
+                                  bottom: 0, left: 0, right: 0,
+                                  child: Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                    child: Stack(
+                                      clipBehavior: Clip.none,
+                                      children: [
+                                        Container(
+                                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                          decoration: BoxDecoration(
+                                            borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                                            color: Theme.of(context).cardColor,
+                                            boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1.2))],
+                                          ),
+                                          child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                            Text(recommendItems[index].name!, style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
+
+                                            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                              Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                              Text(recommendItems[index].avgRating!.toStringAsFixed(1), style: robotoRegular),
+                                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                              Text("(${recommendItems[index].ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                            ]),
+
+
+                                            Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                              recommendItems[index]!.discount! > 0  ? Flexible(child: Text(
+                                                  PriceConverter.convertPrice(
+                                                    Get.find<ItemController>().getStartingPrice(recommendItems[index]),
+                                                  ),
+                                                  style: robotoRegular.copyWith(
+                                                    fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                                                  ))) : const SizedBox(),
+                                              SizedBox(width: recommendItems[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+
+                                              Text(
+                                                PriceConverter.convertPrice(
+                                                  Get.find<ItemController>().getStartingPrice(recommendItems[index]),
+                                                  discount: recommendItems[index].discount,
+                                                  discountType: recommendItems[index].discountType,
+                                                ),
+                                                style: robotoMedium, textDirection: TextDirection.ltr,
+                                              ),
+                                            ]),
+                                          ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+
+                              ]),
+                            ),
+                          ]),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
             ),
           ]),
 
@@ -71,6 +205,169 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
     });
   }
 }
+
+class WebItemThatYouLoveForShop extends StatelessWidget {
+  const WebItemThatYouLoveForShop({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    final ScrollController scrollController = ScrollController();
+    return GetBuilder<ItemController>(builder: (itemController) {
+      List<Item>? recommendItems = itemController.recommendedItemList;
+
+      return recommendItems != null ? Stack(children: [
+        Column(children: [
+
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+            child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+          ),
+
+          SizedBox(
+            height: 285,
+            child: ListView.builder(
+              controller: scrollController,
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+              itemCount: recommendItems.length,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                  child: OnHover(
+                    isItem: true,
+                    child: InkWell(
+                      onTap: () =>  Get.find<ItemController>().navigateToItemPage(recommendItems[index], context),
+                      child: Container(
+                        width: 210, height: 285,
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          color: Theme.of(context).errorColor,
+                        ),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                          Expanded(
+                            child: Stack(children: [
+                              Padding(
+                                padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                                child: ClipRRect(
+                                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+                                  child: CustomImage(
+                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                                        '/${recommendItems[index].image}',
+                                    fit: BoxFit.cover, width: double.infinity, height: double.infinity,
+                                  ),
+                                ),
+                              ),
+
+                              Positioned(
+                                top: 10, right: 10,
+                                child: GetBuilder<WishListController>(builder: (wishController) {
+                                  bool isWished = wishController.wishItemIdList.contains(recommendItems[index].id);
+                                  return InkWell(
+                                    onTap: () {
+                                      if(Get.find<AuthController>().isLoggedIn()) {
+                                        isWished ? wishController.removeFromWishList(recommendItems[index].id, false)
+                                            : wishController.addToWishList(recommendItems[index], null, false);
+                                      }else {
+                                        showCustomSnackBar('you_are_not_logged_in'.tr);
+                                      }
+                                    },
+                                    child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                                  );
+                                }),
+                              ),
+
+                              DiscountTag(
+                                discount: Get.find<ItemController>().getDiscount(recommendItems[index]),
+                                discountType: Get.find<ItemController>().getDiscountType(recommendItems[index]),
+                              ),
+
+                              Positioned(
+                                bottom: 0, left: 0, right: 0,
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                                  child: Stack(
+                                    clipBehavior: Clip.none,
+                                    children: [
+                                      Container(
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                        decoration: BoxDecoration(
+                                          borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                                          color: Theme.of(context).cardColor,
+                                          boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1.2))],
+                                        ),
+                                        child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                          Text(recommendItems[index].name!, style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
+
+                                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                            Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                            Text(recommendItems[index].avgRating!.toStringAsFixed(1), style: robotoRegular),
+                                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                            Text("(${recommendItems[index].ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                          ]),
+
+
+                                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                            recommendItems[index]!.discount! > 0  ? Flexible(child: Text(
+                                                PriceConverter.convertPrice(
+                                                  Get.find<ItemController>().getStartingPrice(recommendItems[index]),
+                                                ),
+                                                style: robotoRegular.copyWith(
+                                                  fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                                                ))) : const SizedBox(),
+                                            SizedBox(width: recommendItems[index].discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+
+                                            Text(
+                                              PriceConverter.convertPrice(
+                                                Get.find<ItemController>().getStartingPrice(recommendItems[index]),
+                                                discount: recommendItems[index].discount,
+                                                discountType: recommendItems[index].discountType,
+                                              ),
+                                              style: robotoMedium, textDirection: TextDirection.ltr,
+                                            ),
+                                          ]),
+                                        ],
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+
+                            ]),
+                          ),
+                        ]),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ]),
+
+        Positioned(
+          top: 220, right: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          ),
+        ),
+
+        Positioned(
+          top: 220, left: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            isRight: false,
+          ),
+        ),
+
+      ]) : WebItemThatYouLoveShimmerView(itemController: itemController);
+    });
+  }
+}
+
 
 class WebItemThatYouLoveShimmerView extends StatelessWidget {
   final ItemController itemController;

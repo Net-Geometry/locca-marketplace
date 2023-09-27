@@ -41,40 +41,40 @@ class ReviewItemCard extends StatelessWidget {
           Expanded(
             flex: 5,
             child: Stack(children: [
-              const Padding(
-                padding: EdgeInsets.only(top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall),
+              Padding(
+                padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall),
                 child: ClipRRect(
-                  borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                   child: CustomImage(
                     placeholder: Images.placeholder,
-                    image: '',
+                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                        '/${item!.image}',
                     fit: BoxFit.cover, width: double.infinity, height: double.infinity,
                   ),
                 ),
               ),
 
-              //ToDo favorite icon
               Positioned(
                 top: 15, right: 15,
-                child: InkWell(
-                  onTap: () {
-
-                  },
-                  child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                ),
+                child: GetBuilder<WishListController>(builder: (wishController) {
+                  bool isWished = wishController.wishItemIdList.contains(item!.id);
+                  return InkWell(
+                    onTap: () {
+                      if(Get.find<AuthController>().isLoggedIn()) {
+                        isWished ? wishController.removeFromWishList(item!.id, false)
+                            : wishController.addToWishList(item, null, false);
+                      }else {
+                        showCustomSnackBar('you_are_not_logged_in'.tr);
+                      }
+                    },
+                    child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                  );
+                }),
               ),
 
-              //TODO: Place Offer Tag
-              Positioned(
-                top: 15, left: 0,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
-                  decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.only(topRight: Radius.circular(Dimensions.radiusSmall), bottomRight: Radius.circular(Dimensions.radiusSmall)),
-                    color: Theme.of(context).colorScheme.error.withOpacity(0.8),
-                  ),
-                  child: Text("-23%", style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
-                ),
+              DiscountTag(
+                discount: Get.find<ItemController>().getDiscount(item!),
+                discountType: Get.find<ItemController>().getDiscountType(item!),
               ),
 
               //TODO: Place Add to cart button
@@ -145,16 +145,16 @@ class ReviewItemCard extends StatelessWidget {
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Column(
                 crossAxisAlignment: isFeatured ? CrossAxisAlignment.start : CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("Electronics", maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                Text(item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
 
-                Text("Xiaomi Haylou GST Lite", maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
+                Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
 
                 Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
                   Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text("4.5", style: robotoRegular),
+                  Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text("(25+)", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                  Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                 ]),
 
                 Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
@@ -218,7 +218,6 @@ class ReviewItemCard extends StatelessWidget {
                 }),
               ),
 
-              //TODO: Place Offer Tag
               DiscountTag(
                 discount: Get.find<ItemController>().getDiscount(item!),
                 discountType: Get.find<ItemController>().getDiscountType(item!),

@@ -49,8 +49,8 @@ class WebSpecialOfferView extends StatelessWidget {
                       padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
                       child: ItemCard(
                         item: discountedItemList[index],
-                        isShop: false,
-                        isFood: false,
+                        isShop: true,
+                        isFood: true,
                       ),
                     );
                   },

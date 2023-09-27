@@ -1,90 +1,106 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
-class WebCommonConditionView extends StatelessWidget {
+class WebCommonConditionView extends StatefulWidget {
   const WebCommonConditionView({Key? key}) : super(key: key);
+
+  @override
+  State<WebCommonConditionView> createState() => _WebCommonConditionViewState();
+}
+
+class _WebCommonConditionViewState extends State<WebCommonConditionView> {
+  @override
+  void initState() {
+    super.initState();
+
+    if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
+      Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, true);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     final ScrollController scrollController = ScrollController();
 
-    return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-      ),
-      child: Column(children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge, horizontal: Dimensions.paddingSizeDefault),
-          child: Row(children: [
-            Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-            const Spacer(),
+    return GetBuilder<ItemController>(builder: (itemController) {
 
-            SortingTextButton(
-              title: 'cough_cold_flue'.tr,
-              onTap: () {},
-            ),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+      return Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).primaryColor.withOpacity(0.1),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          ),
+          child: Column(children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge, horizontal: Dimensions.paddingSizeDefault),
+              child: Row(children: [
+                Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                const Spacer(),
 
-            SortingTextButton(
-              title: 'diabetes'.tr,
-              onTap: () {},
+                SizedBox(
+                  height: 20,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: itemController.commonConditions!.length,
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      bool isSelected = itemController.selectedCommonCondition == index;
+                      return InkWell(
+                        onTap: () => itemController.selectCommonCondition(index),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                          child: Text(
+                            '${itemController.commonConditions![index].name}',
+                            style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+              ]),
             ),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-            SortingTextButton(
-              title: 'eye_ear'.tr,
-              onTap: () {},
-            ),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+            Stack(children: [
+              SizedBox(
+                height: 250, width: Get.width,
+                child: itemController.conditionWiseProduct != null ? itemController.conditionWiseProduct!.isNotEmpty ? ListView.builder(
+                  controller: scrollController,
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  itemCount: itemController.conditionWiseProduct!.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                      child: MedicineItemCard(item: itemController.conditionWiseProduct![index]),
+                    );
+                  },
+                ) : Center(child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  child: Text('no_product_available'.tr),
+                )) : MedicineCardShimmer(itemController: itemController),
+              ),
 
-            SortingTextButton(
-              title: 'woman_care'.tr,
-              onTap: () {},
-            ),
-            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+              Positioned(
+                top: 100, right: 0,
+                child: ArrowIconButton(
+                  onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                ),
+              ),
 
-            SortingTextButton(
-              title: 'mens'.tr,
-              onTap: () {},
-            ),
+            ]),
+
           ]),
-        ),
-
-        Stack(children: [
-          SizedBox(
-            height: 250, width: Get.width,
-            child: ListView.builder(
-              controller: scrollController,
-              scrollDirection: Axis.horizontal,
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-              itemCount: 10,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                  child: MedicineItemCard(item: Item()),
-                );
-              },
-            ),
-          ),
-
-          Positioned(
-            top: 100, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
-            ),
-          ),
-
-        ]),
-
-      ]),
-    );
+        );
+    });
   }
 }
+
