@@ -53,7 +53,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
             Stack(children: [
               Container(
                 decoration: BoxDecoration(
-                  color: widget.fromShop ? Theme.of(context).disabledColor : Theme.of(context).primaryColor.withOpacity(0.1),
+                  color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
                 ),
                 padding: const EdgeInsets.only(top: 40),
                 child: SizedBox(

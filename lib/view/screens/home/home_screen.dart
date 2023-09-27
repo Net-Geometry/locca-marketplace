@@ -73,11 +73,12 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getBasicMedicine(reload, false);
       Get.find<ItemController>().getCommonConditions(false);
     }
-    if(Get.find<SplashController>().module != null
-        && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery
-            || Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce)
+    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)
     ) {
       Get.find<FlashSaleController>().getFlashSale(reload, false);
+    }
+    if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
+      Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
     }
   }
 
