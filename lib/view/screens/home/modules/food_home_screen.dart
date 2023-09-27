@@ -15,7 +15,7 @@ class FoodHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return  const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       BannerView(isFeatured: false),
       CategoryView(),
       VisitAgainView(fromFood: true),

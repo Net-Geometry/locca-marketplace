@@ -148,9 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebNewHomeScreen(
               scrollController: _scrollController,
-            ) : isGrocery ? GroceryHomeScreen(
-              scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,
-            ) : (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? Theme1HomeScreen(
+            ) :  (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? Theme1HomeScreen(
               scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,
@@ -261,7 +259,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      isPharmacy ? const PharmacyHomeScreen()
+                      isGrocery ? const GroceryHomeScreen()
+                          : isPharmacy ? const PharmacyHomeScreen()
                           : isFood ? const FoodHomeScreen()
                           : isShop ? const ShopHomeScreen()
                           : const SizedBox(),
