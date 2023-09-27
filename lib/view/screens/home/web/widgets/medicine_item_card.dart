@@ -29,7 +29,7 @@ class MedicineItemCard extends StatelessWidget {
     return OnHover(
       isItem: true,
       child: Container(
-        width:  ResponsiveHelper.isDesktop(context) ? 200 : 160,
+        width: ResponsiveHelper.isDesktop(context) ? 200 : 160,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           color: Theme.of(context).cardColor,
@@ -41,7 +41,7 @@ class MedicineItemCard extends StatelessWidget {
             Expanded(
               flex: 5,
               child: Stack(children: [
-                 ClipRRect(
+                  ClipRRect(
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(Dimensions.radiusDefault),
                     topRight: Radius.circular(Dimensions.radiusDefault),

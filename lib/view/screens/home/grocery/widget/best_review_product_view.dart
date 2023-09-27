@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/categories_item_card.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class BestReviewedProductView extends StatelessWidget {
@@ -69,7 +69,7 @@ class BestReviewedProductView extends StatelessWidget {
                   const int cartQty = 0;
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: const CategoriesItemCard(cartQty: cartQty),
+                    child: const ReviewItemCard(),
                   );
                 },
               ),

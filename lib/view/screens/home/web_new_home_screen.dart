@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
@@ -29,7 +30,6 @@ import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_b
 import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_mart_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_new/web_recomanded_store_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_special_offer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_summer_campaign_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_visit_again_view.dart';
@@ -77,222 +77,219 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
+    bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     Get.find<BannerController>().setCurrentIndex(0, false);
 
-    return GetBuilder<SplashController>(builder: (splashController) {
-      bool isPharmacy = splashController.module != null && splashController.module!.moduleType.toString() == 'pharmacy';
-      bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == 'food';
-      bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == 'ecommerce';
+    return Stack(clipBehavior: Clip.none, children: [
 
-      return Stack(clipBehavior: Clip.none, children: [
+      SizedBox(height: context.height),
 
-        SizedBox(height: context.height),
+      SingleChildScrollView(
+        controller: widget.scrollController,
+        physics: const AlwaysScrollableScrollPhysics(),
+        child: Column(children: [
 
-        SingleChildScrollView(
-          controller: widget.scrollController,
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Column(children: [
+          FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-            FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-              Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-                Expanded(
-                  flex: 2,
-                  child: GetBuilder<BannerController>(builder: (bannerController) {
-                    return bannerController.bannerImageList == null ?  const WebNewBannerView(isFeatured: false)
-                        : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerView(isFeatured: false);
-                  }),
-                ),
-
-                const Expanded(
-                  flex: 1,
-                    child: WebFlashSaleView(),
-                ),
-              ]),
-
-              GetBuilder<CategoryController>(builder: (categoryController) {
-                return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)
-                    : categoryController.categoryList!.isEmpty ? const SizedBox() : WebCategoryView(categoryController: categoryController);
-              }),
-
-             _isLogin ?  WebVisitAgainView(fromFood: isFood) : const SizedBox(),
-
-              isPharmacy ? const WebBasicMedicineNearbyView()
-                  : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
-                  : const WebSpecialOfferView(),
-
-              (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()
-                  : isFood ? const WebBestReviewItemView()
-                  : const WebBestStoreNearbyView(),
-
-              isPharmacy ? const WebBestStoreNearbyView()
-                  : isFood ? const WebNewOnView(isFood: true)
-                  : isShop ? const WebSpecialOfferView()
-                  : const WebMostPopularItemView(isFood: false, isShop: false),
-
-              isPharmacy ? const WebJustForYouView()
-                  : isFood ? const WebItemThatYouLoveView()
-                  : isShop ? const WebBestReviewItemView()
-                  : GetBuilder<BannerController>(builder: (bannerController) {
-                    return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
-                    : bannerController.bannerImageList!.isEmpty ? const SizedBox()
-                        : WebMostPopularItemBannerView(bannerController: bannerController);
-              }),
-
-              isPharmacy ? const WebNewOnView()
-                  : isFood ? const WebMostPopularItemView(isFood: true, isShop: false)
-                  : isShop ? const WebJustForYouView()
-                  : const WebBestReviewItemView(),
-
-              (isPharmacy || isShop) ? const WebCommonConditionView()
-                  : isFood ? const WebJustForYouView()
-                  : const WebBestReviewItemBannerView(),
-
-              isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
-
-              (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
-
-              (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnMartView() : const WebCouponBannerView(),
-
-              (isPharmacy || isFood || isShop) ? const SizedBox() : const WebNewOnMartView(),
-
-              isFood ? const SizedBox() : const WebSummerCampaignBannerView(),
-
-              GetBuilder<StoreController>(builder: (storeController) {
-                return Column(children: [
-                  storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
-                      : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
-
-                  SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-                ]);
-              }),
-
-              GetBuilder<CampaignController>(builder: (campaignController) {
-                return Column(children: [
-                  campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
-                      : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
-
-                  SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-
-                ]);
-              }),
-
-              GetBuilder<ItemController>(builder: (itemController) {
-                return Column(children: [
-                  itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
-                      : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
-
-                  SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
-                ]);
-              }),
-
-              GetBuilder<StoreController>(builder: (storeController) {
-                return Column(children: [
-                  storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
-                      : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
-
-                  SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-                ]);
-              }),
-
-              GetBuilder<ItemController>(builder: (itemController) {
-                return Column(children: [
-                  itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
-                      : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
-
-                  SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-                ]);
-              }),
-
-              Padding(
-                padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
-                child: GetBuilder<StoreController>(builder: (storeController) {
-                  return Row(children: [
-                    Expanded(child: Text(
-                      Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                          ? 'all_restaurants'.tr : 'all_stores'.tr,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                    )),
-                    /*storeController.storeModel != null ? PopupMenuButton(
-                      itemBuilder: (context) {
-                        return [
-                          PopupMenuItem(value: 'all', textStyle: robotoMedium.copyWith(
-                            color: storeController.storeType == 'all'
-                                ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                          ), child: Text('all'.tr)),
-                          PopupMenuItem(value: 'take_away', textStyle: robotoMedium.copyWith(
-                            color: storeController.storeType == 'take_away'
-                                ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                          ), child: Text('take_away'.tr)),
-                          PopupMenuItem(value: 'delivery', textStyle: robotoMedium.copyWith(
-                            color: storeController.storeType == 'delivery'
-                                ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                          ), child: Text('delivery'.tr)),
-                        ];
-                      },
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                      child: const Padding(
-                        padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                        child: Icon(Icons.tune_outlined),
-                      ),
-                      onSelected: (dynamic value) => storeController.setStoreType(value),
-                    ) : const SizedBox(),*/
-
-                    storeController.storeModel != null ? Row(children: [
-                      InkWell(
-                        onTap: () => storeController.setStoreType('all'),
-                        child: StoreSortingButton(
-                          storeType: 'all',
-                          storeTypeText: 'all'.tr,
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                      InkWell(
-                        onTap: () => storeController.setStoreType('delivery'),
-                        child: StoreSortingButton(
-                          storeType: 'delivery',
-                          storeTypeText: 'delivery'.tr,
-                        ),
-                      ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                      InkWell(
-                        onTap: () => storeController.setStoreType('take_away'),
-                        child: StoreSortingButton(
-                          storeType: 'take_away',
-                          storeTypeText: 'take_away'.tr,
-                        ),
-                      ),
-                    ]) : const SizedBox(),
-                  ]);
+            Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+              Expanded(
+                flex: 2,
+                child: GetBuilder<BannerController>(builder: (bannerController) {
+                  return bannerController.bannerImageList == null ?  const WebNewBannerView(isFeatured: false)
+                      : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerView(isFeatured: false);
                 }),
               ),
 
-              GetBuilder<StoreController>(builder: (storeController) {
-                return PaginatedListView(
-                  scrollController: widget.scrollController,
-                  totalSize: storeController.storeModel != null ? storeController.storeModel!.totalSize : null,
-                  offset: storeController.storeModel != null ? storeController.storeModel!.offset : null,
-                  onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
-                  itemView: ItemsView(
-                    isStore: true, items: null,
-                    stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
-                    padding: EdgeInsets.symmetric(
-                      horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
-                      vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
+              const Expanded(
+                flex: 1,
+                  child: WebFlashSaleView(),
+              ),
+            ]),
+
+            GetBuilder<CategoryController>(builder: (categoryController) {
+              return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)
+                  : categoryController.categoryList!.isEmpty ? const SizedBox() : WebCategoryView(categoryController: categoryController);
+            }),
+
+             _isLogin ?  WebVisitAgainView(fromFood: isFood) : const SizedBox(),
+
+            isPharmacy ? const WebBasicMedicineNearbyView()
+                : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
+                : const WebSpecialOfferView(),
+
+            (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()
+                : isFood ? const WebBestReviewItemView()
+                : const WebBestStoreNearbyView(),
+
+            isPharmacy ? const WebBestStoreNearbyView()
+                : isFood ? const WebNewOnView(isFood: true)
+                : isShop ? const WebSpecialOfferView()
+                : const WebMostPopularItemView(isFood: false, isShop: false),
+
+            isPharmacy ? const WebJustForYouView()
+                : isFood ? const WebItemThatYouLoveView()
+                : isShop ? const WebBestReviewItemView()
+                : GetBuilder<BannerController>(builder: (bannerController) {
+                  return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
+                  : bannerController.bannerImageList!.isEmpty ? const SizedBox()
+                      : WebMostPopularItemBannerView(bannerController: bannerController);
+            }),
+
+            isPharmacy ? const WebNewOnView()
+                : isFood ? const WebMostPopularItemView(isFood: true, isShop: false)
+                : isShop ? const WebJustForYouView()
+                : const WebBestReviewItemView(),
+
+            (isPharmacy || isShop) ? const WebCommonConditionView()
+                : isFood ? const WebJustForYouView()
+                : const WebBestReviewItemBannerView(),
+
+            isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
+
+            (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
+
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnMartView() : const WebCouponBannerView(),
+
+            (isPharmacy || isFood || isShop) ? const SizedBox() : const WebNewOnMartView(),
+
+            isFood ? const SizedBox() : const WebSummerCampaignBannerView(),
+
+            GetBuilder<StoreController>(builder: (storeController) {
+              return Column(children: [
+                storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
+                    : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
+
+                SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+              ]);
+            }),
+
+            GetBuilder<CampaignController>(builder: (campaignController) {
+              return Column(children: [
+                campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
+                    : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
+
+                SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+
+              ]);
+            }),
+
+            GetBuilder<ItemController>(builder: (itemController) {
+              return Column(children: [
+                itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
+                    : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
+
+                SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
+              ]);
+            }),
+
+            GetBuilder<StoreController>(builder: (storeController) {
+              return Column(children: [
+                storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
+                    : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
+
+                SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+              ]);
+            }),
+
+            GetBuilder<ItemController>(builder: (itemController) {
+              return Column(children: [
+                itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
+                    : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
+
+                SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
+              ]);
+            }),
+
+            Padding(
+              padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
+              child: GetBuilder<StoreController>(builder: (storeController) {
+                return Row(children: [
+                  Expanded(child: Text(
+                    Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                        ? 'all_restaurants'.tr : 'all_stores'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                  )),
+                  /*storeController.storeModel != null ? PopupMenuButton(
+                    itemBuilder: (context) {
+                      return [
+                        PopupMenuItem(value: 'all', textStyle: robotoMedium.copyWith(
+                          color: storeController.storeType == 'all'
+                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+                        ), child: Text('all'.tr)),
+                        PopupMenuItem(value: 'take_away', textStyle: robotoMedium.copyWith(
+                          color: storeController.storeType == 'take_away'
+                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+                        ), child: Text('take_away'.tr)),
+                        PopupMenuItem(value: 'delivery', textStyle: robotoMedium.copyWith(
+                          color: storeController.storeType == 'delivery'
+                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+                        ), child: Text('delivery'.tr)),
+                      ];
+                    },
+                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
+                    child: const Padding(
+                      padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                      child: Icon(Icons.tune_outlined),
                     ),
-                  ),
-                );
+                    onSelected: (dynamic value) => storeController.setStoreType(value),
+                  ) : const SizedBox(),*/
+
+                  storeController.storeModel != null ? Row(children: [
+                    InkWell(
+                      onTap: () => storeController.setStoreType('all'),
+                      child: StoreSortingButton(
+                        storeType: 'all',
+                        storeTypeText: 'all'.tr,
+                      ),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    InkWell(
+                      onTap: () => storeController.setStoreType('delivery'),
+                      child: StoreSortingButton(
+                        storeType: 'delivery',
+                        storeTypeText: 'delivery'.tr,
+                      ),
+                    ),
+                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                    InkWell(
+                      onTap: () => storeController.setStoreType('take_away'),
+                      child: StoreSortingButton(
+                        storeType: 'take_away',
+                        storeTypeText: 'take_away'.tr,
+                      ),
+                    ),
+                  ]) : const SizedBox(),
+                ]);
               }),
-            ]))),
-          ]),
-        ),
+            ),
 
-        const Positioned(right: 0, top: 0, bottom: 0, child: Center(child: ModuleWidget())),
+            GetBuilder<StoreController>(builder: (storeController) {
+              return PaginatedListView(
+                scrollController: widget.scrollController,
+                totalSize: storeController.storeModel != null ? storeController.storeModel!.totalSize : null,
+                offset: storeController.storeModel != null ? storeController.storeModel!.offset : null,
+                onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
+                itemView: ItemsView(
+                  isStore: true, items: null,
+                  stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
+                  padding: EdgeInsets.symmetric(
+                    horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
+                    vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
+                  ),
+                ),
+              );
+            }),
+          ]))),
+        ]),
+      ),
 
-      ]);
-    });
+      const Positioned(right: 0, top: 0, bottom: 0, child: Center(child: ModuleWidget())),
+
+    ]);
   }
 }
 
