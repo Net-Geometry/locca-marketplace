@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/best_review_product_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/featured_categories_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/popular_store_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/store_wise_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/best_store_nearby_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/promo_code_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/flash_sale_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/item_that_you_love_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/just_for_you_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/most_popular_item_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/new_on_mart_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/middle_section_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/special_offer_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/promotional_banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/visit_again_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/basic_medicine_nearby_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/best_review_product_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/featured_categories_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/popular_store_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/store_wise_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/best_store_nearby_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/promo_code_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/flash_sale_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/item_that_you_love_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/just_for_you_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/most_popular_item_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/new_on_mart_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/middle_section_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/special_offer_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/promotional_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/visit_again_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/banner_view.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/category_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/category_view.dart';
 
 class ShopHomeScreen extends StatelessWidget {
   const ShopHomeScreen({Key? key}) : super(key: key);
@@ -31,7 +32,8 @@ class ShopHomeScreen extends StatelessWidget {
       MiddleSectionBannerView(),
       PopularStoreView(),
       SpecialOfferView(isFood: false, isShop: true),
-      BestReviewedProductView(),
+      // BestReviewedProductView(true),
+      ProductWithCategoriesView(fromShop: true),
       JustForYouView(),
       FeaturedCategoriesView(),
       StoreWiseBannerView(),

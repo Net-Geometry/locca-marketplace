@@ -1,0 +1,59 @@
+import 'dart:async';
+
+import 'package:get/get.dart';
+import 'package:intl/intl.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/data/repository/flash_sale_repo.dart';
+
+class FlashSaleController extends GetxController implements GetxService {
+  final FlashSaleRepo flashSaleRepo;
+
+  FlashSaleController({required this.flashSaleRepo});
+
+  Duration? _duration;
+  Timer? _timer;
+  FlashSaleModel? _flashSaleModel;
+  int _pageIndex = 1;
+
+  Duration? get duration => _duration;
+  FlashSaleModel? get flashSaleModel => _flashSaleModel;
+  int get pageIndex => _pageIndex;
+
+  void setPageIndex(int index) {
+    _pageIndex = index;
+    update();
+  }
+
+  Future<void> getFlashSale(bool reload, bool notify) async {
+    if(_flashSaleModel == null || reload) {
+      _flashSaleModel = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_flashSaleModel == null || reload) {
+      Response response = await flashSaleRepo.getFlashSale();
+      if (response.statusCode == 200) {
+        _flashSaleModel = FlashSaleModel.fromJson(response.body);
+
+        if(_flashSaleModel!.endDate != null) {
+          DateTime endTime = DateFormat("yyyy-MM-dd").parse(_flashSaleModel!.endDate!).add(const Duration(days: 1));
+          _duration = endTime.difference(DateTime.now());
+          _timer?.cancel();
+          _timer = null;
+          _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+            _duration = _duration! - const Duration(seconds: 1);
+            update();
+          });
+        }
+
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+
+}

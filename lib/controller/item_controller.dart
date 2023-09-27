@@ -36,6 +36,7 @@ class ItemController extends GetxController implements GetxService {
   List<Item>? _reviewedItemList;
   List<Item>? _recommendedItemList;
   List<Item>? _discountedItemList;
+  List<Categories>? _reviewedCategoriesList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -57,11 +58,13 @@ class ItemController extends GetxController implements GetxService {
   List<CommonConditionModel>? _commonConditions;
   int _selectedCommonCondition = 0;
   List<Item>? _conditionWiseProduct;
+  ItemModel? _featuredCategoriesItem;
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
   List<Item>? get discountedItemList => _discountedItemList;
+  List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -83,6 +86,7 @@ class ItemController extends GetxController implements GetxService {
   List<CommonConditionModel>? get commonConditions => _commonConditions;
   int get selectedCommonCondition => _selectedCommonCondition;
   List<Item>? get conditionWiseProduct => _conditionWiseProduct;
+  ItemModel? get featuredCategoriesItem => _featuredCategoriesItem;
 
   void selectCommonCondition(int index) {
     _selectedCommonCondition = index;
@@ -135,8 +139,28 @@ class ItemController extends GetxController implements GetxService {
       Response response = await itemRepo.getReviewedItemList(type);
       if (response.statusCode == 200) {
         _reviewedItemList = [];
+        _reviewedCategoriesList = [];
         _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _reviewedCategoriesList!.addAll(ItemModel.fromJson(response.body).categories!);
         _isLoading = false;
+      } else {
+        ApiChecker.checkApi(response);
+      }
+      update();
+    }
+  }
+
+  Future<void> getFeaturedCategoriesItemList(bool reload, bool notify) async {
+    if(reload) {
+      _featuredCategoriesItem = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_featuredCategoriesItem == null || reload) {
+      Response response = await itemRepo.getFeaturedCategoriesItemList();
+      if (response.statusCode == 200) {
+        _featuredCategoriesItem = ItemModel.fromJson(response.body);
       } else {
         ApiChecker.checkApi(response);
       }

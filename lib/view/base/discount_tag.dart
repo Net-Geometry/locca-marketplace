@@ -12,9 +12,10 @@ class DiscountTag extends StatelessWidget {
   final double? fontSize;
   final bool inLeft;
   final bool? freeDelivery;
+  final bool? isFloating;
   const DiscountTag({Key? key, 
     required this.discount, required this.discountType, this.fromTop = 10, this.fontSize, this.freeDelivery = false,
-    this.inLeft = true,
+    this.inLeft = true, this.isFloating = false,
   }) : super(key: key);
 
   @override
@@ -23,14 +24,14 @@ class DiscountTag extends StatelessWidget {
     String currencySymbol = Get.find<SplashController>().configModel!.currencySymbol!;
 
     return (discount! > 0 || freeDelivery!) ? Positioned(
-      top: fromTop, left: inLeft ? 0 : null, right: inLeft ? null : 0,
+      top: fromTop, left: inLeft ? isFloating! ? Dimensions.paddingSizeSmall : 0 : null, right: inLeft ? null : 0,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
         decoration: BoxDecoration(
-          color: Theme.of(context).colorScheme.error,
+          color: Theme.of(context).colorScheme.error.withOpacity(0.8),
           borderRadius: BorderRadius.horizontal(
-            right: Radius.circular(inLeft ? Dimensions.radiusSmall : 0),
-            left: Radius.circular(inLeft ? 0 : Dimensions.radiusSmall),
+            right: Radius.circular(isFloating! ? Dimensions.radiusLarge : inLeft ? Dimensions.radiusSmall : 0),
+            left: Radius.circular(isFloating! ? Dimensions.radiusLarge : inLeft ? 0 : Dimensions.radiusSmall),
           ),
         ),
         child: Text(

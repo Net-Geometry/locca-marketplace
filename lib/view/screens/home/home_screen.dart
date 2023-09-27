@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
@@ -72,6 +73,13 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getBasicMedicine(reload, false);
       Get.find<ItemController>().getCommonConditions(false);
     }
+    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)
+    ) {
+      Get.find<FlashSaleController>().getFlashSale(reload, false);
+    }
+    if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
+      Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
+    }
   }
 
   @override
@@ -137,6 +145,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   Get.find<ItemController>().getBasicMedicine(true, true);
                   Get.find<ItemController>().getCommonConditions(true);
                 }
+                if(isGrocery) {
+                  Get.find<FlashSaleController>().getFlashSale(true, true);
+                }
               }else {
                 await Get.find<BannerController>().getFeaturedBanner();
                 await Get.find<SplashController>().getModules();
@@ -148,9 +159,7 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebNewHomeScreen(
               scrollController: _scrollController,
-            ) : isGrocery ? GroceryHomeScreen(
-              scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,
-            ) : (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? Theme1HomeScreen(
+            ) :  (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? Theme1HomeScreen(
               scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,
@@ -261,7 +270,8 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      isPharmacy ? const PharmacyHomeScreen()
+                      isGrocery ? const GroceryHomeScreen()
+                          : isPharmacy ? const PharmacyHomeScreen()
                           : isFood ? const FoodHomeScreen()
                           : isShop ? const ShopHomeScreen()
                           : const SizedBox(),

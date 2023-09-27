@@ -1,13 +1,15 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 
 class ItemModel {
   int? totalSize;
   String? limit;
   int? offset;
   List<Item>? items;
+  List<Categories>? categories;
 
-  ItemModel({this.totalSize, this.limit, this.offset, this.items});
+  ItemModel({this.totalSize, this.limit, this.offset, this.items, this.categories});
 
   ItemModel.fromJson(Map<String, dynamic> json) {
     totalSize = json['total_size'];
@@ -33,6 +35,12 @@ class ItemModel {
         }
       });
     }
+    if (json['categories'] != null) {
+      categories = <Categories>[];
+      json['categories'].forEach((v) {
+        categories!.add(Categories.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -42,6 +50,9 @@ class ItemModel {
     data['offset'] = offset;
     if (items != null) {
       data['products'] = items!.map((v) => v.toJson()).toList();
+    }
+    if (categories != null) {
+      data['categories'] = categories!.map((v) => v.toJson()).toList();
     }
     return data;
   }
