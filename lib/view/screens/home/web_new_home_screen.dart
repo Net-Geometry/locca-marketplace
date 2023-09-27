@@ -31,6 +31,7 @@ import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_b
 import 'package:sixam_mart/view/screens/home/web/web_new/web_most_popular_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_mart_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_view.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_populer_store_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_special_offer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_visit_again_view.dart';
@@ -126,12 +127,12 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isPharmacy ? const WebBestStoreNearbyView()
                 : isFood ? const WebNewOnView(isFood: true)
-                : isShop ? const WebSpecialOfferView()
+                : isShop ? const WebPopularStoresView()
                 : const WebMostPopularItemView(isFood: false, isShop: false),
 
             isPharmacy ? const WebJustForYouView()
                 : isFood ? const WebItemThatYouLoveView()
-                : isShop ? const WebBestReviewItemView()
+                : isShop ? const WebSpecialOfferView()
                 : GetBuilder<BannerController>(builder: (bannerController) {
                   return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
                   : bannerController.bannerImageList!.isEmpty ? const SizedBox()
@@ -140,12 +141,12 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isPharmacy ? const WebNewOnView()
                 : isFood ? const WebMostPopularItemView(isFood: true, isShop: false)
-                : isShop ? const WebJustForYouView()
+                : isShop ? const WebBestReviewItemView()
                 : const WebBestReviewItemView(),
 
             isPharmacy ? const WebCommonConditionView()
                 : isFood ? const WebJustForYouView()
-                /*: isShop ? const WebFeaturedCategoriesView()*/
+                : isShop ? const WebJustForYouView()
                 : const WebBestReviewItemBannerView(),
 
             isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
