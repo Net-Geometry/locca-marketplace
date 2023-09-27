@@ -36,6 +36,7 @@ class ItemController extends GetxController implements GetxService {
   List<Item>? _reviewedItemList;
   List<Item>? _recommendedItemList;
   List<Item>? _discountedItemList;
+  List<Categories>? _reviewedCategoriesList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -62,6 +63,7 @@ class ItemController extends GetxController implements GetxService {
   List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
   List<Item>? get discountedItemList => _discountedItemList;
+  List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -135,7 +137,9 @@ class ItemController extends GetxController implements GetxService {
       Response response = await itemRepo.getReviewedItemList(type);
       if (response.statusCode == 200) {
         _reviewedItemList = [];
+        _reviewedCategoriesList = [];
         _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _reviewedCategoriesList!.addAll(ItemModel.fromJson(response.body).categories!);
         _isLoading = false;
       } else {
         ApiChecker.checkApi(response);

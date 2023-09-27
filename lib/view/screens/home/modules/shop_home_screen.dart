@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/best_review_product_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/featured_categories_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/popular_store_view.dart';
@@ -31,7 +32,8 @@ class ShopHomeScreen extends StatelessWidget {
       MiddleSectionBannerView(),
       PopularStoreView(),
       SpecialOfferView(isFood: false, isShop: true),
-      BestReviewedProductView(),
+      // BestReviewedProductView(true),
+      ProductWithCategoriesView(fromShop: true),
       JustForYouView(),
       FeaturedCategoriesView(),
       StoreWiseBannerView(),

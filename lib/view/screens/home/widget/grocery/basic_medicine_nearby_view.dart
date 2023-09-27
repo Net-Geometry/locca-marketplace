@@ -8,15 +8,17 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 
-class BasicMedicineNearbyView extends StatefulWidget {
-  const BasicMedicineNearbyView({Key? key}) : super(key: key);
+class ProductWithCategoriesView extends StatefulWidget {
+  final bool fromShop;
+  const ProductWithCategoriesView({Key? key, this.fromShop = false}) : super(key: key);
 
   @override
-  State<BasicMedicineNearbyView> createState() => _BasicMedicineNearbyViewState();
+  State<ProductWithCategoriesView> createState() => _ProductWithCategoriesViewState();
 }
 
-class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
+class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
   int selectedCategory = 0;
+
   @override
   Widget build(BuildContext context) {
 
@@ -24,12 +26,12 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
       builder: (itemController) {
         List<Categories>? categories = [];
         List<Item>? products = [];
-        if(itemController.basicMedicineModel != null){
+        if(widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null){
           categories.add(Categories(name: 'all'.tr, id: 0));
-          for (var category in itemController.basicMedicineModel!.categories!) {
+          for (var category in widget.fromShop ? itemController.reviewedCategoriesList! : itemController.basicMedicineModel!.categories!) {
             categories.add(category);
           }
-          for (var product in itemController.basicMedicineModel!.products!) {
+          for (var product in widget.fromShop ? itemController.reviewedItemList! : itemController.basicMedicineModel!.products!) {
             if(selectedCategory == 0) {
               products.add(product);
             }
@@ -38,6 +40,7 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
             }
           }
         }
+        print('-------product : $products');
         return Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -50,7 +53,7 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
             Stack(children: [
               Container(
                 decoration: BoxDecoration(
-                  color: Theme.of(context).primaryColor.withOpacity(0.1),
+                  color: widget.fromShop ? Theme.of(context).disabledColor : Theme.of(context).primaryColor.withOpacity(0.1),
                 ),
                 padding: const EdgeInsets.only(top: 40),
                 child: SizedBox(
@@ -104,7 +107,7 @@ class _BasicMedicineNearbyViewState extends State<BasicMedicineNearbyView> {
                                   decoration: BoxDecoration(
                                     shape: BoxShape.circle, color: Theme.of(context).cardColor,
                                   ),
-                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                  padding: const EdgeInsets.all(10),
                                   child: Container(
                                     height: 10, width: 10,
                                     decoration: BoxDecoration(

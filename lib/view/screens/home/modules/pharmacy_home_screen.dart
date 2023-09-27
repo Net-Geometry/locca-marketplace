@@ -19,7 +19,7 @@ class PharmacyHomeScreen extends StatelessWidget {
       BannerView(isFeatured: false),
       CategoryView(),
       VisitAgainView(),
-      BasicMedicineNearbyView(),
+      ProductWithCategoriesView(),
       MiddleSectionBannerView(),
       BestStoreNearbyView(),
       JustForYouView(),
