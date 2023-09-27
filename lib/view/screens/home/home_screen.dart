@@ -278,8 +278,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),
                         child: Row(children: [
                           Expanded(child: Text(
-                            Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                ? 'all_restaurants'.tr : 'all_stores'.tr,
+                            '${Get.find<StoreController>().storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                           )),
                           const FilterView(),
@@ -294,10 +293,11 @@ class _HomeScreenState extends State<HomeScreen> {
                           onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
                           itemView: ItemsView(
                             isStore: true, items: null,
+                            isFoodOrGrocery: (isFood || isGrocery),
                             stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
                             padding: EdgeInsets.symmetric(
                               horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
-                              vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 0,
+                              vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,
                             ),
                           ),
                         );

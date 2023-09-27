@@ -45,7 +45,7 @@ class NewOnMartView extends StatelessWidget {
                 itemBuilder: (context, index){
                   return Padding(
                     padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                    child: StoreCardWithDistance(store: storeList[index], storeController: storeController),
+                    child: StoreCardWithDistance(store: storeList[index]),
                     // child: Stack(
                     //   children: [
                     //     Container(

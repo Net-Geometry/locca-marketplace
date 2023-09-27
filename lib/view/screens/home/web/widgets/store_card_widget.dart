@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -18,9 +19,9 @@ import 'package:sixam_mart/view/base/not_available_widget.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
-class WebStoreCardWidget extends StatelessWidget {
+class StoreCardWidget extends StatelessWidget {
   final Store? store;
-  const WebStoreCardWidget({Key? key, required this.store}) : super(key: key);
+  const StoreCardWidget({Key? key, required this.store}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -48,20 +49,21 @@ class WebStoreCardWidget extends StatelessWidget {
                 );
               }
             },
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             child: Container(
               width: 500,
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
+                boxShadow: ResponsiveHelper.isDesktop(context) ? [] : [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
               ),
               padding: const EdgeInsets.all(1),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
                 Stack(clipBehavior: Clip.none, children: [
                   ClipRRect(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
+                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusDefault)),
                     child: CustomImage(
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
                           '/${store!.coverPhoto}',
@@ -73,7 +75,7 @@ class WebStoreCardWidget extends StatelessWidget {
                   ),
                   isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
                   Positioned(
-                    top: Dimensions.paddingSizeExtraSmall, right: Dimensions.paddingSizeExtraSmall,
+                    top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
                     child: GetBuilder<WishListController>(builder: (wishController) {
                       bool isWished = wishController.wishStoreIdList.contains(store!.id);
                       return InkWell(
@@ -85,15 +87,9 @@ class WebStoreCardWidget extends StatelessWidget {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }
                         },
-                        child: Container(
-                          padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
-                          child: Icon(
-                            isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
-                            color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                          ),
+                        child: Icon(
+                          isWished ? Icons.favorite : Icons.favorite_border,  size: 24,
+                          color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                         ),
                       );
                     }),
@@ -133,7 +129,7 @@ class WebStoreCardWidget extends StatelessWidget {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
                       Text(
                         store!.name ?? '',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -142,10 +138,12 @@ class WebStoreCardWidget extends StatelessWidget {
                         Icon(Icons.location_on_outlined, size: 15, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Text(
-                          store!.address ?? '',
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
-                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                        Flexible(
+                          child: Text(
+                            store!.address ?? '',
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                          ),
                         ),
                       ]),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -157,7 +155,7 @@ class WebStoreCardWidget extends StatelessWidget {
 
                           Text(
                             'free_delivery'.tr,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                           ),
                         ]) : const SizedBox(),
                         SizedBox(width: store!.freeDelivery! ? Dimensions.paddingSizeSmall : 0),
@@ -168,7 +166,7 @@ class WebStoreCardWidget extends StatelessWidget {
 
                           Text(
                             '${store!.deliveryTime}',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                           ),
                         ]),
                       ]),

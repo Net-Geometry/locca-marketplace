@@ -42,7 +42,7 @@ class WebNewOnView extends StatelessWidget {
               itemBuilder: (context, index){
                 return Padding(
                   padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
-                  child: StoreCardWithDistance(store: storeList[index], storeController: storeController),
+                  child: StoreCardWithDistance(store: storeList[index]),
                 );
               }),
           ),

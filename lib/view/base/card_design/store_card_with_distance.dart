@@ -21,8 +21,8 @@ import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 class StoreCardWithDistance extends StatelessWidget {
   final Store store;
-  final StoreController storeController;
-  const StoreCardWithDistance({Key? key, required this.store, required this.storeController, }) : super(key: key);
+  final bool? fromAllStore;
+  const StoreCardWithDistance({Key? key, required this.store, this.fromAllStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +32,7 @@ class StoreCardWithDistance extends StatelessWidget {
     return Stack(
       children: [
         Container(
-          width: 260,
+          width: fromAllStore! ? double.infinity : 260,
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -51,12 +51,13 @@ class StoreCardWithDistance extends StatelessWidget {
                   ),
 
                   DiscountTag(
-                    discount: storeController.getDiscount(store),
-                    discountType: storeController.getDiscountType(store),
+                    discount: Get.find<StoreController>().getDiscount(store),
+                    discountType: Get.find<StoreController>().getDiscountType(store),
                     freeDelivery: store.freeDelivery,
                   ),
 
-                  storeController.isOpenNow(store) ? const SizedBox() : const NotAvailableWidget(isStore: true),
+                  Get.find<StoreController>().isOpenNow(store) ? const SizedBox()
+                      : const NotAvailableWidget(isStore: true),
 
                   Positioned(
                     top: 15, right: 15,
@@ -94,6 +95,7 @@ class StoreCardWithDistance extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.only(left: 95),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
                       Expanded(child: Text(store.name ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium)),
                       const SizedBox(height: 2),
 

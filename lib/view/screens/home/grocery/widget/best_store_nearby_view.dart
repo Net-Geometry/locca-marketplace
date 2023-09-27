@@ -59,7 +59,10 @@ class BestStoreNearbyView extends StatelessWidget {
                   padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
                   itemCount: storeList.length,
                   itemBuilder: (context, index){
-                    return StoreCardWithDistance(store: storeList[index], storeController: storeController);
+                    return Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                      child: StoreCardWithDistance(store: storeList[index]),
+                    );
                   }),
             ) : SizedBox(
               height: 160, width: Get.width,
