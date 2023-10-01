@@ -6,6 +6,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class FeaturedCategoriesView extends StatelessWidget {
@@ -18,7 +19,7 @@ class FeaturedCategoriesView extends StatelessWidget {
       builder: (itemController) {
         List<Categories> categoryList = [];
         List<Item>? products = [];
-        categoryList.add(Categories(id: 0, name: 'all'));
+        categoryList.add(Categories(id: 0, name: 'all'.tr));
         if(itemController.featuredCategoriesItem != null) {
           for(Categories category in itemController.featuredCategoriesItem!.categories!) {
             categoryList.add(category);
@@ -103,7 +104,7 @@ class FeaturedCategoriesView extends StatelessWidget {
 
             ]),
           ),
-        ) : const SizedBox();
+        ) : const MedicineCardShimmer();
       }
     );
   }

@@ -25,7 +25,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
 
     return GetBuilder<CampaignController>(builder: (campaignController) {
-      return campaignController.basicCampaignList == null ? Padding(
+      return Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeSmall),
         child: campaignController.basicCampaignList != null ? Column(children: [
 
@@ -89,7 +89,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
               }).toList(),
             ),
           ]) : MiddleSectionBannerShimmerView(isPharmacy: isPharmacy),
-      ) : const SizedBox();
+      );
     });
   }
 }
@@ -111,7 +111,6 @@ class MiddleSectionBannerShimmerView extends StatelessWidget {
               itemCount: 3,
               options: CarouselOptions(
                 height: isPharmacy ? 187 : 135,
-                autoPlay: true,
                 enlargeCenterPage: true,
                 disableCenter: true,
                 viewportFraction: 0.95,

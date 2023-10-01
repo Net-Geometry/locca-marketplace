@@ -10,6 +10,7 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_count_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
@@ -91,7 +92,10 @@ class ItemCard extends StatelessWidget {
 
                   Positioned(
                     bottom: 10, right: 20,
-                    child: GetBuilder<CartController>(builder: (cartController) {
+                    child: CartCountView(
+                      item: item,
+                    ),
+                    /* GetBuilder<CartController>(builder: (cartController) {
                       int cartQty = cartController.cartQuantity(item.id!);
                       int cartIndex = cartController.isExistInCart(item.id, '', false, null);
                       return cartQty != 0 ? Container(
@@ -156,7 +160,7 @@ class ItemCard extends StatelessWidget {
                           child: Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
                         ),
                       );
-                    }),
+                    }),*/
                   ),
 
                   Get.find<ItemController>().isAvailable(item) ? const SizedBox() : NotAvailableWidget(radius: Dimensions.radiusLarge, isAllSideRound: isPopularItem),

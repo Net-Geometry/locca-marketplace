@@ -28,7 +28,6 @@ class VisitAgainCard extends StatelessWidget {
       },
       child: Stack(children: [
         Container(
-          //height: 150, width: double.infinity,
           margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -90,7 +89,7 @@ class VisitAgainCard extends StatelessWidget {
                             top: 0, left: 0,right: 0, bottom: 0,
                             child: Container(
                               decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(100),
+                                borderRadius: BorderRadius.circular((isPharmacy || isFood) ? 100 : Dimensions.radiusSmall),
                                 color: Colors.black.withOpacity(0.5),
                               ),
                               child: Center(child: Text(

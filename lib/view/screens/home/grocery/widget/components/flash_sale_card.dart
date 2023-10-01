@@ -9,6 +9,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_count_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/organic_tag.dart';
@@ -64,8 +65,10 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                     animation: _pageController,
                     builder: (context, child) {
                       double value = 0.0;
-                      value = index.toDouble() - (_pageController.page ?? 0);
-                      value = (value * 0.038).clamp(-1, 1);
+                      if(_pageController.position.haveDimensions){
+                        value = index.toDouble() - (_pageController.page ?? 0);
+                        value = (value * 0.038).clamp(-1, 1);
+                      }
                       return Transform.rotate(
                           angle: pi * value,
                           child: carouselCard(index, widget.activeProducts[index])
@@ -118,7 +121,23 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
 
                       Positioned(
                         bottom: -15, left: 0, right: 0,
-                        child: GetBuilder<CartController>(builder: (cartController) {
+                        child: CartCountView(
+                          item: activeProduct.item!,
+                          child: Center(
+                            child: Container(
+                              alignment: Alignment.center,
+                              width: 65, height: 30,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(112),
+                                color: Theme.of(context).cardColor,
+                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                              ),
+                              child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                            ),
+                          ),
+                        ),
+
+                        /*GetBuilder<CartController>(builder: (cartController) {
                           int cartQty = cartController.cartQuantity(activeProduct.item!.id!);
                           int cartIndex = cartController.isExistInCart(activeProduct.item!.id, '', false, null);
                           return cartQty != 0 ? Center(
@@ -193,7 +212,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                               ),
                             ),
                           );
-                        }),
+                        }),*/
                       ),
                     ],
                   ),

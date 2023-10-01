@@ -24,7 +24,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
     return GetBuilder<StoreController>(builder: (storeController) {
         List<Store>? stores = storeController.visitAgainStoreList;
 
-      return (stores != null && stores.isNotEmpty) ? Padding(
+      return stores != null ? stores.isNotEmpty ? Padding(
         padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
         child: Stack(clipBehavior: Clip.none, children: [
 
@@ -71,7 +71,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
             child: TriangleWidget(),
           ),
         ]),
-      ) : const VisitAgainShimmerView();
+      ) : const SizedBox() : const VisitAgainShimmerView();
     });
   }
 }

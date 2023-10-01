@@ -86,7 +86,7 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
                 ) : Center(child: Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                   child: Text('no_product_available'.tr),
-                )) : MedicineCardShimmer(itemController: itemController),
+                )) : const MedicineCardShimmer(),
               ),
 
               Positioned(

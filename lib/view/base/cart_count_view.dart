@@ -17,12 +17,12 @@ class CartCountView extends StatelessWidget {
       int cartIndex = cartController.isExistInCart(item.id, '', false, null);
       return cartQty != 0 ? Center(
         child: Container(
-          width: 200,
+          width: 100,
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
           ),
-          child: Row(children: [
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             InkWell(
               onTap: () {
                 if (cartController.cartList[cartIndex].quantity! > 1) {

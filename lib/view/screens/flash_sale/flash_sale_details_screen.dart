@@ -1,21 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
-import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
-import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
-import 'package:sixam_mart/view/base/organic_tag.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/flash_sale/widgets/flash_product_card.dart';
-import 'package:sixam_mart/view/screens/home/grocery/widget/components/timer_widget.dart';
 import 'package:sixam_mart/view/screens/flash_sale/flash_sale_timer_view.dart';
 
 class FlashSaleDetailsScreen extends StatefulWidget {
@@ -111,7 +105,7 @@ class _FlashSaleDetailsScreenState extends State<FlashSaleDetailsScreen> {
                             itemBuilder: (context, index) {
                               return FlashProductCard(product: flashSaleController.productFlashSale!.products![index]);
                             },
-                          ) : const SizedBox(),
+                          ) : const FlashProductCardShimmer(),
                         ),
                       ),
                     ),
@@ -124,4 +118,86 @@ class _FlashSaleDetailsScreenState extends State<FlashSaleDetailsScreen> {
     );
   }
 }
+
+class FlashProductCardShimmer extends StatelessWidget {
+  const FlashProductCardShimmer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return GridView.builder(
+      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: ResponsiveHelper.isDesktop(context) ? 5 : ResponsiveHelper.isTab(context) ? 3 : 2,
+        crossAxisSpacing: Dimensions.paddingSizeSmall,
+        mainAxisSpacing: Dimensions.paddingSizeSmall,
+        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 340 : 240,
+      ),
+      physics: const NeverScrollableScrollPhysics(),
+      shrinkWrap: true,
+      itemCount: 10,
+      padding: EdgeInsets.symmetric(
+        horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault,
+        vertical: Dimensions.paddingSizeDefault,
+      ),
+      itemBuilder: (context, index) {
+        return Shimmer(
+          duration: const Duration(seconds: 2),
+          enabled: true,
+          child: Container(
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+            decoration: BoxDecoration(
+              color: Colors.grey[300],
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Expanded(
+                flex: ResponsiveHelper.isDesktop(context) ? 5 : 1,
+                child: Stack(clipBehavior: Clip.none, children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    child: Container(
+                      height: 150, width: double.infinity,
+                      color: Theme.of(context).cardColor,
+                    ),
+                  ),
+
+
+                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : 0),
+
+                Expanded(
+                  flex: ResponsiveHelper.isDesktop(context) ? 3 : 1,
+                  child: Padding(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Container(
+                          height: 10, width: 100,
+                          color: Theme.of(context).cardColor,
+                        ),
+
+
+                        Container(
+                          height: 10, width: 200,
+                          color: Theme.of(context).cardColor,
+                        ),
+
+                        Container(
+                          height: 10, width: 200,
+                          color: Theme.of(context).cardColor,
+                        ),
+
+                      ],
+                    ),
+                ),
+              ),
+            ]),
+          ),
+        ]),
+          ),
+        );
+      },
+    );
+  }
+}
+
 

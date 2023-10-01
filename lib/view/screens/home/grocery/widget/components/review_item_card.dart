@@ -11,6 +11,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_count_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
@@ -316,7 +317,23 @@ class ReviewItemCard extends StatelessWidget {
 
                       Positioned(
                         top: -20, left: 0, right: 0,
-                        child: GetBuilder<CartController>(
+                        child: CartCountView(
+                          item: item!,
+                          child: Center(
+                            child: Container(
+                              alignment: Alignment.center,
+                              width: 65, height: 30,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(112),
+                                color: Theme.of(context).cardColor,
+                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                              ),
+                              child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                            ),
+                          ),
+                        ),
+
+                        /* GetBuilder<CartController>(
                             builder: (cartController) {
                               int cartQty = cartController.cartQuantity(item!.id!);
                               int cartIndex = cartController.isExistInCart(item!.id, '', false, null);
@@ -391,7 +408,7 @@ class ReviewItemCard extends StatelessWidget {
                                 ),
                               );
                             }
-                        ),
+                        ),*/
                       ),
                     ],
                   ),
