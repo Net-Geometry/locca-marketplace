@@ -43,7 +43,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
 
       List<Item>? recommendItems = itemController.recommendedItemList;
 
-      return recommendItems != null && recommendItems.isNotEmpty ? Column(children: [
+      return recommendItems != null ? recommendItems.isNotEmpty ? Column(children: [
 
         Padding(
             padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
@@ -117,7 +117,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
             },
           ),
         ),
-      ]) : ItemThatYouLoveShimmerView( forShop: widget.forShop);
+      ]) : const SizedBox() : ItemThatYouLoveShimmerView( forShop: widget.forShop);
       }
     );
   }
