@@ -45,7 +45,7 @@ class WebBestStoreNearbyView extends StatelessWidget {
 
         Stack(children: [
           GetBuilder<StoreController>(builder: (storeController) {
-            List<Store>? storeList = storeController.popularStoreList;
+            List<Store>? storeList = isPharmacy ? storeController.featuredStoreList : storeController.popularStoreList;
 
             return SizedBox(
               height: 160, width: Get.width,
@@ -86,13 +86,12 @@ class WebBestStoreNearbyView extends StatelessWidget {
                                   ClipRRect(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                     child: CustomImage(
-                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
-                                          '/${storeList[index].coverPhoto}',
+                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
+                                          '/${storeList[index].logo}',
                                       fit: BoxFit.cover, height: double.infinity, width: double.infinity,
                                     ),
                                   ),
 
-                                  //TODO: Place Offer Tag
                                   isPharmacy ? Positioned(
                                     top: 5, left: isPharmacy ? 0 : 5,
                                     child: Container(
@@ -102,7 +101,7 @@ class WebBestStoreNearbyView extends StatelessWidget {
                                             bottomLeft: Radius.circular(isPharmacy ? 0 : Dimensions.radiusExtraLarge), bottomRight: Radius.circular(isPharmacy ? Dimensions.radiusSmall : Dimensions.radiusExtraLarge)),
                                         color: isPharmacy ? Theme.of(context).primaryColor : Theme.of(context).colorScheme.error.withOpacity(0.3),
                                       ),
-                                      child: Text(isPharmacy ? 'New'.tr : '-23%', style: robotoBold.copyWith(color: isPharmacy ? Theme.of(context).cardColor : Theme.of(context).colorScheme.error.withOpacity(0.6), fontSize: Dimensions.fontSizeSmall)),
+                                      child: Text(isPharmacy ? 'New'.tr : '', style: robotoBold.copyWith(color: isPharmacy ? Theme.of(context).cardColor : Theme.of(context).colorScheme.error.withOpacity(0.6), fontSize: Dimensions.fontSizeSmall)),
                                     ),
                                   ) : DiscountTag(
                                     discount: storeController.getDiscount(storeList[index]),

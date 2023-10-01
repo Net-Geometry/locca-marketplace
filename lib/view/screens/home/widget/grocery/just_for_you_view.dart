@@ -1,12 +1,12 @@
 import 'package:card_swiper/card_swiper.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
@@ -21,7 +21,7 @@ class _JustForYouViewState extends State<JustForYouView> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CampaignController>(builder: (campaignController) {
-        return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Padding(
+        return campaignController.itemCampaignList == null ? (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Column(children: [
 
@@ -67,8 +67,53 @@ class _JustForYouViewState extends State<JustForYouView> {
               ),
             ),
           ]),
-        ) : const SizedBox();
+        ) : const JustForYouShimmerView() : const SizedBox();
       }
+    );
+  }
+}
+
+class JustForYouShimmerView extends StatelessWidget {
+  const JustForYouShimmerView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      child: Column(children: [
+
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+          child: TitleWidget(
+            title: 'just_for_you'.tr,
+          ),
+        ),
+
+        Padding(
+          padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+          child: Shimmer(
+            duration: const Duration(seconds: 2),
+            enabled: true,
+            child: SizedBox(
+              height: 300, width: Get.width,
+              child: Swiper(
+                itemCount: 3,
+                itemBuilder: (BuildContext context, int index) {
+                  return Container(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Colors.grey[300],
+                    ),
+                  );
+                },
+                itemWidth: 250,
+                layout: SwiperLayout.STACK,
+                axisDirection: AxisDirection.right,
+              ),
+            ),
+          ),
+        ),
+      ]),
     );
   }
 }

@@ -16,6 +16,7 @@ class PharmacyHomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
       BannerView(isFeatured: false),
       CategoryView(),
       VisitAgainView(),
@@ -26,6 +27,7 @@ class PharmacyHomeScreen extends StatelessWidget {
       NewOnMartView(isShop: false, isPharmacy: true),
       CommonConditionView(),
       PromotionalBannerView(),
+
     ]);
   }
 }
