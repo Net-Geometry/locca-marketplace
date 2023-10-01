@@ -59,6 +59,7 @@ class ItemController extends GetxController implements GetxService {
   int _selectedCommonCondition = 0;
   List<Item>? _conditionWiseProduct;
   ItemModel? _featuredCategoriesItem;
+  int _selectedCategory = 0;
 
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
@@ -87,6 +88,12 @@ class ItemController extends GetxController implements GetxService {
   int get selectedCommonCondition => _selectedCommonCondition;
   List<Item>? get conditionWiseProduct => _conditionWiseProduct;
   ItemModel? get featuredCategoriesItem => _featuredCategoriesItem;
+  int get selectedCategory => _selectedCategory;
+
+  void selectCategory(int index) {
+    _selectedCategory = index;
+    update();
+  }
 
   void selectCommonCondition(int index) {
     _selectedCommonCondition = index;
