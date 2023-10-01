@@ -17,25 +17,25 @@ class FlashSaleTimerView extends StatelessWidget {
     }
     return eventDuration != null ? Row(children: [
       TimerWidget(
-          timeCount: days!,
+          timeCount: days ?? 0,
           timeUnit: 'days'.tr
       ),
       const SizedBox(width: Dimensions.paddingSizeDefault),
 
       TimerWidget(
-          timeCount: hours!,
+          timeCount: hours ?? 0,
           timeUnit: 'hours'.tr
       ),
       const SizedBox(width: Dimensions.paddingSizeDefault),
 
       TimerWidget(
-          timeCount: minutes!,
+          timeCount: minutes ?? 0,
           timeUnit: 'mins'.tr
       ),
       const SizedBox(width: Dimensions.paddingSizeDefault),
 
       TimerWidget(
-          timeCount: seconds!,
+          timeCount: seconds ?? 0,
           timeUnit: 'sec'.tr
       ),
     ]) : const SizedBox();

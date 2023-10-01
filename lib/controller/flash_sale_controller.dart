@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:intl/intl.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
 import 'package:sixam_mart/data/repository/flash_sale_repo.dart';
 
 class FlashSaleController extends GetxController implements GetxService {
@@ -15,10 +16,12 @@ class FlashSaleController extends GetxController implements GetxService {
   Timer? _timer;
   FlashSaleModel? _flashSaleModel;
   int _pageIndex = 1;
+  ProductFlashSale? _productFlashSale;
 
   Duration? get duration => _duration;
   FlashSaleModel? get flashSaleModel => _flashSaleModel;
   int get pageIndex => _pageIndex;
+  ProductFlashSale? get productFlashSale => _productFlashSale;
 
   void setPageIndex(int index) {
     _pageIndex = index;
@@ -53,6 +56,41 @@ class FlashSaleController extends GetxController implements GetxService {
       }
       update();
     }
+  }
+
+  Future<void> getFlashSaleWithId(int offset, bool reload, int id) async {
+    if(reload) {
+      _productFlashSale = null;
+      update();
+    }
+
+    Response response = await flashSaleRepo.getFlashSaleWithId(id, offset);
+    if (response.statusCode == 200) {
+      if(offset == 1){
+        _productFlashSale = ProductFlashSale.fromJson(response.body);
+      } else {
+        _productFlashSale!.totalSize = ProductFlashSale.fromJson(response.body).totalSize;
+        _productFlashSale!.offset = ProductFlashSale.fromJson(response.body).offset;
+        _productFlashSale!.flashSale = ProductFlashSale.fromJson(response.body).flashSale;
+        _productFlashSale!.products!.addAll(ProductFlashSale.fromJson(response.body).products!);
+      }
+
+      if(_productFlashSale!.flashSale!.endDate != null) {
+        DateTime endTime = DateFormat("yyyy-MM-dd").parse(_flashSaleModel!.endDate!).add(const Duration(days: 1));
+        _duration = endTime.difference(DateTime.now());
+        _timer?.cancel();
+        _timer = null;
+        _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
+          _duration = _duration! - const Duration(seconds: 1);
+          update();
+        });
+      }
+      update();
+
+    } else {
+      ApiChecker.checkApi(response);
+    }
+
   }
 
 

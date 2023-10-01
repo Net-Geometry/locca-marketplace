@@ -39,7 +39,7 @@ import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
 import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
 import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
-import 'package:sixam_mart/view/screens/home/widget/flash_sale_details_screen.dart';
+import 'package:sixam_mart/view/screens/flash_sale/flash_sale_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/popular_item_screen.dart';
@@ -314,7 +314,7 @@ class RouteHelper {
     String data = base64Encode(encoded);
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
   }
-  static String getFlashSaleDetailsScreen() => flashSaleDetailsScreen;
+  static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -540,7 +540,7 @@ class RouteHelper {
       );
     },
     ),
-    GetPage(name: flashSaleDetailsScreen, page: () => const FlashSaleDetailsScreen()),
+    GetPage(name: flashSaleDetailsScreen, page: () => FlashSaleDetailsScreen(id: int.parse(Get.parameters['id']!))),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {
