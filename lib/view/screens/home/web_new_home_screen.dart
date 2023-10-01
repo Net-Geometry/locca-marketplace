@@ -149,7 +149,10 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 : isShop ? const WebJustForYouView()
                 : const WebBestReviewItemBannerView(),
 
-            isPharmacy ? const SizedBox() : isFood ? const WebNewOnMartView() : isShop ? const WebBestReviewItemBannerView() : const WebJustForYouView(),
+            isPharmacy ? const SizedBox()
+                : isFood ? const WebNewOnMartView()
+                : isShop ? const WebBestReviewItemBannerView()
+                : const WebJustForYouView(),
 
             (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
 

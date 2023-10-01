@@ -1,10 +1,9 @@
 import 'dart:math';
 import 'package:card_swiper/card_swiper.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -118,7 +117,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
             },
           ),
         ),
-      ]) : const SizedBox();
+      ]) : ItemThatYouLoveShimmerView( forShop: widget.forShop);
       }
     );
   }
@@ -137,4 +136,192 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
   }
 }
 
+class ItemThatYouLoveShimmerView extends StatefulWidget {
+  final bool forShop ;
+  const ItemThatYouLoveShimmerView({Key? key, required this.forShop}) : super(key: key);
 
+  @override
+  State<ItemThatYouLoveShimmerView> createState() => _ItemThatYouLoveShimmerViewState();
+}
+
+class _ItemThatYouLoveShimmerViewState extends State<ItemThatYouLoveShimmerView> {
+
+  late PageController pageController;
+  final int _currentPage = 1;
+
+  @override
+  void initState() {
+    super.initState();
+    pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+    pageController.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(children: [
+
+      Padding(
+        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+        child: widget.forShop ? Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))
+            : TitleWidget(
+          title: 'item_that_you_love'.tr,
+        ),
+      ),
+
+      widget.forShop ? Padding(
+        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+        child: Stack(
+          children: [
+            SizedBox(
+              height: 300, width: Get.width,
+              child: Swiper(
+                itemBuilder: (BuildContext context, int index) {
+                  return Container(
+                    margin: EdgeInsets.zero,
+                    child: Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                      child: Shimmer(
+                        duration: const Duration(seconds: 2),
+                        enabled: true,
+                        child: Container(
+                          decoration: BoxDecoration(
+                            color: Colors.grey[300],
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+                itemCount: 5,
+                itemWidth: 250,
+                itemHeight: 300,
+                layout: SwiperLayout.TINDER,
+              ),
+            ),
+
+          ],
+        ),
+      ) : AspectRatio(
+        aspectRatio: 1.05,
+        child: PageView.builder(
+          controller: pageController,
+          itemCount: 6,
+          allowImplicitScrolling: true,
+          physics: const ClampingScrollPhysics(),
+          itemBuilder: (context, index) {
+            return Container(
+              margin: EdgeInsets.zero,
+              child: AnimatedBuilder(
+                animation: pageController,
+                builder: (context, child) {
+                  double value = 0.0;
+                  return Transform.rotate(
+                    angle: pi * value,
+                    child: Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+                      child: Hero(
+                        tag: "image$index",
+                        child: GestureDetector(
+                          child:  Shimmer(
+                            duration: const Duration(seconds: 2),
+                            enabled: true,
+                            child: Container(
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                color: Colors.grey[300],
+                              ),
+                              child: Column(children: [
+
+                                Expanded(
+                                  flex: 7,
+                                  child: Stack(clipBehavior: Clip.none, children: [
+
+                                    Padding(
+                                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                        child: Container(
+                                          height: double.infinity, width: double.infinity,
+                                          color: Theme.of(context).cardColor,
+                                        ),
+                                      ),
+                                    ),
+
+                                    Positioned(
+                                      bottom: -10, left: 0, right: 0,
+                                      child: Center(
+                                        child: Container(alignment: Alignment.center,
+                                          width: 65, height: 30,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(112),
+                                            color: Theme.of(context).primaryColor,
+                                          ),
+                                          child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
+                                        ),
+                                      ),
+                                    ),
+                                  ]),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                                Expanded(
+                                  flex: 3,
+                                  child: Padding(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                                      Container(
+                                        height: 5, width: 100,
+                                        color: Theme.of(context).cardColor,
+                                      ),
+
+                                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+
+                                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                        Container(
+                                          height: 5, width: 100,
+                                          color: Theme.of(context).cardColor,
+                                        ),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                        Container(
+                                          height: 5, width: 100,
+                                          color: Theme.of(context).cardColor,
+                                        ),
+
+                                      ]),
+
+                                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+
+                                        Container(
+                                          height: 5, width: 100,
+                                          color: Theme.of(context).cardColor,
+                                        ),
+                                      ]),
+                                    ]),
+                                  ),
+                                ),
+                              ]),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  );
+                },
+              ),
+            );
+          },
+        ),
+      ),
+    ]);
+  }
+}

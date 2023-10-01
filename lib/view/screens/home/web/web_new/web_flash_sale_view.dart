@@ -42,7 +42,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
             ),
             const Spacer(),
 
-            FlashSaleTimerView()
+            const FlashSaleTimerView()
           ]),
         ),
 

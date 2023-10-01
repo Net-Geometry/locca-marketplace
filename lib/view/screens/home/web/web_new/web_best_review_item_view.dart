@@ -22,9 +22,10 @@ class WebBestReviewItemView extends StatefulWidget {
 }
 
 class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
+  ScrollController scrollController = ScrollController();
+
   @override
   Widget build(BuildContext context) {
-    ScrollController scrollController = ScrollController();
 
     const int cartQty = 0;
     return GetBuilder<ItemController>(builder: (itemController) {
@@ -64,11 +65,27 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
           ]),
         ),
 
+        if (reviewItemList != null &&
+            MediaQuery.of(context).size.width <
+                (reviewItemList.length * 210))
         Positioned(
           top: 185, right: 0,
           child: ArrowIconButton(
             onTap: () {
                 scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
+            }
+          ),
+        ),
+
+        if (scrollController.position.pixels >=
+            scrollController.position.maxScrollExtent)
+        Positioned(
+          top: 185, left: 0,
+          child: ArrowIconButton(
+            isRight: false,
+            onTap: () {
+                scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
                     duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
             }
           ),

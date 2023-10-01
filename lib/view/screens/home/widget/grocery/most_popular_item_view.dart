@@ -8,6 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/base/card_design/item_card.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/special_offer_view.dart';
 
 class MostPopularItemView extends StatelessWidget {
   final bool isFood;
@@ -17,6 +18,7 @@ class MostPopularItemView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
+
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
       child: GetBuilder<ItemController>(builder: (itemController) {
@@ -57,7 +59,7 @@ class MostPopularItemView extends StatelessWidget {
               ),
 
             ]),
-          ) : const SizedBox();
+          ) : const ItemShimmerView(isPopularItem: true);
         }
       ),
     );

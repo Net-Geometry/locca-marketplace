@@ -22,9 +22,8 @@ class _JustForYouViewState extends State<JustForYouView> {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-      child: GetBuilder<CampaignController>(
-        builder: (campaignController) {
-          return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isEmpty) ? const SizedBox() : Column(children: [
+      child: GetBuilder<CampaignController>(builder: (campaignController) {
+          return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Column(children: [
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
@@ -39,6 +38,7 @@ class _JustForYouViewState extends State<JustForYouView> {
               child: SizedBox(
                 height: 300, width: Get.width,
                 child: Swiper(
+                  itemCount: campaignController.itemCampaignList!.length,
                   itemBuilder: (BuildContext context, int index) {
                     return InkWell(
                       onTap: () {
@@ -60,14 +60,13 @@ class _JustForYouViewState extends State<JustForYouView> {
                       ),
                     );
                   },
-                  itemCount: campaignController.itemCampaignList!.length,
                   itemWidth: 250,
                   layout: SwiperLayout.STACK,
                   axisDirection: AxisDirection.right,
                 ),
               ),
             ),
-          ]);
+          ]) : const SizedBox();
         }
       ),
     );

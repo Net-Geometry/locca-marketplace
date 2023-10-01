@@ -28,7 +28,7 @@ class VisitAgainCard extends StatelessWidget {
       },
       child: Stack(children: [
         Container(
-          height: 150, width: double.infinity,
+          //height: 150, width: double.infinity,
           margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

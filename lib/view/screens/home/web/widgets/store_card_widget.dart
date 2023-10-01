@@ -132,7 +132,7 @@ class StoreCardWidget extends StatelessWidget {
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
                         maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Row(children: [
                         Icon(Icons.location_on_outlined, size: 15, color: Theme.of(context).primaryColor),
@@ -146,7 +146,7 @@ class StoreCardWidget extends StatelessWidget {
                           ),
                         ),
                       ]),
-                      const SizedBox(height: Dimensions.paddingSizeSmall),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                       Row(children: [
                         store!.freeDelivery! ? Row(children: [

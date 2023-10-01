@@ -1,12 +1,12 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class MiddleSectionBannerView extends StatefulWidget {
@@ -94,8 +94,47 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
               ),
             ],
           ),
-        ]) : const SizedBox();
+        ]) : MiddleSectionBannerShimmerView(isPharmacy: isPharmacy);
       }),
+    );
+  }
+}
+
+class MiddleSectionBannerShimmerView extends StatelessWidget {
+  final bool isPharmacy;
+  const MiddleSectionBannerShimmerView({Key? key, required this.isPharmacy}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Column(children: [
+
+        Stack(
+          children: [
+            CarouselSlider.builder(
+              itemCount: 3,
+              options: CarouselOptions(
+                height: isPharmacy ? 187 : 135,
+                autoPlay: true,
+                enlargeCenterPage: true,
+                disableCenter: true,
+                viewportFraction: 0.95,
+              ),
+              itemBuilder: (BuildContext context, int itemIndex, int pageViewIndex) {
+                return Container(
+                  height: isPharmacy ? 187 : 135, width: double.infinity,
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                  ),
+                );
+              },
+            ),
+          ],
+        ),
+      ]),
     );
   }
 }

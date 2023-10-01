@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/data/model/response/video_content_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -15,7 +16,7 @@ class PromotionalBannerView extends StatelessWidget {
 
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
-        child: Container(
+        child: bannerController.promotionalBanner != null ? Container(
           height: 90, width: double.infinity,
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -28,8 +29,27 @@ class PromotionalBannerView extends StatelessWidget {
               fit: BoxFit.cover, height: 80, width: double.infinity,
             ),
           ),
-        ),
+        ) : const PromotionalBannerShimmerView(),
       );
     });
+  }
+}
+
+class PromotionalBannerShimmerView extends StatelessWidget {
+  const PromotionalBannerShimmerView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Container(
+        height: 90, width: double.infinity,
+        decoration: BoxDecoration(
+          color: Colors.grey[300],
+          borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+        ),
+      ),
+    );
   }
 }
