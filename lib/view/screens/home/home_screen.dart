@@ -148,6 +148,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 if(isGrocery) {
                   Get.find<FlashSaleController>().getFlashSale(true, true);
                 }
+                if(isShop) {
+                  Get.find<ItemController>().getFeaturedCategoriesItemList(true, true);
+                }
               }else {
                 await Get.find<BannerController>().getFeaturedBanner();
                 await Get.find<SplashController>().getModules();

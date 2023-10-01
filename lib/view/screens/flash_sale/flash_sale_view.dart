@@ -11,7 +11,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/flash_sale_card.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/timer_widget.dart';
-import 'package:sixam_mart/view/screens/home/widget/flash_sale_timer_view.dart';
+import 'package:sixam_mart/view/screens/flash_sale/flash_sale_timer_view.dart';
 
 class FlashSaleView extends StatefulWidget {
   const FlashSaleView({Key? key}) : super(key: key);
@@ -48,7 +48,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               child: Row(children: [
                 InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen()),
+                  onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(flashSaleController.flashSaleModel!.activeProducts![0].flashSaleId!)),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
