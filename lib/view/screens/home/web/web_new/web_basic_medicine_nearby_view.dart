@@ -126,70 +126,73 @@ class MedicineCardShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      scrollDirection: Axis.horizontal,
-      physics: const NeverScrollableScrollPhysics(),
-      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-      itemCount: 8,
-      itemBuilder: (context, index) {
-        return Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-          child: Shimmer(
-            duration: const Duration(seconds: 2),
-            enabled: true,
-            child: Container(
-              width: ResponsiveHelper.isDesktop(context) ? 200 : 160, height: ResponsiveHelper.isDesktop(context) ? 250 : 200,
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
-              ),
-              child: Column(children: [
-                Container(
-                  height: ResponsiveHelper.isDesktop(context) ? 150 : 100,
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).disabledColor.withOpacity(0.2),
-                    borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
-                  ),
+    return SizedBox(
+      height: 250,
+      child: ListView.builder(
+        scrollDirection: Axis.horizontal,
+        physics: const NeverScrollableScrollPhysics(),
+        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        itemCount: 8,
+        itemBuilder: (context, index) {
+          return Padding(
+            padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+            child: Shimmer(
+              duration: const Duration(seconds: 2),
+              enabled: true,
+              child: Container(
+                width: ResponsiveHelper.isDesktop(context) ? 200 : 160, height: ResponsiveHelper.isDesktop(context) ? 250 : 200,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
                 ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Container(
-                          height: 10, width: 100,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).disabledColor.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                        Container(
-                          height: 10, width: 50,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).disabledColor.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                        Container(
-                          height: 10, width: 80,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).disabledColor.withOpacity(0.2),
-                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          ),
-                        ),
-                      ],
+                child: Column(children: [
+                  Container(
+                    height: ResponsiveHelper.isDesktop(context) ? 150 : 100,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).disabledColor.withOpacity(0.2),
+                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
                     ),
                   ),
-                ),
-              ]),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            height: 10, width: 100,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).disabledColor.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                          Container(
+                            height: 10, width: 50,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).disabledColor.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                          Container(
+                            height: 10, width: 80,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).disabledColor.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ]),
+              ),
             ),
-          ),
-        );
-      },
+          );
+        },
+      ),
     );
   }
 }

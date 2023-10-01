@@ -20,10 +20,10 @@ class JustForYouView extends StatefulWidget {
 class _JustForYouViewState extends State<JustForYouView> {
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
-      child: GetBuilder<CampaignController>(builder: (campaignController) {
-          return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Column(children: [
+    return GetBuilder<CampaignController>(builder: (campaignController) {
+        return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+          child: Column(children: [
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
@@ -66,9 +66,9 @@ class _JustForYouViewState extends State<JustForYouView> {
                 ),
               ),
             ),
-          ]) : const SizedBox();
-        }
-      ),
+          ]),
+        ) : const SizedBox();
+      }
     );
   }
 }
