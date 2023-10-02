@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -33,7 +34,7 @@ class MostPopularItemView extends StatelessWidget {
                 child: TitleWidget(
                   title: isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr,
                   image: Images.mostPopularIcon,
-                  onTap: () {},
+                  onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(true, false)),
                 ),
               ),
 
@@ -48,7 +49,7 @@ class MostPopularItemView extends StatelessWidget {
                     return Padding(
                       padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
                       child: ItemCard(
-                        isPopularItem: true,
+                        isPopularItem: isShop ? false : true,
                         item: itemList[index],
                         isShop: isShop,
                         isFood: isFood,

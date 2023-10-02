@@ -1,4 +1,6 @@
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
@@ -9,7 +11,8 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 
 class PopularItemScreen extends StatefulWidget {
   final bool isPopular;
-  const PopularItemScreen({Key? key, required this.isPopular}) : super(key: key);
+  final bool isSpecial;
+  const PopularItemScreen({Key? key, required this.isPopular, required this.isSpecial}) : super(key: key);
 
   @override
   State<PopularItemScreen> createState() => _PopularItemScreenState();
@@ -25,20 +28,25 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
 
     if(widget.isPopular) {
       Get.find<ItemController>().getPopularItemList(true, Get.find<ItemController>().popularType, false);
-    }else {
+    }else if(widget.isSpecial){
+      Get.find<ItemController>().getDiscountedItemList(true, false);
+    } else {
       Get.find<ItemController>().getReviewedItemList(true, Get.find<ItemController>().reviewType, false);
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
+
     return GetBuilder<ItemController>(
       builder: (itemController) {
         return Scaffold(
           backgroundColor: Theme.of(context).colorScheme.background,
           appBar: CustomAppBar(
             key: scaffoldKey,
-            title: widget.isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr, showCart: true,
+            title: widget.isPopular ? isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr : widget.isSpecial ? 'special_offer'.tr : 'best_reviewed_item'.tr,
+            showCart: true,
             type: widget.isPopular ? itemController.popularType : itemController.reviewType,
             onVegFilterTap: (String type) {
               if(widget.isPopular) {
@@ -53,7 +61,9 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             width: Dimensions.webMaxWidth,
             child: ItemsView(
               isStore: false, stores: null,
-              items: widget.isPopular ? itemController.popularItemList : itemController.reviewedItemList,
+              items: widget.isPopular ? itemController.popularItemList
+                  : widget.isSpecial ? itemController.discountedItemList
+                  : itemController.reviewedItemList,
             ),
           )))),
         );

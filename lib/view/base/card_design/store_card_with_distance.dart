@@ -6,12 +6,15 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/add_favourite_view.dart';
+import 'package:sixam_mart/view/base/cart_count_view.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -59,29 +62,8 @@ class StoreCardWithDistance extends StatelessWidget {
                   Get.find<StoreController>().isOpenNow(store) ? const SizedBox()
                       : const NotAvailableWidget(isStore: true),
 
-                  Positioned(
-                    top: 15, right: 15,
-                    child: GetBuilder<WishListController>(builder: (wishController) {
-                      bool isWished = wishController.wishStoreIdList.contains(store.id);
-                      return InkWell(
-                        onTap: () {
-                          if(Get.find<AuthController>().isLoggedIn()) {
-                            isWished ? wishController.removeFromWishList(store.id, true)
-                                : wishController.addToWishList(null, store, true);
-                          }else {
-                            showCustomSnackBar('you_are_not_logged_in'.tr);
-                          }
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.all(2),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: Theme.of(context).cardColor.withOpacity(0.8),
-                          ),
-                          child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                        ),
-                      );
-                    }),
+                  AddFavouriteView(
+                    item: Item(id: store.id),
                   ),
                 ]),
               ),

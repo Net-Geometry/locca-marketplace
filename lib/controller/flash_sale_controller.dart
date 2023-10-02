@@ -15,7 +15,7 @@ class FlashSaleController extends GetxController implements GetxService {
   Duration? _duration;
   Timer? _timer;
   FlashSaleModel? _flashSaleModel;
-  int _pageIndex = 1;
+  int _pageIndex = 0;
   ProductFlashSale? _productFlashSale;
 
   Duration? get duration => _duration;
@@ -29,6 +29,7 @@ class FlashSaleController extends GetxController implements GetxService {
   }
 
   Future<void> getFlashSale(bool reload, bool notify) async {
+    print('-----flash call');
     if(_flashSaleModel == null || reload) {
       _flashSaleModel = null;
     }

@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/best_reviewed_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/category_view.dart';
@@ -15,17 +17,18 @@ class FoodHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      BannerView(isFeatured: false),
-      CategoryView(),
-      VisitAgainView(fromFood: true),
-      SpecialOfferView(isFood: true, isShop: false),
-      BestReviewItemView(),
-      BestStoreNearbyView(),
-      ItemThatYouLoveView(forShop: false),
-      MostPopularItemView(isFood: true, isShop: false),
-      JustForYouView(),
-      NewOnMartView(isNewStore: true, isPharmacy: false, isShop: false),
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const BannerView(isFeatured: false),
+      const CategoryView(),
+      isLoggedIn ? const VisitAgainView(fromFood: true) : const SizedBox(),
+      const SpecialOfferView(isFood: true, isShop: false),
+      const BestReviewItemView(),
+      const BestStoreNearbyView(),
+      const ItemThatYouLoveView(forShop: false),
+      const MostPopularItemView(isFood: true, isShop: false),
+      const JustForYouView(),
+      const NewOnMartView(isNewStore: true, isPharmacy: false, isShop: false),
     ]);
   }
 }

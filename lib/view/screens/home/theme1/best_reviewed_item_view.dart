@@ -31,7 +31,7 @@ class BestReviewedItemView extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 15, 10, 10),
             child: TitleWidget(
               title: 'best_reviewed_item'.tr,
-              onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false)),
+              onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false, false)),
             ),
           ),
 

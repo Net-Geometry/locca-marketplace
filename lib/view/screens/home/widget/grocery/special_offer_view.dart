@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
@@ -29,7 +30,7 @@ class SpecialOfferView extends StatelessWidget {
               child: TitleWidget(
                 title: 'special_offer'.tr,
                 image: Images.discountOfferIcon,
-                onTap: () {},
+                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false, true)),
               ),
             ),
 

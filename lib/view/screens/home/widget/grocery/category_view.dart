@@ -30,7 +30,7 @@ class CategoryView extends StatelessWidget {
               children: [
                 Expanded(
                   child: SizedBox(
-                    height: 130,
+                    height: 155,
                     child: categoryController.categoryList != null ? ListView.builder(
                       controller: scrollController,
                       itemCount: categoryController.categoryList!.length > 15 ? 15 : categoryController.categoryList!.length,
@@ -45,10 +45,10 @@ class CategoryView extends StatelessWidget {
                               categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
                             )),
                             child: SizedBox(
-                              width: 60,
+                              width: 80,
                               child: Column(children: [
                                 Container(
-                                  height: 50, width: 50,
+                                  height: 75, width: 75,
                                   margin: EdgeInsets.only(
                                     left: index == 0 ? 0 : Dimensions.paddingSizeExtraSmall,
                                     right: Dimensions.paddingSizeExtraSmall,
@@ -58,7 +58,7 @@ class CategoryView extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: CustomImage(
                                         image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
-                                        height: 50, width: 50, fit: BoxFit.cover,
+                                        height: 75, width: 75, fit: BoxFit.cover,
                                       ),
                                     ),
                                   ]),
@@ -254,10 +254,10 @@ class CategoryShimmer extends StatelessWidget {
             duration: const Duration(seconds: 2),
             enabled: true,
             child: SizedBox(
-              width: 60,
+              width: 80,
               child: Column(children: [
                 Container(
-                  height: 50, width: 50,
+                  height: 75, width: 75,
                   margin: EdgeInsets.only(
                     left: index == 0 ? 0 : Dimensions.paddingSizeExtraSmall,
                     right: Dimensions.paddingSizeExtraSmall,

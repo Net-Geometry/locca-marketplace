@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/view/screens/flash_sale/flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/featured_categories_view.dart';
@@ -20,23 +22,23 @@ class ShopHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      BannerView(isFeatured: false),
-      CategoryView(),
-      VisitAgainView(),
-      MostPopularItemView(isFood: false, isShop: true),
-      FlashSaleView(),
-      MiddleSectionBannerView(),
-      PopularStoreView(),
-      SpecialOfferView(isFood: false, isShop: true),
-      // BestReviewedProductView(true),
-      ProductWithCategoriesView(fromShop: true),
-      JustForYouView(),
-      FeaturedCategoriesView(),
-      StoreWiseBannerView(),
-      ItemThatYouLoveView(forShop: true,),
-      NewOnMartView(isShop: true,isPharmacy: false),
-      PromotionalBannerView(),
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const BannerView(isFeatured: false),
+      const CategoryView(),
+      isLoggedIn ? const VisitAgainView() : const SizedBox(),
+      const MostPopularItemView(isFood: false, isShop: true),
+      const FlashSaleView(),
+      const MiddleSectionBannerView(),
+      const PopularStoreView(),
+      const SpecialOfferView(isFood: false, isShop: true),
+      const ProductWithCategoriesView(fromShop: true),
+      const JustForYouView(),
+      const FeaturedCategoriesView(),
+      const StoreWiseBannerView(),
+      const ItemThatYouLoveView(forShop: true,),
+      const NewOnMartView(isShop: true,isPharmacy: false),
+      const PromotionalBannerView(),
     ]);
   }
 }

@@ -22,11 +22,14 @@ class PromotionalBannerView extends StatelessWidget {
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
           ),
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
-            child: CustomImage(
-              image: '${bannerController.promotionalBanner!.promotionalBannerUrl}/${bannerController.promotionalBanner!.bottomSectionBanner}',
-              fit: BoxFit.cover, height: 80, width: double.infinity,
+          child: InkWell(
+            onTap: () {},
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+              child: CustomImage(
+                image: '${bannerController.promotionalBanner!.promotionalBannerUrl}/${bannerController.promotionalBanner!.bottomSectionBanner}',
+                fit: BoxFit.cover, height: 80, width: double.infinity,
+              ),
             ),
           ),
         ) : const PromotionalBannerShimmerView(),

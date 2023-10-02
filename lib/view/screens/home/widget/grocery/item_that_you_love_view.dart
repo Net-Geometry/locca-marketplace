@@ -28,6 +28,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
   @override
   void initState() {
     super.initState();
+    //_currentPage = Get.find<ItemController>().recommendedItemList!.length > 1 ? 1: 0;
     _pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
   }
 
@@ -46,13 +47,12 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
       return recommendItems != null ? recommendItems.isNotEmpty ? Column(children: [
 
         Padding(
-            padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
-            child: widget.forShop ? Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge))
-                : TitleWidget(
-              title: 'item_that_you_love'.tr,
-              onTap: () {},
-            ),
+          padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
+          child: Align(
+            alignment: widget.forShop ? Alignment.center : Alignment.centerLeft,
+            child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
+        ),
 
         widget.forShop ? Padding(
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),

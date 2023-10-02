@@ -746,7 +746,7 @@ class _StoreScreenState extends State<StoreScreen> {
       floatingActionButton: GetBuilder<StoreController>(
         builder: (storeController) {
           return Visibility(
-            visible: Get.find<AuthController>().isLoggedIn() && storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
+            visible: storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
                 && (storeController.store != null && storeController.store!.prescriptionOrder!) && Get.find<SplashController>().configModel!.prescriptionStatus!,
             child: Container(
               decoration: BoxDecoration(

@@ -227,7 +227,7 @@ class RouteHelper {
     String data = base64Encode(encoded);
     return '$categoryItem?id=$id&name=$data';
   }
-  static String getPopularItemRoute(bool isPopular) => '$popularItems?page=${isPopular ? 'popular' : 'reviewed'}';
+  static String getPopularItemRoute(bool isPopular, bool isSpecial) => '$popularItems?page=${isPopular ? 'popular' : 'reviewed'}&special=${isSpecial.toString()}';
   static String getItemCampaignRoute() => itemCampaign;
   static String getSupportRoute() => support;
   static String getReviewRoute() => rateReview;
@@ -440,7 +440,7 @@ class RouteHelper {
       String data = utf8.decode(decode);
       return getRoute(CategoryItemScreen(categoryID: Get.parameters['id'], categoryName: data));
     }),
-    GetPage(name: popularItems, page: () => getRoute(PopularItemScreen(isPopular: Get.parameters['page'] == 'popular'))),
+    GetPage(name: popularItems, page: () => getRoute(PopularItemScreen(isPopular: Get.parameters['page'] == 'popular', isSpecial: Get.parameters['special'] == 'true'))),
     GetPage(name: itemCampaign, page: () => getRoute(const ItemCampaignScreen())),
     GetPage(name: support, page: () => getRoute(const SupportScreen())),
     GetPage(name: update, page: () => UpdateScreen(isUpdate: Get.parameters['update'] == 'true')),

@@ -212,7 +212,7 @@ class WebPopularItemView extends StatelessWidget {
                     child: Positioned(
                       top: 0, bottom: 0, left: 0, right: 0,
                       child: InkWell(
-                        onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular)),
+                        onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular, false)),
                         child: Container(
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),

@@ -52,7 +52,6 @@ class _VisitAgainViewState extends State<VisitAgainView> {
                     aspectRatio: 2.2,
                     enlargeCenterPage: true,
                     disableCenter: true,
-                    onPageChanged: (index, reason) {},
                   ),
                   itemBuilder: (BuildContext context, int index, int realIndex) {
                   return VisitAgainCard(store: stores[index], fromFood: widget.fromFood!);

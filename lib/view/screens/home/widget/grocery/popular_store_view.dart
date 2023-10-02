@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -26,7 +27,7 @@ class PopularStoreView extends StatelessWidget {
               padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: 'popular_stores'.tr,
-                onTap: () {},
+                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular')),
               ),
             ),
 

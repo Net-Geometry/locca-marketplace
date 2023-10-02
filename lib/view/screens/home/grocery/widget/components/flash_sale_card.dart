@@ -25,12 +25,13 @@ class FlashSaleCard extends StatefulWidget {
 class _FlashSaleCardState extends State<FlashSaleCard> {
 
   late PageController _pageController;
-  final int _currentPage = 1;
+  int _currentPage = 1 ;
   bool isFirstTime = false;
 
   @override
   void initState() {
     super.initState();
+    _currentPage = widget.activeProducts.length > 1 ? 1: 0;
     _pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
 
     Future.delayed(const Duration(milliseconds: 500), () {

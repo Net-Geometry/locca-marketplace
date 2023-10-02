@@ -2,6 +2,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
@@ -57,6 +58,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<UserController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
       Get.find<StoreController>().getVisitAgainStoreList();
+      Get.find<CouponController>().getCouponList();
     }
     Get.find<SplashController>().getModules();
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null) {
@@ -71,10 +73,12 @@ class HomeScreen extends StatefulWidget {
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy) {
       Get.find<ItemController>().getBasicMedicine(reload, false);
-      Get.find<ItemController>().getCommonConditions(false);
+      await Get.find<ItemController>().getCommonConditions(false);
+      if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
+        Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
+      }
     }
-    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)
-    ) {
+    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)) {
       Get.find<FlashSaleController>().getFlashSale(reload, false);
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
@@ -140,6 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 if(Get.find<AuthController>().isLoggedIn()) {
                   await Get.find<UserController>().getUserInfo();
                   await Get.find<NotificationController>().getNotificationList(true);
+                  Get.find<CouponController>().getCouponList();
                 }
                 if(isPharmacy) {
                   Get.find<ItemController>().getBasicMedicine(true, true);
@@ -289,13 +294,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       Padding(
                         padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),
-                        child: Row(children: [
-                          Expanded(child: Text(
-                            '${Get.find<StoreController>().storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                          )),
-                          const FilterView(),
-                        ]),
+                        child: GetBuilder<StoreController>(
+                          builder: (storeController) {
+                            return Row(children: [
+                              Expanded(child: Text(
+                                '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                              )),
+                              const FilterView(),
+                            ]);
+                          }
+                        ),
                       ),
 
                       GetBuilder<StoreController>(builder: (storeController) {

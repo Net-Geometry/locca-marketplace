@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -29,12 +31,13 @@ class _FlashSaleViewState extends State<FlashSaleView> {
       int stock = 0;
       int remaining = 0;
       if(flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) {
+        print('========flash  : ${flashSaleController.flashSaleModel!.activeProducts}');
         item = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].item;
         stock = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].stock!;
         int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;
         remaining = stock - sold;
       }
-      return (flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) ? Container(
+      return (flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) ?  Container(
         width: Get.width,
         margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(

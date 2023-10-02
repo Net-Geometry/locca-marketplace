@@ -16,6 +16,7 @@ class CouponController extends GetxController implements GetxService {
   double? _discount = 0.0;
   bool _isLoading = false;
   bool _freeDelivery = false;
+  int _currentIndex = 0;
 
   CouponModel? get coupon => _coupon;
   double? get discount => _discount;
@@ -23,6 +24,14 @@ class CouponController extends GetxController implements GetxService {
   bool get freeDelivery => _freeDelivery;
   List<CouponModel>? get couponList => _couponList;
   List<CouponModel>? get taxiCouponList => _taxiCouponList;
+  int get currentIndex => _currentIndex;
+
+  void setCurrentIndex(int index, bool notify) {
+    _currentIndex = index;
+    if(notify) {
+      update();
+    }
+  }
 
   Future<void> getCouponList() async {
     Response response = await couponRepo.getCouponList();
