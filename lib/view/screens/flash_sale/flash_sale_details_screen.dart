@@ -155,7 +155,7 @@ class FlashProductCardShimmer extends StatelessWidget {
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                   child: Container(
                     width: double.infinity, height: double.infinity,
-                    color: Colors.grey[300],
+                    color: Theme.of(context).cardColor,
                   ),
                 ),
               ),
@@ -171,19 +171,19 @@ class FlashProductCardShimmer extends StatelessWidget {
 
                       Container(
                         height: 10, width: 100,
-                        color: Colors.grey[300],
+                        color: Theme.of(context).cardColor,
                       ),
                       //const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Container(
                         height: 10, width: 200,
-                        color: Colors.grey[300],
+                        color: Theme.of(context).cardColor,
                       ),
                       //const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Container(
                         height: 10, width: 100,
-                        color: Colors.grey[300],
+                        color: Theme.of(context).cardColor,
                       ),
 
                     ],

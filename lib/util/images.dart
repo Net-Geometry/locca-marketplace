@@ -252,4 +252,5 @@ class Images {
   static const String contactUs = 'assets/image/contact_us.png';
   static const String findUsHere = 'assets/image/find_us_here.png';
   static const String bannerBg = 'assets/image/banner_bg.png';
+  static const String couponOfferIcon = 'assets/image/coupon_offer_icon.png';
 }

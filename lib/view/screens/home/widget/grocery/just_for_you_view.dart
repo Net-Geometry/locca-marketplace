@@ -21,7 +21,7 @@ class _JustForYouViewState extends State<JustForYouView> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<CampaignController>(builder: (campaignController) {
-        return campaignController.itemCampaignList == null ? (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Padding(
+        return campaignController.itemCampaignList != null ? campaignController.itemCampaignList!.isNotEmpty ? Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Column(children: [
 
@@ -67,7 +67,7 @@ class _JustForYouViewState extends State<JustForYouView> {
               ),
             ),
           ]),
-        ) : const JustForYouShimmerView() : const SizedBox();
+        ) : const SizedBox() : const JustForYouShimmerView();
       }
     );
   }

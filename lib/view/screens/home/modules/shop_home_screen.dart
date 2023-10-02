@@ -29,7 +29,6 @@ class ShopHomeScreen extends StatelessWidget {
       MiddleSectionBannerView(),
       PopularStoreView(),
       SpecialOfferView(isFood: false, isShop: true),
-      // BestReviewedProductView(true),
       ProductWithCategoriesView(fromShop: true),
       JustForYouView(),
       FeaturedCategoriesView(),

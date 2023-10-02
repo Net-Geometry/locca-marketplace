@@ -22,7 +22,7 @@ class NewOnMartView extends StatelessWidget {
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? storeList = (isNewStore! || isPharmacy || isShop) ? storeController.latestStoreList : storeController.popularStoreList;
 
-      return storeList == null ? const SizedBox() : Padding(
+      return storeList != null ? storeList.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: Column(children: [
 
@@ -50,7 +50,7 @@ class NewOnMartView extends StatelessWidget {
                 }),
           ) : SizedBox(
             height: 130,
-            child: /*storeList != null ? */ListView.builder(
+            child: ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
@@ -62,10 +62,10 @@ class NewOnMartView extends StatelessWidget {
                   child: StoreCard(store: storeList[index]),
                 );
               },
-            )/* : PopularStoreShimmer(storeController: storeController)*/,
+            ),
           ),
         ]),
-      );
+      ) : const SizedBox.shrink() : PopularStoreShimmer(storeController: storeController);
     });
   }
 }
@@ -75,52 +75,55 @@ class PopularStoreShimmer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ListView.builder(
-      shrinkWrap: true,
-      physics: const BouncingScrollPhysics(),
-      scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-      itemCount: 10,
-      itemBuilder: (context, index){
-        return Container(
-          height: 150, width: 200,
-          margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
-          decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-              boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)],
-          ),
-          child: Shimmer(
-            duration: const Duration(seconds: 2),
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return SizedBox(
+      height: 150,
+      child: ListView.builder(
+        shrinkWrap: true,
+        physics: const BouncingScrollPhysics(),
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
+        itemCount: 10,
+        itemBuilder: (context, index){
+          return Container(
+            height: 150, width: 200,
+            margin: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
+            decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                boxShadow: [BoxShadow(color: Colors.grey[300]!, blurRadius: 10, spreadRadius: 1)],
+            ),
+            child: Shimmer(
+              duration: const Duration(seconds: 2),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-              Container(
-                height: 90, width: 200,
-                decoration: BoxDecoration(
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
-                    color: Colors.grey[300],
+                Container(
+                  height: 90, width: 200,
+                  decoration: BoxDecoration(
+                      borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusSmall)),
+                      color: Colors.grey[300],
+                  ),
                 ),
-              ),
 
-              Expanded(
-                child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                    Container(height: 10, width: 100, color: Colors.grey[300]),
-                    const SizedBox(height: 5),
+                      Container(height: 10, width: 100, color: Colors.grey[300]),
+                      const SizedBox(height: 5),
 
-                    Container(height: 10, width: 130, color: Colors.grey[300]),
-                    const SizedBox(height: 5),
+                      Container(height: 10, width: 130, color: Colors.grey[300]),
+                      const SizedBox(height: 5),
 
-                    const RatingBar(rating: 0.0, size: 12, ratingCount: 0),
-                  ]),
+                      const RatingBar(rating: 0.0, size: 12, ratingCount: 0),
+                    ]),
+                  ),
                 ),
-              ),
-            ]),
-          ),
-        );
-      },
+              ]),
+            ),
+          );
+        },
+      ),
     );
   }
 }

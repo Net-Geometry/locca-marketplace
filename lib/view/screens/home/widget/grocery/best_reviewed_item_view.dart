@@ -7,7 +7,6 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
-import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class BestReviewItemView extends StatefulWidget {
   const BestReviewItemView({Key? key}) : super(key: key);
@@ -30,7 +29,7 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
           padding: const EdgeInsets.symmetric(vertical : Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
           child: TitleWidget(
             title: 'best_reviewed_item'.tr,
-            onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false)),
+            onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false, false)),
           ),
         ),
 
@@ -45,8 +44,11 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
             itemBuilder: (context, index) {
               return Padding(
                 padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                child: ReviewItemCard(
-                  item: itemController.reviewedItemList![index],
+                child: InkWell(
+                  onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
+                  child: ReviewItemCard(
+                    item: itemController.reviewedItemList![index],
+                  ),
                 ),
               );
             },

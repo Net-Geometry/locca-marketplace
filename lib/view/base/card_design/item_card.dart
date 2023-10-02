@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/cart_count_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
@@ -64,22 +61,8 @@ class ItemCard extends StatelessWidget {
                     ),
                   ),
 
-                  Positioned(
-                    top: 15, right: 15,
-                    child: GetBuilder<WishListController>(builder: (wishController) {
-                      bool isWished = wishController.wishItemIdList.contains(item.id);
-                      return InkWell(
-                        onTap: () {
-                          if(Get.find<AuthController>().isLoggedIn()) {
-                            isWished ? wishController.removeFromWishList(item.id, false)
-                                : wishController.addToWishList(item, null, false);
-                          }else {
-                            showCustomSnackBar('you_are_not_logged_in'.tr);
-                          }
-                        },
-                        child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                      );
-                    }),
+                  AddFavouriteView(
+                    item: item,
                   ),
 
                   DiscountTag(
@@ -90,77 +73,11 @@ class ItemCard extends StatelessWidget {
 
                   OrganicTag(item: item, placeInImage: false),
 
-                  Positioned(
+                  isShop ? const SizedBox() : Positioned(
                     bottom: 10, right: 20,
                     child: CartCountView(
                       item: item,
                     ),
-                    /* GetBuilder<CartController>(builder: (cartController) {
-                      int cartQty = cartController.cartQuantity(item.id!);
-                      int cartIndex = cartController.isExistInCart(item.id, '', false, null);
-                      return cartQty != 0 ? Container(
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).primaryColor,
-                          borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                        ),
-                        child: Row(children: [
-                          InkWell(
-                            onTap: () {
-                              if (cartController.cartList[cartIndex].quantity! > 1) {
-                                cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
-                              }else {
-                                cartController.removeFromCart(cartIndex);
-                              }
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Theme.of(context).primaryColor),
-                              ),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Icon(
-                                Icons.remove, size: 16, color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                          ),
-
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                            child: Text(
-                              cartQty.toString(),
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-                            ),
-                          ),
-
-                          InkWell(
-                            onTap: () {
-                              cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
-                            },
-                            child: Container(
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                shape: BoxShape.circle,
-                                border: Border.all(color: Theme.of(context).primaryColor),
-                              ),
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                              child: Icon(
-                                Icons.add, size: 16, color: Theme.of(context).primaryColor,
-                              ),
-                            ),
-                          ),
-                        ]),
-                      ) : InkWell(
-                        onTap: () {
-                          Get.find<ItemController>().itemDirectlyAddToCart(item, context);
-                        },
-                        child: Container(
-                          height: 25, width: 25,
-                          decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).cardColor),
-                          child: Icon(Icons.add, size: 20, color: Theme.of(context).primaryColor),
-                        ),
-                      );
-                    }),*/
                   ),
 
                   Get.find<ItemController>().isAvailable(item) ? const SizedBox() : NotAvailableWidget(radius: Dimensions.radiusLarge, isAllSideRound: isPopularItem),
@@ -171,63 +88,85 @@ class ItemCard extends StatelessWidget {
               Expanded(
                 flex: 4,
                 child: Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: Column(
-                    crossAxisAlignment: isPopularItem ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                    (isFood || isShop) ? Text(item.storeName ?? '', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor))
-                        : Text(item.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  padding: EdgeInsets.only(left: Dimensions.paddingSizeSmall, right: isShop ? 0 : Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall, bottom: isShop ? 0 : Dimensions.paddingSizeSmall),
+                  child: Stack(clipBehavior: Clip.none, children: [
 
-                    (isFood || isShop) ? Flexible(
-                      child: Text(
-                        item.name ?? '',
-                        style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis,
-                      ),
-                    ) : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-                      Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    Column(
+                      crossAxisAlignment: isPopularItem ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      (isFood || isShop) ? Text(item.storeName ?? '', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor))
+                          : Text(item.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
 
-                      Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-                    ]),
-
-                    (isFood || isShop) ? Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-                      Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text(item.avgRating.toString(), style: robotoRegular),
-                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-
-                      Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-
-                    ]) : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
-                      '(${ item.unitType ?? ''})',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                    ) : const SizedBox(),
-
-                    Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-
-                      item.discount != null && item.discount! > 0  ? Flexible(child: Text(
-                        PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
-                        style: robotoMedium.copyWith(
-                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                          decoration: TextDecoration.lineThrough,
-                        ), textDirection: TextDirection.ltr,
-                      )) : const SizedBox(),
-                      SizedBox(width: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-
-                      Flexible(child: Text(
-                        PriceConverter.convertPrice(
-                          Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
-                          discountType: item.discountType,
+                      (isFood || isShop) ? Flexible(
+                        child: Text(
+                          item.name ?? '',
+                          style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        textDirection: TextDirection.ltr, style: robotoMedium,
-                      )),
+                      ) : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    ]),
-                  ],
-                  ),
+                        Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                      ]),
+
+                      (isFood || isShop) ? Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        Text(item.avgRating.toString(), style: robotoRegular),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                        Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+
+                      ]) : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
+                        '(${ item.unitType ?? ''})',
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                      ) : const SizedBox(),
+
+                      Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+
+                        item.discount != null && item.discount! > 0  ? Flexible(child: Text(
+                          PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
+                          style: robotoMedium.copyWith(
+                            fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                            decoration: TextDecoration.lineThrough,
+                          ), textDirection: TextDirection.ltr,
+                        )) : const SizedBox(),
+                        SizedBox(width: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+
+                        Flexible(child: Text(
+                          PriceConverter.convertPrice(
+                            Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
+                            discountType: item.discountType,
+                          ),
+                          textDirection: TextDirection.ltr, style: robotoMedium,
+                        )),
+
+                      ]),
+
+                    ],
+                    ),
+
+                    isShop ? Positioned(
+                      bottom: 0, right: 0,
+                      child: CartCountView(
+                        item: item,
+                        child: Container(
+                          height: 35, width: 38,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).primaryColor,
+                            borderRadius: const BorderRadius.only(
+                              topLeft: Radius.circular(Dimensions.radiusLarge),
+                              bottomRight: Radius.circular(Dimensions.radiusLarge),
+                            ),
+                          ),
+                          child: Icon(isPopularItem ? Icons.add_shopping_cart : Icons.add, color: Theme.of(context).cardColor, size: 20),
+                        ),
+                      ),
+                    ) : const SizedBox(),
+                  ]),
                 ),
               ),
             ]),

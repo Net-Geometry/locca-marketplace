@@ -33,7 +33,7 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
               padding: const EdgeInsets.symmetric(vertical : Dimensions.paddingSizeSmall),
               child: TitleWidget(
                 title: 'best_reviewed_item'.tr,
-                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false)),
+                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false, false)),
               ),
             ),
 

@@ -36,7 +36,7 @@ class PopularItemView1 extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 15, 10, 10),
             child: TitleWidget(
               title: isPopular ? 'popular_items_nearby'.tr : 'best_reviewed_item'.tr,
-              onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular)),
+              onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(isPopular, false)),
             ),
           ),
 

@@ -34,7 +34,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
               itemCount: campaignController.basicCampaignList!.length,
               options: CarouselOptions(
                 height: isPharmacy ? 187 : 135,
-                autoPlay: true,
+                //autoPlay: true,
                 enlargeCenterPage: true,
                 disableCenter: true,
                 viewportFraction: 0.95,
@@ -76,7 +76,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
                   padding: const EdgeInsets.symmetric(horizontal: 3),
                   child: index == campaignController.currentIndex ? Container(
                     width: 8, height: 8,
-                    margin: const EdgeInsets.symmetric(vertical: 8.0, horizontal: 4.0),
+                    margin: const EdgeInsets.all(4),
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Theme.of(context).primaryColor,

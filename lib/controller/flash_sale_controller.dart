@@ -15,7 +15,7 @@ class FlashSaleController extends GetxController implements GetxService {
   Duration? _duration;
   Timer? _timer;
   FlashSaleModel? _flashSaleModel;
-  int _pageIndex = 1;
+  int _pageIndex = 0;
   ProductFlashSale? _productFlashSale;
 
   Duration? get duration => _duration;

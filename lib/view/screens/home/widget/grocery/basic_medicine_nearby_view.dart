@@ -49,14 +49,14 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
             child: Text(widget.fromShop ? 'best_reviewed_products'.tr : 'basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
-          Stack(children: [
+          Stack(clipBehavior: Clip.none, children: [
             Container(
               decoration: BoxDecoration(
                 color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
               ),
               padding: const EdgeInsets.only(top: 40),
               child: SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? 250 : 200, width: Get.width,
+                height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 285 : 230, width: Get.width,
                 child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
@@ -104,7 +104,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                               bottom: -10, left: 0, right: 0,
                               child: Container(
                                 decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Theme.of(context).cardColor,
+                                  shape: BoxShape.circle, color: Theme.of(context).errorColor,
                                 ),
                                 padding: const EdgeInsets.all(10),
                                 child: Container(
@@ -122,7 +122,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                     },
                 ),
               ),
-            )
+            ),
           ]),
 
         ]),
