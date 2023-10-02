@@ -151,48 +151,46 @@ class FlashProductCardShimmer extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
                 flex: ResponsiveHelper.isDesktop(context) ? 5 : 1,
-                child: Stack(clipBehavior: Clip.none, children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    child: Container(
-                      height: 150, width: double.infinity,
-                      color: Theme.of(context).cardColor,
-                    ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  child: Container(
+                    width: double.infinity, height: double.infinity,
+                    color: Colors.grey[300],
                   ),
+                ),
+              ),
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : 0),
 
+              Expanded(
+                flex: ResponsiveHelper.isDesktop(context) ? 3 : 1,
+                child: Padding(
+                  padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
 
-                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : 0),
+                      Container(
+                        height: 10, width: 100,
+                        color: Colors.grey[300],
+                      ),
+                      //const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Expanded(
-                  flex: ResponsiveHelper.isDesktop(context) ? 3 : 1,
-                  child: Padding(
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Container(
-                          height: 10, width: 100,
-                          color: Theme.of(context).cardColor,
-                        ),
+                      Container(
+                        height: 10, width: 200,
+                        color: Colors.grey[300],
+                      ),
+                      //const SizedBox(height: Dimensions.paddingSizeSmall),
 
+                      Container(
+                        height: 10, width: 100,
+                        color: Colors.grey[300],
+                      ),
 
-                        Container(
-                          height: 10, width: 200,
-                          color: Theme.of(context).cardColor,
-                        ),
-
-                        Container(
-                          height: 10, width: 200,
-                          color: Theme.of(context).cardColor,
-                        ),
-
-                      ],
-                    ),
+                    ],
+                  ),
                 ),
               ),
             ]),
-          ),
-        ]),
           ),
         );
       },
