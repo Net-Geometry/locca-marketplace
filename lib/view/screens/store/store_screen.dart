@@ -206,7 +206,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                       child: Stack(children: [
                                         CustomImage(
-                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store!.logo}',
+                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}',
                                           height: 60 - (scrollingRate * 15), width: 70 - (scrollingRate * 15), fit: BoxFit.cover,
                                         ),
 
@@ -746,7 +746,7 @@ class _StoreScreenState extends State<StoreScreen> {
       floatingActionButton: GetBuilder<StoreController>(
         builder: (storeController) {
           return Visibility(
-            visible: storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
+            visible: Get.find<AuthController>().isLoggedIn() && storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
                 && (storeController.store != null && storeController.store!.prescriptionOrder!) && Get.find<SplashController>().configModel!.prescriptionStatus!,
             child: Container(
               decoration: BoxDecoration(

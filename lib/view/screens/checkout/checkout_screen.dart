@@ -448,7 +448,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
               orderController.placePrescriptionOrder(widget.storeId, storeController.store!.zoneId, orderController.distance,
                   finalAddress!.address!, finalAddress.longitude!, finalAddress.latitude!, orderController.noteController.text,
-                  storeController.pickedPrescriptions, (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(), orderController.selectedInstruction != -1
+                  storeController.pickedPrescriptions, (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now')
+                      ? '' : orderController.tipController.text.trim(), orderController.selectedInstruction != -1
                       ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '', 0, 0, widget.fromCart, _isCashOnDeliveryActive!
               );
             }
