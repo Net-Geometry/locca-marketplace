@@ -22,8 +22,8 @@ class OrderRepo {
     return await apiClient.getData('${AppConstants.historyOrderListUri}?offset=$offset&limit=10');
   }
 
-  Future<Response> getOrderDetails(String orderID) async {
-    return await apiClient.getData('${AppConstants.orderDetailsUri}$orderID');
+  Future<Response> getOrderDetails(String orderID, String? guestId) async {
+    return await apiClient.getData('${AppConstants.orderDetailsUri}$orderID${guestId != null ? '&guest_id=$guestId' : ''}');
   }
 
   Future<Response> cancelOrder(String orderID, String? reason) async {

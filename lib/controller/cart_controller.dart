@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -109,9 +110,6 @@ class CartController extends GetxController implements GetxService {
   }
 
   void getCartData() {
-    // _cartList = [];
-    // _cartList.addAll(cartRepo.getCartList());
-    // calculationCart();
     getCartDataOnline();
   }
 
@@ -300,7 +298,7 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool isSuccess = false;
     update();
-    Response response = await cartRepo.removeCartItemOnline(cartId);
+    Response response = await cartRepo.removeCartItemOnline(cartId, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
     if(response.statusCode == 200) {
       isSuccess = true;
       getCartDataOnline();

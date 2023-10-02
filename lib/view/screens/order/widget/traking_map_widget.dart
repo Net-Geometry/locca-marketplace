@@ -26,9 +26,6 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
   GoogleMapController? _controller;
   bool _isLoading = true;
   Set<Marker> _markers = HashSet<Marker>();
-  late LatLng _deliveryBoyLatLng;
-  late LatLng _addressLatLng;
-  late LatLng _restaurantLatLng;
 
   @override
   void initState() {
@@ -51,37 +48,40 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     return Container(
-      height: 200, width: ResponsiveHelper.isMobilePhone() ? width - 130 : 1170.0 - 100.0,
+      height: 200, width: ResponsiveHelper.isMobilePhone() ? width : 1170.0 - 100.0,
       margin: const EdgeInsets.all(20),
       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
       alignment: Alignment.center,
       decoration: BoxDecoration(
         color: Colors.white,
-        borderRadius: BorderRadius.circular(10),
+        borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
       ),
       child: widget.track!.deliveryMan != null ? Stack(
         children: [
-          GoogleMap(
-            mapType: MapType.normal,
-            initialCameraPosition: CameraPosition(target: LatLng(
-              double.parse(widget.track!.deliveryAddress!.latitude!), double.parse(widget.track!.deliveryAddress!.longitude!),
-            ), zoom: 16),
-            minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
-            zoomControlsEnabled: true,
-            markers: _markers,
-            onMapCreated: (GoogleMapController controller) {
-              _controller = controller;
-              _isLoading = false;
-              setMarker(
-                widget.track!.orderType == 'parcel' ? Store(latitude: widget.track!.receiverDetails!.latitude, longitude: widget.track!.receiverDetails!.longitude,
-                    address: widget.track!.receiverDetails!.address, name: widget.track!.receiverDetails!.contactPersonName) : widget.track!.store, widget.track!.deliveryMan,
-                widget.track!.orderType == 'take_away' ? Get.find<LocationController>().position.latitude == 0 ? widget.track!.deliveryAddress : AddressModel(
-                  latitude: Get.find<LocationController>().position.latitude.toString(),
-                  longitude: Get.find<LocationController>().position.longitude.toString(),
-                  address: Get.find<LocationController>().address,
-                ) : widget.track!.deliveryAddress, widget.track!.orderType == 'take_away', widget.track!.orderType == 'parcel', widget.track!.moduleType == 'food',
-              );
-            },
+          ClipRRect(
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+            child: GoogleMap(
+              mapType: MapType.normal,
+              initialCameraPosition: CameraPosition(target: LatLng(
+                double.parse(widget.track!.deliveryAddress!.latitude!), double.parse(widget.track!.deliveryAddress!.longitude!),
+              ), zoom: 16),
+              minMaxZoomPreference: const MinMaxZoomPreference(0, 16),
+              zoomControlsEnabled: true,
+              markers: _markers,
+              onMapCreated: (GoogleMapController controller) {
+                _controller = controller;
+                _isLoading = false;
+                setMarker(
+                  widget.track!.orderType == 'parcel' ? Store(latitude: widget.track!.receiverDetails!.latitude, longitude: widget.track!.receiverDetails!.longitude,
+                      address: widget.track!.receiverDetails!.address, name: widget.track!.receiverDetails!.contactPersonName) : widget.track!.store, widget.track!.deliveryMan,
+                  widget.track!.orderType == 'take_away' ? Get.find<LocationController>().position.latitude == 0 ? widget.track!.deliveryAddress : AddressModel(
+                    latitude: Get.find<LocationController>().position.latitude.toString(),
+                    longitude: Get.find<LocationController>().position.longitude.toString(),
+                    address: Get.find<LocationController>().address,
+                  ) : widget.track!.deliveryAddress, widget.track!.orderType == 'take_away', widget.track!.orderType == 'parcel', widget.track!.moduleType == 'food',
+                );
+              },
+            ),
           ),
 
           _isLoading ? Center(child: CircularProgressIndicator(valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor))) : const SizedBox(),
@@ -173,6 +173,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
         child: GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}'),
       )) : const SizedBox();*/
 
+      print('----------deliverty address : ${deliveryMan!.lat ?? '0'}');
       deliveryMan != null ? _markers.add(Marker(
         markerId: const MarkerId('delivery_boy'),
         position: LatLng(double.parse(deliveryMan.lat ?? '0'), double.parse(deliveryMan.lng ?? '0')),

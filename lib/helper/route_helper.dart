@@ -54,6 +54,7 @@ import 'package:sixam_mart/view/screens/location/map_screen.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/notification/notification_screen.dart';
 import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
+import 'package:sixam_mart/view/screens/order/guest_track_order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
@@ -152,6 +153,7 @@ class RouteHelper {
   static const String digitalPaymentScreen = '/digital-payment-screen';
   static const String offlinePaymentScreen = '/offline-payment-screen';
   static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
+  static const String guestTrackOrderScreen = '/guest-track-order-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -314,6 +316,7 @@ class RouteHelper {
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
+  static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -540,6 +543,9 @@ class RouteHelper {
     },
     ),
     GetPage(name: flashSaleDetailsScreen, page: () => FlashSaleDetailsScreen(id: int.parse(Get.parameters['id']!))),
+    GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
+      orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
+    )),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

@@ -60,6 +60,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   }
   @override
   Widget build(BuildContext context) {
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return SizedBox(
       width: 550,
       child: Container(
@@ -125,9 +126,9 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                             },
                           ),
                         ) : const SizedBox(),
-                        SizedBox(width: widget.storeId == null && widget.isWalletActive && notHideWallet ? Dimensions.paddingSizeLarge : 0),
+                        SizedBox(width: widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
-                        widget.storeId == null && widget.isWalletActive && notHideWallet ? Expanded(
+                        widget.storeId == null && widget.isWalletActive && notHideWallet && isLoggedIn ? Expanded(
                           child: PaymentButtonNew(
                             icon: Images.partialWallet,
                             title: 'pay_via_wallet'.tr,

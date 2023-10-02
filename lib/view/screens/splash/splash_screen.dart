@@ -52,7 +52,10 @@ class SplashScreenState extends State<SplashScreen> {
     });
 
     Get.find<SplashController>().initSharedData();
-    Get.find<CartController>().getCartData();
+    print('---------guest id : ${Get.find<AuthController>().getGuestId().isNotEmpty}');
+    if(Get.find<AuthController>().getGuestId().isNotEmpty) {
+      Get.find<CartController>().getCartData();
+    }
     _route();
 
   }
@@ -104,7 +107,15 @@ class SplashScreenState extends State<SplashScreen> {
                     Get.offNamed(RouteHelper.getOnBoardingRoute());
                   }
                 } else {
-                  Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                  if(Get.find<AuthController>().isGuestLoggedIn()) {
+                    if (Get.find<LocationController>().getUserAddress() != null) {
+                      Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
+                    } else {
+                      Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
+                    }
+                  } else {
+                    Get.offNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
+                  }
                 }
               }
             }

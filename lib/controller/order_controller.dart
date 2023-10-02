@@ -145,7 +145,7 @@ class OrderController extends GetxController implements GetxService {
     _viewTotalPrice = amount;
   }
 
-  void setGuestAddress(AddressModel address) {
+  void setGuestAddress(AddressModel? address) {
     _guestAddress = address;
     update();
   }
@@ -435,7 +435,7 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
 
     if(_trackModel == null || (_trackModel!.orderType != 'parcel' && !_trackModel!.prescriptionOrder!)) {
-      Response response = await orderRepo.getOrderDetails(orderID);
+      Response response = await orderRepo.getOrderDetails(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
       _isLoading = false;
       if (response.statusCode == 200) {
         _orderDetails = [];
@@ -464,7 +464,7 @@ class OrderController extends GetxController implements GetxService {
   }
 
   Future<ResponseModel?> trackOrder(String? orderID, OrderModel? orderModel, bool fromTracking,
-      {String? contactNumber}) async {
+      {String? contactNumber, bool? fromGuestInput = false}) async {
     _trackModel = null;
     _responseModel = null;
     if(!fromTracking) {
@@ -473,8 +473,8 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
     if(orderModel == null) {
       _isLoading = true;
-      if(contactNumber != null) {
-        // update();
+      if(contactNumber != null && fromGuestInput!) {
+        update();
       }
       Response response = await orderRepo.trackOrder(
         orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
@@ -560,6 +560,7 @@ class OrderController extends GetxController implements GetxService {
       if(Get.find<OrderController>().isDmTipSave){
         Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
       }
+      Get.find<OrderController>().setGuestAddress(null);
       if(Get.find<ParcelController>().paymentIndex == 2) {
         if(GetPlatform.isWeb) {
           Get.back();
@@ -588,6 +589,7 @@ class OrderController extends GetxController implements GetxService {
       if(fromCart) {
         Get.find<CartController>().clearCartList();
       }
+      Get.find<OrderController>().setGuestAddress(null);
       if(!Get.find<OrderController>().showBottomSheet){
         Get.find<OrderController>().showRunningOrders(canUpdate: false);
       }
