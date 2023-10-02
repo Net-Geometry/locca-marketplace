@@ -545,9 +545,11 @@ class OrderController extends GetxController implements GetxService {
         } else {
           callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
+      } else {
+        showCustomSnackBar(response.statusText);
       }
     }
-    // update();print("update - 1");
+    update();
 
     return orderID;
   }

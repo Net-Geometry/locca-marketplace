@@ -25,14 +25,10 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
-import 'package:sixam_mart/view/screens/checkout/offline_payment_screen.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_bottom_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/web_top_section.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
-import 'package:universal_html/html.dart' as html;
 import 'package:flutter/material.dart';
 
 class CheckoutScreen extends StatefulWidget {

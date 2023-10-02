@@ -169,26 +169,28 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                     if(complete) {
                       String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
 
-                     String orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true);
+                      String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true);
 
-                     Map<String, String> data = {
-                       "_method": "put",
-                       "order_id": orderId,
-                       "method_id": methodId,
-                       "customer_note": _customerNoteController.text,
-                     };
+                      if(orderId.isNotEmpty) {
+                       Map<String, String> data = {
+                         "_method": "put",
+                         "order_id": orderId,
+                         "method_id": methodId,
+                         "customer_note": _customerNoteController.text,
+                       };
 
-                      for(int i=0; i<methodInformation.length; i++){
-                        data.addAll({
-                          methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
-                        });
+                       for(int i=0; i<methodInformation.length; i++){
+                         data.addAll({
+                           methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
+                         });
+                       }
+
+                       orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
+                         if(success){
+                           Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, ));
+                         }
+                       });
                       }
-
-                      orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
-                        if(success){
-                          Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, ));
-                        }
-                      });
 
 
                     } else {

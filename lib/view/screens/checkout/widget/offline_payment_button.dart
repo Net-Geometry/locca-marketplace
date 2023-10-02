@@ -14,17 +14,17 @@ class OfflinePaymentButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return (isOfflinePaymentActive && offlineMethodList.isNotEmpty) ? Container(
-      width: 550,
-      decoration: BoxDecoration(
-        color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
-        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-        border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
-      ),
-      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
-      margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-      child: InkWell(
-        onTap: onTap as void Function()?,
+    return (isOfflinePaymentActive && offlineMethodList.isNotEmpty) ? InkWell(
+      onTap: onTap as void Function()?,
+      child: Container(
+        width: 550,
+        decoration: BoxDecoration(
+          color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
+        ),
+        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
+        margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
         child: Column(children: [
           Row(children: [
             Container(

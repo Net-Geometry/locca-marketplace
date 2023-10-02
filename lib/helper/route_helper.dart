@@ -309,7 +309,6 @@ class RouteHelper {
     required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
   }) {
-    // String orderBody = base64Url.encode(utf8.encode(jsonEncode(placeOrderBody.toJson())));
     List<int> encoded = utf8.encode(jsonEncode(placeOrderBody.toJson()));
     String data = base64Encode(encoded);
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
