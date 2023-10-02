@@ -185,7 +185,7 @@ class OrderView extends StatelessWidget {
                                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                 isRunning ? InkWell(
-                                  onTap: () => Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id)),
+                                  onTap: () => Get.toNamed(RouteHelper.getOrderTrackingRoute(paginatedOrderModel!.orders![index].id, null)),
                                   child: Container(
                                     padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeSmall : Dimensions.paddingSizeExtraSmall),
                                     decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(

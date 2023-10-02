@@ -261,7 +261,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
                   _timer?.cancel();
-                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
+                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber));
                   _startApiCall();
                 },
               ),
