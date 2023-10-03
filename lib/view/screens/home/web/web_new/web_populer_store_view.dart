@@ -4,14 +4,53 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/popular_store_card.dart';
+import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
-class WebPopularStoresView extends StatelessWidget {
+class WebPopularStoresView extends StatefulWidget {
   const WebPopularStoresView({Key? key}) : super(key: key);
+
+  @override
+  State<WebPopularStoresView> createState() => _WebPopularStoresViewState();
+}
+
+class _WebPopularStoresViewState extends State<WebPopularStoresView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -20,31 +59,59 @@ class WebPopularStoresView extends StatelessWidget {
       child: GetBuilder<StoreController>(builder: (storeController) {
         List<Store>? storeList = storeController.popularStoreList;
 
+        if(storeList != null && storeList.length > 3 && isFirstTime){
+          showForwardButton = true;
+          isFirstTime = false;
+        }
+
           return Column(children: [
             Padding(
               padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: 'popular_stores'.tr,
-                onTap: () {},
+                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular')),
               ),
             ),
 
-            SizedBox(
-              height: 210,
-              child: storeList != null ? ListView.builder(
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                itemCount: storeList.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
-                    child: PopularStoreCard(
-                      store: storeList[index],
-                    ),
-                  );
-                },
-              ) : const PopularStoreShimmer(),
-            ),
+            Stack(children: [
+
+              SizedBox(
+                height: 210, width: Get.width,
+                child: storeList != null ? ListView.builder(
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  itemCount: storeList.length,
+                  itemBuilder: (context, index) {
+                    return Padding(
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                      child: PopularStoreCard(
+                        store: storeList[index],
+                      ),
+                    );
+                  },
+                ) : const PopularStoreShimmer(),
+              ),
+
+              if(showBackButton)
+                Positioned(
+                  top: 90, left: 0,
+                  child: ArrowIconButton(
+                    isRight: false,
+                    onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ),
+
+              if(showForwardButton)
+                Positioned(
+                  top: 90, right: 0,
+                  child: ArrowIconButton(
+                    onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ),
+
+            ]),
 
           ]);
         }

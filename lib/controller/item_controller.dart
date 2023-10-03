@@ -61,6 +61,7 @@ class ItemController extends GetxController implements GetxService {
   ItemModel? _featuredCategoriesItem;
   int _selectedCategory = 0;
 
+
   List<Item>? get popularItemList => _popularItemList;
   List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
@@ -673,7 +674,6 @@ class ItemController extends GetxController implements GetxService {
       } else {
         Get.toNamed(RouteHelper.getItemDetailsRoute(item.id, inStore), arguments: ItemDetailsScreen(item: item, inStorePage: inStore));
       }
-
   }
 
 }

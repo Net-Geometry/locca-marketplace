@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
@@ -16,8 +17,8 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class WebMostPopularItemBannerView extends StatelessWidget {
-  final BannerController bannerController;
-  const WebMostPopularItemBannerView({Key? key, required this.bannerController}) : super(key: key);
+  final CampaignController campaignController;
+  const WebMostPopularItemBannerView({Key? key, required this.campaignController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -27,23 +28,21 @@ class WebMostPopularItemBannerView extends StatelessWidget {
       alignment: Alignment.center,
       child: Column(
         children: [
-          SizedBox(width: Dimensions.webMaxWidth, height: 220, child: bannerController.bannerImageList != null ? Stack(
+          SizedBox(width: Dimensions.webMaxWidth, height: 220, child: campaignController.basicCampaignList != null ? Stack(
             clipBehavior: Clip.none,
             fit: StackFit.expand,
             children: [
 
               PageView.builder(
                 controller: pageController,
-                itemCount: (bannerController.bannerImageList!.length/2).ceil(),
+                itemCount: (campaignController.basicCampaignList!.length/2).ceil(),
                 itemBuilder: (context, index) {
                   int index1 = index * 2;
                   int index2 = (index * 2) + 1;
-                  bool hasSecond = index2 < bannerController.bannerImageList!.length;
+                  bool hasSecond = index2 < campaignController.basicCampaignList!.length;
 
-                  String? baseUrl1 = bannerController.bannerDataList![index1] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel!.baseUrls!.campaignImageUrl : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl;
-                  String? baseUrl2 = hasSecond ? bannerController.bannerDataList![index2] is BasicCampaignModel ? Get.find<SplashController>()
-                      .configModel!.baseUrls!.campaignImageUrl : Get.find<SplashController>().configModel!.baseUrls!.bannerImageUrl : '';
+                  String? baseUrl1 = Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl;
+                  String? baseUrl2 = hasSecond ? Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl : '';
 
                   return Row(children: [
 
@@ -52,7 +51,7 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '$baseUrl1/${bannerController.bannerImageList![index1]}', fit: BoxFit.cover, height: 220,
+                          image: '$baseUrl1/${campaignController.basicCampaignList![index1].image}', fit: BoxFit.cover, height: 220,
                         ),
                       ),
                     )),
@@ -64,17 +63,17 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(
-                          image: '$baseUrl2/${bannerController.bannerImageList![index2]}', fit: BoxFit.cover, height: 220,
+                          image: '$baseUrl2/${campaignController.basicCampaignList![index2].image}', fit: BoxFit.cover, height: 220,
                         ),
                       ),
                     ) : const SizedBox()),
 
                   ]);
                 },
-                onPageChanged: (int index) => bannerController.setCurrentIndex(index, true),
+                onPageChanged: (int index) => campaignController.setCurrentIndex(index, true),
               ),
 
-              bannerController.currentIndex != 0 ? Positioned(
+              /*bannerController.currentIndex != 0 ? Positioned(
                 top: 0, bottom: 0, left: 0,
                 child: ArrowIconButton(
                   isRight: false,
@@ -87,18 +86,18 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                 child: ArrowIconButton(
                   onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
                 ),
-              ) : const SizedBox(),
+              ) : const SizedBox(),*/
 
             ],
-          ) : WebBannerShimmer(bannerController: bannerController)),
+          ) : WebBannerShimmer(campaignController: campaignController)),
 
           const SizedBox(height: Dimensions.paddingSizeLarge),
-          bannerController.bannerImageList != null ? Builder(
+          campaignController.basicCampaignList != null ? Builder(
               builder: (context) {
                 List<String> finalBanner = [];
-                for(int i=0; i<bannerController.bannerImageList!.length; i++){
+                for(int i=0; i<campaignController.basicCampaignList!.length; i++){
                   if(i%2==0){
-                    finalBanner.add(bannerController.bannerImageList![i]!);
+                    //finalBanner.add(campaignController.basicCampaignList![i]!);
                   }
                 }
 
@@ -108,7 +107,7 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                     int index = finalBanner.indexOf(bnr);
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: index == bannerController.currentIndex ? Container(
+                      child: index == campaignController.currentIndex ? Container(
                         height: 4.18, width: 5.57,
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
                       ) : Container(
@@ -126,38 +125,22 @@ class WebMostPopularItemBannerView extends StatelessWidget {
   }
 
   void _onTap(int index, BuildContext context) async {
-    if(bannerController.bannerDataList![index] is Item) {
-      Item? item = bannerController.bannerDataList![index];
-      Get.find<ItemController>().navigateToItemPage(item, context);
-    }else if(bannerController.bannerDataList![index] is Store) {
-      Store store = bannerController.bannerDataList![index];
-      Get.toNamed(
-        RouteHelper.getStoreRoute(id: store.id, page: 'banner'),
-        arguments: StoreScreen(store: store, fromModule: false),
-      );
-    }else if(bannerController.bannerDataList![index] is BasicCampaignModel) {
-      BasicCampaignModel campaign = bannerController.bannerDataList![index];
+    if(campaignController.basicCampaignList![index] is BasicCampaignModel) {
+      BasicCampaignModel campaign = campaignController.basicCampaignList![index];
       Get.toNamed(RouteHelper.getBasicCampaignRoute(campaign));
-    }else {
-      String url = bannerController.bannerDataList![index];
-      if (await canLaunchUrlString(url)) {
-        await launchUrlString(url, mode: LaunchMode.externalApplication);
-      }else {
-        showCustomSnackBar('unable_to_found_url'.tr);
-      }
     }
   }
 }
 
 class WebBannerShimmer extends StatelessWidget {
-  final BannerController bannerController;
-  const WebBannerShimmer({Key? key, required this.bannerController}) : super(key: key);
+  final CampaignController campaignController;
+  const WebBannerShimmer({Key? key, required this.campaignController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Shimmer(
       duration: const Duration(seconds: 2),
-      enabled: bannerController.bannerImageList == null,
+      enabled: campaignController.basicCampaignList == null,
       child: Row(children: [
 
         Expanded(child: Container(

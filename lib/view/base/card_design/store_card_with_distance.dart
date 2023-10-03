@@ -181,7 +181,7 @@ class StoreCardWithDistance extends StatelessWidget {
                     boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
                   ),
                   child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Text(store.avgRating.toString(), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    Text(store.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                     const SizedBox(width: 3),
 
                     Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),

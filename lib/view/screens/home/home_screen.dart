@@ -73,6 +73,7 @@ class HomeScreen extends StatefulWidget {
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy) {
       Get.find<ItemController>().getBasicMedicine(reload, false);
+      Get.find<StoreController>().getFeaturedStoreList();
       await Get.find<ItemController>().getCommonConditions(false);
       if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
         Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);

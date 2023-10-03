@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
@@ -8,6 +6,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -31,7 +30,6 @@ class _FlashSaleViewState extends State<FlashSaleView> {
       int stock = 0;
       int remaining = 0;
       if(flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) {
-        print('========flash  : ${flashSaleController.flashSaleModel!.activeProducts}');
         item = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].item;
         stock = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].stock!;
         int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;
@@ -121,8 +119,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
             ),
           ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
-          ],
-        ),
+        ]),
       ) : const FlashSaleShimmerView();
     });
   }
@@ -134,7 +131,7 @@ class FlashSaleShimmerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Get.width,
+      width: Get.width, height: ResponsiveHelper.isDesktop(context) ? 400 : 300,
       margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor.withOpacity(0.1),

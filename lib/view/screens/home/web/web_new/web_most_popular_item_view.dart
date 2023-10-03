@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
@@ -21,15 +24,54 @@ class WebMostPopularItemView extends StatefulWidget {
 class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
 
   ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
+
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? itemList = itemController.popularItemList;
 
+      if(itemList != null && itemList.length > 5 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
+
       return itemList != null ? Stack(children: [
+
         Container(
-          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -39,9 +81,9 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
             Padding(
               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: TitleWidget(
-                title: 'most_popular_items'.tr,
+                title: isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr,
                 image: Images.mostPopularIcon,
-                onTap: () {},
+                onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(true, false)),
               ),
             ),
 
@@ -57,7 +99,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
                     child: ItemCard(
-                      isPopularItem: true,
+                      isPopularItem: false,
                       item: itemList[index],
                       isFood: widget.isFood,
                       isShop: widget.isShop,
@@ -66,15 +108,29 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
                 },
               ),
             ),
+
           ]),
         ),
 
-        Positioned(
-          top: 185, right: 0,
-          child: ArrowIconButton(
-            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+        if(showBackButton)
+          Positioned(
+            top: 185, left: 0,
+            child: ArrowIconButton(
+              isRight: false,
+              onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
           ),
-        ),
+
+        if(showForwardButton)
+          Positioned(
+            top: 185, right: 0,
+            child: ArrowIconButton(
+              onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
+          ),
+
       ]) : WebItemShimmerView(itemController: itemController, isPopularItem: true);
     });
   }

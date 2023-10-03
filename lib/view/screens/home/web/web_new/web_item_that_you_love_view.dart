@@ -2,20 +2,19 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/item_that_you_love_card.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_best_review_item_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
 class WebItemThatYouLoveView extends StatefulWidget {
@@ -33,8 +32,6 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? recommendItems = itemController.recommendedItemList;
-
-      print('recommendItems: $recommendItems');
 
       return recommendItems != null ? Stack(children: [
           Column(children: [
@@ -98,22 +95,9 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
                                   ),
                                 ),
 
-                                Positioned(
+                                AddFavouriteView(
                                   top: 10, right: 10,
-                                  child: GetBuilder<WishListController>(builder: (wishController) {
-                                    bool isWished = wishController.wishItemIdList.contains(recommendItems[index].id);
-                                    return InkWell(
-                                      onTap: () {
-                                        if(Get.find<AuthController>().isLoggedIn()) {
-                                          isWished ? wishController.removeFromWishList(recommendItems[index].id, false)
-                                              : wishController.addToWishList(recommendItems[index], null, false);
-                                        }else {
-                                          showCustomSnackBar('you_are_not_logged_in'.tr);
-                                        }
-                                      },
-                                      child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                                    );
-                                  }),
+                                  item: Item(id: recommendItems[index].id),
                                 ),
 
                                 DiscountTag(
@@ -148,7 +132,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
 
 
                                             Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                              recommendItems[index]!.discount! > 0  ? Flexible(child: Text(
+                                              recommendItems[index].discount! > 0  ? Flexible(child: Text(
                                                   PriceConverter.convertPrice(
                                                     Get.find<ItemController>().getStartingPrice(recommendItems[index]),
                                                   ),
@@ -206,16 +190,59 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
   }
 }
 
-class WebItemThatYouLoveForShop extends StatelessWidget {
+class WebItemThatYouLoveForShop extends StatefulWidget {
   const WebItemThatYouLoveForShop({Key? key}) : super(key: key);
 
   @override
+  State<WebItemThatYouLoveForShop> createState() => _WebItemThatYouLoveForShopState();
+}
+
+class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? recommendItems = itemController.recommendedItemList;
 
-      return recommendItems != null ? Stack(children: [
+      if(recommendItems != null && recommendItems.length > 5 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
+
+      return recommendItems != null ? recommendItems.isNotEmpty ? Stack(children: [
         Column(children: [
 
           Padding(
@@ -223,8 +250,9 @@ class WebItemThatYouLoveForShop extends StatelessWidget {
             child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
-          SizedBox(
-            height: 285,
+          Container(
+            color: Theme.of(context).cardColor,
+            height: 285, width: Get.width,
             child: ListView.builder(
               controller: scrollController,
               scrollDirection: Axis.horizontal,
@@ -242,7 +270,7 @@ class WebItemThatYouLoveForShop extends StatelessWidget {
                         width: 210, height: 285,
                         decoration: BoxDecoration(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          color: Theme.of(context).errorColor,
+                          color: Theme.of(context).cardColor,
                         ),
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -260,22 +288,9 @@ class WebItemThatYouLoveForShop extends StatelessWidget {
                                 ),
                               ),
 
-                              Positioned(
+                              AddFavouriteView(
                                 top: 10, right: 10,
-                                child: GetBuilder<WishListController>(builder: (wishController) {
-                                  bool isWished = wishController.wishItemIdList.contains(recommendItems[index].id);
-                                  return InkWell(
-                                    onTap: () {
-                                      if(Get.find<AuthController>().isLoggedIn()) {
-                                        isWished ? wishController.removeFromWishList(recommendItems[index].id, false)
-                                            : wishController.addToWishList(recommendItems[index], null, false);
-                                      }else {
-                                        showCustomSnackBar('you_are_not_logged_in'.tr);
-                                      }
-                                    },
-                                    child: Icon(isWished ? Icons.favorite : Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
-                                  );
-                                }),
+                                item: Item(id: recommendItems[index].id),
                               ),
 
                               DiscountTag(
@@ -310,7 +325,7 @@ class WebItemThatYouLoveForShop extends StatelessWidget {
 
 
                                           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                            recommendItems[index]!.discount! > 0  ? Flexible(child: Text(
+                                            recommendItems[index].discount! > 0  ? Flexible(child: Text(
                                                 PriceConverter.convertPrice(
                                                   Get.find<ItemController>().getStartingPrice(recommendItems[index]),
                                                 ),
@@ -348,23 +363,130 @@ class WebItemThatYouLoveForShop extends StatelessWidget {
           ),
         ]),
 
-        Positioned(
-          top: 220, right: 0,
-          child: ArrowIconButton(
-            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+        if(showBackButton)
+          Positioned(
+            top: 200, left: 0,
+            child: ArrowIconButton(
+              isRight: false,
+              onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
           ),
-        ),
 
-        Positioned(
-          top: 220, left: 0,
-          child: ArrowIconButton(
-            onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
-            isRight: false,
+        if(showForwardButton)
+          Positioned(
+            top: 200, right: 0,
+            child: ArrowIconButton(
+              onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
           ),
-        ),
 
-      ]) : WebItemThatYouLoveShimmerView(itemController: itemController);
+      ]) : const SizedBox() : const WebItemThatYouLoveForShopShimmer();
     });
+  }
+}
+
+class WebItemThatYouLoveForShopShimmer extends StatelessWidget {
+  const WebItemThatYouLoveForShopShimmer({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(children: [
+      Column(children: [
+
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+          child: Text('item_that_you_love'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        ),
+
+        Shimmer(
+          enabled: true,
+          duration: const Duration(seconds: 2),
+          child: Container(
+            color: Theme.of(context).cardColor,
+            height: 285, width: Get.width,
+            child: ListView.builder(
+              scrollDirection: Axis.horizontal,
+              physics: const BouncingScrollPhysics(),
+              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+              itemCount: 10,
+              itemBuilder: (context, index) {
+                return Padding(
+                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                  child: Container(
+                    width: 210, height: 285,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      color: Colors.grey[300],
+                    ),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                      Expanded(
+                        child: Stack(children: [
+                          Padding(
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
+                            child: ClipRRect(
+                              borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+                              child: Container(
+                                color: Colors.grey[300],
+                                width: 210, height: 285,
+                              ),
+                            ),
+                          ),
+
+                          Positioned(
+                            bottom: 0, left: 0, right: 0,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                              child: Stack(
+                                clipBehavior: Clip.none,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                    decoration: BoxDecoration(
+                                      borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                                      color: Theme.of(context).cardColor,
+                                    ),
+                                    child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                                      Container(
+                                        width: 100, height: 10,
+                                        color: Colors.grey[300],
+                                      ),
+
+                                      Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                        Text('0.0', style: robotoRegular),
+                                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                                        Text("(0)", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                                      ]),
+
+                                      Container(
+                                        width: 100, height: 10,
+                                        color: Colors.grey[300],
+                                      ),
+
+                                    ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+
+                        ]),
+                      ),
+                    ]),
+                  ),
+                );
+              },
+            ),
+          ),
+        ),
+      ]),
+
+    ]);
   }
 }
 

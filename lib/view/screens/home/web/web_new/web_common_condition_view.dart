@@ -1,13 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
-import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class WebCommonConditionView extends StatefulWidget {
   const WebCommonConditionView({Key? key}) : super(key: key);
@@ -17,20 +15,53 @@ class WebCommonConditionView extends StatefulWidget {
 }
 
 class _WebCommonConditionViewState extends State<WebCommonConditionView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
   @override
   void initState() {
-    super.initState();
 
     if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
       Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, true);
     }
+
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
-
     return GetBuilder<ItemController>(builder: (itemController) {
+
+      if(itemController.conditionWiseProduct != null && itemController.conditionWiseProduct!.length > 4 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
 
       return Container(
           decoration: BoxDecoration(
@@ -89,12 +120,24 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
                 )) : const MedicineCardShimmer(),
               ),
 
-              Positioned(
-                top: 100, right: 0,
-                child: ArrowIconButton(
-                  onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              if(showBackButton)
+                Positioned(
+                  top: 100, left: 0,
+                  child: ArrowIconButton(
+                    isRight: false,
+                    onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
                 ),
-              ),
+
+              if(showForwardButton)
+                Positioned(
+                  top: 100, right: 0,
+                  child: ArrowIconButton(
+                    onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                        duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+                  ),
+                ),
 
             ]),
 

@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -12,6 +13,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
@@ -25,16 +27,57 @@ import 'package:get/get.dart';
 
 import '../../../../base/not_available_widget.dart';
 
-class WebNewOnMartView extends StatelessWidget {
+class WebNewOnMartView extends StatefulWidget {
   const WebNewOnMartView({Key? key}) : super(key: key);
 
+  @override
+  State<WebNewOnMartView> createState() => _WebNewOnMartViewState();
+}
+
+class _WebNewOnMartViewState extends State<WebNewOnMartView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
-
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? storeList = storeController.latestStoreList;
+
+      if(storeList != null && storeList.length > 5 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
 
       return (storeList != null && storeList.isEmpty) ? const SizedBox() : Stack(children: [
           Column(children: [
@@ -105,8 +148,11 @@ class WebNewOnMartView extends StatelessWidget {
                                       Expanded(
                                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-                                          Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                                            maxLines: 1, overflow: TextOverflow.ellipsis,
+                                          SizedBox(
+                                            width: 150,
+                                            child: Text(storeList[index].name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                              maxLines: 1, overflow: TextOverflow.ellipsis,
+                                            ),
                                           ),
 
                                           RatingBar(
@@ -115,7 +161,6 @@ class WebNewOnMartView extends StatelessWidget {
                                             size: 12,
                                           ),
 
-                                          //TODO : This is open now part or close now part
                                           Row(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                                             Image.asset(Images.clockIcon, height: 15, width: 15, color: storeController.isOpenNow(storeList[index]) ? const Color(0xffECA507) : Theme.of(context).colorScheme.error),
@@ -140,28 +185,6 @@ class WebNewOnMartView extends StatelessWidget {
                                         ]),
                                       ),
 
-                                      GetBuilder<WishListController>(builder: (wishController) {
-                                        bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
-                                        return InkWell(
-                                          onTap: () {
-                                            if(Get.find<AuthController>().isLoggedIn()) {
-                                              isWished ? wishController.removeFromWishList(storeList[index].id, true) : wishController.addToWishList(null, storeList[index], true);
-                                            }else {
-                                              showCustomSnackBar('you_are_not_logged_in'.tr);
-                                            }
-                                          },
-                                          child: Container(
-                                            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                                            decoration: BoxDecoration(
-                                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                            ),
-                                            child: Icon(
-                                              isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
-                                              color: isWished ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-                                            ),
-                                          ),
-                                        );
-                                      }),
                                     ]),
                                 ),
                                 const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -207,6 +230,10 @@ class WebNewOnMartView extends StatelessWidget {
                               child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
                             ),
                           ),
+
+                          AddFavouriteView(
+                            item: Item(id: storeList[index].id),
+                          ),
                         ],
                       ),
                     ),
@@ -216,12 +243,25 @@ class WebNewOnMartView extends StatelessWidget {
             ),
           ]),
 
+        if(showBackButton)
+          Positioned(
+            top: 110, left: 0,
+            child: ArrowIconButton(
+              isRight: false,
+              onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
+          ),
+
+        if(showForwardButton)
           Positioned(
             top: 110, right: 0,
             child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
             ),
           ),
+
       ]);
     });
   }

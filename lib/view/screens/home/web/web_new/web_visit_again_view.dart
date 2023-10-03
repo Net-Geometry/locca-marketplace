@@ -25,69 +25,72 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? stores = storeController.visitAgainStoreList;
-      return (stores != null && stores.isNotEmpty) ? Stack(clipBehavior: Clip.none, children: [
+      return (stores != null && stores.isNotEmpty) ? Padding(
+        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+        child: Stack(clipBehavior: Clip.none, children: [
 
-        Container(
-          height: 150, width: double.infinity,
-          decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall)
-          ),
-        ),
-
-        Padding(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-          child: Column(children: [
-
-            Text("visit_again".tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            Text('get_your_recent_purchase_from_the_shop_you_recently_visited'.tr, style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            CarouselSlider.builder(
-              carouselController: carouselController,
-              itemCount: stores.length,
-              options: CarouselOptions(
-                aspectRatio: 6,
-                enlargeCenterPage: true,
-                disableCenter: true,
-                viewportFraction: .25,
-                enlargeFactor: 0.2,
-                onPageChanged: (index, reason) {},
-              ),
-              itemBuilder: (BuildContext context, int index, int realIndex) {
-                return VisitAgainCard(store: stores[index], fromFood: widget.fromFood);
-              },
+          Container(
+            height: 150, width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall)
             ),
-          ]),
-        ),
-
-        const Positioned(
-          top: 20, left: 172,
-          child: TriangleWidget(),
-        ),
-
-        const Positioned(
-          top: 10, right: 116,
-          child: TriangleWidget(),
-        ),
-
-        Positioned(
-          top: 130, right: 0,
-          child: ArrowIconButton(
-            onTap: () => carouselController.nextPage(),
           ),
-        ),
 
-        Positioned(
-          top: 130, left: 0,
-          child: ArrowIconButton(
-            onTap: () => carouselController.previousPage(),
-            isRight: false,
+          Padding(
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+            child: Column(children: [
+
+              Text("visit_again".tr, style: robotoBold.copyWith(color: Theme.of(context).cardColor)),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              Text('get_your_recent_purchase_from_the_shop_you_recently_visited'.tr, style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              CarouselSlider.builder(
+                carouselController: carouselController,
+                itemCount: stores.length,
+                options: CarouselOptions(
+                  aspectRatio: 6,
+                  enlargeCenterPage: true,
+                  disableCenter: true,
+                  viewportFraction: .25,
+                  enlargeFactor: 0.2,
+                  onPageChanged: (index, reason) {},
+                ),
+                itemBuilder: (BuildContext context, int index, int realIndex) {
+                  return VisitAgainCard(store: stores[index], fromFood: widget.fromFood);
+                },
+              ),
+            ]),
           ),
-        ),
-      ]) : WebVisitAgainShimmerView(storeController: storeController);
+
+          const Positioned(
+            top: 20, left: 172,
+            child: TriangleWidget(),
+          ),
+
+          const Positioned(
+            top: 10, right: 116,
+            child: TriangleWidget(),
+          ),
+
+          Positioned(
+            top: 130, right: 0,
+            child: ArrowIconButton(
+              onTap: () => carouselController.nextPage(),
+            ),
+          ),
+
+          Positioned(
+            top: 130, left: 0,
+            child: ArrowIconButton(
+              onTap: () => carouselController.previousPage(),
+              isRight: false,
+            ),
+          ),
+        ]),
+      ) : WebVisitAgainShimmerView(storeController: storeController);
     });
   }
 }
@@ -101,57 +104,60 @@ class WebVisitAgainShimmerView extends StatelessWidget {
     return Shimmer(
       duration: const Duration(seconds: 2),
       enabled: true,
-      child: Stack(clipBehavior: Clip.none, children: [
+      child: Padding(
+        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+        child: Stack(clipBehavior: Clip.none, children: [
 
-        Container(
-          height: 150, width: double.infinity,
-          decoration: BoxDecoration(
-            color: Theme.of(context).primaryColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+          Container(
+            height: 150, width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(context).primaryColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+            ),
           ),
-        ),
 
-        Padding(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-          child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+            child: Column(children: [
 
-            Container(
-              height: 20, width: 100,
-              color: Colors.grey[300],
-            ),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            Container(
-              height: 20, width: 200,
-              color: Colors.grey[300],
-            ),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            CarouselSlider.builder(
-              itemCount: 5,
-              options: CarouselOptions(
-                aspectRatio: 6,
-                enlargeCenterPage: true,
-                disableCenter: true,
-                viewportFraction: .25,
-                enlargeFactor: 0.2,
-                onPageChanged: (index, reason) {},
+              Container(
+                height: 20, width: 100,
+                color: Colors.grey[300],
               ),
-              itemBuilder: (BuildContext context, int index, int realIndex) {
-                return Container(
-                  height: 150, width: double.infinity,
-                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    color: Colors.grey[300],
-                    border: Border.all(color: Colors.grey[300]!, width: 2),
-                  ),
-                );
-              },
-            ),
-          ]),
-        ),
-      ]),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              Container(
+                height: 20, width: 200,
+                color: Colors.grey[300],
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              CarouselSlider.builder(
+                itemCount: 5,
+                options: CarouselOptions(
+                  aspectRatio: 6,
+                  enlargeCenterPage: true,
+                  disableCenter: true,
+                  viewportFraction: .25,
+                  enlargeFactor: 0.2,
+                  onPageChanged: (index, reason) {},
+                ),
+                itemBuilder: (BuildContext context, int index, int realIndex) {
+                  return Container(
+                    height: 150, width: double.infinity,
+                    margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      color: Colors.grey[300],
+                      border: Border.all(color: Colors.grey[300]!, width: 2),
+                    ),
+                  );
+                },
+              ),
+            ]),
+          ),
+        ]),
+      ),
     );
   }
 }

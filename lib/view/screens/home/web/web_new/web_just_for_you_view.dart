@@ -10,15 +10,58 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
-class WebJustForYouView extends StatelessWidget {
+class WebJustForYouView extends StatefulWidget {
   const WebJustForYouView({Key? key}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
+  State<WebJustForYouView> createState() => _WebJustForYouViewState();
+}
 
+class _WebJustForYouViewState extends State<WebJustForYouView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return GetBuilder<CampaignController>(builder: (campaignController) {
-      return (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Stack(children: [
+
+      if(campaignController.itemCampaignList != null && campaignController.itemCampaignList!.length > 5 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
+
+      return campaignController.itemCampaignList != null ? campaignController.itemCampaignList!.isNotEmpty ? Stack(children: [
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -63,13 +106,26 @@ class WebJustForYouView extends StatelessWidget {
           ),
         ]),
 
-        Positioned(
-          top: 130, right: 0,
-          child: ArrowIconButton(
-            onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+        if(showBackButton)
+          Positioned(
+            top: 130, left: 0,
+            child: ArrowIconButton(
+              isRight: false,
+              onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
           ),
-        ),
-      ]) : WebJustForYouShimmerView(campaignController: campaignController);
+
+        if(showForwardButton)
+          Positioned(
+            top: 130, right: 0,
+            child: ArrowIconButton(
+              onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
+          ),
+
+      ]) : const SizedBox() : WebJustForYouShimmerView(campaignController: campaignController);
     });
   }
 }

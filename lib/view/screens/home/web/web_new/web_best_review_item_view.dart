@@ -17,12 +17,49 @@ class WebBestReviewItemView extends StatefulWidget {
 }
 
 class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
+
   ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? reviewItemList = itemController.reviewedItemList;
+
+      if(reviewItemList != null && reviewItemList.length > 5 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
+      }
 
       return Stack(children: [
         Container(
@@ -48,8 +85,11 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
                 itemBuilder: (context, index) {
                   return Padding(
                     padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: ReviewItemCard(
-                      item: itemController.reviewedItemList![index],
+                    child: InkWell(
+                      onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
+                      child: ReviewItemCard(
+                        item: itemController.reviewedItemList![index],
+                      ),
                     ),
                   );
                 },
@@ -58,31 +98,25 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
           ]),
         ),
 
-        if (reviewItemList != null &&
-            MediaQuery.of(context).size.width <
-                (reviewItemList.length * 210))
+        if(showBackButton)
+          Positioned(
+            top: 185, left: 0,
+            child: ArrowIconButton(
+              isRight: false,
+              onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                  duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            ),
+          ),
+
+        if(showForwardButton)
         Positioned(
           top: 185, right: 0,
           child: ArrowIconButton(
-            onTap: () {
-                scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
-                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-            }
+            onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
           ),
         ),
 
-        if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent)
-        Positioned(
-          top: 185, left: 0,
-          child: ArrowIconButton(
-            isRight: false,
-            onTap: () {
-                scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
-                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-            }
-          ),
-        ),
       ]);
     });
   }

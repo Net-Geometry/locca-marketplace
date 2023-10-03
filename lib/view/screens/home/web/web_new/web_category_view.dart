@@ -11,34 +11,76 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/view/base/hover/text_hover.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
-class WebCategoryView extends StatelessWidget {
+class WebCategoryView extends StatefulWidget {
   final CategoryController categoryController;
   const WebCategoryView({Key? key, required this.categoryController}) : super(key: key);
 
   @override
+  State<WebCategoryView> createState() => _WebCategoryViewState();
+}
+
+class _WebCategoryViewState extends State<WebCategoryView> {
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
     bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
-    return isPharmacy ? PharmacyCategoryView(categoryController: categoryController) : isFood ? FoodCategoryView(categoryController: categoryController) : Stack(children: [
+    if(widget.categoryController.categoryList != null && widget.categoryController.categoryList!.length > 9 && isFirstTime){
+      showForwardButton = true;
+      isFirstTime = false;
+    }
+
+    return isPharmacy ? PharmacyCategoryView(categoryController: widget.categoryController) : isFood ? FoodCategoryView(categoryController: widget.categoryController) : Stack(children: [
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         SizedBox(
-          height: 170,
-          child: categoryController.categoryList != null ? ListView.builder(
+          height: 170, width: Get.width,
+          child: widget.categoryController.categoryList != null ? ListView.builder(
             controller: scrollController,
             physics: const BouncingScrollPhysics(),
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-            itemCount: categoryController.categoryList!.length,
+            itemCount: widget.categoryController.categoryList!.length,
             itemBuilder: (context, index) {
               return Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
                 child: InkWell(
                   onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
-                    categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
+                    widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                   )),
                   borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                   child: TextHover(
@@ -61,7 +103,7 @@ class WebCategoryView extends StatelessWidget {
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                               child: CustomImage(
-                                image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                                image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
                                 height: 80, width: double.infinity, fit: BoxFit.cover,
                               ),
                             ),
@@ -69,7 +111,7 @@ class WebCategoryView extends StatelessWidget {
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           Expanded(child: Text(
-                            categoryController.categoryList![index].name!,
+                            widget.categoryController.categoryList![index].name!,
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
                             maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                           )),
@@ -80,62 +122,102 @@ class WebCategoryView extends StatelessWidget {
                 ),
               );
             },
-          ) : WebCategoryShimmer(categoryController: categoryController),
+          ) : WebCategoryShimmer(categoryController: widget.categoryController),
         ),
       ]),
 
+      if(showForwardButton)
       Positioned(
         top: 60, right: 0,
         child: ArrowIconButton(
-          onTap: () {
-            scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
-                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-          }
+          onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+              duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
         ),
       ),
 
-
-      (
-      // when
-      scrollController.hasClients && scrollController.offset + Dimensions.webMaxWidth <0
-      ) ? Positioned(
+      if(showBackButton)
+      Positioned(
         top: 60, left: 0,
         child: ArrowIconButton(
-          onTap: () {
-            scrollController.animateTo(scrollController.position.minScrollExtent,
-                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut);
-          },
+          onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+              duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
           isRight: false,
         ),
-      ) : const SizedBox(),
+      ),
     ]);
   }
 }
 
-class PharmacyCategoryView extends StatelessWidget {
+class PharmacyCategoryView extends StatefulWidget {
   final CategoryController categoryController;
   const PharmacyCategoryView({Key? key, required this.categoryController}) : super(key: key);
 
   @override
+  State<PharmacyCategoryView> createState() => _PharmacyCategoryViewState();
+}
+
+class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
+
+    if(widget.categoryController.categoryList != null && widget.categoryController.categoryList!.length > 9 && isFirstTime){
+      showForwardButton = true;
+      isFirstTime = false;
+    }
+
     return Stack(children: [
+
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
           SizedBox(
-            height: 170,
-            child: categoryController.categoryList != null ? ListView.builder(
+            height: 170, width: Get.width,
+            child: widget.categoryController.categoryList != null ? ListView.builder(
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-              itemCount: categoryController.categoryList!.length,
+              itemCount: widget.categoryController.categoryList!.length,
               itemBuilder: (context, index) {
                 return Padding(
                   padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
                   child: InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
-                      categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
+                      widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                     )),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     child: Container(
@@ -156,14 +238,14 @@ class PharmacyCategoryView extends StatelessWidget {
                         ClipRRect(
                           borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
                             height: 80, width: double.infinity, fit: BoxFit.cover,
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Expanded(child: Text(
-                          categoryController.categoryList![index].name!,
+                          widget.categoryController.categoryList![index].name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
                           maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                         )),
@@ -172,52 +254,103 @@ class PharmacyCategoryView extends StatelessWidget {
                   ),
                 );
               },
-            ) : WebPharmacyShimmerView(categoryController: categoryController),
+            ) : WebPharmacyShimmerView(categoryController: widget.categoryController),
           ),
         ]),
 
-      Positioned(
-        top: 60, right: 0,
-        child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+      if(showForwardButton)
+        Positioned(
+          top: 60, right: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          ),
         ),
-      ),
 
-      Positioned(
-        top: 60, left: 0,
-        child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
-          isRight: false,
+      if(showBackButton)
+        Positioned(
+          top: 60, left: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            isRight: false,
+          ),
         ),
-      ),
+
     ]);
   }
 }
 
-class FoodCategoryView extends StatelessWidget {
+class FoodCategoryView extends StatefulWidget {
   final CategoryController categoryController;
   const FoodCategoryView({Key? key, required this.categoryController}) : super(key: key);
 
   @override
+  State<FoodCategoryView> createState() => _FoodCategoryViewState();
+}
+
+class _FoodCategoryViewState extends State<FoodCategoryView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
+
+    if(widget.categoryController.categoryList != null && widget.categoryController.categoryList!.length > 8 && isFirstTime){
+      showForwardButton = true;
+      isFirstTime = false;
+    }
+
     return Stack(children: [
+
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
           SizedBox(
-            height: 210,
-            child: categoryController.categoryList != null ? ListView.builder(
+            height: 210, width: Get.width,
+            child: widget.categoryController.categoryList != null ? ListView.builder(
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-              itemCount: categoryController.categoryList!.length,
+              itemCount: widget.categoryController.categoryList!.length,
               itemBuilder: (context, index) {
                 return Padding(
                   padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
                   child: InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
-                      categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
+                      widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                     )),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     child: Container(
@@ -230,14 +363,14 @@ class FoodCategoryView extends StatelessWidget {
                         ClipRRect(
                           borderRadius: const BorderRadius.all(Radius.circular(100)),
                           child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${categoryController.categoryList![index].image}',
+                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
                             height: 120, width: double.infinity, fit: BoxFit.cover,
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
                         Expanded(child: Text(
-                          categoryController.categoryList![index].name!,
+                          widget.categoryController.categoryList![index].name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
                           maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
                         )),
@@ -246,24 +379,28 @@ class FoodCategoryView extends StatelessWidget {
                   ),
                 );
               },
-            ) : WebFoodCategoryShimmer(categoryController: categoryController),
+            ) : WebFoodCategoryShimmer(categoryController: widget.categoryController),
           ),
         ]),
 
-      Positioned(
-        top: 60, right: 0,
-        child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+      if(showForwardButton)
+        Positioned(
+          top: 60, right: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          ),
         ),
-      ),
 
-      Positioned(
-        top: 60, left: 0,
-        child: ArrowIconButton(
-          onTap: () => scrollController.animateTo(scrollController.position.minScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
-          isRight: false,
+      if(showBackButton)
+        Positioned(
+          top: 60, left: 0,
+          child: ArrowIconButton(
+            onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+            isRight: false,
+          ),
         ),
-      ),
     ]);
   }
 }

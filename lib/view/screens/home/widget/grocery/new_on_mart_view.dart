@@ -69,6 +69,7 @@ class NewOnMartView extends StatelessWidget {
     });
   }
 }
+
 class PopularStoreShimmer extends StatelessWidget {
   final StoreController storeController;
   const PopularStoreShimmer({Key? key, required this.storeController}) : super(key: key);

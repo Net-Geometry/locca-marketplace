@@ -10,25 +10,67 @@ import 'package:sixam_mart/view/base/card_design/store_card_with_distance.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
 
-class WebNewOnView extends StatelessWidget {
+class WebNewOnView extends StatefulWidget {
   final bool isFood;
   const WebNewOnView({Key? key, this.isFood = false}) : super(key: key);
 
   @override
-  Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
+  State<WebNewOnView> createState() => _WebNewOnViewState();
+}
 
+class _WebNewOnViewState extends State<WebNewOnView> {
+
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return Column(children: [
       Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: TitleWidget(
-          title: isFood ? 'best_store_nearby'.tr : '${'new_on'.tr} ${AppConstants.appName}',
+          title: widget.isFood ? 'best_store_nearby'.tr : '${'new_on'.tr} ${AppConstants.appName}',
           onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('latest')),
         ),
       ),
 
       GetBuilder<StoreController>(builder: (storeController) {
         List<Store>? storeList = storeController.popularStoreList;
+
+        if(storeList != null && storeList.length > 4 && isFirstTime){
+          showForwardButton = true;
+          isFirstTime = false;
+        }
 
         return storeList != null && storeList.isNotEmpty ? Stack(children: [
           SizedBox(
@@ -47,12 +89,25 @@ class WebNewOnView extends StatelessWidget {
               }),
           ),
 
-          Positioned(
-            top: 70, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          if(showBackButton)
+            Positioned(
+              top: 70, left: 0,
+              child: ArrowIconButton(
+                isRight: false,
+                onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              ),
             ),
-          ),
+
+          if(showForwardButton)
+            Positioned(
+              top: 70, right: 0,
+              child: ArrowIconButton(
+                onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              ),
+            ),
+
         ]) : WebNewOnShimmerView(storeController: storeController);
       }),
     ]);

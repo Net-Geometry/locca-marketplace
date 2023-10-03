@@ -136,7 +136,7 @@ class ItemWidget extends StatelessWidget {
                         Text(
                           isStore ? store!.name! : item!.name!,
                           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                          maxLines: desktop ? 2 : 1, overflow: TextOverflow.ellipsis,
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 

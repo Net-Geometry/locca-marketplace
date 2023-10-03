@@ -46,7 +46,7 @@ class VisitAgainCard extends StatelessWidget {
                 Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                Text(store.avgRating.toString(), style: robotoRegular),
+                Text(store.avgRating!.toStringAsFixed(1), style: robotoRegular),
                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                 Text("(${store.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),

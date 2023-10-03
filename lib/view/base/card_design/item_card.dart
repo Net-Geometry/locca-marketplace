@@ -146,8 +146,7 @@ class ItemCard extends StatelessWidget {
 
                       ]),
 
-                    ],
-                    ),
+                    ]),
 
                     isShop ? Positioned(
                       bottom: 0, right: 0,

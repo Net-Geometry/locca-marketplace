@@ -88,7 +88,7 @@ class FlashProductCard extends StatelessWidget {
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
               child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(product.item!.name!, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: ResponsiveHelper.isDesktop(context) ? TextAlign.start : TextAlign.center, style: robotoMedium),
 
@@ -99,7 +99,11 @@ class FlashProductCard extends StatelessWidget {
                   ) : const SizedBox(),
 
                   Row(mainAxisAlignment: ResponsiveHelper.isDesktop(context) ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
-                    // ResponsiveHelper.isMobile(context) ? const SizedBox() : Text("500 Gram", style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                    ResponsiveHelper.isMobile(context) ? const SizedBox() : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && product.item!.unitType != null)
+                        ? Text(
+                      '(${ product.item!.unitType ?? ''})',
+                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                    ) : const SizedBox(),
 
                     Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -125,7 +129,7 @@ class FlashProductCard extends StatelessWidget {
 
                   ResponsiveHelper.isMobile(context) ? const SizedBox() : Row(children: [
                     Text('${'available'.tr} : ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                    Text('23 item', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                    Text('$remaining ${'item'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                   ]),
 
                   SizedBox(

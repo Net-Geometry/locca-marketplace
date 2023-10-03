@@ -42,6 +42,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/store_sorting_button.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/grocery/featured_categories_view.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -119,7 +120,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isPharmacy ? const WebBasicMedicineNearbyView()
                 : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
-                : const WebSpecialOfferView(),
+                : const WebSpecialOfferView(isFood: false, isShop: false),
 
             (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()
                 : isFood ? const WebBestReviewItemView()
@@ -132,11 +133,11 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isPharmacy ? const WebJustForYouView()
                 : isFood ? const WebItemThatYouLoveView()
-                : isShop ? const WebSpecialOfferView()
-                : GetBuilder<BannerController>(builder: (bannerController) {
-                  return bannerController.bannerImageList == null ?  WebMostPopularItemBannerView(bannerController: bannerController)
-                  : bannerController.bannerImageList!.isEmpty ? const SizedBox()
-                      : WebMostPopularItemBannerView(bannerController: bannerController);
+                : isShop ? const WebSpecialOfferView(isFood: false, isShop: true)
+                : GetBuilder<CampaignController>(builder: (campaignController) {
+                  return campaignController.basicCampaignList == null ?  WebMostPopularItemBannerView(campaignController: campaignController)
+                  : campaignController.basicCampaignList!.isEmpty ? const SizedBox()
+                      : WebMostPopularItemBannerView(campaignController: campaignController);
             }),
 
             isPharmacy ? const WebNewOnView()
@@ -151,18 +152,18 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isPharmacy ? const SizedBox()
                 : isFood ? const WebNewOnMartView()
-                : isShop ? const WebBestReviewItemBannerView()
+                : isShop ? const  WebFeaturedCategoriesView()
                 : const WebJustForYouView(),
 
-            (isPharmacy || isFood) ? const SizedBox() : const WebItemThatYouLoveView(),
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebBestReviewItemBannerView() : const WebItemThatYouLoveView(),
 
-            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnView() : const WebCouponBannerView(),
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebItemThatYouLoveForShop() : const WebCouponBannerView(),
 
-            (isPharmacy || isFood || isShop) ? const SizedBox() : const WebNewOnMartView(),
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnView() : const WebNewOnMartView(),
 
             isFood ? const SizedBox() : const WebPromotionalBannerView(),
 
-            GetBuilder<StoreController>(builder: (storeController) {
+            /*GetBuilder<StoreController>(builder: (storeController) {
               return Column(children: [
                 storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
                     : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
@@ -206,7 +207,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
                 SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
               ]);
-            }),
+            }),*/
 
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),

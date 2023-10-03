@@ -19,11 +19,43 @@ class WebBasicMedicineNearbyView extends StatefulWidget {
 }
 
 class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView> {
+
   int selectedCategory = 0;
+  ScrollController scrollController = ScrollController();
+  bool showBackButton = false;
+  bool showForwardButton = false;
+  bool isFirstTime = true;
+
+  @override
+  void initState() {
+    scrollController.addListener(_checkScrollPosition);
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    scrollController.dispose();
+    super.dispose();
+  }
+
+  void _checkScrollPosition() {
+    setState(() {
+      if (scrollController.position.pixels <= 0) {
+        showBackButton = false;
+      } else {
+        showBackButton = true;
+      }
+
+      if (scrollController.position.pixels >= scrollController.position.maxScrollExtent) {
+        showForwardButton = false;
+      } else {
+        showForwardButton = true;
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
-    final ScrollController scrollController = ScrollController();
-
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Categories>? categories = [];
       List<Item>? products = [];
@@ -41,6 +73,11 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
             products.add(product);
           }
         }
+      }
+
+      if(itemController.basicMedicineModel != null && products.length > 4 && isFirstTime){
+        showForwardButton = true;
+        isFirstTime = false;
       }
 
       return Column(children: [
@@ -106,12 +143,25 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
             ),
           ),
 
-          Positioned(
-            top: 100, right: 0,
-            child: ArrowIconButton(
-              onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+          if(showBackButton)
+            Positioned(
+              top: 170, left: 0,
+              child: ArrowIconButton(
+                isRight: false,
+                onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
+                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              ),
             ),
-          ),
+
+          if(showForwardButton)
+            Positioned(
+              top: 170, right: 0,
+              child: ArrowIconButton(
+                onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
+                    duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
+              ),
+            ),
+
         ]),
 
       ]);
