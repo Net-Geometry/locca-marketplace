@@ -49,7 +49,7 @@ class NewOnMartView extends StatelessWidget {
                   );
                 }),
           ) : SizedBox(
-            height: 130,
+            height: 140,
             child: ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),

@@ -248,11 +248,12 @@ class _HomeScreenState extends State<HomeScreen> {
                       onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
                       child: Container(
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                        margin: const EdgeInsets.symmetric(vertical: 3),
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
                           border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
                           borderRadius: BorderRadius.circular(25),
-                          boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5)],
+                          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(2, 3))],
                         ),
                         child: Row(children: [
                           Icon(

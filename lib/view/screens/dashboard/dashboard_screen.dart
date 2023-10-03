@@ -218,9 +218,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : Align(
                     alignment: Alignment.bottomCenter,
                     child: SizedBox(
-                      width: size.width, height: 95,
+                      width: size.width, height: GetPlatform.isIOS ? 95 : 80,
                       child: Stack(children: [
-                        CustomPaint(size: Size(size.width, 95), painter: BNBCustomPainter()),
+                        CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
 
                         Center(
                           heightFactor: 0.6,

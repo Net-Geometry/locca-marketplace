@@ -65,7 +65,9 @@ class _FlashSaleViewState extends State<FlashSaleView> {
             ]),
           ),
 
-          flashSaleController.flashSaleModel!.activeProducts != null ? FlashSaleCard(activeProducts: flashSaleController.flashSaleModel!.activeProducts!) : const SizedBox(),
+          flashSaleController.flashSaleModel!.activeProducts != null
+              ? FlashSaleCard(activeProducts: flashSaleController.flashSaleModel!.activeProducts!)
+              : const SizedBox(),
 
           Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),

@@ -55,7 +55,7 @@ class StoreCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 0, blurRadius: 5, offset: const Offset(0, 1))] : null,
+            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 0, blurRadius: 10, offset: const Offset(0, 1))] : null,
           ),
           child: Stack(children: [
 
@@ -66,7 +66,7 @@ class StoreCard extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     child: CustomImage(
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}''/${store.logo}',
                       height: 50, width: 50, fit: BoxFit.cover,
@@ -106,9 +106,9 @@ class StoreCard extends StatelessWidget {
                         Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Expanded(
+                        Flexible(
                           child: Text(store.address ?? '',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                             maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -168,7 +168,7 @@ class StoreCard extends StatelessWidget {
         ),
 
         Positioned(
-          top: 5, left: 0,
+          top: 5, left: 3,
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 7),
             decoration: BoxDecoration(

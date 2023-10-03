@@ -30,11 +30,12 @@ class VisitAgainCard extends StatelessWidget {
       },
       child: Stack(children: [
         Container(
-          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
+          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeSmall),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             color: Theme.of(context).cardColor,
-            border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
+            border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 1),
+            boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
           ),
           child:  Padding(
             padding: const EdgeInsets.only(top: 40, bottom: Dimensions.paddingSizeSmall),

@@ -8,6 +8,7 @@ import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -50,7 +51,7 @@ class BestStoreNearbyView extends StatelessWidget {
               child: Row(children: [
 
                 Container(
-                  height: 2, width: context.width * 0.8,
+                  height: 2, width: context.width * 0.75,
                   color: Theme.of(context).primaryColor.withOpacity(0.2),
                 ),
                 const Spacer(),
@@ -61,7 +62,7 @@ class BestStoreNearbyView extends StatelessWidget {
                     padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
                     child: Text(
                       'see_all'.tr,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
+                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
                     ),
                   ),
                 ),
@@ -152,12 +153,12 @@ class BestStoreNearbyView extends StatelessWidget {
                                 );
                               },
                               child: Container(
-                                height: 155, width: 250,
+                                height: 155, width: 270,
                                 margin: const EdgeInsets.only(top: 30),
                                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                                 ),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -179,7 +180,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                               Text('start_from'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
                                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                              Text('25', style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                                              Text(PriceConverter.convertPrice(storeList[index].minimumOrder), style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall)),
 
                                             ]),
                                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -216,12 +217,13 @@ class BestStoreNearbyView extends StatelessWidget {
                                 height: 90, width: 95,
                                 decoration: BoxDecoration(
                                   color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.03), spreadRadius: 1, blurRadius: 7, offset: const Offset(0, 3))],
                                 ),
                                 child: Padding(
                                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                                   child: ClipRRect(
-                                    borderRadius: BorderRadius.circular(Dimensions.paddingSizeExtraSmall),
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                                     child: Stack(children: [
 
                                       CustomImage(
@@ -244,7 +246,6 @@ class BestStoreNearbyView extends StatelessWidget {
                                           decoration: BoxDecoration(
                                             color: Theme.of(context).cardColor,
                                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                                            boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.3), spreadRadius: 5, blurRadius: 7, offset: const Offset(0, 2),)],
                                           ),
                                           child: Row(children: [
 

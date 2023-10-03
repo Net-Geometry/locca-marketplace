@@ -30,7 +30,7 @@ class OrganicTag extends StatelessWidget {
         textAlign: TextAlign.center,
       ),
     ) : const SizedBox() : Positioned(
-      top: placeInImage ? null : placeTop ? 10 : 40, left: 0, right: placeInImage ? 0 : null, bottom: placeInImage ? 0 : null,
+      top: placeInImage ? null : placeTop ? 10 : 40, left: 10, right: placeInImage ? 0 : null, bottom: placeInImage ? 0 : null,
       child: item.organic == 1 && item.moduleType == 'grocery' ? Container(
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 3),
         margin: EdgeInsets.only(bottom: fromDetails ? Dimensions.paddingSizeSmall : 0),
@@ -38,9 +38,7 @@ class OrganicTag extends StatelessWidget {
           color: Theme.of(context).primaryColor,
           borderRadius: fromDetails ? BorderRadius.circular(Dimensions.radiusSmall) : placeInImage ? const BorderRadius.vertical(
             bottom: Radius.circular(Dimensions.radiusSmall),
-          ) : const BorderRadius.horizontal(
-            right: Radius.circular(Dimensions.radiusSmall),
-          ),
+          ) : BorderRadius.circular(Dimensions.radiusDefault),
         ),
         child: Text(
           'organic'.tr,
