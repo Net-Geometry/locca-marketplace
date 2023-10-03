@@ -84,11 +84,11 @@ class _ItemsViewState extends State<ItemsView> {
       ) : GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.7)
+          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.7)
               : widget.showTheme1Store ? 2
-              : ResponsiveHelper.isMobile(context) ? widget.stores != null ? 2 : 3.8
+              : ResponsiveHelper.isMobile(context) ? widget.isStore ? 2 : 3.8
               : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
         ),
@@ -98,7 +98,8 @@ class _ItemsViewState extends State<ItemsView> {
         padding: widget.padding,
         itemBuilder: (context, index) {
           return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
-              : widget.isStore ?  const WebStoreCardShimmer()
+              : widget.isStore ? widget.isFoodOrGrocery! ? const StoreCardShimmer()
+              : const NewOnShimmerView()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),
@@ -106,3 +107,124 @@ class _ItemsViewState extends State<ItemsView> {
     ]);
   }
 }
+
+class NewOnShimmerView extends StatelessWidget {
+  const NewOnShimmerView({Key? key, }) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.zero,
+      child: Stack(children: [
+        Container(
+          // width: fromAllStore ?  MediaQuery.of(context).size.width : 260,
+          decoration: BoxDecoration(
+            color: Colors.grey[300],
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          ),
+          child: Column(children: [
+            Expanded(
+              flex: 1,
+              child: ClipRRect(
+                borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
+                child: Stack(clipBehavior: Clip.none, children: [
+                  Container(
+                    height: double.infinity, width: double.infinity,
+                    color: Theme.of(context).primaryColor.withOpacity(0.1),
+                  ),
+
+                  Positioned(
+                    top: 15, right: 15,
+                    child: Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        color: Theme.of(context).cardColor.withOpacity(0.8),
+                      ),
+                      child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                    ),
+                  ),
+                ]),
+              ),
+            ),
+
+            Expanded(
+              flex: 1,
+              child: Column(children: [
+                Expanded(
+                  flex: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.only(left: 95),
+                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Expanded(
+                        child: Container(
+                          height: 5, width: 100,
+                          color: Theme.of(context).cardColor,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+
+                      Row(children: [
+                        const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),
+                        const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                        Expanded(
+                          child: Container(
+                            height: 10, width: 100,
+                            color: Theme.of(context).cardColor,
+                          ),
+                        ),
+                      ]),
+                    ]),
+                  ),
+                ),
+
+                Expanded(
+                  flex: 3,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                    child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                      Container(
+                        height: 10, width: 70,
+                        padding: const EdgeInsets.symmetric(vertical: 3, horizontal: Dimensions.paddingSizeSmall),
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).primaryColor.withOpacity(0.1),
+                          borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                        ),
+                      ),
+
+                      Container(
+                        height: 20, width: 65,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        ),
+                      ),
+                    ]),
+                  ),
+                ),
+              ]),
+            ),
+          ]),
+        ),
+
+        Positioned(
+          top: 60, left: 15,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                height: 65, width: 65,
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ]),
+    );
+  }
+}
+

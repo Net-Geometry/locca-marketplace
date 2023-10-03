@@ -24,15 +24,17 @@ class FeaturedCategoriesView extends StatelessWidget {
           for(Categories category in itemController.featuredCategoriesItem!.categories!) {
             categoryList.add(category);
           }
-        }
-        for (Item product in itemController.featuredCategoriesItem!.items!) {
-          if(itemController.selectedCategory == 0) {
-            products.add(product);
+
+          for (Item product in itemController.featuredCategoriesItem!.items!) {
+            if(itemController.selectedCategory == 0) {
+              products.add(product);
+            }
+            if(categoryList[itemController.selectedCategory].id == product.categoryId){
+              products.add(product);
+            }
           }
-          if(categoryList[itemController.selectedCategory].id == product.categoryId){
-            products.add(product);
-          }
         }
+
         return itemController.featuredCategoriesItem != null ? Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Container(

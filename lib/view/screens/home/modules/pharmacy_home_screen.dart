@@ -27,7 +27,7 @@ class PharmacyHomeScreen extends StatelessWidget {
       const MiddleSectionBannerView(),
       const BestStoreNearbyView(),
       const JustForYouView(),
-      const NewOnMartView(isShop: false, isPharmacy: true),
+      const NewOnMartView(isShop: false, isPharmacy: true, isNewStore: true),
       const CommonConditionView(),
       const PromotionalBannerView(),
 

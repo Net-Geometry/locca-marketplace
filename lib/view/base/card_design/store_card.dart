@@ -18,12 +18,14 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/new_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 class StoreCard extends StatelessWidget {
   final Store store;
-  const StoreCard({Key? key, required this.store, }) : super(key: key);
+  final bool? isNewStore;
+  const StoreCard({Key? key, required this.store, this.isNewStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -167,17 +169,7 @@ class StoreCard extends StatelessWidget {
           ]),
         ),
 
-        Positioned(
-          top: 5, left: 3,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 7),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-              color: Theme.of(context).primaryColor,
-            ),
-            child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-          ),
-        ),
+       isNewStore! ? const NewTag() : const SizedBox(),
       ]),
     );
   }

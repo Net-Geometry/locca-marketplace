@@ -37,7 +37,7 @@ class _CommonConditionViewState extends State<CommonConditionView> {
             ),
             child: Column(children: [
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
+                padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -48,6 +48,7 @@ class _CommonConditionViewState extends State<CommonConditionView> {
                       shrinkWrap: true,
                       itemCount: itemController.commonConditions!.length,
                       scrollDirection: Axis.horizontal,
+                      padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         bool isSelected = itemController.selectedCommonCondition == index;
                         double width = double.parse(itemController.commonConditions![index].name!.length.toString()) * 5;

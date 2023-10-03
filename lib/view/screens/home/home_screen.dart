@@ -83,6 +83,7 @@ class HomeScreen extends StatefulWidget {
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
       Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
+      Get.find<FlashSaleController>().getFlashSale(reload, false);
     }
   }
 
@@ -302,7 +303,8 @@ class _HomeScreenState extends State<HomeScreen> {
                                 '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                               )),
-                              const FilterView(),
+
+                              FilterView(storeController: storeController),
                             ]);
                           }
                         ),

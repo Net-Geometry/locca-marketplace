@@ -49,12 +49,61 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
             child: Text(widget.fromShop ? 'best_reviewed_products'.tr : 'basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
           ),
 
-          Stack(clipBehavior: Clip.none, children: [
+          Column(children: [
+            SizedBox(
+              height: 50,
+              child: Container(
+                height: 40,
+                // color: Theme.of(context).cardColor,
+                color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
+                child: ListView.builder(
+                  itemCount: categories.length,
+                  shrinkWrap: true,
+                  physics: const BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context, index) {
+                    bool isSelected = selectedCategory == index;
+                    return InkWell(
+                      onTap: () {
+                        setState(() {
+                          selectedCategory = index;
+                        });
+                      },
+                      child: Column(
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: 5),
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                            ),
+                            child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
+                          ),
+
+                          isSelected ? Container(
+                            height: 10, width: 25,
+                            decoration: BoxDecoration(
+                              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusExtraLarge)),
+                              color: Theme.of(context).cardColor,
+                            ),
+                            padding: const EdgeInsets.only(bottom: 4),
+                            child: Container(
+                              decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
+                            ),
+                          ) : const SizedBox(),
+                        ],
+                      ),
+                    );
+
+                  },
+                ),
+              ),
+            ),
+
             Container(
               decoration: BoxDecoration(
                 color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
               ),
-              padding: const EdgeInsets.only(top: 40),
+              // padding: const EdgeInsets.only(top: 40),
               child: SizedBox(
                 height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 285 : 230, width: Get.width,
                 child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
@@ -69,58 +118,6 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                     );
                   },
                 ) : const MedicineCardShimmer(),
-              ),
-            ),
-
-            Positioned(
-              top: 0, left: 0, right: 0,
-              child: Container(
-                height: 35, color: Theme.of(context).cardColor,
-                child: ListView.builder(
-                    itemCount: categories.length,
-                    shrinkWrap: true,
-                    physics: const BouncingScrollPhysics(),
-                    scrollDirection: Axis.horizontal,
-                    itemBuilder: (context, index) {
-                      bool isSelected = selectedCategory == index;
-                      return Stack(
-                        clipBehavior: Clip.none,
-                        children: [
-                          InkWell(
-                            onTap: () {
-                              setState(() {
-                                selectedCategory = index;
-                              });
-                            },
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                              child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
-                            ),
-                          ),
-
-                          Visibility(
-                            visible: isSelected,
-                            child: Positioned(
-                              bottom: -10, left: 0, right: 0,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle, color: Theme.of(context).errorColor,
-                                ),
-                                padding: const EdgeInsets.all(10),
-                                child: Container(
-                                  height: 10, width: 10,
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle, color: Theme.of(context).primaryColor,
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ),
-                        ],
-                      );
-
-                    },
-                ),
               ),
             ),
           ]),

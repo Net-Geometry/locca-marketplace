@@ -33,7 +33,7 @@ import 'package:sixam_mart/view/screens/checkout/widget/web_delivery_instruction
 import 'package:sixam_mart/view/screens/store/widget/camera_button_sheet.dart';
 import 'dart:io';
 
-class WebTopSection extends StatelessWidget {
+class TopSection extends StatelessWidget {
   final StoreController storeController;
   final double  charge;
   final double deliveryCharge;
@@ -54,14 +54,18 @@ class WebTopSection extends StatelessWidget {
   final bool isWalletActive;
   final double total;
   final bool isOfflinePaymentActive;
+  final TextEditingController guestNameTextEditingController;
+  final TextEditingController guestNumberTextEditingController;
+  final FocusNode guestNumberNode;
 
-  WebTopSection({
+  TopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
     required this.addressList, required this.storeController, required this.orderController,
     required this.locationController, this.module, this.storeId, required this.address, required this.cartList,
     required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
-    required this.total, required this.isOfflinePaymentActive,
+    required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,
+    required this.guestNumberTextEditingController, required this.guestNumberNode,
   }) : super(key: key);
 
   final tooltipController1 = JustTheController();
@@ -239,7 +243,11 @@ class WebTopSection extends StatelessWidget {
         ])) : const SizedBox(),
         SizedBox(height: !takeAway && !isGuestLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
-        DeliverySection(orderController: orderController, storeController: storeController, address: address, addressList: addressList),
+        ///delivery section
+        DeliverySection(orderController: orderController, storeController: storeController, address: address, addressList: addressList,
+          guestNameTextEditingController: guestNameTextEditingController, guestNumberTextEditingController: guestNumberTextEditingController,
+          guestNumberNode: guestNumberNode,
+        ),
 
         SizedBox(height: !takeAway ? isDesktop ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall : 0),
 

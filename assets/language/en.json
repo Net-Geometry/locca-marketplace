@@ -1113,6 +1113,8 @@
   "after_minimum_purchase" : "after Minimum Purchase",
   "wanna_try_again" : "Wanna Try Again",
   "no_product_available" : "No Product Available",
-  "sold" : "Sold"
-
+  "sold" : "Sold",
+  "contact_information" : "Contact Information",
+  "please_enter_contact_person_name" : "Please enter contact person name",
+  "please_enter_contact_person_number" : "Please enter contact person number"
 }

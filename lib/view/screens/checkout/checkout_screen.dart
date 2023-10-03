@@ -55,6 +55,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   List<AddressModel> address = [];
   bool canCheckSmall = false;
 
+  final TextEditingController guestContactPersonNameController = TextEditingController();
+  final TextEditingController guestContactPersonNumberController = TextEditingController();
+  final FocusNode guestNumberNode = FocusNode();
+
   @override
   void initState() {
     super.initState();
@@ -199,17 +203,18 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
                         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                          Expanded(flex: 6, child: WebTopSection(
-                              storeController: storeController, charge: originalCharge, deliveryCharge: deliveryCharge,
-                              orderController: orderController, locationController: locationController, addressList: addressList,
-                              tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
-                              discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
-                              isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
-                              total: total, isOfflinePaymentActive: _isOfflinePaymentActive,
+                          Expanded(flex: 6, child: TopSection(
+                            storeController: storeController, charge: originalCharge, deliveryCharge: deliveryCharge,
+                            orderController: orderController, locationController: locationController, addressList: addressList,
+                            tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
+                            discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
+                            isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
+                            total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
+                            guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          Expanded(flex: 4, child: WebBottomSection(
+                          Expanded(flex: 4, child: BottomSection(
                               orderController: orderController, total: total, module: module!, subTotal: subTotal,
                               discount: discount, couponController: couponController, taxIncluded: taxIncluded, tax: tax,
                               deliveryCharge: deliveryCharge, storeController: storeController, locationController: locationController,
@@ -223,16 +228,17 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         ]),
                       ) : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                        WebTopSection(
+                        TopSection(
                           storeController: storeController, charge: originalCharge, deliveryCharge: deliveryCharge,
                           orderController: orderController, locationController: locationController, addressList: addressList,
                           tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module : module, price: price,
                           discount: discount, addOns: addOns, address: address, cartList: _cartList, isCashOnDeliveryActive: _isCashOnDeliveryActive!,
                           isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
-                          total: total, isOfflinePaymentActive: _isOfflinePaymentActive,
+                          total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
+                          guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                         ),
 
-                        WebBottomSection(
+                        BottomSection(
                           orderController: orderController, total: total, module: module!, subTotal: subTotal,
                           discount: discount, couponController: couponController, taxIncluded: taxIncluded, tax: tax,
                           deliveryCharge: deliveryCharge, storeController: storeController, locationController: locationController,
@@ -328,8 +334,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             }
           }
 
-          if(isGuestLogIn && orderController.guestAddress == null) {
+          if(isGuestLogIn && orderController.guestAddress == null && orderController.orderType != 'take_away') {
             showCustomSnackBar('please_setup_your_delivery_address_first'.tr);
+          } else if(isGuestLogIn && orderController.orderType == 'take_away' && guestContactPersonNameController.text.isEmpty) {
+            showCustomSnackBar('please_enter_contact_person_name'.tr);
+          } else if(isGuestLogIn && orderController.orderType == 'take_away' && guestContactPersonNumberController.text.isEmpty) {
+            showCustomSnackBar('please_enter_contact_person_number'.tr);
           } else if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(orderController.paymentMethodIndex == -1) {
@@ -377,6 +387,15 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           else {
 
             AddressModel? finalAddress = isGuestLogIn ? orderController.guestAddress : address[orderController.addressIndex!];
+
+            if(isGuestLogIn && orderController.orderType == 'take_away') {
+              String number = orderController.countryDialCode! + guestContactPersonNumberController.text;
+              finalAddress = AddressModel(contactPersonName: guestContactPersonNameController.text, contactPersonNumber: number,
+              address: Get.find<LocationController>().getUserAddress()!.address!, latitude: Get.find<LocationController>().getUserAddress()!.latitude,
+                longitude: Get.find<LocationController>().getUserAddress()!.longitude, zoneId: Get.find<LocationController>().getUserAddress()!.zoneId,
+              );
+            }
+
             if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
               finalAddress.contactPersonNumber = Get.find<UserController>().userInfoModel!.phone;
             }

@@ -148,14 +148,19 @@ class Theme1HomeScreen extends StatelessWidget {
 
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),
-                child: Row(children: [
-                  Expanded(child: Text(
-                    Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                        ? 'all_restaurants'.tr : 'all_stores'.tr,
-                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  )),
-                  const FilterView(),
-                ]),
+                child: GetBuilder<StoreController>(
+                  builder: (storeController) {
+                    return Row(children: [
+                      Expanded(child: Text(
+                        Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                            ? 'all_restaurants'.tr : 'all_stores'.tr,
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                      )),
+
+                      FilterView(storeController: storeController),
+                    ]);
+                  }
+                ),
               ),
 
               GetBuilder<StoreController>(builder: (storeController) {

@@ -53,15 +53,15 @@ class WebNewOnView extends StatelessWidget {
               onTap: () => scrollController.animateTo(scrollController.position.maxScrollExtent, duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
             ),
           ),
-        ]) : WebNewOnShimmerView(storeController: storeController);
+        ]) : const WebNewOnShimmerView();
       }),
     ]);
   }
 }
 
 class WebNewOnShimmerView extends StatelessWidget {
-  final StoreController storeController;
-  const WebNewOnShimmerView({Key? key, required this.storeController}) : super(key: key);
+  final bool fromAllStore;
+  const WebNewOnShimmerView({Key? key, this.fromAllStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +73,7 @@ class WebNewOnShimmerView extends StatelessWidget {
           height: 215,
           child: ListView.builder(
               physics: const NeverScrollableScrollPhysics(),
-              scrollDirection: Axis.horizontal,
+              scrollDirection: fromAllStore ? Axis.vertical : Axis.horizontal,
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               itemCount: 5,
               itemBuilder: (context, index){
