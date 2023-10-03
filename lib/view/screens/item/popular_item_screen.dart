@@ -61,7 +61,9 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             width: Dimensions.webMaxWidth,
             child: ItemsView(
               isStore: false, stores: null,
-              items: widget.isPopular ? itemController.popularItemList : itemController.reviewedItemList,
+              items: widget.isPopular ? itemController.popularItemList
+                  : widget.isSpecial ? itemController.discountedItemList
+                  : itemController.reviewedItemList,
             ),
           )))),
         );

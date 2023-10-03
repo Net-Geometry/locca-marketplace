@@ -73,10 +73,12 @@ class HomeScreen extends StatefulWidget {
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy) {
       Get.find<ItemController>().getBasicMedicine(reload, false);
-      Get.find<ItemController>().getCommonConditions(false);
+      await Get.find<ItemController>().getCommonConditions(false);
+      if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
+        Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
+      }
     }
-    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)
-    ) {
+    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)) {
       Get.find<FlashSaleController>().getFlashSale(reload, false);
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
@@ -292,13 +294,17 @@ class _HomeScreenState extends State<HomeScreen> {
 
                       Padding(
                         padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),
-                        child: Row(children: [
-                          Expanded(child: Text(
-                            '${Get.find<StoreController>().storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
-                          )),
-                          const FilterView(),
-                        ]),
+                        child: GetBuilder<StoreController>(
+                          builder: (storeController) {
+                            return Row(children: [
+                              Expanded(child: Text(
+                                '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                              )),
+                              const FilterView(),
+                            ]);
+                          }
+                        ),
                       ),
 
                       GetBuilder<StoreController>(builder: (storeController) {

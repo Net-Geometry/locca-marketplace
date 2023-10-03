@@ -49,16 +49,15 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
     await Get.find<OrderController>().trackOrder(widget.orderId.toString(), reload ? null : widget.orderModel, false, contactNumber: widget.contactNumber).then((value) {
       if(widget.fromOfflinePayment) {
         Future.delayed(const Duration(seconds: 2), () => showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId)));
-        // showAnimatedDialog(context, OfflineSuccessDialog(orderId: widget.orderId));
       }
     });
-    Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
+    Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(), contactNumber: widget.contactNumber);
     Get.find<OrderController>().getOrderDetails(widget.orderId.toString());
   }
 
   void _startApiCall(){
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
-      Get.find<OrderController>().timerTrackOrder(widget.orderId.toString());
+      Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(), contactNumber: widget.contactNumber);
     });
   }
 
@@ -158,6 +157,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double subTotal = itemsPrice + addOns;
           double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge;
 
+          print('-----check order details : ${orderController.orderDetails != null } && ${order != null}');
           return orderController.orderDetails != null && order != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(
               height: 64,
@@ -261,7 +261,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                 margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 onPressed: () async{
                   _timer?.cancel();
-                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id));
+                  await Get.toNamed(RouteHelper.getOrderTrackingRoute(order.id, widget.contactNumber));
                   _startApiCall();
                 },
               ),

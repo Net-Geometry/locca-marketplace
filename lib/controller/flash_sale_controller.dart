@@ -29,6 +29,7 @@ class FlashSaleController extends GetxController implements GetxService {
   }
 
   Future<void> getFlashSale(bool reload, bool notify) async {
+    print('-----flash call');
     if(_flashSaleModel == null || reload) {
       _flashSaleModel = null;
     }

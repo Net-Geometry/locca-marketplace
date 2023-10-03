@@ -18,9 +18,10 @@ class _CommonConditionViewState extends State<CommonConditionView> {
   void initState() {
     super.initState();
 
-    if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
-      Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
-    }
+    // if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
+    //   print('--------condition id : ${Get.find<ItemController>().commonConditions![0].id!}');
+    //   Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
+    // }
   }
 
   @override
@@ -49,13 +50,25 @@ class _CommonConditionViewState extends State<CommonConditionView> {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) {
                         bool isSelected = itemController.selectedCommonCondition == index;
+                        double width = double.parse(itemController.commonConditions![index].name!.length.toString()) * 5;
                         return InkWell(
                           onTap: () => itemController.selectCommonCondition(index),
                           child: Padding(
                             padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                            child: Text(
-                              '${itemController.commonConditions![index].name}',
-                              style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                            child: Column(
+                              children: [
+                                Text(
+                                  '${itemController.commonConditions![index].name}',
+                                  style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                                ),
+                                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                isSelected ? Container(
+                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
+                                  height: 2, width: width,
+                                  color: Theme.of(context).primaryColor,
+                                ) : const SizedBox(),
+                              ],
                             ),
                           ),
                         );

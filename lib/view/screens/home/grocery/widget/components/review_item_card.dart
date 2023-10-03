@@ -37,73 +37,76 @@ class ReviewItemCard extends StatelessWidget {
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
         ),
-        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: InkWell(
+          onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          Expanded(
-            flex: 5,
-            child: Stack(children: [
-              Padding(
-                padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall),
-                child: ClipRRect(
-                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-                  child: CustomImage(
-                    placeholder: Images.placeholder,
-                    image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
-                        '/${item!.image}',
-                    fit: BoxFit.cover, width: double.infinity, height: double.infinity,
+            Expanded(
+              flex: 5,
+              child: Stack(children: [
+                Padding(
+                  padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall),
+                  child: ClipRRect(
+                    borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                    child: CustomImage(
+                      placeholder: Images.placeholder,
+                      image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}'
+                          '/${item!.image}',
+                      fit: BoxFit.cover, width: double.infinity, height: double.infinity,
+                    ),
                   ),
                 ),
-              ),
 
-              AddFavouriteView(
-                item: item!,
-              ),
+                AddFavouriteView(
+                  item: item!,
+                ),
 
-              DiscountTag(
-                discount: Get.find<ItemController>().getDiscount(item!),
-                discountType: Get.find<ItemController>().getDiscountType(item!),
-              ),
-            ],
-            ),
-          ),
-
-          Expanded(
-            flex: 4,
-            child: Padding(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              child: Column(
-                crossAxisAlignment: isFeatured ? CrossAxisAlignment.start : CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text(item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-
-                Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
-
-                Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
-                  Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                  Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-                ]),
-
-                Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
-                  Flexible(child: Text(
-                      PriceConverter.convertPrice(23),
-                      style: robotoRegular.copyWith(
-                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                        decoration: TextDecoration.lineThrough,
-                      ))),
-                  const SizedBox(width: Dimensions.paddingSizeExtraSmall ),
-
-                  Text(
-                    PriceConverter.convertPrice(40, discount: 23, discountType: ""),
-                    style: robotoMedium, textDirection: TextDirection.ltr,
-                  ),
-                ]),
+                DiscountTag(
+                  discount: Get.find<ItemController>().getDiscount(item!),
+                  discountType: Get.find<ItemController>().getDiscountType(item!),
+                ),
               ],
               ),
             ),
-          ),
-        ]),
+
+            Expanded(
+              flex: 4,
+              child: Padding(
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: Column(
+                  crossAxisAlignment: isFeatured ? CrossAxisAlignment.start : CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Text(item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+
+                  Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
+
+                  Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+                    Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                    Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                  ]),
+
+                  Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+                    Flexible(child: Text(
+                        PriceConverter.convertPrice(23),
+                        style: robotoRegular.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                          decoration: TextDecoration.lineThrough,
+                        ))),
+                    const SizedBox(width: Dimensions.paddingSizeExtraSmall ),
+
+                    Text(
+                      PriceConverter.convertPrice(40, discount: 23, discountType: ""),
+                      style: robotoMedium, textDirection: TextDirection.ltr,
+                    ),
+                  ]),
+                ],
+                ),
+              ),
+            ),
+          ]),
+        ),
       ) : Container(
         width: 210, height: 285,
         decoration: BoxDecoration(

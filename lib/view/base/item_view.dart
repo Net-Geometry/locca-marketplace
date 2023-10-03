@@ -56,11 +56,11 @@ class _ItemsViewState extends State<ItemsView> {
       !isNull ? length > 0 ? GridView.builder(
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : Dimensions.paddingSizeLarge,
+          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
           childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.6)
               : widget.showTheme1Store ? 2
-              : ResponsiveHelper.isMobile(context) ? 2
+              : ResponsiveHelper.isMobile(context) ? widget.stores != null ? 2 : 3.8
               : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
         ),
@@ -85,10 +85,10 @@ class _ItemsViewState extends State<ItemsView> {
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           childAspectRatio: ResponsiveHelper.isDesktop(context) ? (1/0.7)
               : widget.showTheme1Store ? 2
-              : ResponsiveHelper.isMobile(context) ? 2
+              : ResponsiveHelper.isMobile(context) ? widget.stores != null ? 2 : 3.8
               : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
         ),

@@ -54,6 +54,7 @@ import 'package:sixam_mart/view/screens/location/map_screen.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/notification/notification_screen.dart';
 import 'package:sixam_mart/view/screens/onboard/onboarding_screen.dart';
+import 'package:sixam_mart/view/screens/order/guest_track_order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_details_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_screen.dart';
 import 'package:sixam_mart/view/screens/order/order_tracking_screen.dart';
@@ -152,6 +153,7 @@ class RouteHelper {
   static const String digitalPaymentScreen = '/digital-payment-screen';
   static const String offlinePaymentScreen = '/offline-payment-screen';
   static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
+  static const String guestTrackOrderScreen = '/guest-track-order-screen';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -213,7 +215,7 @@ class RouteHelper {
   static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {String? addFundUrl}
       ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
-  static String getOrderTrackingRoute(int? id) => '$orderTracking?id=$id';
+  static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
     String data = base64Encode(utf8.encode(jsonEncode(basicCampaignModel.toJson())));
     return '$basicCampaign?data=$data';
@@ -309,12 +311,12 @@ class RouteHelper {
     required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
   }) {
-    // String orderBody = base64Url.encode(utf8.encode(jsonEncode(placeOrderBody.toJson())));
     List<int> encoded = utf8.encode(jsonEncode(placeOrderBody.toJson()));
     String data = base64Encode(encoded);
     return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
+  static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
 
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
@@ -420,7 +422,7 @@ class RouteHelper {
         cartList: null, fromCart: Get.parameters['page'] == 'cart', storeId: Get.parameters['store-id'] != 'null' ? int.parse(Get.parameters['store-id']!) : null,
       )));
     }),
-    GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id']))),
+    GetPage(name: orderTracking, page: () => getRoute(OrderTrackingScreen(orderID: Get.parameters['id'], contactNumber: Get.parameters['number'],))),
     GetPage(name: basicCampaign, page: () {
       BasicCampaignModel data = BasicCampaignModel.fromJson(jsonDecode(utf8.decode(base64Decode(Get.parameters['data']!.replaceAll(' ', '+')))));
       return getRoute(CampaignScreen(campaign: data));
@@ -541,6 +543,9 @@ class RouteHelper {
     },
     ),
     GetPage(name: flashSaleDetailsScreen, page: () => FlashSaleDetailsScreen(id: int.parse(Get.parameters['id']!))),
+    GetPage(name: guestTrackOrderScreen, page: () => GuestTrackOrderScreen(
+      orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
+    )),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

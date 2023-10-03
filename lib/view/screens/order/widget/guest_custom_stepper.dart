@@ -23,6 +23,7 @@ class GuestCustomStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('-------complete is  : $isComplete');
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
       if(haveTopBar) Stack(

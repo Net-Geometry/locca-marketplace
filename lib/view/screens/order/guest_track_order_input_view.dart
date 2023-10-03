@@ -7,11 +7,12 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/screens/order/order_screen.dart';
+
 class GuestTrackOrderInputView extends StatefulWidget {
   const GuestTrackOrderInputView({Key? key}) : super(key: key);
 
@@ -87,9 +88,9 @@ class _GuestTrackOrderInputViewState extends State<GuestTrackOrderInputView> {
                 }else if (!phoneValid.isValid) {
                   showCustomSnackBar('invalid_phone_number'.tr);
                 } else {
-                  orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode).then((response) {
+                  orderController.trackOrder(orderId, null, false, contactNumber: numberWithCountryCode, fromGuestInput: true).then((response) {
                     if(response!.isSuccess) {
-                      Get.off(() => OrderScreen(orderId: orderId));
+                      Get.toNamed(RouteHelper.getGuestTrackOrderScreen(orderId, numberWithCountryCode));
                     }
                   });
                 }

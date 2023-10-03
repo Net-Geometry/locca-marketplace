@@ -82,8 +82,8 @@ class CartRepo{
     );
   }
 
-  Future<Response> removeCartItemOnline(int cartId) async {
-    return apiClient.deleteData('${AppConstants.removeItemCartUri}?cart_id=$cartId');
+  Future<Response> removeCartItemOnline(int cartId, String? guestId) async {
+    return apiClient.deleteData('${AppConstants.removeItemCartUri}?cart_id=$cartId${guestId != null ? '&guest_id=$guestId' : ''}');
   }
 
   Future<Response> clearCartOnline() async {

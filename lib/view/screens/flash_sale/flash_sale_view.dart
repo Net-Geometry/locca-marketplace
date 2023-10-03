@@ -31,6 +31,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
       int stock = 0;
       int remaining = 0;
       if(flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) {
+        print('========flash  : ${flashSaleController.flashSaleModel!.activeProducts}');
         item = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].item;
         stock = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].stock!;
         int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;

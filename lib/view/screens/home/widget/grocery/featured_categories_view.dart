@@ -46,7 +46,7 @@ class FeaturedCategoriesView extends StatelessWidget {
                   Text('featured_categories'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                   const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                  Container(
+                  SizedBox(
                     height: 35,
                     child: ListView.builder(
                       itemCount: categoryList.length,

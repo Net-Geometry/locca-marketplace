@@ -8,14 +8,13 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/order/guest_track_order_input_view.dart';
-import 'package:sixam_mart/view/screens/order/widget/guest_track_order_view.dart';
+import 'package:sixam_mart/view/screens/order/guest_track_order_screen.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class OrderScreen extends StatefulWidget {
-  final String? orderId;
-  const OrderScreen({Key? key, this.orderId}) : super(key: key);
+  const OrderScreen({Key? key}) : super(key: key);
 
   @override
   OrderScreenState createState() => OrderScreenState();
@@ -45,16 +44,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
-      appBar: CustomAppBar(
-          title: 'my_orders'.tr, /*backButton: (ResponsiveHelper.isDesktop(context) && widget.orderId != null), */
-          onBackPressed: (!ResponsiveHelper.isDesktop(context) && widget.orderId == null) ? null : () {
-            if(ResponsiveHelper.isDesktop(context)) {
-              Get.back();
-            } else if (!_isLoggedIn && widget.orderId != null) {
-              Get.toNamed(RouteHelper.getInitialRoute());
-            }
-        },
-      ),
+      appBar: CustomAppBar(title: 'my_orders'.tr, backButton: ResponsiveHelper.isDesktop(context)),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       body:  GetBuilder<OrderController>(
         builder: (orderController) {
@@ -104,9 +94,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
               ],
             )),
 
-          ])
-              : widget.orderId != null ? GuestTrackOrderView(orderId: widget.orderId!)
-              : const GuestTrackOrderInputView();
+          ]) : const GuestTrackOrderInputView();
         },
       ),
     );
