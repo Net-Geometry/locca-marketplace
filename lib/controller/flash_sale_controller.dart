@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -40,6 +41,7 @@ class FlashSaleController extends GetxController implements GetxService {
       Response response = await flashSaleRepo.getFlashSale();
       if (response.statusCode == 200) {
         _flashSaleModel = FlashSaleModel.fromJson(response.body);
+        print('-fffff------> ${jsonEncode(_flashSaleModel)} / $_flashSaleModel');
 
         if(_flashSaleModel!.endDate != null) {
           DateTime endTime = DateFormat("yyyy-MM-dd").parse(_flashSaleModel!.endDate!).add(const Duration(days: 1));

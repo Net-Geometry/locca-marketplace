@@ -62,6 +62,7 @@ class ReviewItemCard extends StatelessWidget {
                 ),
 
                 DiscountTag(
+                  isFloating: true,
                   discount: Get.find<ItemController>().getDiscount(item!),
                   discountType: Get.find<ItemController>().getDiscountType(item!),
                 ),
@@ -137,6 +138,7 @@ class ReviewItemCard extends StatelessWidget {
               ),
 
               DiscountTag(
+                isFloating: true,
                 discount: Get.find<ItemController>().getDiscount(item!),
                 discountType: Get.find<ItemController>().getDiscountType(item!),
               ),
@@ -155,7 +157,7 @@ class ReviewItemCard extends StatelessWidget {
                         decoration: BoxDecoration(
                           borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusDefault), topRight: Radius.circular(Dimensions.radiusDefault)),
                           color: Theme.of(context).cardColor,
-                          boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.2), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                          boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
                         ),
                         child: isFood ? Column(
                           crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

@@ -18,7 +18,7 @@ import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/note_prescription_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_view.dart';
 
-class WebBottomSection extends StatelessWidget {
+class BottomSection extends StatelessWidget {
   final OrderController orderController;
   final double total;
   final Module module;
@@ -39,7 +39,7 @@ class WebBottomSection extends StatelessWidget {
   final  double price;
   final double addOns;
   final Widget? checkoutButton;
-  const WebBottomSection({Key? key, required this.orderController, required this.total, required this.module, required this.subTotal, required this.discount, required this.couponController, required this.taxIncluded, required this.tax, required this.deliveryCharge, required this.storeController, required this.locationController, required this.todayClosed, required this.tomorrowClosed, required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price, required this.addOns, this.checkoutButton}) : super(key: key);
+  const BottomSection({Key? key, required this.orderController, required this.total, required this.module, required this.subTotal, required this.discount, required this.couponController, required this.taxIncluded, required this.tax, required this.deliveryCharge, required this.storeController, required this.locationController, required this.todayClosed, required this.tomorrowClosed, required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price, required this.addOns, this.checkoutButton}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

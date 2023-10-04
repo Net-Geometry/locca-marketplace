@@ -133,7 +133,7 @@ class ModuleView extends StatelessWidget {
 
       const PopularStoreView(isPopular: false, isFeatured: true),
 
-      const SizedBox(height: 30),
+      const SizedBox(height: 120),
 
     ]);
   }

@@ -18,12 +18,14 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/base/new_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 class StoreCard extends StatelessWidget {
   final Store store;
-  const StoreCard({Key? key, required this.store, }) : super(key: key);
+  final bool? isNewStore;
+  const StoreCard({Key? key, required this.store, this.isNewStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +57,7 @@ class StoreCard extends StatelessWidget {
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 0, blurRadius: 5, offset: const Offset(0, 1))] : null,
+            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 0, blurRadius: 10, offset: const Offset(0, 1))] : null,
           ),
           child: Stack(children: [
 
@@ -66,7 +68,7 @@ class StoreCard extends StatelessWidget {
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     child: CustomImage(
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}''/${store.logo}',
                       height: 50, width: 50, fit: BoxFit.cover,
@@ -106,9 +108,9 @@ class StoreCard extends StatelessWidget {
                         Icon(Icons.storefront, size: 15, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Expanded(
+                        Flexible(
                           child: Text(store.address ?? '',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
                             maxLines: 1, overflow: TextOverflow.ellipsis,
                           ),
                         ),
@@ -167,17 +169,7 @@ class StoreCard extends StatelessWidget {
           ]),
         ),
 
-        Positioned(
-          top: 5, left: 0,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 7),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-              color: Theme.of(context).primaryColor,
-            ),
-            child: Text('new'.tr, style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
-          ),
-        ),
+       isNewStore! ? const NewTag() : const SizedBox(),
       ]),
     );
   }

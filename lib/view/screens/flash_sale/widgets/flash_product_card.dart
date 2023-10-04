@@ -132,15 +132,24 @@ class FlashProductCard extends StatelessWidget {
                     Text('$remaining ${'item'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                   ]),
 
-                  SizedBox(
-                    width: Get.width,
-                    child: LinearProgressIndicator(
-                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-                      minHeight: ResponsiveHelper.isDesktop(context) ? 3 : 12,
-                      value: remaining / stock,
-                      valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-                      backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),
-                    ),
+                  Stack(
+                    children: [
+                      SizedBox(
+                        width: Get.width,
+                        child: LinearProgressIndicator(
+                          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                          minHeight: ResponsiveHelper.isDesktop(context) ? 3 : 12,
+                          value: remaining / stock,
+                          valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+                          backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),
+                        ),
+                      ),
+
+                      Align(
+                        alignment: Alignment.center,
+                        child: Text('${'sold'.tr} $remaining/$sold', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
+                      )
+                    ],
                   ),
                 ],
               ),

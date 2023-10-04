@@ -23,12 +23,14 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
   final SwiperController swiperController = SwiperController();
 
   late PageController _pageController;
-  final int _currentPage = 1;
+  int _currentPage = 1;
 
   @override
   void initState() {
     super.initState();
-    //_currentPage = Get.find<ItemController>().recommendedItemList!.length > 1 ? 1: 0;
+    if(Get.find<ItemController>().recommendedItemList != null){
+      _currentPage = Get.find<ItemController>().recommendedItemList!.length > 1 ? 1: 0;
+    }
     _pageController = PageController(initialPage: _currentPage, viewportFraction: 0.8);
   }
 
@@ -127,10 +129,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
       padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
       child: Hero(
         tag: "image$index",
-        child: GestureDetector(
-          onTap: () {},
-          child: ItemThatYouLoveCard(item: item),
-        ),
+        child: ItemThatYouLoveCard(item: item),
       ),
     );
   }

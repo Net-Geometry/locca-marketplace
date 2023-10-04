@@ -193,15 +193,15 @@ class PlaceOrderBody {
     }
     data['discount_amount'] = _discountAmount.toString();
     data['tax_amount'] = _taxAmount.toString();
-    data['address'] = _address!;
+    data['address'] = _address ?? '';
     if (_receiverDetails != null) {
       data['receiver_details'] = jsonEncode(_receiverDetails!.toJson());
     }
-    data['latitude'] = _latitude!;
-    data['longitude'] = _longitude!;
+    data['latitude'] = _latitude ?? '';
+    data['longitude'] = _longitude ?? '';
     data['contact_person_name'] = _contactPersonName!;
     data['contact_person_number'] = _contactPersonNumber!;
-    data['address_type'] = _addressType!;
+    data['address_type'] = _addressType ?? '';
     if (_parcelCategoryId != null) {
       data['parcel_category_id'] = _parcelCategoryId!;
     }

@@ -10,17 +10,18 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/view/screens/home/web/web_new/web_new_on_view.dart';
 
 class NewOnMartView extends StatelessWidget {
   final bool isPharmacy;
   final bool isShop;
-  final bool? isNewStore;
+  final bool isNewStore;
   const NewOnMartView({Key? key, required this.isPharmacy, required this.isShop, this.isNewStore = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? storeList = (isNewStore! || isPharmacy || isShop) ? storeController.latestStoreList : storeController.popularStoreList;
+      List<Store>? storeList = (isNewStore || isPharmacy || isShop) ? storeController.latestStoreList : storeController.popularStoreList;
 
       return storeList != null ? storeList.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -45,11 +46,11 @@ class NewOnMartView extends StatelessWidget {
                 itemBuilder: (context, index){
                   return Padding(
                     padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
-                    child: StoreCardWithDistance(store: storeList[index]),
+                    child: StoreCardWithDistance(store: storeList[index], isNewStore: isNewStore),
                   );
                 }),
           ) : SizedBox(
-            height: 130,
+            height: 140,
             child: ListView.builder(
               controller: ScrollController(),
               physics: const BouncingScrollPhysics(),
@@ -59,13 +60,13 @@ class NewOnMartView extends StatelessWidget {
               itemBuilder: (context, index){
                 return Padding(
                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
-                  child: StoreCard(store: storeList[index]),
+                  child: StoreCard(store: storeList[index], isNewStore: isNewStore),
                 );
               },
             ),
           ),
         ]),
-      ) : const SizedBox.shrink() : PopularStoreShimmer(storeController: storeController);
+      ) : const SizedBox.shrink() : const WebNewOnShimmerView();
     });
   }
 }

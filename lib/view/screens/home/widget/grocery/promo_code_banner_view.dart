@@ -61,7 +61,7 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
                         Text(
                             couponController.couponList![itemIndex].title ?? '',
                             textAlign: TextAlign.center,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.4)),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.8)),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -69,7 +69,7 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
                           color: Theme.of(context).primaryColor,
                           strokeWidth: 1,
                           strokeCap: StrokeCap.butt,
-                          dashPattern: const [8, 5],
+                          dashPattern: const [5, 5],
                           padding: const EdgeInsets.all(0),
                           borderType: BorderType.RRect,
                           radius: const Radius.circular(50),
@@ -86,10 +86,10 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
                               decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(50)),
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                                Icon(Icons.copy, color: Theme.of(context).primaryColor.withOpacity(0.3), size: 16),
+                                Icon(Icons.copy, color: Theme.of(context).primaryColor, size: 16),
                                 const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                Text(couponController.couponList![itemIndex].code ?? '', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor.withOpacity(0.3), fontSize: Dimensions.fontSizeSmall)),
+                                Text(couponController.couponList![itemIndex].code ?? '', style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
                               ]),
                             ),
                           ),

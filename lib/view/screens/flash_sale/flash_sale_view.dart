@@ -35,7 +35,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
         int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;
         remaining = stock - sold;
       }
-      return (flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) ?  Container(
+      return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ?  Container(
         width: Get.width,
         margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
@@ -63,7 +63,9 @@ class _FlashSaleViewState extends State<FlashSaleView> {
             ]),
           ),
 
-          flashSaleController.flashSaleModel!.activeProducts != null ? FlashSaleCard(activeProducts: flashSaleController.flashSaleModel!.activeProducts!) : const SizedBox(),
+          flashSaleController.flashSaleModel!.activeProducts != null
+              ? FlashSaleCard(activeProducts: flashSaleController.flashSaleModel!.activeProducts!)
+              : const SizedBox(),
 
           Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -119,8 +121,9 @@ class _FlashSaleViewState extends State<FlashSaleView> {
             ),
           ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
-        ]),
-      ) : const FlashSaleShimmerView();
+          ],
+        ),
+      ) : const SizedBox() : const FlashSaleShimmerView();
     });
   }
 }

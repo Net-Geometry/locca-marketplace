@@ -182,8 +182,8 @@ class StoreCardWidget extends StatelessWidget {
   }
 }
 
-class WebStoreCardShimmer extends StatelessWidget {
-  const WebStoreCardShimmer({Key? key}) : super(key: key);
+class StoreCardShimmer extends StatelessWidget {
+  const StoreCardShimmer({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

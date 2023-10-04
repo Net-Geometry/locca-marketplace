@@ -643,7 +643,10 @@ class ItemController extends GetxController implements GetxService {
             '', null, Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? [] : null,
             1, [], [], [], 'Item',
         );
-        if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null
+        if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && item.stock! <= 0){
+          showCustomSnackBar('out_of_stock'.tr);
+        }
+        else if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null
             ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
           Get.dialog(ConfirmationDialog(
             icon: Images.warning,
