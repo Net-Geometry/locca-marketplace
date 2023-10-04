@@ -84,6 +84,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     Get.find<BannerController>().setCurrentIndex(0, false);
+    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
 
     return Stack(clipBehavior: Clip.none, children: [
 
@@ -157,7 +158,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebBestReviewItemBannerView() : const WebItemThatYouLoveView(),
 
-            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebItemThatYouLoveForShop() : const WebCouponBannerView(),
+            (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebItemThatYouLoveForShop() : isLoggedIn ? const WebCouponBannerView() : const SizedBox(),
 
             (isPharmacy || isFood) ? const SizedBox() : isShop ? const WebNewOnView() : const WebNewOnMartView(),
 

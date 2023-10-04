@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
@@ -35,9 +36,13 @@ class _CommonConditionViewState extends State<CommonConditionView> {
             decoration: BoxDecoration(
               color: Theme.of(context).primaryColor.withOpacity(0.1),
             ),
-            child: Column(children: [
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Padding(
-                padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault),
+                padding: EdgeInsets.only(
+                  top: Dimensions.paddingSizeDefault,
+                  left: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                  right: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                ),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                   const SizedBox(height: Dimensions.paddingSizeDefault),

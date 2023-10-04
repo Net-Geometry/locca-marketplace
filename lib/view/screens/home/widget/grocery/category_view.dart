@@ -39,7 +39,7 @@ class CategoryView extends StatelessWidget {
                       scrollDirection: Axis.horizontal,
                       itemBuilder: (context, index) {
                         return Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 1, vertical: Dimensions.paddingSizeDefault),
+                          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeDefault),
                           child: InkWell(
                             onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                               categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
@@ -47,12 +47,8 @@ class CategoryView extends StatelessWidget {
                             child: SizedBox(
                               width: 80,
                               child: Column(children: [
-                                Container(
+                                SizedBox(
                                   height: 75, width: 75,
-                                  margin: EdgeInsets.only(
-                                    left: index == 0 ? 0 : Dimensions.paddingSizeExtraSmall,
-                                    right: Dimensions.paddingSizeExtraSmall,
-                                  ),
                                   child: Stack(children: [
                                     ClipRRect(
                                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
@@ -129,11 +125,11 @@ class PharmacyCategoryView extends StatelessWidget {
           physics: const BouncingScrollPhysics(),
           shrinkWrap: true,
           scrollDirection: Axis.horizontal,
-          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+          padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
           itemCount: categoryController.categoryList!.length,
           itemBuilder: (context, index) {
             return Padding(
-              padding: EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, right: index == categoryController.categoryList!.length - 1 ? Dimensions.paddingSizeDefault : 0),
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeDefault),
               child: InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                   categoryController.categoryList![index].id, categoryController.categoryList![index].name!,
@@ -195,11 +191,11 @@ class FoodCategoryView extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             shrinkWrap: true,
             scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+            padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
             itemCount: categoryController.categoryList!.length,
             itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                 child: InkWell(
                   onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                     categoryController.categoryList![index].id, categoryController.categoryList![index].name!,

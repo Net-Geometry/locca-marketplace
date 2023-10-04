@@ -135,10 +135,11 @@ class _WebFeaturedCategoriesViewState extends State<WebFeaturedCategoriesView> {
                         itemCount: products.length,
                         shrinkWrap: true,
                         physics: const BouncingScrollPhysics(),
+                        padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) {
                           return Padding(
-                            padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeLarge),
+                            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                             child: ReviewItemCard(
                               isFeatured: true,
                               item: products[index],
@@ -172,8 +173,39 @@ class _WebFeaturedCategoriesViewState extends State<WebFeaturedCategoriesView> {
 
               ]),
             ),
-          ) : const MedicineCardShimmer();
+          ) : const WebFeaturedCategoriesShimmerView();
         }
+    );
+  }
+}
+
+class WebFeaturedCategoriesShimmerView extends StatelessWidget {
+  const WebFeaturedCategoriesShimmerView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor.withOpacity(0.1),
+        ),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
+            child: Column(children: [
+              Text('featured_categories'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              const SizedBox(
+                height: 35,
+              ),
+            ]),
+          ),
+
+          const MedicineCardShimmer()
+        ]),
+      ),
     );
   }
 }

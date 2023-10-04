@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -201,66 +202,72 @@ class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
 
     return Stack(children: [
 
-        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-          SizedBox(
-            height: 170, width: Get.width,
-            child: widget.categoryController.categoryList != null ? ListView.builder(
-              controller: scrollController,
-              physics: const BouncingScrollPhysics(),
-              shrinkWrap: true,
-              scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-              itemCount: widget.categoryController.categoryList!.length,
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
-                  child: InkWell(
-                    onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
-                      widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
-                    )),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    child: Container(
-                      width: 100,
-                      decoration: BoxDecoration(
-                        borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            Theme.of(context).primaryColor.withOpacity(0.3),
-                            Theme.of(context).cardColor.withOpacity(0.3),
-                          ],
-                        ),
-                      ),
-                      child: Column(children: [
-
-                        ClipRRect(
+            SizedBox(
+              height: 170, width: Get.width,
+              child: widget.categoryController.categoryList != null ? ListView.builder(
+                controller: scrollController,
+                physics: const BouncingScrollPhysics(),
+                shrinkWrap: true,
+                scrollDirection: Axis.horizontal,
+                itemCount: widget.categoryController.categoryList!.length,
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: EdgeInsets.only(
+                      bottom: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall,
+                      left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                      right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                    ),
+                    child: InkWell(
+                      onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
+                        widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
+                      )),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                      child: Container(
+                        width: 100,
+                        decoration: BoxDecoration(
                           borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
-                            height: 80, width: double.infinity, fit: BoxFit.cover,
+                          gradient: LinearGradient(
+                            begin: Alignment.topCenter,
+                            end: Alignment.bottomCenter,
+                            colors: [
+                              Theme.of(context).primaryColor.withOpacity(0.3),
+                              Theme.of(context).cardColor.withOpacity(0.3),
+                            ],
                           ),
                         ),
-                        const SizedBox(height: Dimensions.paddingSizeSmall),
+                        child: Column(children: [
 
-                        Expanded(child: Text(
-                          widget.categoryController.categoryList![index].name!,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
-                          maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-                        )),
-                      ]),
+                          ClipRRect(
+                            borderRadius: const BorderRadius.only(topLeft: Radius.circular(100), topRight: Radius.circular(100)),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
+                              height: 80, width: double.infinity, fit: BoxFit.cover,
+                            ),
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                          Expanded(child: Text(
+                            widget.categoryController.categoryList![index].name!,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).textTheme.bodyMedium!.color),
+                            maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
+                          )),
+                        ]),
+                      ),
                     ),
-                  ),
-                );
-              },
-            ) : WebPharmacyShimmerView(categoryController: widget.categoryController),
-          ),
-        ]),
+                  );
+                },
+              ) : WebPharmacyShimmerView(categoryController: widget.categoryController),
+            ),
+          ]),
+        ),
 
       if(showForwardButton)
         Positioned(
-          top: 60, right: 0,
+          top: 75, right: 0,
           child: ArrowIconButton(
             onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                 duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -269,7 +276,7 @@ class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
 
       if(showBackButton)
         Positioned(
-          top: 60, left: 0,
+          top: 75, left: 0,
           child: ArrowIconButton(
             onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
                 duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -343,11 +350,14 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
               physics: const BouncingScrollPhysics(),
               shrinkWrap: true,
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
               itemCount: widget.categoryController.categoryList!.length,
               itemBuilder: (context, index) {
                 return Padding(
-                  padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
+                  padding: EdgeInsets.only(
+                    bottom: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall,
+                    left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                    right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                  ),
                   child: InkWell(
                     onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                       widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
@@ -415,11 +425,14 @@ class WebFoodCategoryShimmer extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
       itemCount: 10,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
+          padding: EdgeInsets.only(
+            bottom: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall,
+            left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+            right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+          ),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: true,
@@ -500,11 +513,14 @@ class WebPharmacyShimmerView extends StatelessWidget {
       physics: const NeverScrollableScrollPhysics(),
       shrinkWrap: true,
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
-      itemCount: 10,
+      itemCount: 12,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, left: index == 0 ? 0 : Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
+          padding: EdgeInsets.only(
+            bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+            left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+            right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+          ),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: true,

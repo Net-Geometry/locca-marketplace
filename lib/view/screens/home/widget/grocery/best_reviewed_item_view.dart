@@ -39,11 +39,11 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
             controller: scrollController,
             scrollDirection: Axis.horizontal,
             physics: const BouncingScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
+            padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
             itemCount: reviewItemList.length,
             itemBuilder: (context, index) {
               return Padding(
-                padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                 child: InkWell(
                   onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
                   child: ReviewItemCard(
@@ -67,11 +67,11 @@ class BestReviewItemShimmer extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       physics: const BouncingScrollPhysics(),
-      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
       itemCount: 8,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: true,

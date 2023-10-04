@@ -7,13 +7,14 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class AddFavouriteView extends StatelessWidget {
   final Item item;
-  final double top, right;
-  const AddFavouriteView({Key? key, required this.item, this.top = 15, this.right = 15}) : super(key: key);
+  final double? top, right;
+  final double? left;
+  const AddFavouriteView({Key? key, required this.item, this.top = 15, this.right = 15, this.left}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: top, right: right,
+      top: top, right: right, left: left,
       child: GetBuilder<WishListController>(builder: (wishController) {
         bool isWished = wishController.wishItemIdList.contains(item.id);
         return InkWell(

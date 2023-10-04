@@ -80,10 +80,10 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                           ),
 
                           isSelected ? Container(
-                            height: 10, width: 25,
+                            height: 15, width: 25,
                             decoration: BoxDecoration(
-                              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(Dimensions.radiusExtraLarge)),
-                              color: Theme.of(context).cardColor,
+                              borderRadius: const BorderRadius.vertical(bottom: Radius.circular(50)),
+                              color: Theme.of(context).cardColor
                             ),
                             padding: const EdgeInsets.only(bottom: 4),
                             child: Container(
@@ -109,11 +109,11 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                 child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                   itemCount: products.length,
                   itemBuilder: (context, index) {
                     return Padding(
-                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                       child: MedicineItemCard(item: products[index]),
                     );
                   },

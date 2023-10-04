@@ -182,6 +182,7 @@ class StoreCardWidget extends StatelessWidget {
   }
 }
 
+
 class StoreCardShimmer extends StatelessWidget {
   const StoreCardShimmer({Key? key}) : super(key: key);
 

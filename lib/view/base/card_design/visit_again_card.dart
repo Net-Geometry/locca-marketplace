@@ -30,7 +30,7 @@ class VisitAgainCard extends StatelessWidget {
       },
       child: Stack(children: [
         Container(
-          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeSmall),
+          margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             color: Theme.of(context).cardColor,

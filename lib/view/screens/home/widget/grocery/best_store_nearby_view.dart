@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -75,11 +76,11 @@ class BestStoreNearbyView extends StatelessWidget {
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                 itemCount: storeList.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall),
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                     child: StoreCard(store: storeList[index]),
                   );
                 },
@@ -127,7 +128,7 @@ class BestStoreNearbyView extends StatelessWidget {
                     child: ListView.builder(
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                       itemCount: storeList.length,
                       itemBuilder: (context, index) {
                         double distance = Get.find<LocationController>().getRestaurantDistance(
@@ -135,7 +136,7 @@ class BestStoreNearbyView extends StatelessWidget {
                         );
 
                         return Padding(
-                          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                           child: Stack(clipBehavior: Clip.none, children: [
                             InkWell(
                               onTap: () {
@@ -212,7 +213,9 @@ class BestStoreNearbyView extends StatelessWidget {
                               ),
                             ),
                             Positioned(
-                              top: -5, left: 15,
+                              top: -5,
+                              left: Get.find<LocalizationController>().isLtr ? 15 : null,
+                              right: Get.find<LocalizationController>().isLtr ? null : 15,
                               child: Container(
                                 height: 90, width: 95,
                                 decoration: BoxDecoration(
@@ -265,6 +268,8 @@ class BestStoreNearbyView extends StatelessWidget {
 
                             AddFavouriteView(
                               top: 40,
+                              left: Get.find<LocalizationController>().isLtr ? null : 15,
+                              right: Get.find<LocalizationController>().isLtr ? 15 : null,
                               item: Item(id: storeList[index].id),
                             ),
                           ]),
@@ -558,11 +563,11 @@ class BestStoreNearbyShimmer extends StatelessWidget {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         physics: const BouncingScrollPhysics(),
-        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
         itemCount: 10,
         itemBuilder: (context, index) {
           return Padding(
-            padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
             child: Stack(clipBehavior: Clip.none, children: [
               Shimmer(
                 duration: const Duration(seconds: 2),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -115,7 +116,7 @@ class StoreCard extends StatelessWidget {
                           ),
                         ),
 
-                      ]) : Text('${store.items?.length} items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                      ]) : Text('${store.items?.length}' ' ' 'items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
 
                     ]),
                   ),
@@ -163,13 +164,15 @@ class StoreCard extends StatelessWidget {
             ]),
 
             AddFavouriteView(
-              top: 0, right: 0,
+              top: 0,
+              left: Get.find<LocalizationController>().isLtr ? null : 0,
+              right: Get.find<LocalizationController>().isLtr ? 0 : null,
               item: Item(id: store.id),
             ),
           ]),
         ),
 
-       isNewStore! ? const NewTag() : const SizedBox(),
+        isNewStore! ? const NewTag() : const SizedBox(),
       ]),
     );
   }

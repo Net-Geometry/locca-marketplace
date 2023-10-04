@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -74,11 +75,14 @@ class _WebJustForYouViewState extends State<WebJustForYouView> {
               controller: scrollController,
               scrollDirection: Axis.horizontal,
               physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               itemCount: campaignController.itemCampaignList!.length,
               itemBuilder: (context, index) {
                 return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                  padding: EdgeInsets.only(
+                    bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                    left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                    right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                  ),
                   child: OnHover(
                     isItem: true,
                     child: InkWell(
@@ -148,11 +152,14 @@ class WebJustForYouShimmerView extends StatelessWidget {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             physics: const NeverScrollableScrollPhysics(),
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
             itemCount: 8,
             itemBuilder: (context, index) {
               return Padding(
-                padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                padding: EdgeInsets.only(
+                  bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                  left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                  right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                ),
                 child: Shimmer(
                   duration: const Duration(seconds: 2),
                   enabled: true,

@@ -87,7 +87,7 @@ class PopularStoreCard extends StatelessWidget {
                                     ],
                                   ),
                                   const SizedBox(width: Dimensions.paddingSizeDefault),
-                                  Text(store.items!.length.toString(), style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+                                  Text('${store.items!.length.toString()}' ' ' 'items'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
                                 ],
                               ),
                             ],

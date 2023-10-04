@@ -8,6 +8,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -27,6 +28,7 @@ class StoreCardWithDistance extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isPharmacy = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.pharmacy;
     double distance = Get.find<LocationController>().getRestaurantDistance(
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
@@ -98,7 +100,7 @@ class StoreCardWithDistance extends StatelessWidget {
                         const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                         Row(children: [
-                          const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),
+                          Icon(Icons.location_on_outlined, color: isPharmacy ? Colors.blue : Theme.of(context).primaryColor, size: 15),
                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                           Expanded(child: Text(
                             store.address ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
@@ -198,7 +200,7 @@ class StoreCardWithDistance extends StatelessWidget {
                       boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
                     ),
                     child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(store.avgRating.toString(), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                      Text(store.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                       const SizedBox(width: 3),
 
                       Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),

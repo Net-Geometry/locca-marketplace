@@ -1,10 +1,9 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -15,7 +14,6 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
@@ -25,7 +23,6 @@ import 'package:flutter/material.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
-import '../../../../base/not_available_widget.dart';
 
 class WebNewOnMartView extends StatefulWidget {
   const WebNewOnMartView({Key? key}) : super(key: key);
@@ -91,18 +88,22 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
             ),
 
             SizedBox(
-              height: 150, width: Get.width,
+              height: 160, width: Get.width,
               child: storeList != null ? ListView.builder(
                 controller: scrollController,
                 physics: const BouncingScrollPhysics(),
                 scrollDirection: Axis.horizontal,
-                itemCount: storeList.length > 10 ? 10 : storeList.length,
+                itemCount: storeList.length,
                 itemBuilder: (context, index){
                   double distance = Get.find<LocationController>().getRestaurantDistance(
                     LatLng(double.parse(storeList[index].latitude!), double.parse(storeList[index].longitude!)),
                   );
                   return Padding(
-                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeExtraSmall),
+                    padding: EdgeInsets.only(
+                      bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                      left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                      right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                    ),
                     child: InkWell(
                       onTap: () {
                         if(Get.find<SplashController>().moduleList != null) {
@@ -124,7 +125,7 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                           OnHover(
                             isItem: true,
                             child: Container(
-                              height: 150, width: 300,
+                              height: 160, width: 300,
                               padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
@@ -133,7 +134,7 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                               child: Column(children: [
 
                                 Expanded(
-                                    flex: 5,
+                                    flex: 6,
                                     child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                       ClipRRect(
@@ -220,7 +221,8 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                           ),
 
                           Positioned(
-                            top: 7, left: 0,
+                            top: 7, left: Get.find<LocalizationController>().isLtr ? 0 : null,
+                            right: Get.find<LocalizationController>().isLtr ? null : 0,
                             child: Container(
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: 2),
                               decoration: BoxDecoration(
@@ -232,6 +234,8 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                           ),
 
                           AddFavouriteView(
+                            left: Get.find<LocalizationController>().isLtr ? null : 15,
+                            right: Get.find<LocalizationController>().isLtr ? 15 : null,
                             item: Item(id: storeList[index].id),
                           ),
                         ],
@@ -277,11 +281,14 @@ class WebNewOnMartShimmer extends StatelessWidget {
       controller: ScrollController(),
       physics: const BouncingScrollPhysics(),
       scrollDirection: Axis.horizontal,
-      padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
       itemCount: 10,
       itemBuilder: (context, index){
         return Padding(
-          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, bottom: 5),
+          padding: EdgeInsets.only(
+            bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+            left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+            right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+          ),
           child: Container(
             height: 150, width: 300,
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),

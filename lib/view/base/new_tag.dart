@@ -4,13 +4,13 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class NewTag extends StatelessWidget {
-  final double top, left;
-  const NewTag({Key? key, this.top = 5, this.left = 3}) : super(key: key);
+  final double? top, left, right;
+  const NewTag({Key? key, this.top = 5, this.left = 3, this.right}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return Positioned(
-      top: top, left: left,
+      top: top, left: left, right: right,
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 7),
         decoration: BoxDecoration(

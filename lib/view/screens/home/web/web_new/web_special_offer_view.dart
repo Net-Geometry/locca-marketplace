@@ -89,11 +89,11 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                     controller: scrollController,
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                     itemCount: discountedItemList.length,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                         child: ItemCard(
                           item: discountedItemList[index],
                           isShop: widget.isShop,
@@ -165,11 +165,11 @@ class WebItemShimmerView extends StatelessWidget {
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                     itemCount: 6,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                         child: Container(
                           height: 285, width: 200,
                           decoration: BoxDecoration(

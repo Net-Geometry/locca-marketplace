@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
@@ -36,34 +37,44 @@ class _JustForYouViewState extends State<JustForYouView> {
             Padding(
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
               child: SizedBox(
-                height: 300, width: Get.width,
-                child: Swiper(
-                  itemCount: campaignController.itemCampaignList!.length,
-                  itemBuilder: (BuildContext context, int index) {
-                    return InkWell(
-                      onTap: () {
-                        Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
-                      },
-                      child: Container(
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          color: Theme.of(context).cardColor,
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
-                                '/${campaignController.itemCampaignList![index].image}',
-                            height: 300, width: 250,
+                width: Get.width,
+                child: Column(children: [
+                  Swiper(
+                    itemCount: campaignController.itemCampaignList!.length,
+                    itemBuilder: (BuildContext context, int index) {
+                      return InkWell(
+                        onTap: () {
+                          Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true);
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            color: Theme.of(context).cardColor,
+                          ),
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.campaignImageUrl}'
+                                  '/${campaignController.itemCampaignList![index].image}',
+                              fit: BoxFit.cover,
+                            ),
                           ),
                         ),
-                      ),
-                    );
-                  },
-                  itemWidth: 250,
-                  layout: SwiperLayout.STACK,
-                  axisDirection: AxisDirection.right,
-                ),
+                      );
+                    },
+                    itemWidth: 200,
+                    itemHeight: 200,
+                    layout: SwiperLayout.STACK,
+                    axisDirection: AxisDirection.right,
+                  ),
+
+                  /*const SizedBox(height: Dimensions.paddingSizeDefault),
+                  Row(children: [
+                    const SizedBox(width: Dimensions.paddingSizeDefault),
+                    Icon(Icons.arrow_back, color: Theme.of(context).disabledColor),
+                    Text('Swipe Left', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                  ]),*/
+                ]),
               ),
             ),
           ]),
@@ -95,7 +106,7 @@ class JustForYouShimmerView extends StatelessWidget {
             duration: const Duration(seconds: 2),
             enabled: true,
             child: SizedBox(
-              height: 300, width: Get.width,
+              height: 200, width: Get.width,
               child: Swiper(
                 itemCount: 3,
                 itemBuilder: (BuildContext context, int index) {
@@ -106,7 +117,7 @@ class JustForYouShimmerView extends StatelessWidget {
                     ),
                   );
                 },
-                itemWidth: 250,
+                itemWidth: 200,
                 layout: SwiperLayout.STACK,
                 axisDirection: AxisDirection.right,
               ),

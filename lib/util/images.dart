@@ -253,4 +253,6 @@ class Images {
   static const String findUsHere = 'assets/image/find_us_here.png';
   static const String bannerBg = 'assets/image/banner_bg.png';
   static const String couponOfferIcon = 'assets/image/coupon_offer_icon.png';
+  static const String promoCodeBg = 'assets/image/promo_code_bg.png';
+  static const String promoCodeBgWeb = 'assets/image/promo_code_bg_web.png';
 }

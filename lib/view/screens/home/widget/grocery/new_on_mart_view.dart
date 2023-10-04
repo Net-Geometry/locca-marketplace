@@ -41,11 +41,11 @@ class NewOnMartView extends StatelessWidget {
             child: ListView.builder(
                 physics: const BouncingScrollPhysics(),
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                 itemCount: storeList.length,
                 itemBuilder: (context, index){
                   return Padding(
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
                     child: StoreCardWithDistance(store: storeList[index], isNewStore: isNewStore),
                   );
                 }),

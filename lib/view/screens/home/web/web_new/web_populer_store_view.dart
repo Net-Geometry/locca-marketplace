@@ -129,9 +129,10 @@ class PopularStoreShimmer extends StatelessWidget {
       scrollDirection: Axis.horizontal,
       physics: const NeverScrollableScrollPhysics(),
       itemCount: 6,
+      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
       itemBuilder: (context, index) {
         return Padding(
-          padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+          padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: true,

@@ -131,11 +131,11 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                 itemCount: products.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                     child: MedicineItemCard(item: products[index]),
                   );
                 },
@@ -180,11 +180,11 @@ class MedicineCardShimmer extends StatelessWidget {
       child: ListView.builder(
         scrollDirection: Axis.horizontal,
         physics: const NeverScrollableScrollPhysics(),
-        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
         itemCount: 8,
         itemBuilder: (context, index) {
           return Padding(
-            padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
             child: Shimmer(
               duration: const Duration(seconds: 2),
               enabled: true,

@@ -37,9 +37,10 @@ class PopularStoreView extends StatelessWidget {
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
                 itemCount: storeList.length,
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                    padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
                     child: PopularStoreCard(
                       store: storeList[index],
                     ),

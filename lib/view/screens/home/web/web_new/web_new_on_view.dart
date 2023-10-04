@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -79,11 +80,15 @@ class _WebNewOnViewState extends State<WebNewOnView> {
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+              //padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               itemCount: storeList.length,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                  padding: EdgeInsets.only(
+                    bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                    left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                    right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                  ),
                   child: StoreCardWithDistance(store: storeList[index]),
                 );
               }),
@@ -129,11 +134,15 @@ class WebNewOnShimmerView extends StatelessWidget {
           child: ListView.builder(
               physics: const NeverScrollableScrollPhysics(),
               scrollDirection: fromAllStore ? Axis.vertical : Axis.horizontal,
-              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+              //padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
               itemCount: 5,
               itemBuilder: (context, index){
                 return Padding(
-                  padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                  padding: EdgeInsets.only(
+                    bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                    left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                    right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                  ),
                   child: Stack(children: [
                     Container(
                       width: 260,

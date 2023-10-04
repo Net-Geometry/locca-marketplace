@@ -8,7 +8,6 @@ import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class PromoCodeBannerView extends StatefulWidget {
@@ -48,6 +47,10 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
                   decoration: BoxDecoration(
                     color: Theme.of(context).primaryColor.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    image: const DecorationImage(
+                      image: AssetImage(Images.promoCodeBg),
+                      fit: BoxFit.cover,
+                    ),
                   ),
                   child: Row(children: [
                     Expanded(

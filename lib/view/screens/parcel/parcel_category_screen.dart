@@ -121,28 +121,31 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           ),
                         );
                       },
-                    ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                    ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: true),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    parcelController.whyChooseDetails != null ? GridView.builder(
-                      controller: ScrollController(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
-                        crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 80,
+                    parcelController.whyChooseDetails != null ? Container(
+                      color: Theme.of(context).primaryColor.withOpacity(0.02),
+                      child: GridView.builder(
+                        controller: ScrollController(),
+                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                          crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 80,
+                        ),
+                        itemCount: parcelController.whyChooseDetails!.banners!.length,
+                        shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return DeliverItemCard(
+                            image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',
+                            itemName: parcelController.whyChooseDetails!.banners![index].title!,
+                            description: parcelController.whyChooseDetails!.banners![index].shortDescription!,
+                          );
+                        },
                       ),
-                      itemCount: parcelController.whyChooseDetails!.banners!.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      itemBuilder: (context, index) {
-                        return DeliverItemCard(
-                          image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',
-                          itemName: parcelController.whyChooseDetails!.banners![index].title!,
-                          description: parcelController.whyChooseDetails!.banners![index].shortDescription!,
-                        );
-                      },
-                    ) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null),
+                    ) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: false),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     Align(
@@ -187,16 +190,22 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
-  const ParcelShimmer({Key? key, required this.isEnabled}) : super(key: key);
+  final bool isDeliveryItem;
+  const ParcelShimmer({Key? key, required this.isEnabled, required this.isDeliveryItem}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return GridView.builder(
-      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+      gridDelegate: isDeliveryItem ? SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
         mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 72,
+      ) : SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+        crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+        mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 80,
       ),
       itemCount: 7,
       shrinkWrap: true,

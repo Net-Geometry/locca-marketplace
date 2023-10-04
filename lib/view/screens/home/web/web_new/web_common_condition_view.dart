@@ -64,12 +64,13 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
       }
 
       return Container(
-          decoration: BoxDecoration(
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
+        decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           ),
-          child: Column(children: [
-            Padding(
+        child: Column(children: [
+          Padding(
               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge, horizontal: Dimensions.paddingSizeDefault),
               child: Row(children: [
                 Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
@@ -99,18 +100,18 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
               ]),
             ),
 
-            Stack(children: [
+          Stack(children: [
               SizedBox(
                 height: 250, width: Get.width,
                 child: itemController.conditionWiseProduct != null ? itemController.conditionWiseProduct!.isNotEmpty ? ListView.builder(
                   controller: scrollController,
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                  padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                   itemCount: itemController.conditionWiseProduct!.length,
                   itemBuilder: (context, index) {
                     return Padding(
-                      padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                      padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
                       child: MedicineItemCard(item: itemController.conditionWiseProduct![index]),
                     );
                   },
@@ -141,8 +142,8 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
 
             ]),
 
-          ]),
-        );
+        ]),
+      );
     });
   }
 }

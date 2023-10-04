@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -80,18 +81,22 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+                //padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                 itemCount: reviewItemList.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
-                    child: InkWell(
-                      onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
-                      child: ReviewItemCard(
-                        item: itemController.reviewedItemList![index],
-                      ),
+                    padding: EdgeInsets.only(
+                      bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                      left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                      right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                     ),
-                  );
+                    child: InkWell(
+                        onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
+                        child: ReviewItemCard(
+                          item: itemController.reviewedItemList![index],
+                        ),
+                      ),
+                    );
                 },
               ) : const WebBestReviewItemShimmer(),
             ),
@@ -134,7 +139,11 @@ class WebBestReviewItemShimmer extends StatelessWidget {
       itemCount: 8,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          padding: EdgeInsets.only(
+          bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+          left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+          right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+          ),
           child: Shimmer(
             duration: const Duration(seconds: 2),
             enabled: true,

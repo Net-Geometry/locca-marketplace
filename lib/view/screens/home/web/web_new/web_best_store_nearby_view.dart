@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -79,7 +80,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
       child: Column(children: [
 
         isPharmacy ? Padding(
-          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
           child: TitleWidget(
             title: 'featured_store'.tr,
             onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('featured')),
@@ -132,7 +133,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                       controller: scrollController,
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
-                      padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: isPharmacy ? 0 : Dimensions.paddingSizeDefault),
+                      //padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                       itemCount: storeList.length,
                       itemBuilder: (context, index) {
                         double distance = Get.find<LocationController>().getRestaurantDistance(
@@ -140,7 +141,11 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                         );
 
                         return Padding(
-                          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+                          padding: EdgeInsets.only(
+                            bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                            left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                            right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                          ),
                           child: OnHover(
                             isItem: true,
                             child: isPharmacy ? StoreCard(store: storeList[index]) : InkWell(
@@ -261,6 +266,8 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                                 ),
 
                                 AddFavouriteView(
+                                  left: Get.find<LocalizationController>().isLtr ? null : 15,
+                                  right: Get.find<LocalizationController>().isLtr ? 15 : null,
                                   item: Item(id: storeList[index].id),
                                 ),
 
@@ -277,7 +284,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
 
           if(showBackButton)
             Positioned(
-              top: 60, left: isPharmacy ? 0 : 45,
+              top: 60, left: isPharmacy ? 0 : Get.find<LocalizationController>().isLtr ? 45 : 0,
               child: ArrowIconButton(
                 isRight: false,
                 onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -287,7 +294,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
 
           if(showForwardButton)
             Positioned(
-              top: 60, right: 0,
+              top: 60, right: Get.find<LocalizationController>().isLtr ? 0 : 45,
               child: ArrowIconButton(
                 onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                     duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -311,11 +318,11 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       physics: const NeverScrollableScrollPhysics(),
-      padding: EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: isPharmacy ? 0 : Dimensions.paddingSizeDefault),
+      padding: EdgeInsets.only(left: isPharmacy ? 0 : Dimensions.paddingSizeDefault),
       itemCount: 8,
       itemBuilder: (context, index) {
         return Padding(
-          padding: EdgeInsets.only(left: index == 0 ? 0 : Dimensions.paddingSizeDefault),
+          padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
           child: Container(
             height: 160, width: 275,
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
