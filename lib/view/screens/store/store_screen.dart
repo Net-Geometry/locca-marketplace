@@ -584,7 +584,9 @@ class _StoreScreenState extends State<StoreScreen> {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 color: Theme.of(context).cardColor,
                 child: Column(children: [
+
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : StoreDescriptionView(store: store),
+                  const SizedBox(height: Dimensions.paddingSizeSmall),
 
                   store.announcementActive! ? Container(
                     decoration: BoxDecoration(

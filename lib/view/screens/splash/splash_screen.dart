@@ -53,7 +53,8 @@ class SplashScreenState extends State<SplashScreen> {
 
     Get.find<SplashController>().initSharedData();
     print('---------guest id : ${Get.find<AuthController>().getGuestId().isNotEmpty}');
-    if(Get.find<AuthController>().getGuestId().isNotEmpty) {
+    print('---------have module id : ${Get.find<SplashController>().module != null}');
+    if(Get.find<AuthController>().getGuestId().isNotEmpty && Get.find<SplashController>().module != null) {
       Get.find<CartController>().getCartData();
     }
     _route();
