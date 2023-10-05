@@ -35,7 +35,7 @@ class GroceryHomeScreen extends StatelessWidget {
       const MostPopularItemView(isFood: false, isShop: false),
       const MiddleSectionBannerView(),
       const BestReviewItemView(),
-      const StoreWiseBannerView(),
+      // const StoreWiseBannerView(),
       const JustForYouView(),
       const ItemThatYouLoveView(forShop: false),
       isLoggedIn ? const PromoCodeBannerView() : const SizedBox(),

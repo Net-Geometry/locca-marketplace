@@ -80,12 +80,12 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
                           ),
 
                           isSelected ? Container(
-                            height: 15, width: 25,
+                            height: 15, width: 35,
                             decoration: BoxDecoration(
                               borderRadius: const BorderRadius.vertical(bottom: Radius.circular(50)),
                               color: Theme.of(context).cardColor
                             ),
-                            padding: const EdgeInsets.only(bottom: 4),
+                            padding: const EdgeInsets.only(bottom: 5),
                             child: Container(
                               decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
                             ),

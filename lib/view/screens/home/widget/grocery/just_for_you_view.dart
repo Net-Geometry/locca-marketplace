@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
@@ -37,7 +38,7 @@ class _JustForYouViewState extends State<JustForYouView> {
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
               child: SizedBox(
                 width: Get.width,
-                child: Column(children: [
+                child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
                   Swiper(
                     itemCount: campaignController.itemCampaignList!.length,
                     itemBuilder: (BuildContext context, int index) {
@@ -67,12 +68,14 @@ class _JustForYouViewState extends State<JustForYouView> {
                     axisDirection: AxisDirection.right,
                   ),
 
-                  /*const SizedBox(height: Dimensions.paddingSizeDefault),
-                  Row(children: [
-                    const SizedBox(width: Dimensions.paddingSizeDefault),
-                    Icon(Icons.arrow_back, color: Theme.of(context).disabledColor),
-                    Text('Swipe Left', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                  ]),*/
+                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                  Center(
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      // const SizedBox(width: Dimensions.paddingSizeDefault),
+                      Icon(Icons.arrow_back, color: Theme.of(context).disabledColor),
+                      Text('swipe_left'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                    ]),
+                  ),
                 ]),
               ),
             ),

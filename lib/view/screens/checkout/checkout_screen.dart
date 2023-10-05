@@ -120,6 +120,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   }
 
+  @override
+  void dispose() {
+    super.dispose();
+
+    guestContactPersonNameController.dispose();
+    guestContactPersonNumberController.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {

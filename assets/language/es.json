@@ -1115,5 +1115,6 @@
   "sold" : "Vendido",
   "contact_information" : "Información de contacto",
   "please_enter_contact_person_name" : "Por favor, ingresa el nombre de la persona de contacto",
-  "please_enter_contact_person_number" : "Por favor, ingresa el número de la persona de contacto"
+  "please_enter_contact_person_number" : "Por favor, ingresa el número de la persona de contacto",
+  "swipe_left" : "Desliza hacia la izquierda"
 }

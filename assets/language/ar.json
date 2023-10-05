@@ -1116,5 +1116,6 @@
   "sold" : "تم البيع",
   "contact_information" : "معلومات الاتصال",
   "please_enter_contact_person_name" : "يرجى إدخال اسم الشخص الاتصال",
-  "please_enter_contact_person_number" : "يرجى إدخال رقم الشخص الاتصال"
+  "please_enter_contact_person_number" : "يرجى إدخال رقم الشخص الاتصال",
+  "swipe_left" : "اسحب يسارا"
 }
