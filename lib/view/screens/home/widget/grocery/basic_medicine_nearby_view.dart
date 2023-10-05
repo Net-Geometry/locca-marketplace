@@ -55,7 +55,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
               child: Container(
                 height: 40,
                 // color: Theme.of(context).cardColor,
-                color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
+                color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.1) : Theme.of(context).primaryColor.withOpacity(0.1),
                 child: ListView.builder(
                   itemCount: categories.length,
                   shrinkWrap: true,
@@ -101,7 +101,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
 
             Container(
               decoration: BoxDecoration(
-                color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.5) : Theme.of(context).primaryColor.withOpacity(0.1),
+                color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.1) : Theme.of(context).primaryColor.withOpacity(0.1),
               ),
               // padding: const EdgeInsets.only(top: 40),
               child: SizedBox(

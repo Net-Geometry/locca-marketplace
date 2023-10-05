@@ -45,7 +45,7 @@ class BestStoreNearbyView extends StatelessWidget {
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: isPharmacy ? 'featured_store'.tr : 'best_store_nearby'.tr,
-                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPharmacy ? 'featured' : 'popular')),
+                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute(isPharmacy ? 'featured' : 'popular', isNearbyStore: true)),
               ),
             ) : Padding(
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeDefault),
@@ -58,7 +58,7 @@ class BestStoreNearbyView extends StatelessWidget {
                 const Spacer(),
 
                 InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular')),
+                  onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
                     child: Text(

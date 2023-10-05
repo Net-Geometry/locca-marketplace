@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
@@ -30,7 +29,6 @@ class FlashSaleController extends GetxController implements GetxService {
   }
 
   Future<void> getFlashSale(bool reload, bool notify) async {
-    print('-----flash call');
     if(_flashSaleModel == null || reload) {
       _flashSaleModel = null;
     }
@@ -41,10 +39,10 @@ class FlashSaleController extends GetxController implements GetxService {
       Response response = await flashSaleRepo.getFlashSale();
       if (response.statusCode == 200) {
         _flashSaleModel = FlashSaleModel.fromJson(response.body);
-        print('-fffff------> ${jsonEncode(_flashSaleModel)} / $_flashSaleModel');
 
         if(_flashSaleModel!.endDate != null) {
-          DateTime endTime = DateFormat("yyyy-MM-dd").parse(_flashSaleModel!.endDate!).add(const Duration(days: 1));
+          var convertedTime = '${_flashSaleModel!.endDate!.substring(0,10)} ${_flashSaleModel!.endDate!.substring(11,23)}';
+          DateTime endTime = DateFormat("yyyy-MM-dd HH:mm:ss").parse(convertedTime).add(const Duration(days: 1));
           _duration = endTime.difference(DateTime.now());
           _timer?.cancel();
           _timer = null;
@@ -79,7 +77,8 @@ class FlashSaleController extends GetxController implements GetxService {
       }
 
       if(_productFlashSale!.flashSale!.endDate != null) {
-        DateTime endTime = DateFormat("yyyy-MM-dd").parse(_flashSaleModel!.endDate!).add(const Duration(days: 1));
+        var convertedTime = '${_flashSaleModel!.endDate!.substring(0,10)} ${_flashSaleModel!.endDate!.substring(11,23)}';
+        DateTime endTime = DateFormat("yyyy-MM-dd HH:mm:ss").parse(convertedTime).add(const Duration(days: 1));
         _duration = endTime.difference(DateTime.now());
         _timer?.cancel();
         _timer = null;

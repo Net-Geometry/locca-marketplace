@@ -30,7 +30,7 @@ class _JustForYouViewState extends State<JustForYouView> {
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: 'just_for_you'.tr,
-                onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute()),
+                onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute(isJustForYou: true)),
               ),
             ),
 

@@ -134,7 +134,7 @@ class FlashSaleShimmerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Get.width, height: ResponsiveHelper.isDesktop(context) ? 400 : 300,
+      width: Get.width, height: ResponsiveHelper.isDesktop(context) ? 400 : 350,
       margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor.withOpacity(0.1),

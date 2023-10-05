@@ -1,13 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
-import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
-import 'package:sixam_mart/view/screens/home/web/widgets/sorting_text_button.dart';
 
 class FeaturedCategoriesView extends StatelessWidget {
   const FeaturedCategoriesView({Key? key}) : super(key: key);
@@ -106,8 +105,108 @@ class FeaturedCategoriesView extends StatelessWidget {
 
             ]),
           ),
-        ) : const MedicineCardShimmer();
+        ) : const FeaturedCategoriesShimmerView();
       }
+    );
+  }
+}
+
+class FeaturedCategoriesShimmerView extends StatelessWidget {
+  const FeaturedCategoriesShimmerView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
+      child: Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).primaryColor.withOpacity(0.1),
+        ),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault, horizontal: Dimensions.paddingSizeDefault),
+            child: Column(children: [
+              Text('featured_categories'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              const SizedBox(
+                height: 35,
+              ),
+            ]),
+          ),
+
+          SizedBox(
+            child: GridView.builder(
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisExtent: 250,
+              ),
+              shrinkWrap: true,
+              padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
+              itemCount: 4,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, index) {
+                return Shimmer(
+                  duration: const Duration(seconds: 2),
+                  enabled: true,
+                  child: Container(
+                    width: 160, height: 200,
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).cardColor,
+                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusSmall)),
+                    ),
+                    child: Column(children: [
+                      Container(
+                        height: 100,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).disabledColor.withOpacity(0.2),
+                          borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)),
+                        ),
+                      ),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 10, width: 100,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                ),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                              Container(
+                                height: 10, width: 50,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                ),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                              Container(
+                                height: 10, width: 80,
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).disabledColor.withOpacity(0.2),
+                                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ]),
+                  ),
+                );
+              },
+            ),
+          ),
+        ]),
+      ),
     );
   }
 }

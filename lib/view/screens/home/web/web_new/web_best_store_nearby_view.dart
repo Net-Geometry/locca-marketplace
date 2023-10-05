@@ -96,7 +96,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
             const Spacer(),
 
             InkWell(
-              onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular')),
+              onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
                 child: Text(
