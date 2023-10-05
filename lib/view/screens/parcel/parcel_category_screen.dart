@@ -109,6 +109,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       itemCount: parcelController.parcelCategoryList!.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return InkWell(
                           onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
@@ -137,6 +138,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         itemCount: parcelController.whyChooseDetails!.banners!.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
                           return DeliverItemCard(
                             image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',

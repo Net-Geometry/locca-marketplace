@@ -32,7 +32,7 @@ class DeliverItemCard extends StatelessWidget {
 
                 Text(
                   description,
-                  maxLines: 2, overflow: TextOverflow.ellipsis,
+                  maxLines: isDeliverItem ? 2 : 5, overflow: TextOverflow.ellipsis,
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                 ),
               ],
