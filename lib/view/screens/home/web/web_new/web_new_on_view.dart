@@ -61,7 +61,7 @@ class _WebNewOnViewState extends State<WebNewOnView> {
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: TitleWidget(
           title: widget.isFood ? 'best_store_nearby'.tr : '${'new_on'.tr} ${AppConstants.appName}',
-          onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('latest')),
+          onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('latest', isNearbyStore: widget.isFood ? true : false)),
         ),
       ),
 

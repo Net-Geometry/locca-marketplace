@@ -27,9 +27,8 @@ class DeliverItemCard extends StatelessWidget {
           const SizedBox(width: Dimensions.paddingSizeSmall),
 
           Expanded(
-            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                 Text(itemName, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium),
-                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 Text(
                   description,

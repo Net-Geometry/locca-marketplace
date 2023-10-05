@@ -7,7 +7,6 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
@@ -30,7 +29,7 @@ class _JustForYouViewState extends State<JustForYouView> {
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: 'just_for_you'.tr,
-                onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute()),
+                onTap: () => Get.toNamed(RouteHelper.getItemCampaignRoute(isJustForYou: true)),
               ),
             ),
 

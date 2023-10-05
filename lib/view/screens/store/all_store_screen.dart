@@ -13,7 +13,8 @@ import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 class AllStoreScreen extends StatefulWidget {
   final bool isPopular;
   final bool isFeatured;
-  const AllStoreScreen({Key? key, required this.isPopular, required this.isFeatured}) : super(key: key);
+  final bool isNearbyStore;
+  const AllStoreScreen({Key? key, required this.isPopular, required this.isFeatured, required this.isNearbyStore}) : super(key: key);
 
   @override
   State<AllStoreScreen> createState() => _AllStoreScreenState();
@@ -44,7 +45,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
           appBar: CustomAppBar(
             title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
               ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-              ? 'popular_restaurants'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}',
+              ? widget.isNearbyStore ? 'best_store_nearby'.tr : 'popular_restaurants'.tr : widget.isNearbyStore ? 'best_store_nearby'.tr : 'popular_stores'.tr : '${'new_on'.tr} ${AppConstants.appName}',
             type: widget.isFeatured ? null : storeController.type,
             onVegFilterTap: (String type) {
               if(widget.isPopular) {

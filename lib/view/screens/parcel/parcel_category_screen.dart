@@ -104,7 +104,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
                         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
                         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 72,
+                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 75,
                       ),
                       itemCount: parcelController.parcelCategoryList!.length,
                       shrinkWrap: true,
@@ -200,7 +200,7 @@ class ParcelShimmer extends StatelessWidget {
         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 72,
+        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 75,
       ) : SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
