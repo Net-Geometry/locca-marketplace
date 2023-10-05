@@ -161,7 +161,6 @@ class _StoreScreenState extends State<StoreScreen> {
                   expandedTitleScale: 1.1,
                   title: CustomizableSpaceBar(
                     builder: (context, scrollingRate) {
-                      print('------fdfgdhf ${scrollingRate}');
                       return Container(
                         height: store!.discount != null ? 145 : 100,
                         decoration: BoxDecoration(
@@ -176,7 +175,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                 color: Theme.of(context).primaryColor.withOpacity(1 - scrollingRate),
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
                               ),
-                              padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (scrollingRate * Dimensions.paddingSizeExtraSmall)),
+                              padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (GetPlatform.isIOS ? (scrollingRate * Dimensions.paddingSizeExtraSmall) : 0)),
                               child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
                                   : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
                                   '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'

@@ -34,7 +34,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
         remaining = stock - sold;
       }
 
-      return (flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) ? Container(
+      return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ? Container(
         width: Get.width,
         margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
@@ -106,7 +106,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
           ),
           const SizedBox(height: Dimensions.paddingSizeDefault),
         ]),
-      ) : const FlashSaleShimmerView();
+      ) : const SizedBox() : const FlashSaleShimmerView();
     });
   }
 }

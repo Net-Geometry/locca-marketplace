@@ -47,6 +47,7 @@ class StoreController extends GetxController implements GetxService {
   CartSuggestItemModel? _cartSuggestItemModel;
   bool _isSearching = false;
   List<StoreBannerModel>? _storeBanners;
+  List<Store>? _recommendedStoreList;
 
   StoreModel? get storeModel => _storeModel;
   List<Store>? get popularStoreList => _popularStoreList;
@@ -71,6 +72,7 @@ class StoreController extends GetxController implements GetxService {
   CartSuggestItemModel? get cartSuggestItemModel => _cartSuggestItemModel;
   bool get isSearching => _isSearching;
   List<StoreBannerModel>? get  storeBanners => _storeBanners;
+  List<Store>? get recommendedStoreList => _recommendedStoreList;
 
   String filteringUrl(String slug){
     List<String> routes = Get.currentRoute.split('?');
@@ -311,7 +313,7 @@ class StoreController extends GetxController implements GetxService {
           );
         }
         if(slug.isNotEmpty){
-         await Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
+          await Get.find<LocationController>().setStoreAddressToUserAddress(LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)));
         }
         if(fromModule) {
           HomeScreen.loadData(true);
@@ -329,6 +331,18 @@ class StoreController extends GetxController implements GetxService {
       update();
     }
     return _store;
+  }
+
+  Future<void> getRecommendedStoreList() async {
+    _recommendedStoreList = null;
+    Response response = await storeRepo.getRecommendedStoreList();
+    if (response.statusCode == 200) {
+      _recommendedStoreList = [];
+      response.body['stores'].forEach((store) => _recommendedStoreList!.add(Store.fromJson(store)));
+    } else {
+      ApiChecker.checkApi(response);
+    }
+    update();
   }
 
   Future<void> getStoreItemList(int? storeID, int offset, String type, bool notify) async {

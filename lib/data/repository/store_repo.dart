@@ -89,4 +89,8 @@ class StoreRepo {
     return await apiClient.getData('${AppConstants.storeBannersUri}$storeId');
   }
 
+  Future<Response> getRecommendedStoreList() async {
+    return await apiClient.getData(AppConstants.recommendedStoreUri);
+  }
+
 }

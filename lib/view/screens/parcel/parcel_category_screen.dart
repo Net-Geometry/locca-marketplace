@@ -104,11 +104,12 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
                         crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
                         mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 75,
+                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 75,
                       ),
                       itemCount: parcelController.parcelCategoryList!.length,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
+                      padding: EdgeInsets.zero,
                       itemBuilder: (context, index) {
                         return InkWell(
                           onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
@@ -132,11 +133,12 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
                           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
                           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 100 : 80,
+                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 80,
                         ),
                         itemCount: parcelController.whyChooseDetails!.banners!.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
+                        padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
                           return DeliverItemCard(
                             image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',

@@ -3,8 +3,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
-class WebBestReviewItemBannerView extends StatelessWidget {
-  const WebBestReviewItemBannerView({Key? key}) : super(key: key);
+class WebStoreWiseBannerView extends StatelessWidget {
+  const WebStoreWiseBannerView({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

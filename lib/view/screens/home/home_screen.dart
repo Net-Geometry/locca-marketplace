@@ -52,7 +52,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<StoreController>().getStoreList(1, reload);
-
+      Get.find<StoreController>().getRecommendedStoreList();
     }
     if(Get.find<AuthController>().isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
