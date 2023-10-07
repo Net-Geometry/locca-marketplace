@@ -187,7 +187,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
                        orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
                          if(success){
-                           Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, ));
+                           Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, contactNumber: widget.placeOrderBody.contactPersonNumber));
                          }
                        });
                       }
