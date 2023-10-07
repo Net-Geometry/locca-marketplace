@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -17,8 +18,6 @@ class WebRecommendedStoreView extends StatelessWidget {
 
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? recommendedStoreList = storeController.recommendedStoreList;
-
-      print('------data- : ${recommendedStoreList?.length}');
 
       return recommendedStoreList != null ? Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
@@ -48,9 +47,6 @@ class WebRecommendedStoreView extends StatelessWidget {
                 mainAxisExtent: 80,
               ),
               itemBuilder: (context, index) {
-                print('------------------${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
-                    '/${recommendedStoreList[index].logo}');
-
                 return Container(
                   padding: const EdgeInsets.all(2),
                   decoration: BoxDecoration(
@@ -70,7 +66,60 @@ class WebRecommendedStoreView extends StatelessWidget {
             ),
           ),
         ]),
-      ) : const SizedBox();
+      ) : WebRecommendedStoreShimmerView(isFood: isFood);
     });
+  }
+}
+
+class WebRecommendedStoreShimmerView extends StatelessWidget {
+  final bool isFood;
+  const WebRecommendedStoreShimmerView({Key? key, required this.isFood}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+      width: Get.width, height: 402,
+      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+      decoration: BoxDecoration(
+        color: Theme.of(context).primaryColor.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+      ),
+      child: Column(children: [
+        Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+        const SizedBox(height: Dimensions.paddingSizeLarge),
+
+        Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          ),
+          child: GridView.builder(
+            itemCount: 9,
+            shrinkWrap: true,
+            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: Dimensions.paddingSizeLarge,
+              mainAxisSpacing: Dimensions.paddingSizeLarge,
+              mainAxisExtent: 80,
+            ),
+            itemBuilder: (context, index) {
+              return Shimmer(
+                duration: const Duration(seconds: 2),
+                enabled: true,
+                child: Container(
+                  padding: const EdgeInsets.all(2),
+                  decoration: BoxDecoration(
+                    color: Colors.grey[300],
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                  ),
+                ),
+              );
+            },
+          ),
+        ),
+      ]),
+    );
   }
 }
