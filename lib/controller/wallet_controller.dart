@@ -141,7 +141,7 @@ class WalletController extends GetxController implements GetxService{
 
         html.window.open(redirectUrl,"_self");
       } else{
-        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: redirectUrl));
+        Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: redirectUrl, guestId: ''));
       }
     } else {
       ApiChecker.checkApi(response);

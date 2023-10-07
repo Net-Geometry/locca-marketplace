@@ -109,7 +109,9 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
               Expanded(
                 flex: 1,
-                  child: (Get.find<FlashSaleController>().flashSaleModel != null && Get.find<FlashSaleController>().flashSaleModel!.activeProducts != null) ? const WebFlashSaleView() : const WebRecommendedStoreView(),
+                  child: (Get.find<FlashSaleController>().flashSaleModel != null && Get.find<FlashSaleController>().flashSaleModel!.activeProducts != null)
+                      ? const WebFlashSaleView()
+                      : const WebRecommendedStoreView(),
               ),
             ]),
 

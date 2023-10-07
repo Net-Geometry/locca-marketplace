@@ -20,7 +20,9 @@ class PaymentWebViewScreen extends StatefulWidget {
   final bool isCashOnDelivery;
   final String? addFundUrl;
   final String paymentMethod;
-  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod}) : super(key: key);
+  final String guestId;
+  final String contactNumber;
+  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod, required this.guestId, required this.contactNumber}) : super(key: key);
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -39,7 +41,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
     super.initState();
 
     if(widget.addFundUrl == '' && widget.addFundUrl!.isEmpty){
-      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
+      selectedUrl = '${AppConstants.baseUrl}/payment-mobile?customer_id=${widget.orderModel.userId == 0 ? widget.guestId : widget.orderModel.userId}&order_id=${widget.orderModel.id}&payment_method=${widget.paymentMethod}';
     }else{
       selectedUrl = widget.addFundUrl!;
     }
@@ -95,7 +97,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
               },
               onLoadStart: (controller, url) async {
                 // _redirect(url.toString());
-                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString());
+                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString(), contactNumber: widget.contactNumber);
                 setState(() {
                   _isLoading = true;
                 });
@@ -115,7 +117,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
                 setState(() {
                   _isLoading = false;
                 });
-                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString());
+                Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: (){} , addFundUrl: widget.addFundUrl, orderID: widget.orderModel.id.toString(), contactNumber: widget.contactNumber);
                 // _redirect(url.toString());
               },
               onProgressChanged: (controller, progress) {

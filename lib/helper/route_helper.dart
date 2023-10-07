@@ -212,8 +212,8 @@ class RouteHelper {
   static String getOrderSuccessRoute(String orderID, String? contactNumber) {
     return '$orderSuccess?id=$orderID&contact_number=$contactNumber';
   }
-  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {String? addFundUrl}
-      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod';
+  static String getPaymentRoute(String id, int? user, String? type, double amount, bool? codDelivery, String? paymentMethod, {required String guestId, String? contactNumber, String? addFundUrl}
+      ) => '$payment?id=$id&user=$user&type=$type&amount=$amount&cod-delivery=$codDelivery&add-fund-url=$addFundUrl&payment-method=$paymentMethod&guest-id=$guestId&number=$contactNumber';
   static String getCheckoutRoute(String page,{int? storeId}) => '$checkout?page=$page&store-id=$storeId';
   static String getOrderTrackingRoute(int? id, String? contactNumber) => '$orderTracking?id=$id&number=$contactNumber';
   static String getBasicCampaignRoute(BasicCampaignModel basicCampaignModel) {
@@ -411,9 +411,15 @@ class RouteHelper {
       if(Get.parameters['add-fund-url'] != null && Get.parameters['add-fund-url'] != 'null'){
         addFundUrl = Get.parameters['add-fund-url']!;
       }
+      String guestId = Get.parameters['guest-id']!;
+      String number = Get.parameters['number']!;
       return getRoute(AppConstants.payInWevView ? PaymentWebViewScreen(
-        orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod,
-      ) : PaymentScreen(orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod));
+        orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
+        contactNumber: number,
+      ) : PaymentScreen(
+        orderModel: order, isCashOnDelivery: isCodActive, addFundUrl: addFundUrl, paymentMethod: paymentMethod, guestId: guestId,
+        contactNumber: number,
+      ));
     }),
     GetPage(name: checkout, page: () {
       CheckoutScreen? checkoutScreen = Get.arguments;

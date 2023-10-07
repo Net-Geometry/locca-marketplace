@@ -570,11 +570,15 @@ class OrderController extends GetxController implements GetxService {
           Get.back();
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
-          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel!.id}&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
+              '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(orderID, Get.find<UserController>().userInfoModel!.id, 'parcel', orderAmount, isCashOnDeliveryActive, Get.find<ParcelController>().digitalPaymentName));
+          Get.offNamed(RouteHelper.getPaymentRoute(
+            orderID, Get.find<UserController>().userInfoModel?.id ?? 0, 'parcel', orderAmount, isCashOnDeliveryActive,
+            Get.find<ParcelController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
+            contactNumber: '',
+          ));
         }
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
@@ -608,13 +612,15 @@ class OrderController extends GetxController implements GetxService {
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
-          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>()
-              .userInfoModel!.id}&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
+              '&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
 
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-              orderID, Get.find<UserController>().userInfoModel!.id, Get.find<OrderController>().orderType, amount, isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName
+            orderID, Get.find<UserController>().userInfoModel?.id ?? 0, Get.find<OrderController>().orderType, amount,
+            isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
+            contactNumber: contactNumber,
           ));
         }
       } else {
@@ -918,7 +924,7 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void paymentRedirect({required String url, required bool canRedirect,
+  void paymentRedirect({required String url, required bool canRedirect, required String? contactNumber,
     required Function onClose, required final String? addFundUrl, required final String orderID}) {
 
     if(canRedirect) {
@@ -932,9 +938,9 @@ class OrderController extends GetxController implements GetxService {
 
       if((addFundUrl == '' && addFundUrl!.isEmpty)){
         if (isSuccess) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
         } else if (isFailed || isCancel) {
-          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
+          Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
         }
       } else{
         if(isSuccess || isFailed || isCancel) {
