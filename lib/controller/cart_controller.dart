@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -111,7 +109,6 @@ class CartController extends GetxController implements GetxService {
         _addOns = _addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
       }
 
-      print('=====selected veriation : ${cartModel.foodVariations}');
 
       if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
         for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
@@ -148,10 +145,8 @@ class CartController extends GetxController implements GetxService {
       }*/
 
       double price =  (cartModel.item!.price! * cartModel.quantity!);
-      print('-----item price : $price');
       double discountPrice = (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
-      print('-----item discount price : $discountPrice');
       _itemPrice = _itemPrice + price;
       _itemDiscountPrice = _itemDiscountPrice + discountPrice;
     }
@@ -198,7 +193,6 @@ class CartController extends GetxController implements GetxService {
     calculationCart();
 
     double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
-    print('------->>>ffff >>> : ${Get.find<ItemController>().cartIndex}');
     Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
 
     updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
@@ -234,7 +228,6 @@ class CartController extends GetxController implements GetxService {
         addonPrice = addonPrice + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
       }
     }
-    print('---------v p : $variationPrice //  $addonPrice');
     double discountedPrice = addonPrice + variationPrice + (cartModel.item!.price! * quantity) - PriceConverter.calculation(cartModel.item!.price!, discount, discountType!, quantity);
     return discountedPrice;
   }

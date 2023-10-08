@@ -38,7 +38,6 @@ class OrderInfoWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     ExpansionTileController controller = ExpansionTileController();
-    print('====payment method====${order.paymentMethod}');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Stack(children: [
 
@@ -589,7 +588,16 @@ class OrderInfoWidget extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           isDesktop ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
-          isDesktop ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
+          isDesktop ? Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text('payment_method'.tr, style: robotoMedium),
+              order.paymentMethod == 'offline_payment' ? Text(
+                orderController.trackModel!.offlinePayment != null ? orderController.trackModel!.offlinePayment!.data!.status!.tr : '',
+                style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
+              ) : const SizedBox(),
+            ],
+          ) : const SizedBox(),
           isDesktop ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
           Container(
             decoration: BoxDecoration(
@@ -599,7 +607,13 @@ class OrderInfoWidget extends StatelessWidget {
             ),
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              !isDesktop ? Text('payment_method'.tr, style: robotoMedium) : const SizedBox(),
+              !isDesktop ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text('payment_method'.tr, style: robotoMedium),
+                order.paymentMethod == 'offline_payment' ? Text(
+                  orderController.trackModel!.offlinePayment != null ? orderController.trackModel!.offlinePayment!.data!.status!.tr : '',
+                  style: robotoMedium.copyWith(color: (orderController.trackModel!.offlinePayment != null ? orderController.trackModel!.offlinePayment!.data!.status.toString() == 'denied' : false) ? Colors.red : Theme.of(context).primaryColor),
+                ) : const SizedBox(),
+              ]) : const SizedBox(),
               (!isDesktop && order.paymentMethod != 'offline_payment') ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
               order.paymentMethod == 'offline_payment' ? offlineView(context, orderController, controller) : Row(children: [
@@ -665,20 +679,20 @@ Widget offlineView(BuildContext context, OrderController orderController, Expans
         ]),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        ListView.builder(
+        orderController.trackModel!.offlinePayment != null ? ListView.builder(
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
-          itemCount: 4,
+          itemCount: orderController.trackModel!.offlinePayment!.methodFields!.length,
           itemBuilder: (context, index){
             return Padding(
               padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
               child: Row(children: [
-                Text('name : ', style: robotoRegular,),
-                Text('Jhon doe', style: robotoRegular,),
+                Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputName.toString().replaceAll('_', ' ')} : ', style: robotoRegular),
+                Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputData}', style: robotoRegular),
               ]),
             );
           },
-        ),
+        ) : Text('no_data_found'.tr),
         const Divider(),
 
         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

@@ -442,8 +442,9 @@ class Payments {
 class OfflinePayment {
   List<Input>? input;
   Data? data;
+  List<MethodFields>? methodFields;
 
-  OfflinePayment({this.input, this.data});
+  OfflinePayment({this.input, this.data, this.methodFields});
 
   OfflinePayment.fromJson(Map<String, dynamic> json) {
     if (json['input'] != null) {
@@ -453,6 +454,12 @@ class OfflinePayment {
       });
     }
     data = json['data'] != null ? Data.fromJson(json['data']) : null;
+    if (json['method_fields'] != null) {
+      methodFields = <MethodFields>[];
+      json['method_fields'].forEach((v) {
+        methodFields!.add(MethodFields.fromJson(v));
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -462,6 +469,9 @@ class OfflinePayment {
     }
     if (this.data != null) {
       data['data'] = this.data!.toJson();
+    }
+    if (methodFields != null) {
+      data['method_fields'] = input!.map((v) => v.toJson()).toList();
     }
     return data;
   }
@@ -507,6 +517,25 @@ class Data {
     data['method_id'] = methodId;
     data['method_name'] = methodName;
     data['customer_note'] = customerNote;
+    return data;
+  }
+}
+
+class MethodFields {
+  String? inputName;
+  String? inputData;
+
+  MethodFields({this.inputName, this.inputData});
+
+  MethodFields.fromJson(Map<String, dynamic> json) {
+    inputName = json['input_name'];
+    inputData = json['input_data'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['input_name'] = inputName;
+    data['input_data'] = inputData;
     return data;
   }
 }

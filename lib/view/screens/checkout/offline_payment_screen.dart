@@ -120,7 +120,6 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                             child: CustomTextField(
                               titleText: methodInformation[i].customerPlaceholder!,
-                              inputType: TextInputType.none,
                               controller: orderController.informationControllerList[i],
                               focusNode: orderController.informationFocusList[i],
                               nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
@@ -131,12 +130,11 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
                       CustomTextField(
                         titleText: 'write_your_note'.tr,
-                        inputType: TextInputType.none,
                         controller: _customerNoteController,
                         focusNode: _customerNoteNode,
                         inputAction: TextInputAction.done,
                       ),
-
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
                     ]),
                   ),
 
@@ -145,7 +143,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
               )),
 
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                 child: CustomButton(
                   buttonText: 'complete'.tr,
                   isLoading: orderController.isLoading,

@@ -66,7 +66,6 @@ class _OfflineInfoEditDialogState extends State<OfflineInfoEditDialog> {
                         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                         child: CustomTextField(
                           titleText: widget.offlinePayment.input![i].userInput.toString().replaceAll('_', ' '),
-                          inputType: TextInputType.none,
                           controller: orderController.informationControllerList[i],
                           focusNode: orderController.informationFocusList[i],
                           nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : null,
