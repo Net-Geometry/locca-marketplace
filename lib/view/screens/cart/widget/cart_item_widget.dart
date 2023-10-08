@@ -24,6 +24,9 @@ class CartItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount : cart.item!.storeDiscount;
+    String? discountType = cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
     String addOnText = '';
     int index0 = 0;
     List<int?> ids = [];
@@ -103,7 +106,7 @@ class CartItemWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
                 color: Colors.black12, blurRadius: 5, spreadRadius: 1,
               )],
@@ -169,13 +172,13 @@ class CartItemWidget extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            PriceConverter.convertPrice(cart.discountedPrice),
+                            PriceConverter.convertPrice(cart.item!.price, discount: discount, discountType: discountType),
                             style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
                           ),
 
-                          const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                          cart.discountedPrice!+cart.discountAmount! > cart.discountedPrice! ? Text(
-                            PriceConverter.convertPrice(cart.discountedPrice!+cart.discountAmount!), textDirection: TextDirection.ltr,
+                          SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                          discount > 0 ? Text(
+                            PriceConverter.convertPrice(cart.item!.price), textDirection: TextDirection.ltr,
                             style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
                           ) : const SizedBox(),
                         ],

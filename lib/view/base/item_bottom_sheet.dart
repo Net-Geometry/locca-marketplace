@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -135,6 +136,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
             addOnsList.add(widget.item!.addOns![index]);
           }
         }
+        priceWithDiscount = priceWithDiscount + addonsCost;
         bool isAvailable = DateConverter.isAvailable(widget.item!.availableTimeStarts, widget.item!.availableTimeEnds);
 
         return ConstrainedBox(
@@ -412,10 +414,18 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     }
                                   }
 
+                                  if(Get.find<SplashController>().moduleList != null) {
+                                    for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                                      if(module.id == widget.item!.moduleId) {
+                                        Get.find<SplashController>().setModule(module);
+                                        break;
+                                      }
+                                    }
+                                  }
+
                                   if(invalid != null) {
                                     showCustomSnackBar(invalid, getXSnackBar: true);
                                   }else {
-                                    // Get.back();
                                     CartModel cartModel = CartModel(
                                       null, price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
                                       (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),

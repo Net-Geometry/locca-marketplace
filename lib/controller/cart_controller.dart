@@ -11,6 +11,7 @@ import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class CartController extends GetxController implements GetxService {
@@ -24,6 +25,7 @@ class CartController extends GetxController implements GetxService {
   double _itemPrice = 0;
   double _itemDiscountPrice = 0;
   double _addOns = 0;
+  double _variationPrice = 0;
   List<List<AddOns>> _addOnsList = [];
   List<bool> _availableList = [];
   List<String> notAvailableList = ['Remove it from my cart', 'I’ll wait until it’s restocked', 'Please cancel the order', 'Call me ASAP', 'Notify me when it’s back'];
@@ -38,6 +40,7 @@ class CartController extends GetxController implements GetxService {
   double get itemPrice => _itemPrice;
   double get itemDiscountPrice => _itemDiscountPrice;
   double get addOns => _addOns;
+  double get variationPrice => _variationPrice;
   List<List<AddOns>> get addOnsList => _addOnsList;
   List<bool> get availableList => _availableList;
   bool get addCutlery => _addCutlery;
@@ -83,7 +86,11 @@ class CartController extends GetxController implements GetxService {
     _itemPrice = 0;
     _itemDiscountPrice = 0;
     _addOns = 0;
+    _variationPrice = 0;
     for (var cartModel in cartList) {
+
+      double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
+      String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
 
       List<AddOns> addOnList = [];
       for (var addOnId in cartModel.addOnIds!) {
@@ -101,10 +108,52 @@ class CartController extends GetxController implements GetxService {
       for(int index=0; index<addOnList.length; index++) {
         _addOns = _addOns + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
       }
-      _itemPrice = _itemPrice + (cartModel.price! * cartModel.quantity!);
-      _itemDiscountPrice = _itemDiscountPrice + ((cartModel.price! - (cartModel.discountedPrice ?? 0)) * cartModel.quantity!);
+
+      print('=====selected veriation : ${cartModel.foodVariations}');
+
+      if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+        for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
+          for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+            if(cartModel.foodVariations![index][i]!) {
+              _variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+            }
+          }
+        }
+      }/*else {
+        List<String> variationList = [];
+        for (int index = 0; index < widget.item!.choiceOptions!.length; index++) {
+          variationList.add(widget.item!.choiceOptions![index].options![itemController.variationIndex![index]].replaceAll(' ', ''));
+        }
+        String variationType = '';
+        bool isFirst = true;
+        for (var variation in variationList) {
+          if (isFirst) {
+            variationType = '$variationType$variation';
+            isFirst = false;
+          } else {
+            variationType = '$variationType-$variation';
+          }
+        }
+
+        for (Variation variations in widget.item!.variations!) {
+          if (variations.type == variationType) {
+            price = variations.price;
+            variation = variations;
+            stock = variations.stock;
+            break;
+          }
+        }
+      }*/
+
+      double price =  (cartModel.item!.price! * cartModel.quantity!);
+      print('-----item price : $price');
+      double discountPrice = (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
+
+      print('-----item discount price : $discountPrice');
+      _itemPrice = _itemPrice + price;
+      _itemDiscountPrice = _itemDiscountPrice + discountPrice;
     }
-    _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns;
+    _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
 
     return _subTotal;
   }
@@ -146,9 +195,44 @@ class CartController extends GetxController implements GetxService {
 
     calculationCart();
 
-    updateCartQuantityOnline(_cartList[cartIndex].id!, _cartList[cartIndex].price!, _cartList[cartIndex].quantity!);
+    double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
+
+    updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 
     update();
+  }
+
+  double calculateDiscountedPrice(CartModel cartModel, int quantity) {
+    double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
+    String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
+    double variationPrice = 0;
+    double addonPrice = 0;
+
+    if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+      for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
+        for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+          if(cartModel.foodVariations![index][i]!) {
+            variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+          }
+        }
+      }
+
+      List<AddOns> addOnList = [];
+      for (var addOnId in cartModel.addOnIds!) {
+        for(AddOns addOns in cartModel.item!.addOns!) {
+          if(addOns.id == addOnId.id) {
+            addOnList.add(addOns);
+            break;
+          }
+        }
+      }
+      for(int index=0; index<addOnList.length; index++) {
+        addonPrice = addonPrice + (addOnList[index].price! * cartModel.addOnIds![index].quantity!);
+      }
+    }
+    print('---------v p : $variationPrice //  $addonPrice');
+    double discountedPrice = addonPrice + variationPrice + (cartModel.item!.price! * quantity) - PriceConverter.calculation(cartModel.item!.price!, discount, discountType!, quantity);
+    return discountedPrice;
   }
 
   void removeFromCart(int index) {
