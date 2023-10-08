@@ -346,6 +346,10 @@ class ItemController extends GetxController implements GetxService {
 
   }
 
+  void cartIndexSet() {
+    _cartIndex = -1;
+  }
+
   int setExistInCart(Item? item, {bool notify = false}) {
     String variationType = '';
     if(!Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!){
@@ -366,7 +370,10 @@ class ItemController extends GetxController implements GetxService {
     if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!) {
       _cartIndex = -1;
     }else {
+      print('---variation type: $variationType');
       _cartIndex = Get.find<CartController>().isExistInCart(item!.id, variationType, false, null);
+
+      print('========check index : $_cartIndex');
     }
     if(_cartIndex != -1) {
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;

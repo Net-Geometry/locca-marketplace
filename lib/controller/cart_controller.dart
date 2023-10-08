@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -196,6 +198,8 @@ class CartController extends GetxController implements GetxService {
     calculationCart();
 
     double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
+    print('------->>>ffff >>> : ${Get.find<ItemController>().cartIndex}');
+    Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
 
     updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 
@@ -237,13 +241,9 @@ class CartController extends GetxController implements GetxService {
 
   void removeFromCart(int index) {
     removeCartItemOnline(_cartList[index].id!);
-    // _cartList.removeAt(index);
-    // cartRepo.addToCartList(_cartList);
     if(Get.find<ItemController>().item != null) {
-      Get.find<ItemController>().setExistInCart(Get.find<ItemController>().item, notify: true);
+      Get.find<ItemController>().cartIndexSet();
     }
-    // calculationCart();
-    // update();
 
   }
 
@@ -416,8 +416,19 @@ class CartController extends GetxController implements GetxService {
       if(cart.item!.id == itemId) {
         quantity += cart.quantity!;
       }
+
     }
     return quantity;
+  }
+
+  String cartVariant(int itemId) {
+    String variant = '';
+    for(CartModel cart in _cartList) {
+      if(cart.item!.id == itemId) {
+        variant = cart.variation?[0].type ?? '';
+      }
+    }
+    return variant;
   }
 
 }

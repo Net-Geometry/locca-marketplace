@@ -14,7 +14,7 @@ class CartCountView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<CartController>(builder: (cartController) {
       int cartQty = cartController.cartQuantity(item.id!);
-      int cartIndex = cartController.isExistInCart(item.id, '', false, null);
+      int cartIndex = cartController.isExistInCart(item.id, cartController.cartVariant(item.id!), false, null);
       return cartQty != 0 ? Center(
         child: Container(
           width: 100,
@@ -24,7 +24,7 @@ class CartCountView extends StatelessWidget {
           ),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             InkWell(
-              onTap: () {
+              onTap: cartController.isLoading ? null : () {
                 if (cartController.cartList[cartIndex].quantity! > 1) {
                   cartController.setQuantity(false, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].item!.quantityLimit);
                 }else {
@@ -46,14 +46,14 @@ class CartCountView extends StatelessWidget {
 
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-              child: Text(
+              child: !cartController.isLoading ? Text(
                 cartQty.toString(),
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).cardColor),
-              ),
+              ) : SizedBox(height: 20, width: 20, child: CircularProgressIndicator(color: Theme.of(context).cardColor)),
             ),
 
             InkWell(
-              onTap: () {
+              onTap: cartController.isLoading ? null : () {
                 cartController.setQuantity(true, cartIndex, cartController.cartList[cartIndex].stock, cartController.cartList[cartIndex].quantityLimit);
               },
               child: Container(

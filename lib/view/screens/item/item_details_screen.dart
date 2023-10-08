@@ -218,6 +218,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             ),
                           ),
                           GetBuilder<CartController>(builder: (cartController) {
+                            print('-------vvvvv ------ : ${itemController.cartIndex}');
                             return Text(
                               itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity.toString()
                                   : itemController.quantity.toString(),
@@ -237,6 +238,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     GetBuilder<CartController>(builder: (cartController) {
+                      print('------cart index : ${itemController.cartIndex}');
                       return Row(children: [
                         Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
