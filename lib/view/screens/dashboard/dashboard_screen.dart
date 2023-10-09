@@ -225,7 +225,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                         Center(
                           heightFactor: 0.6,
                           child: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
-                            : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Container(
+                            : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Container(
                               width: 60, height: 60,
                               decoration: BoxDecoration(
                                 border: Border.all(color: Theme.of(context).primaryColor, width: 2),
@@ -242,7 +242,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                           ),
                         ),
                         ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
-                        : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Center(
+                        : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Center(
                           child: Container(
                               margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                               width: size.width, height: 85,

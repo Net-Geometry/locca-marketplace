@@ -108,7 +108,6 @@ class UserController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       showCustomSnackBar('your_account_remove_successfully'.tr);
       Get.find<AuthController>().clearSharedData();
-      Get.find<CartController>().clearCartList();
       Get.find<WishListController>().removeWishes();
       Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
 

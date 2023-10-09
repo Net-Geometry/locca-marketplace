@@ -91,6 +91,11 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
+                Get.find<AuthController>().isGuestLoggedIn() ? Text(
+                  '${'order_id'.tr}: ${widget.orderID}',
+                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
+                ) : const SizedBox(),
+
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
                   child: Text(

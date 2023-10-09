@@ -1118,7 +1118,5 @@
   "please_enter_contact_person_name" : "Please enter contact person name",
   "please_enter_contact_person_number" : "Please enter contact person number",
   "swipe_left" : "Swipe Left",
-  "no_data_found" : "No Data Found",
-  "denied" : "Denied",
-  "pending" : "Pending"
+  "denied" : "Denied"
 }

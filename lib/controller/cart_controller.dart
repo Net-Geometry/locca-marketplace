@@ -248,10 +248,6 @@ class CartController extends GetxController implements GetxService {
   }
 
   void clearCartList() {
-    // _cartList = [];
-    // cartRepo.addToCartList(_cartList);
-    // calculationCart();
-    // update();
     clearCartOnline();
   }
 
@@ -418,7 +414,9 @@ class CartController extends GetxController implements GetxService {
     String variant = '';
     for(CartModel cart in _cartList) {
       if(cart.item!.id == itemId) {
-        variant = cart.variation?[0].type ?? '';
+        if(!Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
+          variant = cart.variation?[0].type ?? '';
+        }
       }
     }
     return variant;
