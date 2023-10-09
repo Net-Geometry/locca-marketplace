@@ -608,15 +608,20 @@ class OrderInfoWidget extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               !isDesktop ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
                 Text('payment_method'.tr, style: robotoMedium),
-                order.paymentMethod == 'offline_payment' ? Text(
+
+                order.paymentMethod == 'offline_payment' || (order.paymentMethod == 'partial_payment' && orderController.trackModel!.offlinePayment != null) ? Text(
                   orderController.trackModel!.offlinePayment != null ? orderController.trackModel!.offlinePayment!.data!.status!.tr : '',
                   style: robotoMedium.copyWith(color: (orderController.trackModel!.offlinePayment != null ? orderController.trackModel!.offlinePayment!.data!.status.toString() == 'denied' : false) ? Colors.red : Theme.of(context).primaryColor),
                 ) : const SizedBox(),
+
               ]) : const SizedBox(),
               (!isDesktop && order.paymentMethod != 'offline_payment') ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-              order.paymentMethod == 'offline_payment' ? offlineView(context, orderController, controller) : Row(children: [
+              order.paymentMethod == 'offline_payment' || (order.paymentMethod == 'partial_payment' && orderController.trackModel!.offlinePayment != null)
+              ? offlineView(context, orderController, controller) : Row(children: [
+
                 Image.asset(
                   order.paymentMethod == 'cash_on_delivery' ? Images.cash
                       : order.paymentMethod == 'wallet' ? Images.wallet
@@ -656,74 +661,77 @@ Widget offlineView(BuildContext context, OrderController orderController, Expans
     dense: true,
     horizontalTitleGap: 5.0,
     minLeadingWidth: 0,
-    child: ExpansionTile(
-      controller: controller,
-      leading: Image.asset(
-        Images.cash, width: 20, height: 20,
-        color: Theme.of(context).textTheme.bodyMedium!.color,
-      ),
-      title: Text(
-        'offline_payment'.tr,
-        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-      ),
-      trailing: Icon(orderController.isExpanded ? Icons.expand_less : Icons.expand_more, size: 18),
-      tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
-      onExpansionChanged: (value) => orderController.expandedUpdate(value),
+    child: Theme(
+      data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
+      child: ExpansionTile(
+        controller: controller,
+        leading: Image.asset(
+          Images.cash, width: 20, height: 20,
+          color: Theme.of(context).textTheme.bodyMedium!.color,
+        ),
+        title: Text(
+          'offline_payment'.tr,
+          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+        ),
+        trailing: Icon(orderController.isExpanded ? Icons.expand_less : Icons.expand_more, size: 18),
+        tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
+        onExpansionChanged: (value) => orderController.expandedUpdate(value),
 
-      children: [
-        const Divider(),
+        children: [
+          const Divider(),
 
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text('seller_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-          const SizedBox(),
-        ]),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('seller_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+            const SizedBox(),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        orderController.trackModel!.offlinePayment != null ? ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: orderController.trackModel!.offlinePayment!.methodFields!.length,
-          itemBuilder: (context, index){
-            return Padding(
-              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
-              child: Row(children: [
-                Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputName.toString().replaceAll('_', ' ')} : ', style: robotoRegular),
-                Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputData}', style: robotoRegular),
-              ]),
-            );
-          },
-        ) : Text('no_data_found'.tr),
-        const Divider(),
-
-        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-          Text('my_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-
-          InkWell(
-            onTap: (){
-              Get.dialog(OfflineInfoEditDialog(offlinePayment: orderController.trackModel!.offlinePayment!, orderId: orderController.trackModel!.id!), barrierDismissible: true);
+          orderController.trackModel!.offlinePayment != null ? ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: orderController.trackModel!.offlinePayment!.methodFields!.length,
+            itemBuilder: (context, index){
+              return Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+                child: Row(children: [
+                  Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputName.toString().replaceAll('_', ' ')} : ', style: robotoRegular),
+                  Text('${orderController.trackModel!.offlinePayment!.methodFields![index].inputData}', style: robotoRegular),
+                ]),
+              );
             },
-            child: Text('edit_details'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-          ),
-        ]),
-        const SizedBox(height: Dimensions.paddingSizeDefault),
+          ) : Text('no_data_found'.tr),
+          const Divider(),
 
-        orderController.trackModel!.offlinePayment != null ? ListView.builder(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemCount: orderController.trackModel!.offlinePayment!.input!.length,
-          itemBuilder: (context, index){
-            Input data = orderController.trackModel!.offlinePayment!.input![index];
-            return Padding(
-              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
-              child: Row(children: [
-                Text('${data.userInput.toString().replaceAll('_', ' ')}: ', style: robotoRegular),
-                Text(data.userData.toString(), style: robotoRegular),
-              ]),
-            );
-          },
-        ) : const SizedBox(),
-        // const SizedBox(height: Dimensions.paddingSizeSmall),
-      ],
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('my_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+
+            InkWell(
+              onTap: (){
+                Get.dialog(OfflineInfoEditDialog(offlinePayment: orderController.trackModel!.offlinePayment!, orderId: orderController.trackModel!.id!), barrierDismissible: true);
+              },
+              child: Text('edit_details'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+            ),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeDefault),
+
+          orderController.trackModel!.offlinePayment != null ? ListView.builder(
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemCount: orderController.trackModel!.offlinePayment!.input!.length,
+            itemBuilder: (context, index){
+              Input data = orderController.trackModel!.offlinePayment!.input![index];
+              return Padding(
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+                child: Row(children: [
+                  Text('${data.userInput.toString().replaceAll('_', ' ')}: ', style: robotoRegular),
+                  Text(data.userData.toString(), style: robotoRegular),
+                ]),
+              );
+            },
+          ) : const SizedBox(),
+          // const SizedBox(height: Dimensions.paddingSizeSmall),
+        ],
+      ),
     ),
   );
 }
