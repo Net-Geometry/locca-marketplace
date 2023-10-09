@@ -227,7 +227,7 @@ class ItemTitleView extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(0, 5, 5, 5),
                 child: Text(
                   item!.storeName!,
-                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+                  style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                 ),
               ),
             ),

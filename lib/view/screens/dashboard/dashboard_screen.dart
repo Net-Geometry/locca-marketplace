@@ -252,9 +252,6 @@ class DashboardScreenState extends State<DashboardScreen> {
                                 Container(width: size.width * 0.2),
                                 BottomNavItem(title: 'orders'.tr, iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
                                 BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-                                // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
-                                // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-                                //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
                               ])),
                         ),
                       ],

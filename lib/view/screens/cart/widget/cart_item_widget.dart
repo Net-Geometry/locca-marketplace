@@ -220,7 +220,16 @@ class CartItemWidget extends StatelessWidget {
                       isIncrement: false,
                       showRemoveIcon: cart.quantity! == 1,
                     ),
-                    Text(cart.quantity.toString(), style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge)),
+                    GetBuilder<CartController>(
+                      builder: (cartController) {
+                        return /*!cart.isLoading! ?*/ Text(
+                            cart.quantity.toString(),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                        )/* : const SizedBox(
+                          height: 20, width: 20, child: CircularProgressIndicator(),
+                        )*/;
+                      }
+                    ),
 
                     QuantityButton(
                       onTap: () {

@@ -14,6 +14,7 @@ class CartModel {
   int? _stock;
   Item? _item;
   int? _quantityLimit;
+  bool? _isLoading;
 
   CartModel(
       int? id,
@@ -28,7 +29,8 @@ class CartModel {
         bool isCampaign,
         int? stock,
         Item? item,
-        int? quantityLimit) {
+        int? quantityLimit,
+      {bool isLoading = false}) {
     _id = id;
     _price = price;
     _discountedPrice = discountedPrice;
@@ -42,6 +44,7 @@ class CartModel {
     _stock = stock;
     _item = item;
     _quantityLimit = quantityLimit;
+    _isLoading = isLoading ?? false;
   }
 
   int? get id => _id;
@@ -60,6 +63,8 @@ class CartModel {
   int? get stock => _stock;
   Item? get item => _item;
   int? get quantityLimit => _quantityLimit;
+  bool? get isLoading => _isLoading;
+  set isLoading(bool? status) => _isLoading = status;
 
   CartModel.fromJson(Map<String, dynamic> json) {
     _id = json['cart_id'];
@@ -102,6 +107,7 @@ class CartModel {
     if(json['quantity_limit'] != null) {
       _quantityLimit = int.parse(json['quantity_limit']);
     }
+    _isLoading = json['is_loading'] ?? false;
   }
 
   Map<String, dynamic> toJson() {
@@ -126,6 +132,7 @@ class CartModel {
     data['stock'] = _stock;
     data['item'] = _item!.toJson();
     data['quantity_limit'] = _quantityLimit?.toString();
+    // data['is_loading'] = _isLoading?? false;
     return data;
   }
 }

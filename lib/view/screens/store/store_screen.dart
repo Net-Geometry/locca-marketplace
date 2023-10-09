@@ -749,7 +749,8 @@ class _StoreScreenState extends State<StoreScreen> {
         builder: (storeController) {
           return Visibility(
             visible: storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
-                && (storeController.store != null && storeController.store!.prescriptionOrder!) && Get.find<SplashController>().configModel!.prescriptionStatus!,
+                && (storeController.store != null && storeController.store!.prescriptionOrder!)
+                && Get.find<SplashController>().configModel!.prescriptionStatus! && Get.find<AuthController>().isLoggedIn(),
             child: Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,

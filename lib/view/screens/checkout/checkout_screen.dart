@@ -457,7 +457,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                     '${Get.find<UserController>().userInfoModel!.lName}',
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
-                streetNumber: orderController.streetNumberController.text.trim(), house: orderController.houseController.text.trim(), floor: orderController.floorController.text.trim(),
+                streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : orderController.streetNumberController.text.trim(),
+                house: isGuestLogIn ? finalAddress.house??'' : orderController.houseController.text.trim(),
+                floor: isGuestLogIn ? finalAddress.floor??'' : orderController.floorController.text.trim(),
                 discountAmount: discount, taxAmount: tax, receiverDetails: null, parcelCategoryId: null,
                 chargePayer: null, dmTips: (orderController.orderType == 'take_away' || orderController.tipController.text == 'not_now') ? '' : orderController.tipController.text.trim(),
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,

@@ -188,15 +188,17 @@ class CartController extends GetxController implements GetxService {
     } else {
       _cartList[cartIndex].quantity = _cartList[cartIndex].quantity! - 1;
     }
-    cartRepo.addToCartList(_cartList);
+    // cartRepo.addToCartList(_cartList);
 
-    calculationCart();
+    // calculationCart();
+    // _cartList[cartIndex].isLoading = true;
 
     double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
     Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
 
     updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 
+    // _cartList[cartIndex].isLoading = false;
     update();
   }
 
@@ -296,42 +298,46 @@ class CartController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> addToCartOnline(OnlineCart cart) async {
+  Future<bool> addToCartOnline(OnlineCart cart) async {
     _isLoading = true;
+    bool success = false;
     update();
     Response response = await cartRepo.addToCartOnline(cart);
     if(response.statusCode == 200) {
       _onlineCartList = [];
       _cartList = [];
       response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
-
       _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
       calculationCart();
+      success = true;
     }else {
       ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
+
+    return success;
   }
 
-  Future<void> updateCartOnline(OnlineCart cart) async {
+  Future<bool> updateCartOnline(OnlineCart cart) async {
     _isLoading = true;
+    bool success = false;
     update();
     Response response = await cartRepo.updateCartOnline(cart);
     if(response.statusCode == 200) {
       _onlineCartList = [];
       _cartList = [];
       response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
-
       _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
       calculationCart();
-
-
+      success = true;
     }else {
       ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
+
+    return success;
   }
 
   Future<void> updateCartQuantityOnline(int cartId, double price, int quantity) async {
@@ -415,7 +421,7 @@ class CartController extends GetxController implements GetxService {
     for(CartModel cart in _cartList) {
       if(cart.item!.id == itemId) {
         if(!Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
-          variant = cart.variation?[0].type ?? '';
+          variant = (cart.variation != null && cart.variation!.isNotEmpty) ? cart.variation![0].type! : '';
         }
       }
     }
