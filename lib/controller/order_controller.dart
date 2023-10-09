@@ -530,7 +530,7 @@ class OrderController extends GetxController implements GetxService {
       orderID = response.body['order_id'].toString();
       if(!isOfflinePay) {
         if(forParcel) {
-          parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
+          parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         } else {
           callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
@@ -545,7 +545,7 @@ class OrderController extends GetxController implements GetxService {
     } else {
       if(!isOfflinePay) {
         if(forParcel){
-          parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive);
+          parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         } else {
           callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
@@ -558,7 +558,7 @@ class OrderController extends GetxController implements GetxService {
     return orderID;
   }
 
-  void parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive) {
+  void parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
       if(Get.find<OrderController>().isDmTipSave){
@@ -581,7 +581,7 @@ class OrderController extends GetxController implements GetxService {
           ));
         }
       }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, null));
+        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
       }
       Get.find<OrderController>().updateTips(-1, notify: false);
     }else {

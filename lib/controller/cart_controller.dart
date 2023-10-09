@@ -172,6 +172,14 @@ class CartController extends GetxController implements GetxService {
     update();
   }
 
+  int? getCartId(int cartIndex) {
+    if(cartIndex != -1) {
+      return _cartList[cartIndex].id!;
+    } else {
+      return null;
+    }
+  }
+
   void setQuantity(bool isIncrement, int cartIndex, int? stock, int ? quantityLimit) {
     if (isIncrement) {
       if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && cartList[cartIndex].quantity! >= stock!) {

@@ -57,7 +57,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   }
 
   void initCall(){
-    if(_isLoggedIn) {
+
       Get.find<OrderController>().getDmTipMostTapped();
       Get.find<ParcelController>().setPaymentIndex(-1, false);
       Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
@@ -69,13 +69,12 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
         }
       }
-      if (Get.find<UserController>().userInfoModel == null) {
+      if (Get.find<UserController>().userInfoModel == null && _isLoggedIn) {
         Get.find<UserController>().getUserInfo();
       }
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
-    }
   }
 
   @override
@@ -92,7 +91,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               double dmTips = 0;
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
 
-              if(parcelController.distance != -1 && _isLoggedIn && parcelController.extraCharge != null) {
+              if(parcelController.distance != -1 && parcelController.extraCharge != null) {
                 double parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge! > 0 ? widget.parcelCategory.parcelPerKmShippingCharge!
                     : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
                 double parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge! > 0 ? widget.parcelCategory.parcelMinimumShippingCharge!
@@ -110,7 +109,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               }
 
 
-              return _isLoggedIn ? Column(children: [
+              return Column(children: [
 
                 Expanded(child: SingleChildScrollView(
                   padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -449,10 +448,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                 ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomButton(parcelController, charge),
 
-              ]) : NotLoggedInScreen(callBack: (value) {
-                initCall();
-                setState(() {});
-              });
+              ]);
             });
         }),
       ),
