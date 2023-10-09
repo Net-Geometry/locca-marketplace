@@ -179,7 +179,7 @@ class CheckoutHelper {
     double price = 0;
     if(cartList != null) {
       for (var cartModel in cartList) {
-        price = price + (cartModel!.price! * cartModel.quantity!);
+        price = price + (cartModel!.item!.price! * cartModel.quantity!);
       }
     }
     return PriceConverter.toFixed(price);
@@ -191,11 +191,14 @@ class CheckoutHelper {
       for (var cartModel in cartList) {
         double? dis = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
+            && cartModel!.item!.flashSale != 1
             ? store.discount!.discount : cartModel!.item!.discount;
         String? disType = (store.discount != null
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
-            ? 'percent' : cartModel!.item!.discountType;
-        discount = discount + ((cartModel!.price! - PriceConverter.convertWithDiscount(cartModel.price, dis, disType)!) * cartModel.quantity!);
+            && cartModel.item!.flashSale != 1
+            ? 'percent' : cartModel.item!.discountType;
+        double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
+        discount = discount + d;
       }
     }
 

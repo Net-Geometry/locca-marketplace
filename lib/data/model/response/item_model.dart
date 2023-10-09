@@ -91,6 +91,7 @@ class Item {
   String? availableDateStarts;
   int? organic;
   int? quantityLimit;
+  int? flashSale;
 
   Item(
       {this.id,
@@ -123,7 +124,8 @@ class Item {
         this.unitType,
         this.stock,
         this.organic,
-        this.quantityLimit
+        this.quantityLimit,
+        this.flashSale,
       });
 
   Item.fromJson(Map<String, dynamic> json) {
@@ -190,6 +192,7 @@ class Item {
     availableDateStarts = json['available_date_starts'];
     organic = json['organic'];
     quantityLimit = json['maximum_cart_quantity'];
+    flashSale = json['flash_sale'];
   }
 
   Map<String, dynamic> toJson() {
@@ -237,6 +240,7 @@ class Item {
     data['available_date_starts'] = availableDateStarts;
     data['organic'] = organic;
     data['maximum_cart_quantity'] = quantityLimit;
+    data['flash_sale'] = flashSale;
     return data;
   }
 }

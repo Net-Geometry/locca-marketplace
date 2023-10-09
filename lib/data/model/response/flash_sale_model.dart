@@ -9,8 +9,6 @@ class FlashSaleModel {
   int? vendorDiscountPercentage;
   String? startDate;
   String? endDate;
-  String? startTime;
-  String? endTime;
   String? createdAt;
   String? updatedAt;
   List<ActiveProducts>? activeProducts;
@@ -25,8 +23,6 @@ class FlashSaleModel {
         this.vendorDiscountPercentage,
         this.startDate,
         this.endDate,
-        this.startTime,
-        this.endTime,
         this.createdAt,
         this.updatedAt,
         this.activeProducts,
@@ -41,8 +37,6 @@ class FlashSaleModel {
     vendorDiscountPercentage = json['vendor_discount_percentage'];
     startDate = json['start_date'];
     endDate = json['end_date'];
-    startTime = json['start_time'];
-    endTime = json['end_time'];
     createdAt = json['created_at'];
     updatedAt = json['updated_at'];
     if (json['active_products'] != null) {
@@ -69,8 +63,6 @@ class FlashSaleModel {
     data['vendor_discount_percentage'] = vendorDiscountPercentage;
     data['start_date'] = startDate;
     data['end_date'] = endDate;
-    data['start_time'] = startTime;
-    data['end_time'] = endTime;
     data['created_at'] = createdAt;
     data['updated_at'] = updatedAt;
     if (activeProducts != null) {

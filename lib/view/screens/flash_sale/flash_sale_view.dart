@@ -29,10 +29,12 @@ class _FlashSaleViewState extends State<FlashSaleView> {
       Item? item;
       int stock = 0;
       int remaining = 0;
+      int sold = 0;
       if(flashSaleController.flashSaleModel != null && flashSaleController.flashSaleModel!.activeProducts != null) {
-        item = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].item;
-        stock = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].stock!;
-        int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;
+        int index = flashSaleController.flashSaleModel!.activeProducts!.length > 1 ? flashSaleController.pageIndex : 0;
+        item = flashSaleController.flashSaleModel!.activeProducts![index].item;
+        stock = flashSaleController.flashSaleModel!.activeProducts![index].stock!;
+        sold = flashSaleController.flashSaleModel!.activeProducts![index].sold!;
         remaining = stock - sold;
       }
       return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ?  Container(
@@ -64,7 +66,10 @@ class _FlashSaleViewState extends State<FlashSaleView> {
           ),
 
           flashSaleController.flashSaleModel!.activeProducts != null
-              ? FlashSaleCard(activeProducts: flashSaleController.flashSaleModel!.activeProducts!)
+              ? FlashSaleCard(
+            activeProducts: flashSaleController.flashSaleModel!.activeProducts!,
+            soldOut: remaining == 0,
+          )
               : const SizedBox(),
 
           Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
@@ -113,7 +118,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
                 Align(
                   alignment: Alignment.topCenter,
                   child: Text(
-                    '${'sold'.tr} $remaining/$stock',
+                    '${'sold'.tr} $sold/$stock',
                     style: robotoMedium.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall),
                   ),
                 ),

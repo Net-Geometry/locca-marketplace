@@ -119,7 +119,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             prescriptionOrder = order.prescriptionOrder!;
             deliveryCharge = order.deliveryCharge!;
             couponDiscount = order.couponDiscountAmount!;
-            discount = order.storeDiscountAmount!;
+            discount = order.storeDiscountAmount! + order.flashAdminDiscountAmount! + order.flashStoreDiscountAmount!;
             tax = order.totalTaxAmount!;
             dmTips = order.dmTips!;
             taxIncluded = order.taxStatus!;
