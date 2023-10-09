@@ -77,8 +77,7 @@ class FlashSaleController extends GetxController implements GetxService {
       }
 
       if(_productFlashSale!.flashSale!.endDate != null) {
-        var convertedTime = '${_flashSaleModel!.endDate!.substring(0,10)} ${_flashSaleModel!.endDate!.substring(11,23)}';
-        DateTime endTime = DateFormat("yyyy-MM-dd HH:mm:ss").parse(convertedTime).add(const Duration(days: 1));
+        DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
         _duration = endTime.difference(DateTime.now());
         _timer?.cancel();
         _timer = null;

@@ -433,12 +433,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     }
                   }
                 }
+                print('------checking :  ${widget.fromCart}: ${!widget.fromCart ? 'App\Models\ItemCampaign' : null}');
                 carts.add(OnlineCart(
-                  cart.id, cart.isCampaign! ? null : cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
+                  cart.id, cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
                   cart.discountedPrice.toString(), '',
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
-                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item'
+                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "App\Models\ItemCampaign" : null,
                 ));
               }
 
@@ -466,6 +467,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
                 partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
+                isBuyNow: widget.fromCart ? 0 : 1,
               );
 
               if(orderController.paymentMethodIndex == 3){

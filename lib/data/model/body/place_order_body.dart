@@ -34,6 +34,7 @@ class PlaceOrderBody {
   int? _cutlery;
   int? _partialPayment;
   int? _guestId;
+  int? _isBuyNow;
 
   PlaceOrderBody(
       {required List<OnlineCart> cart,
@@ -66,6 +67,7 @@ class PlaceOrderBody {
         required int cutlery,
         required int partialPayment,
         required int guestId,
+        required int isBuyNow,
       }) {
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
@@ -97,6 +99,7 @@ class PlaceOrderBody {
     _cutlery = cutlery;
     _partialPayment = partialPayment;
     _guestId = guestId;
+    _isBuyNow = isBuyNow;
   }
 
   List<OnlineCart>? get cart => _cart;
@@ -128,6 +131,7 @@ class PlaceOrderBody {
   int? get cutlery => _cutlery;
   int? get partialPayment => _partialPayment;
   int? get guestId => _guestId;
+  int? get isBuyNow => _isBuyNow;
 
   PlaceOrderBody.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -165,6 +169,7 @@ class PlaceOrderBody {
     _cutlery = int.parse(json['cutlery'].toString());
     _partialPayment = int.parse(json['partial_payment'].toString());
     _guestId = json['guest_id'] != null ? int.parse(json['guest_id'].toString()) : null;
+    _isBuyNow = int.parse(json['is_buy_now'].toString());
   }
 
   Map<String, String> toJson() {
@@ -221,6 +226,7 @@ class PlaceOrderBody {
     if(_guestId != 0) {
       data['guest_id'] = _guestId.toString();
     }
+    data['is_buy_now'] = _isBuyNow.toString();
     return data;
   }
 }
@@ -238,6 +244,7 @@ class OnlineCart {
   List<AddOns>? _addOns;
   List<int?>? _addOnQtys;
   String? _model;
+  String? _itemType;
 
   OnlineCart(
       int? cartId,
@@ -252,6 +259,7 @@ class OnlineCart {
       List<AddOns>? addOns,
       List<int?> addOnQtys,
       String model,
+      {String? itemType}
       ) {
     _cartId = cartId;
     _itemId = itemId;
@@ -265,6 +273,7 @@ class OnlineCart {
     _addOns = addOns;
     _addOnQtys = addOnQtys;
     _model = model;
+    _itemType = itemType;
   }
 
   int? get cartId => _cartId;
@@ -278,6 +287,7 @@ class OnlineCart {
   List<AddOns>? get addOns => _addOns;
   List<int?>? get addOnQtys => _addOnQtys;
   String? get model => _model;
+  String? get itemType => _itemType;
 
   OnlineCart.fromJson(Map<String, dynamic> json) {
     _cartId = json['cart_id'];
@@ -306,6 +316,9 @@ class OnlineCart {
     }
     _addOnQtys = json['add_on_qtys'].cast<int>();
     _model = json['model'];
+    if(json['item_type'] != null && json['item_type'] != 'null') {
+      _itemType = json['item_type'];
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -327,6 +340,9 @@ class OnlineCart {
     }
     data['add_on_qtys'] = _addOnQtys;
     data['model'] = _model;
+    if(_itemType != null) {
+      data['item_type'] = _itemType;
+    }
     return data;
   }
 }
