@@ -26,7 +26,15 @@ class AuthRepo {
   }
 
   Future<Response> login({String? phone, String? password}) async {
-    return await apiClient.postData(AppConstants.loginUri, {"phone": phone, "password": password});
+    String guestId = getGuestId();
+    Map<String, String> data = {
+      "phone": phone!,
+      "password": password!,
+    };
+    if(guestId.isNotEmpty) {
+      data.addAll({"guest_id": guestId});
+    }
+    return await apiClient.postData(AppConstants.loginUri, data);
   }
 
   Future<Response> loginWithSocialMedia(SocialLogInBody socialLogInBody, int timeout) async {
@@ -244,7 +252,8 @@ class AuthRepo {
   }
 
   Future<Response> guestLogin() async {
-    return await apiClient.postData(AppConstants.guestLoginUri, {});
+    String? deviceToken = await _saveDeviceToken();
+    return await apiClient.postData(AppConstants.guestLoginUri, {'fcm_token': deviceToken});
   }
 
   Future<bool> saveGuestId(String id) async {

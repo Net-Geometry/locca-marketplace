@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -299,6 +300,7 @@ class SignInScreenState extends State<SignInScreen> {
     }else {
       authController.login(numberWithCountryCode, password).then((status) async {
         if (status.isSuccess) {
+          Get.find<CartController>().getCartDataOnline();
           if (authController.isActiveRememberMe) {
             authController.saveUserNumberAndPassword(phone, password, countryDialCode);
           } else {
