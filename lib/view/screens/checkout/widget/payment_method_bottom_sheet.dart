@@ -5,7 +5,7 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -34,7 +34,6 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   bool notHideCod = true;
   bool notHideWallet = true;
   bool notHideDigital = true;
-  ZoneData? zoneData;
 
   @override
   void initState() {
@@ -66,14 +65,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    for (var data in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      if(data.id == Get.find<LocationController>().getUserAddress()!.zoneId){
-        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
-          zoneData = data;
-          break;
-        }
-      }
-    }
+    bool zoneWiseOfflineStatus = CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress());
+
     return SizedBox(
       width: 550,
       child: Container(
@@ -225,7 +218,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           }) : const SizedBox(),
 
 
-                     zoneData!.offlinePayment == 1?  OfflinePaymentButton(
+                      zoneWiseOfflineStatus ?  OfflinePaymentButton(
                         isSelected: orderController.paymentMethodIndex == 3,
                         offlineMethodList: orderController.offlineMethodList!,
                         isOfflinePaymentActive: widget.isOfflinePaymentActive,
