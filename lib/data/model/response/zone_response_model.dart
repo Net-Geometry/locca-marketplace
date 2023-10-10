@@ -18,7 +18,7 @@ class ZoneData {
   int? status;
   bool? cashOnDelivery;
   bool? digitalPayment;
-  bool? offlinePayment;
+  int? offlinePayment;
   double? increaseDeliveryFee;
   int? increaseDeliveryFeeStatus;
   String? increaseDeliveryFeeMessage;
@@ -40,7 +40,7 @@ class ZoneData {
     status = json['status'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    offlinePayment = json['offline_payment'] == 1;
+    offlinePayment = json['offline_payment'];
     increaseDeliveryFee = json['increased_delivery_fee']?.toDouble();
     increaseDeliveryFeeStatus = json['increased_delivery_fee_status'];
     increaseDeliveryFeeMessage = json['increase_delivery_charge_message'];

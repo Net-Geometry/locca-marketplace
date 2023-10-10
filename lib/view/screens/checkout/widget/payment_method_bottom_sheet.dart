@@ -60,18 +60,20 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
       }
     }
 
-    for (var data in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      if(data.id == Get.find<LocationController>().getUserAddress()!.zoneId){
-        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
-          zoneData = data;
-        }
-      }
-    }
+
 
   }
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    for (var data in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      if(data.id == Get.find<LocationController>().getUserAddress()!.zoneId){
+        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
+          zoneData = data;
+          break;
+        }
+      }
+    }
     return SizedBox(
       width: 550,
       child: Container(
@@ -223,7 +225,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           }) : const SizedBox(),
 
 
-                     zoneData?.offlinePayment ?? false ?  OfflinePaymentButton(
+                     zoneData!.offlinePayment == 1?  OfflinePaymentButton(
                         isSelected: orderController.paymentMethodIndex == 3,
                         offlineMethodList: orderController.offlineMethodList!,
                         isOfflinePaymentActive: widget.isOfflinePaymentActive,
