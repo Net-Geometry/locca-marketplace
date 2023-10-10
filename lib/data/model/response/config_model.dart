@@ -71,6 +71,7 @@ class ConfigModel {
   DigitalPaymentInfo? digitalPaymentInfo;
   bool? addFundStatus;
   bool? offlinePaymentStatus;
+  bool? guestCheckoutStatus;
 
   ConfigModel(
       {this.businessName,
@@ -143,6 +144,7 @@ class ConfigModel {
         this.digitalPaymentInfo,
         this.addFundStatus,
         this.offlinePaymentStatus,
+        this.guestCheckoutStatus,
       });
 
   ConfigModel.fromJson(Map<String, dynamic> json) {
@@ -251,6 +253,7 @@ class ConfigModel {
     digitalPaymentInfo = json['digital_payment_info'] != null ? DigitalPaymentInfo.fromJson(json['digital_payment_info']) : null;
     addFundStatus = json['add_fund_status'] == 1;
     offlinePaymentStatus = json['offline_payment_status'] == 1;
+    guestCheckoutStatus = json['guest_checkout_status'] == 1;
   }
 
   Map<String, dynamic> toJson() {
@@ -345,6 +348,7 @@ class ConfigModel {
     }
     data['add_fund_status'] = addFundStatus;
     data['offline_payment_status'] = offlinePaymentStatus;
+    data['guest_checkout_status'] = guestCheckoutStatus;
     return data;
   }
 }

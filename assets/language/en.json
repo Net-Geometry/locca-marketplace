@@ -1119,5 +1119,6 @@
   "please_enter_contact_person_number" : "Please enter contact person number",
   "swipe_left" : "Swipe Left",
   "denied" : "Denied",
-  "sold_out" : "Sold Out"
+  "sold_out" : "Sold Out",
+  "currently_your_zone_have_no_permission_to_place_any_order" : "Currently your zone have no permission to place any order"
 }
