@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:get/get.dart';
-import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
@@ -14,13 +13,9 @@ import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
@@ -56,7 +51,9 @@ class TopSection extends StatelessWidget {
   final bool isOfflinePaymentActive;
   final TextEditingController guestNameTextEditingController;
   final TextEditingController guestNumberTextEditingController;
+  final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
+  final FocusNode guestEmailNode;
 
   TopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
@@ -66,6 +63,7 @@ class TopSection extends StatelessWidget {
     required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
     required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
+    required this.guestEmailController, required this.guestEmailNode,
   }) : super(key: key);
 
   final tooltipController1 = JustTheController();
@@ -246,7 +244,7 @@ class TopSection extends StatelessWidget {
         ///delivery section
         DeliverySection(orderController: orderController, storeController: storeController, address: address, addressList: addressList,
           guestNameTextEditingController: guestNameTextEditingController, guestNumberTextEditingController: guestNumberTextEditingController,
-          guestNumberNode: guestNumberNode,
+          guestNumberNode: guestNumberNode, guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
         ),
 
         SizedBox(height: !takeAway ? isDesktop ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall : 0),

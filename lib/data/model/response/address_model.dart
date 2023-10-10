@@ -17,6 +17,7 @@ class AddressModel {
   String? floor;
   List<ZoneData>? zoneData;
   List<int>? areaIds;
+  String? email;
 
   AddressModel(
       {this.id,
@@ -35,6 +36,7 @@ class AddressModel {
       this.floor,
       this.zoneData,
       this.areaIds,
+      this.email,
       });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
@@ -59,6 +61,9 @@ class AddressModel {
       });
     }
     areaIds = json['area_ids']?.cast<int>();
+    if(json['contact_person_email'] != null) {
+      email = json['contact_person_email'];
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -81,6 +86,9 @@ class AddressModel {
       data['zone_data'] = zoneData!.map((v) => v.toJson()).toList();
     }
     data['area_ids'] = areaIds;
+    if(email != null) {
+      data['contact_person_email'] = email;
+    }
     return data;
   }
 }

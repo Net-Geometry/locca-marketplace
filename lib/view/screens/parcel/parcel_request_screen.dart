@@ -483,7 +483,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
             cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0,
             guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
-            isBuyNow: 0,
+            isBuyNow: 0, guestEmail: null,
           ), widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
         }
       } : null,

@@ -45,6 +45,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final TextEditingController _streetNumberController = TextEditingController();
   final TextEditingController _houseController = TextEditingController();
   final TextEditingController _floorController = TextEditingController();
+  final TextEditingController _emailController = TextEditingController();
   final FocusNode _addressNode = FocusNode();
   final FocusNode _levelNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
@@ -52,6 +53,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   final FocusNode _streetNode = FocusNode();
   final FocusNode _houseNode = FocusNode();
   final FocusNode _floorNode = FocusNode();
+  final FocusNode _emailFocus = FocusNode();
   CameraPosition? _cameraPosition;
   late LatLng _initialPosition;
   bool _otherSelect = false;
@@ -113,12 +115,11 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Scaffold(
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
       body: SafeArea(
-        child: /*isLoggedIn ? */GetBuilder<UserController>(builder: (userController) {
+        child: GetBuilder<UserController>(builder: (userController) {
           if(widget.address != null) {
             splitPhoneNumber(widget.address!.contactPersonNumber!);
             _contactPersonNameController.text = widget.address!.contactPersonName!;
@@ -620,7 +621,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     titleText: 'contact_person_number'.tr,
                     controller: _contactPersonNumberController,
                     focusNode: _numberNode,
-                    nextFocus: _streetNode,
+                    nextFocus: widget.forGuest ? _emailFocus : _streetNode,
                     inputType: TextInputType.phone,
                     isPhone: true,
                     onCountryChanged: (CountryCode countryCode) {
@@ -629,6 +630,17 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                     countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                   ),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                  widget.forGuest ? CustomTextField(
+                    titleText: 'email'.tr,
+                    hintText: 'enter_email'.tr,
+                    controller: _emailController,
+                    focusNode: _emailFocus,
+                    nextFocus: _streetNode,
+                    inputType: TextInputType.emailAddress,
+                    prefixIcon: Icons.mail,
+                  ) : const SizedBox(),
+                  SizedBox(height: widget.forGuest ? Dimensions.paddingSizeLarge : 0),
 
                   CustomTextField(
                     titleText: '${'street_number'.tr} (${'optional'.tr})',
@@ -670,10 +682,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               button(locationController),
             ]);
           });
-        }) /*: NotLoggedInScreen(callBack: (value){
-          initCall();
-          setState(() {});
-        }),*/
+        }) ,
       ),
     );
   }
@@ -701,7 +710,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         isBold: false,
         isLoading: locationController.isLoading,
         buttonText: widget.forGuest ? 'done'.tr : widget.address == null ? 'save_location'.tr : 'update_address'.tr,
-        onPressed: locationController.loading ? null : () {
+        onPressed: () {
 
           String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
           if(locationController.addressTypeIndex == 2){
@@ -729,6 +738,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             );
 
             if(widget.forGuest) {
+              addressModel.email = _emailController.text;
               Get.back(result: addressModel);
             } else {
               if(widget.address == null) {

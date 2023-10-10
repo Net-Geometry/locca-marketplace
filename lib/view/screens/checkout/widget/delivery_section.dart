@@ -8,11 +8,9 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/screens/address/add_address_screen.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/guest_delivery_address.dart';
 class DeliverySection extends StatelessWidget {
@@ -22,11 +20,14 @@ class DeliverySection extends StatelessWidget {
   final List<DropdownItem<int>> addressList;
   final TextEditingController guestNameTextEditingController;
   final TextEditingController guestNumberTextEditingController;
+  final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
+  final FocusNode guestEmailNode;
   const DeliverySection({
     Key? key, required this.orderController, required this.storeController,
     required this.address, required this.addressList, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
+    required this.guestEmailController, required this.guestEmailNode,
   }) : super(key: key);
 
   @override
@@ -38,6 +39,7 @@ class DeliverySection extends StatelessWidget {
       isGuestLoggedIn ? GuestDeliveryAddress(
         orderController: orderController, storeController: storeController, guestNumberNode: guestNumberNode,
         guestNameTextEditingController: guestNameTextEditingController, guestNumberTextEditingController: guestNumberTextEditingController,
+        guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
       ) : !takeAway ? Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,

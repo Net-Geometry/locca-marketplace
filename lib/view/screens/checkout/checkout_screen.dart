@@ -57,7 +57,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
+  final TextEditingController guestEmailController = TextEditingController();
   final FocusNode guestNumberNode = FocusNode();
+  final FocusNode guestEmailNode = FocusNode();
 
   @override
   void initState() {
@@ -220,6 +222,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
                             total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
                             guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
+                            guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -245,6 +248,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           isDigitalPaymentActive: _isDigitalPaymentActive!, isWalletActive: _isWalletActive, storeId: widget.storeId,
                           total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
                           guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
+                          guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
                         ),
 
                         BottomSection(
@@ -400,8 +404,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             if(isGuestLogIn && orderController.orderType == 'take_away') {
               String number = orderController.countryDialCode! + guestContactPersonNumberController.text;
               finalAddress = AddressModel(contactPersonName: guestContactPersonNameController.text, contactPersonNumber: number,
-              address: Get.find<LocationController>().getUserAddress()!.address!, latitude: Get.find<LocationController>().getUserAddress()!.latitude,
+                address: Get.find<LocationController>().getUserAddress()!.address!, latitude: Get.find<LocationController>().getUserAddress()!.latitude,
                 longitude: Get.find<LocationController>().getUserAddress()!.longitude, zoneId: Get.find<LocationController>().getUserAddress()!.zoneId,
+                email: guestEmailController.text,
               );
             }
 
@@ -467,7 +472,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
                 partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
-                isBuyNow: widget.fromCart ? 0 : 1,
+                isBuyNow: widget.fromCart ? 0 : 1, guestEmail: isGuestLogIn ? finalAddress.email : null,
               );
 
               if(orderController.paymentMethodIndex == 3){

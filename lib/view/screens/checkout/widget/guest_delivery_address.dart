@@ -18,10 +18,13 @@ class GuestDeliveryAddress extends StatelessWidget {
   final StoreController storeController;
   final TextEditingController guestNameTextEditingController;
   final TextEditingController guestNumberTextEditingController;
+  final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
+  final FocusNode guestEmailNode;
   const GuestDeliveryAddress({
     Key? key, required this.orderController, required this.storeController, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
+    required this.guestEmailController, required this.guestEmailNode,
   }) : super(key: key);
 
   @override
@@ -85,7 +88,7 @@ class GuestDeliveryAddress extends StatelessWidget {
             hintText: ' ',
             controller: guestNumberTextEditingController,
             focusNode: guestNumberNode,
-            inputAction: TextInputAction.done,
+            nextFocus: guestEmailNode,
             inputType: TextInputType.phone,
             isPhone: true,
             onCountryChanged: (CountryCode countryCode) {
@@ -94,6 +97,18 @@ class GuestDeliveryAddress extends StatelessWidget {
             countryDialCode: orderController.countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
           ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
+
+          CustomTextField(
+            titleText: 'email'.tr,
+            hintText: 'enter_email'.tr,
+            controller: guestEmailController,
+            focusNode: guestEmailNode,
+            inputAction: TextInputAction.done,
+            inputType: TextInputType.emailAddress,
+            prefixIcon: Icons.mail,
+          ),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+
         ]) : orderController.guestAddress == null ? InkWell(
           onTap: (){},
           child: Padding(
