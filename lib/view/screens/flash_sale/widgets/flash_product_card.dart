@@ -26,7 +26,7 @@ class FlashProductCard extends StatelessWidget {
     int sold = product.sold!;
     int remaining = stock - sold;
     return InkWell(
-      onTap: () => Get.find<ItemController>().navigateToItemPage(product.item, context),
+      onTap: remaining == 0 ? null : () => Get.find<ItemController>().navigateToItemPage(product.item, context),
       child: Container(
         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
         decoration: BoxDecoration(
@@ -63,7 +63,18 @@ class FlashProductCard extends StatelessWidget {
 
               ResponsiveHelper.isDesktop(context) ? Positioned(
                 bottom: -15, left: 0, right: 0,
-                child: CartCountView(
+                child: remaining == 0 ? Center(
+                  child: Container(
+                    alignment: Alignment.center,
+                    width: 80, height: 30,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(112),
+                      color: Theme.of(context).cardColor,
+                      boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                    ),
+                    child: Text('sold_out'.tr, style: robotoMedium.copyWith(color: Colors.red)),
+                  ),
+                ) : CartCountView(
                   item: product.item!,
                   child: Center(
                     child: Container(
@@ -145,10 +156,10 @@ class FlashProductCard extends StatelessWidget {
                         ),
                       ),
 
-                      Align(
+                      !ResponsiveHelper.isDesktop(context) ? Align(
                         alignment: Alignment.center,
                         child: Text('${'sold'.tr} $remaining/$sold', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
-                      )
+                      ) : const SizedBox()
                     ],
                   ),
                 ],

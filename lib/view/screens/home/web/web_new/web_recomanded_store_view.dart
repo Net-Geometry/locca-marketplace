@@ -4,10 +4,12 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/screens/store/store_screen.dart';
 
 class WebRecommendedStoreView extends StatelessWidget {
   const WebRecommendedStoreView({Key? key}) : super(key: key);
@@ -17,9 +19,7 @@ class WebRecommendedStoreView extends StatelessWidget {
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? recommendedStoreList = storeController.recommendedStoreList;
-
-      return recommendedStoreList != null ? Container(
+      return storeController.recommendedStoreList != null ? Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         width: Get.width, height: 402,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
@@ -36,10 +36,11 @@ class WebRecommendedStoreView extends StatelessWidget {
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             ),
-            child: GridView.builder(
-              itemCount: recommendedStoreList.length > 9 ? 9 : recommendedStoreList.length,
+            child: storeController.recommendedStoreList!.isNotEmpty ? GridView.builder(
+              itemCount: storeController.recommendedStoreList!.length > 9 ? 9 : storeController.recommendedStoreList!.length,
               shrinkWrap: true,
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+              physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
                 crossAxisSpacing: Dimensions.paddingSizeLarge,
@@ -47,23 +48,30 @@ class WebRecommendedStoreView extends StatelessWidget {
                 mainAxisExtent: 80,
               ),
               itemBuilder: (context, index) {
-                return Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).primaryColor.withOpacity(0.15),
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                    child: CustomImage(
-                      image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
-                          '/${recommendedStoreList[index].logo}',
-                      fit: BoxFit.cover, height: 80, width: double.infinity,
+                return InkWell(
+                  onTap: (){
+                    Get.toNamed(RouteHelper.getStoreRoute(id: storeController.recommendedStoreList![index].id, page: 'store'),
+                      arguments: StoreScreen(store: storeController.recommendedStoreList![index], fromModule: false),
+                    );
+                  },
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).primaryColor.withOpacity(0.15),
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                      child: CustomImage(
+                        image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
+                            '/${storeController.recommendedStoreList![index].logo}',
+                        fit: BoxFit.cover, height: 80, width: double.infinity,
+                      ),
                     ),
                   ),
                 );
               },
-            ),
+            ) : Text('no_store_available'.tr),
           ),
         ]),
       ) : WebRecommendedStoreShimmerView(isFood: isFood);

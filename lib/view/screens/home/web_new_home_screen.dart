@@ -3,7 +3,6 @@ import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
-import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -19,7 +18,6 @@ import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/middle_section_multiple_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_review_item_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_new/web_best_reviewed_item_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_category_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_common_condition_view.dart';
@@ -37,9 +35,6 @@ import 'package:sixam_mart/view/screens/home/web/web_new/web_recomanded_store_vi
 import 'package:sixam_mart/view/screens/home/web/web_new/web_special_offer_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_promotional_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_visit_again_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_popular_item_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_campaign_view.dart';
-import 'package:sixam_mart/view/screens/home/web/web_popular_store_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/store_sorting_button.dart';
@@ -107,11 +102,15 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 }),
               ),
 
-              Expanded(
-                flex: 1,
-                  child: (Get.find<FlashSaleController>().flashSaleModel != null && Get.find<FlashSaleController>().flashSaleModel!.activeProducts != null)
-                      ? const WebFlashSaleView()
-                      : const WebRecommendedStoreView(),
+              GetBuilder<FlashSaleController>(
+                builder: (flashController) {
+                  return Expanded(
+                    flex: 1,
+                      child: (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty)
+                          ? const WebFlashSaleView()
+                          : const WebRecommendedStoreView(),
+                  );
+                }
               ),
             ]),
 

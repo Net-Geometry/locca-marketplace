@@ -6,7 +6,6 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
 import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
 import 'package:sixam_mart/data/repository/flash_sale_repo.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 
 class FlashSaleController extends GetxController implements GetxService {
   final FlashSaleRepo flashSaleRepo;
@@ -29,6 +28,10 @@ class FlashSaleController extends GetxController implements GetxService {
     update();
   }
 
+  void setEmptyFlashSale() {
+    _flashSaleModel = null;
+  }
+
   Future<void> getFlashSale(bool reload, bool notify) async {
     if(_flashSaleModel == null || reload) {
       _flashSaleModel = null;
@@ -43,6 +46,7 @@ class FlashSaleController extends GetxController implements GetxService {
 
         if(_flashSaleModel!.endDate != null) {
           DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
+          print('-----------end time  : $endTime');
           _duration = endTime.difference(DateTime.now());
           _timer?.cancel();
           _timer = null;
@@ -77,7 +81,7 @@ class FlashSaleController extends GetxController implements GetxService {
       }
 
       if(_productFlashSale!.flashSale!.endDate != null) {
-        DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
+        DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_productFlashSale!.flashSale!.endDate!, true).toLocal();
         _duration = endTime.difference(DateTime.now());
         _timer?.cancel();
         _timer = null;

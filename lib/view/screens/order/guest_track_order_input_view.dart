@@ -48,7 +48,7 @@ class _GuestTrackOrderInputViewState extends State<GuestTrackOrderInputView> {
               width: Dimensions.webMaxWidth,
               child: Column(children: [
 
-                SizedBox(height: ResponsiveHelper.isDesktop(context) ? 200 : 0),
+                SizedBox(height: ResponsiveHelper.isDesktop(context) ? 100 : 0),
 
                 CustomTextField(
                   titleText: 'order_id'.tr,

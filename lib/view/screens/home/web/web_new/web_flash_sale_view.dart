@@ -65,7 +65,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
             activeProducts: flashSaleController.flashSaleModel!.activeProducts!, soldOut: remaining == 0,
           ) : const SizedBox(),
 
-          Text("${item!.name}", style: robotoRegular),
+          Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis,),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
