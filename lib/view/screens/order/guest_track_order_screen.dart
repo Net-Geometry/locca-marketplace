@@ -133,37 +133,6 @@ class _GuestTrackOrderScreenState extends State<GuestTrackOrderScreen> {
                             ) : const SizedBox(),
                           ),
 
-                          // GetBuilder<LocationController>(builder: (locationController) {
-                          //   // AddressModel? address = ;
-                          //
-                          //   return GuestCustomStepper(
-                          //     title: 'order_is_on_the_way'.tr,
-                          //     isComplete: status == AppConstants.pickedUp || status == AppConstants.delivered,
-                          //     statusImage: Images.trackOrderOnTheWay,
-                          //     height: orderController.trackModel?.deliveryMan == null ? 30 : 130,
-                          //     isActive: status == AppConstants.pickedUp,
-                          //     trailing: orderController.trackModel?.deliveryMan?.phone != null ? InkWell(
-                          //       onTap: () async {
-                          //         // Uri uri = Uri.parse('${orderController.trackModel?.deliveryMan?.phone}');
-                          //         // if (await canLaunchUrl(uri)) {
-                          //         //   await launchUrl(uri);
-                          //         // } else {
-                          //         //   if(context.mounted){
-                          //         //     showCustomSnackBar(getTranslated('phone_number_not_found', context));
-                          //         //   }
-                          //         // }
-                          //       },
-                          //       child: const Icon(Icons.phone_in_talk),
-                          //     ) : const SizedBox(),
-                          //     // child: orderController.deliveryManModel != null ? TrackingMapWidget(
-                          //     //   deliveryManModel: orderController.deliveryManModel,
-                          //     //   orderID: '${orderController.trackModel?.id}',
-                          //     //   addressModel: address,
-                          //     // ) : const SizedBox(),
-                          //   );
-                          // }),
-                          //
-
                           GuestCustomStepper(
                             title: 'order_delivered'.tr,
                             isComplete: status == AppConstants.delivered,
@@ -186,6 +155,7 @@ class _GuestTrackOrderScreenState extends State<GuestTrackOrderScreen> {
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeExtraLarge),
                       child: CustomButton(
                         buttonText: 'view_details'.tr,
+                        width: 300,
                         onPressed: () {
                           Get.toNamed(RouteHelper.getOrderDetailsRoute(int.parse(widget.orderId), contactNumber: widget.number),);
                         },

@@ -100,7 +100,7 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
         width: takeAway ? 50 : 100,
       );
 
-      // Animate to coordinate
+      /// Animate to coordinate
       LatLngBounds? bounds;
       double rotation = 0;
       if(_controller != null) {
@@ -130,7 +130,6 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
 
       /// user for normal order , but sender for parcel order
       _markers = HashSet<Marker>();
-      // _customMarkers = [];
       addressModel != null ? _markers.add(Marker(
         markerId: const MarkerId('destination'),
         position: LatLng(double.parse(addressModel.latitude!), double.parse(addressModel.longitude!)),
@@ -140,16 +139,6 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
         ),
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(destinationImageData),
       )) : const SizedBox();
-      /*addressModel != null ? _customMarkers.add(MarkerData(
-        marker: Marker(markerId: const MarkerId('destination'),
-          position: LatLng(double.parse(addressModel.latitude!), double.parse(addressModel.longitude!)),
-          infoWindow: InfoWindow(
-            title: parcel ? 'Sender' : 'Destination',
-            snippet: addressModel.address,
-          ),
-        ),
-        child:  GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${''}'),
-      )) : const SizedBox();*/
 
       ///store for normal order , but receiver for parcel order
       store != null ? _markers.add(Marker(
@@ -162,18 +151,6 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(restaurantImageData),
       )) : const SizedBox();
 
-      /*store != null ? _customMarkers.add(MarkerData(
-        marker: Marker(markerId: const MarkerId('store'),
-          position: LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
-          infoWindow: InfoWindow(
-            title: parcel ? 'Receiver' : Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'store'.tr : 'store'.tr,
-            snippet: store.address,
-          ),
-        ),
-        child: GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}'),
-      )) : const SizedBox();*/
-
-      print('----------deliverty address : ${deliveryMan!.lat ?? '0'}');
       deliveryMan != null ? _markers.add(Marker(
         markerId: const MarkerId('delivery_boy'),
         position: LatLng(double.parse(deliveryMan.lat ?? '0'), double.parse(deliveryMan.lng ?? '0')),
@@ -184,17 +161,6 @@ class _TrackingMapWidgetState extends State<TrackingMapWidget> {
         rotation: rotation,
         icon: GetPlatform.isWeb ? BitmapDescriptor.defaultMarker : BitmapDescriptor.fromBytes(deliveryBoyImageData),
       )) : const SizedBox();
-
-      /*deliveryMan != null ? _customMarkers.add(MarkerData(
-        marker: Marker(markerId: const MarkerId('delivery_boy'),
-          position: LatLng(double.parse(deliveryMan.lat ?? '0'), double.parse(deliveryMan.lng ?? '0')),
-          infoWindow: InfoWindow(
-            title: 'delivery_man'.tr,
-            snippet: deliveryMan.location,
-          ),
-        ),
-        child: GetPlatform.isWeb ? const Icon(Icons.location_on, size: 18) : _customMarker('${Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl}/${deliveryMan.image}'),
-      )) : const SizedBox();*/
 
     }catch(_) {}
     setState(() {});

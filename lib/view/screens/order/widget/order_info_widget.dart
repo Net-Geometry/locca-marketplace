@@ -620,7 +620,7 @@ class OrderInfoWidget extends StatelessWidget {
               (!isDesktop && order.paymentMethod != 'offline_payment') ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
               order.paymentMethod == 'offline_payment' || (order.paymentMethod == 'partial_payment' && orderController.trackModel!.offlinePayment != null)
-              ? offlineView(context, orderController, controller) : Row(children: [
+              ? offlineView(context, orderController, controller, ongoing) : Row(children: [
 
                 Image.asset(
                   order.paymentMethod == 'cash_on_delivery' ? Images.cash
@@ -655,7 +655,7 @@ class OrderInfoWidget extends StatelessWidget {
   }
 }
 
-Widget offlineView(BuildContext context, OrderController orderController, ExpansionTileController controller) {
+Widget offlineView(BuildContext context, OrderController orderController, ExpansionTileController controller, bool ongoing) {
   return ListTileTheme(
     contentPadding: const EdgeInsets.all(0),
     dense: true,
@@ -705,12 +705,12 @@ Widget offlineView(BuildContext context, OrderController orderController, Expans
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('my_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
 
-            InkWell(
+            !ongoing ? InkWell(
               onTap: (){
                 Get.dialog(OfflineInfoEditDialog(offlinePayment: orderController.trackModel!.offlinePayment!, orderId: orderController.trackModel!.id!), barrierDismissible: true);
               },
               child: Text('edit_details'.tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
-            ),
+            ) : const SizedBox(),
           ]),
           const SizedBox(height: Dimensions.paddingSizeDefault),
 
