@@ -22,6 +22,7 @@ class CheckoutHelper {
     double deliveryCharge = -1;
 
     Pivot? moduleData;
+    ZoneData? zoneData;
     if(store != null) {
       for(ZoneData zData in address.zoneData!) {
 
@@ -30,6 +31,10 @@ class CheckoutHelper {
             moduleData = m.pivot;
             break;
           }
+        }
+
+        if(zData.id == store.zoneId) {
+          zoneData = zData;
         }
       }
     }
@@ -57,6 +62,10 @@ class CheckoutHelper {
 
     if(store != null && store.selfDeliverySystem == 0 && extraCharge != null) {
       deliveryCharge = deliveryCharge + extraCharge;
+    }
+
+    if(store != null && store.selfDeliverySystem == 0 && zoneData!.increaseDeliveryFeeStatus == 1) {
+      deliveryCharge = deliveryCharge + (deliveryCharge * (zoneData.increaseDeliveryFee!/100));
     }
 
     return deliveryCharge;

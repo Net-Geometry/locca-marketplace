@@ -27,6 +27,7 @@ import 'package:sixam_mart/view/screens/home/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
+import 'package:sixam_mart/view/screens/home/widget/bad_weather_widget.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -281,6 +282,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Center(child: SizedBox(
                     width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                      const BadWeatherWidget(),
 
                       isGrocery ? const GroceryHomeScreen()
                           : isPharmacy ? const PharmacyHomeScreen()
