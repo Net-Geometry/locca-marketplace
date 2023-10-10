@@ -625,8 +625,10 @@ class OrderController extends GetxController implements GetxService {
         }
       } else {
         double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-        Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
-        if (ResponsiveHelper.isDesktop(Get.context)){
+        if(Get.find<AuthController>().isLoggedIn()) {
+          Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
+        }
+        if (ResponsiveHelper.isDesktop(Get.context) && Get.find<AuthController>().isLoggedIn()){
           Get.offNamed(RouteHelper.getInitialRoute());
           Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
         } else {

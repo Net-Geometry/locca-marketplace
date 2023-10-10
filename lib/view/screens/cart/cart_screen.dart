@@ -1,4 +1,5 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -54,7 +55,9 @@ class _CartScreenState extends State<CartScreen> {
       await Get.find<CartController>().getCartDataOnline();
     }
     if(Get.find<CartController>().cartList.isNotEmpty){
-      print('----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
+      if (kDebugMode) {
+        print('----cart item : ${Get.find<CartController>().cartList[0].toJson()}');
+      }
       if(Get.find<CartController>().addCutlery){
         Get.find<CartController>().updateCutlery(isUpdate: false);
       }

@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -68,7 +69,7 @@ class GuestDeliveryAddress extends StatelessWidget {
         takeAway ? Column(children: [
           const SizedBox(height: Dimensions.paddingSizeLarge),
           CustomTextField(
-            showTitle: false,
+            showTitle: ResponsiveHelper.isDesktop(context),
             titleText: 'contact_person_name'.tr,
             hintText: ' ',
             inputType: TextInputType.name,
@@ -79,7 +80,7 @@ class GuestDeliveryAddress extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
           CustomTextField(
-            showTitle: false,
+            showTitle: ResponsiveHelper.isDesktop(context),
             titleText: 'contact_person_number'.tr,
             hintText: ' ',
             controller: guestNumberTextEditingController,

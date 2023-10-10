@@ -99,7 +99,9 @@ class _MyAppState extends State<MyApp> {
       if(Get.find<LocationController>().getUserAddress() != null && Get.find<LocationController>().getUserAddress()!.zoneIds == null) {
         Get.find<AuthController>().clearSharedAddress();
       }
-      Get.find<CartController>().getCartData();
+      if(Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) {
+        Get.find<CartController>().getCartData();
+      }
     }
     Get.find<SplashController>().getConfigData(loadLandingData: GetPlatform.isWeb).then((bool isSuccess) async {
       if (isSuccess) {

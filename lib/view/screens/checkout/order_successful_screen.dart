@@ -106,7 +106,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                   ),
                 ),
 
-                ResponsiveHelper.isDesktop(context) && (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 )  ? Column(children: [
+                ResponsiveHelper.isDesktop(context) && (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 ) && Get.find<AuthController>().isLoggedIn()  ? Column(children: [
 
                   Image.asset(Get.find<ThemeController>().darkTheme ? Images.congratulationDark : Images.congratulationLight, width: 150, height: 150),
 
@@ -127,7 +127,9 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
                 Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: CustomButton(buttonText: 'back_to_home'.tr, onPressed: () {
+                  child: CustomButton(
+                  width: ResponsiveHelper.isDesktop(context) ? 300 : double.infinity,
+                  buttonText: 'back_to_home'.tr, onPressed: () {
                     Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
                     Get.offAllNamed(RouteHelper.getInitialRoute());
                   }),

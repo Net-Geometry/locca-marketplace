@@ -67,7 +67,10 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.9),
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+          borderRadius: BorderRadius.vertical(
+            top: const Radius.circular(Dimensions.radiusLarge),
+            bottom: Radius.circular(ResponsiveHelper.isDesktop(context) ? Dimensions.radiusLarge : 0),
+          ),
         ),
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge),
         child: Column(mainAxisSize: MainAxisSize.min, children: [

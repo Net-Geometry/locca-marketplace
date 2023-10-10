@@ -28,13 +28,6 @@ class PaymentSection extends StatelessWidget {
 
         storeId == null && !ResponsiveHelper.isDesktop(context) ? InkWell(
           onTap: (){
-            // showModalBottomSheet(
-            //   context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-            //   builder: (con) => PaymentMethodBottomSheet(
-            //     isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-            //     isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-            //   ),
-            // );
             Get.bottomSheet(
               PaymentMethodBottomSheet(
                 isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
@@ -43,12 +36,6 @@ class PaymentSection extends StatelessWidget {
               backgroundColor: Colors.transparent, isScrollControlled: true,
             );
 
-            // Get.dialog(
-            //   Dialog(child: PaymentMethodBottomSheet(
-            //     isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-            //     isWalletActive: isWalletActive, storeId: storeId, totalPrice: total,
-            //   ),),
-            // );
           },
           child: Image.asset(Images.paymentSelect, height: 24, width: 24),
         ) : const SizedBox(),

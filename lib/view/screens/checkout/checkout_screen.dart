@@ -27,8 +27,8 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/web_bottom_section.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/web_top_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/bottom_section.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/top_section.dart';
 import 'package:flutter/material.dart';
 
 class CheckoutScreen extends StatefulWidget {
@@ -162,6 +162,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
               double price = CheckoutHelper.calculatePrice(cartList: _cartList);
               double addOns = CheckoutHelper.calculateAddonsPrice(store: storeController.store, cartList: _cartList);
+              double variations = CheckoutHelper.calculateVariationPrice(store: storeController.store, cartList: _cartList);
               double? discount = CheckoutHelper.calculateDiscount(
                 store: storeController.store, cartList: _cartList, price: price, addOns: addOns,
               );
@@ -171,7 +172,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double tax = CheckoutHelper.calculateTax(
                 taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
               );
-              double subTotal = price + addOns;
+              double subTotal = price + addOns + variations;
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
                   ? Get.find<SplashController>().configModel!.additionCharge! : 0;
               double originalCharge = CheckoutHelper.calculateOriginalDeliveryCharge(
@@ -433,7 +434,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     }
                   }
                 }
-                print('------checking :  ${widget.fromCart}: ${!widget.fromCart ? 'App\Models\ItemCampaign' : null}');
                 carts.add(OnlineCart(
                   cart.id, cart.item!.id, cart.isCampaign! ? cart.item!.id : null,
                   cart.discountedPrice.toString(), '',

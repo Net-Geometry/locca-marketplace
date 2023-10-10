@@ -159,7 +159,12 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                     parcelController.videoContentDetails != null ? ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
                       Expanded(
-                        child: GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                        child: parcelController.videoContentDetails!.bannerType == 'image'
+                        ? ClipRRect(
+                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
+                        )
+                        : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
                       ),
                       const SizedBox(width: 125),
 
@@ -170,7 +175,12 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       ),
                     ]) : Column(children: [
 
-                      GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                      parcelController.videoContentDetails!.bannerType == 'image'
+                      ? ClipRRect(
+                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                        child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
+                      )
+                      : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       ServiceInfoList(parcelController: parcelController),

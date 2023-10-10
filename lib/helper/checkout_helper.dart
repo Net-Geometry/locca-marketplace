@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -65,7 +67,8 @@ class CheckoutHelper {
 
     if (orderType == 'take_away' || (store != null && store.freeDelivery!)
         || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
-            >= Get.find<SplashController>().configModel!.freeDeliveryOver!) || Get.find<CouponController>().freeDelivery) {
+            >= Get.find<SplashController>().configModel!.freeDeliveryOver!)
+        || Get.find<CouponController>().freeDelivery || (Get.find<AuthController>().isGuestLoggedIn() && (Get.find<OrderController>().guestAddress == null && Get.find<OrderController>().orderType != 'take_away'))) {
       deliveryCharge = 0;
     }
 
@@ -173,6 +176,60 @@ class CheckoutHelper {
       }
     }
     return PriceConverter.toFixed(addOns);
+
+
+  }
+
+  static double calculateVariationPrice({required Store? store, required List<CartModel?>? cartList, bool calculateDiscount = false}) {
+    double variationPrice = 0;
+    double variationDiscount = 0;
+    if(store != null && cartList != null) {
+      for (var cartModel in cartList) {
+        double? discount = cartModel!.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
+        String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
+
+        if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+          for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
+            for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+              if(cartModel.foodVariations![index][i]!) {
+                variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+                variationDiscount += (cartModel.item!.foodVariations![index].variationValues![i].optionPrice! * cartModel.quantity!);
+              }
+            }
+          }
+        }
+      }
+    }
+    /*else {
+        List<String> variationList = [];
+        for (int index = 0; index < widget.item!.choiceOptions!.length; index++) {
+          variationList.add(widget.item!.choiceOptions![index].options![itemController.variationIndex![index]].replaceAll(' ', ''));
+        }
+        String variationType = '';
+        bool isFirst = true;
+        for (var variation in variationList) {
+          if (isFirst) {
+            variationType = '$variationType$variation';
+            isFirst = false;
+          } else {
+            variationType = '$variationType-$variation';
+          }
+        }
+
+        for (Variation variations in widget.item!.variations!) {
+          if (variations.type == variationType) {
+            price = variations.price;
+            variation = variations;
+            stock = variations.stock;
+            break;
+          }
+        }
+      }*/
+    if(calculateDiscount) {
+      return (variationDiscount - variationPrice);
+    } else {
+      return variationPrice;
+    }
   }
 
   static double calculatePrice({required List<CartModel?>? cartList}) {
@@ -202,6 +259,8 @@ class CheckoutHelper {
       }
     }
 
+    // discount = discount + calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
+
     if (store != null && store.discount != null) {
       if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
         discount = store.discount!.maxDiscount!;
@@ -228,6 +287,9 @@ class CheckoutHelper {
     required double couponDiscount, required bool taxIncluded, required double tax,
     required String orderType, required double tips, required double additionalCharge,
   }) {
+
+    // print('------total checkout : $subTotal + $deliveryCharge - $discount - $couponDiscount + ${(taxIncluded ? 0 : tax)}'
+    //     '+ ${((orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? tips : 0)} + $additionalCharge');
 
     return PriceConverter.toFixed(
         subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)

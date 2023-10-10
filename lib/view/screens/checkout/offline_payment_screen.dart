@@ -41,8 +41,12 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
   void initState() {
     super.initState();
 
-    if(Get.find<OrderController>().offlineMethodList != null && Get.find<OrderController>().offlineMethodList!.isEmpty){
-      Get.find<OrderController>().getOfflineMethodList();
+    initCall();
+  }
+
+  Future<void> initCall() async {
+    if(Get.find<OrderController>().offlineMethodList == null){
+      await Get.find<OrderController>().getOfflineMethodList();
     }
     Get.find<OrderController>().informationControllerList = [];
     Get.find<OrderController>().informationFocusList = [];
@@ -61,85 +65,88 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
       body: SafeArea(
         child: GetBuilder<OrderController>(
           builder: (orderController) {
-            List<MethodInformations>? methodInformation = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations!;
+            List<MethodInformations>? methodInformation = orderController.offlineMethodList != null ? orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations! : [];
 
-            return Column(children: [
+            return orderController.offlineMethodList != null ? Column(children: [
               Expanded(child: SingleChildScrollView(
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                child: SizedBox(
+                  width: Dimensions.webMaxWidth,
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  Image.asset(Images.offlinePayment, height: 100),
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                    Image.asset(Images.offlinePayment, height: 100),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                  Text('pay_your_bill_using_the_info'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
-                    fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodySmall?.color,
-                  )),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
+                    Text('pay_your_bill_using_the_info'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodySmall?.color,
+                    )),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  SizedBox(
-                    height: 160,
-                    child: PageView.builder(
-                      onPageChanged: (int pageIndex) {
-                        orderController.selectOfflineBank(pageIndex);
-                        orderController.changesMethod();
-                      },
-                      scrollDirection: Axis.horizontal,
-                        controller: pageController,
-                        itemCount: orderController.offlineMethodList!.length,
-                        itemBuilder: (context, index) {
-                        bool selected = orderController.selectedOfflineBankIndex == index;
-                      return bankCard(context, orderController.offlineMethodList, index, selected);
-                    }),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                  Text(
-                    '${'amount'.tr} '' ${PriceConverter.convertPrice(widget.total)}',
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                  ),
-                  const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                  Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          'payment_info'.tr,
-                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-                        ),
-                      ),
-
-                      ListView.builder(
-                        itemCount: orderController.informationControllerList.length,
-                        shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
-                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                        itemBuilder: (context, i) {
-                          return Padding(
-                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                            child: CustomTextField(
-                              titleText: methodInformation[i].customerPlaceholder!,
-                              controller: orderController.informationControllerList[i],
-                              focusNode: orderController.informationFocusList[i],
-                              nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
-                            ),
-                          );
+                    SizedBox(
+                      height: 160,
+                      child: PageView.builder(
+                        onPageChanged: (int pageIndex) {
+                          orderController.selectOfflineBank(pageIndex);
+                          orderController.changesMethod();
                         },
-                      ),
+                        scrollDirection: Axis.horizontal,
+                          controller: pageController,
+                          itemCount: orderController.offlineMethodList!.length,
+                          itemBuilder: (context, index) {
+                          bool selected = orderController.selectedOfflineBankIndex == index;
+                        return bankCard(context, orderController.offlineMethodList, index, selected);
+                      }),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      CustomTextField(
-                        titleText: 'write_your_note'.tr,
-                        controller: _customerNoteController,
-                        focusNode: _customerNoteNode,
-                        inputAction: TextInputAction.done,
-                      ),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-                    ]),
-                  ),
+                    Text(
+                      '${'amount'.tr} '' ${PriceConverter.convertPrice(widget.total)}',
+                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            'payment_info'.tr,
+                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                          ),
+                        ),
+
+                        ListView.builder(
+                          itemCount: orderController.informationControllerList.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                          itemBuilder: (context, i) {
+                            return Padding(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                              child: CustomTextField(
+                                titleText: methodInformation[i].customerPlaceholder!,
+                                controller: orderController.informationControllerList[i],
+                                focusNode: orderController.informationFocusList[i],
+                                nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
+                              ),
+                            );
+                          },
+                        ),
+
+                        CustomTextField(
+                          titleText: 'write_your_note'.tr,
+                          controller: _customerNoteController,
+                          focusNode: _customerNoteNode,
+                          inputAction: TextInputAction.done,
+                        ),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
+                      ]),
+                    ),
 
 
-                ]),
+                  ]),
+                ),
               )),
 
               Padding(
@@ -199,7 +206,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
               ),
 
 
-            ]);
+            ]) : const Center(child: CircularProgressIndicator());
           }
         ),
       ),
