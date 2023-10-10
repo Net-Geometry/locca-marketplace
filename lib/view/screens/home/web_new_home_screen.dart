@@ -39,6 +39,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/store_sorting_button.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_new_banner_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/bad_weather_widget.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
@@ -113,6 +114,8 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 }
               ),
             ]),
+
+            const BadWeatherWidget(),
 
             GetBuilder<CategoryController>(builder: (categoryController) {
               return categoryController.categoryList == null ? WebCategoryView(categoryController: categoryController)

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -32,6 +34,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   bool notHideCod = true;
   bool notHideWallet = true;
   bool notHideDigital = true;
+  ZoneData? zoneData;
 
   @override
   void initState() {
@@ -53,6 +56,14 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         } else if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'both'){
           notHideCod = true;
           notHideDigital = true;
+        }
+      }
+    }
+
+    for (var data in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      if(data.id == Get.find<LocationController>().getUserAddress()!.zoneId){
+        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
+          zoneData = data;
         }
       }
     }
@@ -211,9 +222,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                         );
                           }) : const SizedBox(),
 
-                      // const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                      OfflinePaymentButton(
+                     zoneData?.offlinePayment ?? false ?  OfflinePaymentButton(
                         isSelected: orderController.paymentMethodIndex == 3,
                         offlineMethodList: orderController.offlineMethodList!,
                         isOfflinePaymentActive: widget.isOfflinePaymentActive,
@@ -221,7 +231,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           orderController.setPaymentMethod(3);
                         },
                         orderController: orderController,
-                      ),
+                      ) : const SizedBox(),
 
 
                     ],
