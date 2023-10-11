@@ -250,7 +250,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   pinned: true,
                   delegate: SliverDelegate(child: Center(child: Container(
                     height: 50, width: Dimensions.webMaxWidth,
-                    color: Theme.of(context).colorScheme.background,
+                    // color: Theme.of(context).colorScheme.background,
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: InkWell(
                       onTap: () => Get.toNamed(RouteHelper.getSearchRoute()),
