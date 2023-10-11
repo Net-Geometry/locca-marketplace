@@ -26,10 +26,8 @@ class _CircleListViewState extends State<CircleListView> {
   Widget build(BuildContext context) {
     return GetBuilder<CampaignController>(builder: (campaignController){
       if(campaignController.itemCampaignList != null){
-        print('---hbgdvfb---- ${campaignController.itemCampaignList!.length}');
         itemCampaignList = [];
         if(campaignController.itemCampaignList!.length == 1){
-          print('---hbgdvfb- }');
           for(int i = 0; i < 3; i++){
             itemCampaignList.add(campaignController.itemCampaignList![0]);
           }
@@ -89,7 +87,7 @@ class _CircleListViewState extends State<CircleListView> {
                 );
               }),
             ),
-          ) : const SizedBox.shrink() : CircleListViewShimmerView();
+          ) : const SizedBox.shrink() : const CircleListViewShimmerView();
     });
   }
 }

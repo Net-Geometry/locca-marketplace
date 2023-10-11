@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/flash_sale_card.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/timer_widget.dart';
-import 'package:sixam_mart/view/screens/flash_sale/flash_sale_timer_view.dart';
+import 'package:sixam_mart/view/screens/flash_sale/widgets/flash_sale_timer_view.dart';
 
 class FlashSaleView extends StatefulWidget {
   const FlashSaleView({Key? key}) : super(key: key);
@@ -37,7 +37,7 @@ class _FlashSaleViewState extends State<FlashSaleView> {
         sold = flashSaleController.flashSaleModel!.activeProducts![index].sold!;
         remaining = stock - sold;
       }
-      return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ?  Container(
+      return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null && flashSaleController.duration!.inSeconds > 1 ?  Container(
         width: Get.width,
         margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(

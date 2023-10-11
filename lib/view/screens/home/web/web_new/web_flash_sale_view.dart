@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/flash_sale/flash_sale_view.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/flash_sale_card.dart';
-import 'package:sixam_mart/view/screens/flash_sale/flash_sale_timer_view.dart';
+import 'package:sixam_mart/view/screens/flash_sale/widgets/flash_sale_timer_view.dart';
 
 class WebFlashSaleView extends StatefulWidget {
   const WebFlashSaleView({Key? key}) : super(key: key);

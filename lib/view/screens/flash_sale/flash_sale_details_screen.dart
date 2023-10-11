@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/view/screens/flash_sale/widgets/flash_product_card.dart';
-import 'package:sixam_mart/view/screens/flash_sale/flash_sale_timer_view.dart';
+import 'package:sixam_mart/view/screens/flash_sale/widgets/flash_sale_timer_view.dart';
 
 class FlashSaleDetailsScreen extends StatefulWidget {
   final int id;
