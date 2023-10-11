@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class BottomNavItem extends StatelessWidget {
@@ -16,6 +17,8 @@ class BottomNavItem extends StatelessWidget {
           icon: Icon(iconData, color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), size: 25),
           onPressed: onTap as void Function()?,
         ),
+        SizedBox(height: isSelected ? 0 : Dimensions.paddingSizeSmall),
+
         isSelected ? Text(
           title,
           style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), fontSize: 12),

@@ -15,6 +15,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/parcel_app_bar.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/deliver_item_card.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/get_service_video.dart';
@@ -43,11 +44,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: ResponsiveHelper.isDesktop(context) ? null : CustomAppBar(
-        title: 'parcel'.tr, leadingIcon: Images.moduleIcon,
-        onBackPressed: () => Get.find<SplashController>().setModule(null),
-        backButton: (Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.module == null),
-      ),
+      appBar: ResponsiveHelper.isDesktop(context) ? null : const ParcelAppBar(),
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         return GetBuilder<BannerController>(builder: (bannerController) {
           return Stack(clipBehavior: Clip.none, children: [
@@ -91,11 +88,12 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         ),
                       ),
                     ),
-                    SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeSmall),
+                    SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
 
                     Text('what_deliver_everything'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    Text('what_are_you_wish_to_send'.tr, style: robotoRegular),
+                    Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
                     const SizedBox(height: Dimensions.paddingSizeLarge),
 
                     parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
@@ -190,7 +188,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                   ]))),
                 ),
 
-                ResponsiveHelper.isDesktop(context) ? const Positioned(top: 150, right: 0, child: ModuleWidget()) : const SizedBox(),
+            ResponsiveHelper.isDesktop(context) ? const Positioned(right: 0, top: 0, bottom: 0, child: ModuleWidget()) : const SizedBox(),
 
           ]);
         });

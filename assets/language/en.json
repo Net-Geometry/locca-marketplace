@@ -1120,5 +1120,6 @@
   "swipe_left" : "Swipe Left",
   "denied" : "Denied",
   "sold_out" : "Sold Out",
-  "currently_your_zone_have_no_permission_to_place_any_order" : "Currently your zone have no permission to place any order"
+  "currently_your_zone_have_no_permission_to_place_any_order" : "Currently your zone have no permission to place any order",
+  "select_and_deliver" : "Select and Deliver"
 }

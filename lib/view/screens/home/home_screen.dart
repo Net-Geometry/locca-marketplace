@@ -208,25 +208,6 @@ class _HomeScreenState extends State<HomeScreen> {
                                 ),
                                 maxLines: 1, overflow: TextOverflow.ellipsis,
                               ),
-                              // Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
-                              //   children: [
-                              //     Icon(
-                              //       locationController.getUserAddress()!.addressType == 'home' ? Icons.home_filled
-                              //           : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
-                              //       size: 20, color: Theme.of(context).textTheme.bodyLarge!.color,
-                              //     ),
-                              //     const SizedBox(width: 10),
-                              //     Flexible(
-                              //       child: Text(
-                              //         locationController.getUserAddress()!.address!,
-                              //         style: robotoRegular.copyWith(
-                              //           color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
-                              //         ),
-                              //         maxLines: 1, overflow: TextOverflow.ellipsis,
-                              //       ),
-                              //     ),
-                              //   ],
-                              // ),
 
                               Row(children: [
                                 Text(
