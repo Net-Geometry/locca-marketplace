@@ -32,6 +32,7 @@ class ParcelController extends GetxController implements GetxService {
   String? _digitalPaymentName;
   WhyChooseModel? _whyChooseDetails;
   VideoContentModel? _videoContentDetails;
+  int _selectedOfflineBankIndex = 0;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -48,6 +49,12 @@ class ParcelController extends GetxController implements GetxService {
   String? get digitalPaymentName => _digitalPaymentName;
   WhyChooseModel? get whyChooseDetails => _whyChooseDetails;
   VideoContentModel? get videoContentDetails => _videoContentDetails;
+  int get selectedOfflineBankIndex => _selectedOfflineBankIndex;
+
+  void selectOfflineBank(int index){
+    _selectedOfflineBankIndex = index;
+    update();
+  }
 
   void changeDigitalPaymentName(String name){
     _digitalPaymentName = name;
@@ -186,9 +193,11 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  void startLoader(bool isEnable) {
+  void startLoader(bool isEnable, {bool canUpdate = true}) {
     _isLoading = isEnable;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
 }

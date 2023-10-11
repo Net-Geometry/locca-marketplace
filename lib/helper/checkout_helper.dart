@@ -318,7 +318,7 @@ class CheckoutHelper {
         }
       }
     }
-    status = zoneData!.offlinePayment == 1;
+    status = zoneData?.offlinePayment == 1;
     return status;
   }
 

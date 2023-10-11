@@ -10,6 +10,7 @@ import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -26,6 +27,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
+import 'package:sixam_mart/view/screens/checkout/widget/offline_payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
@@ -58,10 +60,12 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   void initCall(){
 
+    Get.find<OrderController>().getOfflineMethodList();
       Get.find<OrderController>().getDmTipMostTapped();
       Get.find<ParcelController>().setPaymentIndex(-1, false);
       Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
       Get.find<ParcelController>().setPayerIndex(0, false);
+    Get.find<ParcelController>().startLoader(false, canUpdate: false);
       for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!){
         if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
           _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
@@ -90,6 +94,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               double total = 0;
               double dmTips = 0;
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
+              bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress())*/;
 
               if(parcelController.distance != -1 && parcelController.extraCharge != null) {
                 double parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge! > 0 ? widget.parcelCategory.parcelPerKmShippingCharge!
@@ -391,7 +396,18 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                 ]),
                               ),
                             );
-                          })
+                          }),
+
+                      orderController.offlineMethodList != null ? OfflinePaymentButton(
+                        isSelected: parcelController.paymentIndex == 3,
+                        offlineMethodList: orderController.offlineMethodList!,
+                        isOfflinePaymentActive: isOfflinePaymentActive,
+                        onTap: () {
+                          parcelController.setPaymentIndex(3, true);
+                        },
+                        parcelController: parcelController,
+                        forParcel: true, orderController: orderController,
+                      ) : const SizedBox(),
 
                     ]) : const SizedBox(),
 
@@ -441,12 +457,12 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     CheckoutCondition(orderController: Get.find<OrderController>(), parcelController: parcelController, isParcel: true),
 
                     SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
-                    ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, charge) : const SizedBox(),
+                    ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, total) : const SizedBox(),
 
                   ]))),
                 )),
 
-                ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomButton(parcelController, charge),
+                ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomButton(parcelController, total),
 
               ]);
             });
@@ -468,11 +484,13 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         }else if(parcelController.paymentIndex == -1) {
           showCustomSnackBar('please_select_payment_method_first'.tr);
         }else {
-          Get.find<ParcelController>().startLoader(true);
-          Get.find<OrderController>().placeOrder(PlaceOrderBody(
+
+          PlaceOrderBody placeOrderBody = PlaceOrderBody(
             cart: [], couponDiscountAmount: null, distance: parcelController.distance, scheduleAt: null,
             orderAmount: charge, orderNote: '', orderType: 'parcel', receiverDetails: widget.destinationAddress,
-            paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery' : parcelController.paymentIndex == 1 ? 'wallet' : 'digital_payment',
+            paymentMethod: parcelController.paymentIndex == 0 ? 'cash_on_delivery'
+                : parcelController.paymentIndex == 1 ? 'wallet'
+                : parcelController.paymentIndex == 2 ? 'digital_payment' : 'offline_payment',
             couponCode: null, storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
             longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
             contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
@@ -484,7 +502,14 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0,
             guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
             isBuyNow: 0, guestEmail: null,
-          ), widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
+          );
+
+          if(parcelController.paymentIndex == 3) {
+            Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: widget.pickedUpAddress.zoneId, total: charge, maxCodOrderAmount: 0, fromCart: false, isCodActive: false, forParcel: true));
+          } else {
+            Get.find<ParcelController>().startLoader(true);
+            Get.find<OrderController>().placeOrder(placeOrderBody, widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
+          }
         }
       } : null,
     );

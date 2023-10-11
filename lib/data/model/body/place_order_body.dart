@@ -144,19 +144,21 @@ class PlaceOrderBody {
         _cart!.add(OnlineCart.fromJson(v));
       });
     }
-    _couponDiscountAmount = double.parse(json['coupon_discount_amount'].toString());
+    _couponDiscountAmount = double.parse(json['coupon_discount_amount']??0.toString());
     _orderAmount = double.parse(json['order_amount'].toString());
     _orderType = json['order_type'];
     _paymentMethod = json['payment_method'];
     _orderNote = json['order_note'];
     _couponCode = json['coupon_code'];
-    _storeId = int.parse(json['store_id'].toString());
+    _storeId = json['store_id'] != null ? int.parse(json['store_id'].toString()) : null;
     _distance = double.parse(json['distance'].toString());
     _scheduleAt = json['schedule_at'];
     _discountAmount = double.parse(json['discount_amount'].toString());
     _taxAmount = double.parse(json['tax_amount'].toString());
     _address = json['address'];
-    _receiverDetails = json['receiver_details'] != null ? AddressModel.fromJson(json['receiver_details']) : null;
+    _receiverDetails = json['receiver_details'] != null
+        ? AddressModel.fromJson(json['receiver_details'] is String ? jsonDecode(json['receiver_details']) : json['receiver_details'])
+        : null;
     _latitude = json['latitude'];
     _longitude = json['longitude'];
     _contactPersonName = json['contact_person_name'];
@@ -170,8 +172,8 @@ class PlaceOrderBody {
     _dmTips = json['dm_tips'];
     _unavailableItemNote = json['unavailable_item_note'];
     _deliveryInstruction = json['delivery_instruction'];
-    _cutlery = int.parse(json['cutlery'].toString());
-    _partialPayment = int.parse(json['partial_payment'].toString());
+    _cutlery = json['cutlery'] != null ? int.parse(json['cutlery'].toString()) : null;
+    _partialPayment = json['partial_payment'] != null ? int.parse(json['partial_payment'].toString()) : null;
     _guestId = json['guest_id'] != null ? int.parse(json['guest_id'].toString()) : null;
     _isBuyNow = int.parse(json['is_buy_now'].toString());
     _guestEmail = json['contact_person_email'];

@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -65,7 +63,6 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    bool zoneWiseOfflineStatus = CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress());
 
     return SizedBox(
       width: 550,
@@ -218,7 +215,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           }) : const SizedBox(),
 
 
-                      zoneWiseOfflineStatus ?  OfflinePaymentButton(
+                      OfflinePaymentButton(
                         isSelected: orderController.paymentMethodIndex == 3,
                         offlineMethodList: orderController.offlineMethodList!,
                         isOfflinePaymentActive: widget.isOfflinePaymentActive,
@@ -226,7 +223,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           orderController.setPaymentMethod(3);
                         },
                         orderController: orderController,
-                      ) : const SizedBox(),
+                      ),
 
 
                     ],

@@ -149,7 +149,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           Pivot? moduleData = CheckoutHelper.getModuleData(store: storeController.store);
           _isCashOnDeliveryActive = CheckoutHelper.checkCODActive(store: storeController.store);
           _isDigitalPaymentActive = CheckoutHelper.checkDigitalPaymentActive(store: storeController.store);
-          _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!;
+          _isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus! && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress());
           if(storeController.store != null) {
             todayClosed = storeController.isStoreClosed(true, storeController.store!.active!, storeController.store!.schedules);
             tomorrowClosed = storeController.isStoreClosed(false, storeController.store!.active!, storeController.store!.schedules);
@@ -476,7 +476,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               );
 
               if(orderController.paymentMethodIndex == 3){
-                Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: storeController.store!.zoneId!, total: total, maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive));
+                Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: storeController.store!.zoneId!, total: total, maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive, forParcel: false));
               } else {
                 orderController.placeOrder(placeOrderBody, storeController.store!.zoneId, total, maxCodOrderAmount, widget.fromCart, _isCashOnDeliveryActive!);
               }

@@ -310,10 +310,11 @@ class RouteHelper {
   static String getOfflinePaymentScreen({
     required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
+    required bool forParcel,
   }) {
     List<int> encoded = utf8.encode(jsonEncode(placeOrderBody.toJson()));
     String data = base64Encode(encoded);
-    return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive';
+    return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive&for_parcel=$forParcel';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
   static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
@@ -544,7 +545,7 @@ class RouteHelper {
         placeOrderBody: orderBody, zoneId: int.parse(Get.parameters['zone_id']!),
         total: double.parse(Get.parameters['total']!),
         maxCodOrderAmount: (Get.parameters['max_cod_amount'] != null && Get.parameters['max_cod_amount'] != 'null') ? double.parse(Get.parameters['max_cod_amount']!) : null,
-        fromCart: Get.parameters['from_cart'] == 'true', isCashOnDeliveryActive: Get.parameters['cod_active'] == 'true',
+        fromCart: Get.parameters['from_cart'] == 'true', isCashOnDeliveryActive: Get.parameters['cod_active'] == 'true', forParcel : Get.parameters['for_parcel'] == 'true',
       );
     },
     ),

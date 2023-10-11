@@ -22,10 +22,11 @@ class OfflinePaymentScreen extends StatefulWidget {
   final double? maxCodOrderAmount;
   final bool fromCart;
   final bool isCashOnDeliveryActive;
+  final bool forParcel;
 
   const OfflinePaymentScreen({
     Key? key, required this.placeOrderBody, required this.zoneId,
-    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive,
+    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive, required this.forParcel,
   }) : super(key: key);
 
   @override
@@ -174,7 +175,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                     if(complete) {
                       String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
 
-                      String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true);
+                      String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
 
                       if(orderId.isNotEmpty) {
                        Map<String, String> data = {

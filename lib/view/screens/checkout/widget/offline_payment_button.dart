@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/offline_method_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -10,7 +11,9 @@ class OfflinePaymentButton extends StatelessWidget {
   final bool isOfflinePaymentActive;
   final Function onTap;
   final OrderController orderController;
-  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.orderController}) : super(key: key);
+  final ParcelController? parcelController;
+  final bool forParcel;
+  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.orderController, this.parcelController, this.forParcel = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +24,7 @@ class OfflinePaymentButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          border: Border.all(color: Theme.of(context).disabledColor, width: 0.3),
+          border: Border.all(color: forParcel ? Colors.transparent : Theme.of(context).disabledColor, width: 0.3),
         ),
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeLarge),
         margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
@@ -62,9 +65,15 @@ class OfflinePaymentButton extends StatelessWidget {
             shrinkWrap: true,
             itemCount: offlineMethodList.length,
             itemBuilder: (context, index) {
-              bool isSelected = orderController.selectedOfflineBankIndex == index;
+              bool isSelected = !forParcel ? orderController.selectedOfflineBankIndex == index : parcelController?.selectedOfflineBankIndex == index;
               return InkWell(
-                onTap: () => orderController.selectOfflineBank(index),
+                onTap: () {
+                  if(!forParcel) {
+                    orderController.selectOfflineBank(index);
+                  } else {
+                    parcelController?.selectOfflineBank(index);
+                  }
+                },
                 child: Container(
                   decoration: BoxDecoration(
                     color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
