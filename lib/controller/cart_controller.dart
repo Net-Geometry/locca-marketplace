@@ -181,6 +181,9 @@ class CartController extends GetxController implements GetxService {
   }
 
   void setQuantity(bool isIncrement, int cartIndex, int? stock, int ? quantityLimit) {
+    _isLoading = true;
+    update();
+
     if (isIncrement) {
       if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && cartList[cartIndex].quantity! >= stock!) {
         showCustomSnackBar('out_of_stock'.tr);
@@ -196,9 +199,6 @@ class CartController extends GetxController implements GetxService {
     } else {
       _cartList[cartIndex].quantity = _cartList[cartIndex].quantity! - 1;
     }
-    // cartRepo.addToCartList(_cartList);
-
-    // calculationCart();
     // _cartList[cartIndex].isLoading = true;
 
     double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
@@ -206,8 +206,6 @@ class CartController extends GetxController implements GetxService {
 
     updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 
-    // _cartList[cartIndex].isLoading = false;
-    update();
   }
 
   double calculateDiscountedPrice(CartModel cartModel, int quantity) {

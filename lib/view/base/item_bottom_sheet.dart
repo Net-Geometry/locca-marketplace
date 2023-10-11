@@ -462,10 +462,10 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                           description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                                               ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
                                           onYesPressed: () {
+                                            Get.back();
                                             Get.find<CartController>().clearCartOnline().then((success) async {
                                               if(success) {
                                                 await Get.find<CartController>().addToCartOnline(onlineCart);
-                                                // Get.find<CartController>().removeAllAndAddToCart(cartModel);
                                                 Get.back();
                                                 showCartSnackBar();
                                               }
@@ -475,15 +475,18 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                         ), barrierDismissible: false);
                                       } else {
                                         if(widget.cart != null || itemController.cartIndex != -1){
-                                          await Get.find<CartController>().updateCartOnline(onlineCart);
+                                          await Get.find<CartController>().updateCartOnline(onlineCart).then((success) {
+                                            if(success) {
+                                              Get.back();
+                                            }
+                                          });
                                         } else {
-                                          await Get.find<CartController>().addToCartOnline(onlineCart);
+                                          await Get.find<CartController>().addToCartOnline(onlineCart).then((success) {
+                                            if(success) {
+                                              Get.back();
+                                            }
+                                          });
                                         }
-
-                                        // Get.find<CartController>().addToCart(
-                                        //   cartModel, widget.cartIndex ?? itemController.cartIndex,
-                                        // );
-                                        Get.back();
 
                                         showCartSnackBar();
                                       }

@@ -208,37 +208,37 @@ class CartItemWidget extends StatelessWidget {
                     ]),
                   ),
 
-                  Row(children: [
-                    QuantityButton(
-                      onTap: () {
-                        if (cart.quantity! > 1) {
-                          Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
-                        }else {
-                          Get.find<CartController>().removeFromCart(cartIndex);
-                        }
-                      },
-                      isIncrement: false,
-                      showRemoveIcon: cart.quantity! == 1,
-                    ),
-                    GetBuilder<CartController>(
-                      builder: (cartController) {
-                        return /*!cart.isLoading! ?*/ Text(
-                            cart.quantity.toString(),
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                        )/* : const SizedBox(
-                          height: 20, width: 20, child: CircularProgressIndicator(),
-                        )*/;
-                      }
-                    ),
+                  GetBuilder<CartController>(
+                    builder: (cartController) {
+                      return Row(children: [
+                        QuantityButton(
+                          onTap: cartController.isLoading ? null : () {
+                            if (cart.quantity! > 1) {
+                              Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
+                            }else {
+                              Get.find<CartController>().removeFromCart(cartIndex);
+                            }
+                          },
+                          isIncrement: false,
+                          showRemoveIcon: cart.quantity! == 1,
+                        ),
 
-                    QuantityButton(
-                      onTap: () {
-                        Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
-                        Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit);
-                      },
-                      isIncrement: true,
-                    ),
-                  ]),
+                        Text(
+                          cart.quantity.toString(),
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                        ),
+
+                        QuantityButton(
+                          onTap: cartController.isLoading ? null : () {
+                            Get.find<CartController>().forcefullySetModule(Get.find<CartController>().cartList[0].item!.moduleId!);
+                            Get.find<CartController>().setQuantity(true, cartIndex, cart.stock, cart.quantityLimit);
+                          },
+                          isIncrement: true,
+                          color: cartController.isLoading ? Theme.of(context).disabledColor : null,
+                        ),
+                      ]);
+                    }
+                  ),
 
                   // !ResponsiveHelper.isMobile(context) ? Padding(
                   //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
