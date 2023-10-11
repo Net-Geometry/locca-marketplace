@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/offline_method_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class OfflinePaymentButton extends StatelessWidget {
@@ -20,7 +21,7 @@ class OfflinePaymentButton extends StatelessWidget {
     return (isOfflinePaymentActive && offlineMethodList.isNotEmpty) ? InkWell(
       onTap: onTap as void Function()?,
       child: Container(
-        width: 550,
+        width: Dimensions.webMaxWidth,
         decoration: BoxDecoration(
           color: isSelected ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -55,11 +56,11 @@ class OfflinePaymentButton extends StatelessWidget {
           SizedBox(height: isSelected ? Dimensions.paddingSizeLarge : 0),
 
           isSelected ? GridView.builder(
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisSpacing: Dimensions.paddingSizeDefault,
               mainAxisSpacing: Dimensions.paddingSizeDefault,
-              childAspectRatio: 2,
-              crossAxisCount: 3,
+              mainAxisExtent: 50,
+              crossAxisCount: ResponsiveHelper.isDesktop(context) ? 4 : 3,
             ),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,

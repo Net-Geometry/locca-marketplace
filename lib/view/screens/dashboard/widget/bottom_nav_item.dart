@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -12,18 +14,23 @@ class BottomNavItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Expanded(
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        IconButton(
-          icon: Icon(iconData, color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), size: 25),
-          onPressed: onTap as void Function()?,
-        ),
-        SizedBox(height: isSelected ? 0 : Dimensions.paddingSizeSmall),
+      child: InkWell(
+        onTap: onTap as void Function()?,
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-        isSelected ? Text(
-          title,
-          style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), fontSize: 12),
-        ): const SizedBox(),
-        ],
+          Icon(iconData,
+            color: isSelected ? Theme.of(context).cardColor
+                : Colors.white54,
+            size: 25,
+          ),
+          SizedBox(height: isSelected ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall),
+
+          isSelected ? Text(
+            title,
+            style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), fontSize: 12),
+          ): const SizedBox(),
+          ],
+        ),
       ),
     );
   }

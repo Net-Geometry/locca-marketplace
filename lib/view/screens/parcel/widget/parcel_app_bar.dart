@@ -16,14 +16,13 @@ class ParcelAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Widget build(BuildContext context) {
     return AppBar(
-      backgroundColor:Get.isDarkMode ? Theme.of(context).cardColor.withOpacity(.2):Theme.of(context).primaryColor,
+      backgroundColor: Theme.of(context).primaryColor,
       shape: Border(
         bottom: BorderSide(
         width: .4,
         color: Theme.of(context).primaryColorLight.withOpacity(.2)),
       ),
       elevation: 0, leadingWidth: backButton! ? Dimensions.paddingSizeLarge : 0,
-      leading: const SizedBox(),
       title: GetBuilder<SplashController>(
         builder: (splashController) {
           return Row(children: [

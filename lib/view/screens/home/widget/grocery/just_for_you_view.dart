@@ -3,13 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
-import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/view/screens/home/grocery/widget/components/circle_list_view_widget.dart';
 
 class JustForYouView extends StatefulWidget {
   const JustForYouView({Key? key}) : super(key: key);
@@ -21,6 +18,8 @@ class JustForYouView extends StatefulWidget {
 class _JustForYouViewState extends State<JustForYouView> {
   @override
   Widget build(BuildContext context) {
+    //bool isGrocery = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery;
+
     return GetBuilder<CampaignController>(builder: (campaignController) {
         return campaignController.itemCampaignList != null ? campaignController.itemCampaignList!.isNotEmpty ? Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
@@ -38,8 +37,8 @@ class _JustForYouViewState extends State<JustForYouView> {
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
               child: SizedBox(
                 width: Get.width,
-                child: Column(crossAxisAlignment: CrossAxisAlignment.center, children: [
-                  Swiper(
+                child: const Column( children: [
+                  /*isGrocery ? Swiper(
                     itemCount: campaignController.itemCampaignList!.length,
                     itemBuilder: (BuildContext context, int index) {
                       return InkWell(
@@ -66,21 +65,25 @@ class _JustForYouViewState extends State<JustForYouView> {
                     itemHeight: 200,
                     layout: SwiperLayout.STACK,
                     axisDirection: AxisDirection.right,
-                  ),
+                    viewportFraction: 9,
+                    outer: true,
+                  ) : */
 
-                  const SizedBox(height: Dimensions.paddingSizeDefault),
+                  CircleListView(),
+
+                  /*const SizedBox(height: Dimensions.paddingSizeDefault),
                   Center(
-                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                    child: Row(children: [
                       // const SizedBox(width: Dimensions.paddingSizeDefault),
                       Icon(Icons.arrow_back, color: Theme.of(context).disabledColor),
                       Text('swipe_left'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
                     ]),
-                  ),
+                  ),*/
                 ]),
               ),
             ),
           ]),
-        ) : const SizedBox() : const JustForYouShimmerView();
+        ) : const SizedBox() : /*const JustForYouShimmerView();*/ const CircleListViewShimmerView();
       }
     );
   }
@@ -130,3 +133,5 @@ class JustForYouShimmerView extends StatelessWidget {
     );
   }
 }
+
+
