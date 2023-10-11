@@ -184,7 +184,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   floating: true, elevation: 0, automaticallyImplyLeading: false,
                   backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
                   title: Center(child: Container(
-                    width: Dimensions.webMaxWidth, height: 55, color: Theme.of(context).colorScheme.background,
+                    width: Dimensions.webMaxWidth, height: 60, color: Theme.of(context).colorScheme.background,
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                         onTap: () => splashController.removeModule(),

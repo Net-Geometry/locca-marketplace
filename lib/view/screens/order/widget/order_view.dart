@@ -172,7 +172,7 @@ class OrderView extends StatelessWidget {
                               const SizedBox(width: Dimensions.paddingSizeSmall),
 
                               Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                                 !ResponsiveHelper.isDesktop(context) ? Container(
+                                !ResponsiveHelper.isDesktop(context) ? Container(
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),

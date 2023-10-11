@@ -72,7 +72,10 @@ class _FlashSaleViewState extends State<FlashSaleView> {
           )
               : const SizedBox(),
 
-          Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis),
+          SizedBox(
+            width: Get.width * 0.7,
+            child: Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center),
+          ),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
           (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(

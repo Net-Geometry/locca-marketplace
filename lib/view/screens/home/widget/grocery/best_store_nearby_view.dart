@@ -115,7 +115,7 @@ class BestStoreNearbyView extends StatelessWidget {
                     );
                   }),
             ) : SizedBox(
-              height: 160, width: Get.width,
+              height: 170, width: Get.width,
               child:  Row(
                 children: [
                   const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -154,7 +154,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                 );
                               },
                               child: Container(
-                                height: 155, width: 270,
+                                width: 270,
                                 margin: const EdgeInsets.only(top: 30),
                                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                                 decoration: BoxDecoration(
@@ -176,7 +176,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                            Row(children: [
+                                            Column(children: [
 
                                               Text('start_from'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall)),
                                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -250,13 +250,12 @@ class BestStoreNearbyView extends StatelessWidget {
                                             color: Theme.of(context).cardColor,
                                             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                           ),
-                                          child: Row(children: [
+                                          child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                                            const SizedBox(width: 2),
-                                            Text('${distance > 10 ? '10+' : distance.toStringAsFixed(1)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                                            Text('${distance > 10 ? '10+' : distance.toStringAsFixed(1)} ${'km'.tr}', style: robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeOverSmall)),
                                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                                            Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)),
+                                            Text('from_you'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeOverSmall)),
                                           ]),
                                         ),
                                       ),
