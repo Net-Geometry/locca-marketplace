@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
@@ -178,19 +179,19 @@ class _HomeScreenState extends State<HomeScreen> {
               physics: const AlwaysScrollableScrollPhysics(),
               slivers: [
 
-                // App Bar
+                /// App Bar
                 SliverAppBar(
                   floating: true, elevation: 0, automaticallyImplyLeading: false,
                   backgroundColor: ResponsiveHelper.isDesktop(context) ? Colors.transparent : Theme.of(context).colorScheme.background,
                   title: Center(child: Container(
-                    width: Dimensions.webMaxWidth, height: 50, color: Theme.of(context).colorScheme.background,
+                    width: Dimensions.webMaxWidth, height: 55, color: Theme.of(context).colorScheme.background,
                     child: Row(children: [
                       (splashController.module != null && splashController.configModel!.module == null) ? InkWell(
                         onTap: () => splashController.removeModule(),
-                        child: Image.asset(Images.moduleIcon, height: 22, width: 22, color: Theme.of(context).textTheme.bodyLarge!.color),
+                        child: Image.asset(Images.moduleIcon, height: 25, width: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                       ) : const SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel!.module
-                          == null) ? Dimensions.paddingSizeExtraSmall : 0),
+                          == null) ? Dimensions.paddingSizeSmall : 0),
                       Expanded(child: InkWell(
                         onTap: () => Get.find<LocationController>().navigateToLocationScreen('home'),
                         child: Padding(
@@ -199,33 +200,55 @@ class _HomeScreenState extends State<HomeScreen> {
                             horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0,
                           ),
                           child: GetBuilder<LocationController>(builder: (locationController) {
-                            return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
-                              children: [
-                                Icon(
-                                  locationController.getUserAddress()!.addressType == 'home' ? Icons.home_filled
-                                      : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
-                                  size: 20, color: Theme.of(context).textTheme.bodyLarge!.color,
+                            return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                              Text(
+                                locationController.getUserAddress()!.addressType!.tr,
+                                style: robotoMedium.copyWith(
+                                  color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault,
                                 ),
-                                const SizedBox(width: 10),
-                                Flexible(
-                                  child: Text(
-                                    locationController.getUserAddress()!.address!,
-                                    style: robotoRegular.copyWith(
-                                      color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
-                                    ),
-                                    maxLines: 1, overflow: TextOverflow.ellipsis,
+                                maxLines: 1, overflow: TextOverflow.ellipsis,
+                              ),
+                              // Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
+                              //   children: [
+                              //     Icon(
+                              //       locationController.getUserAddress()!.addressType == 'home' ? Icons.home_filled
+                              //           : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
+                              //       size: 20, color: Theme.of(context).textTheme.bodyLarge!.color,
+                              //     ),
+                              //     const SizedBox(width: 10),
+                              //     Flexible(
+                              //       child: Text(
+                              //         locationController.getUserAddress()!.address!,
+                              //         style: robotoRegular.copyWith(
+                              //           color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
+                              //         ),
+                              //         maxLines: 1, overflow: TextOverflow.ellipsis,
+                              //       ),
+                              //     ),
+                              //   ],
+                              // ),
+
+                              Row(children: [
+                                Text(
+                                  locationController.getUserAddress()!.address!,
+                                  style: robotoRegular.copyWith(
+                                    color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall,
                                   ),
+                                  maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
-                                Icon(Icons.arrow_drop_down, color: Theme.of(context).textTheme.bodyLarge!.color),
-                              ],
-                            );
+
+                                Icon(Icons.expand_more, color: Theme.of(context).disabledColor, size: 18,),
+
+                              ]),
+
+                            ]);
                           }),
                         ),
                       )),
                       InkWell(
                         child: GetBuilder<NotificationController>(builder: (notificationController) {
                           return Stack(children: [
-                            Icon(Icons.notifications_none, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
+                            Icon(CupertinoIcons.bell, size: 25, color: Theme.of(context).textTheme.bodyLarge!.color),
                             notificationController.hasNotification ? Positioned(top: 0, right: 0, child: Container(
                               height: 10, width: 10, decoration: BoxDecoration(
                               color: Theme.of(context).primaryColor, shape: BoxShape.circle,
@@ -241,7 +264,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   actions: const [SizedBox()],
                 ),
 
-                // Search Button
+                /// Search Button
                 !showMobileModule ? SliverPersistentHeader(
                   pinned: true,
                   delegate: SliverDelegate(child: Center(child: Container(
@@ -261,7 +284,7 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         child: Row(children: [
                           Icon(
-                            Icons.search, size: 25,
+                            CupertinoIcons.search, size: 25,
                             color: Theme.of(context).primaryColor,
                           ),
                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
