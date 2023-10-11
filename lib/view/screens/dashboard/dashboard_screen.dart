@@ -245,6 +245,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                     border: Border.all(color: Theme.of(context).primaryColor, width: 2),
                                     borderRadius: BorderRadius.circular(30),
                                   ),
+                                  margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
                                   child: FloatingActionButton(
                                     backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                                     onPressed: () {
