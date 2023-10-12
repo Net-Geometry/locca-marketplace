@@ -57,10 +57,10 @@ class _ItemsViewState extends State<ItemsView> {
         key: UniqueKey(),
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
-          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+          mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null && widget.isStore ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
           childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.stores != null ? (1/0.6)
               : widget.showTheme1Store ? 2
-              : ResponsiveHelper.isMobile(context) ? widget.stores != null ? 2 : 3.8
+              : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 2 : 3.8
               : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
         ),
@@ -70,7 +70,7 @@ class _ItemsViewState extends State<ItemsView> {
         padding: widget.padding,
         itemBuilder: (context, index) {
           return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage)
-              :  widget.stores != null ?  widget.isFoodOrGrocery! ? StoreCardWidget(store: widget.stores![index])
+              :  widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore ? StoreCardWidget(store: widget.stores![index])
                   : StoreCardWithDistance(store: widget.stores![index]!, fromAllStore: true)
               : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
