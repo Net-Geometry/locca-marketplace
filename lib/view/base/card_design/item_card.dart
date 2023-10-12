@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/helper/order_status_type.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -28,7 +27,6 @@ class ItemCard extends StatelessWidget {
   Widget build(BuildContext context) {
     double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
     String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
-    int? stock = 0;
 
     return OnHover(
       isItem: true,
@@ -76,7 +74,7 @@ class ItemCard extends StatelessWidget {
 
                   OrganicTag(item: item, placeInImage: false),
 
-                  item.stock! < 0 ? Positioned(
+                  (item.stock != null && item.stock! < 0) ? Positioned(
                     bottom: 10, left : 0,
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),

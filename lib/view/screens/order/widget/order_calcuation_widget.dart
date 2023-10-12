@@ -223,7 +223,7 @@ class OrderCalculationWidget extends StatelessWidget {
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(
-                        '${'due_amount'.tr} (${order.payments?[1].paymentMethod?.tr})',
+                        '${order.payments?[1].paymentStatus == 'paid' ? 'paid_by'.tr : 'due_amount'.tr} (${order.payments?[1].paymentMethod?.tr})',
                         style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                       ),
                       Text(

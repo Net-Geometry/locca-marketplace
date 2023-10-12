@@ -308,17 +308,15 @@ class CheckoutHelper {
   }
 
   static bool checkZoneOfflinePaymentOnOff({required AddressModel? addressModel}) {
-    bool status = false;
+    bool? status = false;
     ZoneData? zoneData;
     for (var data in addressModel!.zoneData!) {
       if(data.id == addressModel.zoneId){
-        if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
-          zoneData = data;
-          break;
-        }
+        zoneData = data;
+        break;
       }
     }
-    status = zoneData?.offlinePayment == 1;
+    status = zoneData?.offlinePayment ?? false;
     return status;
   }
 
