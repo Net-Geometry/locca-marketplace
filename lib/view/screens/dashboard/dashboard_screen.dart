@@ -110,6 +110,7 @@ class DashboardScreenState extends State<DashboardScreen> {
   @override
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
+    bool keyboardVisible = MediaQuery.of(context).viewInsets.bottom != 0;
     return WillPopScope(
       onWillPop: () async {
         if (_pageIndex != 0) {
@@ -147,66 +148,6 @@ class DashboardScreenState extends State<DashboardScreen> {
 
           return Scaffold(
             key: _scaffoldKey,
-
-            // endDrawer: const MenuScreenNew(),
-
-            // floatingActionButton: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
-            //     : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty)
-            //     ? const SizedBox() : FloatingActionButton(
-            //       elevation: 5,
-            //       backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-            //       onPressed: () {
-            //           // _setPage(2);
-            //         Get.toNamed(RouteHelper.getCartRoute());
-            //       },
-            //       child: CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).disabledColor, size: 30),
-            //     ),
-            // floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-            // //
-            // bottomNavigationBar: ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
-            //     : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty) ? const SizedBox() : Stack(children: [
-            //       CustomPaint(
-            //       size: Size(size.width, 85), painter: BNBCustomPainter()),
-            //       const Padding(
-            //         padding: EdgeInsets.only(top: Dimensions.paddingSizeExtraLarge),
-            //         child: Row(children: [
-            //           BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-            //           BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-            //           const Expanded(child: SizedBox()),
-            //           BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
-            //           BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-            //             Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
-            //           }),
-            //         ]),
-            //       ),
-            //     ],
-            //     ),
-
-
-
-            // BottomAppBar(
-                  // elevation: 5,
-                  // notchMargin: 5,
-                  // color: Theme.of(context).cardColor,
-                  // clipBehavior: Clip.antiAlias,
-                  // shape: const CircularNotchedRectangle(),
-                  // child: Padding(
-                  //   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                  //   child: Row(children: [
-                  //     BottomNavItem(iconData: Icons.home, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-                  //     BottomNavItem(iconData: Icons.favorite, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-                  //     const Expanded(child: SizedBox()),
-                  //     BottomNavItem(iconData: Icons.shopping_bag, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                  //     BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-                  //     // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _openEndDrawer()),
-                  //     // BottomNavItem(iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () {
-                  //     //   Get.bottomSheet(const MenuScreen(), backgroundColor: Colors.transparent, isScrollControlled: true);
-                  //     // }),
-                  //   ]),
-                  // ),
-               // ),
             body: ExpandableBottomSheet(
               background: Stack(children: [
                 PageView.builder(
@@ -218,7 +159,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                     },
                   ),
 
-                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : Align(
+                  ResponsiveHelper.isDesktop(context) || keyboardVisible ? const SizedBox() : Align(
                     alignment: Alignment.bottomCenter,
                     child: GetBuilder<SplashController>(
                       builder: (splashController) {
@@ -271,7 +212,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                   margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
                                   width: size.width, height: 85,
                                   child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                                    BottomNavItem(title: 'home'.tr, iconData: CupertinoIcons.house_fill, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+                                    BottomNavItem(title: 'home'.tr, iconData: CupertinoIcons.house_alt_fill, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
                                     BottomNavItem(title: isParcel ? 'chat'.tr : 'favourite'.tr, iconData: isParcel ? CupertinoIcons.bubble_left_bubble_right_fill : CupertinoIcons.heart_fill, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
                                     Container(width: size.width * 0.2),
                                     BottomNavItem(title: 'orders'.tr, iconData: CupertinoIcons.bag_fill, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),

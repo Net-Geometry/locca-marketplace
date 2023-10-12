@@ -40,7 +40,6 @@ class ZoneData {
     status = json['status'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    print('------zone data model offline status : ${json['offline_payment']}');
     offlinePayment = json['offline_payment'];
     increaseDeliveryFee = json['increased_delivery_fee']?.toDouble();
     increaseDeliveryFeeStatus = json['increased_delivery_fee_status'];
