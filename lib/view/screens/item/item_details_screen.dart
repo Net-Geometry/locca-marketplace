@@ -372,7 +372,6 @@ class QuantityButton extends StatelessWidget {
         }
       },
       child: Container(
-        // padding: EdgeInsets.all(3),
         height: 30, width: 30,
         decoration: BoxDecoration(
           shape: BoxShape.circle,

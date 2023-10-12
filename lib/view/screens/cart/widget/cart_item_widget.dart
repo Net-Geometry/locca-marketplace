@@ -4,6 +4,7 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -25,52 +26,13 @@ class CartItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
+    double? startingPrice = CartHelper.calculatePriceWithVariation(item: cart.item);
+    double? endingPrice = CartHelper.calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
+    String? variationText = CartHelper.setupVariationText(cart: cart);
+    String addOnText = CartHelper.setupAddonsText(cart: cart) ?? '';
+
     double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount : cart.item!.storeDiscount;
     String? discountType = cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
-    String addOnText = '';
-    int index0 = 0;
-    List<int?> ids = [];
-    List<int?> qtys = [];
-    for (var addOn in cart.addOnIds!) {
-      ids.add(addOn.id);
-      qtys.add(addOn.quantity);
-    }
-    for (var addOn in cart.item!.addOns!) {
-      if (ids.contains(addOn.id)) {
-        addOnText = '$addOnText${(index0 == 0) ? '' : ',  '}${addOn.name} (${qtys[index0]})';
-        index0 = index0 + 1;
-      }
-    }
-
-    String? variationText = '';
-    if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
-      if(cart.foodVariations!.isNotEmpty) {
-        for(int index=0; index<cart.foodVariations!.length; index++) {
-          if(cart.foodVariations![index].contains(true)) {
-            variationText = '${variationText!}${variationText.isNotEmpty ? ', ' : ''}${cart.item!.foodVariations![index].name} (';
-            for(int i=0; i<cart.foodVariations![index].length; i++) {
-              if(cart.foodVariations![index][i]!) {
-                variationText = '${variationText!}${variationText.endsWith('(') ? '' : ', '}${cart.item!.foodVariations![index].variationValues![i].level}';
-              }
-            }
-            variationText = '${variationText!})';
-          }
-        }
-      }
-    }else {
-      if(cart.variation!.isNotEmpty) {
-        List<String> variationTypes = cart.variation![0].type!.split('-');
-        if(variationTypes.length == cart.item!.choiceOptions!.length) {
-          int index0 = 0;
-          for (var choice in cart.item!.choiceOptions!) {
-            variationText = '${variationText!}${(index0 == 0) ? '' : ',  '}${choice.title} - ${variationTypes[index0]}';
-            index0 = index0 + 1;
-          }
-        }else {
-          variationText = cart.item!.variations![0].type;
-        }
-      }
-    }
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
@@ -169,20 +131,26 @@ class CartItemWidget extends StatelessWidget {
                       RatingBar(rating: cart.item!.avgRating, size: 12, ratingCount: cart.item!.ratingCount),
                       const SizedBox(height: 5),
 
-                      Row(
-                        children: [
-                          Text(
-                            PriceConverter.convertPrice(cart.item!.price, discount: discount, discountType: discountType),
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
-                          ),
+                      Row(children: [
+                        Text(
+                          '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
+                              '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
+                          style: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr,
+                        ),
+                        SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                          SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-                          discount > 0 ? Text(
-                            PriceConverter.convertPrice(cart.item!.price), textDirection: TextDirection.ltr,
-                            style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall, decoration: TextDecoration.lineThrough),
-                          ) : const SizedBox(),
-                        ],
-                      ),
+                        discount > 0 ? Flexible(
+                          child: Text(
+                            '${PriceConverter.convertPrice(startingPrice)}'
+                                '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
+                            textDirection: TextDirection.ltr,
+                            style: robotoRegular.copyWith(
+                              color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                              fontSize: Dimensions.fontSizeExtraSmall,
+                            ),
+                          ),
+                        ) : const SizedBox(),
+                      ]),
 
                       ResponsiveHelper.isDesktop(context) ? (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),

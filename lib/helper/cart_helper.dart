@@ -5,7 +5,6 @@ import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/online_cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart' as oldItem;
 
 class CartHelper {
 
@@ -91,10 +90,85 @@ class CartHelper {
           addOnIdList, addOnsList, false, stock, cart.item, quantityLimit,
         ),
       );
-
     }
-
 
     return cartList;
   }
+
+  static double? calculatePriceWithVariation({required Item? item, bool isStartingPrice = true}) {
+    double? startingPrice;
+    double? endingPrice;
+
+    if(item!.variations!.isNotEmpty) {
+      List<double?> priceList = [];
+      for (var variation in item.variations!) {
+        priceList.add(variation.price);
+      }
+      priceList.sort((a, b) => a!.compareTo(b!));
+      startingPrice = priceList[0];
+      if(priceList[0]! < priceList[priceList.length-1]!) {
+        endingPrice = priceList[priceList.length-1];
+      }
+    }else {
+      startingPrice = item.price;
+    }
+    if(isStartingPrice) {
+      return startingPrice;
+    } else {
+      return endingPrice;
+    }
+  }
+
+  static String? setupVariationText({required CartModel cart}) {
+    String? variationText = '';
+
+    if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
+      if(cart.foodVariations!.isNotEmpty) {
+        for(int index=0; index<cart.foodVariations!.length; index++) {
+          if(cart.foodVariations![index].contains(true)) {
+            variationText = '${variationText!}${variationText.isNotEmpty ? ', ' : ''}${cart.item!.foodVariations![index].name} (';
+            for(int i=0; i<cart.foodVariations![index].length; i++) {
+              if(cart.foodVariations![index][i]!) {
+                variationText = '${variationText!}${variationText.endsWith('(') ? '' : ', '}${cart.item!.foodVariations![index].variationValues![i].level}';
+              }
+            }
+            variationText = '${variationText!})';
+          }
+        }
+      }
+    }else {
+      if(cart.variation!.isNotEmpty) {
+        List<String> variationTypes = cart.variation![0].type!.split('-');
+        if(variationTypes.length == cart.item!.choiceOptions!.length) {
+          int index0 = 0;
+          for (var choice in cart.item!.choiceOptions!) {
+            variationText = '${variationText!}${(index0 == 0) ? '' : ',  '}${choice.title} - ${variationTypes[index0]}';
+            index0 = index0 + 1;
+          }
+        }else {
+          variationText = cart.item!.variations![0].type;
+        }
+      }
+    }
+    return variationText;
+  }
+
+  static String? setupAddonsText({required CartModel cart}) {
+    String addOnText = '';
+    int index0 = 0;
+    List<int?> ids = [];
+    List<int?> qtys = [];
+    for (var addOn in cart.addOnIds!) {
+      ids.add(addOn.id);
+      qtys.add(addOn.quantity);
+    }
+    for (var addOn in cart.item!.addOns!) {
+      if (ids.contains(addOn.id)) {
+        addOnText = '$addOnText${(index0 == 0) ? '' : ',  '}${addOn.name} (${qtys[index0]})';
+        index0 = index0 + 1;
+      }
+    }
+    return addOnText;
+  }
+
 }

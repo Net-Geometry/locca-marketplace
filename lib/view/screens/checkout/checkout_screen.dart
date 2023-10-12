@@ -162,7 +162,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               if(moduleData != null) {
                 maxCodOrderAmount = moduleData.maximumCodOrderAmount;
               }
-              double price = CheckoutHelper.calculatePrice(cartList: _cartList);
+              double price = CheckoutHelper.calculatePrice(store: storeController.store, cartList: _cartList);
               double addOns = CheckoutHelper.calculateAddonsPrice(store: storeController.store, cartList: _cartList);
               double variations = CheckoutHelper.calculateVariationPrice(store: storeController.store, cartList: _cartList);
               double? discount = CheckoutHelper.calculateDiscount(
@@ -174,7 +174,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               double tax = CheckoutHelper.calculateTax(
                 taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
               );
-              double subTotal = price + addOns + variations;
+              double subTotal = CheckoutHelper.calculateSubTotal(price: price, addOns: addOns, variations: variations, cartList: _cartList);
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus!
                   ? Get.find<SplashController>().configModel!.additionCharge! : 0;
               double originalCharge = CheckoutHelper.calculateOriginalDeliveryCharge(

@@ -5,6 +5,7 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart' as item_variation;
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/online_cart_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
@@ -87,8 +88,11 @@ class CartController extends GetxController implements GetxService {
     _itemDiscountPrice = 0;
     _addOns = 0;
     _variationPrice = 0;
+    bool isFoodVariation = false;
+    double variationWithoutDiscountPrice = 0;
     for (var cartModel in cartList) {
 
+      isFoodVariation = Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!;
       double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
       String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
 
@@ -110,7 +114,7 @@ class CartController extends GetxController implements GetxService {
       }
 
 
-      if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+      if(isFoodVariation) {
         for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
           for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
             if(cartModel.foodVariations![index][i]!) {
@@ -118,39 +122,40 @@ class CartController extends GetxController implements GetxService {
             }
           }
         }
-      }/*else {
-        List<String> variationList = [];
-        for (int index = 0; index < widget.item!.choiceOptions!.length; index++) {
-          variationList.add(widget.item!.choiceOptions![index].options![itemController.variationIndex![index]].replaceAll(' ', ''));
-        }
+      } else {
+
         String variationType = '';
-        bool isFirst = true;
-        for (var variation in variationList) {
-          if (isFirst) {
-            variationType = '$variationType$variation';
-            isFirst = false;
-          } else {
-            variationType = '$variationType-$variation';
-          }
+        for(int i=0; i<cartModel.variation!.length; i++) {
+          variationType = cartModel.variation![i].type!;
         }
 
-        for (Variation variations in widget.item!.variations!) {
-          if (variations.type == variationType) {
-            price = variations.price;
-            variation = variations;
-            stock = variations.stock;
+        for (item_variation.Variation variation in cartModel.item!.variations!) {
+          if (variation.type == variationType) {
+            print('------price check : ${(PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!)}');
+            _variationPrice += (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
+            variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
             break;
           }
         }
-      }*/
+      }
 
       double price =  (cartModel.item!.price! * cartModel.quantity!);
       double discountPrice = (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
-      _itemPrice = _itemPrice + price;
-      _itemDiscountPrice = _itemDiscountPrice + discountPrice;
+      if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+        _itemPrice = _itemPrice + price;
+        _itemDiscountPrice = _itemDiscountPrice + discountPrice;
+      } else {
+        print('------price check cde: ${variationWithoutDiscountPrice} - ${_variationPrice}');
+        _itemPrice = variationWithoutDiscountPrice;
+        _itemDiscountPrice = (_itemPrice - _variationPrice);
+      }
     }
-    _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
+    if(isFoodVariation){
+      _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
+    } else {
+      _subTotal = (_itemPrice - _itemDiscountPrice);
+    }
 
     return _subTotal;
   }
@@ -202,7 +207,9 @@ class CartController extends GetxController implements GetxService {
     // _cartList[cartIndex].isLoading = true;
 
     double discountedPrice = calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!);
-    Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
+    if(Get.find<SplashController>().getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!) {
+      Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
+    }
 
     updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 

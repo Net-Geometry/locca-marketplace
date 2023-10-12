@@ -65,6 +65,7 @@ class _CartScreenState extends State<CartScreen> {
       Get.find<CartController>().setAvailableIndex(-1, isUpdate: false);
       Get.find<StoreController>().getCartStoreSuggestedItemList(Get.find<CartController>().cartList[0].item!.storeId);
       Get.find<StoreController>().getStoreDetails(Store(id: Get.find<CartController>().cartList[0].item!.storeId, name: null), false, fromCart: true);
+      Get.find<CartController>().calculationCart();
     }
   }
 
@@ -210,8 +211,7 @@ class _CartScreenState extends State<CartScreen> {
               ]),
             ) : const SizedBox(),
 
-            ResponsiveHelper.isDesktop(context) ? const SizedBox() :
-            Container(
+            ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
                 border: Border.all(color: Theme.of(context).primaryColor, width: 0.5),
@@ -272,7 +272,7 @@ class _CartScreenState extends State<CartScreen> {
                 ]),
                 SizedBox(height: cartController.variationPrice > 0 ? Dimensions.paddingSizeSmall : 0),
 
-                cartController.variationPrice > 0 ? Row(
+                Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! && cartController.variationPrice > 0 ? Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text('variations'.tr, style: robotoRegular),

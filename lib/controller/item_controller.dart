@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -224,7 +222,6 @@ class ItemController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _conditionWiseProduct = [];
       _conditionWiseProduct!.addAll(ItemModel.fromJson(response.body).items!);
-      print('-------condition wise items : $_conditionWiseProduct');
       _isLoading = false;
     } else {
       ApiChecker.checkApi(response);
@@ -301,7 +298,6 @@ class ItemController extends GetxController implements GetxService {
         }
       }else {
         List<String> variationTypes = [];
-        print('========cart variation : ${jsonEncode(cart.variation)}');
         if(cart.variation!.isNotEmpty && cart.variation![0].type != null) {
           variationTypes.addAll(cart.variation![0].type!.split('-'));
         }
@@ -370,10 +366,7 @@ class ItemController extends GetxController implements GetxService {
     if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!) {
       _cartIndex = -1;
     }else {
-      print('---variation type: $variationType');
       _cartIndex = Get.find<CartController>().isExistInCart(item!.id, variationType, false, null);
-
-      print('========check index : $_cartIndex');
     }
     if(_cartIndex != -1) {
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;

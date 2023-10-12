@@ -206,34 +206,22 @@ class CheckoutHelper {
               }
             }
           }
+        } else {
+
+          String variationType = '';
+          for(int i=0; i<cartModel.variation!.length; i++) {
+            variationType = cartModel.variation![i].type!;
+          }
+
+          for (Variation variation in cartModel.item!.variations!) {
+            if (variation.type == variationType) {
+              variationPrice += (variation.price! * cartModel.quantity!);
+              break;
+            }
+          }
         }
       }
     }
-    /*else {
-        List<String> variationList = [];
-        for (int index = 0; index < widget.item!.choiceOptions!.length; index++) {
-          variationList.add(widget.item!.choiceOptions![index].options![itemController.variationIndex![index]].replaceAll(' ', ''));
-        }
-        String variationType = '';
-        bool isFirst = true;
-        for (var variation in variationList) {
-          if (isFirst) {
-            variationType = '$variationType$variation';
-            isFirst = false;
-          } else {
-            variationType = '$variationType-$variation';
-          }
-        }
-
-        for (Variation variations in widget.item!.variations!) {
-          if (variations.type == variationType) {
-            price = variations.price;
-            variation = variations;
-            stock = variations.stock;
-            break;
-          }
-        }
-      }*/
     if(calculateDiscount) {
       return (variationDiscount - variationPrice);
     } else {
@@ -241,11 +229,15 @@ class CheckoutHelper {
     }
   }
 
-  static double calculatePrice({required List<CartModel?>? cartList}) {
+  static double calculatePrice({required Store? store, required List<CartModel?>? cartList}) {
     double price = 0;
     if(cartList != null) {
       for (var cartModel in cartList) {
-        price = price + (cartModel!.item!.price! * cartModel.quantity!);
+        if(Get.find<SplashController>().getModuleConfig(cartModel!.item!.moduleType).newVariation!){
+          price = price + (cartModel.item!.price! * cartModel.quantity!);
+        } else {
+          price = calculateVariationPrice(store: store, cartList: cartList);
+        }
       }
     }
     return PriceConverter.toFixed(price);
@@ -263,8 +255,25 @@ class CheckoutHelper {
             && DateConverter.isAvailable(store.discount!.startTime, store.discount!.endTime))
             && cartModel.item!.flashSale != 1
             ? 'percent' : cartModel.item!.discountType;
-        double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
-        discount = discount + d;
+        if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
+          double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
+          discount = discount + d;
+        } else {
+          String variationType = '';
+          double variationPrice = 0;
+          double variationWithoutDiscountPrice = 0;
+          for(int i=0; i<cartModel.variation!.length; i++) {
+            variationType = cartModel.variation![i].type!;
+          }
+          for (Variation variation in cartModel.item!.variations!) {
+            if (variation.type == variationType) {
+              variationPrice += (PriceConverter.convertWithDiscount(variation.price!, dis, disType)! * cartModel.quantity!);
+              variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
+              break;
+            }
+          }
+          discount = discount + (variationWithoutDiscountPrice - variationPrice);
+        }
       }
     }
 
@@ -318,6 +327,22 @@ class CheckoutHelper {
     }
     status = zoneData?.offlinePayment ?? false;
     return status;
+  }
+
+  static double calculateSubTotal({required double price, required double addOns, required double variations, required List<CartModel?>? cartList}) {
+    double subTotal = 0;
+    bool isFoodVariation = false;
+
+    if(cartList != null) {
+      isFoodVariation = Get.find<SplashController>().getModuleConfig(cartList[0]!.item!.moduleType).newVariation!;
+    }
+    if(isFoodVariation){
+      subTotal = price + addOns + variations;
+    } else {
+      subTotal = price;
+    }
+
+    return subTotal;
   }
 
 }
