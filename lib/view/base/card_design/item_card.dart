@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/order_status_type.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -20,12 +21,14 @@ class ItemCard extends StatelessWidget {
   final bool isPopularItem;
   final bool isFood;
   final bool isShop;
-  const ItemCard({Key? key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop}) : super(key: key);
+  final bool isPopularItemCart;
+  const ItemCard({Key? key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop, this.isPopularItemCart = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     double? discount = item.storeDiscount == 0 ? item.discount : item.storeDiscount;
     String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
+    int? stock = 0;
 
     return OnHover(
       isItem: true,
@@ -72,6 +75,21 @@ class ItemCard extends StatelessWidget {
                   ),
 
                   OrganicTag(item: item, placeInImage: false),
+
+                  item.stock! < 0 ? Positioned(
+                    bottom: 10, left : 0,
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                      decoration: BoxDecoration(
+                        color: Theme.of(context).primaryColor.withOpacity(0.5),
+                        borderRadius: const BorderRadius.only(
+                          topRight: Radius.circular(Dimensions.radiusLarge),
+                          bottomRight: Radius.circular(Dimensions.radiusLarge),
+                        ),
+                      ),
+                      child: Text('out_of_stock'.tr, style: robotoRegular.copyWith(color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall)),
+                    ),
+                  ) : const SizedBox(),
 
                   isShop ? const SizedBox() : Positioned(
                     bottom: 10, right: 20,
@@ -161,7 +179,7 @@ class ItemCard extends StatelessWidget {
                               bottomRight: Radius.circular(Dimensions.radiusLarge),
                             ),
                           ),
-                          child: Icon(isPopularItem ? Icons.add_shopping_cart : Icons.add, color: Theme.of(context).cardColor, size: 20),
+                          child: Icon(isPopularItemCart ? Icons.add_shopping_cart : Icons.add, color: Theme.of(context).cardColor, size: 20),
                         ),
                       ),
                     ) : const SizedBox(),

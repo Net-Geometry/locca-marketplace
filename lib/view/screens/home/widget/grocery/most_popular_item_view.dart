@@ -50,6 +50,7 @@ class MostPopularItemView extends StatelessWidget {
                       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                       child: ItemCard(
                         isPopularItem: isShop ? false : true,
+                        isPopularItemCart: true,
                         item: itemList[index],
                         isShop: isShop,
                         isFood: isFood,

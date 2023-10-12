@@ -295,12 +295,12 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                             ), barrierDismissible: false);
                           } else {
                             if(itemController.cartIndex == -1) {
-                             await cartController.addToCartOnline(cart!).then((success) {
-                               if(success){
-                                 showCartSnackBar();
-                                 _key.currentState!.shake();
-                               }
-                             });
+                              await cartController.addToCartOnline(cart!).then((success) {
+                                if(success){
+                                  showCartSnackBar();
+                                  _key.currentState!.shake();
+                                }
+                              });
                             } else {
                               await cartController.updateCartOnline(cart!).then((success) {
                                 if(success) {

@@ -56,7 +56,7 @@ class NewOnMartView extends StatelessWidget {
               physics: const BouncingScrollPhysics(),
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall),
-              itemCount: storeList.length > 10 ? 10 : storeList.length,
+              itemCount: storeList.length,
               itemBuilder: (context, index){
                 return Padding(
                   padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),

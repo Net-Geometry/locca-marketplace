@@ -80,8 +80,11 @@ class StoreCard extends StatelessWidget {
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      Text(store.name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                      SizedBox(
+                        width: 190,
+                        child: Text(store.name ?? '', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
@@ -172,7 +175,7 @@ class StoreCard extends StatelessWidget {
           ]),
         ),
 
-        isNewStore! ? const NewTag() : const SizedBox(),
+        const NewTag(),
       ]),
     );
   }

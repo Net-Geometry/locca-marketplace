@@ -127,10 +127,13 @@ class StoreCardWidget extends StatelessWidget {
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(
-                        store!.name ?? '',
-                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
+                      SizedBox(
+                        width: context.width * 0.7,
+                        child: Text(
+                          store!.name ?? '',
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault),
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
+                        ),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
