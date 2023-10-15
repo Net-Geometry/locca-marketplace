@@ -211,12 +211,14 @@ class _HomeScreenState extends State<HomeScreen> {
                               ),
 
                               Row(children: [
-                                Text(
-                                  locationController.getUserAddress()!.address!,
-                                  style: robotoRegular.copyWith(
-                                    color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall,
+                                Flexible(
+                                  child: Text(
+                                    locationController.getUserAddress()!.address!,
+                                    style: robotoRegular.copyWith(
+                                      color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall,
+                                    ),
+                                    maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
-                                  maxLines: 1, overflow: TextOverflow.ellipsis,
                                 ),
 
                                 Icon(Icons.expand_more, color: Theme.of(context).disabledColor, size: 18,),

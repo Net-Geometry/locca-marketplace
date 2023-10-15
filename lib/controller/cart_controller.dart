@@ -133,8 +133,8 @@ class CartController extends GetxController implements GetxService {
         for (item_variation.Variation variation in cartModel.item!.variations!) {
           if (variation.type == variationType) {
             print('------price check : ${(PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!)}');
-            _variationPrice += (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
-            variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
+            _variationPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
+            variationWithoutDiscountPrice = (variation.price! * cartModel.quantity!);
             haveVariation = true;
             break;
           }
@@ -144,8 +144,11 @@ class CartController extends GetxController implements GetxService {
       double price = haveVariation ? variationWithoutDiscountPrice : (cartModel.item!.price! * cartModel.quantity!);
       double discountPrice = haveVariation ? (variationWithoutDiscountPrice - _variationPrice) : (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
+      print('=====>>>>> price : $price');
       _itemPrice = _itemPrice + price;
       _itemDiscountPrice = _itemDiscountPrice + discountPrice;
+
+      print('-------item price : $_itemPrice');
 
       haveVariation = false;
     }

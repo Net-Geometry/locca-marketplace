@@ -95,6 +95,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         }
 
         if(_newVariation) {
+          print('----------inside veriation==========');
           for(int index = 0; index< widget.item!.foodVariations!.length; index++) {
             for(int i=0; i<widget.item!.foodVariations![index].variationValues!.length; i++) {
               if(itemController.selectedVariations[index][i]!) {
@@ -140,7 +141,8 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
             addOnsList.add(widget.item!.addOns![index]);
           }
         }
-        priceWithDiscount = priceWithDiscount + addonsCost;
+        priceWithDiscount = priceWithDiscount;
+        double? priceWithDiscountAndAddons = priceWithDiscount + addonsCost;
         bool isAvailable = DateConverter.isAvailable(widget.item!.availableTimeStarts, widget.item!.availableTimeEnds);
 
         return ConstrainedBox(
@@ -221,7 +223,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     discountType: discountType)}' : ''}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
                               ),
-                              price > priceWithDiscount ? Text(
+                              price > priceWithDiscountAndAddons ? Text(
                                 '${PriceConverter.convertPrice(startingPrice)}'
                                     '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}', textDirection: TextDirection.ltr,
                                 style: robotoMedium.copyWith(color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
@@ -431,7 +433,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     showCustomSnackBar(invalid, getXSnackBar: true);
                                   }else {
                                     CartModel cartModel = CartModel(
-                                      null, price, priceWithDiscount, variation != null ? [variation] : [], itemController.selectedVariations,
+                                      null, price, priceWithDiscountAndAddons, variation != null ? [variation] : [], itemController.selectedVariations,
                                       (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
                                       itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
                                     );
@@ -445,10 +447,12 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
                                     OnlineCart onlineCart = OnlineCart(
                                       widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
-                                      priceWithDiscount.toString(), '', variation != null ? [variation] : [],
+                                      priceWithDiscountAndAddons.toString(), '', variation != null ? [variation] : null,
                                       Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
                                       itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
                                     );
+
+                                    print('====online cart : ${onlineCart.toJson()}');
 
                                     if(widget.isCampaign) {
                                       Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(

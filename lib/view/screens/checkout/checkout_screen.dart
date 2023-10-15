@@ -168,13 +168,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               }
               double price = CheckoutHelper.calculatePrice(store: storeController.store, cartList: _cartList);
               double addOns = CheckoutHelper.calculateAddonsPrice(store: storeController.store, cartList: _cartList);
-              double variations = CheckoutHelper.calculateVariationPrice(store: storeController.store, cartList: _cartList);
+              double variations = CheckoutHelper.calculateVariationPrice(store: storeController.store, cartList: _cartList, calculateWithoutDiscount: true);
               double? discount = CheckoutHelper.calculateDiscount(
                 store: storeController.store, cartList: _cartList, price: price, addOns: addOns,
               );
               double couponDiscount = PriceConverter.toFixed(couponController.discount!);
               bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
-              double orderAmount = (price - discount) + addOns - couponDiscount;
+              double orderAmount = (price + (Get.find<SplashController>().getModuleConfig(_cartList?[0]?.item?.moduleType).newVariation ?? false ? variations : 0) - discount) + addOns - couponDiscount;
               double tax = CheckoutHelper.calculateTax(
                 taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
               );

@@ -189,7 +189,7 @@ class CheckoutHelper {
 
   }
 
-  static double calculateVariationPrice({required Store? store, required List<CartModel?>? cartList, bool calculateDiscount = false}) {
+  static double calculateVariationPrice({required Store? store, required List<CartModel?>? cartList, bool calculateDiscount = false, bool calculateWithoutDiscount = false}) {
     double variationPrice = 0;
     double variationDiscount = 0;
     if(store != null && cartList != null) {
@@ -230,6 +230,8 @@ class CheckoutHelper {
     }
     if(calculateDiscount) {
       return (variationDiscount - variationPrice);
+    } else if(calculateWithoutDiscount) {
+      return variationDiscount;
     } else {
       return variationPrice;
     }
@@ -241,6 +243,12 @@ class CheckoutHelper {
       for (var cartModel in cartList) {
         if(Get.find<SplashController>().getModuleConfig(cartModel!.item!.moduleType).newVariation!){
           price = price + (cartModel.item!.price! * cartModel.quantity!);
+
+
+          // print('-----item variation price : $price + ${calculateVariationPrice(store: store, cartList: cartList, calculateWithoutDiscount: true)}');
+          //
+          // price = price + calculateVariationPrice(store: store, cartList: cartList, calculateWithoutDiscount: true);
+          // print('-----item price :3 $price');
         } else {
           price = calculateVariationPrice(store: store, cartList: cartList);
         }
@@ -264,6 +272,7 @@ class CheckoutHelper {
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
+          discount = discount + calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
         } else {
           String variationType = '';
           double variationPrice = 0;
@@ -308,6 +317,7 @@ class CheckoutHelper {
     if(taxIncluded){
       tax = orderAmount * taxPercent! /(100 + taxPercent);
     }else{
+      print('-----tax order amount : $orderAmount / $taxPercent');
       tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
     }
     return PriceConverter.toFixed(tax);
