@@ -78,6 +78,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
               SizedBox(
                 height: 210, width: Get.width,
                 child: storeList != null ? ListView.builder(
+                  controller: scrollController,
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   itemCount: storeList.length,
