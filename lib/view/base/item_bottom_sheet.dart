@@ -445,12 +445,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
                                     OnlineCart onlineCart = OnlineCart(
                                       widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
-                                      priceWithDiscount.toString(), '', null,
+                                      priceWithDiscount.toString(), '', variation != null ? [variation] : [],
                                       Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
                                       itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
                                     );
 
-                                    print('-------checkout cart body : ${onlineCart.toJson()}');
                                     if(widget.isCampaign) {
                                       Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
                                         storeId: null, fromCart: false, cartList: [cartModel],
