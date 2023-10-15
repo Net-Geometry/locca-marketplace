@@ -1,3 +1,4 @@
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -44,6 +45,9 @@ class CheckoutScreen extends StatefulWidget {
 class CheckoutScreenState extends State<CheckoutScreen> {
 
   final ScrollController _scrollController = ScrollController();
+  final JustTheController tooltipController1 = JustTheController();
+  final JustTheController tooltipController2 = JustTheController();
+  final JustTheController tooltipController3 = JustTheController();
 
   double? _taxPercent = 0;
   bool? _isCashOnDeliveryActive = false;
@@ -223,6 +227,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                             total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
                             guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                             guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
+                            tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
@@ -249,6 +254,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           total: total, isOfflinePaymentActive: _isOfflinePaymentActive, guestNameTextEditingController: guestContactPersonNameController,
                           guestNumberTextEditingController: guestContactPersonNumberController, guestNumberNode: guestNumberNode,
                           guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
+                          tooltipController1: tooltipController1, tooltipController2: tooltipController2, dmTipsTooltipController: tooltipController3,
                         ),
 
                         BottomSection(

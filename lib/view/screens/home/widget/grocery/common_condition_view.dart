@@ -93,7 +93,7 @@ class _CommonConditionViewState extends State<CommonConditionView> {
                 ),
                 shrinkWrap: true,
                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                itemCount: itemController.conditionWiseProduct!.length > 4 ? 4 : itemController.conditionWiseProduct!.length,
+                itemCount: itemController.conditionWiseProduct!.length,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, index) {
                   return MedicineItemCard(item: itemController.conditionWiseProduct![index]);

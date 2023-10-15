@@ -22,7 +22,7 @@ class StoreBanner extends StatelessWidget {
           enlargeCenterPage: true,
           disableCenter: true,
           viewportFraction: 1,
-          autoPlayInterval: const Duration(seconds: 7),
+          autoPlayInterval: const Duration(seconds: 4),
         ),
         itemCount: storeController.storeBanners!.length,
         itemBuilder: (context, index, _) {

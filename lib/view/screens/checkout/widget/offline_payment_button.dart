@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/offline_method_model.dart';
@@ -14,7 +15,8 @@ class OfflinePaymentButton extends StatelessWidget {
   final OrderController orderController;
   final ParcelController? parcelController;
   final bool forParcel;
-  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.orderController, this.parcelController, this.forParcel = false}) : super(key: key);
+  final JustTheController tooltipController;
+  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.orderController, this.parcelController, this.forParcel = false, required this.tooltipController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +51,42 @@ class OfflinePaymentButton extends StatelessWidget {
               ),
             ),
 
-            isSelected ? Icon(Icons.info_rounded, color: Theme.of(context).primaryColor, size: 18) : const SizedBox(),
+            JustTheTooltip(
+              backgroundColor: Colors.black87,
+              controller: tooltipController,
+              preferredDirection: AxisDirection.up,
+              tailLength: 14,
+              tailBaseWidth: 20,
+              content: Padding(
+                padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text('note'.tr, style: robotoMedium.copyWith(color: const Color(0xff90D0FF))),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    OfflinePaymentTooltipNoteWidget(
+                      note: 'offline_payment_note_line_one'.tr,
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    OfflinePaymentTooltipNoteWidget(
+                      note: 'offline_payment_note_line_two'.tr,
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeSmall),
+
+                    OfflinePaymentTooltipNoteWidget(
+                      note: 'offline_payment_note_line_three'.tr,
+                    ),
+                  ],
+                ),
+              ),
+              child: InkWell(
+                onTap: () => tooltipController.showTooltip(),
+                child: isSelected ? Icon(Icons.info_rounded, color: Theme.of(context).primaryColor, size: 18) : const SizedBox(),
+              ),
+            ),
 
             const SizedBox(width: Dimensions.paddingSizeSmall),
           ]),
@@ -92,5 +129,33 @@ class OfflinePaymentButton extends StatelessWidget {
         ]),
       ),
     ) : const SizedBox();
+  }
+}
+
+class OfflinePaymentTooltipNoteWidget extends StatelessWidget {
+  final String note;
+  const OfflinePaymentTooltipNoteWidget({super.key, required this.note});
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.start,
+      children: [
+        const SizedBox(width: Dimensions.paddingSizeSmall),
+        Expanded(
+          flex: 0,
+          child: Container(
+            height: 5, width: 5,
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              shape: BoxShape.circle,
+            ),
+          ),
+        ),
+        const SizedBox(width: Dimensions.paddingSizeSmall),
+
+        Expanded(child: Text(note, style: robotoRegular.copyWith(color: Theme.of(context).cardColor))),
+      ],
+    );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -50,6 +51,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
   bool canCheckSmall = false;
+  final JustTheController tooltipController = JustTheController();
 
   @override
   void initState() {
@@ -406,7 +408,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                           parcelController.setPaymentIndex(3, true);
                         },
                         parcelController: parcelController,
-                        forParcel: true, orderController: orderController,
+                        forParcel: true, orderController: orderController, tooltipController: tooltipController,
                       ) : const SizedBox(),
 
                     ]) : const SizedBox(),

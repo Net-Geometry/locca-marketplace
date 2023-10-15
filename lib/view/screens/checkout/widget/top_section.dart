@@ -54,8 +54,11 @@ class TopSection extends StatelessWidget {
   final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
   final FocusNode guestEmailNode;
+  final JustTheController tooltipController1;
+  final JustTheController tooltipController2;
+  final JustTheController dmTipsTooltipController;
 
-  TopSection({
+  const TopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
     required this.addressList, required this.storeController, required this.orderController,
@@ -63,13 +66,9 @@ class TopSection extends StatelessWidget {
     required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
     required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
-    required this.guestEmailController, required this.guestEmailNode,
+    required this.guestEmailController, required this.guestEmailNode, required this.tooltipController1,
+    required this.tooltipController2, required this.dmTipsTooltipController,
   }) : super(key: key);
-
-  final tooltipController1 = JustTheController();
-  final tooltipController2 = JustTheController();
-  final dmTipsTooltipController = JustTheController();
-
 
   @override
   Widget build(BuildContext context) {
