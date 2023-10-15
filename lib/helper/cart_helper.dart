@@ -45,7 +45,7 @@ class CartHelper {
 
     List<CartModel> cartList = [];
     for (OnlineCartModel cart in onlineCartModel) {
-      double price = cart.price!;
+      double price = cart.item!.price!;
       double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
       String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
       double discountedPrice = PriceConverter.convertWithDiscount(price, discount, discountType)!;

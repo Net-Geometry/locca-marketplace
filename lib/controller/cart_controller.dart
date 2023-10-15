@@ -90,6 +90,7 @@ class CartController extends GetxController implements GetxService {
     _variationPrice = 0;
     bool isFoodVariation = false;
     double variationWithoutDiscountPrice = 0;
+    bool haveVariation = false;
     for (var cartModel in cartList) {
 
       isFoodVariation = Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!;
@@ -134,22 +135,19 @@ class CartController extends GetxController implements GetxService {
             print('------price check : ${(PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!)}');
             _variationPrice += (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
             variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
+            haveVariation = true;
             break;
           }
         }
       }
 
-      double price =  (cartModel.item!.price! * cartModel.quantity!);
-      double discountPrice = (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
+      double price = haveVariation ? variationWithoutDiscountPrice : (cartModel.item!.price! * cartModel.quantity!);
+      double discountPrice = haveVariation ? (variationWithoutDiscountPrice - _variationPrice) : (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
-      if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
-        _itemPrice = _itemPrice + price;
-        _itemDiscountPrice = _itemDiscountPrice + discountPrice;
-      } else {
-        print('------price check cde: ${variationWithoutDiscountPrice} - ${_variationPrice}');
-        _itemPrice = variationWithoutDiscountPrice;
-        _itemDiscountPrice = (_itemPrice - _variationPrice);
-      }
+      _itemPrice = _itemPrice + price;
+      _itemDiscountPrice = _itemDiscountPrice + discountPrice;
+
+      haveVariation = false;
     }
     if(isFoodVariation){
       _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
@@ -247,8 +245,8 @@ class CartController extends GetxController implements GetxService {
     return discountedPrice;
   }
 
-  void removeFromCart(int index) {
-    removeCartItemOnline(_cartList[index].id!);
+  void removeFromCart(int index, {Item? item}) {
+    removeCartItemOnline(_cartList[index].id!, item: item);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();
     }
@@ -386,14 +384,17 @@ class CartController extends GetxController implements GetxService {
     update();
   }
 
-  Future<bool> removeCartItemOnline(int cartId) async {
+  Future<bool> removeCartItemOnline(int cartId, {Item? item}) async {
     _isLoading = true;
     bool isSuccess = false;
     update();
     Response response = await cartRepo.removeCartItemOnline(cartId, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
     if(response.statusCode == 200) {
       isSuccess = true;
-      getCartDataOnline();
+      await getCartDataOnline();
+      if(item != null) {
+        Get.find<ItemController>().setExistInCart(item, notify: true);
+      }
     }else {
       ApiChecker.checkApi(response);
     }

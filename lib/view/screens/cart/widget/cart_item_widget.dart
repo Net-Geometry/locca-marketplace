@@ -55,7 +55,7 @@ class CartItemWidget extends StatelessWidget {
             children: [
               SlidableAction(
                 onPressed: (context) {
-                  Get.find<CartController>().removeFromCart(cartIndex);
+                  Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
                 },
                 backgroundColor: Theme.of(context).colorScheme.error,
                 borderRadius: BorderRadius.horizontal(right: Radius.circular(Get.find<LocalizationController>().isLtr ? Dimensions.radiusDefault : 0), left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : Dimensions.radiusDefault)),
@@ -184,7 +184,7 @@ class CartItemWidget extends StatelessWidget {
                             if (cart.quantity! > 1) {
                               Get.find<CartController>().setQuantity(false, cartIndex, cart.stock, cart.quantityLimit);
                             }else {
-                              Get.find<CartController>().removeFromCart(cartIndex);
+                              Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
                             }
                           },
                           isIncrement: false,
