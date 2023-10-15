@@ -213,12 +213,18 @@ class CheckoutHelper {
             variationType = cartModel.variation![i].type!;
           }
 
-          for (Variation variation in cartModel.item!.variations!) {
-            if (variation.type == variationType) {
-              variationPrice += (variation.price! * cartModel.quantity!);
-              break;
+          if(cartModel.item!.variations!.isNotEmpty) {
+            for (Variation variation in cartModel.item!.variations!) {
+              if (variation.type == variationType) {
+                variationPrice += (variation.price! * cartModel.quantity!);
+                break;
+              }
             }
+          } else {
+            variationDiscount += (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!);
+            variationPrice += (cartModel.item!.price! * cartModel.quantity!);
           }
+
         }
       }
     }
@@ -265,14 +271,21 @@ class CheckoutHelper {
           for(int i=0; i<cartModel.variation!.length; i++) {
             variationType = cartModel.variation![i].type!;
           }
-          for (Variation variation in cartModel.item!.variations!) {
-            if (variation.type == variationType) {
-              variationPrice += (PriceConverter.convertWithDiscount(variation.price!, dis, disType)! * cartModel.quantity!);
-              variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
-              break;
+          if(cartModel.item!.variations!.isNotEmpty){
+            for (Variation variation in cartModel.item!.variations!) {
+              if (variation.type == variationType) {
+                variationPrice += (PriceConverter.convertWithDiscount(variation.price!, dis, disType)! * cartModel.quantity!);
+                variationWithoutDiscountPrice += (variation.price! * cartModel.quantity!);
+                break;
+              }
             }
+            discount = discount + (variationWithoutDiscountPrice - variationPrice);
+
+          } else {
+            double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
+            discount = discount + d;
           }
-          discount = discount + (variationWithoutDiscountPrice - variationPrice);
+
         }
       }
     }

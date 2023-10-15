@@ -89,6 +89,10 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         String? discountType = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discountType : 'percent';
         int? stock = widget.item!.stock ?? 0;
 
+        if(discountType == 'amount'){
+          discount = discount! * itemController.quantity!;
+        }
+
         if(_newVariation) {
           for(int index = 0; index< widget.item!.foodVariations!.length; index++) {
             for(int i=0; i<widget.item!.foodVariations![index].variationValues!.length; i++) {
