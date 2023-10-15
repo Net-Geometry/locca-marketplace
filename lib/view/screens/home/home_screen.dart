@@ -45,6 +45,7 @@ class HomeScreen extends StatefulWidget {
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
       Get.find<BannerController>().getBannerList(reload);
       Get.find<BannerController>().getPromotionalBanner(reload);
+      Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<CategoryController>().getCategoryList(reload);
       Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
       Get.find<CampaignController>().getBasicCampaignList(reload);
@@ -53,7 +54,6 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
       Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
-      Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<StoreController>().getStoreList(1, reload);
       Get.find<StoreController>().getRecommendedStoreList();
     }
@@ -138,6 +138,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<LocationController>().syncZoneData();
                 await Get.find<BannerController>().getBannerList(true);
                 await Get.find<BannerController>().getPromotionalBanner(true);
+                await Get.find<ItemController>().getDiscountedItemList(true, false);
                 await Get.find<CategoryController>().getCategoryList(true);
                 await Get.find<StoreController>().getPopularStoreList(true, 'all', false);
                 await Get.find<CampaignController>().getItemCampaignList(true);

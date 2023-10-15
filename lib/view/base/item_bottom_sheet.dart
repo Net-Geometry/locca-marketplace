@@ -85,6 +85,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         double? price = widget.item!.price;
         double variationPrice = 0;
         Variation? variation;
+        double? initialDiscount = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discount : widget.item!.storeDiscount;
         double? discount = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discount : widget.item!.storeDiscount;
         String? discountType = (widget.isCampaign || widget.item!.storeDiscount == 0) ? widget.item!.discountType : 'percent';
         int? stock = widget.item!.stock ?? 0;
@@ -181,7 +182,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                   fit: BoxFit.cover,
                                 ),
                               ),
-                              DiscountTag(discount: discount, discountType: discountType, fromTop: 20),
+                              DiscountTag(discount: initialDiscount, discountType: discountType, fromTop: 20),
                             ]),
                           ),
                           const SizedBox(width: 10),
@@ -215,8 +216,8 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                               ),
                               !widget.isCampaign ? RatingBar(rating: widget.item!.avgRating, size: 15, ratingCount: widget.item!.ratingCount) : const SizedBox(),
                               Text(
-                                '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
-                                    '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount,
+                                '${PriceConverter.convertPrice(startingPrice, discount: initialDiscount, discountType: discountType)}'
+                                    '${endingPrice != null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: initialDiscount,
                                     discountType: discountType)}' : ''}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge), textDirection: TextDirection.ltr,
                               ),
@@ -295,7 +296,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         // Variation
                         _newVariation ? NewVariationView(
                           item: widget.item, itemController: itemController,
-                          discount: discount, discountType: discountType, showOriginalPrice: price > priceWithDiscount,
+                          discount: initialDiscount, discountType: discountType, showOriginalPrice: price > priceWithDiscount,
                         ) : VariationView(
                           item: widget.item, itemController: itemController,
                         ),
