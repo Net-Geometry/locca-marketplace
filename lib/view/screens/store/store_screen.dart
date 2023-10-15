@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -162,7 +163,7 @@ class _StoreScreenState extends State<StoreScreen> {
                   title: CustomizableSpaceBar(
                     builder: (context, scrollingRate) {
                       return Container(
-                        height: store!.discount != null ? 145 : 100,
+                        height: store!.discount != null ? 145: 100,
                         decoration: BoxDecoration(
                           color: Theme.of(context).cardColor,
                           borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
@@ -175,13 +176,15 @@ class _StoreScreenState extends State<StoreScreen> {
                                 color: Theme.of(context).primaryColor.withOpacity(1 - scrollingRate),
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
                               ),
-                              padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (GetPlatform.isIOS ? (scrollingRate * Dimensions.paddingSizeExtraSmall) : 0)),
+                              padding: EdgeInsets.all(Dimensions.paddingSizeExtraSmall - (/*GetPlatform.isIOS ? */(scrollingRate * Dimensions.paddingSizeExtraSmall)/* : 0*/)),
                               child: Text('${store.discount!.discountType == 'percent' ? '${store.discount!.discount}% ${'off'.tr}'
                                   : '${PriceConverter.convertPrice(store.discount!.discount)} ${'off'.tr}'} '
                                   '${'on_all_products'.tr}, ${'after_minimum_purchase'.tr} ${PriceConverter.convertPrice(store.discount!.minPurchase)},'
                                   ' ${'daily_time'.tr}: ${DateConverter.convertTimeToTime(store.discount!.startTime!)} '
                                   '- ${DateConverter.convertTimeToTime(store.discount!.endTime!)}',
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall,
+                                  color: Colors.black.withOpacity(1 - scrollingRate),
+                                ),
                                 textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                               ),
                             ) : const SizedBox(),
@@ -428,9 +431,9 @@ class _StoreScreenState extends State<StoreScreen> {
                               ],
                             ),
                           ),
-                           const SizedBox(width: Dimensions.paddingSizeLarge),
+                          const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                           Expanded(child: Column (
+                          Expanded(child: Column (
                             children: [
                               Row(
                                 mainAxisAlignment: MainAxisAlignment.end,
@@ -459,14 +462,14 @@ class _StoreScreenState extends State<StoreScreen> {
                                               isDense: true,
                                               prefixIcon: Icon(Icons.search, color: Theme.of(context).primaryColor.withOpacity(0.50)),
                                             ),
-                                             onSubmitted: (String? value) {
+                                            onSubmitted: (String? value) {
                                               if(value!.isNotEmpty) {
                                                 Get.find<StoreController>().getStoreSearchItemList(
                                                   _searchController.text.trim(), widget.store!.id.toString(), 1, storeController.type,
                                                 );
                                               }
-                                             } ,
-                                             onChanged: (String? value) { } ,
+                                            } ,
+                                            onChanged: (String? value) { } ,
                                           ),
                                         ),
                                         const SizedBox(width: Dimensions.paddingSizeSmall),

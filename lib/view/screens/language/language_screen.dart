@@ -34,7 +34,7 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
       body: SafeArea(
         child: GetBuilder<LocalizationController>(builder: (localizationController) {
           return Column(children: [
-           WebScreenTitleWidget(title: 'language'.tr),
+            WebScreenTitleWidget(title: 'language'.tr),
             Expanded(child: Center(
               child: Scrollbar(
                 child: SingleChildScrollView(
@@ -61,8 +61,8 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                               crossAxisCount: ResponsiveHelper.isDesktop(context) ? 2 : ResponsiveHelper.isTab(context) ? 3 : 2,
                               childAspectRatio: ResponsiveHelper.isDesktop(context) ? 6 : (1/1),
-                              mainAxisSpacing: Dimensions.paddingSizeSmall,
-                              crossAxisSpacing: Dimensions.paddingSizeSmall,
+                              mainAxisSpacing: Dimensions.paddingSizeDefault,
+                              crossAxisSpacing: Dimensions.paddingSizeDefault,
                             ),
                             itemCount: localizationController.languages.length,
                             physics: const NeverScrollableScrollPhysics(),

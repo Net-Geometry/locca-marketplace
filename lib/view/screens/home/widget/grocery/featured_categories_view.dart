@@ -92,7 +92,7 @@ class FeaturedCategoriesView extends StatelessWidget {
                   ),
                   shrinkWrap: true,
                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
-                  itemCount: products.length > 4 ? 4 : products.length,
+                  itemCount: products.length,
                   physics: const NeverScrollableScrollPhysics(),
                   itemBuilder: (context, index) {
                     return ReviewItemCard(

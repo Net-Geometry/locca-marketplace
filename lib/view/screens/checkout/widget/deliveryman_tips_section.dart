@@ -29,7 +29,7 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
 
   @override
   Widget build(BuildContext context) {
-     double total = widget.totalPrice;
+    double total = widget.totalPrice;
     return GetBuilder<OrderController>(
       builder: (orderController) {
         return Column(

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -32,6 +33,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   bool notHideCod = true;
   bool notHideWallet = true;
   bool notHideDigital = true;
+  final JustTheController tooltipController = JustTheController();
 
   @override
   void initState() {
@@ -56,9 +58,6 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
         }
       }
     }
-
-
-
   }
   @override
   Widget build(BuildContext context) {
@@ -172,7 +171,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                           itemBuilder: (context, index) {
                             bool isSelected = orderController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == orderController.digitalPaymentName;
-                         return InkWell(
+                          return InkWell(
                             onTap: (){
                               orderController.setPaymentMethod(2);
                               orderController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
@@ -222,10 +221,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                         onTap: () {
                           orderController.setPaymentMethod(3);
                         },
-                        orderController: orderController,
+                        orderController: orderController, tooltipController: tooltipController,
                       ),
-
-
                     ],
                   );
                 }

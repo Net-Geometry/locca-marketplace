@@ -158,7 +158,7 @@ class FlashProductCard extends StatelessWidget {
 
                       !ResponsiveHelper.isDesktop(context) ? Align(
                         alignment: Alignment.center,
-                        child: Text('${'sold'.tr} $remaining/$sold', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
+                        child: Text('${'sold'.tr} $sold/$stock', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
                       ) : const SizedBox()
                     ],
                   ),
