@@ -486,7 +486,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               );
 
               if(orderController.paymentMethodIndex == 3){
-                Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: storeController.store!.zoneId!, total: total, maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive, forParcel: false));
+                Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: storeController.store!.zoneId!, total: /*total*/ orderController.viewTotalPrice!, maxCodOrderAmount: maxCodOrderAmount, fromCart: widget.fromCart, isCodActive: _isCashOnDeliveryActive, forParcel: false));
               } else {
                 orderController.placeOrder(placeOrderBody, storeController.store!.zoneId, total, maxCodOrderAmount, widget.fromCart, _isCashOnDeliveryActive!);
               }
