@@ -317,7 +317,6 @@ class CheckoutHelper {
     if(taxIncluded){
       tax = orderAmount * taxPercent! /(100 + taxPercent);
     }else{
-      print('-----tax order amount : $orderAmount / $taxPercent');
       tax = PriceConverter.calculation(orderAmount, taxPercent, 'percent', 1);
     }
     return PriceConverter.toFixed(tax);

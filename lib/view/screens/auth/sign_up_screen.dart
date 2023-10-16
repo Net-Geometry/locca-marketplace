@@ -20,7 +20,6 @@ import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
 import 'package:sixam_mart/view/screens/auth/widget/condition_check_box.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/auth/widget/pass_view.dart';
 
 class SignUpScreen extends StatefulWidget {
   const SignUpScreen({Key? key}) : super(key: key);
@@ -205,21 +204,21 @@ class SignUpScreenState extends State<SignUpScreen> {
                                 prefixIcon: Icons.lock,
                                 isPassword: true,
                                 showTitle: ResponsiveHelper.isDesktop(context),
-                                onChanged: (value){
-                                  if(value != null && value.isNotEmpty){
-                                    if(!authController.showPassView){
-                                      authController.showHidePass();
-                                    }
-                                    authController.validPassCheck(value);
-                                  }else{
-                                    if(authController.showPassView){
-                                      authController.showHidePass();
-                                    }
-                                  }
-                                },
+                                // onChanged: (value){
+                                //   if(value != null && value.isNotEmpty){
+                                //     if(!authController.showPassView){
+                                //       authController.showHidePass();
+                                //     }
+                                //     authController.validPassCheck(value);
+                                //   }else{
+                                //     if(authController.showPassView){
+                                //       authController.showHidePass();
+                                //     }
+                                //   }
+                                // },
                               ),
 
-                              authController.showPassView ? const PassView() : const SizedBox(),
+                              // authController.showPassView ? const PassView() : const SizedBox(),
                             ]),
                           ),
                           SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
@@ -294,7 +293,11 @@ class SignUpScreenState extends State<SignUpScreen> {
                                 Get.back();
                                 Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
                               }else{
-                                Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+                                if(Get.currentRoute == RouteHelper.signUp) {
+                                  Get.back();
+                                } else {
+                                  Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.signUp));
+                                }
                               }
                             },
                             child: Padding(

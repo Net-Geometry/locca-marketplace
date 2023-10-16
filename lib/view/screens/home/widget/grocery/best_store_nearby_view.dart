@@ -52,9 +52,10 @@ class BestStoreNearbyView extends StatelessWidget {
               child: Row(children: [
 
                 Container(
-                  height: 2, width: context.width * 0.75,
+                  height: 2, width: context.width * 0.72,
                   color: Theme.of(context).primaryColor.withOpacity(0.2),
                 ),
+                Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor.withOpacity(0.5)),
                 const Spacer(),
 
                 InkWell(

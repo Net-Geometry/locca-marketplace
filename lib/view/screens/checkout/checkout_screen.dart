@@ -89,10 +89,10 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         Get.find<OrderController>().changePartialPayment(isUpdate: false);
       }
 
-      Get.find<LocationController>().getZone(
-          Get.find<LocationController>().getUserAddress()!.latitude,
-          Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
-      );
+      // Get.find<LocationController>().getZone(
+      //     Get.find<LocationController>().getUserAddress()!.latitude,
+      //     Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
+      // );
 
       if(isLoggedIn) {
         if(Get.find<UserController>().userInfoModel == null) {
@@ -174,8 +174,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               );
               double couponDiscount = PriceConverter.toFixed(couponController.discount!);
               bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
-              print('=======price = $price, ====variation : $variations');
-              double orderAmount = (price + variations - discount) + addOns - couponDiscount;
+              double orderAmount = (price + (Get.find<SplashController>().getModuleConfig(_cartList?[0]?.item?.moduleType).newVariation ?? false ? variations : 0) - discount) + addOns - couponDiscount;
               double tax = CheckoutHelper.calculateTax(
                 taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
               );
