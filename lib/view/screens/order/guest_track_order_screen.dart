@@ -13,6 +13,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/screens/order/widget/guest_custom_stepper.dart';
 import 'package:sixam_mart/view/screens/order/widget/traking_map_widget.dart';
 import 'package:url_launcher/url_launcher_string.dart';
@@ -39,13 +40,13 @@ class _GuestTrackOrderScreenState extends State<GuestTrackOrderScreen> {
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Scaffold(
       appBar: CustomAppBar(title: 'track_order'.tr),
+      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: Column(children: [
         Expanded(child: GetBuilder<OrderController>(builder: (orderController) {
           String? status;
           if(orderController.trackModel != null) {
             status = orderController.trackModel?.orderStatus;
           }
-          print('--------status : $status');
           OrderModel? order = orderController.trackModel;
           return SingleChildScrollView(
             physics: isDesktop ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),

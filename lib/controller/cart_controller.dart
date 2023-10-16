@@ -370,21 +370,23 @@ class CartController extends GetxController implements GetxService {
   }
 
   Future<void> getCartDataOnline() async {
-    _isLoading = true;
-    Response response = await cartRepo.getCartDataOnline();
-    if(response.statusCode == 200) {
-      _onlineCartList = [];
-      _cartList = [];
-      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
+    if(Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null) {
+      _isLoading = true;
+      Response response = await cartRepo.getCartDataOnline();
+      if(response.statusCode == 200) {
+        _onlineCartList = [];
+        _cartList = [];
+        response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
 
-      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
-      calculationCart();
+        _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+        calculationCart();
 
-    }else {
-      ApiChecker.checkApi(response);
+      }else {
+        ApiChecker.checkApi(response);
+      }
+      _isLoading = false;
+      update();
     }
-    _isLoading = false;
-    update();
   }
 
   Future<bool> removeCartItemOnline(int cartId, {Item? item}) async {

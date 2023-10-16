@@ -419,7 +419,7 @@ class LocationController extends GetxController implements GetxService {
         AppConstants.zoneId: zoneIds != null ? jsonEncode(zoneIds) : '',
       };
 
-      Get.find<SplashController>().getModules(headers: header);
+      await Get.find<SplashController>().getModules(headers: header);
       if (Get.isDialogOpen!) {
         Get.back();
       }
@@ -625,8 +625,8 @@ class LocationController extends GetxController implements GetxService {
         if(ResponsiveHelper.isDesktop(Get.context)) {
           showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
             return SizedBox(
-                height: 300, width: 300,
-                child: PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null, googleMapController: mapController)
+              height: 300, width: 300,
+              child: PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null, googleMapController: mapController),
             );
           });
         } else {

@@ -477,9 +477,9 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
     if(orderModel == null) {
       _isLoading = true;
-      if(contactNumber != null && fromGuestInput!) {
-        update();
-      }
+      // if(contactNumber != null && fromGuestInput!) {
+      //   update();
+      // }
       Response response = await orderRepo.trackOrder(
         orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
         contactNumber: contactNumber,
@@ -532,6 +532,7 @@ class OrderController extends GetxController implements GetxService {
         if(forParcel) {
           parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         } else {
+          print('========here come nicely============');
           callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
       } else {
@@ -547,7 +548,7 @@ class OrderController extends GetxController implements GetxService {
         if(forParcel){
           parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         } else {
-          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
+          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         }
       } else {
         showCustomSnackBar(response.statusText);

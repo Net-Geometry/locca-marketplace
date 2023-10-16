@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -10,6 +11,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
+import 'package:sixam_mart/view/base/cart_snackbar.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -23,7 +25,8 @@ class DetailsWebView extends StatelessWidget {
   final CartModel? cartModel;
   final int? stock;
   final double priceWithAddOns;
-  const DetailsWebView({Key? key, required this.cartModel, required this.stock, required this.priceWithAddOns}) : super(key: key);
+  final OnlineCart? cart;
+  const DetailsWebView({Key? key, required this.cartModel, required this.stock, required this.priceWithAddOns, this.cart}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -194,6 +197,7 @@ class DetailsWebView extends StatelessWidget {
                                 isIncrement: false, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
                                 stock: stock, isExistInCart : itemController.cartIndex != -1, cartIndex: itemController.cartIndex,
                                 quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit : itemController.item!.quantityLimit,
+                                cartController: cartController,
                               ),
                               const SizedBox(width: 30),
 
@@ -207,40 +211,59 @@ class DetailsWebView extends StatelessWidget {
                                 isIncrement: true, quantity: itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity : itemController.quantity,
                                 stock: stock, cartIndex: itemController.cartIndex, isExistInCart: itemController.cartIndex != -1,
                                 quantityLimit : itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantityLimit : itemController.item!.quantityLimit,
+                                cartController: cartController,
                               ),
 
                             ]);
                           }),
                           const SizedBox(width: Dimensions.paddingSizeLarge),
 
-                          CustomButton(
-                            width: 300,
-                            buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
-                                : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                            onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () {
-                              if(itemController.item!.availableDateStarts != null) {
-                                Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                                  storeId: null, fromCart: false, cartList: [cartModel],
-                                ));
-                              }else if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module!.id)) {
-                                Get.dialog(ConfirmationDialog(
-                                  icon: Images.warning,
-                                  title: 'are_you_sure_to_reset'.tr,
-                                  description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                      ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
-                                  onYesPressed: () {
-                                    Get.back();
-                                    Get.find<CartController>().removeAllAndAddToCart(cartModel!);
-                                    showCustomSnackBar('item_added_to_cart'.tr, isError: false);
-                                  },
-                                ), barrierDismissible: false);
-                              } else {
-                                if(itemController.cartIndex == -1) {
-                                  Get.find<CartController>().addToCart(cartModel!, itemController.cartIndex);
-                                }
-                                showCustomSnackBar('item_added_to_cart'.tr, isError: false);
-                              }
-                            } : null,
+                          GetBuilder<CartController>(
+                            builder: (cartController) {
+                              return CustomButton(
+                                width: 300,
+                                isLoading: cartController.isLoading,
+                                buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
+                                    : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                                onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () async {
+                                  if(itemController.item!.availableDateStarts != null) {
+                                    Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                                      storeId: null, fromCart: false, cartList: [cartModel],
+                                    ));
+                                  }else if (Get.find<CartController>().existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module!.id)) {
+                                    Get.dialog(ConfirmationDialog(
+                                      icon: Images.warning,
+                                      title: 'are_you_sure_to_reset'.tr,
+                                      description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                                          ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                      onYesPressed: () {
+                                        Get.back();
+                                        cartController.clearCartOnline().then((success) async {
+                                          if(success) {
+                                            await cartController.addToCartOnline(cart!);
+                                            showCartSnackBar();
+                                          }
+                                        });
+                                      },
+                                    ), barrierDismissible: false);
+                                  } else {
+                                    if(itemController.cartIndex == -1) {
+                                      await cartController.addToCartOnline(cart!).then((success) {
+                                        if(success){
+                                          showCartSnackBar();
+                                        }
+                                      });
+                                    } else {
+                                      await cartController.updateCartOnline(cart!).then((success) {
+                                        if(success) {
+                                          showCartSnackBar();
+                                        }
+                                      });
+                                    }
+                                  }
+                                } : null,
+                              );
+                            }
                           ),
 
                         ]),

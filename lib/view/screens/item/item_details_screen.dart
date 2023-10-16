@@ -56,7 +56,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             CartModel? cartModel;
             OnlineCart? cart;
             double priceWithAddons = 0;
-            int? cartId = Get.find<CartController>().getCartId(itemController.cartIndex);
+            int? cartId = cartController.getCartId(itemController.cartIndex);
             if(itemController.item != null && itemController.variationIndex != null){
               List<String> variationList = [];
               for (int index = 0; index < itemController.item!.choiceOptions!.length; index++) {
@@ -101,10 +101,10 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
               }
 
               cartModel = CartModel(
-                null, price, priceWithDiscount, variation != null ? [variation] : [], [],
-                (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
-                itemController.quantity, addOnIdList, addOnsList, itemController.item!.availableDateStarts != null, stock, itemController.item,
-                itemController.item!.quantityLimit != null ? itemController.item!.quantityLimit! : null
+                  null, price, priceWithDiscount, variation != null ? [variation] : [], [],
+                  (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
+                  itemController.quantity, addOnIdList, addOnsList, itemController.item!.availableDateStarts != null, stock, itemController.item,
+                  itemController.item!.quantityLimit != null ? itemController.item!.quantityLimit! : null
               );
 
               List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
@@ -126,7 +126,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
               appBar: ResponsiveHelper.isDesktop(context)? const CustomAppBar(title: '')  :  DetailsAppBar(key: _key),
 
               body: SafeArea(child: (itemController.item != null) ? ResponsiveHelper.isDesktop(context) ? DetailsWebView(
-                cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons,
+                cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons, cart: cart,
               ) : Column(children: [
                 Expanded(child: Scrollbar(child: SingleChildScrollView(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -196,55 +196,61 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                         itemController.item!.choiceOptions!.isNotEmpty ? const SizedBox(height: Dimensions.paddingSizeLarge) : const SizedBox(),
 
                         // Quantity
-                        Row(children: [
-                          Text('quantity'.tr, style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                          const Expanded(child: SizedBox()),
-                          Container(
-                            decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(5)),
-                            child: Row(children: [
-                              InkWell(
-                                onTap: cartController.isLoading ? null : () {
-                                  if(itemController.cartIndex != -1) {
-                                    if(cartController.cartList[itemController.cartIndex].quantity! > 1) {
-                                      cartController.setQuantity(false, itemController.cartIndex, stock, cartController.cartList[itemController.cartIndex].quantity);
-                                    }
-                                  }else {
-                                    if(itemController.quantity! > 1) {
-                                      itemController.setQuantity(false, stock, itemController.item!.quantityLimit);
-                                    }
-                                  }
-                                },
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                                  child: Icon(Icons.remove, size: 20),
-                                ),
-                              ),
+                        GetBuilder<CartController>(
+                          builder: (cartController) {
+                            return Row(children: [
+                              Text('quantity'.tr, style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                              const Expanded(child: SizedBox()),
+                              Container(
+                                decoration: BoxDecoration(color: Theme.of(context).disabledColor, borderRadius: BorderRadius.circular(5)),
+                                child: Row(children: [
+                                  InkWell(
+                                    onTap: cartController.isLoading ? null : () {
+                                      if(itemController.cartIndex != -1) {
+                                        if(cartController.cartList[itemController.cartIndex].quantity! > 1) {
+                                          cartController.setQuantity(false, itemController.cartIndex, stock, cartController.cartList[itemController.cartIndex].quantity);
+                                        }
+                                      }else {
+                                        if(itemController.quantity! > 1) {
+                                          itemController.setQuantity(false, stock, itemController.item!.quantityLimit);
+                                        }
+                                      }
+                                    },
+                                    child: const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                      child: Icon(Icons.remove, size: 20),
+                                    ),
+                                  ),
 
-                              !cartController.isLoading ? Text(
-                                itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity.toString()
-                                    : itemController.quantity.toString(),
-                                style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
-                              ) : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
+                                  !cartController.isLoading ? Text(
+                                    itemController.cartIndex != -1 ? cartController.cartList[itemController.cartIndex].quantity.toString()
+                                        : itemController.quantity.toString(),
+                                    style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
+                                  ) : const SizedBox(height: 20, width: 20, child: CircularProgressIndicator()),
 
-                              InkWell(
-                                onTap: cartController.isLoading ? null : () => itemController.cartIndex != -1
-                                    ? cartController.setQuantity(true, itemController.cartIndex, stock, cartController.cartList[itemController.cartIndex].quantityLimit)
-                                    : itemController.setQuantity(true, stock, itemController.item!.quantityLimit),
-                                child: const Padding(
-                                  padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-                                  child: Icon(Icons.add, size: 20),
-                                ),
+                                  InkWell(
+                                    onTap: cartController.isLoading ? null : () => itemController.cartIndex != -1
+                                        ? cartController.setQuantity(true, itemController.cartIndex, stock, cartController.cartList[itemController.cartIndex].quantityLimit)
+                                        : itemController.setQuantity(true, stock, itemController.item!.quantityLimit),
+                                    child: const Padding(
+                                      padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                                      child: Icon(Icons.add, size: 20),
+                                    ),
+                                  ),
+                                ]),
                               ),
-                            ]),
-                          ),
-                        ]),
+                            ]);
+                          }
+                        ),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         Row(children: [
                           Text('${'total_amount'.tr}:', style:robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                          Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ? ((cartController.cartList[itemController.cartIndex].discountedPrice ?? 0) * cartController.cartList[itemController.cartIndex].quantity!)
+                          Text(
+                              PriceConverter.convertPrice(itemController.cartIndex != -1
+                                  ? ((Get.find<CartController>().cartList[itemController.cartIndex].discountedPrice ?? 0) * Get.find<CartController>().cartList[itemController.cartIndex].quantity!)
                               : priceWithAddons), textDirection: TextDirection.ltr, style:robotoBold.copyWith(
                             color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                           )),
@@ -264,59 +270,63 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                     )))),
                 )),
 
-                Container(
-                  width: 1170,
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                  child: CustomButton(
-                    isLoading: cartController.isLoading,
-                    buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
-                        : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
-                    onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () async {
-                      if(!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) {
-                        if(itemController.item!.availableDateStarts != null) {
-                          Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
-                            storeId: null, fromCart: false, cartList: [cartModel],
-                          ));
-                        }else {
-                          if (cartController.existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id)) {
-                            Get.dialog(ConfirmationDialog(
-                              icon: Images.warning,
-                              title: 'are_you_sure_to_reset'.tr,
-                              description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                                  ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
-                              onYesPressed: () {
-                                Get.back();
-                                cartController.clearCartOnline().then((success) async {
-                                  if(success) {
-                                    await cartController.addToCartOnline(cart!);
-                                    showCartSnackBar();
-                                  }
-                                });
+                GetBuilder<CartController>(
+                  builder: (cartController) {
+                    return Container(
+                      width: 1170,
+                      padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      child: CustomButton(
+                        isLoading: cartController.isLoading,
+                        buttonText: (Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && stock! <= 0) ? 'out_of_stock'.tr
+                            : itemController.item!.availableDateStarts != null ? 'order_now'.tr : itemController.cartIndex != -1 ? 'update_in_cart'.tr : 'add_to_cart'.tr,
+                        onPressed: (!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) ?  () async {
+                          if(!Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! || stock! > 0) {
+                            if(itemController.item!.availableDateStarts != null) {
+                              Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
+                                storeId: null, fromCart: false, cartList: [cartModel],
+                              ));
+                            }else {
+                              if (cartController.existAnotherStoreItem(cartModel!.item!.storeId, Get.find<SplashController>().module == null ? Get.find<SplashController>().cacheModule!.id : Get.find<SplashController>().module!.id)) {
+                                Get.dialog(ConfirmationDialog(
+                                  icon: Images.warning,
+                                  title: 'are_you_sure_to_reset'.tr,
+                                  description: Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
+                                      ? 'if_you_continue'.tr : 'if_you_continue_without_another_store'.tr,
+                                  onYesPressed: () {
+                                    Get.back();
+                                    cartController.clearCartOnline().then((success) async {
+                                      if(success) {
+                                        await cartController.addToCartOnline(cart!);
+                                        showCartSnackBar();
+                                      }
+                                    });
 
-                              },
-                            ), barrierDismissible: false);
-                          } else {
-                            if(itemController.cartIndex == -1) {
-                              await cartController.addToCartOnline(cart!).then((success) {
-                                if(success){
-                                  showCartSnackBar();
-                                  _key.currentState!.shake();
+                                  },
+                                ), barrierDismissible: false);
+                              } else {
+                                if(itemController.cartIndex == -1) {
+                                  await cartController.addToCartOnline(cart!).then((success) {
+                                    if(success){
+                                      showCartSnackBar();
+                                      _key.currentState!.shake();
+                                    }
+                                  });
+                                } else {
+                                  await cartController.updateCartOnline(cart!).then((success) {
+                                    if(success) {
+                                      showCartSnackBar();
+                                      _key.currentState!.shake();
+                                    }
+                                  });
                                 }
-                              });
-                            } else {
-                              await cartController.updateCartOnline(cart!).then((success) {
-                                if(success) {
-                                  showCartSnackBar();
-                                  _key.currentState!.shake();
-                                }
-                              });
+
+                              }
                             }
-
                           }
-                        }
-                      }
-                    } : null,
-                  ),
+                        } : null,
+                      ),
+                    );
+                  }
                 ),
 
               ]) : const Center(child: CircularProgressIndicator())),
@@ -336,6 +346,7 @@ class QuantityButton extends StatelessWidget {
   final bool isExistInCart;
   final int cartIndex;
   final int? quantityLimit;
+  final CartController cartController;
   const QuantityButton({Key? key, 
     required this.isIncrement,
     required this.quantity,
@@ -343,13 +354,14 @@ class QuantityButton extends StatelessWidget {
     required this.isExistInCart,
     required this.cartIndex,
     this.isCartWidget = false,
-    this.quantityLimit
+    this.quantityLimit,
+    required this.cartController,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     return InkWell(
-      onTap:  () {
+      onTap: cartController.isLoading ? null : () {
         if(isExistInCart) {
           if (!isIncrement && quantity! > 1) {
             Get.find<CartController>().setQuantity(false, cartIndex, stock, quantityLimit);
@@ -377,7 +389,7 @@ class QuantityButton extends StatelessWidget {
         height: 30, width: 30,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: quantity! == 1 && !isIncrement ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
+          color: (quantity! == 1 && !isIncrement) || cartController.isLoading ? Theme.of(context).disabledColor : Theme.of(context).primaryColor,
         ),
         child: Center(
           child: Icon(
