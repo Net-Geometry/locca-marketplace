@@ -40,7 +40,7 @@ class ItemWidget extends StatelessWidget {
   final double? imageWidth;
   final bool? isCornerTag;
   const ItemWidget({Key? key, required this.item, required this.isStore, required this.store, required this.index,
-   required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false, this.imageHeight, this.imageWidth, this.isCornerTag = false}) : super(key: key);
+    required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false, this.imageHeight, this.imageWidth, this.isCornerTag = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
