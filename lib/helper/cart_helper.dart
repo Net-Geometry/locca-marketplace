@@ -71,10 +71,9 @@ class CartHelper {
           }
         }
       } else {
-        String variationType = cart.productVariation![0].type!;
+        String variationType = cart.productVariation != null && cart.productVariation!.isNotEmpty ? cart.productVariation![0].type! : '';
         for (other_variation.Variation variation in cart.item!.variations!) {
           if (variation.type == variationType) {
-            print('>>>>>>>>>>>>>>>>>>>>discount price : $discountedPrice');
             discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
             break;
           }
