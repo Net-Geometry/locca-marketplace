@@ -95,7 +95,6 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
         }
 
         if(_newVariation) {
-          print('----------inside veriation==========');
           for(int index = 0; index< widget.item!.foodVariations!.length; index++) {
             for(int i=0; i<widget.item!.foodVariations![index].variationValues!.length; i++) {
               if(itemController.selectedVariations[index][i]!) {
