@@ -1116,5 +1116,14 @@
   "contact_information" : "Información de contacto",
   "please_enter_contact_person_name" : "Por favor, ingresa el nombre de la persona de contacto",
   "please_enter_contact_person_number" : "Por favor, ingresa el número de la persona de contacto",
-  "swipe_left" : "Desliza hacia la izquierda"
+  "swipe_left" : "Desliza hacia la izquierda",
+  "denied" : "Denied",
+  "sold_out" : "Sold Out",
+  "currently_your_zone_have_no_permission_to_place_any_order" : "Currently your zone have no permission to place any order",
+  "select_and_deliver" : "Select and Deliver",
+  "paid_by" : "Paid by",
+  "offline_payment_note_line_one" : "To pay offline you have to pay the bill from a option below",
+  "offline_payment_note_line_two" : "Save the necessary information that is necessary to identify or confirmation of  the payment",
+  "offline_payment_note_line_three" : "insert the information and proceed",
+  "please_enter_order_id" : "Please enter order id"
 }

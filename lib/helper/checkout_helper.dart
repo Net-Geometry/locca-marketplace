@@ -367,4 +367,14 @@ class CheckoutHelper {
     return subTotal;
   }
 
+  static double calculateOrderAmount({required double price, required double variations, required double discount, required double addOns, required double couponDiscount, required List<CartModel?>? cartList}) {
+    double orderAmount = 0;
+    double variationPrice = 0;
+    if(cartList != null && cartList.isNotEmpty && Get.find<SplashController>().getModuleConfig(cartList[0]?.item?.moduleType).newVariation!){
+      variationPrice = variations;
+    }
+    orderAmount = (price + variationPrice - discount) + addOns - couponDiscount;
+    return PriceConverter.toFixed(orderAmount);
+  }
+
 }

@@ -3,6 +3,7 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart' as other_variation;
 import 'package:sixam_mart/data/model/response/online_cart_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 
@@ -67,6 +68,15 @@ class CartHelper {
             } else {
               selectedFoodVariations[index].add(false);
             }
+          }
+        }
+      } else {
+        String variationType = cart.productVariation![0].type!;
+        for (other_variation.Variation variation in cart.item!.variations!) {
+          if (variation.type == variationType) {
+            print('>>>>>>>>>>>>>>>>>>>>discount price : $discountedPrice');
+            discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
+            break;
           }
         }
       }

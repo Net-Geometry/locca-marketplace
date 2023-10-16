@@ -249,11 +249,11 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                           const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                           Text(
-                              PriceConverter.convertPrice(itemController.cartIndex != -1
-                                  ? ((Get.find<CartController>().cartList[itemController.cartIndex].discountedPrice ?? 0) * Get.find<CartController>().cartList[itemController.cartIndex].quantity!)
-                              : priceWithAddons), textDirection: TextDirection.ltr, style:robotoBold.copyWith(
-                            color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
-                          )),
+                            PriceConverter.convertPrice(itemController.cartIndex != -1
+                                ? (Get.find<CartController>().cartList[itemController.cartIndex].discountedPrice ?? 0)
+                                : priceWithAddons), textDirection: TextDirection.ltr,
+                            style:robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
+                          ),
                         ]),
                         const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
