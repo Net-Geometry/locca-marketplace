@@ -4,10 +4,12 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -243,12 +245,6 @@ class CheckoutHelper {
       for (var cartModel in cartList) {
         if(Get.find<SplashController>().getModuleConfig(cartModel!.item!.moduleType).newVariation!){
           price = price + (cartModel.item!.price! * cartModel.quantity!);
-
-
-          // print('-----item variation price : $price + ${calculateVariationPrice(store: store, cartList: cartList, calculateWithoutDiscount: true)}');
-          //
-          // price = price + calculateVariationPrice(store: store, cartList: cartList, calculateWithoutDiscount: true);
-          // print('-----item price :3 $price');
         } else {
           price = calculateVariationPrice(store: store, cartList: cartList);
         }
@@ -375,6 +371,39 @@ class CheckoutHelper {
     }
     orderAmount = (price + variationPrice - discount) + addOns - couponDiscount;
     return PriceConverter.toFixed(orderAmount);
+  }
+
+  static double calculateParcelDeliveryCharge({required ParcelController parcelController, required ParcelCategoryModel parcelCategory, required int zoneId}) {
+    double charge = 0;
+    ZoneData? zoneData;
+    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      if(zData.id == zoneId) {
+        zoneData = zData;
+      }
+    }
+
+    if(parcelController.distance != -1 && parcelController.extraCharge != null) {
+      double parcelPerKmShippingCharge = parcelCategory.parcelPerKmShippingCharge! > 0
+          ? parcelCategory.parcelPerKmShippingCharge!
+          : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
+      double parcelMinimumShippingCharge = parcelCategory.parcelMinimumShippingCharge! > 0
+          ? parcelCategory.parcelMinimumShippingCharge!
+          : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
+      charge = parcelController.distance! * parcelPerKmShippingCharge;
+      if (charge < parcelMinimumShippingCharge) {
+        charge = parcelMinimumShippingCharge;
+      }
+
+      if (parcelController.extraCharge != null) {
+        charge = charge + parcelController.extraCharge!;
+      }
+
+      if (zoneData!.increaseDeliveryFeeStatus == 1) {
+        charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
+      }
+    }
+
+    return PriceConverter.toFixed(charge);
   }
 
 }

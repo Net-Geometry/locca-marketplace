@@ -26,14 +26,12 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/offline_payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
-import 'package:universal_html/html.dart' as html;
 
 class ParcelRequestScreen extends StatefulWidget {
   final ParcelCategoryModel parcelCategory;
@@ -98,19 +96,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
               bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress())*/;
 
-              if(parcelController.distance != -1 && parcelController.extraCharge != null) {
-                double parcelPerKmShippingCharge = widget.parcelCategory.parcelPerKmShippingCharge! > 0 ? widget.parcelCategory.parcelPerKmShippingCharge!
-                    : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
-                double parcelMinimumShippingCharge = widget.parcelCategory.parcelMinimumShippingCharge! > 0 ? widget.parcelCategory.parcelMinimumShippingCharge!
-                    : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
-                charge = parcelController.distance! * parcelPerKmShippingCharge;
-                if(charge < parcelMinimumShippingCharge) {
-                  charge = parcelMinimumShippingCharge;
-                }
 
-                if(parcelController.extraCharge != null){
-                  charge = charge + parcelController.extraCharge!;
-                }
+              if(parcelController.distance != -1 && parcelController.extraCharge != null) {
+                charge = CheckoutHelper.calculateParcelDeliveryCharge(parcelController: parcelController, parcelCategory: widget.parcelCategory, zoneId: widget.pickedUpAddress.zoneId!);
                 dmTips = orderController.tips;
                 total = charge + dmTips + additionalCharge;
               }

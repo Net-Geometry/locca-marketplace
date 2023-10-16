@@ -50,12 +50,14 @@ class ParcelAppBar extends StatelessWidget implements PreferredSizeWidget {
                     ),
 
                     Row(children: [
-                      Text(
-                        locationController.getUserAddress()!.address!,
-                        style: robotoRegular.copyWith(
-                          color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall,
+                      Flexible(
+                        child: Text(
+                          locationController.getUserAddress()!.address!,
+                          style: robotoRegular.copyWith(
+                            color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall,
+                          ),
+                          maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
-                        maxLines: 1, overflow: TextOverflow.ellipsis,
                       ),
 
                       Icon(Icons.expand_more, color: Theme.of(context).cardColor, size: 18,),
