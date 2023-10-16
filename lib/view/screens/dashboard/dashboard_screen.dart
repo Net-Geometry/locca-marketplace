@@ -167,7 +167,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
                         _screens = [
                           const HomeScreen(),
-                          isParcel ? const ConversationScreen() : const FavouriteScreen(),
+                          isParcel ? const ConversationScreen(fromNavBar: true) : const FavouriteScreen(),
                           const SizedBox(),
                           const OrderScreen(),
                           const MenuScreenNew()

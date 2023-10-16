@@ -25,7 +25,8 @@ import 'package:sixam_mart/view/screens/chat/widget/web_chat_view.dart';
 import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
 
 class ConversationScreen extends StatefulWidget {
-  const ConversationScreen({Key? key}) : super(key: key);
+  final bool fromNavBar;
+  const ConversationScreen({Key? key, this.fromNavBar = false}) : super(key: key);
 
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();
@@ -60,7 +61,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
       }
 
       return Scaffold(
-        appBar: CustomAppBar(title: 'conversation_list'.tr),
+        appBar: CustomAppBar(title: 'conversation_list'.tr, backButton: !widget.fromNavBar),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
         floatingActionButton: (chatController.conversationModel != null && !chatController.hasAdmin) && !ResponsiveHelper.isDesktop(context) ? FloatingActionButton.extended(
           label: SizedBox(

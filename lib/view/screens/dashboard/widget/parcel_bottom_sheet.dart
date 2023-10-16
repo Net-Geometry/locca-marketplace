@@ -48,7 +48,7 @@ class ParcelBottomSheet extends StatelessWidget {
                       right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
                       bottom: Dimensions.paddingSizeDefault
                     ),
-                    child: GridView.builder(
+                    child: parcelCategoryList != null ? parcelCategoryList!.isNotEmpty ? GridView.builder(
                       controller: ScrollController(),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -75,7 +75,7 @@ class ParcelBottomSheet extends StatelessWidget {
                           ),
                         );
                       },
-                    ),
+                    ) : const SizedBox() : const Center(child: CircularProgressIndicator()),
                   ),
                 ]),
               ),

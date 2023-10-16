@@ -174,7 +174,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
               );
               double couponDiscount = PriceConverter.toFixed(couponController.discount!);
               bool taxIncluded = Get.find<SplashController>().configModel!.taxIncluded == 1;
-              double orderAmount = (price + (Get.find<SplashController>().getModuleConfig(_cartList?[0]?.item?.moduleType).newVariation ?? false ? variations : 0) - discount) + addOns - couponDiscount;
+              print('=======price = $price, ====variation : $variations');
+              double orderAmount = (price + variations - discount) + addOns - couponDiscount;
               double tax = CheckoutHelper.calculateTax(
                 taxIncluded: taxIncluded, orderAmount: orderAmount, taxPercent: _taxPercent,
               );
