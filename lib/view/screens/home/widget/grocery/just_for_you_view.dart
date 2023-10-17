@@ -69,7 +69,7 @@ class _JustForYouViewState extends State<JustForYouView> {
                     outer: true,
                   ) : */
 
-                  CircleListView(),
+                  Directionality(textDirection: TextDirection.ltr, child: CircleListView()),
 
                   /*const SizedBox(height: Dimensions.paddingSizeDefault),
                   Center(

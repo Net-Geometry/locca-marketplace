@@ -102,7 +102,7 @@ class _Gallery3DState extends State<Gallery3D>
 
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       width: widget.width,
       height: widget.height ?? widget.itemConfig.height,
       child: GestureDetector(

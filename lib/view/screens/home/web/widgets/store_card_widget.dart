@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -96,7 +97,9 @@ class StoreCardWidget extends StatelessWidget {
                   ),
 
                   Positioned(
-                    bottom: -15, right: 10,
+                    bottom: -15,
+                    left: Get.find<LocalizationController>().isLtr ? null : 10,
+                    right: Get.find<LocalizationController>().isLtr ? 10 : null,
                     child: Container(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       decoration: BoxDecoration(
