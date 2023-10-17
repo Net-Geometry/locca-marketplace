@@ -72,7 +72,7 @@ class BestStoreNearbyView extends StatelessWidget {
               ]),
             ),
 
-            storeList != null ? isPharmacy ? SizedBox(
+            storeList != null ? storeList.isNotEmpty ? isPharmacy ? SizedBox(
               height: 130, width: Get.width,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
@@ -279,7 +279,7 @@ class BestStoreNearbyView extends StatelessWidget {
                   ),
                 ],
               ),
-            ) : BestStoreNearbyShimmer(isPharmacy: isPharmacy, isFood: isFood),
+            ) : const SizedBox() : BestStoreNearbyShimmer(isPharmacy: isPharmacy, isFood: isFood),
           ]),
         ),
       );

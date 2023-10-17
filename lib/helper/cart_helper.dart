@@ -180,4 +180,25 @@ class CartHelper {
     return addOnText;
   }
 
+  static double getItemDetailsDiscountPrice({required CartModel cart}) {
+    double discountedPrice = 0;
+
+    double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
+    String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
+    String variationType = cart.variation != null && cart.variation!.isNotEmpty ? cart.variation![0].type! : '';
+
+    if(cart.variation != null && cart.variation!.isNotEmpty){
+      for (other_variation.Variation variation in cart.item!.variations!) {
+        if (variation.type == variationType) {
+          discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
+          break;
+        }
+      }
+    } else {
+      discountedPrice = (PriceConverter.convertWithDiscount(cart.item!.price!, discount, discountType)! * cart.quantity!);
+    }
+
+    return discountedPrice;
+  }
+
 }

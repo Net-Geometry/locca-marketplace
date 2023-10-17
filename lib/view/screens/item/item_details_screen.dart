@@ -250,7 +250,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
 
                           Text(
                             PriceConverter.convertPrice(itemController.cartIndex != -1
-                                ? (Get.find<CartController>().cartList[itemController.cartIndex].discountedPrice ?? 0)
+                                ? CartHelper.getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
                                 : priceWithAddons), textDirection: TextDirection.ltr,
                             style:robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
                           ),
@@ -297,6 +297,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                     cartController.clearCartOnline().then((success) async {
                                       if(success) {
                                         await cartController.addToCartOnline(cart!);
+                                        itemController.setExistInCart(widget.item);
                                         showCartSnackBar();
                                       }
                                     });
@@ -307,6 +308,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                                 if(itemController.cartIndex == -1) {
                                   await cartController.addToCartOnline(cart!).then((success) {
                                     if(success){
+                                      itemController.setExistInCart(widget.item);
                                       showCartSnackBar();
                                       _key.currentState!.shake();
                                     }

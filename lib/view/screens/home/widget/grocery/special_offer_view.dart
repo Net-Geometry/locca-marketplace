@@ -19,7 +19,7 @@ class SpecialOfferView extends StatelessWidget {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? discountedItemList = itemController.discountedItemList;
 
-      return discountedItemList != null ? Padding(
+      return discountedItemList != null ? discountedItemList.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: Container(
           color: Theme.of(context).disabledColor.withOpacity(0.1),
@@ -51,7 +51,7 @@ class SpecialOfferView extends StatelessWidget {
             ),
           ]),
         ),
-      ) : const ItemShimmerView(isPopularItem: false);
+      ) : const SizedBox() : const ItemShimmerView(isPopularItem: false);
     });
   }
 }

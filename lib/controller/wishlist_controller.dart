@@ -27,9 +27,11 @@ class WishListController extends GetxController implements GetxService {
 
   void addToWishList(Item? product, Store? store, bool isStore, {bool getXSnackBar = false}) async {
     if(isStore) {
+      _wishStoreList ??= [];
       _wishStoreIdList.add(store!.id);
       _wishStoreList!.add(store);
     }else{
+      _wishItemList ??= [];
       _wishItemList!.add(product);
       _wishItemIdList.add(product!.id);
     }
