@@ -149,9 +149,11 @@ class OrderController extends GetxController implements GetxService {
     _viewTotalPrice = amount;
   }
 
-  void setGuestAddress(AddressModel? address) {
+  void setGuestAddress(AddressModel? address, {bool isUpdate = true}){
     _guestAddress = address;
-    update();
+    if(isUpdate) {
+      update();
+    }
   }
 
   void changeDigitalPaymentName(String name){

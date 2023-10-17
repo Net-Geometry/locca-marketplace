@@ -63,7 +63,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   @override
   void initState() {
     super.initState();
-
     initCall();
   }
 
@@ -122,10 +121,10 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         child: GetBuilder<UserController>(builder: (userController) {
           if(widget.address != null) {
             splitPhoneNumber(widget.address!.contactPersonNumber!);
-            _contactPersonNameController.text = widget.address!.contactPersonName!;
-            _streetNumberController.text = widget.address!.streetNumber ?? '';
-            _houseController.text = widget.address!.house ?? '';
-            _floorController.text = widget.address!.floor ?? '';
+              _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
+              _streetNumberController.text = widget.address!.streetNumber ?? '';
+              _houseController.text = widget.address!.house ?? '';
+              _floorController.text = widget.address!.floor ?? '';
 
           }else if(userController.userInfoModel != null && _contactPersonNameController.text.isEmpty) {
             _contactPersonNameController.text = '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}';

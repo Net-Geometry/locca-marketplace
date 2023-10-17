@@ -75,7 +75,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   void initCall(){
       bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
-
+      Get.find<OrderController>().setGuestAddress(null, isUpdate: false);
       Get.find<OrderController>().streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       Get.find<OrderController>().houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
       Get.find<OrderController>().floorController.text = Get.find<LocationController>().getUserAddress()!.floor ?? '';
