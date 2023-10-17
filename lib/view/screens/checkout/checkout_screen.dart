@@ -26,6 +26,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/checkout_screen_shimmer_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_method_bottom_sheet.dart';
 import 'package:get/get.dart';
@@ -111,7 +112,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       if(widget.storeId == null){
         _cartList = [];
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
-        Get.find<StoreController>().initCheckoutData(_cartList![0]!.item!.storeId);
+        if(_cartList != null && _cartList!.isNotEmpty) {
+          Get.find<StoreController>().initCheckoutData(_cartList![0]!.item!.storeId);
+        }
       }
       if(widget.storeId != null){
         Get.find<StoreController>().initCheckoutData(widget.storeId);
@@ -140,11 +143,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   Widget build(BuildContext context) {
 
     Module? module = Get.find<SplashController>().configModel!.moduleConfig!.module;
+    bool guestCheckoutPermission = Get.find<AuthController>().isGuestLoggedIn() && Get.find<SplashController>().configModel!.guestCheckoutStatus!;
 
     return Scaffold(
       appBar: CustomAppBar(title: 'checkout'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: GetBuilder<LocationController>(builder: (locationController) {
+      body: guestCheckoutPermission || Get.find<AuthController>().isLoggedIn() ? GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<StoreController>(builder: (storeController) {
           List<DropdownItem<int>> addressList = CheckoutHelper.getDropdownAddressList(context: context, addressList: locationController.addressList, store: storeController.store);
           address = CheckoutHelper.getAddressList(addressList: locationController.addressList, store: storeController.store);
@@ -313,6 +317,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             });
           });
         });
+      }) : NotLoggedInScreen(callBack: (value){
+        initCall();
+        setState(() {});
       }),
     );
   }

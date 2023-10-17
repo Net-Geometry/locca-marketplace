@@ -351,7 +351,7 @@ class CheckoutHelper {
     double subTotal = 0;
     bool isFoodVariation = false;
 
-    if(cartList != null) {
+    if(cartList != null && cartList.isNotEmpty) {
       isFoodVariation = Get.find<SplashController>().getModuleConfig(cartList[0]!.item!.moduleType).newVariation!;
     }
     if(isFoodVariation){
