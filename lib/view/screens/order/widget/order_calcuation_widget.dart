@@ -73,7 +73,7 @@ class OrderCalculationWidget extends StatelessWidget {
             Align(
                 alignment: Alignment.topLeft,
                 child: Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
                     child: Text('order_summary'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)))
             ),
             const SizedBox(height: Dimensions.paddingSizeSmall),

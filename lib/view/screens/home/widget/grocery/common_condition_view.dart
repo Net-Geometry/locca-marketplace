@@ -7,23 +7,8 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/medicine_item_card.dart';
 
-class CommonConditionView extends StatefulWidget {
+class CommonConditionView extends StatelessWidget {
   const CommonConditionView({Key? key}) : super(key: key);
-
-  @override
-  State<CommonConditionView> createState() => _CommonConditionViewState();
-}
-
-class _CommonConditionViewState extends State<CommonConditionView> {
-  @override
-  void initState() {
-    super.initState();
-
-    // if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
-    //   print('--------condition id : ${Get.find<ItemController>().commonConditions![0].id!}');
-    //   Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
-    // }
-  }
 
   @override
   Widget build(BuildContext context) {

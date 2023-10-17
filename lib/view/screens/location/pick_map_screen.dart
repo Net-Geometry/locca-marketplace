@@ -174,7 +174,9 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         );
 
                         if(widget.fromLandingPage) {
+                          print('---------from landing page..... 1 /// get guest id : ${Get.find<AuthController>().getGuestId()}');
                           if(!Get.find<AuthController>().isGuestLoggedIn() && !Get.find<AuthController>().isLoggedIn()) {
+                            print('---------from landing page..... 2');
                             Get.find<AuthController>().guestLogin().then((response) {
                               if(response.isSuccess) {
                                 Get.back();
@@ -183,6 +185,15 @@ class _PickMapScreenState extends State<PickMapScreen> {
                                 );
                               }
                             });
+                          } else {
+                            print('---------from landing page..... 3');
+                            // if(Get.isDialogOpen!) {
+                            //   Get.back();
+                            // }
+                            Get.back();
+                            locationController.saveAddressAndNavigate(
+                              address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+                            );
                           }
                         }else {
                           locationController.saveAddressAndNavigate(

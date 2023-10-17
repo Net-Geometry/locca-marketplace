@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/offline_method_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -14,6 +15,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+import 'package:sixam_mart/view/base/footer_view.dart';
 
 class OfflinePaymentScreen extends StatefulWidget {
   final PlaceOrderBody placeOrderBody;
@@ -70,146 +72,155 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
             return orderController.offlineMethodList != null ? Column(children: [
               Expanded(child: SingleChildScrollView(
-                child: SizedBox(
-                  width: Dimensions.webMaxWidth,
-                  child: Column(mainAxisSize: MainAxisSize.min, children: [
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                child: FooterView(
+                  child: SizedBox(
+                    width: Dimensions.webMaxWidth,
+                    child: Column(mainAxisSize: MainAxisSize.min, children: [
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    Image.asset(Images.offlinePayment, height: 100),
-                    const SizedBox(height: Dimensions.paddingSizeDefault),
+                      Image.asset(Images.offlinePayment, height: 100),
+                      const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    Text('pay_your_bill_using_the_info'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodySmall?.color,
-                    )),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                      Text('pay_your_bill_using_the_info'.tr, textAlign: TextAlign.center, style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodySmall?.color,
+                      )),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    SizedBox(
-                      height: 160,
-                      child: PageView.builder(
-                        onPageChanged: (int pageIndex) {
-                          orderController.selectOfflineBank(pageIndex);
-                          orderController.changesMethod();
-                        },
-                        scrollDirection: Axis.horizontal,
-                          controller: pageController,
-                          itemCount: orderController.offlineMethodList!.length,
-                          itemBuilder: (context, index) {
-                          bool selected = orderController.selectedOfflineBankIndex == index;
-                        return bankCard(context, orderController.offlineMethodList, index, selected);
-                      }),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                    Text(
-                      '${'amount'.tr} '' ${PriceConverter.convertPrice(widget.total)}',
-                      style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeExtraLarge),
-
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Align(
-                          alignment: Alignment.centerLeft,
-                          child: Text(
-                            'payment_info'.tr,
-                            style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-                          ),
-                        ),
-
-                        ListView.builder(
-                          itemCount: orderController.informationControllerList.length,
-                          shrinkWrap: true,
-                          physics: const NeverScrollableScrollPhysics(),
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                          itemBuilder: (context, i) {
-                            return Padding(
-                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                              child: CustomTextField(
-                                titleText: methodInformation[i].customerPlaceholder!,
-                                controller: orderController.informationControllerList[i],
-                                focusNode: orderController.informationFocusList[i],
-                                nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
-                              ),
-                            );
+                      SizedBox(
+                        height: 160,
+                        child: PageView.builder(
+                          onPageChanged: (int pageIndex) {
+                            orderController.selectOfflineBank(pageIndex);
+                            orderController.changesMethod();
                           },
-                        ),
+                          scrollDirection: Axis.horizontal,
+                            controller: pageController,
+                            itemCount: orderController.offlineMethodList!.length,
+                            itemBuilder: (context, index) {
+                            bool selected = orderController.selectedOfflineBankIndex == index;
+                          return bankCard(context, orderController.offlineMethodList, index, selected);
+                        }),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        CustomTextField(
-                          titleText: 'write_your_note'.tr,
-                          controller: _customerNoteController,
-                          focusNode: _customerNoteNode,
-                          inputAction: TextInputAction.done,
-                        ),
-                        const SizedBox(height: Dimensions.paddingSizeLarge),
-                      ]),
-                    ),
+                      Text(
+                        '${'amount'.tr} '' ${PriceConverter.convertPrice(widget.total)}',
+                        style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge),
+                      ),
+                      const SizedBox(height: Dimensions.paddingSizeExtraLarge),
+
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: Text(
+                              'payment_info'.tr,
+                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                            ),
+                          ),
+
+                          ListView.builder(
+                            itemCount: orderController.informationControllerList.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                            itemBuilder: (context, i) {
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                                child: CustomTextField(
+                                  titleText: methodInformation[i].customerPlaceholder!,
+                                  controller: orderController.informationControllerList[i],
+                                  focusNode: orderController.informationFocusList[i],
+                                  nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
+                                ),
+                              );
+                            },
+                          ),
+
+                          CustomTextField(
+                            titleText: 'write_your_note'.tr,
+                            controller: _customerNoteController,
+                            focusNode: _customerNoteNode,
+                            inputAction: TextInputAction.done,
+                          ),
+                          const SizedBox(height: Dimensions.paddingSizeLarge),
+                        ]),
+                      ),
+
+                      ResponsiveHelper.isDesktop(context) ? completeButton(orderController, methodInformation) : const SizedBox(),
 
 
-                  ]),
+
+                    ]),
+                  ),
                 ),
               )),
 
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
-                child: CustomButton(
-                  buttonText: 'complete'.tr,
-                  isLoading: orderController.isLoading,
-                  onPressed: () async {
-                    bool complete = false;
-                    String text = '';
-                    for(int i=0; i<methodInformation.length; i++){
-                      if(methodInformation[i].isRequired!) {
-                        if(orderController.informationControllerList[i].text.isEmpty){
-                          complete = false;
-                          text = methodInformation[i].customerPlaceholder!;
-                          break;
-                        } else {
-                          complete = true;
-                        }
-                      } else {
-                        complete = true;
-                      }
-                    }
-
-                    if(complete) {
-                      String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
-
-                      String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
-
-                      if(orderId.isNotEmpty) {
-                       Map<String, String> data = {
-                         "_method": "put",
-                         "order_id": orderId,
-                         "method_id": methodId,
-                         "customer_note": _customerNoteController.text,
-                       };
-
-                       for(int i=0; i<methodInformation.length; i++){
-                         data.addAll({
-                           methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
-                         });
-                       }
-
-                       orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
-                         if(success){
-                           Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, contactNumber: widget.placeOrderBody.contactPersonNumber));
-                         }
-                       });
-                      }
-
-
-                    } else {
-                      showCustomSnackBar(text);
-                    }
-                  },
-                ),
-              ),
+              !ResponsiveHelper.isDesktop(context) ? completeButton(orderController, methodInformation) : const SizedBox(),
 
 
             ]) : const Center(child: CircularProgressIndicator());
           }
         ),
+      ),
+    );
+  }
+
+  Widget completeButton(OrderController orderController, List<MethodInformations>? methodInformation, ) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
+      child: CustomButton(
+        buttonText: 'complete'.tr,
+        isLoading: orderController.isLoading,
+        onPressed: () async {
+          bool complete = false;
+          String text = '';
+          for(int i=0; i<methodInformation!.length; i++){
+            if(methodInformation[i].isRequired!) {
+              if(orderController.informationControllerList[i].text.isEmpty){
+                complete = false;
+                text = methodInformation[i].customerPlaceholder!;
+                break;
+              } else {
+                complete = true;
+              }
+            } else {
+              complete = true;
+            }
+          }
+
+          if(complete) {
+            String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
+
+            String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
+
+            if(orderId.isNotEmpty) {
+              Map<String, String> data = {
+                "_method": "put",
+                "order_id": orderId,
+                "method_id": methodId,
+                "customer_note": _customerNoteController.text,
+              };
+
+              for(int i=0; i<methodInformation.length; i++){
+                data.addAll({
+                  methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
+                });
+              }
+
+              orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
+                if(success){
+                  Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, contactNumber: widget.placeOrderBody.contactPersonNumber));
+                }
+              });
+            }
+
+
+          } else {
+            showCustomSnackBar(text);
+          }
+        },
       ),
     );
   }

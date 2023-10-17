@@ -13,6 +13,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/view/screens/home/widget/bad_weather_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/parcel_app_bar.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/deliver_item_card.dart';
@@ -48,7 +49,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
           return Stack(clipBehavior: Clip.none, children: [
 
             SingleChildScrollView(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+              padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
                   child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
 
@@ -87,6 +88,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       ),
                     ),
                     SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
+                    const BadWeatherWidget(),
 
                     Text('what_deliver_everything'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),

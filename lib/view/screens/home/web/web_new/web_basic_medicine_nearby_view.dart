@@ -83,37 +83,39 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
       return Column(children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
-          child: Row(children: [
+          child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('basic_medicine_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-            const Spacer(),
+            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            Container(
-              height: 20, color: Theme.of(context).cardColor,
-              child: ListView.builder(
-                itemCount: categories.length,
-                shrinkWrap: true,
-                physics: const BouncingScrollPhysics(),
-                scrollDirection: Axis.horizontal,
-                itemBuilder: (context, index) {
-                  bool isSelected = selectedCategory == index;
-                  return Stack(
-                    clipBehavior: Clip.none,
-                    children: [
-                      InkWell(
-                        onTap: () {
-                          setState(() {
-                            selectedCategory = index;
-                          });
-                        },
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
-                          child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
+            Flexible(
+              child: Container(
+                height: 20, color: Theme.of(context).cardColor,
+                child: ListView.builder(
+                  itemCount: categories.length,
+                  shrinkWrap: true,
+                  physics: const BouncingScrollPhysics(),
+                  scrollDirection: Axis.horizontal,
+                  itemBuilder: (context, index) {
+                    bool isSelected = selectedCategory == index;
+                    return Stack(
+                      clipBehavior: Clip.none,
+                      children: [
+                        InkWell(
+                          onTap: () {
+                            setState(() {
+                              selectedCategory = index;
+                            });
+                          },
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault),
+                            child: Text('${categories[index].name}', style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor)),
+                          ),
                         ),
-                      ),
-                    ],
-                  );
+                      ],
+                    );
 
-                },
+                  },
+                ),
               ),
             ),
           ]),

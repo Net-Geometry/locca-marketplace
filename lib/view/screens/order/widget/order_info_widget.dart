@@ -673,7 +673,7 @@ Widget offlineView(BuildContext context, OrderController orderController, Expans
           'offline_payment'.tr,
           style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
         ),
-        trailing: Icon(orderController.isExpanded ? Icons.expand_less : Icons.expand_more, size: 18),
+        trailing: Icon(!orderController.isExpanded ? Icons.expand_more : Icons.expand_less, size: 18),
         tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
         onExpansionChanged: (value) => orderController.expandedUpdate(value),
 
