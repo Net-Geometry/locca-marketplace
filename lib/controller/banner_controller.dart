@@ -90,10 +90,6 @@ class BannerController extends GetxController implements GetxService {
             _bannerDataList!.add(null);
           }
         }
-        if(ResponsiveHelper.isDesktop(Get.context) && _bannerImageList!.length % 2 != 0){
-          _bannerImageList!.add(_bannerImageList![0]);
-          _bannerDataList!.add(_bannerDataList![0]);
-        }
       } else {
         ApiChecker.checkApi(response);
       }

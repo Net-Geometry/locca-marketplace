@@ -41,7 +41,7 @@ class WebNewBannerView extends StatelessWidget {
                     autoPlay: true,
                     enlargeCenterPage: true,
                     disableCenter: true,
-                    viewportFraction: 0.95,
+                    viewportFraction: 1,
                     autoPlayInterval: const Duration(seconds: 7),
                     onPageChanged: (index, reason) {
                       bannerController.setCurrentIndex(index, true);

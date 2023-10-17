@@ -90,7 +90,7 @@ class AddressBottomSheet extends StatelessWidget {
 
                   (locationController.addressList != null && fromDialog) ? const SizedBox(height: Dimensions.paddingSizeDefault) : const SizedBox(),
                   Align(
-                    alignment: locationController.addressList != null && locationController.addressList!.isEmpty && !fromDialog ? Alignment.center : Alignment.topLeft,
+                    alignment: locationController.addressList != null && locationController.addressList!.isEmpty && !fromDialog ? Alignment.center : Alignment.topCenter,
                     child: TextButton.icon(
                       onPressed: (){
                         Get.find<LocationController>().checkPermission(() async {
@@ -125,7 +125,7 @@ class AddressBottomSheet extends StatelessWidget {
                         padding: EdgeInsets.zero,
                         shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
                         fixedSize: const Size(200, 40),
-                         backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
+                          backgroundColor: locationController.addressList != null && locationController.addressList!.isEmpty
                         ? Theme.of(context).primaryColor : Colors.transparent,
                       ),
                       icon:  Icon( Icons.my_location, color: locationController.addressList != null && locationController.addressList!.isEmpty

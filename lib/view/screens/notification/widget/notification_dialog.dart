@@ -65,7 +65,7 @@ class NotificationDialog extends StatelessWidget {
                   notificationModel.data!.description!,
                   textAlign: TextAlign.start,
                   style: robotoRegular.copyWith(
-                    color: Theme.of(context).disabledColor,
+                    color: Theme.of(context).textTheme.bodyLarge!.color,
                   ),
                 ),
               ),

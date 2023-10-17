@@ -25,6 +25,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/landing_card.dart';
 import 'package:sixam_mart/view/screens/location/widget/registration_card.dart';
+import 'package:sixam_mart/view/screens/location/widget/web_landing_page_shimmer_view.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:url_launcher/url_launcher_string.dart';
 import 'package:intl/intl.dart' as intl;
@@ -72,7 +73,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
       physics: const BouncingScrollPhysics(),
       child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<SplashController>(
         builder: (splashController) {
-          return splashController.landingModel == null ? const Center(child: CircularProgressIndicator()) : Column(children: [
+          return splashController.landingModel == null ? const WebLandingPageShimmerView() : Column(children: [
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
 

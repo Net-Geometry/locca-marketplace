@@ -90,9 +90,10 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
           child: Row(children: [
 
             Container(
-              height: 2, width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth * 0.85 : Get.width * 0.75,
+              height: 2, width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth * 0.88 : Get.width * 0.75,
               color: Theme.of(context).primaryColor.withOpacity(0.2),
             ),
+            Icon(Icons.arrow_forward, size: 20, color: Theme.of(context).primaryColor.withOpacity(0.2)),
             const Spacer(),
 
             InkWell(
@@ -125,7 +126,10 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                   !isPharmacy ? const SizedBox(width: Dimensions.paddingSizeDefault) : const SizedBox(),
                   !isPharmacy ? RotatedBox(
                     quarterTurns: 3,
-                    child: Text('best_store_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0),
+                      child: Text('best_store_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    ),
                   ) : const SizedBox(),
 
                   Expanded(
@@ -133,7 +137,6 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                       controller: scrollController,
                       scrollDirection: Axis.horizontal,
                       physics: const BouncingScrollPhysics(),
-                      //padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                       itemCount: storeList.length,
                       itemBuilder: (context, index) {
                         double distance = Get.find<LocationController>().getRestaurantDistance(

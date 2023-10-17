@@ -103,13 +103,17 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 }),
               ),
 
-              GetBuilder<FlashSaleController>(
-                builder: (flashController) {
-                  return Expanded(
-                    flex: 1,
-                      child: (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty)
-                          ? const WebFlashSaleView()
-                          : const WebRecommendedStoreView(),
+              GetBuilder<StoreController>(
+                builder: (storeController) {
+                  return GetBuilder<FlashSaleController>(
+                    builder: (flashController) {
+                      bool isFlashSaleActive = (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty);
+                      bool showRecommendedStore = storeController.recommendedStoreList != null && storeController.recommendedStoreList!.isNotEmpty;
+                      return isFlashSaleActive || showRecommendedStore ? Expanded(
+                        flex: 1,
+                          child: isFlashSaleActive ? const WebFlashSaleView() : const WebRecommendedStoreView(),
+                      ) : const SizedBox();
+                    }
                   );
                 }
               ),
@@ -220,8 +224,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
               child: GetBuilder<StoreController>(builder: (storeController) {
                 return Row(children: [
                   Expanded(child: Text(
-                    Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                        ? 'all_restaurants'.tr : 'all_stores'.tr,
+                    '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                   )),
                   /*storeController.storeModel != null ? PopupMenuButton(

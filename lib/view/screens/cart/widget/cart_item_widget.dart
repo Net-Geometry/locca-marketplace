@@ -131,7 +131,7 @@ class CartItemWidget extends StatelessWidget {
                       RatingBar(rating: cart.item!.avgRating, size: 12, ratingCount: cart.item!.ratingCount),
                       const SizedBox(height: 5),
 
-                      Row(children: [
+                      Wrap(children: [
                         Text(
                           '${PriceConverter.convertPrice(startingPrice, discount: discount, discountType: discountType)}'
                               '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice, discount: discount, discountType: discountType)}' : ''}',
