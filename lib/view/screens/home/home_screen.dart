@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
@@ -307,13 +308,16 @@ class _HomeScreenState extends State<HomeScreen> {
                       // const PopularItemView(isPopular: false),
 
                       Padding(
-                        padding: const EdgeInsets.fromLTRB(10, 15, 0, 5),
+                        padding: EdgeInsets.fromLTRB(Get.find<LocalizationController>().isLtr ? 10 : 0, 15, 0, 5),
                         child: GetBuilder<StoreController>(
                           builder: (storeController) {
                             return Row(children: [
-                              Expanded(child: Text(
-                                '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                              Expanded(child: Padding(
+                                padding: EdgeInsets.only(right: Get.find<LocalizationController>().isLtr ? 0 : 10),
+                                child: Text(
+                                  '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
+                                ),
                               )),
 
                               FilterView(storeController: storeController),
