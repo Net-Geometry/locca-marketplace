@@ -99,7 +99,8 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
                   return Padding(
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                     child: ItemCard(
-                      isPopularItem: false,
+                      isPopularItem: isShop ? false : true,
+                      isPopularItemCart: true,
                       item: itemList[index],
                       isFood: widget.isFood,
                       isShop: widget.isShop,

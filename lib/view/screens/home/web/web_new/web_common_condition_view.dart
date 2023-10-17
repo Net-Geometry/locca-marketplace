@@ -76,27 +76,26 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
                 Text('common_condition'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(width: Dimensions.radiusExtraLarge),
 
-                Flexible(
-                  child: SizedBox(
-                    height: 20,
-                    child: ListView.builder(
-                      shrinkWrap: true,
-                      itemCount: itemController.commonConditions!.length,
-                      scrollDirection: Axis.horizontal,
-                      itemBuilder: (context, index) {
-                        bool isSelected = itemController.selectedCommonCondition == index;
-                        return InkWell(
-                          onTap: () => itemController.selectCommonCondition(index),
-                          child: Padding(
-                            padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
-                            child: Text(
-                              '${itemController.commonConditions![index].name}',
-                              style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
-                            ),
+                SizedBox(
+                  height: 20,
+                  child: ListView.builder(
+                    shrinkWrap: true,
+                    itemCount: itemController.commonConditions!.length,
+                    scrollDirection: Axis.horizontal,
+                    itemBuilder: (context, index) {
+                      bool isSelected = itemController.selectedCommonCondition == index;
+                      return InkWell(
+                        hoverColor: Colors.transparent,
+                        onTap: () => itemController.selectCommonCondition(index),
+                        child: Padding(
+                          padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),
+                          child: Text(
+                            '${itemController.commonConditions![index].name}',
+                            style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
                           ),
-                        );
-                      },
-                    ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ]),

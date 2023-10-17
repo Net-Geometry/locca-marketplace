@@ -129,7 +129,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
             _isLogin ?  WebVisitAgainView(fromFood: isFood) : const SizedBox(),
 
             isPharmacy ? const WebBasicMedicineNearbyView()
-                : isShop ? WebMostPopularItemView(isShop: isShop, isFood: false)
+                : isShop ? const WebMostPopularItemView(isShop: true, isFood: false)
                 : const WebSpecialOfferView(isFood: false, isShop: false),
 
             (isPharmacy || isShop) ? const MiddleSectionMultipleBannerView()

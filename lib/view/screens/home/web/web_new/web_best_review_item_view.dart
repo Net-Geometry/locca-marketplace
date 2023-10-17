@@ -3,8 +3,10 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/view/screens/home/grocery/widget/components/review_item_card.dart';
@@ -54,6 +56,8 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
 
   @override
   Widget build(BuildContext context) {
+    bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
+
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? reviewItemList = itemController.reviewedItemList;
 
@@ -70,7 +74,7 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical : Dimensions.paddingSizeSmall),
               child: TitleWidget(
-                title: 'best_reviewed_item'.tr,
+                title: isShop ? 'best_reviewed_products'.tr : 'best_reviewed_item'.tr,
                 onTap: () => Get.toNamed(RouteHelper.getPopularItemRoute(false, false)),
               ),
             ),
@@ -91,6 +95,7 @@ class _WebBestReviewItemViewState extends State<WebBestReviewItemView> {
                       right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                     ),
                     child: InkWell(
+                      hoverColor: Colors.transparent,
                         onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
                         child: ReviewItemCard(
                           item: itemController.reviewedItemList![index],

@@ -28,6 +28,7 @@ class MiddleSectionMultipleBannerView extends StatelessWidget {
           ),
           itemBuilder: (context, index) {
             return InkWell(
+              hoverColor: Colors.transparent,
               onTap: () => Get.toNamed(RouteHelper.getBasicCampaignRoute(
                 campaignController.basicCampaignList![index],
               )),
