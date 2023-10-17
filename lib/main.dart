@@ -99,7 +99,8 @@ class _MyAppState extends State<MyApp> {
       if(Get.find<LocationController>().getUserAddress() != null && Get.find<LocationController>().getUserAddress()!.zoneIds == null) {
         Get.find<AuthController>().clearSharedAddress();
       }
-      if(Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) {
+
+      if((Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
         Get.find<CartController>().getCartData();
       }
     }
@@ -128,9 +129,6 @@ class _MyAppState extends State<MyApp> {
             scrollBehavior: const MaterialScrollBehavior().copyWith(
               dragDevices: {PointerDeviceKind.mouse, PointerDeviceKind.touch},
             ),
-            // theme: themeController.darkTheme ? themeController.darkColor == null ? dark() : dark(color
-            //     : themeController.darkColor!) : themeController.lightColor == null ? light()
-            //     : light(color: themeController.lightColor!),
             theme: themeController.darkTheme ? dark() : light(),
             locale: localizeController.locale,
             translations: Messages(languages: widget.languages),

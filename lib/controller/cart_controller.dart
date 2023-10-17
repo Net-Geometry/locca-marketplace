@@ -14,6 +14,7 @@ import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/home/home_screen.dart';
 
 class CartController extends GetxController implements GetxService {
   final CartRepo cartRepo;
@@ -68,12 +69,13 @@ class CartController extends GetxController implements GetxService {
     }
   }
 
-  void forcefullySetModule(int moduleId){
+  Future<void> forcefullySetModule(int moduleId) async {
     if(Get.find<SplashController>().module == null){
       if(Get.find<SplashController>().moduleList != null) {
         for(ModuleModel module in Get.find<SplashController>().moduleList!) {
           if(module.id == moduleId) {
-            Get.find<SplashController>().setModule(module);
+            await Get.find<SplashController>().setModule(module);
+            HomeScreen.loadData(true);
             break;
           }
         }
@@ -132,7 +134,6 @@ class CartController extends GetxController implements GetxService {
 
         for (item_variation.Variation variation in cartModel.item!.variations!) {
           if (variation.type == variationType) {
-            print('------price check : ${(PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!)}');
             _variationPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cartModel.quantity!);
             variationWithoutDiscountPrice = (variation.price! * cartModel.quantity!);
             haveVariation = true;
@@ -144,11 +145,9 @@ class CartController extends GetxController implements GetxService {
       double price = haveVariation ? variationWithoutDiscountPrice : (cartModel.item!.price! * cartModel.quantity!);
       double discountPrice = haveVariation ? (variationWithoutDiscountPrice - _variationPrice) : (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
-      print('=====>>>>> price : $price');
       _itemPrice = _itemPrice + price;
       _itemDiscountPrice = _itemDiscountPrice + discountPrice;
 
-      print('-------item price : $_itemPrice');
 
       haveVariation = false;
     }

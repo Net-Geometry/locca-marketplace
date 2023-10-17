@@ -164,9 +164,9 @@ class SplashController extends GetxController implements GetxService {
 
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module!.id != _moduleList![index].id) {
-        await Get.find<SplashController>().setModule(_moduleList![index]);
-        Get.find<CartController>().getCartData();
-        HomeScreen.loadData(true);
+      await Get.find<SplashController>().setModule(_moduleList![index]);
+      Get.find<CartController>().getCartData();
+      HomeScreen.loadData(true);
     }
   }
 

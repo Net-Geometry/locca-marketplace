@@ -53,6 +53,9 @@ class SplashRepo {
     if(!sharedPreferences.containsKey(AppConstants.suggestedLocation)) {
       sharedPreferences.setBool(AppConstants.suggestedLocation, false);
     }
+    // if(!sharedPreferences.containsKey(AppConstants.guestId)) {
+    //   sharedPreferences.setInt(AppConstants.guestId, 0);
+    // }
 
     ModuleModel? module;
     if(sharedPreferences.containsKey(AppConstants.moduleId)) {
