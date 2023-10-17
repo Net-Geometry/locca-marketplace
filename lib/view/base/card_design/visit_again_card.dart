@@ -41,7 +41,10 @@ class VisitAgainCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 40, bottom: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-              Text(store.name ?? '', style: robotoBold),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                child: Flexible(child: Text(store.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
+              ),
 
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
@@ -53,18 +56,21 @@ class VisitAgainCard extends StatelessWidget {
                 Text("(${store.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
               ]),
 
-              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Icon(Icons.storefront_outlined, size: 20, color: Theme.of(context).disabledColor),
-                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Icon(Icons.storefront_outlined, size: 20, color: Theme.of(context).disabledColor),
+                  const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                Flexible(
-                  child: Text(
-                    store.address ?? '',
-                    overflow: TextOverflow.ellipsis, maxLines: 1,
-                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                  Flexible(
+                    child: Text(
+                      store.address ?? '',
+                      overflow: TextOverflow.ellipsis, maxLines: 1,
+                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                    ),
                   ),
-                ),
-              ]),
+                ]),
+              ),
 
               Container(
                 alignment: Alignment.center,

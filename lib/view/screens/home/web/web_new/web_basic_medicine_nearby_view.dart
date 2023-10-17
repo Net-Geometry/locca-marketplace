@@ -145,7 +145,7 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
 
           if(showBackButton)
             Positioned(
-              top: 170, left: 0,
+              top: 110, left: 0,
               child: ArrowIconButton(
                 isRight: false,
                 onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -155,7 +155,7 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
 
           if(showForwardButton)
             Positioned(
-              top: 170, right: 0,
+              top: 110, right: 0,
               child: ArrowIconButton(
                 onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                     duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),

@@ -220,8 +220,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
               child: GetBuilder<StoreController>(builder: (storeController) {
                 return Row(children: [
                   Expanded(child: Text(
-                    Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
-                        ? 'all_restaurants'.tr : 'all_stores'.tr,
+                    '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                   )),
                   /*storeController.storeModel != null ? PopupMenuButton(
