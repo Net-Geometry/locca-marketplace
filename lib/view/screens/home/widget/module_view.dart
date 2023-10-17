@@ -84,7 +84,7 @@ class ModuleView extends StatelessWidget {
               }
             }
           }
-          if(contain) {
+          if(!contain) {
             addressList.add(Get.find<LocationController>().getUserAddress());
           }
           addressList.addAll(locationController.addressList!);

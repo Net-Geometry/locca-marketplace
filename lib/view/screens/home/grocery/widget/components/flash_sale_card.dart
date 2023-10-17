@@ -7,6 +7,7 @@ import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/cart_count_view.dart';
@@ -51,7 +52,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
   Widget build(BuildContext context) {
     return Column(children: [
         AspectRatio(
-          aspectRatio: 1.6,
+          aspectRatio: ResponsiveHelper.isTab(context) ? 2.5 : 1.6,
           child: PageView.builder(
               itemCount: widget.activeProducts.length,
               allowImplicitScrolling: true,
