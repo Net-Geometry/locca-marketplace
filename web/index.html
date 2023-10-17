@@ -46,11 +46,36 @@
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
   <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-messaging.js"></script>
 
-  <div class="center">
-    <img src="logo.png" alt = "logo" width="300px" />
-    <br>
-    <div class="loader" style="width:300px;text-align: center;"><div class="continuous-4"></div></div>
+<!--  <div class="center">-->
+<!--    <img src="logo.png" alt = "logo" width="300px" />-->
+<!--    <br>-->
+<!--    <div class="loader" style="width:300px;text-align: center;"><div class="continuous-4"></div></div>-->
+<!--  </div>-->
+
+  <div class="preloader">
+    <div class="preloader-container">
+      <img width="100" class="preloader-img" src="logo.png" alt="">
+      <div class="loader"></div>
+    </div>
   </div>
+
+
+  <header class="header">
+    <div class="header-container d-flex align-items-center justify-content-between">
+      <div class="header-start d-flex gap-5 align-items-center">
+        <img class="logo" src="logo.png" alt="">
+        <div class="placeholder placeholder-wide"></div>
+        <div class="placeholder"></div>
+        <div class="placeholder"></div>
+        <div class="placeholder"></div>
+      </div>
+      <div class="header-end d-flex gap-5">
+        <div class="placeholder"></div>
+        <div class="placeholder"></div>
+        <div class="placeholder"></div>
+      </div>
+    </div>
+  </header>
 
 
   <script>
@@ -66,6 +91,31 @@
     };
     // Initialize Firebase
     firebase.initializeApp(firebaseConfig);
+  </script>
+
+  <!-- Script Goes Here -->
+  <script>
+    // Check if localStorage is supported in the browser
+      if (typeof(Storage) !== "undefined") {
+        // Get the item from localStorage
+        var itemValue = localStorage.getItem("flutter.6ammart_theme");
+        // Check if the item exists
+        if (itemValue !== null) {
+          // Check the value of the item
+          if (itemValue === "true") {
+            // If the value is "true", add a class to the body
+            document.body.classList.add("theme-dark");
+          } else {
+            // If the value is not "true", remove the class from the body
+            document.body.classList.remove("theme-light");
+          }
+        } else {
+          console.log("Item not found in localStorage");
+        }
+      } else {
+        console.log("localStorage is not supported in this browser");
+      }
+
   </script>
 
   <script src="main.dart.js?version=2.3.0" type="application/javascript"></script>

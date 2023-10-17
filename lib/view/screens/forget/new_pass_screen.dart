@@ -88,7 +88,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
               return GetBuilder<AuthController>(builder: (authBuilder) {
                 return CustomButton(
                   buttonText: 'submit'.tr,
-                  isLoading: authBuilder.isLoading && userController.isLoading,
+                  isLoading: authBuilder.isLoading || userController.isLoading,
                   onPressed: () => _resetPassword(),
                 );
               });
