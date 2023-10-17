@@ -241,7 +241,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                                 height: 300, width: 300,
                                 child: PickMapScreen(
                                   fromSignUp: widget.fromSignUp, canRoute: widget.route != null, fromAddAddress: false, route: widget.route
-                                    ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation),
+                                    ?? (widget.fromSignUp ? RouteHelper.signUp : RouteHelper.accessLocation), fromLandingPage: true,
                                 ),
                               );
                             });

@@ -1118,13 +1118,13 @@
   "please_enter_contact_person_name" : "দয়া করে যোগাযোগ ব্যক্তির নাম লিখুন",
   "please_enter_contact_person_number" : "দয়া করে যোগাযোগ ব্যক্তির নম্বর লিখুন",
   "swipe_left" : "বামে স্যুইপ করুন",
-  "denied" : "Denied",
-  "sold_out" : "Sold Out",
-  "currently_your_zone_have_no_permission_to_place_any_order" : "Currently your zone have no permission to place any order",
-  "select_and_deliver" : "Select and Deliver",
-  "paid_by" : "Paid by",
-  "offline_payment_note_line_one" : "To pay offline you have to pay the bill from a option below",
-  "offline_payment_note_line_two" : "Save the necessary information that is necessary to identify or confirmation of  the payment",
-  "offline_payment_note_line_three" : "insert the information and proceed",
-  "please_enter_order_id" : "Please enter order id"
+  "denied" : "অনুমোদন দেওয়া হয়নি",
+  "sold_out" : "বিক্রি শেষ",
+  "currently_your_zone_have_no_permission_to_place_any_order" : "বর্তমানে আপনার এই অঞ্চলে কোন অর্ডার দেওয়ার অনুমতি নেই",
+  "select_and_deliver" : "নির্বাচন করুন এবং ডেলিভার করুন",
+  "paid_by" : "পরিশোধ করা হয়েছে",
+  "offline_payment_note_line_one" : "অফলাইনে পেমেন্ট করতে, আপনাকে নিম্নলিখিত বিকল্প থেকে বিল পরিশোধ করতে হবে",
+  "offline_payment_note_line_two" : "পেমেন্ট প্রমাণ করার জন্য প্রয়োজনীয় তথ্য সংরক্ষণ করুন",
+  "offline_payment_note_line_three" : "তথ্যটি লিখুন এবং পরবর্তী ধাপে অগ্রসর হন",
+  "please_enter_order_id" : "দয়া করে অর্ডার আইডি লিখুন"
 }

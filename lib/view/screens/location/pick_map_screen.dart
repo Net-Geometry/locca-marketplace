@@ -1,3 +1,4 @@
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
@@ -21,9 +22,10 @@ class PickMapScreen extends StatefulWidget {
   final String? route;
   final GoogleMapController? googleMapController;
   final Function(AddressModel address)? onPicked;
+  final bool fromLandingPage;
   const PickMapScreen({Key? key, 
     required this.fromSignUp, required this.fromAddAddress, required this.canRoute,
-    required this.route, this.googleMapController, this.onPicked,
+    required this.route, this.googleMapController, this.onPicked, this.fromLandingPage = false,
   }) : super(key: key);
 
   @override
@@ -170,9 +172,23 @@ class _PickMapScreenState extends State<PickMapScreen> {
                           longitude: locationController.pickPosition.longitude.toString(),
                           addressType: 'others', address: locationController.pickAddress,
                         );
-                        locationController.saveAddressAndNavigate(
-                          address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
-                        );
+
+                        if(widget.fromLandingPage) {
+                          if(!Get.find<AuthController>().isGuestLoggedIn() && !Get.find<AuthController>().isLoggedIn()) {
+                            Get.find<AuthController>().guestLogin().then((response) {
+                              if(response.isSuccess) {
+                                Get.back();
+                                locationController.saveAddressAndNavigate(
+                                  address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+                                );
+                              }
+                            });
+                          }
+                        }else {
+                          locationController.saveAddressAndNavigate(
+                            address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),
+                          );
+                        }
                       }
                     }else {
                       showCustomSnackBar('pick_an_address'.tr);
