@@ -5,6 +5,7 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -179,8 +180,8 @@ class DetailsWebView extends StatelessWidget {
                             return Row(children: [
                               Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                              Text(PriceConverter.convertPrice(itemController.cartIndex != -1 ?
-                              (cartController.cartList[itemController.cartIndex].discountedPrice! * cartController.cartList[itemController.cartIndex].quantity!)
+                              Text(PriceConverter.convertPrice(itemController.cartIndex != -1
+                                  ? CartHelper.getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
                                   : priceWithAddOns), textDirection: TextDirection.ltr, style: robotoBold.copyWith(
                                 color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                               )),
@@ -241,6 +242,7 @@ class DetailsWebView extends StatelessWidget {
                                         cartController.clearCartOnline().then((success) async {
                                           if(success) {
                                             await cartController.addToCartOnline(cart!);
+                                            itemController.setExistInCart(itemController.item);
                                             showCartSnackBar();
                                           }
                                         });
@@ -250,6 +252,7 @@ class DetailsWebView extends StatelessWidget {
                                     if(itemController.cartIndex == -1) {
                                       await cartController.addToCartOnline(cart!).then((success) {
                                         if(success){
+                                          itemController.setExistInCart(itemController.item);
                                           showCartSnackBar();
                                         }
                                       });

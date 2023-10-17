@@ -139,15 +139,13 @@ class CartItemWidget extends StatelessWidget {
                         ),
                         SizedBox(width: discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                        discount > 0 ? Flexible(
-                          child: Text(
-                            '${PriceConverter.convertPrice(startingPrice)}'
-                                '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
-                            textDirection: TextDirection.ltr,
-                            style: robotoRegular.copyWith(
-                              color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
-                              fontSize: Dimensions.fontSizeExtraSmall,
-                            ),
+                        discount > 0 ? Text(
+                          '${PriceConverter.convertPrice(startingPrice)}'
+                              '${endingPrice!= null ? ' - ${PriceConverter.convertPrice(endingPrice)}' : ''}',
+                          textDirection: TextDirection.ltr,
+                          style: robotoRegular.copyWith(
+                            color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                            fontSize: Dimensions.fontSizeExtraSmall,
                           ),
                         ) : const SizedBox(),
                       ]),

@@ -41,10 +41,7 @@ class VisitAgainCard extends StatelessWidget {
             padding: const EdgeInsets.only(top: 40, bottom: Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                child: Flexible(child: Text(store.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
-              ),
+              Flexible(child: Text(store.name ?? '', style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis)),
 
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),

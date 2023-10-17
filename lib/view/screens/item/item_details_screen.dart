@@ -376,10 +376,10 @@ class QuantityButton extends StatelessWidget {
           }
         } else {
           if (!isIncrement && quantity! > 1) {
-            Get.find<ItemController>().setQuantity(false, stock, null);
+            Get.find<ItemController>().setQuantity(false, stock, quantityLimit);
           } else if (isIncrement && quantity! > 0) {
             if(quantity! < stock! || !Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!) {
-              Get.find<ItemController>().setQuantity(true, stock, null);
+              Get.find<ItemController>().setQuantity(true, stock, quantityLimit);
             }else {
               showCustomSnackBar('out_of_stock'.tr);
             }
