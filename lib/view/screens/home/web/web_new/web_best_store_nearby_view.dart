@@ -152,6 +152,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
                           child: OnHover(
                             isItem: true,
                             child: isPharmacy ? StoreCard(store: storeList[index]) : InkWell(
+                              hoverColor: Colors.transparent,
                               onTap: () {
                                 if(Get.find<SplashController>().moduleList != null) {
                                   for(ModuleModel module in Get.find<SplashController>().moduleList!) {

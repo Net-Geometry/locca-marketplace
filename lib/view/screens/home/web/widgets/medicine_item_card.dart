@@ -35,6 +35,7 @@ class MedicineItemCard extends StatelessWidget {
           color: Theme.of(context).cardColor,
         ),
         child: InkWell(
+          hoverColor: Colors.transparent,
           onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 

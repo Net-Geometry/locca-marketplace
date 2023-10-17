@@ -72,6 +72,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
                     child: OnHover(
                       isItem: true,
                       child: InkWell(
+                        hoverColor: Colors.transparent,
                         onTap: () =>  Get.find<ItemController>().navigateToItemPage(recommendItems[index], context),
                         child: Container(
                           width: 210, height: 285,

@@ -22,6 +22,7 @@ class VisitAgainCard extends StatelessWidget {
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
 
     return InkWell(
+      hoverColor: Colors.transparent,
       onTap: () {
         Get.toNamed(
           RouteHelper.getStoreRoute(id: store.id, page: 'store'),

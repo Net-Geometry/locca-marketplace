@@ -85,6 +85,7 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
                     itemBuilder: (context, index) {
                       bool isSelected = itemController.selectedCommonCondition == index;
                       return InkWell(
+                        hoverColor: Colors.transparent,
                         onTap: () => itemController.selectCommonCondition(index),
                         child: Padding(
                           padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault),

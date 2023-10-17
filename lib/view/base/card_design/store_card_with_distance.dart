@@ -33,6 +33,7 @@ class StoreCardWithDistance extends StatelessWidget {
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
     return InkWell(
+      hoverColor: Colors.transparent,
       onTap: () {
         if(Get.find<SplashController>().moduleList != null) {
           for(ModuleModel module in Get.find<SplashController>().moduleList!) {

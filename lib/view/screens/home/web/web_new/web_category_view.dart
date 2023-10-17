@@ -80,6 +80,7 @@ class _WebCategoryViewState extends State<WebCategoryView> {
               return Padding(
                 padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
                 child: InkWell(
+                  hoverColor: Colors.transparent,
                   onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                     widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                   )),
@@ -222,6 +223,7 @@ class _PharmacyCategoryViewState extends State<PharmacyCategoryView> {
                       right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                     ),
                     child: InkWell(
+                      hoverColor: Colors.transparent,
                       onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                         widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                       )),
@@ -359,6 +361,7 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
                     right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                   ),
                   child: InkWell(
+                    hoverColor: Colors.transparent,
                     onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
                       widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                     )),

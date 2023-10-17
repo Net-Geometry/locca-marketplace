@@ -36,6 +36,7 @@ class StoreCard extends StatelessWidget {
     );
 
     return InkWell(
+      hoverColor: Colors.transparent,
       onTap: () {
         if(Get.find<SplashController>().moduleList != null) {
           for(ModuleModel module in Get.find<SplashController>().moduleList!) {

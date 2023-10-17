@@ -105,6 +105,7 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                       right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                     ),
                     child: InkWell(
+                      hoverColor: Colors.transparent,
                       onTap: () {
                         if(Get.find<SplashController>().moduleList != null) {
                           for(ModuleModel module in Get.find<SplashController>().moduleList!) {

@@ -27,6 +27,7 @@ class ItemThatYouLoveCard extends StatelessWidget {
     return OnHover(
       isItem: true,
       child: InkWell(
+        hoverColor: Colors.transparent,
         onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
         child: Container(
           decoration: BoxDecoration(

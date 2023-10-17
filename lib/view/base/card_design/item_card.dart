@@ -32,6 +32,7 @@ class ItemCard extends StatelessWidget {
       isItem: true,
       child: Stack(children: [
         InkWell(
+          hoverColor: Colors.transparent,
           onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
           child: Container(
             width: 200,

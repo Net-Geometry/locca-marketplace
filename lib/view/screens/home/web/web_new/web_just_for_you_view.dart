@@ -86,6 +86,7 @@ class _WebJustForYouViewState extends State<WebJustForYouView> {
                   child: OnHover(
                     isItem: true,
                     child: InkWell(
+                      hoverColor: Colors.transparent,
                       onTap: () => Get.find<ItemController>().navigateToItemPage(campaignController.itemCampaignList![index], context, isCampaign: true),
                       child: Container(
                         height: 185, width: 185,
