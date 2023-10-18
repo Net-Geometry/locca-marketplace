@@ -256,4 +256,6 @@ class Images {
   static const String promoCodeBg = 'assets/image/promo_code_bg.png';
   static const String promoCodeBgWeb = 'assets/image/promo_code_bg_web.png';
   static const String weather = 'assets/image/weather.png';
+  static const String foodModuleBannerBg = 'assets/image/food_module_banner_bg.png';
+  static const String shopModuleBannerBg = 'assets/image/shop_module_banner_bg.png';
 }

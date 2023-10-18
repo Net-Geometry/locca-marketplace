@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
+import 'package:sixam_mart/view/screens/home/widget/bad_weather_widget.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/best_reviewed_item_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/best_store_nearby_view.dart';
 import 'package:sixam_mart/view/screens/home/widget/grocery/category_view.dart';
@@ -19,7 +22,25 @@ class FoodHomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const BannerView(isFeatured: false),
+
+      Container(
+        width: MediaQuery.of(context).size.width,
+        decoration: const BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(Images.foodModuleBannerBg),
+            fit: BoxFit.cover,
+          ),
+        ),
+        child: const Column(
+          children: [
+            BadWeatherWidget(),
+
+            BannerView(isFeatured: false),
+            SizedBox(height: 12),
+          ],
+        ),
+      ),
+
       const CategoryView(),
       isLoggedIn ? const VisitAgainView(fromFood: true) : const SizedBox(),
       const SpecialOfferView(isFood: true, isShop: false),
