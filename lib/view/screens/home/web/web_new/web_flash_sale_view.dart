@@ -41,6 +41,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 2),
         ),
         child: Column(children: [
 
