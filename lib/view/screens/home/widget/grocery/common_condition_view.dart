@@ -69,7 +69,7 @@ class CommonConditionView extends StatelessWidget {
                 ]),
               ),
 
-              itemController.conditionWiseProduct!.isNotEmpty ? GridView.builder(
+              itemController.conditionWiseProduct != null && itemController.conditionWiseProduct!.isNotEmpty ? GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: Dimensions.paddingSizeDefault,
