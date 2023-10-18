@@ -234,9 +234,12 @@ class RouteHelper {
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
   static String getCartRoute() => cart;
   static String getAddAddressRoute(bool fromCheckout, bool fromRide, int? zoneId) => '$addAddress?page=${fromCheckout ? 'checkout' : 'address'}&ride=$fromRide&zone_id=$zoneId';
-  static String getEditAddressRoute(AddressModel address) {
-    String data = base64Url.encode(utf8.encode(jsonEncode(address.toJson())));
-    return '$editAddress?data=$data';
+  static String getEditAddressRoute(AddressModel? address, {bool fromGuest = false}) {
+    String data = 'null';
+    if(address != null) {
+      data = base64Url.encode(utf8.encode(jsonEncode(address.toJson())));
+    }
+    return '$editAddress?data=$data&from-guest=$fromGuest';
   }
   static String getStoreReviewRoute(int? storeID) => '$storeReview?id=$storeID';
   static String getAllStoreRoute(String page, {bool isNearbyStore = false}) => '$allStores?page=$page${isNearbyStore ? '&nearby=${isNearbyStore.toString()}' : ''}';
@@ -455,10 +458,16 @@ class RouteHelper {
     GetPage(name: addAddress, page: () => getRoute(AddAddressScreen(
       fromCheckout: Get.parameters['page'] == 'checkout', fromRide: Get.parameters['ride'] == 'true', zoneId: int.parse(Get.parameters['zone_id']!),
     ))),
-    GetPage(name: editAddress, page: () => getRoute(AddAddressScreen(
-      fromCheckout: false, fromRide: false,
-      address: AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['data']!.replaceAll(' ', '+'))))),
-    ))),
+    GetPage(name: editAddress, page: () {
+      AddressModel? data;
+      if(Get.parameters['data'] != 'null') {
+      data = AddressModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['data']!.replaceAll(' ', '+')))));
+      }
+      return getRoute(AddAddressScreen(
+        fromCheckout: false, fromRide: false,
+        address: data, forGuest: Get.parameters['from-guest'] == 'true',
+      ));
+    }),
     GetPage(name: rateReview, page: () => getRoute(Get.arguments ?? const NotFound())),
     GetPage(name: storeReview, page: () => getRoute(ReviewScreen(storeID: Get.parameters['id']))),
     GetPage(name: allStores, page: () => getRoute(AllStoreScreen(

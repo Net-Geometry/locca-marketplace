@@ -80,7 +80,7 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
         isFirstTime = false;
       }
 
-      return Column(children: [
+      return products.isNotEmpty ? Column(children: [
         Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraLarge),
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -166,7 +166,7 @@ class _WebBasicMedicineNearbyViewState extends State<WebBasicMedicineNearbyView>
 
         ]),
 
-      ]);
+      ]) : const SizedBox();
     });
   }
 }

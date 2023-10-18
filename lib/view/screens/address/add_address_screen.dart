@@ -114,6 +114,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
+    print('--------->>> from guest : ${widget.forGuest}');
     return Scaffold(
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
@@ -368,7 +369,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           hintText: ' ',
                                           controller: _contactPersonNumberController,
                                           focusNode: _numberNode,
-                                          nextFocus: _streetNode,
+                                          nextFocus: widget.forGuest ? _emailFocus :_streetNode,
                                           inputType: TextInputType.phone,
                                           isPhone: true,
                                           onCountryChanged: (CountryCode countryCode) {
@@ -377,6 +378,17 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                           countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                                         ),
                                         const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                                        widget.forGuest ? CustomTextField(
+                                          showTitle: true,
+                                          titleText: '${'email'.tr} (${'optional'.tr})',
+                                          hintText: ' ',
+                                          controller: _emailController,
+                                          focusNode: _emailFocus,
+                                          nextFocus: _streetNode,
+                                          inputType: TextInputType.emailAddress,
+                                        ) : const SizedBox(),
+                                        SizedBox(height: widget.forGuest ? Dimensions.paddingSizeLarge : 0),
 
                                         CustomTextField(
                                           showTitle: true,
@@ -739,6 +751,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             if(widget.forGuest) {
               addressModel.email = _emailController.text;
               Get.back(result: addressModel);
+              print('----nothing happen : ${Get.currentRoute}');
             } else {
               if(widget.address == null) {
                 locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {

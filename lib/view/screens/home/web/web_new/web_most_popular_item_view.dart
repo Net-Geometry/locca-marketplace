@@ -68,7 +68,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
         isFirstTime = false;
       }
 
-      return itemList != null ? Stack(children: [
+      return itemList != null ? itemList.isNotEmpty ? Stack(children: [
 
         Container(
           margin: const EdgeInsets.only(top: Dimensions.paddingSizeLarge, bottom: Dimensions.paddingSizeLarge),
@@ -132,7 +132,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
             ),
           ),
 
-      ]) : WebItemShimmerView(itemController: itemController, isPopularItem: true);
+      ]) : const SizedBox() : WebItemShimmerView(itemController: itemController, isPopularItem: true);
     });
   }
 }

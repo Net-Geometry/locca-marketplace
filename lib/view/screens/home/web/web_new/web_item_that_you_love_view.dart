@@ -33,7 +33,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
     return GetBuilder<ItemController>(builder: (itemController) {
       List<Item>? recommendItems = itemController.recommendedItemList;
 
-      return recommendItems != null ? Stack(children: [
+      return recommendItems != null ? recommendItems.isNotEmpty ? Stack(children: [
           Column(children: [
 
             Padding(
@@ -186,7 +186,7 @@ class _WebItemThatYouLoveViewState extends State<WebItemThatYouLoveView> {
           ),
         ),
 
-      ]) : WebItemThatYouLoveShimmerView(itemController: itemController);
+      ]) : const SizedBox() : WebItemThatYouLoveShimmerView(itemController: itemController);
     });
   }
 }

@@ -25,7 +25,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
       List<Store>? stores = storeController.visitAgainStoreList;
-      return (stores != null && stores.isNotEmpty) ? Padding(
+      return stores != null ? stores.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: Stack(clipBehavior: Clip.none, children: [
 
@@ -90,7 +90,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
             ),
           ),
         ]),
-      ) : WebVisitAgainShimmerView(storeController: storeController);
+      ) : const SizedBox() : WebVisitAgainShimmerView(storeController: storeController);
     });
   }
 }

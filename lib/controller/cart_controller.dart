@@ -373,6 +373,7 @@ class CartController extends GetxController implements GetxService {
 
   Future<void> getCartDataOnline() async {
     if(Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null) {
+      print('---------cart data call------');
       _isLoading = true;
       Response response = await cartRepo.getCartDataOnline();
       if(response.statusCode == 200) {
@@ -381,6 +382,7 @@ class CartController extends GetxController implements GetxService {
         response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
 
         _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+        print('-------vvvvv->>>> $_cartList');
         calculationCart();
 
       }else {

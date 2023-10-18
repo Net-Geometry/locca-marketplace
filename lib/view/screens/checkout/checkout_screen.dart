@@ -74,7 +74,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     initCall();
   }
 
-  void initCall(){
+  Future<void> initCall() async {
       bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
       Get.find<OrderController>().setGuestAddress(null, isUpdate: false);
       Get.find<OrderController>().streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
@@ -108,9 +108,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         }
       }
 
-      print('-------cart list = ${Get.find<CartController>().cartList}');
       if(widget.storeId == null){
         _cartList = [];
+        if(GetPlatform.isWeb) {
+         await Get.find<CartController>().getCartDataOnline();
+        }
         widget.fromCart ? _cartList!.addAll(Get.find<CartController>().cartList) : _cartList!.addAll(widget.cartList!);
         if(_cartList != null && _cartList!.isNotEmpty) {
           Get.find<StoreController>().initCheckoutData(_cartList![0]!.item!.storeId);

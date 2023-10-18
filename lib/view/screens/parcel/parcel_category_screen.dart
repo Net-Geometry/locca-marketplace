@@ -46,6 +46,8 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
       appBar: ResponsiveHelper.isDesktop(context) ? null : const ParcelAppBar(),
       body: GetBuilder<ParcelController>(builder: (parcelController) {
         return GetBuilder<BannerController>(builder: (bannerController) {
+
+          bool showVideoAndServices = parcelController.videoContentDetails != null && (parcelController.videoContentDetails!.bannerVideo != null || parcelController.videoContentDetails!.bannerImage != null);
           return Stack(clipBehavior: Clip.none, children: [
 
             SingleChildScrollView(
@@ -53,7 +55,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
                   child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
 
-                    bannerController.parcelOtherBannerModel != null ? CarouselSlider.builder(
+                    bannerController.parcelOtherBannerModel != null ? bannerController.parcelOtherBannerModel!.banners!.isNotEmpty ? CarouselSlider.builder(
                       itemCount: bannerController.parcelOtherBannerModel!.banners!.length,
                       options: CarouselOptions(
                         autoPlay: true,
@@ -74,7 +76,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           ),
                         );
                       },
-                    ) : Shimmer(
+                    ) : const SizedBox() : Shimmer(
                       duration: const Duration(seconds: 2),
                       enabled: true,
                       child: Container(
@@ -156,14 +158,13 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 
                     parcelController.videoContentDetails != null ? ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-                      Expanded(
-                        child: parcelController.videoContentDetails!.bannerType == 'image'
-                        ? ClipRRect(
+                      showVideoAndServices ? Expanded(
+                        child: parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
                         )
-                        : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
-                      ),
+                            : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                      ) : const SizedBox(),
                       const SizedBox(width: 125),
 
                       Expanded(
@@ -173,12 +174,11 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       ),
                     ]) : Column(children: [
 
-                      parcelController.videoContentDetails!.bannerType == 'image'
-                      ? ClipRRect(
+                      parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
                       )
-                      : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                          : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       ServiceInfoList(parcelController: parcelController),

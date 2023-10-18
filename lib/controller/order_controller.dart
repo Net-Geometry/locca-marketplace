@@ -534,7 +534,6 @@ class OrderController extends GetxController implements GetxService {
         if(forParcel) {
           parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
         } else {
-          print('========here come nicely============');
           callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
         }
       } else {
@@ -611,7 +610,7 @@ class OrderController extends GetxController implements GetxService {
       HomeScreen.loadData(true);
       if(Get.find<OrderController>().paymentMethodIndex == 2) {
         if(GetPlatform.isWeb) {
-          Get.back();
+          // Get.back();
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;

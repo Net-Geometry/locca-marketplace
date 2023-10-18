@@ -78,7 +78,7 @@ class _WebFeaturedCategoriesViewState extends State<WebFeaturedCategoriesView> {
             isFirstTime = false;
           }
 
-          return itemController.featuredCategoriesItem != null ? Padding(
+          return itemController.featuredCategoriesItem != null ? itemController.featuredCategoriesItem!.items!.isNotEmpty ? Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
             child: Container(
               decoration: BoxDecoration(
@@ -173,7 +173,7 @@ class _WebFeaturedCategoriesViewState extends State<WebFeaturedCategoriesView> {
 
               ]),
             ),
-          ) : const WebFeaturedCategoriesShimmerView();
+          ) : const SizedBox() : const WebFeaturedCategoriesShimmerView();
         }
     );
   }

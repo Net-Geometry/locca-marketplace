@@ -7,7 +7,9 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -47,10 +49,15 @@ class GuestDeliveryAddress extends StatelessWidget {
 
           takeAway ? const SizedBox() : InkWell(
             onTap: () async {
-              var address = await Get.to(() => AddAddressScreen(
-                fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
-                address: orderController.guestAddress,
-              ));
+              // var address ;
+              // if(ResponsiveHelper.isDesktop(context)) {
+              var address = await Get.toNamed(RouteHelper.getEditAddressRoute(orderController.guestAddress, fromGuest: true));
+              /*} else {
+                address = await Get.to(() => AddAddressScreen(
+                  fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
+                  address: orderController.guestAddress,
+                ));
+              }*/
 
               if(address != null) {
                 orderController.setGuestAddress(address);
@@ -139,6 +146,7 @@ class GuestDeliveryAddress extends StatelessWidget {
               addressInfo('address_type'.tr, orderController.guestAddress!.addressType!),
               addressInfo('name'.tr, orderController.guestAddress!.contactPersonName!),
               addressInfo('phone'.tr, orderController.guestAddress!.contactPersonNumber!),
+              addressInfo('email'.tr, orderController.guestAddress!.email!),
             ])),
             Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
               addressInfo('street'.tr, orderController.guestAddress!.streetNumber!),

@@ -72,7 +72,10 @@ class WebRecommendedStoreView extends StatelessWidget {
                   ),
                 );
               },
-            ) : Center(child: Text(isFood ? 'currently_no_recommended_restaurant_available'.tr : 'currently_no_recommended_store_available'.tr)),
+            ) : Center(child: Padding(
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+              child: Text(isFood ? 'currently_no_recommended_restaurant_available'.tr : 'currently_no_recommended_store_available'.tr),
+            )),
           ),
         ]),
       ) : WebRecommendedStoreShimmerView(isFood: isFood);

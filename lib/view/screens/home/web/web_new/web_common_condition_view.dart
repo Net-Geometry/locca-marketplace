@@ -63,7 +63,7 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
         isFirstTime = false;
       }
 
-      return Container(
+      return (itemController.commonConditions != null && itemController.commonConditions!.isNotEmpty) ? Container(
         margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
         decoration: BoxDecoration(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -146,7 +146,7 @@ class _WebCommonConditionViewState extends State<WebCommonConditionView> {
             ]),
 
         ]),
-      );
+      ) : const SizedBox();
     });
   }
 }
