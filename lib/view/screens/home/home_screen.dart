@@ -291,8 +291,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     width: Dimensions.webMaxWidth,
                     child: !showMobileModule ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                      const BadWeatherWidget(),
-
                       isGrocery ? const GroceryHomeScreen()
                           : isPharmacy ? const PharmacyHomeScreen()
                           : isFood ? const FoodHomeScreen()
