@@ -96,12 +96,13 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             Row(crossAxisAlignment : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
               Expanded(
-                flex: 2,
+                flex: 3,
                 child: GetBuilder<BannerController>(builder: (bannerController) {
                   return bannerController.bannerImageList == null ?  const WebNewBannerView(isFeatured: false)
                       : bannerController.bannerImageList!.isEmpty ? const SizedBox() : const WebNewBannerView(isFeatured: false);
                 }),
               ),
+              const SizedBox(width: Dimensions.paddingSizeDefault),
 
               GetBuilder<StoreController>(
                 builder: (storeController) {
@@ -109,10 +110,10 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     builder: (flashController) {
                       bool isFlashSaleActive = (flashController.flashSaleModel?.activeProducts != null && flashController.flashSaleModel!.activeProducts!.isNotEmpty);
                       bool showRecommendedStore = storeController.recommendedStoreList != null && storeController.recommendedStoreList!.isNotEmpty;
-                      return isFlashSaleActive || showRecommendedStore ? Expanded(
+                      return Expanded(
                         flex: 1,
                           child: isFlashSaleActive ? const WebFlashSaleView() : const WebRecommendedStoreView(),
-                      ) : const SizedBox();
+                      );
                     }
                   );
                 }

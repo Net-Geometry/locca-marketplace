@@ -21,7 +21,7 @@ class WebRecommendedStoreView extends StatelessWidget {
     return GetBuilder<StoreController>(builder: (storeController) {
       return storeController.recommendedStoreList != null ? Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-        width: Get.width, height: 402,
+        width: Get.width, height: 302,
         padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -39,13 +39,13 @@ class WebRecommendedStoreView extends StatelessWidget {
             child: storeController.recommendedStoreList!.isNotEmpty ? GridView.builder(
               itemCount: storeController.recommendedStoreList!.length > 9 ? 9 : storeController.recommendedStoreList!.length,
               shrinkWrap: true,
-              padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
               physics: const NeverScrollableScrollPhysics(),
               gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 3,
-                crossAxisSpacing: Dimensions.paddingSizeLarge,
-                mainAxisSpacing: Dimensions.paddingSizeLarge,
-                mainAxisExtent: 80,
+                crossAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisExtent: 60,
               ),
               itemBuilder: (context, index) {
                 return InkWell(
@@ -65,13 +65,13 @@ class WebRecommendedStoreView extends StatelessWidget {
                       child: CustomImage(
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}'
                             '/${storeController.recommendedStoreList![index].logo}',
-                        fit: BoxFit.cover, height: 80, width: double.infinity,
+                        fit: BoxFit.cover, height: 60, width: double.infinity,
                       ),
                     ),
                   ),
                 );
               },
-            ) : Text('no_store_available'.tr),
+            ) : Center(child: Text(isFood ? 'currently_no_recommended_restaurant_available'.tr : 'currently_no_recommended_store_available'.tr)),
           ),
         ]),
       ) : WebRecommendedStoreShimmerView(isFood: isFood);
@@ -85,49 +85,52 @@ class WebRecommendedStoreShimmerView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-      width: Get.width, height: 402,
-      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-      decoration: BoxDecoration(
-        color: Theme.of(context).primaryColor.withOpacity(0.1),
-        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-      ),
-      child: Column(children: [
-        Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
-        const SizedBox(height: Dimensions.paddingSizeLarge),
-
-        Container(
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          ),
-          child: GridView.builder(
-            itemCount: 9,
-            shrinkWrap: true,
-            padding: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3,
-              crossAxisSpacing: Dimensions.paddingSizeLarge,
-              mainAxisSpacing: Dimensions.paddingSizeLarge,
-              mainAxisExtent: 80,
-            ),
-            itemBuilder: (context, index) {
-              return Shimmer(
-                duration: const Duration(seconds: 2),
-                enabled: true,
-                child: Container(
-                  padding: const EdgeInsets.all(2),
-                  decoration: BoxDecoration(
-                    color: Colors.grey[300],
-                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                  ),
-                ),
-              );
-            },
-          ),
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Container(
+        margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+        width: Get.width, height: 302,
+        decoration: BoxDecoration(
+          color: Colors.grey[300],
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
         ),
-      ]),
+        /*child: Column(children: [
+          Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+          const SizedBox(height: Dimensions.paddingSizeLarge),
+
+          Container(
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            ),
+            child: GridView.builder(
+              itemCount: 9,
+              shrinkWrap: true,
+              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 3,
+                crossAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisSpacing: Dimensions.paddingSizeDefault,
+                mainAxisExtent: 60,
+              ),
+              itemBuilder: (context, index) {
+                return Shimmer(
+                  duration: const Duration(seconds: 2),
+                  enabled: true,
+                  child: Container(
+                    padding: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: Colors.grey[300],
+                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ]),*/
+      ),
     );
   }
 }

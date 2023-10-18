@@ -30,7 +30,7 @@ class WebNewBannerView extends StatelessWidget {
 
         return (bannerList != null && bannerList.isEmpty) ? const SizedBox() : Container(
           width: MediaQuery.of(context).size.width,
-          height: GetPlatform.isDesktop ? 440 : MediaQuery.of(context).size.width * 0.45,
+          height: GetPlatform.isDesktop ? 330 : MediaQuery.of(context).size.width * 0.45,
           padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
           child: bannerList != null ? Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -126,7 +126,7 @@ class WebNewBannerView extends StatelessWidget {
           ) : Shimmer(
             duration: const Duration(seconds: 2),
             enabled: bannerList == null,
-            child: Container(margin: const EdgeInsets.only(left: 10, right: 10, bottom: 20), decoration: BoxDecoration(
+            child: Container(margin: const EdgeInsets.only(bottom: 20), decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               color: Colors.grey[300],
             )),

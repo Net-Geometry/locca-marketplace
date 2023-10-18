@@ -142,7 +142,7 @@ class FlashSaleShimmerView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: Get.width, height: ResponsiveHelper.isDesktop(context) ? 400 : 350,
+      width: Get.width, height: ResponsiveHelper.isDesktop(context) ? 330 : 350,
       margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).primaryColor.withOpacity(0.1),
@@ -160,7 +160,7 @@ class FlashSaleShimmerView extends StatelessWidget {
                 Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                ResponsiveHelper.isDesktop(context) ? const SizedBox() : Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
               ],
               ),
               const Spacer(),
@@ -193,7 +193,7 @@ class FlashSaleShimmerView extends StatelessWidget {
           ),
 
           Container(
-            height: 170, width: Get.width * 0.7,
+            height: ResponsiveHelper.isDesktop(context) ? 150 : 170, width: Get.width * 0.7,
             decoration: BoxDecoration(
               color: Colors.grey[300],
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
