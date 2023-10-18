@@ -100,6 +100,13 @@ class _MyAppState extends State<MyApp> {
         Get.find<AuthController>().clearSharedAddress();
       }
 
+      print('----main---> is logged in : ${Get.find<AuthController>().isLoggedIn()}');
+      print('----main---> is guest logged in : ${Get.find<AuthController>().isGuestLoggedIn()}');
+      print('----main---> have cache module : ${Get.find<SplashController>().cacheModule != null}');
+      if(!Get.find<AuthController>().isLoggedIn() && !Get.find<AuthController>().isGuestLoggedIn()) {
+        await Get.find<AuthController>().guestLogin();
+      }
+
       if((Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
         Get.find<CartController>().getCartData();
       }

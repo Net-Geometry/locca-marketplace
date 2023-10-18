@@ -45,15 +45,6 @@ class DashboardScreenState extends State<DashboardScreen> {
   bool _canExit = GetPlatform.isWeb ? true : false;
 
   GlobalKey<ExpandableBottomSheetState> key = GlobalKey();
-  // final GlobalKey<ScaffoldState> _drawerKey = GlobalKey<ScaffoldState>();
-
-  // void _openEndDrawer() {
-  //   _drawerKey.currentState!.openEndDrawer();
-  // }
-
-  // void _closeEndDrawer() {
-  //   Navigator.of(context).pop();
-  // }
 
 
   late bool _isLogin;

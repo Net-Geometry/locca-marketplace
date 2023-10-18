@@ -263,7 +263,10 @@ class CartController extends GetxController implements GetxService {
   }
 
   void clearCartList() {
-    clearCartOnline();
+    _cartList = [];
+    if((Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) && (Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null)) {
+      clearCartOnline();
+    }
   }
 
   int isExistInCart(int? itemID, String variationType, bool isUpdate, int? cartIndex) {

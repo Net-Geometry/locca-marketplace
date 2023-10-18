@@ -29,7 +29,6 @@ import 'package:sixam_mart/view/screens/home/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/widget/bad_weather_widget.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -138,6 +137,9 @@ class _HomeScreenState extends State<HomeScreen> {
               if(Get.find<SplashController>().module != null) {
                 await Get.find<LocationController>().syncZoneData();
                 await Get.find<BannerController>().getBannerList(true);
+                if(isGrocery) {
+                  await Get.find<FlashSaleController>().getFlashSale(true, true);
+                }
                 await Get.find<BannerController>().getPromotionalBanner(true);
                 await Get.find<ItemController>().getDiscountedItemList(true, false);
                 await Get.find<CategoryController>().getCategoryList(true);
@@ -157,10 +159,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   Get.find<ItemController>().getBasicMedicine(true, true);
                   Get.find<ItemController>().getCommonConditions(true);
                 }
-                if(isGrocery) {
-                  Get.find<FlashSaleController>().getFlashSale(true, true);
-                }
                 if(isShop) {
+                  await Get.find<FlashSaleController>().getFlashSale(true, true);
                   Get.find<ItemController>().getFeaturedCategoriesItemList(true, true);
                 }
               }else {

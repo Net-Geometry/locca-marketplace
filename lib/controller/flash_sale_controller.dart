@@ -44,7 +44,7 @@ class FlashSaleController extends GetxController implements GetxService {
       if (response.statusCode == 200) {
         _flashSaleModel = FlashSaleModel.fromJson(response.body);
 
-        if(_flashSaleModel!.endDate != null) {
+        if(_flashSaleModel?.endDate != null) {
           DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
           print('-----------end time  : $endTime');
           _duration = endTime.difference(DateTime.now());

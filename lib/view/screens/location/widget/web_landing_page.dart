@@ -53,6 +53,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
     super.initState();
 
     if(Get.find<SplashController>().moduleList == null) {
+      print('-------call from web landing page------------');
       Get.find<SplashController>().getModules(headers: {'Content-Type': 'application/json; charset=UTF-8'});
     }
   }
