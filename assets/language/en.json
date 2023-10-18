@@ -1126,5 +1126,7 @@
   "offline_payment_note_line_one" : "To pay offline you have to pay the bill from a option below",
   "offline_payment_note_line_two" : "Save the necessary information that is necessary to identify or confirmation of  the payment",
   "offline_payment_note_line_three" : "insert the information and proceed",
-  "please_enter_order_id" : "Please enter order id"
+  "please_enter_order_id" : "Please enter order id",
+  "currently_no_recommended_store_available" : "Currently no recommended store available",
+  "currently_no_recommended_restaurant_available" : "Currently no recommended restaurant available"
 }

@@ -45,6 +45,13 @@ class HomeScreen extends StatefulWidget {
     Get.find<FlashSaleController>().setEmptyFlashSale();
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
       Get.find<BannerController>().getBannerList(reload);
+      if(Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery) {
+        Get.find<FlashSaleController>().getFlashSale(reload, false);
+      }
+      if(Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
+        Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
+        Get.find<FlashSaleController>().getFlashSale(reload, false);
+      }
       Get.find<BannerController>().getPromotionalBanner(reload);
       Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<CategoryController>().getCategoryList(reload);
@@ -82,13 +89,6 @@ class HomeScreen extends StatefulWidget {
       if(Get.find<ItemController>().commonConditions!.isNotEmpty) {
         Get.find<ItemController>().getConditionsWiseItem(Get.find<ItemController>().commonConditions![0].id!, false);
       }
-    }
-    if(Get.find<SplashController>().module != null && (Get.find<SplashController>().module!.moduleType.toString() == AppConstants.grocery)) {
-      Get.find<FlashSaleController>().getFlashSale(reload, false);
-    }
-    if(Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
-      Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
-      Get.find<FlashSaleController>().getFlashSale(reload, false);
     }
   }
 

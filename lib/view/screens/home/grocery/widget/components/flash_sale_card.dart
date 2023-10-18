@@ -52,7 +52,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
   Widget build(BuildContext context) {
     return Column(children: [
         AspectRatio(
-          aspectRatio: ResponsiveHelper.isTab(context) ? 2.5 : 1.6,
+          aspectRatio: ResponsiveHelper.isTab(context) ? 2.5 : ResponsiveHelper.isDesktop(context) ? 2 : 1.6,
           child: PageView.builder(
               itemCount: widget.activeProducts.length,
               allowImplicitScrolling: true,
@@ -91,10 +91,13 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
     return Column(children: [
         Expanded(
           child: Padding(
-            padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
+            padding: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isMobile(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeDefault,
+              vertical: ResponsiveHelper.isMobile(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+            ),
             child: Hero(
               tag: "image$index",
               child: InkWell(
+                hoverColor: Colors.transparent,
                 onTap: widget.soldOut ? null : () => Get.find<ItemController>().navigateToItemPage(activeProduct.item, context),
                 child: Container(
                   decoration: BoxDecoration(
@@ -122,7 +125,7 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
 
                       OrganicTag(item: activeProduct.item!, placeInImage: false),
 
-                      Positioned(
+                      ResponsiveHelper.isMobile(context) ? Positioned(
                         bottom: -15, left: 0, right: 0,
                         child: widget.soldOut ? Center(
                           child: Container(
@@ -136,6 +139,23 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                             child: Text('sold_out'.tr, style: robotoMedium.copyWith(color: Colors.red)),
                           ),
                         ) : CartCountView(
+                          item: activeProduct.item!,
+                          child: Center(
+                            child: Container(
+                              alignment: Alignment.center,
+                              width: 65, height: 30,
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(112),
+                                color: Theme.of(context).cardColor,
+                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                              ),
+                              child: Text("add".tr, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                            ),
+                          ),
+                        ),
+                      ) : Positioned(
+                        bottom: 0, left: 0, right: 0,
+                        child: CartCountView(
                           item: activeProduct.item!,
                           child: Center(
                             child: Container(

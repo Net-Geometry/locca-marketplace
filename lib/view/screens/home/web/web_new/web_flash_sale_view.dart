@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -36,7 +37,7 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
 
       return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ? Container(
         width: Get.width,
-        margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -45,16 +46,17 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
 
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            child: Row(children: [
+            child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               InkWell(
                 onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(0)),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                  Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault)),
                   const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                  //Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                 ]),
               ),
+              //const SizedBox(width: Dimensions.paddingSizeSmall),
               const Spacer(),
 
               FlashSaleTimerView(eventDuration: flashSaleController.duration),
@@ -68,11 +70,11 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
           Text("${item!.name}", style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis,),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-          (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
+          /*(Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
             '(${ item.unitType ?? ''})',
             style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
           ) : const SizedBox(),
-          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+          const SizedBox(height: Dimensions.paddingSizeExtraSmall),*/
 
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
 
@@ -92,11 +94,10 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
               ),
               textDirection: TextDirection.ltr, style: robotoMedium,
             )),
-
           ]),
           const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-          Padding(
+          /*Padding(
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtremeLarge),
             child: LinearProgressIndicator(
               borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
@@ -105,11 +106,35 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
               valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
               backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),
             ),
-          ),
+          ),*/
+
+          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text('${'available'.tr} : ', style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+            Text('$remaining ${'item'.tr}', style: robotoRegular.copyWith(color: Theme.of(context).primaryColor)),
+          ]),
           const SizedBox(height: Dimensions.paddingSizeDefault),
         ]),
-      ) : const SizedBox() : const FlashSaleShimmerView();
+      ) : const SizedBox() : const WebFlashSaleShimmerView();
     });
   }
 }
 
+class WebFlashSaleShimmerView extends StatelessWidget {
+  const WebFlashSaleShimmerView({Key? key}) : super(key: key);
+
+  @override
+  Widget build(BuildContext context) {
+    return Shimmer(
+      duration: const Duration(seconds: 2),
+      enabled: true,
+      child: Container(
+        margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+        width: Get.width, height: 302,
+        decoration: BoxDecoration(
+          color: Colors.grey[300],
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        ),
+      ),
+    );
+  }
+}

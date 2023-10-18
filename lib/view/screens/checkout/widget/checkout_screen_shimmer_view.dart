@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
 
 class CheckoutScreenShimmerView extends StatelessWidget {
   const CheckoutScreenShimmerView({super.key});
@@ -207,11 +206,6 @@ class CheckoutScreenShimmerView extends StatelessWidget {
                                 color: Colors.grey[300],
                                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                               ),
-                              child: Center(
-                                child: Text('*****', style: robotoMedium.copyWith(
-                                  color: Theme.of(context).cardColor,
-                                )),
-                              ),
                             ),
                           ]),
                         ),
@@ -241,16 +235,13 @@ class CheckoutScreenShimmerView extends StatelessWidget {
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
                           Container(
-                              height: 120, width: context.width,
-                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                              alignment: Alignment.centerLeft,
-                              decoration: BoxDecoration(
-                                color: Theme.of(context).cardColor,
-                                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              ),
-                              child: Text('*****', style: robotoMedium.copyWith(
-                                color: Theme.of(context).cardColor,
-                              ))
+                            height: 120, width: context.width,
+                            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                            alignment: Alignment.centerLeft,
+                            decoration: BoxDecoration(
+                              color: Theme.of(context).cardColor,
+                              borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            ),
                           ),
                         ],
                       ),
@@ -437,7 +428,6 @@ class CheckoutShimmerView extends StatelessWidget {
                   color: Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
-                child: const Text('***********'),
               ),
 
               const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -453,7 +443,6 @@ class CheckoutShimmerView extends StatelessWidget {
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
-                      child: const Text('***********'),
                     ),
                   ),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -467,7 +456,6 @@ class CheckoutShimmerView extends StatelessWidget {
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       ),
-                      child: const Text('***********'),
                     ),
                   ),
                 ],
@@ -562,11 +550,6 @@ class CheckoutShimmerView extends StatelessWidget {
                       color: Colors.grey[300],
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                     ),
-                    child: Center(
-                      child: Text('*****', style: robotoMedium.copyWith(
-                        color: Theme.of(context).cardColor,
-                      )),
-                    ),
                   ),
                 ]),
               ),
@@ -613,7 +596,6 @@ class CheckoutShimmerView extends StatelessWidget {
                           color: Colors.grey[300],
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
-                        child: const Text('*****'),
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -627,7 +609,6 @@ class CheckoutShimmerView extends StatelessWidget {
                           color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
-                        child: const Text('*****'),
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -641,7 +622,6 @@ class CheckoutShimmerView extends StatelessWidget {
                           color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
-                        child: const Text('*****'),
                       ),
                     ),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
@@ -655,7 +635,6 @@ class CheckoutShimmerView extends StatelessWidget {
                           color: Theme.of(context).cardColor,
                           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
-                        child: const Text('*****'),
                       ),
                     ),
                   ],
