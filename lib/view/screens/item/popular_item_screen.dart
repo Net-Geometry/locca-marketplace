@@ -8,6 +8,7 @@ import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 
 class PopularItemScreen extends StatefulWidget {
   final bool isPopular;
@@ -57,14 +58,22 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             },
           ),
           endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-          body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: SizedBox(
-            width: Dimensions.webMaxWidth,
-            child: ItemsView(
-              isStore: false, stores: null,
-              items: widget.isPopular ? itemController.popularItemList
-                  : widget.isSpecial ? itemController.discountedItemList
-                  : itemController.reviewedItemList,
-            ),
+          body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: Column(
+            children: [
+              WebScreenTitleWidget(
+                title: widget.isPopular ? isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr : widget.isSpecial ? 'special_offer'.tr : 'best_reviewed_item'.tr,
+              ),
+
+              SizedBox(
+                width: Dimensions.webMaxWidth,
+                child: ItemsView(
+                  isStore: false, stores: null,
+                  items: widget.isPopular ? itemController.popularItemList
+                      : widget.isSpecial ? itemController.discountedItemList
+                      : itemController.reviewedItemList,
+                ),
+              ),
+            ],
           )))),
         );
       }
