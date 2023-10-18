@@ -15,7 +15,7 @@ class CommonConditionView extends StatelessWidget {
 
     return GetBuilder<ItemController>(
       builder: (itemController) {
-        return Padding(
+        return itemController.commonConditions != null ? itemController.commonConditions!.isNotEmpty ? Padding(
           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
           child: Container(
             decoration: BoxDecoration(
@@ -69,7 +69,7 @@ class CommonConditionView extends StatelessWidget {
                 ]),
               ),
 
-              itemController.conditionWiseProduct != null ? itemController.conditionWiseProduct!.isNotEmpty ? GridView.builder(
+              itemController.conditionWiseProduct != null && itemController.conditionWiseProduct!.isNotEmpty ? GridView.builder(
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
                   crossAxisSpacing: Dimensions.paddingSizeDefault,
@@ -86,11 +86,11 @@ class CommonConditionView extends StatelessWidget {
               ) : Center(child: Padding(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
                 child: Text('no_product_available'.tr),
-              )) : const MedicineCardShimmer(),
+              )),
 
             ]),
           ),
-        );
+        ) : const SizedBox() : const MedicineCardShimmer();
       }
     );
   }

@@ -40,7 +40,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
           }
         }
       }
-      return Padding(
+      return products.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -123,7 +123,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
           ]),
 
         ]),
-      );
+      ) : const SizedBox();
     });
   }
 }
