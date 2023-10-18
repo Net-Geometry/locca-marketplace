@@ -22,10 +22,11 @@ class WebRecommendedStoreView extends StatelessWidget {
       return storeController.recommendedStoreList != null ? Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         width: Get.width, height: 302,
-        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.3), width: 2),
         ),
         child: Column(children: [
           Text(isFood ? 'recommended_restaurants'.tr : 'recommended_stores'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -59,12 +60,33 @@ class _WebCouponBannerViewState extends State<WebCouponBannerView> {
                     child: Row(
                       children: [
                         Image.asset(Images.couponOfferIcon, height: 92, width: 115),
-                        const SizedBox(width: Dimensions.paddingSizeDefault),
+                        const SizedBox(width: 50),
 
-                        Text(
-                          couponController.couponList![itemIndex].title ?? '',
-                          textAlign: TextAlign.center,
-                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.8)),
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              couponController.couponList![itemIndex].title ?? '',
+                              style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.8)),
+                            ),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Row(
+                              children: [
+                                Text(
+                                  'min_order_of'.tr,
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.8)),
+                                ),
+                                const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                Text(
+                                  PriceConverter.convertPrice(couponController.couponList![itemIndex].minPurchase),
+                                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color!.withOpacity(0.8)),
+                                ),
+                              ],
+                            ),
+                          ],
                         ),
                       ],
                     ),

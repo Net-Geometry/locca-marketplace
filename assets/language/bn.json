@@ -1128,5 +1128,6 @@
   "offline_payment_note_line_three" : "তথ্যটি লিখুন এবং পরবর্তী ধাপে অগ্রসর হন",
   "please_enter_order_id" : "দয়া করে অর্ডার আইডি লিখুন",
   "currently_no_recommended_store_available" : "বর্তমানে কোনও প্রস্তাবিত দোকান উপলব্ধ নেই",
-  "currently_no_recommended_restaurant_available" : "বর্তমানে কোনও প্রস্তাবিত রেস্টুরেন্ট উপলব্ধ নেই"
+  "currently_no_recommended_restaurant_available" : "বর্তমানে কোনও প্রস্তাবিত রেস্টুরেন্ট উপলব্ধ নেই",
+  "min_order_of" : "ন্যূনতম আদেশ"
 }

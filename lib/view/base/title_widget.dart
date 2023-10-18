@@ -20,7 +20,7 @@ class TitleWidget extends StatelessWidget {
         image != null ? Image.asset(image!, height: 20, width: 20) : const SizedBox(),
         ],
       ),
-      (onTap != null && ResponsiveHelper.isDesktop(context)) ? InkWell(
+      (onTap != null /*&& ResponsiveHelper.isDesktop(context)*/) ? InkWell(
         onTap: onTap as void Function()?,
         child: Padding(
           padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),

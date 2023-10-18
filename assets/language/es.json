@@ -1127,5 +1127,6 @@
   "offline_payment_note_line_three" : "Ingresa la información y continúa",
   "please_enter_order_id" : "Por favor, ingresa el ID del pedido",
   "currently_no_recommended_store_available" : "Actualmente no hay tienda recomendada disponible",
-  "currently_no_recommended_restaurant_available" : "Actualmente no hay restaurante recomendado disponible"
+  "currently_no_recommended_restaurant_available" : "Actualmente no hay restaurante recomendado disponible",
+  "min_order_of" : "Orden mínima de"
 }
