@@ -129,6 +129,7 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                           try {
                             if(double.parse(value) >= 0){
                               total = total - orderController.tips;
+                              print('fghdddddddddddddddd${total}');
                               await orderController.addTips(double.parse(value));
                               total = total + orderController.tips;
                               widget.onTotalChange(total);

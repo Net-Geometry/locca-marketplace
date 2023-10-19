@@ -7,7 +7,6 @@ import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -16,7 +15,6 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/new_tag.dart';
@@ -167,12 +165,36 @@ class StoreCard extends StatelessWidget {
               ),
             ]),
 
-            AddFavouriteView(
+           /* AddFavouriteView(
               top: 0,
               left: Get.find<LocalizationController>().isLtr ? null : 0,
               right: Get.find<LocalizationController>().isLtr ? 0 : null,
               item: Item(id: store.id),
+            ),*/
+
+            Positioned(
+              top: 0,
+              left: Get.find<LocalizationController>().isLtr ? null : 0,
+              right: Get.find<LocalizationController>().isLtr ? 0 : null,
+              child: GetBuilder<WishListController>(builder: (wishController) {
+                bool isWished = wishController.wishStoreIdList.contains(store.id);
+                return InkWell(
+                  onTap: () {
+                    if(Get.find<AuthController>().isLoggedIn()) {
+                      isWished ? wishController.removeFromWishList(store.id, true)
+                          : wishController.addToWishList(null, store, true);
+                    }else {
+                      showCustomSnackBar('you_are_not_logged_in'.tr);
+                    }
+                  },
+                  child: Icon(
+                    isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
+                    color: Theme.of(context).primaryColor,
+                  ),
+                );
+              }),
             ),
+
           ]),
         ),
 

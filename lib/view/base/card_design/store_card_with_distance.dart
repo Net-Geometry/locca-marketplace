@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -15,6 +18,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/new_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
@@ -78,8 +82,31 @@ class StoreCardWithDistance extends StatelessWidget {
                     Get.find<StoreController>().isOpenNow(store) ? const SizedBox()
                         : const NotAvailableWidget(isStore: true),
 
-                    AddFavouriteView(
+                   /* AddFavouriteView(
                       item: Item(id: store.id),
+                    ),*/
+
+                    Positioned(
+                      top: 15,
+                      left: Get.find<LocalizationController>().isLtr ? null : 15,
+                      right: Get.find<LocalizationController>().isLtr ? 15 : null,
+                      child: GetBuilder<WishListController>(builder: (wishController) {
+                        bool isWished = wishController.wishStoreIdList.contains(store.id);
+                        return InkWell(
+                          onTap: () {
+                            if(Get.find<AuthController>().isLoggedIn()) {
+                              isWished ? wishController.removeFromWishList(store.id, true)
+                                  : wishController.addToWishList(null, store, true);
+                            }else {
+                              showCustomSnackBar('you_are_not_logged_in'.tr);
+                            }
+                          },
+                          child: Icon(
+                            isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
+                            color: Theme.of(context).primaryColor,
+                          ),
+                        );
+                      }),
                     ),
 
                     isNewStore! ? const NewTag() : const SizedBox(),

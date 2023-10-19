@@ -2,10 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -19,6 +21,7 @@ import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/card_design/store_card.dart';
 import 'package:sixam_mart/view/base/card_design/store_card_with_distance.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
@@ -266,11 +269,34 @@ class BestStoreNearbyView extends StatelessWidget {
                               ),
                             ),
 
-                            AddFavouriteView(
+                           /* AddFavouriteView(
                               top: 40,
                               left: Get.find<LocalizationController>().isLtr ? null : 15,
                               right: Get.find<LocalizationController>().isLtr ? 15 : null,
                               item: Item(id: storeList[index].id),
+                            ),*/
+
+                            Positioned(
+                              top: 40,
+                              left: Get.find<LocalizationController>().isLtr ? null : 15,
+                              right: Get.find<LocalizationController>().isLtr ? 15 : null,
+                              child: GetBuilder<WishListController>(builder: (wishController) {
+                                bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
+                                return InkWell(
+                                  onTap: () {
+                                    if(Get.find<AuthController>().isLoggedIn()) {
+                                      isWished ? wishController.removeFromWishList(storeList[index].id, true)
+                                          : wishController.addToWishList(null, storeList[index], true);
+                                    }else {
+                                      showCustomSnackBar('you_are_not_logged_in'.tr);
+                                    }
+                                  },
+                                  child: Icon(
+                                    isWished ? Icons.favorite : Icons.favorite_border,  size: 20,
+                                    color: Theme.of(context).primaryColor,
+                                  ),
+                                );
+                              }),
                             ),
                           ]),
                         );

@@ -229,7 +229,7 @@ class TopSection extends StatelessWidget {
         ),
         const SizedBox(height: Dimensions.paddingSizeDefault),
 
-        //Delivery_fee
+        ///Delivery_fee
         !takeAway && !isGuestLoggedIn ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('${'delivery_charge'.tr}: '),
           Text(
