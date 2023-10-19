@@ -49,9 +49,25 @@ class GuestDeliveryAddress extends StatelessWidget {
 
           takeAway ? const SizedBox() : InkWell(
             onTap: () async {
-              // var address ;
-              // if(ResponsiveHelper.isDesktop(context)) {
               var address = await Get.toNamed(RouteHelper.getEditAddressRoute(orderController.guestAddress, fromGuest: true));
+
+              // var address ;
+              // // if(ResponsiveHelper.isDesktop(context)) {
+              // if(ResponsiveHelper.isDesktop(context)) {
+              //   showGeneralDialog(context: context, pageBuilder: (_,__,___) {
+              //     return SizedBox(
+              //       height: 300, width: 300,
+              //       child: AddAddressScreen(
+              //         fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
+              //         address: orderController.guestAddress,
+              //       ),
+              //     );
+              //   }).then((value) {
+              //     address = value;
+              //   });
+              // } else {
+              //   address = await Get.toNamed(RouteHelper.getEditAddressRoute(orderController.guestAddress, fromGuest: true));
+              // }
               /*} else {
                 address = await Get.to(() => AddAddressScreen(
                   fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,

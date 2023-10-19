@@ -611,9 +611,11 @@ class OrderController extends GetxController implements GetxService {
       if(Get.find<OrderController>().paymentMethodIndex == 2) {
         if(GetPlatform.isWeb) {
           // Get.back();
+          await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
+          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${Get.find<AuthController>().getGuestId()}');
           selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
               '&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
 
@@ -855,6 +857,7 @@ class OrderController extends GetxController implements GetxService {
     Response response = await orderRepo.switchToCOD(orderID);
     bool isSuccess;
     if (response.statusCode == 200) {
+      _isLoading = false;
       await Get.offAllNamed(RouteHelper.getInitialRoute());
       showCustomSnackBar(response.body['message'], isError: false);
       isSuccess = true;

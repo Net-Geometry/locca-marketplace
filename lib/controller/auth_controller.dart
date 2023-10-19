@@ -719,4 +719,11 @@ class AuthController extends GetxController implements GetxService {
     update();
   }
 
+  Future<void> saveGuestNumber(String number) async {
+    authRepo.saveGuestContactNumber(number);
+  }
+
+  String getGuestNumber() {
+    return authRepo.getGuestContactNumber();
+  }
 }

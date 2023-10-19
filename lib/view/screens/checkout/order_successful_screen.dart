@@ -30,12 +30,22 @@ class OrderSuccessfulScreen extends StatefulWidget {
 class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
   bool? _isCashOnDeliveryActive = false;
+  String? orderId;
 
   @override
   void initState() {
     super.initState();
 
-    Get.find<OrderController>().trackOrder(widget.orderID.toString(), null, false, contactNumber: widget.contactPersonNumber);
+    orderId = widget.orderID!;
+    if(widget.orderID != null) {
+      if(widget.orderID!.contains('?')){
+        var parts = widget.orderID!.split('?');
+        String id = parts[0].trim();                 // prefix: "date"
+        orderId = id;
+      }
+    }
+
+    Get.find<OrderController>().trackOrder(orderId.toString(), null, false, contactNumber: widget.contactPersonNumber);
   }
 
   @override
@@ -72,7 +82,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
             if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
               Future.delayed(const Duration(seconds: 1), () {
-                Get.dialog(PaymentFailedDialog(orderID: widget.orderID, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
+                Get.dialog(PaymentFailedDialog(orderID: orderId, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
               });
             }
           }
@@ -92,7 +102,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Get.find<AuthController>().isGuestLoggedIn() ? Text(
-                  '${'order_id'.tr}: ${widget.orderID}',
+                  '${'order_id'.tr}: $orderId',
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ) : const SizedBox(),
 

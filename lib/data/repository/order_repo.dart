@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -66,7 +67,11 @@ class OrderRepo {
   }
 
   Future<Response> switchToCOD(String? orderID) async {
-    return await apiClient.postData(AppConstants.codSwitchUri, {'_method': 'put', 'order_id': orderID});
+    Map<String, String> data = {'_method': 'put', 'order_id': orderID!};
+    if(Get.find<AuthController>().isGuestLoggedIn()) {
+      data.addAll({'guest_id': Get.find<AuthController>().getGuestId()});
+    }
+    return await apiClient.postData(AppConstants.codSwitchUri, data);
   }
 
   Future<Response> getDistanceInMeter(LatLng originLatLng, LatLng destinationLatLng, bool isRiding) async {

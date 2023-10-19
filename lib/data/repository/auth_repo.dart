@@ -272,4 +272,12 @@ class AuthRepo {
     return sharedPreferences.containsKey(AppConstants.guestId);
   }
 
+  Future<bool> saveGuestContactNumber(String number) async {
+    return await sharedPreferences.setString(AppConstants.guestNumber, number);
+  }
+
+  String getGuestContactNumber() {
+    return sharedPreferences.getString(AppConstants.guestNumber) ?? "";
+  }
+
 }

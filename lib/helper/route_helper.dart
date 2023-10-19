@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:meta_seo/meta_seo.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -401,7 +402,9 @@ class RouteHelper {
     GetPage(name: address, page: () => getRoute(const AddressScreen())),
     GetPage(name: orderSuccess, page: () => getRoute(OrderSuccessfulScreen(
       orderID: Get.parameters['id'],
-      contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null' ? Get.parameters['contact_number'] : null,
+      contactPersonNumber: Get.parameters['contact_number'] != null && Get.parameters['contact_number'] != 'null'
+          ? Get.parameters['contact_number']
+          : Get.find<AuthController>().isGuestLoggedIn() ? Get.find<AuthController>().getGuestNumber() : null,
     ),
     )),
     GetPage(name: payment, page: () {
