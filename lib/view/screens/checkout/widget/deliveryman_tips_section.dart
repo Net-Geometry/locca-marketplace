@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -128,17 +129,21 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                         if(value.isNotEmpty) {
                           try {
                             if(double.parse(value) >= 0){
-                              total = total - orderController.tips;
-                              print('fghdddddddddddddddd${total}');
-                              await orderController.addTips(double.parse(value));
-                              total = total + orderController.tips;
-                              widget.onTotalChange(total);
-                              if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
-                                orderController.checkBalanceStatus(total, 0);
-                                canCheckSmall = true;
-                              } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
-                                orderController.checkBalanceStatus(total, 0);
+                              if(Get.find<AuthController>().isLoggedIn()) {
+                                total = total - orderController.tips;
+                                await orderController.addTips(double.parse(value));
+                                total = total + orderController.tips;
+                                widget.onTotalChange(total);
+                                if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
+                                  orderController.checkBalanceStatus(total, 0);
+                                  canCheckSmall = true;
+                                } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
+                                  orderController.checkBalanceStatus(total, 0);
+                                }
+                              } else {
+                                orderController.addTips(double.parse(value));
                               }
+
                             }else{
                               showCustomSnackBar('tips_can_not_be_negative'.tr);
                             }
@@ -152,6 +157,7 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                           orderController.addTips(0.0);
                         }
                       },
+
                     ),
                   ),
                   const SizedBox(width: Dimensions.paddingSizeSmall),
