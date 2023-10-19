@@ -346,7 +346,7 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
           SizedBox(
-            height: 210, width: Get.width,
+            height: 205, width: Get.width,
             child: widget.categoryController.categoryList != null ? ListView.builder(
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
@@ -356,7 +356,7 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
               itemBuilder: (context, index) {
                 return Padding(
                   padding: EdgeInsets.only(
-                    bottom: Dimensions.paddingSizeLarge, top: Dimensions.paddingSizeSmall,
+                    bottom: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeLarge,
                     left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
                     right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                   ),
@@ -366,18 +366,21 @@ class _FoodCategoryViewState extends State<FoodCategoryView> {
                       widget.categoryController.categoryList![index].id, widget.categoryController.categoryList![index].name!,
                     )),
                     borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    child: Container(
+                    child: SizedBox(
                       width: 120,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).cardColor,
-                      ),
                       child: Column(children: [
 
-                        ClipRRect(
-                          borderRadius: const BorderRadius.all(Radius.circular(100)),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
-                            height: 120, width: double.infinity, fit: BoxFit.cover,
+                        Container(
+                          decoration: BoxDecoration(
+                            borderRadius: const BorderRadius.all(Radius.circular(100)),
+                            color: Theme.of(context).cardColor,
+                          ),
+                          child: ClipRRect(
+                            borderRadius: const BorderRadius.all(Radius.circular(100)),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.categoryImageUrl}/${widget.categoryController.categoryList![index].image}',
+                              height: 120, width: double.infinity, fit: BoxFit.cover,
+                            ),
                           ),
                         ),
                         const SizedBox(height: Dimensions.paddingSizeSmall),

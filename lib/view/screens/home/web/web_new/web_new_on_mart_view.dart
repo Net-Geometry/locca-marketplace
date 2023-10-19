@@ -141,7 +141,7 @@ class _WebNewOnMartViewState extends State<WebNewOnMartView> {
                                       ClipRRect(
                                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                                         child: CustomImage(
-                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}''/${storeList[index].coverPhoto}',
+                                          image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}''/${storeList[index].logo}',
                                           height: 90, width: 90, fit: BoxFit.cover,
                                         ),
                                       ),

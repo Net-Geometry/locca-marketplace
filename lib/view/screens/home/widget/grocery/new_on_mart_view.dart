@@ -21,7 +21,7 @@ class NewOnMartView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<StoreController>(builder: (storeController) {
-      List<Store>? storeList = (isNewStore || isPharmacy || isShop) ? storeController.latestStoreList : storeController.popularStoreList;
+      List<Store>? storeList = /*(isNewStore || isPharmacy || isShop) ?*/ storeController.latestStoreList/* : storeController.popularStoreList*/;
 
       return storeList != null ? storeList.isNotEmpty ? Padding(
         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
