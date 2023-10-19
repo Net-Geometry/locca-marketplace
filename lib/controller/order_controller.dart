@@ -560,7 +560,7 @@ class OrderController extends GetxController implements GetxService {
     return orderID;
   }
 
-  void parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) {
+  Future<void> parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) async {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
       if(Get.find<OrderController>().isDmTipSave){
@@ -569,17 +569,19 @@ class OrderController extends GetxController implements GetxService {
       Get.find<OrderController>().setGuestAddress(null);
       if(Get.find<ParcelController>().paymentIndex == 2) {
         if(GetPlatform.isWeb) {
-          Get.back();
+          // Get.back();
+          await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
+          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${Get.find<AuthController>().getGuestId()}');
           String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
-              '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+              '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
             orderID, Get.find<UserController>().userInfoModel?.id ?? 0, 'parcel', orderAmount, isCashOnDeliveryActive,
             Get.find<ParcelController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
-            contactNumber: '',
+            contactNumber: contactNumber,
           ));
         }
       }else {

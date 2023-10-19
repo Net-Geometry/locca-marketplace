@@ -312,8 +312,13 @@ class SignInScreenState extends State<SignInScreen> {
             String data = base64Encode(encoded);
             Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, token, RouteHelper.signUp, data));
           }else {
+
             if(widget.backFromThis) {
-              Get.back();
+              if(ResponsiveHelper.isDesktop(context)){
+                Get.offAllNamed(RouteHelper.getInitialRoute(fromSplash: false));
+              } else {
+                Get.back();
+              }
             }else{
               Get.find<LocationController>().navigateToLocationScreen('sign-in', offNamed: true);
             }

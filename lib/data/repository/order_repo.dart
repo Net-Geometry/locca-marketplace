@@ -28,7 +28,11 @@ class OrderRepo {
   }
 
   Future<Response> cancelOrder(String orderID, String? reason) async {
-    return await apiClient.postData(AppConstants.orderCancelUri, {'_method': 'put', 'order_id': orderID, 'reason': reason});
+    Map<String, String> data = {'_method': 'put', 'order_id': orderID, 'reason': reason!};
+    if(Get.find<AuthController>().isGuestLoggedIn()){
+      data.addAll({'guest_id': Get.find<AuthController>().getGuestId()});
+    }
+    return await apiClient.postData(AppConstants.orderCancelUri, data);
   }
 
   Future<Response> trackOrder(String? orderID, String? guestId, {String? contactNumber}) async {

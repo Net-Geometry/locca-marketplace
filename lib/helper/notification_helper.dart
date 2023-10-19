@@ -15,6 +15,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
+import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/notification/widget/notifiation_popup_dialog.dart';
 
 class NotificationHelper {
@@ -31,7 +32,11 @@ class NotificationHelper {
         if(load.payload!.isNotEmpty) {
           payload = NotificationBody.fromJson(jsonDecode(load.payload!));
           if(payload.notificationType == NotificationType.order) {
-            Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload.orderId.toString()), fromNotification: true));
+            if(Get.find<AuthController>().isGuestLoggedIn()){
+              Get.to(()=> const DashboardScreen(pageIndex: 3, fromSplash: false));
+            } else {
+              Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload.orderId.toString()), fromNotification: true));
+            }
           } else if(payload.notificationType == NotificationType.general) {
             Get.offAllNamed(RouteHelper.getNotificationRoute(fromNotification: true));
           } else{
