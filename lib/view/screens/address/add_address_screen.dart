@@ -17,7 +17,6 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
 import 'package:flutter/material.dart';
@@ -114,7 +113,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   @override
   Widget build(BuildContext context) {
-    print('--------->>> from guest : ${widget.forGuest}');
     return Scaffold(
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
@@ -123,6 +121,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
           if(widget.address != null) {
             splitPhoneNumber(widget.address!.contactPersonNumber!);
               _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
+              _emailController.text = widget.address!.email ?? '';
               _streetNumberController.text = widget.address!.streetNumber ?? '';
               _houseController.text = widget.address!.house ?? '';
               _floorController.text = widget.address!.floor ?? '';
@@ -751,7 +750,6 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
             if(widget.forGuest) {
               addressModel.email = _emailController.text;
               Get.back(result: addressModel);
-              print('----nothing happen : ${Get.currentRoute}');
             } else {
               if(widget.address == null) {
                 locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
