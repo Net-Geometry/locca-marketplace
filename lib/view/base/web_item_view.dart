@@ -8,7 +8,6 @@ import 'package:sixam_mart/view/base/item_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/web_item_widget.dart';
-import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
 
 class WebItemsView extends StatefulWidget {
@@ -23,10 +22,9 @@ class WebItemsView extends StatefulWidget {
   final bool isCampaign;
   final bool inStorePage;
   final bool isFeatured;
-  final bool showTheme1Store;
   const WebItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.showTheme1Store = false, this.fromStore = false}) : super(key: key);
+    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.fromStore = false}) : super(key: key);
 
   @override
   State<WebItemsView> createState() => _WebItemsViewState();
@@ -56,7 +54,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ? widget.isStore ? 1.1 : 0.9 : widget.showTheme1Store ? 2 : 1,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ? widget.isStore ? 1.1 : 0.9 : 1,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : (widget.fromStore || widget.isStore)  ? 4 : 5,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -64,8 +62,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         itemCount: length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage, fromWebSearch: true)
-              : WebItemWidget(
+          return WebItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
             inStore: widget.inStorePage,
@@ -80,7 +77,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) ?  widget.isStore ? 1.1 : 0.9 : widget.showTheme1Store ? 2 : 1,
+          childAspectRatio: ResponsiveHelper.isDesktop(context) ?  widget.isStore ? 1.1 : 0.9 : 1,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : (widget.fromStore || widget.isStore)  ? 4 : 5,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -88,8 +85,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
-              : ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
+          return ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),

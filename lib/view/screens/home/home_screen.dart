@@ -27,7 +27,6 @@ import 'package:sixam_mart/view/screens/home/modules/food_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/grocery_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/modules/shop_home_screen.dart';
-import 'package:sixam_mart/view/screens/home/theme1/theme1_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/web_new_home_screen.dart';
 import 'package:sixam_mart/view/screens/home/widget/filter_view.dart';
 import 'package:flutter/material.dart';
@@ -174,8 +173,6 @@ class _HomeScreenState extends State<HomeScreen> {
             },
             child: ResponsiveHelper.isDesktop(context) ? WebNewHomeScreen(
               scrollController: _scrollController,
-            ) :  (Get.find<SplashController>().module != null && Get.find<SplashController>().module!.themeId == 2) ? Theme1HomeScreen(
-              scrollController: _scrollController, splashController: splashController, showMobileModule: showMobileModule,
             ) : CustomScrollView(
               controller: _scrollController,
               physics: const AlwaysScrollableScrollPhysics(),
@@ -296,14 +293,6 @@ class _HomeScreenState extends State<HomeScreen> {
                           : isFood ? const FoodHomeScreen()
                           : isShop ? const ShopHomeScreen()
                           : const SizedBox(),
-
-                      // const BannerView(isFeatured: false),
-                      // const CategoryView(),
-                      // const PopularStoreView(isPopular: true, isFeatured: false),
-                      // const ItemCampaignView(),
-                      // const PopularItemView(isPopular: true),
-                      // const PopularStoreView(isPopular: false, isFeatured: false),
-                      // const PopularItemView(isPopular: false),
 
                       Padding(
                         padding: EdgeInsets.fromLTRB(Get.find<LocalizationController>().isLtr ? 10 : 0, 15, 0, 5),

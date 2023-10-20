@@ -105,7 +105,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
               ),
               // padding: const EdgeInsets.only(top: 40),
               child: SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 285 : 230, width: Get.width,
+                height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 285 : 240, width: Get.width,
                 child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),

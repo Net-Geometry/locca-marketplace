@@ -42,7 +42,7 @@ class MedicineItemCard extends StatelessWidget {
             Expanded(
               flex: 5,
               child: Stack(children: [
-                  ClipRRect(
+                ClipRRect(
                   borderRadius: const BorderRadius.only(
                     topLeft: Radius.circular(Dimensions.radiusDefault),
                     topRight: Radius.circular(Dimensions.radiusDefault),
@@ -86,7 +86,7 @@ class MedicineItemCard extends StatelessWidget {
               child: Padding(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Column(
-                  crossAxisAlignment: isShop ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  crossAxisAlignment: isShop ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
 
                   Text(
                     item.storeName ?? '',
@@ -108,32 +108,36 @@ class MedicineItemCard extends StatelessWidget {
                     Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
                   ]) : const SizedBox(),
+                  // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                  Row(mainAxisAlignment: isShop ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-                    item.discount != null && item.discount! > 0  ? Flexible(child: Text(
-                      PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
-                      style: robotoMedium.copyWith(
-                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                        decoration: TextDecoration.lineThrough,
-                      ), textDirection: TextDirection.ltr,
-                    )) : const SizedBox(),
-                    SizedBox(width: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                  item.discount != null && item.discount! > 0  ? Text(
+                    PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
+                    style: robotoMedium.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                      decoration: TextDecoration.lineThrough,
+                    ), textDirection: TextDirection.ltr,
+                  ) : const SizedBox(),
+                  // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                    Flexible(child: Text(
-                      PriceConverter.convertPrice(
-                        Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
-                        discountType: item.discountType,
+
+                  Align(
+                    alignment: isShop ? Alignment.center : Alignment.centerLeft,
+                    child: Row(mainAxisAlignment: isShop ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                      Text(
+                        PriceConverter.convertPrice(
+                          Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
+                          discountType: item.discountType,
+                        ),
+                        textDirection: TextDirection.ltr, style: robotoMedium,
                       ),
-                      textDirection: TextDirection.ltr, style: robotoMedium,
-                    )),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
-                      '/ ${ item.unitType ?? ''}',
-                      style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                    ) : const SizedBox(),
-
-                  ]),
+                      (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
+                        '/ ${ item.unitType ?? ''}',
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
+                      ) : const SizedBox(),
+                    ]),
+                  ),
                 ],
                 ),
               ),

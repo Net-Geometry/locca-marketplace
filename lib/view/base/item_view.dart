@@ -9,7 +9,6 @@ import 'package:sixam_mart/view/base/item_shimmer.dart';
 import 'package:sixam_mart/view/base/item_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/view/screens/home/theme1/store_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/store_card_widget.dart';
 
 class ItemsView extends StatefulWidget {
@@ -23,11 +22,10 @@ class ItemsView extends StatefulWidget {
   final bool isCampaign;
   final bool inStorePage;
   final bool isFeatured;
-  final bool showTheme1Store;
   final bool? isFoodOrGrocery;
   const ItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.showTheme1Store = false,
+    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false,
     this.isFoodOrGrocery = true}) : super(key: key);
 
   @override
@@ -59,7 +57,6 @@ class _ItemsViewState extends State<ItemsView> {
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null && widget.isStore ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
           childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
-              : widget.showTheme1Store ? 2
               : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 2 : 3.8
               : 3.3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
@@ -69,8 +66,7 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreWidget(store: widget.stores![index], index: index, inStore: widget.inStorePage)
-              :  widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore ? StoreCardWidget(store: widget.stores![index])
+          return widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore ? StoreCardWidget(store: widget.stores![index])
                   : StoreCardWithDistance(store: widget.stores![index]!, fromAllStore: true)
               : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
@@ -87,7 +83,6 @@ class _ItemsViewState extends State<ItemsView> {
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
           childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
-              : widget.showTheme1Store ? 2
               : ResponsiveHelper.isMobile(context) ? widget.isStore ? 2 : 3.8
               : 3,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
@@ -97,8 +92,7 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.showTheme1Store ? StoreShimmer(isEnable: isNull)
-              : widget.isStore ? widget.isFoodOrGrocery! ? const StoreCardShimmer()
+          return widget.isStore ? widget.isFoodOrGrocery! ? const StoreCardShimmer()
               : const NewOnShimmerView()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },

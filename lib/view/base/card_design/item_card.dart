@@ -119,20 +119,20 @@ class ItemCard extends StatelessWidget {
                           style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis,
                         ),
                       ) : Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                        Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular),
+                        Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                         Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                       ]),
 
                       (isFood || isShop) ? Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
-                        Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                        Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Text(item.avgRating.toString(), style: robotoRegular),
+                        Text(item.avgRating.toString(), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                         Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
@@ -142,26 +142,24 @@ class ItemCard extends StatelessWidget {
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
                       ) : const SizedBox(),
 
-                      Row(mainAxisAlignment: isPopularItem ? MainAxisAlignment.center : MainAxisAlignment.start, children: [
+                      item.discount != null && item.discount! > 0  ? Text(
+                        PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
+                        style: robotoMedium.copyWith(
+                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                          decoration: TextDecoration.lineThrough,
+                        ), textDirection: TextDirection.ltr,
+                      ) : const SizedBox(),
+                      // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                        item.discount != null && item.discount! > 0  ? Flexible(child: Text(
-                          PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
-                          style: robotoMedium.copyWith(
-                            fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                            decoration: TextDecoration.lineThrough,
-                          ), textDirection: TextDirection.ltr,
-                        )) : const SizedBox(),
-                        SizedBox(width: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                      Text(
+                        PriceConverter.convertPrice(
+                          Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
+                          discountType: item.discountType,
+                        ),
+                        textDirection: TextDirection.ltr, style: robotoMedium,
+                      ),
 
-                        Flexible(child: Text(
-                          PriceConverter.convertPrice(
-                            Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
-                            discountType: item.discountType,
-                          ),
-                          textDirection: TextDirection.ltr, style: robotoMedium,
-                        )),
-
-                      ]),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     ]),
 

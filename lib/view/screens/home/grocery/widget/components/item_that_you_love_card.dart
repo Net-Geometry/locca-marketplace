@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -111,24 +110,24 @@ class ItemThatYouLoveCard extends StatelessWidget {
                     style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   ) : const SizedBox(),
 
-                  Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-                    item.discount != null && item.discount! > 0  ? Flexible(child: Text(
+                    item.discount != null && item.discount! > 0  ? Text(
                       PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
                       style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
                         decoration: TextDecoration.lineThrough,
                       ), textDirection: TextDirection.ltr,
-                    )) : const SizedBox(),
+                    ) : const SizedBox(),
                     SizedBox(width: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                    Flexible(child: Text(
+                    Text(
                       PriceConverter.convertPrice(
                         Get.find<ItemController>().getStartingPrice(item), discount: item.discount,
                         discountType: item.discountType,
                       ),
                       textDirection: TextDirection.ltr, style: robotoMedium,
-                    )),
+                    ),
                   ]),
                 ]),
               ),

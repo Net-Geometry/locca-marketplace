@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -77,32 +74,36 @@ class ReviewItemCard extends StatelessWidget {
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Column(
                   crossAxisAlignment: isFeatured ? CrossAxisAlignment.start : CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                  Text(item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                  Text(
+                    item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                  ),
 
                   Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
+                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
-                    Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                    Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                    Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular),
+                    Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                     Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                   ]),
 
-                  Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
-                    Flexible(child: Text(
-                        PriceConverter.convertPrice(23),
-                        style: robotoRegular.copyWith(
-                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                          decoration: TextDecoration.lineThrough,
-                        ))),
-                    const SizedBox(width: Dimensions.paddingSizeExtraSmall ),
-
-                    Text(
-                      PriceConverter.convertPrice(40, discount: 23, discountType: ""),
-                      style: robotoMedium, textDirection: TextDirection.ltr,
+                  item!.discount != null && item!.discount! > 0  ? Text(
+                    PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!)),
+                    style: robotoRegular.copyWith(
+                      fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                      decoration: TextDecoration.lineThrough,
                     ),
-                  ]),
+                  ) : const SizedBox(),
+                  // SizedBox(height: item!.discount != null && item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+
+                  Text(
+                    PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!), discount: item!.discount,
+                        discountType: item!.discountType),
+                    style: robotoMedium, textDirection: TextDirection.ltr,
+                  ),
                 ],
                 ),
               ),
@@ -162,26 +163,32 @@ class ReviewItemCard extends StatelessWidget {
                         ),
                         child: isFood ? Column(
                           crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text(item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                          Text(
+                            item!.storeName!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                            style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                          ),
 
                           Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
 
                           Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
-                            Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
+                            Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                            Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular),
+                            Text(item!.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                             Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                           ]),
 
-                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            item!.discount! > 0  ? Flexible(child: Text(
-                                PriceConverter.convertPrice(
-                                  Get.find<ItemController>().getStartingPrice(item!),
-                                ),
-                                style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
-                                ))) : const SizedBox(),
+                          Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            item!.discount! > 0  ? Text(
+                              PriceConverter.convertPrice(
+                                Get.find<ItemController>().getStartingPrice(item!),
+                              ),
+                              style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                              ),
+                            ) : const SizedBox(),
                             SizedBox(width: item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
                             Text(
@@ -195,6 +202,8 @@ class ReviewItemCard extends StatelessWidget {
                           ]),
                         ],
                         ) : Column(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
                           Text(item!.name!, style: robotoBold, maxLines: 1, overflow: TextOverflow.ellipsis),
 
                           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -207,19 +216,20 @@ class ReviewItemCard extends StatelessWidget {
                           ),
 
                           (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null) ? Text(
-                            '${item!.unitType ?? ''})',
-                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                            '(${item!.unitType ?? ''})',
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),
                           ) : const SizedBox(),
 
-                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            item!.discount! > 0  ? Flexible(child: Text(
-                                PriceConverter.convertPrice(
-                                  Get.find<ItemController>().getStartingPrice(item!),
-                                ),
-                                style: robotoRegular.copyWith(
-                                  fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
-                                ))) : const SizedBox(),
-                            SizedBox(width: item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
+                          Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                            item!.discount! > 0  ? Text(
+                              PriceConverter.convertPrice(
+                                Get.find<ItemController>().getStartingPrice(item!),
+                              ),
+                              style: robotoRegular.copyWith(
+                                fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough,
+                              ),
+                            ) : const SizedBox(),
+                            // SizedBox(height: item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
                             Text(
                               PriceConverter.convertPrice(
@@ -236,7 +246,7 @@ class ReviewItemCard extends StatelessWidget {
 
 
                       Positioned(
-                        top: -20, left: 0, right: 0,
+                        top: -15, left: 0, right: 0,
                         child: CartCountView(
                           item: item!,
                           child: Center(
