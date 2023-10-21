@@ -79,7 +79,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
           child: Column(children: [
 
             Padding(
-              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+              padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
               child: TitleWidget(
                 title: isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr,
                 image: Images.mostPopularIcon,
@@ -93,11 +93,11 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
                 controller: scrollController,
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraLarge),
                 itemCount: itemList.length,
                 itemBuilder: (context, index) {
                   return Padding(
-                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeExtraSmall),
                     child: ItemCard(
                       isPopularItem: isShop ? false : true,
                       isPopularItemCart: true,
@@ -115,7 +115,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
 
         if(showBackButton)
           Positioned(
-            top: 185, left: 0,
+            top: 200, left: 0,
             child: ArrowIconButton(
               isRight: false,
               onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -125,7 +125,7 @@ class _WebMostPopularItemViewState extends State<WebMostPopularItemView> {
 
         if(showForwardButton)
           Positioned(
-            top: 185, right: 0,
+            top: 200, right: 0,
             child: ArrowIconButton(
               onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                   duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),

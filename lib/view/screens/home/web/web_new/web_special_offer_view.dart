@@ -75,7 +75,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
               child: Column(children: [
 
                 Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
                   child: TitleWidget(
                     title: 'special_offer'.tr,
                     image: Images.discountOfferIcon,
@@ -89,11 +89,11 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
                     controller: scrollController,
                     scrollDirection: Axis.horizontal,
                     physics: const BouncingScrollPhysics(),
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraLarge),
                     itemCount: discountedItemList.length,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeExtraSmall),
                         child: ItemCard(
                           item: discountedItemList[index],
                           isShop: widget.isShop,
@@ -109,7 +109,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
 
         if(showBackButton)
           Positioned(
-            top: 170, left: 0,
+            top: 200, left: 0,
             child: ArrowIconButton(
               isRight: false,
               onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -119,7 +119,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
 
         if(showForwardButton)
           Positioned(
-            top: 170, right: 0,
+            top: 200, right: 0,
             child: ArrowIconButton(
               onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                   duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -153,7 +153,7 @@ class WebItemShimmerView extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                 Padding(
-                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeExtraLarge, vertical: Dimensions.paddingSizeExtremeLarge),
                   child: TitleWidget(
                     title: isPopularItem ? 'most_popular_items'.tr : 'special_offer'.tr,
                     image: isPopularItem ? Images.mostPopularIcon : Images.discountOfferIcon,
@@ -165,11 +165,11 @@ class WebItemShimmerView extends StatelessWidget {
                   child: ListView.builder(
                     scrollDirection: Axis.horizontal,
                     physics: const NeverScrollableScrollPhysics(),
-                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraLarge),
                     itemCount: 6,
                     itemBuilder: (context, index) {
                       return Padding(
-                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
+                        padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeExtraSmall),
                         child: Container(
                           height: 285, width: 200,
                           decoration: BoxDecoration(

@@ -1,20 +1,13 @@
-import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
-import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/home/web/widgets/arrow_icon_button.dart';
-import 'package:sixam_mart/view/screens/store/store_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:url_launcher/url_launcher_string.dart';
 
 class WebMostPopularItemBannerView extends StatelessWidget {
   final CampaignController campaignController;
@@ -73,7 +66,7 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                 onPageChanged: (int index) => campaignController.setCurrentIndex(index, true),
               ),
 
-              /*bannerController.currentIndex != 0 ? Positioned(
+              campaignController.currentIndex != 0 ? Positioned(
                 top: 0, bottom: 0, left: 0,
                 child: ArrowIconButton(
                   isRight: false,
@@ -81,12 +74,12 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                 ),
               ) : const SizedBox(),
 
-              bannerController.currentIndex != ((bannerController.bannerImageList!.length/2).ceil()-1) ? Positioned(
+              campaignController.currentIndex != ((campaignController.basicCampaignList!.length/2).ceil()-1) ? Positioned(
                 top: 0, bottom: 0, right: 0,
                 child: ArrowIconButton(
                   onTap: () => pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.easeInOut),
                 ),
-              ) : const SizedBox(),*/
+              ) : const SizedBox(),
 
             ],
           ) : WebBannerShimmer(campaignController: campaignController)),
@@ -94,10 +87,10 @@ class WebMostPopularItemBannerView extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeLarge),
           campaignController.basicCampaignList != null ? Builder(
               builder: (context) {
-                List<String> finalBanner = [];
+                List finalBanner = [];
                 for(int i=0; i<campaignController.basicCampaignList!.length; i++){
                   if(i%2==0){
-                    //finalBanner.add(campaignController.basicCampaignList![i]!);
+                    finalBanner.add(campaignController.basicCampaignList![i]);
                   }
                 }
 
@@ -108,10 +101,10 @@ class WebMostPopularItemBannerView extends StatelessWidget {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 3),
                       child: index == campaignController.currentIndex ? Container(
-                        height: 4.18, width: 5.57,
+                        height: 5, width: 6,
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor, borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
                       ) : Container(
-                        height: 4.18, width: 5.57,
+                        height: 4, width: 4,
                         decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.5), borderRadius: BorderRadius.circular(Dimensions.radiusDefault)),
                       ),
                     );
@@ -125,11 +118,9 @@ class WebMostPopularItemBannerView extends StatelessWidget {
   }
 
   void _onTap(int index, BuildContext context) async {
-    if(campaignController.basicCampaignList![index] is BasicCampaignModel) {
-      BasicCampaignModel campaign = campaignController.basicCampaignList![index];
-      Get.toNamed(RouteHelper.getBasicCampaignRoute(campaign));
+    BasicCampaignModel campaign = campaignController.basicCampaignList![index];
+    Get.toNamed(RouteHelper.getBasicCampaignRoute(campaign));
     }
-  }
 }
 
 class WebBannerShimmer extends StatelessWidget {
