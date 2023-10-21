@@ -52,27 +52,29 @@ class BestStoreNearbyView extends StatelessWidget {
               ),
             ) : Padding(
               padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeDefault),
-              child: Row(children: [
+              child: FittedBox(
+                child: Row(children: [
 
-                Container(
-                  height: 2, width: context.width * 0.72,
-                  color: Theme.of(context).primaryColor.withOpacity(0.2),
-                ),
-                Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor.withOpacity(0.5)),
-                const Spacer(),
+                  Container(
+                    height: 2, width: context.width * 0.75,
+                    color: Theme.of(context).primaryColor.withOpacity(0.2),
+                  ),
+                  Container(transform: Matrix4.translationValues(-5, 0, 0),child: Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor.withOpacity(0.5))),
 
-                InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
-                    child: Text(
-                      'see_all'.tr,
-                      style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+
+                  InkWell(
+                    onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
+                      child: Text(
+                        'see_all'.tr,
+                        style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+                      ),
                     ),
                   ),
-                ),
 
-              ]),
+                ]),
+              ),
             ),
 
             storeList != null ? storeList.isNotEmpty ? isPharmacy ? SizedBox(

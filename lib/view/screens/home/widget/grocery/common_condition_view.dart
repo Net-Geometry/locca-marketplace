@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
@@ -70,8 +71,8 @@ class CommonConditionView extends StatelessWidget {
               ),
 
               itemController.conditionWiseProduct != null && itemController.conditionWiseProduct!.isNotEmpty ? GridView.builder(
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: ResponsiveHelper.isMobile(context) ? 2 : 4,
                   crossAxisSpacing: Dimensions.paddingSizeDefault,
                   mainAxisSpacing: Dimensions.paddingSizeDefault,
                   mainAxisExtent: 250,

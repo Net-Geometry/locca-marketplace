@@ -56,9 +56,12 @@ class _ItemsViewState extends State<ItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null && widget.isStore ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
-              : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 2 : 3.8
-              : 3.3,
+          // childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
+          //     : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 2 : 3.8
+          //     : 3.3,
+          mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isStore ? 200
+              : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 200 : 110
+              : 200,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -82,9 +85,12 @@ class _ItemsViewState extends State<ItemsView> {
         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtremeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeLarge,
           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : widget.stores != null ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-          childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
-              : ResponsiveHelper.isMobile(context) ? widget.isStore ? 2 : 3.8
-              : 3,
+          // childAspectRatio: ResponsiveHelper.isDesktop(context) && widget.isStore ? (1/0.6)
+          //     : ResponsiveHelper.isMobile(context) ? widget.isStore ? 2 : 3.8
+          //     : 3,
+          mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isStore ? 200
+              : ResponsiveHelper.isMobile(context) ? widget.isStore ? 200 : 110
+              : 200,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),

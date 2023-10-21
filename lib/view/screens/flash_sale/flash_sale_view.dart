@@ -48,21 +48,21 @@ class _FlashSaleViewState extends State<FlashSaleView> {
 
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-            child: Row(children: [
-              InkWell(
-                onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(flashSaleController.flashSaleModel!.activeProducts![0].flashSaleId!)),
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+            child: FittedBox(
+              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                InkWell(
+                  onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(flashSaleController.flashSaleModel!.activeProducts![0].flashSaleId!)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                  Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
-                ],
+                    Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
+                  ]),
                 ),
-              ),
-              const Spacer(),
 
-              FlashSaleTimerView(eventDuration: flashSaleController.duration)
-            ]),
+                FlashSaleTimerView(eventDuration: flashSaleController.duration)
+              ]),
+            ),
           ),
 
           flashSaleController.flashSaleModel!.activeProducts != null

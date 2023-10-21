@@ -140,19 +140,22 @@ class _MyAppState extends State<MyApp> {
             getPages: RouteHelper.routes,
             defaultTransition: Transition.topLevel,
             transitionDuration: const Duration(milliseconds: 500),
-            builder: (BuildContext context, widget) => Material(
-              child: Stack(children: [
-                widget!,
+            builder: (BuildContext context, widget) {
+              return MediaQuery(data: MediaQuery.of(context).copyWith(textScaleFactor: 1), child: Material(
+                child: Stack(children: [
 
-                GetBuilder<SplashController>(builder: (splashController){
-                  if(!splashController.savedCookiesData && !splashController.getAcceptCookiesStatus(splashController.configModel != null ? splashController.configModel!.cookiesText! : '')){
-                    return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter, child: CookiesView()) : const SizedBox();
-                  }else{
-                    return const SizedBox();
-                  }
-                })
-              ]),
-            ),
+                  widget!,
+
+                  GetBuilder<SplashController>(builder: (splashController){
+                    if(!splashController.savedCookiesData && !splashController.getAcceptCookiesStatus(splashController.configModel != null ? splashController.configModel!.cookiesText! : '')){
+                      return ResponsiveHelper.isWeb() ? const Align(alignment: Alignment.bottomCenter, child: CookiesView()) : const SizedBox();
+                    }else{
+                      return const SizedBox();
+                    }
+                  })
+                ]),
+              ));
+          },
           );
         });
       });

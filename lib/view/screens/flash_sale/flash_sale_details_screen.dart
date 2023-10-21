@@ -55,21 +55,16 @@ class _FlashSaleDetailsScreenState extends State<FlashSaleDetailsScreen> {
                       vertical: BorderSide(color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).primaryColor.withOpacity(0.2) : Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
                     ),
                   ),
-                  child: Row(children: [
-                    Column(crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                          const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                    Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                          Text(
-                            'limited_time_offer'.tr,
-                            style: robotoRegular.copyWith(
-                              fontSize: Dimensions.fontSizeSmall,
-                              color: Theme.of(context).disabledColor,
-                            ),
-                          ),
-                        ]),
-                    const Spacer(),
+                      Text(
+                        'limited_time_offer'.tr,
+                        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
+                      ),
+                    ]),
 
                     FlashSaleTimerView(eventDuration: flashSaleController.duration),
                   ]),

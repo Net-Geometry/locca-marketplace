@@ -52,7 +52,7 @@ class StoreCardWidget extends StatelessWidget {
             },
             borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
             child: Container(
-              width: 500,
+              width: double.infinity,
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
@@ -68,7 +68,7 @@ class StoreCardWidget extends StatelessWidget {
                     child: CustomImage(
                       image: '${Get.find<SplashController>().configModel!.baseUrls!.storeCoverPhotoUrl}'
                           '/${store!.coverPhoto}',
-                      height: 120, width: 500, fit: BoxFit.cover,
+                      height: 120, width: double.infinity, fit: BoxFit.cover,
                     ),
                   ),
                   DiscountTag(

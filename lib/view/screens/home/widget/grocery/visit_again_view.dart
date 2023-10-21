@@ -49,7 +49,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
                 CarouselSlider.builder(
                   itemCount: stores.length,
                   options: CarouselOptions(
-                    aspectRatio: 2.2,
+                    aspectRatio: 2.0,
                     enlargeCenterPage: true,
                     disableCenter: true,
                   ),
