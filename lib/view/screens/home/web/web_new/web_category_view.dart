@@ -68,7 +68,7 @@ class _WebCategoryViewState extends State<WebCategoryView> {
       Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
         SizedBox(
-          height: 170, width: Get.width,
+          height: 190, width: Get.width,
           child: widget.categoryController.categoryList != null ? ListView.builder(
             controller: scrollController,
             physics: const BouncingScrollPhysics(),
@@ -78,7 +78,7 @@ class _WebCategoryViewState extends State<WebCategoryView> {
             itemCount: widget.categoryController.categoryList!.length,
             itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeSmall),
+                padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeExtremeLarge),
                 child: InkWell(
                   hoverColor: Colors.transparent,
                   onTap: () => Get.toNamed(RouteHelper.getCategoryItemRoute(
@@ -130,7 +130,7 @@ class _WebCategoryViewState extends State<WebCategoryView> {
 
       if(showForwardButton)
       Positioned(
-        top: 60, right: 0,
+        top: 80, right: 0,
         child: ArrowIconButton(
           onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
               duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -139,7 +139,7 @@ class _WebCategoryViewState extends State<WebCategoryView> {
 
       if(showBackButton)
       Positioned(
-        top: 60, left: 0,
+        top: 80, left: 0,
         child: ArrowIconButton(
           onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
               duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),

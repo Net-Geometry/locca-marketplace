@@ -86,28 +86,29 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
             onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('featured')),
           ),
         ) : Padding(
-          padding: const EdgeInsets.only(right: Dimensions.paddingSizeSmall, left: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeSmall, bottom: Dimensions.paddingSizeSmall),
-          child: Row(children: [
+          padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtremeLarge, left: Dimensions.paddingSizeExtraLarge, right: Dimensions.paddingSizeExtraLarge),
+          child: FittedBox(
+            child: Row(children: [
 
-            Container(
-              height: 2, width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth * 0.88 : Get.width * 0.75,
-              color: Theme.of(context).primaryColor.withOpacity(0.2),
-            ),
-            Icon(Icons.arrow_forward, size: 20, color: Theme.of(context).primaryColor.withOpacity(0.2)),
-            const Spacer(),
+              Container(
+                height: 2, width: ResponsiveHelper.isDesktop(context) ? Dimensions.webMaxWidth * 0.88 : Get.width * 0.75,
+                color: Theme.of(context).primaryColor.withOpacity(0.2),
+              ),
+              Container(transform: Matrix4.translationValues(-5, 0, 0),child: Icon(Icons.arrow_forward, size: 18, color: Theme.of(context).primaryColor.withOpacity(0.5))),
 
-            InkWell(
-              onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
-                child: Text(
-                  'see_all'.tr,
-                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+              InkWell(
+                onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular', isNearbyStore: true)),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(10, 5, 0, 5),
+                  child: Text(
+                    'see_all'.tr,
+                    style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor, decoration: TextDecoration.underline),
+                  ),
                 ),
               ),
-            ),
 
-          ]),
+            ]),
+          ),
         ),
 
         Stack(children: [
@@ -120,14 +121,16 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
             }
 
             return SizedBox(
-              height: 160, width: Get.width,
+              height: 190, width: Get.width,
               child: storeList != null && storeList.isNotEmpty ? Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  !isPharmacy ? const SizedBox(width: Dimensions.paddingSizeDefault) : const SizedBox(),
+                  !isPharmacy ? const SizedBox(width: Dimensions.paddingSizeExtraLarge) : const SizedBox(),
                   !isPharmacy ? RotatedBox(
                     quarterTurns: 3,
                     child: Padding(
-                      padding: EdgeInsets.only(bottom: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0),
+                      padding: EdgeInsets.only(bottom: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeExtremeLarge : 0, left: 25),
                       child: Text('best_store_nearby'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     ),
                   ) : const SizedBox(),
@@ -145,7 +148,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
 
                         return Padding(
                           padding: EdgeInsets.only(
-                            bottom: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault,
+                            bottom: Dimensions.paddingSizeExtremeLarge, top: Dimensions.paddingSizeExtremeLarge,
                             left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
                             right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
                           ),
@@ -288,7 +291,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
 
           if(showBackButton)
             Positioned(
-              top: 60, left: isPharmacy ? 0 : Get.find<LocalizationController>().isLtr ? 45 : 0,
+              top: 70, left: isPharmacy ? 0 : Get.find<LocalizationController>().isLtr ? 45 : 0,
               child: ArrowIconButton(
                 isRight: false,
                 onTap: () => scrollController.animateTo(scrollController.offset - Dimensions.webMaxWidth,
@@ -298,7 +301,7 @@ class _WebBestStoreNearbyViewState extends State<WebBestStoreNearbyView> {
 
           if(showForwardButton)
             Positioned(
-              top: 60, right: Get.find<LocalizationController>().isLtr ? 0 : 45,
+              top: 70, right: Get.find<LocalizationController>().isLtr ? 0 : 45,
               child: ArrowIconButton(
                 onTap: () => scrollController.animateTo(scrollController.offset + Dimensions.webMaxWidth,
                     duration: const Duration(milliseconds: 500), curve: Curves.easeInOut),
@@ -329,11 +332,11 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
           child: Container(
             height: 160, width: 275,
-            padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+            padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+            margin: const EdgeInsets.all(Dimensions.paddingSizeExtraLarge),
             decoration: BoxDecoration(
               color: Theme.of(context).cardColor,
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              border: isPharmacy ? null : Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
               boxShadow: [BoxShadow(color: Theme.of(context).disabledColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
             ),
             child: Shimmer(
@@ -350,7 +353,6 @@ class WebBestStoreNearbyShimmerView extends StatelessWidget {
                       decoration: BoxDecoration(
                         color: Theme.of(context).cardColor,
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                        border: isPharmacy ? null : Border.all(color: Theme.of(context).primaryColor.withOpacity(0.2), width: 2),
                       ),
                       child: Stack(children: [
                         ClipRRect(
