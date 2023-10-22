@@ -1129,5 +1129,6 @@
   "please_enter_order_id" : "الرجاء إدخال رقم الطلب",
   "currently_no_recommended_store_available" : "حاليًا لا يوجد متجر موصى به متاح",
   "currently_no_recommended_restaurant_available" : "حاليًا لا يوجد مطعم موصى به متاح",
-  "min_order_of" : "الحد الأدنى لأمر"
+  "min_order_of" : "الحد الأدنى لأمر",
+  "store_list" : "قائمة المتجر"
 }

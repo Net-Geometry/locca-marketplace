@@ -1128,5 +1128,6 @@
   "please_enter_order_id" : "Por favor, ingresa el ID del pedido",
   "currently_no_recommended_store_available" : "Actualmente no hay tienda recomendada disponible",
   "currently_no_recommended_restaurant_available" : "Actualmente no hay restaurante recomendado disponible",
-  "min_order_of" : "Orden mínima de"
+  "min_order_of" : "Orden mínima de",
+  "store_list" : "Lista de la tienda"
 }
