@@ -419,7 +419,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             ),
           ),
 
-          (ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? const SizedBox() : buttonView(),
+          (ResponsiveHelper.isDesktop(context)) ? const SizedBox() : buttonView(),
         ]);
       }
       )),
@@ -879,7 +879,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         isBold: ResponsiveHelper.isDesktop(context) ? false : true,
         radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
         isLoading: authController.isLoading,
-        margin: EdgeInsets.all((ResponsiveHelper.isDesktop(context) || ResponsiveHelper.isWeb()) ? 0 : Dimensions.paddingSizeSmall),
+        margin: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
         buttonText: authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
         onPressed: () {
           bool defaultDataNull = false;
