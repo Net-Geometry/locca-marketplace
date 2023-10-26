@@ -163,7 +163,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
                         )
-                            : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                            : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo ?? ''),
                       ) : const SizedBox(),
                       const SizedBox(width: 125),
 
@@ -178,7 +178,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                         child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
                       )
-                          : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo!),
+                          : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo ?? ''),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       ServiceInfoList(parcelController: parcelController),
