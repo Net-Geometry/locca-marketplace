@@ -99,7 +99,7 @@ class ItemThatYouLoveCard extends StatelessWidget {
                     Icon(Icons.star, size: 15, color: Theme.of(context).primaryColor),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                    Text(item.avgRating.toString(), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    Text(item.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                     Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
