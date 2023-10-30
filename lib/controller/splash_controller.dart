@@ -128,7 +128,9 @@ class SplashController extends GetxController implements GetxService {
         _configModel!.moduleConfig!.module = Module.fromJson(_data!['module_config'][module.moduleType]);
       }
       await splashRepo.setCacheModule(module);
-      Get.find<CartController>().getCartData();
+      if((Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+        Get.find<CartController>().getCartData();
+      }
     }
     if(Get.find<AuthController>().isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
