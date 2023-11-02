@@ -25,7 +25,7 @@ class MostPopularItemView extends StatelessWidget {
       child: GetBuilder<ItemController>(builder: (itemController) {
         List<Item>? itemList = itemController.popularItemList;
 
-          return (itemList != null && itemList.isNotEmpty) ? Container(
+          return (itemList != null) ? itemList.isNotEmpty ? Container(
             color: Theme.of(context).primaryColor.withOpacity(0.1),
             child: Column(children: [
 
@@ -61,7 +61,7 @@ class MostPopularItemView extends StatelessWidget {
               ),
 
             ]),
-          ) : const ItemShimmerView(isPopularItem: true);
+          ) : const SizedBox() : const ItemShimmerView(isPopularItem: true);
         }
       ),
     );
