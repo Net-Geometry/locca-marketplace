@@ -388,18 +388,18 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                             );
                           }),
 
-                      orderController.offlineMethodList != null ? OfflinePaymentButton(
-                        isSelected: parcelController.paymentIndex == 3,
-                        offlineMethodList: orderController.offlineMethodList!,
-                        isOfflinePaymentActive: isOfflinePaymentActive,
-                        onTap: () {
-                          parcelController.setPaymentIndex(3, true);
-                        },
-                        parcelController: parcelController,
-                        forParcel: true, orderController: orderController, tooltipController: tooltipController,
-                      ) : const SizedBox(),
-
                     ]) : const SizedBox(),
+
+                    orderController.offlineMethodList != null ? OfflinePaymentButton(
+                      isSelected: parcelController.paymentIndex == 3,
+                      offlineMethodList: orderController.offlineMethodList!,
+                      isOfflinePaymentActive: isOfflinePaymentActive,
+                      onTap: () {
+                        parcelController.setPaymentIndex(3, true);
+                      },
+                      parcelController: parcelController,
+                      forParcel: true, orderController: orderController, tooltipController: tooltipController,
+                    ) : const SizedBox(),
 
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
