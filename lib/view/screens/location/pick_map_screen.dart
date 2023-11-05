@@ -87,7 +87,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                 Text('type_your_address_here_to_pick_form_map'.tr, style: robotoBold),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                SearchLocationWidget(mapController: _mapController, pickedAddress: locationController.pickAddress, isEnabled: true, fromDialog: true),
+                SearchLocationWidget(mapController: _mapController, pickedAddress: locationController.pickAddress, isEnabled: null, fromDialog: true),
                 const SizedBox(height: Dimensions.paddingSizeDefault),
 
                 SizedBox(

@@ -78,20 +78,23 @@ class _ParcelViewState extends State<ParcelView> {
                         if(ResponsiveHelper.isDesktop(Get.context)){
                           showGeneralDialog(context: context, pageBuilder: (_,__,___) {
                             return SizedBox(
-                                height: 300, width: 300,
-                                child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) async {
-                                  if(parcelController.isPickedUp!) {
-                                    parcelController.setPickupAddress(address, true);
-                                  }else {
-                                    ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
-                                    AddressModel a = AddressModel(
-                                      id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
-                                      address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
-                                      zoneIds: address.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
-                                    );
-                                    parcelController.setDestinationAddress(a);
-                                  }
-                                }),
+                              height: 300, width: 300,
+                              child: PickMapScreen(fromSignUp: false, canRoute: false, fromAddAddress: false, route:'', onPicked: (AddressModel address) async {
+
+                                ZoneResponseModel responseModel = await Get.find<LocationController>().getZone(address.latitude.toString(), address.longitude.toString(), false);
+
+                                AddressModel a = AddressModel(
+                                  id: address.id, addressType: address.addressType, contactPersonNumber: address.contactPersonNumber, contactPersonName: address.contactPersonName,
+                                  address: address.address, latitude: address.latitude, longitude: address.longitude, zoneId: responseModel.isSuccess ? responseModel.zoneIds[0] : 0,
+                                  zoneIds: address.zoneIds, method: address.method, streetNumber: address.streetNumber, house: address.house, floor: address.floor,
+                                );
+
+                                if(parcelController.isPickedUp!) {
+                                  parcelController.setPickupAddress(a, true);
+                                }else {
+                                  parcelController.setDestinationAddress(a);
+                                }
+                              }),
                             );
                           });
                         }else{
