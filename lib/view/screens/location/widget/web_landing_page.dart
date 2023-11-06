@@ -53,7 +53,9 @@ class _WebLandingPageState extends State<WebLandingPage> {
     super.initState();
 
     if(Get.find<SplashController>().moduleList == null) {
-      print('-------call from web landing page------------');
+      if (kDebugMode) {
+        print('-------call from web landing page------------');
+      }
       Get.find<SplashController>().getModules(headers: {'Content-Type': 'application/json; charset=UTF-8'});
     }
   }
@@ -162,7 +164,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                               onPressed: () async {
                                 Get.dialog(const CustomLoader(), barrierDismissible: false);
                                 _address = await Get.find<LocationController>().getCurrentLocation(true);
-                                _controller.text = _address!.address!;
+                                _controller.text = _address!.address ?? '';
                                 Get.back();
                               },
                               icon: Icon(Icons.my_location, color: Theme.of(context).primaryColor),
@@ -181,7 +183,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                             child: Row(children: [
                               const Icon(Icons.location_on),
                               Expanded(child: Text(
-                                suggestion.description!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                                suggestion.description ?? '', maxLines: 1, overflow: TextOverflow.ellipsis,
                                 style: Theme.of(context).textTheme.displayMedium!.copyWith(
                                   color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeLarge,
                                 ),
@@ -190,7 +192,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                           );
                         },
                         onSuggestionSelected: (PredictionModel suggestion) async {
-                          _controller.text = suggestion.description!;
+                          _controller.text = suggestion.description ?? '';
                           _address = await Get.find<LocationController>().setLocation(suggestion.placeId, suggestion.description, null);
                         },
                       )),
@@ -293,7 +295,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                         Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           const SizedBox(height: 80),
                           Text(
-                            splashController.moduleList![index].moduleName!,
+                            splashController.moduleList![index].moduleName ?? '',
                             style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault), textAlign: TextAlign.center,
                           ),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -374,13 +376,13 @@ class _WebLandingPageState extends State<WebLandingPage> {
               ),
               Column(children: [
                 Text(
-                  splashController.landingModel!.downloadUserAppTitle!, textAlign: TextAlign.center,
+                  splashController.landingModel!.downloadUserAppTitle ?? '', textAlign: TextAlign.center,
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text(
-                  splashController.landingModel!.downloadUserAppSubTitle!, textAlign: TextAlign.center,
+                  splashController.landingModel!.downloadUserAppSubTitle ?? '', textAlign: TextAlign.center,
                   style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -400,7 +402,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
 
                   splashController.landingModel != null && splashController.landingModel!.downloadUserAppLinks!.appleStoreUrlStatus == '1' ? InkWell(
                     onTap: () async {
-                      String url = splashController.landingModel!.downloadUserAppLinks!.appleStoreUrl!;
+                      String url = splashController.landingModel!.downloadUserAppLinks!.appleStoreUrl ?? '';
                       if(await canLaunchUrlString(url)){
                         launchUrlString(url);
                       }
@@ -426,7 +428,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
     for(int index=0; index < (splashController.landingModel != null && splashController.landingModel!.specialCriterias!.length > 4 ? 4 : splashController.landingModel!.specialCriterias!.length); index++) {
       chooseUsList.add(Expanded(child: Row(children: [
         Expanded(child: LandingCard(icon: '${splashController.landingModel!.baseUrls!.specialCriteriaImage}/${splashController.landingModel!.specialCriterias![index].image}',
-            title: splashController.landingModel!.specialCriterias![index].title!,
+            title: splashController.landingModel!.specialCriterias![index].title ?? '',
         )),
         SizedBox(width: index != splashController.landingModel!.specialCriterias!.length-1 ? 30 : 0),
       ])));
