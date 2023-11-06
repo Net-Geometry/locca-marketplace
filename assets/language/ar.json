@@ -792,7 +792,7 @@
   "my_wallet": "محفظتى",
   "earnings": "الأجر المكسوب",
   "open_store": "افتح المتجر",
-  "complete_registration_process_to_serve_as_delivery_man_in_this_platform": "إكمال عملية التسجيل للعمل كرجل توصيل في هذه المنصة",
+  "complete_registration_process_to_serve_as_delivery_man" : "أكمل عملية التسجيل للعمل كرجل توصيل",
   "upload_deliveryman_photo": "تحميل صورة مندوب التوصيل",
   "select_vehicle_type": "حدد نوع السيارة",
   "upload_identity_image": "تحميل صورة الهوية",

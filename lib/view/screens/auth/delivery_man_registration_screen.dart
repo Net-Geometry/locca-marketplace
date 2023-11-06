@@ -130,7 +130,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
             child: Column(children: [
               Text(
-                'complete_registration_process_to_serve_as_delivery_man_in_this_platform'.tr,
+                'complete_registration_process_to_serve_as_delivery_man'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
               ),
 
@@ -555,7 +555,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Text(
-                        'complete_registration_process_to_serve_as_delivery_man_in_this_platform'.tr,
+                        'complete_registration_process_to_serve_as_delivery_man'.tr,
                         style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
