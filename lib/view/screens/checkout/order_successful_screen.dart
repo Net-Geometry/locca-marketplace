@@ -80,7 +80,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
               }
             }
 
-            if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled') {
+            if (!success && !Get.isDialogOpen! && orderController.trackModel!.orderStatus != 'canceled' && Get.currentRoute.startsWith(RouteHelper.orderSuccess)) {
               Future.delayed(const Duration(seconds: 1), () {
                 Get.dialog(PaymentFailedDialog(orderID: orderId, isCashOnDelivery: _isCashOnDeliveryActive, orderAmount: total, maxCodOrderAmount: maximumCodOrderAmount, orderType: parcel ? 'parcel' : 'delivery'), barrierDismissible: false);
               });

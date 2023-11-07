@@ -749,13 +749,15 @@ class OrderController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       success = true;
       OrderModel? orderModel;
-      for(OrderModel order in _runningOrderModel!.orders!) {
-        if(order.id == orderID) {
-          orderModel = order;
-          break;
+      if(_runningOrderModel != null) {
+        for(OrderModel order in _runningOrderModel!.orders!) {
+          if(order.id == orderID) {
+            orderModel = order;
+            break;
+          }
         }
+        _runningOrderModel!.orders!.remove(orderModel);
       }
-      _runningOrderModel!.orders!.remove(orderModel);
       _showCancelled = true;
       showCustomSnackBar(response.body['message'], isError: false);
     } else {
