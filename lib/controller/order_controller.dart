@@ -587,7 +587,7 @@ class OrderController extends GetxController implements GetxService {
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
       }
-      Get.find<OrderController>().updateTips(-1, notify: false);
+      Get.find<OrderController>().updateTips(0, notify: false);
     }else {
       showCustomSnackBar(message);
     }
