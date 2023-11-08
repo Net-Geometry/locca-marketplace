@@ -140,9 +140,11 @@ class OrderController extends GetxController implements GetxService {
   List<OfflineMethodModel>? get offlineMethodList => _offlineMethodList;
   int get selectedOfflineBankIndex => _selectedOfflineBankIndex;
 
-  void selectOfflineBank(int index){
+  void selectOfflineBank(int index, {bool canUpdate = true}){
     _selectedOfflineBankIndex = index;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
   void setTotalAmount(double amount){
@@ -207,7 +209,7 @@ class OrderController extends GetxController implements GetxService {
     update();
   }
 
-  void changesMethod() {
+  void changesMethod({bool canUpdate = true}) {
     List<MethodInformations>? methodInformation = offlineMethodList![selectedOfflineBankIndex].methodInformations!;
 
     informationControllerList = [];
@@ -217,7 +219,9 @@ class OrderController extends GetxController implements GetxService {
       informationControllerList.add(TextEditingController());
       informationFocusList.add(FocusNode());
     }
-    update();
+    if(canUpdate) {
+      update();
+    }
 
   }
 

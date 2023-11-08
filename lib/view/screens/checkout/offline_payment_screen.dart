@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/body/place_order_body.dart';
 import 'package:sixam_mart/data/model/response/offline_method_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -48,6 +49,11 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
   }
 
   Future<void> initCall() async {
+    if(widget.forParcel) {
+      pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<ParcelController>().selectedOfflineBankIndex);
+      Get.find<OrderController>().selectOfflineBank(Get.find<ParcelController>().selectedOfflineBankIndex, canUpdate: false);
+      Get.find<OrderController>().changesMethod(canUpdate: false);
+    }
     if(Get.find<OrderController>().offlineMethodList == null){
       await Get.find<OrderController>().getOfflineMethodList();
     }
