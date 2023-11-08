@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
@@ -211,6 +212,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                               if(!Get.find<AuthController>().isGuestLoggedIn() && !Get.find<AuthController>().isLoggedIn()) {
                                 Get.find<AuthController>().guestLogin().then((response) {
                                   if(response.isSuccess) {
+                                    Get.find<UserController>().setForceFullyUserEmpty();
                                     Get.find<LocationController>().saveAddressAndNavigate(
                                       _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(Get.context),
                                     );

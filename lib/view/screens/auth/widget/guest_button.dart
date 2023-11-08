@@ -1,4 +1,5 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -18,6 +19,7 @@ class GuestButton extends StatelessWidget {
           onPressed: () {
             authController.guestLogin().then((response) {
               if(response.isSuccess) {
+                Get.find<UserController>().setForceFullyUserEmpty();
                 Navigator.pushReplacementNamed(context, RouteHelper.getInitialRoute());
               }
             });

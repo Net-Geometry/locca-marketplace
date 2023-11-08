@@ -1,6 +1,7 @@
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -179,6 +180,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                             print('---------from landing page..... 2');
                             Get.find<AuthController>().guestLogin().then((response) {
                               if(response.isSuccess) {
+                                Get.find<UserController>().setForceFullyUserEmpty();
                                 Get.back();
                                 locationController.saveAddressAndNavigate(
                                   address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),

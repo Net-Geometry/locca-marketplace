@@ -44,6 +44,10 @@ class UserController extends GetxController implements GetxService {
     return responseModel;
   }
 
+  void setForceFullyUserEmpty() {
+    _userInfoModel = null;
+  }
+
   Future<ResponseModel> updateUserInfo(UserInfoModel updateUserModel, String token) async {
     _isLoading = true;
     update();
