@@ -1130,5 +1130,6 @@
   "currently_no_recommended_store_available" : "Currently no recommended store available",
   "currently_no_recommended_restaurant_available" : "Currently no recommended restaurant available",
   "min_order_of" : "Min Order of",
-  "store_list" : "Store List"
+  "store_list" : "Store List",
+  "please_wait_until_refresh_complete" : "Please wait until refresh complete"
 }

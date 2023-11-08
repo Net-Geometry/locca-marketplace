@@ -1130,5 +1130,6 @@
   "currently_no_recommended_store_available" : "حاليًا لا يوجد متجر موصى به متاح",
   "currently_no_recommended_restaurant_available" : "حاليًا لا يوجد مطعم موصى به متاح",
   "min_order_of" : "الحد الأدنى لأمر",
-  "store_list" : "قائمة المتجر"
+  "store_list" : "قائمة المتجر",
+  "please_wait_until_refresh_complete" : "يرجى الانتظار حتى يتم الانتهاء من التحديث"
 }

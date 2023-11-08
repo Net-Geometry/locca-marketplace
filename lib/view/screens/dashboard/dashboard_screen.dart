@@ -13,6 +13,7 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_dialog.dart';
+import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/congratulation_dialogue.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
@@ -102,159 +103,167 @@ class DashboardScreenState extends State<DashboardScreen> {
   Widget build(BuildContext context) {
     final Size size = MediaQuery.of(context).size;
     bool keyboardVisible = MediaQuery.of(context).viewInsets.bottom != 0;
-    return WillPopScope(
-      onWillPop: () async {
-        if (_pageIndex != 0) {
-          _setPage(0);
-          return false;
-        } else {
-          if(!ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.module == null) {
-            Get.find<SplashController>().setModule(null);
-            return false;
-          }else {
-            if(_canExit) {
-              return true;
-            }else {
-              ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-                content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
-                behavior: SnackBarBehavior.floating,
-                backgroundColor: Colors.green,
-                duration: const Duration(seconds: 2),
-                margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-              ));
-              _canExit = true;
-              Timer(const Duration(seconds: 2), () {
-                _canExit = false;
-              });
+    return GetBuilder<SplashController>(
+      builder: (splashController) {
+        return WillPopScope(
+          onWillPop: () async {
+            if (_pageIndex != 0) {
+              _setPage(0);
               return false;
+            } else {
+              if(splashController.isRefreshing) {
+                showCustomSnackBar('please_wait_until_refresh_complete'.tr, isError: true);
+                return false;
+              }
+              if(!ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.module == null) {
+                Get.find<SplashController>().setModule(null);
+                return false;
+              }else {
+                if(_canExit) {
+                  return true;
+                }else {
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                    content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
+                    behavior: SnackBarBehavior.floating,
+                    backgroundColor: Colors.green,
+                    duration: const Duration(seconds: 2),
+                    margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                  ));
+                  _canExit = true;
+                  Timer(const Duration(seconds: 2), () {
+                    _canExit = false;
+                  });
+                  return false;
+                }
+              }
             }
-          }
-        }
-      },
-      child: GetBuilder<OrderController>(
-        builder: (orderController) {
-          List<OrderModel> runningOrder = orderController.runningOrderModel != null ? orderController.runningOrderModel!.orders! : [];
+          },
+          child: GetBuilder<OrderController>(
+            builder: (orderController) {
+              List<OrderModel> runningOrder = orderController.runningOrderModel != null ? orderController.runningOrderModel!.orders! : [];
 
-          List<OrderModel> reversOrder =  List.from(runningOrder.reversed);
+              List<OrderModel> reversOrder =  List.from(runningOrder.reversed);
 
-          return Scaffold(
-            key: _scaffoldKey,
-            body: ExpandableBottomSheet(
-              background: Stack(children: [
-                PageView.builder(
-                    controller: _pageController,
-                    itemCount: _screens.length,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return _screens[index];
-                    },
-                  ),
+              return Scaffold(
+                key: _scaffoldKey,
+                body: ExpandableBottomSheet(
+                  background: Stack(children: [
+                    PageView.builder(
+                        controller: _pageController,
+                        itemCount: _screens.length,
+                        physics: const NeverScrollableScrollPhysics(),
+                        itemBuilder: (context, index) {
+                          return _screens[index];
+                        },
+                      ),
 
-                  ResponsiveHelper.isDesktop(context) || keyboardVisible ? const SizedBox() : Align(
-                    alignment: Alignment.bottomCenter,
-                    child: GetBuilder<SplashController>(
-                      builder: (splashController) {
-                        bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
+                      ResponsiveHelper.isDesktop(context) || keyboardVisible ? const SizedBox() : Align(
+                        alignment: Alignment.bottomCenter,
+                        child: GetBuilder<SplashController>(
+                          builder: (splashController) {
+                            bool isParcel = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isParcel!;
 
-                        _screens = [
-                          const HomeScreen(),
-                          isParcel ? const ConversationScreen(fromNavBar: true) : const FavouriteScreen(),
-                          const SizedBox(),
-                          const OrderScreen(),
-                          const MenuScreenNew()
-                        ];
-                        return SizedBox(
-                          width: size.width, height: GetPlatform.isIOS ? 95 : 80,
-                          child: Stack(children: [
-                            CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
+                            _screens = [
+                              const HomeScreen(),
+                              isParcel ? const ConversationScreen(fromNavBar: true) : const FavouriteScreen(),
+                              const SizedBox(),
+                              const OrderScreen(),
+                              const MenuScreenNew()
+                            ];
+                            return SizedBox(
+                              width: size.width, height: GetPlatform.isIOS ? 95 : 80,
+                              child: Stack(children: [
+                                CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
 
-                            Center(
-                              heightFactor: 0.6,
-                              child: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
-                                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Container(
-                                  width: 60, height: 60,
-                                  decoration: BoxDecoration(
-                                    border: Border.all(color: Theme.of(context).primaryColor, width: 2),
-                                    borderRadius: BorderRadius.circular(30),
+                                Center(
+                                  heightFactor: 0.6,
+                                  child: ResponsiveHelper.isDesktop(context) ? null : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? null
+                                    : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Container(
+                                      width: 60, height: 60,
+                                      decoration: BoxDecoration(
+                                        border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+                                        borderRadius: BorderRadius.circular(30),
+                                      ),
+                                      margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
+                                      child: FloatingActionButton(
+                                        backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                                        onPressed: () {
+                                          if(isParcel) {
+                                            showModalBottomSheet(
+                                              context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
+                                              builder: (con) => ParcelBottomSheet(parcelCategoryList: Get.find<ParcelController>().parcelCategoryList),
+                                            );
+                                          } else {
+                                            Get.toNamed(RouteHelper.getCartRoute());
+                                          }
+                                        },
+                                        elevation: 5,
+                                        child: isParcel
+                                            ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).primaryColor)
+                                            : CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).primaryColor, size: 30),
+                                      ),
                                   ),
-                                  margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
-                                  child: FloatingActionButton(
-                                    backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
-                                    onPressed: () {
-                                      if(isParcel) {
-                                        showModalBottomSheet(
-                                          context: context, isScrollControlled: true, backgroundColor: Colors.transparent,
-                                          builder: (con) => ParcelBottomSheet(parcelCategoryList: Get.find<ParcelController>().parcelCategoryList),
-                                        );
-                                      } else {
-                                        Get.toNamed(RouteHelper.getCartRoute());
-                                      }
-                                    },
-                                    elevation: 5,
-                                    child: isParcel
-                                        ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).primaryColor)
-                                        : CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).primaryColor, size: 30),
+                                ),
+                                ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
+                                : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Center(
+                                  child: Container(
+                                      margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                                      width: size.width, height: 85,
+                                      child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
+                                        BottomNavItem(title: 'home'.tr, iconData: CupertinoIcons.house_alt_fill, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
+                                        BottomNavItem(title: isParcel ? 'chat'.tr : 'favourite'.tr, iconData: isParcel ? CupertinoIcons.bubble_left_bubble_right_fill : CupertinoIcons.heart_fill, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+                                        Container(width: size.width * 0.2),
+                                        BottomNavItem(title: 'orders'.tr, iconData: CupertinoIcons.bag_fill, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
+                                        BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                                      ]),
                                   ),
+                                ),
+                              ],
                               ),
-                            ),
-                            ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
-                            : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Center(
-                              child: Container(
-                                  margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                                  width: size.width, height: 85,
-                                  child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                                    BottomNavItem(title: 'home'.tr, iconData: CupertinoIcons.house_alt_fill, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-                                    BottomNavItem(title: isParcel ? 'chat'.tr : 'favourite'.tr, iconData: isParcel ? CupertinoIcons.bubble_left_bubble_right_fill : CupertinoIcons.heart_fill, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
-                                    Container(width: size.width * 0.2),
-                                    BottomNavItem(title: 'orders'.tr, iconData: CupertinoIcons.bag_fill, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                                    BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
-                                  ]),
-                              ),
-                            ),
-                          ],
-                          ),
-                        );
+                            );
+                          }
+                        ),
+                      ),
+                    ]),
+
+                  persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : 100 ,
+
+                  onIsContractedCallback: () {
+                    if(!orderController.showOneOrder) {
+                      orderController.showOrders();
+                    }
+                  },
+                  onIsExtendedCallback: () {
+                    if(orderController.showOneOrder) {
+                      orderController.showOrders();
+                    }
+                  },
+
+                  enableToggle: true,
+
+                  expandableContent: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active && !ResponsiveHelper.isDesktop(context)) ?  const SizedBox()
+                  : (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
+                  || orderController.runningOrderModel!.orders!.isEmpty || !orderController.showBottomSheet) ? const SizedBox()
+                  : Dismissible(
+                    key: UniqueKey(),
+                    onDismissed: (direction) {
+                      if(orderController.showBottomSheet){
+                        orderController.showRunningOrders();
                       }
-                    ),
+                    },
+                    child: RunningOrderViewWidget(reversOrder: reversOrder, onOrderTap: () {
+                      _setPage(3);
+                      if(orderController.showBottomSheet){
+                        orderController.showRunningOrders();
+                      }
+                    }),
                   ),
-                ]),
-
-              persistentContentHeight: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? 0 : 100 ,
-
-              onIsContractedCallback: () {
-                if(!orderController.showOneOrder) {
-                  orderController.showOrders();
-                }
-              },
-              onIsExtendedCallback: () {
-                if(orderController.showOneOrder) {
-                  orderController.showOrders();
-                }
-              },
-
-              enableToggle: true,
-
-              expandableContent: (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active && !ResponsiveHelper.isDesktop(context)) ?  const SizedBox()
-              : (ResponsiveHelper.isDesktop(context) || !_isLogin || orderController.runningOrderModel == null
-              || orderController.runningOrderModel!.orders!.isEmpty || !orderController.showBottomSheet) ? const SizedBox()
-              : Dismissible(
-                key: UniqueKey(),
-                onDismissed: (direction) {
-                  if(orderController.showBottomSheet){
-                    orderController.showRunningOrders();
-                  }
-                },
-                child: RunningOrderViewWidget(reversOrder: reversOrder, onOrderTap: () {
-                  _setPage(3);
-                  if(orderController.showBottomSheet){
-                    orderController.showRunningOrders();
-                  }
-                }),
-              ),
-            ),
-          );
-        }
-      ),
+                ),
+              );
+            }
+          ),
+        );
+      }
     );
   }
 

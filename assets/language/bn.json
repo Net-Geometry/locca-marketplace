@@ -1130,5 +1130,6 @@
   "currently_no_recommended_store_available" : "বর্তমানে কোনও প্রস্তাবিত দোকান উপলব্ধ নেই",
   "currently_no_recommended_restaurant_available" : "বর্তমানে কোনও প্রস্তাবিত রেস্টুরেন্ট উপলব্ধ নেই",
   "min_order_of" : "ন্যূনতম আদেশ",
-  "store_list" : "স্টোর লিস্ট"
+  "store_list" : "স্টোর লিস্ট",
+  "please_wait_until_refresh_complete" : "দয়া করে রিফ্রেশ সম্পূর্ণ হওয়া পর্যন্ত অপেক্ষা করুন"
 }

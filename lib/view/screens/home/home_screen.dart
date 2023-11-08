@@ -133,6 +133,7 @@ class _HomeScreenState extends State<HomeScreen> {
         body: /*isTaxiBooking ? const RiderHomeScreen() :*/ isParcel ? const ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
+              splashController.setRefreshing(true);
               if(Get.find<SplashController>().module != null) {
                 await Get.find<LocationController>().syncZoneData();
                 await Get.find<BannerController>().getBannerList(true);
@@ -170,6 +171,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 }
                 await Get.find<StoreController>().getFeaturedStoreList();
               }
+              splashController.setRefreshing(false);
             },
             child: ResponsiveHelper.isDesktop(context) ? WebNewHomeScreen(
               scrollController: _scrollController,
