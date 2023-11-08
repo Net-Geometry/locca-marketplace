@@ -966,6 +966,8 @@ class OrderController extends GetxController implements GetxService {
     }
   }
 
+
+
   // void placeOrder() {
   //   orderController.placeOrder(PlaceOrderBody(
   //     cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: orderController.distance,

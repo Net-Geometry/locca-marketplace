@@ -117,4 +117,9 @@ class UserController extends GetxController implements GetxService {
     }
   }
 
+  void clearUserInfo() {
+    _userInfoModel = null;
+    update();
+  }
+
 }
