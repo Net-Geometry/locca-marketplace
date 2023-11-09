@@ -268,7 +268,9 @@ class CheckoutHelper {
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
-          discount = discount + calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
+          if(disType == 'percent') {
+            discount = discount + calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
+          }
         } else {
           String variationType = '';
           double variationPrice = 0;
