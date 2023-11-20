@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
+  useMaterial3: false,
   fontFamily: AppConstants.fontFamily,
   primaryColor: color,
   secondaryHeaderColor: const Color(0xFF009f67),
