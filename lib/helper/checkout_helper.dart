@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
@@ -400,7 +402,7 @@ class CheckoutHelper {
         charge = charge + parcelController.extraCharge!;
       }
 
-      if (zoneData!.increaseDeliveryFeeStatus == 1) {
+      if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {
         charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
       }
     }
