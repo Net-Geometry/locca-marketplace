@@ -174,7 +174,7 @@ class Store {
     slug = json['slug'];
     announcementActive = json['announcement'] == 1;
     announcementMessage = json['announcement_message'];
-    itemCount = json['items_count'];
+    itemCount = json['total_items'];
     if (json['items'] != null) {
       items = <Items>[];
       json['items'].forEach((v) {
@@ -230,7 +230,7 @@ class Store {
     data['slug'] = slug;
     data['announcement'] = announcementActive;
     data['announcement_message'] = announcementMessage;
-    data['items_count'] = itemCount;
+    data['total_items'] = itemCount;
     if (items != null) {
       data['items'] = items!.map((v) => v.toJson()).toList();
     }
