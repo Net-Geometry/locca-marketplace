@@ -87,7 +87,6 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
             const SizedBox(height: Dimensions.paddingSizeSmall),
 
             CustomTextField(
-
               titleText: "please_maintain_the_hygine".tr,
               maxLines: 3,
               controller: parcelController.customNoteController,

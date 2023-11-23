@@ -198,7 +198,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                             InkWell(
                               onTap: () {
-                                showModalBottomSheet(
+                                ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
                                   isScrollControlled: true, useRootNavigator: true, context: context,
                                   backgroundColor: Colors.white,
                                   shape: const RoundedRectangleBorder(
@@ -209,6 +209,16 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                       constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250),
                                       child: const DeliveryInstructionBottomSheet(),
                                     );
+                                  },
+                                ) : showDialog(context: context,
+                                  builder: (context) {
+                                  return Dialog(
+                                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250, maxWidth: 500),
+                                      child: const DeliveryInstructionBottomSheet(),
+                                    ),
+                                  );
                                   },
                                 );
                               },
