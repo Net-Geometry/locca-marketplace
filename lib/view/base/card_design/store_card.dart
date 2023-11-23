@@ -118,7 +118,7 @@ class StoreCard extends StatelessWidget {
                           ),
                         ),
 
-                      ]) : Text('${store.items?.length}' ' ' 'items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
+                      ]) : Text('${store.itemCount}' ' ' 'items'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor)),
 
                     ]),
                   ),

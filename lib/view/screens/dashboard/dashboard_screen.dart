@@ -207,15 +207,14 @@ class DashboardScreenState extends State<DashboardScreen> {
                                         elevation: 0,
                                         child: isParcel
                                             ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor)
-                                            : CartWidget(color: Theme.of(context).cardColor, size: 30),
+                                            : CartWidget(color: Theme.of(context).cardColor, size: 22),
                                       ),
                                   ),
                                 ),
 
                                 ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
                                 : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Center(
-                                  child: Container(
-                                      // margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                                  child: SizedBox(
                                       width: size.width, height: 80,
                                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
                                         BottomNavItem(

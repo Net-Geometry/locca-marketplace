@@ -318,13 +318,13 @@ class _HomeScreenState extends State<HomeScreen> {
                       GetBuilder<StoreController>(builder: (storeController) {
                         return PaginatedListView(
                           scrollController: _scrollController,
-                          totalSize: storeController.storeModel != null ? storeController.storeModel!.totalSize : null,
-                          offset: storeController.storeModel != null ? storeController.storeModel!.offset : null,
+                          totalSize: storeController.storeModel?.totalSize,
+                          offset: storeController.storeModel?.offset,
                           onPaginate: (int? offset) async => await storeController.getStoreList(offset!, false),
                           itemView: ItemsView(
                             isStore: true, items: null,
                             isFoodOrGrocery: (isFood || isGrocery),
-                            stores: storeController.storeModel != null ? storeController.storeModel!.stores : null,
+                            stores: storeController.storeModel?.stores,
                             padding: EdgeInsets.symmetric(
                               horizontal: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall,
                               vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeDefault,

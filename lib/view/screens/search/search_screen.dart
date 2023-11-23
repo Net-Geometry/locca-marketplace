@@ -155,7 +155,14 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                   onSubmit: (text) => _actionSearch(true, _searchController.text.trim(), false),
                 )),
                 CustomButton(
-                  onPressed: () => searchController.isSearchMode ? Get.back() : searchController.setSearchMode(true),
+                  onPressed: () {
+                    if(searchController.isSearchMode) {
+                      Get.back();
+                    } else {
+                      searchController.setSearchMode(true);
+                      searchController.setStore(false);
+                    }
+                  },
                   buttonText: 'cancel'.tr,
                   transparent: true,
                   width: 80,
