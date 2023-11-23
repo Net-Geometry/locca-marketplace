@@ -553,6 +553,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   }
 
   Widget _bottomButton(ParcelController parcelController, double charge) {
+
+    bool isInstructionSelected = parcelController.instructionSelectedIndex != -1;
+    bool isCustomNote = parcelController.customNoteController.text.isNotEmpty;
+
     return CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
       isLoading: parcelController.isLoading,
@@ -580,9 +584,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
-            cutlery: 0, unavailableItemNote: '', deliveryInstruction: (parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction ?? '') + (parcelController.customNoteController.text ?? ''), partialPayment: 0,
-            guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
-            isBuyNow: 0, guestEmail: null,
+            cutlery: 0, unavailableItemNote: '',
+            deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNoteController.text})" : '') : (isCustomNote ? parcelController.customNoteController.text : '')),
+            partialPayment: 0, guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0, isBuyNow: 0, guestEmail: null,
           );
 
           if(parcelController.paymentIndex == 3) {
