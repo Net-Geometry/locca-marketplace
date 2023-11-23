@@ -258,6 +258,7 @@ class Images {
   static const String weather = 'assets/image/weather.png';
   static const String foodModuleBannerBg = 'assets/image/food_module_banner_bg.png';
   static const String shopModuleBannerBg = 'assets/image/shop_module_banner_bg.png';
+  static const String parcelInstructionIcon = 'assets/image/parcel_instruction_icon.png';
   static const String homeUnselect = 'assets/image/home_unselect.png';
   static const String homeSelect = 'assets/image/home_select.png';
   static const String favouriteUnselect = 'assets/image/favourite_unselect.png';
