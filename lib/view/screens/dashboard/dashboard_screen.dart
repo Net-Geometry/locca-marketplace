@@ -172,7 +172,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                               const MenuScreenNew()
                             ];
                             return Container(
-                              width: size.width, height: GetPlatform.isIOS ? 80 : 80,
+                              width: size.width, height: GetPlatform.isIOS ? 80 : 65,
                               decoration: BoxDecoration(
                                 color: Theme.of(context).cardColor,
                                 borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
@@ -189,9 +189,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                                       decoration: BoxDecoration(
                                         border: Border.all(color: Theme.of(context).cardColor, width: 5),
                                         borderRadius: BorderRadius.circular(30),
-                                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 5, offset: const Offset(0, -5))]
+                                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 2, offset: const Offset(0, -2), spreadRadius: 0)]
                                       ),
-                                      margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
+                                      // margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
                                       child: FloatingActionButton(
                                         backgroundColor: Theme.of(context).primaryColor,
                                         onPressed: () {
