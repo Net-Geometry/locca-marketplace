@@ -1131,5 +1131,10 @@
   "currently_no_recommended_restaurant_available" : "Currently no recommended restaurant available",
   "min_order_of" : "Min Order of",
   "store_list" : "Store List",
-  "please_wait_until_refresh_complete" : "Please wait until refresh complete"
+  "please_wait_until_refresh_complete" : "Please wait until refresh complete",
+
+  "choose_delivery_instructions" : "Choose Delivery Instructions",
+  "or" : "Or",
+  "add_custom_note" : "Add Custom Note",
+  "please_maintain_the_hygine" : "Please maintain the hygine"
 }

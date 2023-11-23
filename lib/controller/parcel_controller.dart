@@ -1,4 +1,5 @@
 
+import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -6,6 +7,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/data/model/response/parcel_instruction_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/video_content_model.dart';
 import 'package:sixam_mart/data/model/response/why_choose_model.dart';
@@ -33,6 +35,9 @@ class ParcelController extends GetxController implements GetxService {
   WhyChooseModel? _whyChooseDetails;
   VideoContentModel? _videoContentDetails;
   int _selectedOfflineBankIndex = 0;
+  List<Data>? _parcelInstructionList;
+  int _instructionSelectedIndex = -1;
+  final TextEditingController _customNoteController = TextEditingController();
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -50,6 +55,9 @@ class ParcelController extends GetxController implements GetxService {
   WhyChooseModel? get whyChooseDetails => _whyChooseDetails;
   VideoContentModel? get videoContentDetails => _videoContentDetails;
   int get selectedOfflineBankIndex => _selectedOfflineBankIndex;
+  List<Data>? get parcelInstructionList => _parcelInstructionList;
+  int get instructionSelectedIndex => _instructionSelectedIndex;
+  TextEditingController get customNoteController => _customNoteController;
 
   void selectOfflineBank(int index){
     _selectedOfflineBankIndex = index;
@@ -198,6 +206,30 @@ class ParcelController extends GetxController implements GetxService {
     if(canUpdate) {
       update();
     }
+  }
+
+  Future<void> getParcelInstruction() async {
+    _parcelInstructionList = null;
+    Response response = await parcelRepo.getParcelInstruction(1);
+    if(response.statusCode == 200) {
+      _parcelInstructionList = [];
+      _parcelInstructionList!.addAll(ParcelInstructionModel.fromJson(response.body).data!);
+    }else {
+      ApiChecker.checkApi(response);
+    }
+    update();
+  }
+
+  void setInstructionSelectedIndex(int index, {bool notify = true}) {
+    _instructionSelectedIndex = index;
+    if(notify) {
+      update();
+    }
+  }
+
+  void setCustomNoteController(String customNote) {
+    _customNoteController.text = customNote;
+    update();
   }
 
 }

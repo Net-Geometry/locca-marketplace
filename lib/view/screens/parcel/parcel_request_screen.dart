@@ -1,3 +1,5 @@
+import 'package:dotted_border/dotted_border.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
@@ -31,6 +33,7 @@ import 'package:sixam_mart/view/screens/checkout/widget/offline_payment_button.d
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/tips_widget.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/card_widget.dart';
+import 'package:sixam_mart/view/screens/parcel/widget/delivery_instruction_bottom_sheet.dart';
 import 'package:sixam_mart/view/screens/parcel/widget/details_widget.dart';
 
 class ParcelRequestScreen extends StatefulWidget {
@@ -79,11 +82,15 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       Get.find<OrderController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
+
+      Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: false);
+      Get.find<ParcelController>().customNoteController.text = '';
   }
 
   @override
   Widget build(BuildContext context) {
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_request'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -110,32 +117,43 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                   padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                    CardWidget(child: Row(children: [
-
-                      Container(
-                        height: 50, width: 50, alignment: Alignment.center,
+                    DottedBorder(
+                      color: Theme.of(context).disabledColor,
+                      strokeWidth: 1.5,
+                      dashPattern: const [5, 5],
+                      borderType: BorderType.RRect,
+                      radius: const Radius.circular(Dimensions.radiusDefault),
+                      child: Container(
                         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                        decoration: BoxDecoration(color: Theme.of(context).primaryColor.withOpacity(0.3), shape: BoxShape.circle),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                          child: CustomImage(
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
-                                '/${widget.parcelCategory.image}',
-                            height: 40, width: 40,
+                        decoration: BoxDecoration(
+                          color: Theme.of(context).cardColor,
+                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                        ),
+                        child: Row(children: [
+
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(200),
+                            child: CustomImage(
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
+                                  '/${widget.parcelCategory.image}',
+                              height: 60, width: 60,
+                            ),
                           ),
-                        ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                            Text(widget.parcelCategory.name!, style: robotoBold.copyWith(color: Theme.of(context).primaryColor)),
+                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                            Text(
+                              widget.parcelCategory.description!, maxLines: 1, overflow: TextOverflow.ellipsis,
+                              style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                            ),
+                          ])),
+
+                        ]),
                       ),
-                      const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text(widget.parcelCategory.name!, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                        Text(
-                          widget.parcelCategory.description!, maxLines: 1, overflow: TextOverflow.ellipsis,
-                          style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
-                        ),
-                      ])),
-
-                    ])),
+                    ),
                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
                     CardWidget(child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
@@ -169,7 +187,80 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         ]),
                       ]))
                     ])),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
+
+                    CardWidget(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                        child: Column(children: [
+                          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                            Text("add_more_delivery_instruction".tr, style: robotoMedium.copyWith(fontWeight: FontWeight.w600)),
+
+                            InkWell(
+                              onTap: () {
+                                showModalBottomSheet(
+                                  isScrollControlled: true, useRootNavigator: true, context: context,
+                                  backgroundColor: Colors.white,
+                                  shape: const RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+                                  ),
+                                  builder: (context) {
+                                    return ConstrainedBox(
+                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250),
+                                      child: const DeliveryInstructionBottomSheet(),
+                                    );
+                                  },
+                                );
+                              },
+                              child: const Padding(
+                                padding: EdgeInsets.only(left: Dimensions.paddingSizeDefault),
+                                child: Icon(CupertinoIcons.add, size: 20),
+                              ),
+                            ),
+                          ]),
+                          SizedBox(height: parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+
+                          (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? Row(children: [
+
+                            Image.asset(Images.parcelInstructionIcon, height: 30, width: 30),
+                            const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                            Flexible(
+                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+
+                                parcelController.instructionSelectedIndex != -1 ? Row(
+                                  children: [
+                                    Flexible(
+                                      child: Text(
+                                        parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction!,
+                                        style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                    const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                    InkWell(
+                                      onTap: () {
+                                        parcelController.setInstructionSelectedIndex(-1, notify: false);
+                                        parcelController.setCustomNoteController('');
+                                      },
+                                      child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),
+                                    ),
+                                  ],
+                                ) : const SizedBox(),
+
+                                parcelController.customNoteController.text.isNotEmpty ? Text(
+                                  parcelController.customNoteController.text,
+                                  style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
+                                ) : const SizedBox(),
+
+                              ]),
+                            ),
+                          ]) : const SizedBox(),
+
+                        ]),
+                      ),
+                    ),
+                    const SizedBox(height: Dimensions.paddingSizeDefault),
 
                     (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
                     GetBuilder<OrderController>(builder: (orderController) {
@@ -321,9 +412,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                           onTap: () => parcelController.setPaymentIndex(0, true),
                         ),
                       ) : const SizedBox(),
-                      SizedBox(width: (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && parcelController.payerIndex == 0) ? Dimensions.paddingSizeLarge : 0),
+                      SizedBox(width: (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && parcelController.payerIndex == 0 && !isGuestLoggedIn) ? Dimensions.paddingSizeLarge : 0),
 
-                      (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && parcelController.payerIndex == 0) ? Expanded(
+                      (Get.find<SplashController>().configModel!.customerWalletStatus == 1 && parcelController.payerIndex == 0 && !isGuestLoggedIn) ? Expanded(
                         child: PaymentButton(
                           icon: Images.wallet,
                           title: 'wallet_payment'.tr,
@@ -489,7 +580,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             floor: widget.pickedUpAddress.floor ?? '',
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
-            cutlery: 0, unavailableItemNote: '', deliveryInstruction: '', partialPayment: 0,
+            cutlery: 0, unavailableItemNote: '', deliveryInstruction: (parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction ?? '') + (parcelController.customNoteController.text ?? ''), partialPayment: 0,
             guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
             isBuyNow: 0, guestEmail: null,
           );

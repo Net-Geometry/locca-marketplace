@@ -132,6 +132,7 @@ class AppConstants {
   static const String flashSaleProductsUri = '/api/v1/flash-sales/items';
   static const String featuredCategoriesItemsUri = '/api/v1/categories/featured/items';
   static const String recommendedStoreUri = '/api/v1/stores/recommended';
+  static const String parcelInstructionUri = '/api/v1/customer/order/parcel-instructions';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

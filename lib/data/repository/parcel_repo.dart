@@ -18,10 +18,13 @@ class ParcelRepo {
     return await apiClient.getData(AppConstants.whyChooseUri);
   }
 
-  //get video content uri
+  ///get video content uri
   Future<Response> getVideoContentDetails() async {
     return await apiClient.getData(AppConstants.videoContentUri);
   }
 
+  Future<Response> getParcelInstruction(int offset) async {
+    return await apiClient.getData('${AppConstants.parcelInstructionUri}?limit=10&offset=$offset');
+  }
 
 }
