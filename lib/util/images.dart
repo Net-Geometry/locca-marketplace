@@ -258,4 +258,13 @@ class Images {
   static const String weather = 'assets/image/weather.png';
   static const String foodModuleBannerBg = 'assets/image/food_module_banner_bg.png';
   static const String shopModuleBannerBg = 'assets/image/shop_module_banner_bg.png';
+  static const String homeUnselect = 'assets/image/home_unselect.png';
+  static const String homeSelect = 'assets/image/home_select.png';
+  static const String favouriteUnselect = 'assets/image/favourite_unselect.png';
+  static const String favouriteSelect = 'assets/image/favourite_select.png';
+  static const String orderUnselect = 'assets/image/order_unselect.png';
+  static const String orderSelect = 'assets/image/order_select.png';
+  static const String menu = 'assets/image/menu.png';
+  static const String messageUnselect = 'assets/image/message_unselect.png';
+  static const String messageSelect = 'assets/image/message_select.png';
 }

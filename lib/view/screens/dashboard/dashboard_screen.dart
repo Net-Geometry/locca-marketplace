@@ -11,6 +11,7 @@ import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -170,10 +171,15 @@ class DashboardScreenState extends State<DashboardScreen> {
                               const OrderScreen(),
                               const MenuScreenNew()
                             ];
-                            return SizedBox(
-                              width: size.width, height: GetPlatform.isIOS ? 95 : 80,
+                            return Container(
+                              width: size.width, height: GetPlatform.isIOS ? 80 : 80,
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: const BorderRadius.vertical(top: Radius.circular(Dimensions.radiusLarge)),
+                                  boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 5)],
+                              ),
                               child: Stack(children: [
-                                CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
+                                // CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
 
                                 Center(
                                   heightFactor: 0.6,
@@ -181,12 +187,13 @@ class DashboardScreenState extends State<DashboardScreen> {
                                     : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Container(
                                       width: 60, height: 60,
                                       decoration: BoxDecoration(
-                                        border: Border.all(color: Theme.of(context).primaryColor, width: 2),
+                                        border: Border.all(color: Theme.of(context).cardColor, width: 5),
                                         borderRadius: BorderRadius.circular(30),
+                                        boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 5, offset: const Offset(0, -5))]
                                       ),
                                       margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
                                       child: FloatingActionButton(
-                                        backgroundColor: _pageIndex == 2 ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
+                                        backgroundColor: Theme.of(context).primaryColor,
                                         onPressed: () {
                                           if(isParcel) {
                                             showModalBottomSheet(
@@ -197,24 +204,40 @@ class DashboardScreenState extends State<DashboardScreen> {
                                             Get.toNamed(RouteHelper.getCartRoute());
                                           }
                                         },
-                                        elevation: 5,
+                                        elevation: 0,
                                         child: isParcel
-                                            ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).primaryColor)
-                                            : CartWidget(color: _pageIndex == 2 ? Theme.of(context).cardColor : Theme.of(context).primaryColor, size: 30),
+                                            ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor)
+                                            : CartWidget(color: Theme.of(context).cardColor, size: 30),
                                       ),
                                   ),
                                 ),
+
                                 ResponsiveHelper.isDesktop(context) ? const SizedBox() : (widget.fromSplash && Get.find<LocationController>().showLocationSuggestion && active) ? const SizedBox()
                                 : (orderController.showBottomSheet && orderController.runningOrderModel != null && orderController.runningOrderModel!.orders!.isNotEmpty && _isLogin) ? const SizedBox() : Center(
                                   child: Container(
-                                      margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                                      width: size.width, height: 85,
+                                      // margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                                      width: size.width, height: 80,
                                       child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-                                        BottomNavItem(title: 'home'.tr, iconData: CupertinoIcons.house_alt_fill, isSelected: _pageIndex == 0, onTap: () => _setPage(0)),
-                                        BottomNavItem(title: isParcel ? 'chat'.tr : 'favourite'.tr, iconData: isParcel ? CupertinoIcons.bubble_left_bubble_right_fill : CupertinoIcons.heart_fill, isSelected: _pageIndex == 1, onTap: () => _setPage(1)),
+                                        BottomNavItem(
+                                          title: 'home'.tr, selectedIcon: Images.homeSelect,
+                                          unSelectedIcon: Images.homeUnselect, isSelected: _pageIndex == 0,
+                                          onTap: () => _setPage(0),
+                                        ),
+                                        BottomNavItem(
+                                          title: isParcel ? 'chat'.tr : 'favourite'.tr,
+                                          selectedIcon: isParcel ? Images.messageSelect : Images.favouriteSelect,
+                                          unSelectedIcon: isParcel ? Images.messageUnselect : Images.favouriteUnselect,
+                                          isSelected: _pageIndex == 1, onTap: () => _setPage(1),
+                                        ),
                                         Container(width: size.width * 0.2),
-                                        BottomNavItem(title: 'orders'.tr, iconData: CupertinoIcons.bag_fill, isSelected: _pageIndex == 3, onTap: () => _setPage(3)),
-                                        BottomNavItem(title: 'menu'.tr, iconData: Icons.menu, isSelected: _pageIndex == 4, onTap: () => _setPage(4)),
+                                        BottomNavItem(
+                                          title: 'orders'.tr, selectedIcon: Images.orderSelect, unSelectedIcon: Images.orderUnselect,
+                                          isSelected: _pageIndex == 3, onTap: () => _setPage(3),
+                                        ),
+                                        BottomNavItem(
+                                          title: 'menu'.tr, selectedIcon: Images.menu, unSelectedIcon: Images.menu,
+                                          isSelected: _pageIndex == 4, onTap: () => _setPage(4),
+                                        ),
                                       ]),
                                   ),
                                 ),

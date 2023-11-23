@@ -5,11 +5,12 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class BottomNavItem extends StatelessWidget {
-  final IconData iconData;
+  final String selectedIcon;
+  final String unSelectedIcon;
   final String title;
   final Function? onTap;
   final bool isSelected;
-  const BottomNavItem({Key? key, required this.iconData, this.onTap, this.isSelected = false, required this.title}) : super(key: key);
+  const BottomNavItem({Key? key, this.onTap, this.isSelected = false, required this.title, required this.selectedIcon, required this.unSelectedIcon}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,19 +19,19 @@ class BottomNavItem extends StatelessWidget {
         onTap: onTap as void Function()?,
         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
-          Icon(iconData,
-            color: isSelected ? Theme.of(context).cardColor
-                : Colors.white54,
-            size: 25,
+          Image.asset(
+            isSelected ? selectedIcon : unSelectedIcon, height: 25, width: 25,
+            color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color!,
           ),
+
           SizedBox(height: isSelected ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall),
 
-          isSelected ? Text(
+          Text(
             title,
-            style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).disabledColor.withOpacity(0.8), fontSize: 12),
-          ): const SizedBox(),
-          ],
-        ),
+            style: robotoRegular.copyWith(color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color!, fontSize: 12),
+          ),
+
+        ]),
       ),
     );
   }
