@@ -38,8 +38,8 @@ class ParcelController extends GetxController implements GetxService {
   List<Data>? _parcelInstructionList;
   int _instructionSelectedIndex = -1;
   final TextEditingController _customNoteController = TextEditingController();
-  String? customNote;
-  int? selectedIndexNote = -1;
+  String _customNote = '';
+  int _selectedIndexNote = -1;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -60,6 +60,8 @@ class ParcelController extends GetxController implements GetxService {
   List<Data>? get parcelInstructionList => _parcelInstructionList;
   int get instructionSelectedIndex => _instructionSelectedIndex;
   TextEditingController get customNoteController => _customNoteController;
+  String? get customNote => _customNote;
+  int? get selectedIndexNote => _selectedIndexNote;
 
   void selectOfflineBank(int index){
     _selectedOfflineBankIndex = index;
@@ -238,10 +240,10 @@ class ParcelController extends GetxController implements GetxService {
 
   void setCustomNote(String? customNoteText) {
     if (customNoteText != null && customNoteText.isNotEmpty) {
-      customNote = customNoteText;
+      _customNote = customNoteText;
       update();
     }else {
-      customNote = _customNoteController.text;
+      _customNote = _customNoteController.text;
     }
     if(customNoteText == null) {
       update();
@@ -250,9 +252,9 @@ class ParcelController extends GetxController implements GetxService {
 
   void setSelectedIndex(int? index) {
     if(index != null) {
-      selectedIndexNote = index;
+      _selectedIndexNote = index;
     }else{
-      selectedIndexNote = _instructionSelectedIndex;
+      _selectedIndexNote = _instructionSelectedIndex;
     }
     if(index == null) {
       update();

@@ -83,10 +83,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
 
-    Get.find<ParcelController>().setSelectedIndex(-1);
-    Get.find<ParcelController>().setCustomNote('');
     Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: false);
     Get.find<ParcelController>().setCustomNoteController('', notify: false);
+    Get.find<ParcelController>().setSelectedIndex(-1);
+    Get.find<ParcelController>().setCustomNote('');
   }
 
   @override
@@ -556,8 +556,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   Widget _bottomButton(ParcelController parcelController, double charge) {
 
-    bool isInstructionSelected = parcelController.instructionSelectedIndex != -1;
-    bool isCustomNote = parcelController.customNoteController.text.isNotEmpty;
+    bool isInstructionSelected = parcelController.selectedIndexNote != -1;
+    bool isCustomNote = parcelController.customNote!.isNotEmpty;
 
     return CustomButton(
       buttonText: 'confirm_parcel_request'.tr,
@@ -587,7 +587,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
             cutlery: 0, unavailableItemNote: '',
-            deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNoteController.text})" : '') : (isCustomNote ? parcelController.customNoteController.text : '')),
+            deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
             partialPayment: 0, guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0, isBuyNow: 0, guestEmail: null,
           );
 
