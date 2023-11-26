@@ -189,16 +189,17 @@ class OrderInfoWidget extends StatelessWidget {
               order.deliveryInstruction != null ? Column(children: [
                 Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
 
-                Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text('${'delivery_instruction'.tr}: ', style: robotoMedium),
-
-                  Flexible(
-                    child: Text(
-                      order.deliveryInstruction!,
-                      style: robotoRegular,
-                    ),
+                RichText(
+                  text: TextSpan(
+                      text: '${'delivery_instruction'.tr}: ',
+                      style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color),
+                      children: <TextSpan>[
+                        TextSpan(text: order.deliveryInstruction!,
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)
+                        )
+                      ]
                   ),
-                ]),
+                ),
               ]) : const SizedBox(),
               SizedBox(height: order.deliveryInstruction != null ? Dimensions.paddingSizeSmall : 0),
 

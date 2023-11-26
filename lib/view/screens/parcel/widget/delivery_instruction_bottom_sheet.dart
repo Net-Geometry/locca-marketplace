@@ -27,7 +27,8 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
   Widget build(BuildContext context) {
     return GetBuilder<ParcelController>(
       builder: (parcelController) {
-        return parcelController.parcelInstructionList != null ? Container(
+        return Container(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250, maxWidth: 500),
           padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
           decoration: BoxDecoration(
             color: Theme.of(context).cardColor,
@@ -36,76 +37,82 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
               topRight: Radius.circular(Dimensions.radiusExtraLarge),
             ),
           ),
-          child: Column(mainAxisSize: MainAxisSize.min, children: [
+          child: parcelController.parcelInstructionList != null ? SingleChildScrollView(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-            Container(
-              height: 5, width: 40,
-              decoration: BoxDecoration(
-                color: Theme.of(context).disabledColor.withOpacity(0.2),
-                borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+              Container(
+                height: 5, width: 40,
+                decoration: BoxDecoration(
+                  color: Theme.of(context).disabledColor.withOpacity(0.2),
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                ),
               ),
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
 
-            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-              Text("choose_delivery_instructions".tr, style: robotoMedium),
+              Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                Text("choose_delivery_instructions".tr, style: robotoMedium),
 
-              InkWell(
-                onTap: () => Get.back(),
-                child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
+                InkWell(
+                  onTap: (){
+                    Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: true);
+                    Get.find<ParcelController>().customNoteController.text = '';
+                    Get.back();
+                  },
+                  child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
+                ),
+
+              ]),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              parcelController.parcelInstructionList!.isNotEmpty ? ListView.builder(
+                itemCount: parcelController.parcelInstructionList!.length,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                itemBuilder: (context, index) {
+                  return Padding(
+                    padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
+                    child: InkWell(
+                      onTap: () {
+                        parcelController.setInstructionSelectedIndex(index);
+                      },
+                      child: SelectedCardWidget(title: parcelController.parcelInstructionList![index].instruction!, isSelect: parcelController.instructionSelectedIndex == index),
+                    ),
+                  );
+                },
+              ) : const SizedBox(),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              Row(
+                children: [
+                  parcelController.parcelInstructionList!.isNotEmpty ? Text("or".tr, style: robotoMedium) : const SizedBox(),
+                  SizedBox(width: parcelController.parcelInstructionList!.isNotEmpty ? Dimensions.paddingSizeExtraSmall : 0),
+
+                  Text("add_custom_note".tr, style: robotoMedium),
+                ],
+              ),
+              const SizedBox(height: Dimensions.paddingSizeSmall),
+
+              CustomTextField(
+                titleText: "please_maintain_the_hygine".tr,
+                maxLines: 3,
+                controller: parcelController.customNoteController,
+                onChanged: (value) {
+                  parcelController.setCustomNoteController(value);
+                }
+              ),
+              const SizedBox(height: Dimensions.paddingSizeDefault),
+
+              CustomButton(
+                onPressed: (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
+                  Get.back();
+                } : null,
+                buttonText: 'apply'.tr,
               ),
 
             ]),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
+          ) : const Center(child: CircularProgressIndicator()),
 
-            parcelController.parcelInstructionList!.isNotEmpty ? ListView.builder(
-              itemCount: parcelController.parcelInstructionList!.length,
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              itemBuilder: (context, index) {
-                return Padding(
-                  padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-                  child: InkWell(
-                    onTap: () {
-                      parcelController.setInstructionSelectedIndex(index);
-                    },
-                    child: SelectedCardWidget(title: parcelController.parcelInstructionList![index].instruction!, isSelect: parcelController.instructionSelectedIndex == index),
-                  ),
-                );
-              },
-            ) : const SizedBox(),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
-
-            Row(
-              children: [
-                parcelController.parcelInstructionList!.isNotEmpty ? Text("or".tr, style: robotoMedium) : const SizedBox(),
-                SizedBox(width: parcelController.parcelInstructionList!.isNotEmpty ? Dimensions.paddingSizeExtraSmall : 0),
-
-                Text("add_custom_note".tr, style: robotoMedium),
-              ],
-            ),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-
-            CustomTextField(
-              titleText: "please_maintain_the_hygine".tr,
-              maxLines: 3,
-              controller: parcelController.customNoteController,
-              onChanged: (value) {
-                parcelController.setCustomNoteController(value);
-              }
-            ),
-            const SizedBox(height: Dimensions.paddingSizeDefault),
-
-            CustomButton(
-              onPressed: (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
-                Get.back();
-              } : null,
-              buttonText: 'apply'.tr,
-            ),
-
-          ]),
-
-        ) : const Center(child: CircularProgressIndicator());
+        );
       }
     );
   }

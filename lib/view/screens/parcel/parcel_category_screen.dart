@@ -50,143 +50,151 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
           bool showVideoAndServices = parcelController.videoContentDetails != null && (parcelController.videoContentDetails!.bannerVideo != null || parcelController.videoContentDetails!.bannerImage != null);
           return Stack(clipBehavior: Clip.none, children: [
 
-            SingleChildScrollView(
-              padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
-              child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
-                  child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
+            RefreshIndicator(
+              onRefresh: () async {
+                await Get.find<ParcelController>().getParcelCategoryList();
+                await Get.find<BannerController>().getParcelOtherBannerList(true);
+                await Get.find<ParcelController>().getWhyChooseDetails();
+                await Get.find<ParcelController>().getVideoContentDetails();
+              },
+              child: SingleChildScrollView(
+                padding: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeLarge),
+                child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth,
+                    child: Column(crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, children: [
 
-                    bannerController.parcelOtherBannerModel != null ? bannerController.parcelOtherBannerModel!.banners!.isNotEmpty ? CarouselSlider.builder(
-                      itemCount: bannerController.parcelOtherBannerModel!.banners!.length,
-                      options: CarouselOptions(
-                        autoPlay: true,
-                        height: ResponsiveHelper.isDesktop(context) ? 395 : 150,
-                        enlargeCenterPage: true,
-                        disableCenter: true,
-                        viewportFraction: 1,
-                        autoPlayInterval: const Duration(seconds: 5),
-                        onPageChanged: (index, reason) {
-                          bannerController.setCurrentIndex(index, false);
+                      bannerController.parcelOtherBannerModel != null ? bannerController.parcelOtherBannerModel!.banners!.isNotEmpty ? CarouselSlider.builder(
+                        itemCount: bannerController.parcelOtherBannerModel!.banners!.length,
+                        options: CarouselOptions(
+                          autoPlay: true,
+                          height: ResponsiveHelper.isDesktop(context) ? 395 : 150,
+                          enlargeCenterPage: true,
+                          disableCenter: true,
+                          viewportFraction: 1,
+                          autoPlayInterval: const Duration(seconds: 5),
+                          onPageChanged: (index, reason) {
+                            bannerController.setCurrentIndex(index, false);
+                          },
+                        ),
+                        itemBuilder: (context, index, realIndex) {
+                          return ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                            child: CustomImage(
+                              image: '${bannerController.parcelOtherBannerModel!.promotionalBannerUrl}''/${bannerController.parcelOtherBannerModel!.banners![index].image}',
+                            ),
+                          );
                         },
-                      ),
-                      itemBuilder: (context, index, realIndex) {
-                        return ClipRRect(
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                          child: CustomImage(
-                            image: '${bannerController.parcelOtherBannerModel!.promotionalBannerUrl}''/${bannerController.parcelOtherBannerModel!.banners![index].image}',
+                      ) : const SizedBox() : Shimmer(
+                        duration: const Duration(seconds: 2),
+                        enabled: true,
+                        child: Container(
+                          width: MediaQuery.of(context).size.width,
+                          height: ResponsiveHelper.isDesktop(context) ? 395 : 150,
+                          padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+                          decoration: BoxDecoration(
+                            color: Colors.grey[300],
+                            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                           ),
-                        );
-                      },
-                    ) : const SizedBox() : Shimmer(
-                      duration: const Duration(seconds: 2),
-                      enabled: true,
-                      child: Container(
-                        width: MediaQuery.of(context).size.width,
-                        height: ResponsiveHelper.isDesktop(context) ? 395 : 150,
-                        padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
-                        decoration: BoxDecoration(
-                          color: Colors.grey[300],
-                          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         ),
                       ),
-                    ),
-                    SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
-                    const BadWeatherWidget(),
+                      SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
+                      const BadWeatherWidget(),
 
-                    Text('what_deliver_everything'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                    const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+                      Text('what_deliver_everything'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                      Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
-                      controller: ScrollController(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
-                        crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                        mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 75,
-                      ),
-                      itemCount: parcelController.parcelCategoryList!.length,
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      padding: EdgeInsets.zero,
-                      itemBuilder: (context, index) {
-                        return InkWell(
-                          onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
-                          child: DeliverItemCard(
-                            isDeliverItem: true,
-                            image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
-                                '/${parcelController.parcelCategoryList![index].image}',
-                            itemName: parcelController.parcelCategoryList![index].name!,
-                            description: parcelController.parcelCategoryList![index].description!,
-                          ),
-                        );
-                      },
-                    ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: true),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                    parcelController.whyChooseDetails != null ? Container(
-                      color: Theme.of(context).primaryColor.withOpacity(0.02),
-                      child: GridView.builder(
+                      parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
                         controller: ScrollController(),
                         gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                          crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
                           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
                           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 80,
+                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 75,
                         ),
-                        itemCount: parcelController.whyChooseDetails!.banners!.length,
+                        itemCount: parcelController.parcelCategoryList!.length,
                         shrinkWrap: true,
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
-                          return DeliverItemCard(
-                            image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',
-                            itemName: parcelController.whyChooseDetails!.banners![index].title!,
-                            description: parcelController.whyChooseDetails!.banners![index].shortDescription!,
+                          return InkWell(
+                            onTap: () => Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index])),
+                            child: DeliverItemCard(
+                              isDeliverItem: true,
+                              image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
+                                  '/${parcelController.parcelCategoryList![index].image}',
+                              itemName: parcelController.parcelCategoryList![index].name!,
+                              description: parcelController.parcelCategoryList![index].description!,
+                            ),
                           );
                         },
+                      ) : Center(child: Text('no_parcel_category_found'.tr)) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: true),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                      parcelController.whyChooseDetails != null ? Container(
+                        color: Theme.of(context).primaryColor.withOpacity(0.02),
+                        child: GridView.builder(
+                          controller: ScrollController(),
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : ResponsiveHelper.isTab(context) ? 2 : 1,
+                            crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                            mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
+                            mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 80,
+                          ),
+                          itemCount: parcelController.whyChooseDetails!.banners!.length,
+                          shrinkWrap: true,
+                          physics: const NeverScrollableScrollPhysics(),
+                          padding: EdgeInsets.zero,
+                          itemBuilder: (context, index) {
+                            return DeliverItemCard(
+                              image: '${parcelController.whyChooseDetails!.whyChooseUrl}''/${parcelController.whyChooseDetails!.banners![index].image}',
+                              itemName: parcelController.whyChooseDetails!.banners![index].title!,
+                              description: parcelController.whyChooseDetails!.banners![index].shortDescription!,
+                            );
+                          },
+                        ),
+                      ) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: false),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
+
+                      Align(
+                        alignment: Alignment.centerLeft,
+                        child: Text('easiest_way_to_get_services'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                       ),
-                    ) : ParcelShimmer(isEnabled: parcelController.parcelCategoryList == null, isDeliveryItem: false),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                      const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text('easiest_way_to_get_services'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
-                    ),
-                    const SizedBox(height: Dimensions.paddingSizeLarge),
+                      parcelController.videoContentDetails != null ? ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
 
-                    parcelController.videoContentDetails != null ? ResponsiveHelper.isDesktop(context) ? Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                        showVideoAndServices ? Expanded(
+                          child: parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
+                          )
+                              : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo ?? ''),
+                        ) : const SizedBox(),
+                        const SizedBox(width: 125),
 
-                      showVideoAndServices ? Expanded(
-                        child: parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
+                        Expanded(
+                          child: ServiceInfoList(
+                            parcelController: parcelController,
+                          ),
+                        ),
+                      ]) : Column(children: [
+
+                        parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
                           borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                           child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
                         )
                             : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo ?? ''),
-                      ) : const SizedBox(),
-                      const SizedBox(width: 125),
+                        const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                      Expanded(
-                        child: ServiceInfoList(
-                          parcelController: parcelController,
-                        ),
-                      ),
-                    ]) : Column(children: [
+                        ServiceInfoList(parcelController: parcelController),
+                      ]) : const VideoContentDetailsShimmer(),
 
-                      parcelController.videoContentDetails!.bannerType == 'image' ? ClipRRect(
-                        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        child: CustomImage(image: '${parcelController.videoContentDetails!.promotionalBannerUrl}/${parcelController.videoContentDetails!.bannerImage}'),
-                      )
-                          : GetServiceVideo(videoUrl: parcelController.videoContentDetails!.bannerVideo ?? ''),
-                      const SizedBox(height: Dimensions.paddingSizeLarge),
-
-                      ServiceInfoList(parcelController: parcelController),
-                    ]) : const VideoContentDetailsShimmer(),
-
-                    SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 100),
-                  ]))),
-                ),
+                      SizedBox(height: ResponsiveHelper.isDesktop(context) ? 0 : 100),
+                    ]))),
+                  ),
+            ),
 
             ResponsiveHelper.isDesktop(context) ? const Positioned(right: 0, top: 0, bottom: 0, child: Center(child: ModuleWidget())) : const SizedBox(),
 

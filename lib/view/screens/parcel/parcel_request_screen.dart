@@ -64,10 +64,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   void initCall(){
 
     Get.find<OrderController>().getOfflineMethodList();
-      Get.find<OrderController>().getDmTipMostTapped();
-      Get.find<ParcelController>().setPaymentIndex(-1, false);
-      Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
-      Get.find<ParcelController>().setPayerIndex(0, false);
+    Get.find<OrderController>().getDmTipMostTapped();
+    Get.find<ParcelController>().setPaymentIndex(-1, false);
+    Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
+    Get.find<ParcelController>().setPayerIndex(0, false);
     Get.find<ParcelController>().startLoader(false, canUpdate: false);
       for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!){
         if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
@@ -198,26 +198,14 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                             InkWell(
                               onTap: () {
-                                ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
-                                  isScrollControlled: true, useRootNavigator: true, context: context,
-                                  backgroundColor: Colors.white,
-                                  shape: const RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
-                                  ),
-                                  builder: (context) {
-                                    return ConstrainedBox(
-                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250),
-                                      child: const DeliveryInstructionBottomSheet(),
-                                    );
-                                  },
+                                !ResponsiveHelper.isDesktop(context) ? Get.bottomSheet(
+                                  const DeliveryInstructionBottomSheet(),
+                                  backgroundColor: Colors.transparent, isScrollControlled: true,
                                 ) : showDialog(context: context,
                                   builder: (context) {
-                                  return Dialog(
-                                    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
-                                    child: ConstrainedBox(
-                                      constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8, minHeight: 250, maxWidth: 500),
-                                      child: const DeliveryInstructionBottomSheet(),
-                                    ),
+                                  return const Dialog(
+                                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(Dimensions.radiusDefault))),
+                                    child: DeliveryInstructionBottomSheet(),
                                   );
                                   },
                                 );

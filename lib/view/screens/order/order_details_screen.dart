@@ -194,8 +194,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
                         bottomView: _bottomView(orderController, order, parcel, total),
                       ),
                     ),
-                    ],
-                  ) : const SizedBox(),
+                  ]) : const SizedBox(),
 
                   ResponsiveHelper.isDesktop(context) ? const SizedBox() : OrderInfoWidget(
                     order: order, ongoing: ongoing, parcel: parcel, prescriptionOrder: prescriptionOrder,
