@@ -9,7 +9,6 @@ import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
@@ -109,7 +108,10 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                         controller: _tabController,
                         indicatorColor: Theme.of(context).primaryColor,
                         indicatorWeight: 0,
-                        indicator: BoxDecoration(borderRadius: const BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusSmall), topRight: Radius.circular(Dimensions.radiusSmall)), color: Theme.of(context).primaryColor,),
+                        indicator: BoxDecoration(
+                          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                          color: Theme.of(context).primaryColor,
+                        ),
                         labelColor: Theme.of(context).primaryColor,
                         unselectedLabelColor: Colors.black,
                         onTap: (int index) {
@@ -121,21 +123,19 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                         labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                         tabs: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 5.0),
-                            child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              Image.asset(Images.sender, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                              const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                              Text('sender'.tr, style: robotoMedium.copyWith(color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
-                            ]),
+                            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
+                            child: Text(
+                              'sender_info'.tr,
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                            ),
                           ),
-                          Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                            Image.asset(Images.sender, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor, width: 40, fit: BoxFit.fitWidth),
-                            const SizedBox(width: Dimensions.paddingSizeExtraSmall),
-                            Text('receiver'.tr, style: robotoMedium.copyWith(color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).disabledColor),)
-                          ]),
+                          Text(
+                            'receiver_info'.tr,
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                          ),
                         ],
                       ),
-                      Container(height: 3, width: Dimensions.webMaxWidth, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
+                      // Container(height: 3, width: Dimensions.webMaxWidth, decoration: BoxDecoration(color: Theme.of(context).primaryColor))
                     ],
                   ),
                 ),

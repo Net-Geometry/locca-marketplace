@@ -1135,5 +1135,8 @@
   "choose_delivery_instructions" : "ডেলিভারি নির্দেশিকা নির্বাচন করুন",
   "or" : "অথবা",
   "add_custom_note" : "কাস্টম নোট যোগ করুন",
-  "please_maintain_the_hygine" : "দয়া করে স্বাস্থ্যসম্মত রাখুন"
+  "please_maintain_the_hygine" : "দয়া করে স্বাস্থ্যসম্মত রাখুন",
+  "sender_info" : "Sender Info",
+  "receiver_info" : "Receiver Info",
+  "pickup_location" : "Pickup Location"
 }

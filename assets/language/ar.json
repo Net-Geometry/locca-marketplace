@@ -1135,5 +1135,8 @@
   "choose_delivery_instructions" : "اختر تعليمات التسليم",
   "or" : "أو",
   "add_custom_note" : "إضافة ملاحظة مخصصة",
-  "please_maintain_the_hygine" : "يرجى الحفاظ على النظافة"
+  "please_maintain_the_hygine" : "يرجى الحفاظ على النظافة",
+  "sender_info" : "Sender Info",
+  "receiver_info" : "Receiver Info",
+  "pickup_location" : "Pickup Location"
 }
