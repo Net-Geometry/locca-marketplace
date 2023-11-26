@@ -1131,5 +1131,9 @@
   "currently_no_recommended_restaurant_available" : "বর্তমানে কোনও প্রস্তাবিত রেস্টুরেন্ট উপলব্ধ নেই",
   "min_order_of" : "ন্যূনতম আদেশ",
   "store_list" : "স্টোর লিস্ট",
-  "please_wait_until_refresh_complete" : "দয়া করে রিফ্রেশ সম্পূর্ণ হওয়া পর্যন্ত অপেক্ষা করুন"
+  "please_wait_until_refresh_complete" : "দয়া করে রিফ্রেশ সম্পূর্ণ হওয়া পর্যন্ত অপেক্ষা করুন",
+  "choose_delivery_instructions" : "ডেলিভারি নির্দেশিকা নির্বাচন করুন",
+  "or" : "অথবা",
+  "add_custom_note" : "কাস্টম নোট যোগ করুন",
+  "please_maintain_the_hygine" : "দয়া করে স্বাস্থ্যসম্মত রাখুন"
 }
