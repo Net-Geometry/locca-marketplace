@@ -83,8 +83,10 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
 
-      Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: false);
-      Get.find<ParcelController>().customNoteController.text = '';
+    Get.find<ParcelController>().setSelectedIndex(-1);
+    Get.find<ParcelController>().setCustomNote('');
+    Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: false);
+    Get.find<ParcelController>().setCustomNoteController('', notify: false);
   }
 
   @override
@@ -216,9 +218,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                               ),
                             ),
                           ]),
-                          SizedBox(height: parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+                          SizedBox(height: parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
-                          (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? Row(children: [
+                          (parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty) ? Row(children: [
 
                             Image.asset(Images.parcelInstructionIcon, height: 30, width: 30),
                             const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -226,11 +228,11 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                             Flexible(
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                                parcelController.instructionSelectedIndex != -1 ? Row(
+                                parcelController.selectedIndexNote != -1 ? Row(
                                   children: [
                                     Flexible(
                                       child: Text(
-                                        parcelController.parcelInstructionList![parcelController.instructionSelectedIndex].instruction!,
+                                        parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction ?? '',
                                         style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
@@ -240,14 +242,16 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                                       onTap: () {
                                         parcelController.setInstructionSelectedIndex(-1, notify: false);
                                         parcelController.setCustomNoteController('');
+                                        Get.find<ParcelController>().setSelectedIndex(-1);
+                                        Get.find<ParcelController>().setCustomNote('');
                                       },
                                       child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),
                                     ),
                                   ],
                                 ) : const SizedBox(),
 
-                                parcelController.customNoteController.text.isNotEmpty ? Text(
-                                  parcelController.customNoteController.text,
+                                parcelController.customNote!.isNotEmpty ? Text(
+                                  parcelController.customNote ?? '',
                                   style: robotoMedium.copyWith(color: Theme.of(context).disabledColor),
                                 ) : const SizedBox(),
 

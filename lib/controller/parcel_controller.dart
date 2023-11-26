@@ -38,6 +38,8 @@ class ParcelController extends GetxController implements GetxService {
   List<Data>? _parcelInstructionList;
   int _instructionSelectedIndex = -1;
   final TextEditingController _customNoteController = TextEditingController();
+  String? customNote;
+  int? selectedIndexNote = -1;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -227,9 +229,34 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  void setCustomNoteController(String customNote) {
+  void setCustomNoteController(String customNote, {bool notify = true}) {
     _customNoteController.text = customNote;
-    update();
+    if(notify) {
+      update();
+    }
+  }
+
+  void setCustomNote(String? customNoteText) {
+    if (customNoteText != null && customNoteText.isNotEmpty) {
+      customNote = customNoteText;
+      update();
+    }else {
+      customNote = _customNoteController.text;
+    }
+    if(customNoteText == null) {
+      update();
+    }
+  }
+
+  void setSelectedIndex(int? index) {
+    if(index != null) {
+      selectedIndexNote = index;
+    }else{
+      selectedIndexNote = _instructionSelectedIndex;
+    }
+    if(index == null) {
+      update();
+    }
   }
 
 }

@@ -18,10 +18,12 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
   @override
   void initState() {
     Get.find<ParcelController>().getParcelInstruction();
-    Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: false);
-    Get.find<ParcelController>().customNoteController.text = '';
+    Get.find<ParcelController>().setInstructionSelectedIndex(Get.find<ParcelController>().selectedIndexNote ?? -1, notify: false);
+    Get.find<ParcelController>().setCustomNoteController(Get.find<ParcelController>().customNote ?? '', notify: false);
     super.initState();
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -54,8 +56,6 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
 
                 InkWell(
                   onTap: (){
-                    Get.find<ParcelController>().setInstructionSelectedIndex(-1, notify: true);
-                    Get.find<ParcelController>().customNoteController.text = '';
                     Get.back();
                   },
                   child: Icon(Icons.close, color: Theme.of(context).disabledColor, size: 20),
@@ -104,7 +104,11 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
 
               CustomButton(
                 onPressed: (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
+
+                  parcelController.setSelectedIndex(null);
+                  parcelController.setCustomNote(null);
                   Get.back();
+
                 } : null,
                 buttonText: 'apply'.tr,
               ),
