@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -25,8 +26,9 @@ class TimeSlotSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
     return Column(children: [
-      storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Container(
+      !isGuestLoggedIn && storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -96,7 +98,7 @@ class TimeSlotSection extends StatelessWidget {
         ]),
       ) : const SizedBox(),
 
-      SizedBox(height: storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
+      SizedBox(height: !isGuestLoggedIn && storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
 
     ]);
   }
