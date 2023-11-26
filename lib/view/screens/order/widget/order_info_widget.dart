@@ -186,7 +186,7 @@ class OrderInfoWidget extends StatelessWidget {
                 ],
               ) : const SizedBox(),
 
-              order.deliveryInstruction != null ? Column(children: [
+              order.deliveryInstruction != null ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Divider(height: Dimensions.paddingSizeLarge, color: Theme.of(context).disabledColor.withOpacity(0.30)),
 
                 RichText(
