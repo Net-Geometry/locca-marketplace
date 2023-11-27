@@ -1134,5 +1134,8 @@
   "choose_delivery_instructions" : "Elija las instrucciones de entrega",
   "or" : "O",
   "add_custom_note" : "Agregar nota personalizada",
-  "please_maintain_the_hygine" : "Por favor, mantenga la higiene"
+  "please_maintain_the_hygine" : "Por favor, mantenga la higiene",
+  "sender_info" : "Sender Info",
+  "receiver_info" : "Receiver Info",
+  "pickup_location" : "Pickup Location"
 }

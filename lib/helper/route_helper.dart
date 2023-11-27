@@ -234,7 +234,7 @@ class RouteHelper {
   static String getReviewRoute() => rateReview;
   static String getUpdateRoute(bool isUpdate) => '$update?update=${isUpdate.toString()}';
   static String getCartRoute() => cart;
-  static String getAddAddressRoute(bool fromCheckout, bool fromRide, int? zoneId) => '$addAddress?page=${fromCheckout ? 'checkout' : 'address'}&ride=$fromRide&zone_id=$zoneId';
+  static String getAddAddressRoute(bool fromCheckout, bool fromRide, int? zoneId, {bool isNavbar = false}) => '$addAddress?page=${fromCheckout ? 'checkout' : 'address'}&ride=$fromRide&zone_id=$zoneId&navbar=$isNavbar';
   static String getEditAddressRoute(AddressModel? address, {bool fromGuest = false}) {
     String data = 'null';
     if(address != null) {
@@ -460,6 +460,7 @@ class RouteHelper {
     GetPage(name: cart, page: () => getRoute(const CartScreen(fromNav: false))),
     GetPage(name: addAddress, page: () => getRoute(AddAddressScreen(
       fromCheckout: Get.parameters['page'] == 'checkout', fromRide: Get.parameters['ride'] == 'true', zoneId: int.parse(Get.parameters['zone_id']!),
+      fromNavBar: Get.parameters['navbar'] == 'true',
     ))),
     GetPage(name: editAddress, page: () {
       AddressModel? data;

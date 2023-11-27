@@ -18,7 +18,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddressScreen extends StatefulWidget {
-  const AddressScreen({Key? key}) : super(key: key);
+  final bool fromDashboard;
+  const AddressScreen({Key? key, this.fromDashboard = false}) : super(key: key);
 
   @override
   State<AddressScreen> createState() => _AddressScreenState();
@@ -46,12 +47,12 @@ class _AddressScreenState extends State<AddressScreen> {
     return GetBuilder<LocationController>(
       builder: (locationController) {
         return Scaffold(
-          appBar: CustomAppBar(title: 'my_address'.tr),
+          appBar: CustomAppBar(title: 'my_address'.tr, backButton: widget.fromDashboard ? false : true),
           endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
           floatingActionButton: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? null : (locationController.addressList != null
           && locationController.addressList!.isEmpty) ? null : FloatingActionButton(
             backgroundColor: Theme.of(context).primaryColor,
-            onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
+            onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0, isNavbar: true)),
             child: Icon(Icons.add, color: Theme.of(context).cardColor),
           ),
           floatingActionButtonLocation: ResponsiveHelper.isDesktop(context) ? FloatingActionButtonLocation.centerFloat : null,
@@ -192,6 +193,7 @@ class _AddressScreenState extends State<AddressScreen> {
               setState(() {});
             }),
           ),
+          bottomNavigationBar: widget.fromDashboard ? Container(height: GetPlatform.isIOS ? 80 : 65) : const SizedBox(),
         );
       }
     );

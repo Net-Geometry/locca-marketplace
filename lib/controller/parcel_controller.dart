@@ -2,6 +2,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -13,7 +14,10 @@ import 'package:sixam_mart/data/model/response/video_content_model.dart';
 import 'package:sixam_mart/data/model/response/why_choose_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/parcel_repo.dart';
+import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 
 class ParcelController extends GetxController implements GetxService {
   final ParcelRepo parcelRepo;
@@ -40,6 +44,10 @@ class ParcelController extends GetxController implements GetxService {
   final TextEditingController _customNoteController = TextEditingController();
   String _customNote = '';
   int _selectedIndexNote = -1;
+  int? _senderAddressIndex = 0;
+  int? _receiverAddressIndex = 0;
+  String? _senderCountryCode;
+  String? _receiverCountryCode;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -62,6 +70,28 @@ class ParcelController extends GetxController implements GetxService {
   TextEditingController get customNoteController => _customNoteController;
   String? get customNote => _customNote;
   int? get selectedIndexNote => _selectedIndexNote;
+  int? get senderAddressIndex => _senderAddressIndex;
+  int? get receiverAddressIndex => _receiverAddressIndex;
+  String? get senderCountryCode => _senderCountryCode;
+  String? get receiverCountryCode => _receiverCountryCode;
+
+  void setCountryCode(String code, bool isSender) {
+    if(isSender) {
+      _senderCountryCode = code;
+    } else {
+      _receiverCountryCode = code;
+    }
+  }
+
+  void setSenderAddressIndex(int? index) {
+    _senderAddressIndex = index;
+    update();
+  }
+
+  void setReceiverAddressIndex(int? index) {
+    _receiverAddressIndex = index;
+    update();
+  }
 
   void selectOfflineBank(int index){
     _selectedOfflineBankIndex = index;
@@ -259,6 +289,59 @@ class ParcelController extends GetxController implements GetxService {
     if(index == null) {
       update();
     }
+  }
+
+  List<DropdownItem<int>> getDropdownAddressList({required BuildContext context, required List<AddressModel>? addressList, required bool isSender}) {
+    List<DropdownItem<int>> dropDownAddressList = [];
+
+    if(_isSender) {
+      dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+        width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
+        child: AddressWidget(
+          address: _pickupAddress,
+          fromAddress: false, fromCheckout: true,
+        ),
+      )));
+    } else if(!_isSender) {
+      dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+        width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
+        child: AddressWidget(
+          address: _destinationAddress ?? Get.find<LocationController>().getUserAddress(),
+          fromAddress: false, fromCheckout: true,
+        ),
+      )));
+    }
+
+    if(addressList != null && Get.find<AuthController>().isLoggedIn()) {
+      for(int index=0; index<addressList.length; index++) {
+
+        dropDownAddressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+          width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
+          child: AddressWidget(
+            address: addressList[index],
+            fromAddress: false, fromCheckout: true,
+          ),
+        )));
+      }
+    }
+    return dropDownAddressList;
+  }
+
+  List<AddressModel> getAddressList({required List<AddressModel>? addressList, required bool isSender}) {
+    List<AddressModel> address = [];
+
+    if(isSender) {
+      address.add(_pickupAddress!);
+    } else if(!isSender) {
+      address.add(_destinationAddress ?? Get.find<LocationController>().getUserAddress()!);
+    }
+
+    if(addressList != null && Get.find<AuthController>().isLoggedIn()) {
+      for(int index=0; index<addressList.length; index++) {
+        address.add(addressList[index]);
+      }
+    }
+    return address;
   }
 
 }

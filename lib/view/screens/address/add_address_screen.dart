@@ -30,7 +30,8 @@ class AddAddressScreen extends StatefulWidget {
   final AddressModel? address;
   final int? zoneId;
   final bool forGuest;
-  const AddAddressScreen({Key? key, required this.fromCheckout, required this.fromRide, this.address, this.zoneId, this.forGuest = false}) : super(key: key);
+  final bool fromNavBar;
+  const AddAddressScreen({Key? key, required this.fromCheckout, required this.fromRide, this.address, this.zoneId, this.forGuest = false, this.fromNavBar = false}) : super(key: key);
 
   @override
   State<AddAddressScreen> createState() => _AddAddressScreenState();
@@ -754,7 +755,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               if(widget.address == null) {
                 locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
                   if(response.isSuccess) {
-                    Get.offNamed(RouteHelper.getAddressRoute());
+                    print('from nav bar ${widget.fromNavBar}');
+                    widget.fromNavBar ? Get.back() : Get.offNamed(RouteHelper.getAddressRoute());
                     showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
                   }else {
                     showCustomSnackBar(response.message);
