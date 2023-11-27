@@ -62,6 +62,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     Get.find<ParcelController>().setIsSender(true, false);
     Get.find<ParcelController>().setSenderAddressIndex(0, canUpdate: false);
     Get.find<ParcelController>().setReceiverAddressIndex(0, canUpdate: false);
+    Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
+    Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
     if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
@@ -270,7 +272,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
   }
 
   Future<void> _validateSender(ParcelController parcelController) async {
-    String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.senderCountryCode!}${_senderPhoneController.text.trim()}';
+    String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.senderCountryCode??''}${_senderPhoneController.text.trim()}';
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 

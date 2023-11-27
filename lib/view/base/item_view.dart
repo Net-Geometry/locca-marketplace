@@ -61,7 +61,7 @@ class _ItemsViewState extends State<ItemsView> {
           //     : 3.3,
           mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isStore ? 200
               : ResponsiveHelper.isMobile(context) ? widget.stores != null && widget.isStore ? 200 : 110
-              : 200,
+              : 110,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) && widget.stores != null  ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
@@ -90,7 +90,7 @@ class _ItemsViewState extends State<ItemsView> {
           //     : 3,
           mainAxisExtent: ResponsiveHelper.isDesktop(context) && widget.isStore ? 200
               : ResponsiveHelper.isMobile(context) ? widget.isStore ? 200 : 110
-              : 200,
+              : 110,
           crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : ResponsiveHelper.isDesktop(context) ? 3 : 3,
         ),
         physics: widget.isScrollable ? const BouncingScrollPhysics() : const NeverScrollableScrollPhysics(),
