@@ -41,31 +41,43 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
    final TextEditingController _receiverFloorController = TextEditingController();
 
   TabController? _tabController;
-   String? _countryDialCode;
+  String? _countryDialCode;
+  bool firstTime = true;
 
   @override
   void initState() {
     super.initState();
+    initCall();
+  }
+
+  Future<void> initCall() async {
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
 
+    _countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
+        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
+
     Get.find<ParcelController>().setPickupAddress(Get.find<LocationController>().getUserAddress(), false);
+    Get.find<ParcelController>().setDestinationAddress(Get.find<LocationController>().getUserAddress(), notify: false);
     Get.find<ParcelController>().setIsPickedUp(true, false);
     Get.find<ParcelController>().setIsSender(true, false);
+    Get.find<ParcelController>().setSenderAddressIndex(0, canUpdate: false);
+    Get.find<ParcelController>().setReceiverAddressIndex(0, canUpdate: false);
     if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
     if (Get.find<AuthController>().isLoggedIn()){
       if(Get.find<UserController>().userInfoModel == null){
-        Get.find<UserController>().getUserInfo();
+        await Get.find<UserController>().getUserInfo();
         _senderNameController.text = Get.find<UserController>().userInfoModel != null ? '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' : '';
-        splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '');
+        _countryDialCode = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', true);
+        _senderPhoneController.text = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', false);
       }else{
         _senderNameController.text = '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}';
-        splitPhoneNumber(Get.find<UserController>().userInfoModel!.phone ?? '');
+        _countryDialCode = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', true);
+        _senderPhoneController.text = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', false);
       }
+
     }
-    _countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
-        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
 
     _tabController?.addListener((){
       Get.find<ParcelController>().setIsPickedUp(_tabController!.index == 0, false);
@@ -73,19 +85,28 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     });
   }
 
-   void splitPhoneNumber(String number) async {
+   Future<String> splitPhoneNumber(String number, bool returnCountyCode) async {
+    String code = '';
+    String pNumber = '';
      if(GetPlatform.isAndroid || GetPlatform.isIOS) {
        try {
          PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
+         code = '+${phoneNumber.countryCode}';
+         pNumber = phoneNumber.nationalNumber;
          Get.find<ParcelController>().setCountryCode(phoneNumber.countryCode, true);
-         _senderPhoneController.text = phoneNumber.nationalNumber;
+         Get.find<ParcelController>().setCountryCode(phoneNumber.countryCode, false);
        } catch (_) {}
      } else if(GetPlatform.isWeb) {
        if(number.contains(_countryDialCode!)) {
-         _senderPhoneController.text = number.replaceAll(_countryDialCode!, '');
+         pNumber = number.replaceAll(_countryDialCode!, '');
        } else {
-         _senderPhoneController.text = number;
+         pNumber = number;
        }
+     }
+     if(returnCountyCode) {
+       return code;
+     } else {
+       return pNumber;
      }
    }
 
@@ -104,7 +125,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     _receiverFloorController.dispose();
     _tabController?.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -170,12 +190,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   ParcelView(
                     isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController, bottomButton: _bottomButton(),
                     streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
-                    countryDialCode: _countryDialCode,
+                    countryCode: _countryDialCode,
                   ),
                   ParcelView(
                     isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController, bottomButton: _bottomButton(),
                     streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
-                    countryDialCode: _countryDialCode,
+                    countryCode: _countryDialCode,
                   ),
                 ],
               )),
@@ -200,7 +220,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
               _validateSender(parcelController);
             }
             else{
-              String numberWithCountryCode = parcelController.receiverCountryCode! + _receiverPhoneController.text.trim();
+              String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.receiverCountryCode!}${_receiverPhoneController.text.trim()}';
               PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
               numberWithCountryCode = phoneValid.phone;
 
@@ -250,7 +270,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
   }
 
   Future<void> _validateSender(ParcelController parcelController) async {
-    String numberWithCountryCode = parcelController.senderCountryCode! + _senderPhoneController.text.trim();
+    String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.senderCountryCode!}${_senderPhoneController.text.trim()}';
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
@@ -265,6 +285,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       _tabController!.animateTo(0);
     } else if (!phoneValid.isValid) {
       showCustomSnackBar('invalid_phone_number'.tr);
+      _tabController!.animateTo(0);
     } else{
       AddressModel pickup = AddressModel(
         address: Get.find<ParcelController>().pickupAddress!.address,

@@ -83,14 +83,18 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  void setSenderAddressIndex(int? index) {
+  void setSenderAddressIndex(int? index, {bool canUpdate = true}) {
     _senderAddressIndex = index;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
-  void setReceiverAddressIndex(int? index) {
+  void setReceiverAddressIndex(int? index, {bool canUpdate = true}) {
     _receiverAddressIndex = index;
-    update();
+    if(canUpdate) {
+      update();
+    }
   }
 
   void selectOfflineBank(int index){
@@ -126,9 +130,11 @@ class ParcelController extends GetxController implements GetxService {
     }
   }
 
-  void setDestinationAddress(AddressModel addressModel) {
+  void setDestinationAddress(AddressModel? addressModel, {bool notify = true}) {
     _destinationAddress = addressModel;
-    update();
+    if(notify) {
+      update();
+    }
   }
 
   void setLocationFromPlace(String? placeID, String? address, bool? isPickedUp) async {

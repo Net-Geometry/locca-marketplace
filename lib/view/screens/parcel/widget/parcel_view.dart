@@ -1,11 +1,8 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -18,7 +15,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/screens/address/widget/address_widget.dart';
 import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
 
-class ParcelView extends StatefulWidget {
+class ParcelView extends StatelessWidget {
   final bool isSender ;
   final Widget bottomButton;
   final TextEditingController nameController;
@@ -26,44 +23,22 @@ class ParcelView extends StatefulWidget {
   final TextEditingController streetController;
   final TextEditingController houseController;
   final TextEditingController floorController;
-  final String? countryDialCode;
+  final String? countryCode;
 
   const ParcelView({
     Key? key, required this.isSender, required this.nameController, required this.phoneController,
-    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryDialCode,
+    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryCode,
   }) : super(key: key);
 
   @override
-  State<ParcelView> createState() => _ParcelViewState();
-}
-
-class _ParcelViewState extends State<ParcelView> {
-  ScrollController scrollController = ScrollController();
-  final FocusNode _streetNode = FocusNode();
-  final FocusNode _houseNode = FocusNode();
-  final FocusNode _floorNode = FocusNode();
-  final FocusNode _nameNode = FocusNode();
-  final FocusNode _phoneNode = FocusNode();
-  String? _countryDialCode;
-
-  @override
-  void initState() {
-    super.initState();
-
-    _countryDialCode = widget.countryDialCode;
-
-    Get.find<ParcelController>().setCountryCode(_countryDialCode ?? Get.find<LocalizationController>().locale.countryCode!, Get.find<ParcelController>().isSender);
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-
-    scrollController.dispose();
-  }
-  @override
   Widget build(BuildContext context) {
+    final FocusNode streetNode = FocusNode();
+    final FocusNode houseNode = FocusNode();
+    final FocusNode floorNode = FocusNode();
+    final FocusNode nameNode = FocusNode();
+    final FocusNode phoneNode = FocusNode();
     bool isDesktop = ResponsiveHelper.isDesktop(context);
+    String? countryDialCode;
 
     return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<ParcelController>(builder: (parcelController) {
@@ -156,15 +131,15 @@ class _ParcelViewState extends State<ParcelView> {
                               if(parcelController.isSender){
                                 parcelController.setPickupAddress(senderAddress[index], true);
                                 parcelController.setSenderAddressIndex(index);
-                                widget.streetController.text = senderAddress[index].streetNumber ?? '';
-                                widget.houseController.text = senderAddress[index].house ?? '';
-                                widget.floorController.text = senderAddress[index].floor ?? '';
+                                streetController.text = senderAddress[index].streetNumber ?? '';
+                                houseController.text = senderAddress[index].house ?? '';
+                                floorController.text = senderAddress[index].floor ?? '';
                               }else{
                                 parcelController.setDestinationAddress(receiverAddress[index]);
                                 parcelController.setReceiverAddressIndex(index);
-                                widget.streetController.text = receiverAddress[index].streetNumber ?? '';
-                                widget.houseController.text = receiverAddress[index].house ?? '';
-                                widget.floorController.text = receiverAddress[index].floor ?? '';
+                                streetController.text = receiverAddress[index].streetNumber ?? '';
+                                houseController.text = receiverAddress[index].house ?? '';
+                                floorController.text = receiverAddress[index].floor ?? '';
                               }
                             },
                             dropdownButtonStyle: DropdownButtonStyle(
@@ -193,9 +168,9 @@ class _ParcelViewState extends State<ParcelView> {
                           hintText: ' ',
                           titleText: 'street_number'.tr,
                           inputType: TextInputType.streetAddress,
-                          focusNode: _streetNode,
-                          nextFocus: _houseNode,
-                          controller: widget.streetController,
+                          focusNode: streetNode,
+                          nextFocus: houseNode,
+                          controller: streetController,
                         ) : const SizedBox(),
                         SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
 
@@ -207,9 +182,9 @@ class _ParcelViewState extends State<ParcelView> {
                                   hintText: ' ',
                                   titleText: 'street_number'.tr,
                                   inputType: TextInputType.streetAddress,
-                                  focusNode: _streetNode,
-                                  nextFocus: _houseNode,
-                                  controller: widget.streetController,
+                                  focusNode: streetNode,
+                                  nextFocus: houseNode,
+                                  controller: streetController,
                                 ),
                               ) : const SizedBox(),
                               SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
@@ -220,9 +195,9 @@ class _ParcelViewState extends State<ParcelView> {
                                   hintText: ' ',
                                   titleText: 'house'.tr,
                                   inputType: TextInputType.text,
-                                  focusNode: _houseNode,
-                                  nextFocus: _floorNode,
-                                  controller: widget.houseController,
+                                  focusNode: houseNode,
+                                  nextFocus: floorNode,
+                                  controller: houseController,
                                 ),
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -233,9 +208,9 @@ class _ParcelViewState extends State<ParcelView> {
                                   hintText: ' ',
                                   titleText: 'floor'.tr,
                                   inputType: TextInputType.text,
-                                  focusNode: _floorNode,
-                                  nextFocus: _nameNode,
-                                  controller: widget.floorController,
+                                  focusNode: floorNode,
+                                  nextFocus: nameNode,
+                                  controller: floorController,
                                 ),
                               ),
                               //const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -262,9 +237,9 @@ class _ParcelViewState extends State<ParcelView> {
                           hintText: ' ',
                           titleText: parcelController.isSender ? 'sender_name'.tr : 'receiver_name'.tr,
                           inputType: TextInputType.name,
-                          focusNode: _nameNode,
-                          nextFocus: _phoneNode,
-                          controller: widget.nameController,
+                          focusNode: nameNode,
+                          nextFocus: phoneNode,
+                          controller: nameController,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -275,22 +250,22 @@ class _ParcelViewState extends State<ParcelView> {
                         //   inputType: TextInputType.phone,
                         //   focusNode: _phoneNode,
                         //   inputAction: TextInputAction.done,
-                        //   controller: widget.phoneController,
+                        //   controller: phoneController,
                         // ),
                         CustomTextField(
                           titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
                           hintText: ' ',
-                          controller: widget.phoneController,
-                          focusNode: _phoneNode,
+                          controller: phoneController,
+                          focusNode: phoneNode,
                           inputType: TextInputType.phone,
                           inputAction: TextInputAction.done,
                           isPhone: true,
                           showTitle: ResponsiveHelper.isDesktop(context),
                           onCountryChanged: (CountryCode countryCode) {
-                            _countryDialCode = countryCode.dialCode;
-                            parcelController.setCountryCode(_countryDialCode!, parcelController.isSender);
+                            countryDialCode = countryCode.dialCode;
+                            parcelController.setCountryCode(countryDialCode!, parcelController.isSender);
                           },
-                          countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+                          countryDialCode: countryDialCode ?? countryCode,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                       ]),
@@ -298,7 +273,7 @@ class _ParcelViewState extends State<ParcelView> {
 
                     ResponsiveHelper.isDesktop(context) ? Padding(
                       padding: EdgeInsets.symmetric(vertical: Dimensions.fontSizeSmall),
-                      child: widget.bottomButton,
+                      child: bottomButton,
                     ) : const SizedBox(),
 
                   ]),

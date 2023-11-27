@@ -48,7 +48,7 @@ class WalletCardWidget extends StatelessWidget {
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                      Get.find<SplashController>().configModel!.addFundStatus! ? JustTheTooltip(
+                      Get.find<SplashController>().configModel!.addFundStatus! && Get.find<SplashController>().configModel!.digitalPayment! ? JustTheTooltip(
                         backgroundColor: Colors.black87,
                         controller: tooltipController,
                         preferredDirection: AxisDirection.right,
@@ -89,7 +89,7 @@ class WalletCardWidget extends StatelessWidget {
                 ]),
               ),
 
-              fromWallet && Get.find<SplashController>().configModel!.addFundStatus! ? Positioned(
+              fromWallet && Get.find<SplashController>().configModel!.addFundStatus! && Get.find<SplashController>().configModel!.digitalPayment! ? Positioned(
                 top: 30, right: Get.find<LocalizationController>().isLtr ? 20 : null,
                 left: Get.find<LocalizationController>().isLtr ? null : 10,
                 child: InkWell(

@@ -52,7 +52,7 @@ class _DeliveryInstructionBottomSheetState extends State<DeliveryInstructionBott
               const SizedBox(height: Dimensions.paddingSizeDefault),
 
               Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                Text("choose_delivery_instructions".tr, style: robotoMedium),
+                parcelController.parcelInstructionList!.isNotEmpty ? Text("choose_delivery_instructions".tr, style: robotoMedium) : const SizedBox(),
 
                 InkWell(
                   onTap: (){
