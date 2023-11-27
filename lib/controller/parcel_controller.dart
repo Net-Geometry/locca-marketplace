@@ -46,6 +46,8 @@ class ParcelController extends GetxController implements GetxService {
   int _selectedIndexNote = -1;
   int? _senderAddressIndex = 0;
   int? _receiverAddressIndex = 0;
+  String? _senderCountryCode;
+  String? _receiverCountryCode;
 
   List<ParcelCategoryModel>? get parcelCategoryList => _parcelCategoryList;
   AddressModel? get pickupAddress => _pickupAddress;
@@ -70,6 +72,16 @@ class ParcelController extends GetxController implements GetxService {
   int? get selectedIndexNote => _selectedIndexNote;
   int? get senderAddressIndex => _senderAddressIndex;
   int? get receiverAddressIndex => _receiverAddressIndex;
+  String? get senderCountryCode => _senderCountryCode;
+  String? get receiverCountryCode => _receiverCountryCode;
+
+  void setCountryCode(String code, bool isSender) {
+    if(isSender) {
+      _senderCountryCode = code;
+    } else {
+      _receiverCountryCode = code;
+    }
+  }
 
   void setSenderAddressIndex(int? index) {
     _senderAddressIndex = index;

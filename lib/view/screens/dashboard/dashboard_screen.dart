@@ -15,6 +15,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/view/screens/address/address_screen.dart';
 import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/congratulation_dialogue.dart';
 import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
@@ -166,7 +167,7 @@ class DashboardScreenState extends State<DashboardScreen> {
 
                             _screens = [
                               const HomeScreen(),
-                              isParcel ? const ConversationScreen(fromNavBar: true) : const FavouriteScreen(),
+                              isParcel ? const AddressScreen(fromDashboard: true) : const FavouriteScreen(),
                               const SizedBox(),
                               const OrderScreen(),
                               const MenuScreenNew()
@@ -223,9 +224,9 @@ class DashboardScreenState extends State<DashboardScreen> {
                                           onTap: () => _setPage(0),
                                         ),
                                         BottomNavItem(
-                                          title: isParcel ? 'chat'.tr : 'favourite'.tr,
-                                          selectedIcon: isParcel ? Images.messageSelect : Images.favouriteSelect,
-                                          unSelectedIcon: isParcel ? Images.messageUnselect : Images.favouriteUnselect,
+                                          title: isParcel ? 'address'.tr : 'favourite'.tr,
+                                          selectedIcon: isParcel ? Images.addressSelect : Images.favouriteSelect,
+                                          unSelectedIcon: isParcel ? Images.addressUnselect : Images.favouriteUnselect,
                                           isSelected: _pageIndex == 1, onTap: () => _setPage(1),
                                         ),
                                         Container(width: size.width * 0.2),

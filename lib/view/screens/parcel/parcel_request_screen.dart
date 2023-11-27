@@ -118,6 +118,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 Expanded(child: SingleChildScrollView(
                   padding: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    ResponsiveHelper.isDesktop(context) ? const SizedBox(height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
                     DottedBorder(
                       color: Theme.of(context).disabledColor,

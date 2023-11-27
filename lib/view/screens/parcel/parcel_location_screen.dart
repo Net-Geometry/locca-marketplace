@@ -1,11 +1,15 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -37,6 +41,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
    final TextEditingController _receiverFloorController = TextEditingController();
 
   TabController? _tabController;
+   String? _countryDialCode;
 
   @override
   void initState() {
@@ -53,21 +58,36 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       if(Get.find<UserController>().userInfoModel == null){
         Get.find<UserController>().getUserInfo();
         _senderNameController.text = Get.find<UserController>().userInfoModel != null ? '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' : '';
-        _senderPhoneController.text = Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '';
+        splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '');
       }else{
         _senderNameController.text = '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}';
-        _senderPhoneController.text = Get.find<UserController>().userInfoModel!.phone ?? '';
+        splitPhoneNumber(Get.find<UserController>().userInfoModel!.phone ?? '');
       }
     }
+    _countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
+        : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
 
     _tabController?.addListener((){
-      // if(_tabController.index == 1) {
-      //   _validateSender(true);
-      // }
       Get.find<ParcelController>().setIsPickedUp(_tabController!.index == 0, false);
       Get.find<ParcelController>().setIsSender(_tabController!.index == 0, true);
     });
   }
+
+   void splitPhoneNumber(String number) async {
+     if(GetPlatform.isAndroid || GetPlatform.isIOS) {
+       try {
+         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
+         Get.find<ParcelController>().setCountryCode(phoneNumber.countryCode, true);
+         _senderPhoneController.text = phoneNumber.nationalNumber;
+       } catch (_) {}
+     } else if(GetPlatform.isWeb) {
+       if(number.contains(_countryDialCode!)) {
+         _senderPhoneController.text = number.replaceAll(_countryDialCode!, '');
+       } else {
+         _senderPhoneController.text = number;
+       }
+     }
+   }
 
   @override
   void dispose() {
@@ -94,6 +114,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       body: SafeArea(
         child: GetBuilder<ParcelController>(builder: (parcelController) {
           return Column(children: [
+            const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Expanded(child: Column(children: [
 
@@ -104,6 +125,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   color: Theme.of(context).cardColor,
                   child: Column(
                     children: [
+
                       TabBar(
                         controller: _tabController,
                         indicatorColor: Theme.of(context).primaryColor,
@@ -116,7 +138,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                         unselectedLabelColor: Colors.black,
                         onTap: (int index) {
                           if(index == 1) {
-                            _validateSender();
+                            _validateSender(parcelController);
                           }
                         },
                         unselectedLabelStyle: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
@@ -148,10 +170,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   ParcelView(
                     isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController, bottomButton: _bottomButton(),
                     streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
+                    countryDialCode: _countryDialCode,
                   ),
                   ParcelView(
                     isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController, bottomButton: _bottomButton(),
                     streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
+                    countryDialCode: _countryDialCode,
                   ),
                 ],
               )),
@@ -171,11 +195,14 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         return CustomButton(
           margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           buttonText: parcelController.isSender ? 'continue'.tr : 'save_and_continue'.tr,
-          onPressed: () {
+          onPressed: () async {
             if( _tabController!.index == 0 ) {
-              _validateSender();
+              _validateSender(parcelController);
             }
             else{
+              String numberWithCountryCode = parcelController.receiverCountryCode! + _receiverPhoneController.text.trim();
+              PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+              numberWithCountryCode = phoneValid.phone;
 
               if(parcelController.destinationAddress == null) {
                   showCustomSnackBar('select_destination_address'.tr);
@@ -186,13 +213,16 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
               else if(_receiverPhoneController.text.isEmpty){
                 showCustomSnackBar('enter_receiver_phone_number'.tr);
               }
+              else if (!phoneValid.isValid) {
+                showCustomSnackBar('invalid_phone_number'.tr);
+              }
               else {
                 AddressModel destination = AddressModel(
                   address: parcelController.destinationAddress!.address,
                   additionalAddress: parcelController.destinationAddress!.additionalAddress,
                   addressType: parcelController.destinationAddress!.addressType,
                   contactPersonName: _receiverNameController.text.trim(),
-                  contactPersonNumber: _receiverPhoneController.text.trim(),
+                  contactPersonNumber: numberWithCountryCode,
                   latitude: parcelController.destinationAddress!.latitude,
                   longitude: parcelController.destinationAddress!.longitude,
                   method: parcelController.destinationAddress!.method,
@@ -219,7 +249,11 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     );
   }
 
-  void _validateSender() {
+  Future<void> _validateSender(ParcelController parcelController) async {
+    String numberWithCountryCode = parcelController.senderCountryCode! + _senderPhoneController.text.trim();
+    PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+    numberWithCountryCode = phoneValid.phone;
+
     if(Get.find<ParcelController>().pickupAddress == null) {
       showCustomSnackBar('select_pickup_address'.tr);
       _tabController!.animateTo(0);
@@ -229,13 +263,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     } else if(_senderPhoneController.text.isEmpty){
       showCustomSnackBar('enter_sender_phone_number'.tr);
       _tabController!.animateTo(0);
+    } else if (!phoneValid.isValid) {
+      showCustomSnackBar('invalid_phone_number'.tr);
     } else{
       AddressModel pickup = AddressModel(
         address: Get.find<ParcelController>().pickupAddress!.address,
         additionalAddress: Get.find<ParcelController>().pickupAddress!.additionalAddress,
         addressType: Get.find<ParcelController>().pickupAddress!.addressType,
         contactPersonName: _senderNameController.text.trim(),
-        contactPersonNumber: _senderPhoneController.text.trim(),
+        contactPersonNumber: numberWithCountryCode,
         latitude: Get.find<ParcelController>().pickupAddress!.latitude,
         longitude: Get.find<ParcelController>().pickupAddress!.longitude,
         method: Get.find<ParcelController>().pickupAddress!.method,

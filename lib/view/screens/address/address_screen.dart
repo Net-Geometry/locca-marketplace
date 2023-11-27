@@ -18,7 +18,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class AddressScreen extends StatefulWidget {
-  const AddressScreen({Key? key}) : super(key: key);
+  final bool fromDashboard;
+  const AddressScreen({Key? key, this.fromDashboard = false}) : super(key: key);
 
   @override
   State<AddressScreen> createState() => _AddressScreenState();
@@ -192,6 +193,7 @@ class _AddressScreenState extends State<AddressScreen> {
               setState(() {});
             }),
           ),
+          bottomNavigationBar: widget.fromDashboard ? Container(height: GetPlatform.isIOS ? 80 : 65) : const SizedBox(),
         );
       }
     );

@@ -1,7 +1,11 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -22,10 +26,11 @@ class ParcelView extends StatefulWidget {
   final TextEditingController streetController;
   final TextEditingController houseController;
   final TextEditingController floorController;
+  final String? countryDialCode;
 
   const ParcelView({
     Key? key, required this.isSender, required this.nameController, required this.phoneController,
-    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton
+    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryDialCode,
   }) : super(key: key);
 
   @override
@@ -39,6 +44,16 @@ class _ParcelViewState extends State<ParcelView> {
   final FocusNode _floorNode = FocusNode();
   final FocusNode _nameNode = FocusNode();
   final FocusNode _phoneNode = FocusNode();
+  String? _countryDialCode;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _countryDialCode = widget.countryDialCode;
+
+    Get.find<ParcelController>().setCountryCode(_countryDialCode ?? Get.find<LocalizationController>().locale.countryCode!, Get.find<ParcelController>().isSender);
+  }
 
   @override
   void dispose() {
@@ -219,7 +234,7 @@ class _ParcelViewState extends State<ParcelView> {
                                   titleText: 'floor'.tr,
                                   inputType: TextInputType.text,
                                   focusNode: _floorNode,
-                                  inputAction: TextInputAction.done,
+                                  nextFocus: _nameNode,
                                   controller: widget.floorController,
                                 ),
                               ),
@@ -253,20 +268,38 @@ class _ParcelViewState extends State<ParcelView> {
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
+                        // CustomTextField(
+                        //   showTitle: isDesktop,
+                        //   hintText: ' ',
+                        //   titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
+                        //   inputType: TextInputType.phone,
+                        //   focusNode: _phoneNode,
+                        //   inputAction: TextInputAction.done,
+                        //   controller: widget.phoneController,
+                        // ),
                         CustomTextField(
-                          showTitle: isDesktop,
-                          hintText: ' ',
                           titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
-                          inputType: TextInputType.phone,
-                          focusNode: _phoneNode,
-                          inputAction: TextInputAction.done,
+                          hintText: ' ',
                           controller: widget.phoneController,
+                          focusNode: _phoneNode,
+                          inputType: TextInputType.phone,
+                          inputAction: TextInputAction.done,
+                          isPhone: true,
+                          showTitle: ResponsiveHelper.isDesktop(context),
+                          onCountryChanged: (CountryCode countryCode) {
+                            _countryDialCode = countryCode.dialCode;
+                            parcelController.setCountryCode(_countryDialCode!, parcelController.isSender);
+                          },
+                          countryDialCode: _countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                       ]),
                     ),
 
-                    ResponsiveHelper.isDesktop(context) ? widget.bottomButton : const SizedBox(),
+                    ResponsiveHelper.isDesktop(context) ? Padding(
+                      padding: EdgeInsets.symmetric(vertical: Dimensions.fontSizeSmall),
+                      child: widget.bottomButton,
+                    ) : const SizedBox(),
 
                   ]),
                 )),
