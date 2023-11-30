@@ -110,12 +110,17 @@ class _FlashSaleViewState extends State<FlashSaleView> {
             width: Get.width * 0.7,
             child: Stack(
               children: [
-                LinearProgressIndicator(
-                  borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-                  minHeight: 15,
-                  value: remaining / stock,
-                  valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
-                  backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),
+                Builder(
+                  builder: (context) {
+                    bool bothZero = remaining == 0 && stock == 0;
+                    return LinearProgressIndicator(
+                      borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                      minHeight: 15,
+                      value: bothZero ? 0 : remaining / stock,
+                      valueColor: AlwaysStoppedAnimation<Color>(Theme.of(context).primaryColor),
+                      backgroundColor: Theme.of(context).primaryColor.withOpacity(0.25),
+                    );
+                  }
                 ),
 
                 Align(

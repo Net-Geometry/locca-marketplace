@@ -58,16 +58,6 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   color: Theme.of(context).cardColor,
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-                    // ResponsiveHelper.isDesktop(context) ? Container(
-                    //   height: 50, alignment: Alignment.center, color: Theme.of(context).cardColor, width: Dimensions.webMaxWidth,
-                    //   child: SelectableText(widget.htmlType == HtmlType.termsAndCondition ? 'terms_conditions'.tr
-                    //       : widget.htmlType == HtmlType.aboutUs ? 'about_us'.tr : widget.htmlType == HtmlType.privacyPolicy
-                    //       ? 'privacy_policy'.tr : widget.htmlType == HtmlType.shippingPolicy ? 'shipping_policy'.tr
-                    //       : widget.htmlType == HtmlType.refund ? 'refund_policy'.tr :  widget.htmlType == HtmlType.cancellation
-                    //       ? 'cancellation_policy'.tr : 'no_data_found'.tr,
-                    //     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Colors.black),
-                    //   ),
-                    // ) : const SizedBox(),
 
                     (splashController.htmlText!.contains('<ol>') || splashController.htmlText!.contains('<ul>')) ? HtmlWidget(
                       splashController.htmlText ?? '',
