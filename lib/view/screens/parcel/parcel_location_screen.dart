@@ -95,8 +95,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
          PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
          code = '+${phoneNumber.countryCode}';
          pNumber = phoneNumber.nationalNumber;
-         Get.find<ParcelController>().setCountryCode(phoneNumber.countryCode, true);
-         Get.find<ParcelController>().setCountryCode(phoneNumber.countryCode, false);
+         Get.find<ParcelController>().setCountryCode(code, true);
+         Get.find<ParcelController>().setCountryCode(code, false);
        } catch (_) {}
      } else if(GetPlatform.isWeb) {
        if(number.contains(_countryDialCode!)) {
@@ -105,6 +105,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
          pNumber = number;
        }
      }
+     setState(() {});
      if(returnCountyCode) {
        return code;
      } else {
