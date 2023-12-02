@@ -221,6 +221,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
           onPressed: () async {
             if( _tabController!.index == 0 ) {
               _validateSender(parcelController);
+              print('=====sss=======> ${parcelController.pickupAddress?.zoneId}');
             }
             else{
               String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.receiverCountryCode!}${_receiverPhoneController.text.trim()}';
@@ -261,8 +262,8 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
                 Get.toNamed(RouteHelper.getParcelRequestRoute(
                   widget.category,
-                  Get.find<ParcelController>().pickupAddress!,
-                  Get.find<ParcelController>().destinationAddress!,
+                  parcelController.pickupAddress!,
+                  parcelController.destinationAddress!,
                 ));
               }
            }
@@ -299,7 +300,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         latitude: Get.find<ParcelController>().pickupAddress!.latitude,
         longitude: Get.find<ParcelController>().pickupAddress!.longitude,
         method: Get.find<ParcelController>().pickupAddress!.method,
-        zoneId: Get.find<ParcelController>().pickupAddress!.zoneId,
+        zoneId: parcelController.pickupAddress!.zoneId,
         id: Get.find<ParcelController>().pickupAddress!.id,
         zoneIds: Get.find<ParcelController>().pickupAddress!.zoneIds,
         streetNumber: _senderStreetNumberController.text.trim(),

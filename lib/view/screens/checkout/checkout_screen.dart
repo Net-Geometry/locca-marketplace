@@ -478,7 +478,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 couponCode: (Get.find<CouponController>().discount! > 0 || (Get.find<CouponController>().coupon != null
                     && Get.find<CouponController>().freeDelivery)) ? Get.find<CouponController>().coupon!.code : null,
                 storeId: _cartList![0]!.item!.storeId,
-                address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude, addressType: finalAddress.addressType,
+                address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
+                senderZoneId: null, addressType: finalAddress.addressType,
                 contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
                     '${Get.find<UserController>().userInfoModel!.lName}',
                 contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,

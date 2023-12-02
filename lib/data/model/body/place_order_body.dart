@@ -19,6 +19,7 @@ class PlaceOrderBody {
   String? _address;
   String? _latitude;
   String? _longitude;
+  int? _senderZoneId;
   String? _contactPersonName;
   String? _contactPersonNumber;
   AddressModel? _receiverDetails;
@@ -54,6 +55,7 @@ class PlaceOrderBody {
         required AddressModel? receiverDetails,
         required String? latitude,
         required String? longitude,
+        required int? senderZoneId,
         required String contactPersonName,
         required String? contactPersonNumber,
         required String? addressType,
@@ -87,6 +89,7 @@ class PlaceOrderBody {
     _receiverDetails = receiverDetails;
     _latitude = latitude;
     _longitude = longitude;
+    _senderZoneId = senderZoneId;
     _contactPersonName = contactPersonName;
     _contactPersonNumber = contactPersonNumber;
     _addressType = addressType;
@@ -121,6 +124,7 @@ class PlaceOrderBody {
   AddressModel? get receiverDetails => _receiverDetails;
   String? get latitude => _latitude;
   String? get longitude => _longitude;
+  int? get senderZoneId => _senderZoneId;
   String? get contactPersonName => _contactPersonName;
   String? get contactPersonNumber => _contactPersonNumber;
   String? get parcelCategoryId => _parcelCategoryId;
@@ -161,6 +165,7 @@ class PlaceOrderBody {
         : null;
     _latitude = json['latitude'];
     _longitude = json['longitude'];
+    _senderZoneId = json['sender_zone_id'] != null ? int.parse(json['sender_zone_id'].toString()) : null;
     _contactPersonName = json['contact_person_name'];
     _contactPersonNumber = json['contact_person_number'];
     _addressType = json['address_type'];
@@ -211,6 +216,9 @@ class PlaceOrderBody {
     }
     data['latitude'] = _latitude ?? '';
     data['longitude'] = _longitude ?? '';
+    if(_senderZoneId != null) {
+      data['sender_zone_id'] = _senderZoneId.toString();
+    }
     data['contact_person_name'] = _contactPersonName!;
     data['contact_person_number'] = _contactPersonNumber!;
     data['address_type'] = _addressType ?? '';

@@ -63,6 +63,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   void initCall(){
 
+    print('=====lll===> ${widget.pickedUpAddress.zoneId}');
+
     Get.find<OrderController>().getOfflineMethodList();
     Get.find<OrderController>().getDmTipMostTapped();
     Get.find<ParcelController>().setPaymentIndex(-1, false);
@@ -580,7 +582,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                 : parcelController.paymentIndex == 1 ? 'wallet'
                 : parcelController.paymentIndex == 2 ? 'digital_payment' : 'offline_payment',
             couponCode: null, storeId: null, address: widget.pickedUpAddress.address, latitude: widget.pickedUpAddress.latitude,
-            longitude: widget.pickedUpAddress.longitude, addressType: widget.pickedUpAddress.addressType,
+            longitude: widget.pickedUpAddress.longitude, senderZoneId: widget.pickedUpAddress.zoneId,
+            addressType: widget.pickedUpAddress.addressType,
             contactPersonName: widget.pickedUpAddress.contactPersonName ?? '',
             contactPersonNumber: widget.pickedUpAddress.contactPersonNumber ?? '',
             streetNumber: widget.pickedUpAddress.streetNumber ?? '', house: widget.pickedUpAddress.house ?? '',
