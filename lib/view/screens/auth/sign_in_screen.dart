@@ -216,7 +216,7 @@ class SignInScreenState extends State<SignInScreen> {
                               CustomButton(
                                 height: ResponsiveHelper.isDesktop(context) ? 45 : null,
                                 width:  ResponsiveHelper.isDesktop(context) ? 180 : null,
-                                buttonText: ResponsiveHelper.isDesktop(context) ? 'login' : 'sign_in'.tr,
+                                buttonText: ResponsiveHelper.isDesktop(context) ? 'login'.tr : 'sign_in'.tr,
                                 onPressed: () => _login(authController, _countryDialCode!),
                                 isLoading: authController.isLoading,
                                 radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
