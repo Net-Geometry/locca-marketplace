@@ -155,7 +155,18 @@ class _FlashSaleCardState extends State<FlashSaleCard> {
                         ),
                       ) : Positioned(
                         bottom: 0, left: 0, right: 0,
-                        child: CartCountView(
+                        child: widget.soldOut ? Center(
+                          child: Container(
+                            alignment: Alignment.center,
+                            width: 80, height: 30,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(112),
+                              color: Theme.of(context).cardColor,
+                              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
+                            ),
+                            child: Text('sold_out'.tr, style: robotoMedium.copyWith(color: Colors.red)),
+                          ),
+                        ) : CartCountView(
                           item: activeProduct.item!,
                           child: Center(
                             child: Container(

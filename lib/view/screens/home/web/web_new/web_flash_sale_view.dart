@@ -32,9 +32,12 @@ class _WebFlashSaleViewState extends State<WebFlashSaleView> {
         item = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].item;
         stock = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].stock!;
         int sold = flashSaleController.flashSaleModel!.activeProducts![flashSaleController.pageIndex].sold!;
-        remaining = stock - sold;
+        if(stock >= sold) {
+          remaining = stock - sold;
+        }
       }
 
+      print('====sss====s=ss=>  $remaining');
       return flashSaleController.flashSaleModel != null ? flashSaleController.flashSaleModel!.activeProducts != null ? Container(
         width: Get.width,
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
