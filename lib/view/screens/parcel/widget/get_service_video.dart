@@ -27,10 +27,11 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
     ));
 
     _controller.loadVideo(url);
-    //_controller.cueVideoByUrl(mediaContentUrl: url);
+
+    String? convertedUrl = YoutubePlayerController.convertUrlToId(url);
 
     _controller = YoutubePlayerController.fromVideoId(
-      videoId: url,
+      videoId: convertedUrl!,
       autoPlay: false,
     );
 
@@ -45,13 +46,6 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
 
   @override
   Widget build(BuildContext context) {
-    /*String url = widget.videoUrl;
-    _controller = YoutubePlayerController(params: const YoutubePlayerParams(
-      enableCaption: false, showControls: true, showVideoAnnotations: false, showFullscreenButton: false, loop: false, autoPlay: false,
-    ))..onInit = () {
-      _controller.loadVideo(url);
-    };*/
-
     return ClipRRect(
       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
       child: YoutubePlayer(
@@ -61,57 +55,3 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
     );
   }
 }
-
-/*_controller.value.isInitialized ? ClipRRect(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        child: AspectRatio(
-          aspectRatio: _controller.value.aspectRatio,
-          child: Stack(children: [
-            VideoPlayer(_controller),
-            Align(
-              alignment: Alignment.center,
-              child: FloatingActionButton(
-                  backgroundColor: Theme.of(context).cardColor,
-                  onPressed: () {
-                    setState(() {
-                      _controller.value.isPlaying ? _controller.pause() : _controller.play();
-                    });
-                  },
-                  child: Icon(
-                    _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
-                    color: Theme.of(context).primaryColor,
-                  ),
-              ),
-            ),
-          ]),
-        )) : const SizedBox();*/
-
-
-/*
-ClipRRect(
-borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-child: Stack(
-children: [
-YoutubePlayer(
-controller: _controller,
-backgroundColor: Colors.transparent,
-),
-
-Align(
-alignment: Alignment.center,
-child: FloatingActionButton(
-backgroundColor: Theme.of(context).cardColor,
-onPressed: () {
-setState(() {
-_controller.value.playerState == PlayerState.playing ? _controller.pauseVideo() : _controller.playVideo();
-});
-},
-child: Icon(
-_controller.value.playerState == PlayerState.playing ? Icons.pause : Icons.play_arrow,
-color: Theme.of(context).primaryColor,
-),
-),
-),
-],
-),
-);*/
