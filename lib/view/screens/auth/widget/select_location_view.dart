@@ -41,7 +41,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
       List<DropdownItem<int>> zoneList = [];
       if(authController.zoneList != null && authController.zoneIds != null) {
         for(int index=0; index<authController.zoneList!.length; index++) {
-          if(authController.zoneIds!.contains(authController.zoneList![index].id)) {
+          /*if(authController.zoneIds!.contains(authController.zoneList![index].id)) {*/
             zoneIndexList.add(index);
             zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
               child: Padding(
@@ -49,7 +49,7 @@ class _SelectLocationViewState extends State<SelectLocationView> {
                 child: Text('${authController.zoneList![index].name}'),
               ),
             )));
-          }
+          //}
         }
       }
 
@@ -60,10 +60,10 @@ class _SelectLocationViewState extends State<SelectLocationView> {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Row(children: [
-              Expanded(child: authController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
+              Expanded(child: zoneSection(authController, zoneList)),
               SizedBox(width: authController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
 
-              Expanded(child: zoneSection(authController, zoneList)),
+              Expanded(child: authController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
