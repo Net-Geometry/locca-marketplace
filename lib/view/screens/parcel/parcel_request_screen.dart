@@ -28,6 +28,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
+import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/condition_check_box.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/offline_payment_button.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/payment_button.dart';
@@ -95,11 +96,12 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   Widget build(BuildContext context) {
     _isLoggedIn = Get.find<AuthController>().isLoggedIn();
     bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
+    bool guestCheckoutPermission = Get.find<AuthController>().isGuestLoggedIn() && Get.find<SplashController>().configModel!.guestCheckoutStatus!;
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_request'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: SafeArea(
-        child: GetBuilder<OrderController>(builder: (orderController) {
+        child: guestCheckoutPermission || _isLoggedIn ? GetBuilder<OrderController>(builder: (orderController) {
           return GetBuilder<ParcelController>(builder: (parcelController) {
               double charge = -1;
               double total = 0;
@@ -552,6 +554,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
               ]);
             });
+        }) : NotLoggedInScreen(callBack: (value){
+          initCall();
+          setState(() {});
         }),
       ),
     );
