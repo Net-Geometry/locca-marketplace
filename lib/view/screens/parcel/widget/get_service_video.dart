@@ -11,17 +11,41 @@ class GetServiceVideo extends StatefulWidget {
 }
 
 class _GetServiceVideoState extends State<GetServiceVideo> {
+
   late YoutubePlayerController _controller;
 
   @override
-  Widget build(BuildContext context) {
-    String url = widget.videoUrl;
-    _controller = YoutubePlayerController(params: const YoutubePlayerParams(
-      enableCaption: false, showControls: true, showVideoAnnotations: false, showFullscreenButton: false, loop: true,
-    ))..onInit = () {
-      _controller.loadVideo(url);
-    };
+  void initState() {
 
+    String url = widget.videoUrl;
+
+    _controller = YoutubePlayerController(params: const YoutubePlayerParams(
+      showControls: true,
+      mute: false,
+      loop: false,
+      enableCaption: false, showVideoAnnotations: false, showFullscreenButton: false,
+    ));
+
+    _controller.loadVideo(url);
+
+    String? convertedUrl = YoutubePlayerController.convertUrlToId(url);
+
+    _controller = YoutubePlayerController.fromVideoId(
+      videoId: convertedUrl!,
+      autoPlay: false,
+    );
+
+    super.initState();
+  }
+
+  @override
+  void dispose() {
+    _controller.close();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
       child: YoutubePlayer(
@@ -31,27 +55,3 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
     );
   }
 }
-
-/*_controller.value.isInitialized ? ClipRRect(
-        borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-        child: AspectRatio(
-          aspectRatio: _controller.value.aspectRatio,
-          child: Stack(children: [
-            VideoPlayer(_controller),
-            Align(
-              alignment: Alignment.center,
-              child: FloatingActionButton(
-                  backgroundColor: Theme.of(context).cardColor,
-                  onPressed: () {
-                    setState(() {
-                      _controller.value.isPlaying ? _controller.pause() : _controller.play();
-                    });
-                  },
-                  child: Icon(
-                    _controller.value.isPlaying ? Icons.pause : Icons.play_arrow,
-                    color: Theme.of(context).primaryColor,
-                  ),
-              ),
-            ),
-          ]),
-        )) : const SizedBox();*/
