@@ -57,6 +57,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
   }
 
   void _startApiCall(){
+    _timer?.cancel();
     _timer = Timer.periodic(const Duration(seconds: 10), (timer) {
       Get.find<OrderController>().timerTrackOrder(widget.orderId.toString(), contactNumber: widget.contactNumber);
     });
