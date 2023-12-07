@@ -3,13 +3,13 @@ class StoreBannerModel {
   String? title;
   String? type;
   String? image;
-  int? status;
+  bool? status;
   int? data;
   String? createdAt;
   String? updatedAt;
   int? zoneId;
   int? moduleId;
-  int? featured;
+  bool? featured;
   String? defaultLink;
   String? createdBy;
 
