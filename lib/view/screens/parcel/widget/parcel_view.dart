@@ -61,7 +61,7 @@ class ParcelView extends StatelessWidget {
                       child: Column(children: [
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text('pickup_location'.tr, style: robotoMedium),
+                          Text(isSender ? 'pickup_location'.tr : 'delivery_location'.tr, style: robotoMedium),
 
                           TextButton.icon(
                             onPressed: () async {

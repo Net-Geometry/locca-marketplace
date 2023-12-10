@@ -1138,5 +1138,6 @@
   "please_maintain_the_hygine" : "Please maintain the hygine",
   "sender_info" : "Sender Info",
   "receiver_info" : "Receiver Info",
-  "pickup_location" : "Pickup Location"
+  "pickup_location" : "Pickup Location",
+  "delivery_location" : "Delivery Location"
 }
