@@ -33,7 +33,7 @@ class CategoryView extends StatelessWidget {
                     height: 155,
                     child: categoryController.categoryList != null ? ListView.builder(
                       controller: scrollController,
-                      itemCount: categoryController.categoryList!.length > 15 ? 15 : categoryController.categoryList!.length,
+                      itemCount: categoryController.categoryList!.length,
                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeDefault),
                       physics: const BouncingScrollPhysics(),
                       scrollDirection: Axis.horizontal,
