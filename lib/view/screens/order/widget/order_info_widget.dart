@@ -710,7 +710,7 @@ Widget offlineView(BuildContext context, OrderController orderController, Expans
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Text('my_payment_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
 
-            ongoing ? InkWell(
+            (ongoing && orderController.trackModel!.offlinePayment!.data!.status != 'verified') ? InkWell(
               onTap: (){
                 Get.dialog(OfflineInfoEditDialog(offlinePayment: orderController.trackModel!.offlinePayment!, orderId: orderController.trackModel!.id!), barrierDismissible: true);
               },
