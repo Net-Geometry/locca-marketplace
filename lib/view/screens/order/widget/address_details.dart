@@ -11,13 +11,9 @@ class AddressDetails extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Builder(
-        builder: (context) {
-          return Text(
-            addressDetails!.address ?? '',
-            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 4, overflow: TextOverflow.ellipsis,
-          );
-        }
+      Text(
+        addressDetails!.address ?? '',
+        style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), maxLines: 4, overflow: TextOverflow.ellipsis,
       ),
       const SizedBox(height: 5),
 
