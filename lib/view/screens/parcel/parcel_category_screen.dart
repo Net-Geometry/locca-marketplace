@@ -99,10 +99,10 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                       SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
                       const BadWeatherWidget(),
 
-                      Text('what_deliver_everything'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+                      Text('bringing_happiness_from_door_to_door'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                       const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                      Text('what_are_you_wish_to_send'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
+                      Text('ready_to_send_something_special'.tr, style: robotoRegular.copyWith(color: Theme.of(context).disabledColor)),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       parcelController.parcelCategoryList != null ? parcelController.parcelCategoryList!.isNotEmpty ? GridView.builder(
