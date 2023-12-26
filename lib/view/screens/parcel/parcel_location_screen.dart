@@ -99,6 +99,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
          Get.find<ParcelController>().setCountryCode(code, false);
        } catch (_) {}
      } else if(GetPlatform.isWeb) {
+       code = _countryDialCode!;
        if(number.contains(_countryDialCode!)) {
          pNumber = number.replaceAll(_countryDialCode!, '');
        } else {
@@ -221,7 +222,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
           onPressed: () async {
             if( _tabController!.index == 0 ) {
               _validateSender(parcelController);
-              print('=====sss=======> ${parcelController.pickupAddress?.zoneId}');
             }
             else{
               String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.receiverCountryCode!}${_receiverPhoneController.text.trim()}';
