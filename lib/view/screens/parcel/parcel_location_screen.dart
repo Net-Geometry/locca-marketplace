@@ -275,6 +275,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
   Future<void> _validateSender(ParcelController parcelController) async {
     String numberWithCountryCode = '${GetPlatform.isWeb ? '' : '+'}${parcelController.senderCountryCode??''}${_senderPhoneController.text.trim()}';
+    if(GetPlatform.isWeb && _senderPhoneController.text.trim().contains('+')){
+      numberWithCountryCode = _senderPhoneController.text.trim();
+    }
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 

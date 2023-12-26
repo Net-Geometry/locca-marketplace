@@ -39,12 +39,6 @@ class _GetServiceVideoState extends State<GetServiceVideo> {
   }
 
   @override
-  void dispose() {
-    _controller.close();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return ClipRRect(
       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
