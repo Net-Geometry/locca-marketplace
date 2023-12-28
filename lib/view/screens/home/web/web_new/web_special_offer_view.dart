@@ -64,7 +64,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
         isFirstTime = false;
       }
 
-      return (discountedItemList != null && discountedItemList.isNotEmpty) ? Stack(children: [
+      return discountedItemList != null ? discountedItemList.isNotEmpty ? Stack(children: [
           Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
             child: Container(
@@ -126,7 +126,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
             ),
           ),
 
-      ]) : WebItemShimmerView(itemController: itemController);
+      ]) : const SizedBox() : WebItemShimmerView(itemController: itemController);
     });
   }
 }
