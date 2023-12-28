@@ -550,7 +550,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                       storeController.searchText, widget.store!.id.toString(), offset!, storeController.type,
                                     );
                                   } else {
-                                    storeController.getStoreItemList(widget.store!.id, offset!, storeController.type, false);
+                                    storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false);
                                   }
                                 },
                                 totalSize: storeController.isSearching
@@ -728,7 +728,7 @@ class _StoreScreenState extends State<StoreScreen> {
                 ),
                 child: PaginatedListView(
                   scrollController: scrollController,
-                  onPaginate: (int? offset) => storeController.getStoreItemList(widget.store!.id, offset!, storeController.type, false),
+                  onPaginate: (int? offset) => storeController.getStoreItemList(widget.store!.id ?? storeController.store!.id, offset!, storeController.type, false),
                   totalSize: storeController.storeItemModel != null ? storeController.storeItemModel!.totalSize : null,
                   offset: storeController.storeItemModel != null ? storeController.storeItemModel!.offset : null,
                   itemView: ItemsView(
