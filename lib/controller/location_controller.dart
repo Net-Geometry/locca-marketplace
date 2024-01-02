@@ -645,10 +645,10 @@ class LocationController extends GetxController implements GetxService {
       if(ResponsiveHelper.isDesktop(Get.context)) {
         showGeneralDialog(context: Get.context!, pageBuilder: (_,__,___) {
           return SizedBox(
-              height: 300, width: 300,
+              height: Get.context!.height * 0.75, width: 300,
               child: PickMapScreen(fromSignUp: (page == RouteHelper.signUp), canRoute: false, fromAddAddress: false, route: null, googleMapController: mapController)
           );
-        });
+        }, );
       }else {
         Get.toNamed(RouteHelper.getPickMapRoute(page, false));
       }

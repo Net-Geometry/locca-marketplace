@@ -1,21 +1,27 @@
 class VideoContentModel {
   String? promotionalBannerUrl;
+  String? bannerVideoContentUrl;
   List<BannerContents>? bannerContents;
   String? sectionTitle;
   String? bannerType;
   String? bannerVideo;
   String? bannerImage;
+  String? bannerVideoContent;
 
   VideoContentModel(
       {this.promotionalBannerUrl,
+        this.bannerVideoContentUrl,
         this.bannerContents,
         this.sectionTitle,
         this.bannerType,
         this.bannerVideo,
-        this.bannerImage});
+        this.bannerImage,
+        this.bannerVideoContent,
+      });
 
   VideoContentModel.fromJson(Map<String, dynamic> json) {
     promotionalBannerUrl = json['promotional_banner_url'];
+    bannerVideoContentUrl = json['banner_video_content_url'];
     if (json['banner_contents'] != null) {
       bannerContents = <BannerContents>[];
       json['banner_contents'].forEach((v) {
@@ -26,11 +32,13 @@ class VideoContentModel {
     bannerType = json['banner_type'];
     bannerVideo = json['banner_video'];
     bannerImage = json['banner_image'];
+    bannerVideoContent = json['banner_video_content'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['promotional_banner_url'] = promotionalBannerUrl;
+    data['banner_video_content_url'] = bannerVideoContentUrl;
     if (bannerContents != null) {
       data['banner_contents'] =
           bannerContents!.map((v) => v.toJson()).toList();
@@ -39,6 +47,7 @@ class VideoContentModel {
     data['banner_type'] = bannerType;
     data['banner_video'] = bannerVideo;
     data['banner_image'] = bannerImage;
+    data['banner_video_content'] = bannerVideoContent;
     return data;
   }
 }
