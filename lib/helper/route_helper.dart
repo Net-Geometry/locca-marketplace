@@ -17,29 +17,28 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
+import 'package:sixam_mart/features/address/screens/add_address_screen.dart';
+import 'package:sixam_mart/features/address/screens/address_screen.dart';
+import 'package:sixam_mart/features/auth/screens/delivery_man_registration_screen.dart';
+import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/features/auth/screens/sign_up_screen.dart';
+import 'package:sixam_mart/features/auth/screens/store_registration_screen.dart';
+import 'package:sixam_mart/features/category/screens/category_screen.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/view/base/image_viewer_screen.dart';
 import 'package:sixam_mart/view/base/not_found.dart';
-import 'package:sixam_mart/view/screens/address/add_address_screen.dart';
-import 'package:sixam_mart/view/screens/address/address_screen.dart';
-import 'package:sixam_mart/view/screens/auth/delivery_man_registration_screen.dart';
-import 'package:sixam_mart/view/screens/auth/store_registration_screen.dart';
-import 'package:sixam_mart/view/screens/auth/sign_in_screen.dart';
-import 'package:sixam_mart/view/screens/auth/sign_up_screen.dart';
-import 'package:sixam_mart/view/screens/cart/cart_screen.dart';
-import 'package:sixam_mart/view/screens/category/category_item_screen.dart';
-import 'package:sixam_mart/view/screens/category/category_screen.dart';
-import 'package:sixam_mart/view/screens/chat/chat_screen.dart';
-import 'package:sixam_mart/view/screens/chat/conversation_screen.dart';
+import 'package:sixam_mart/features/cart/screens/cart_screen.dart';
+import 'package:sixam_mart/features/category/screens/category_item_screen.dart';
+import 'package:sixam_mart/features/chat/screens/chat_screen.dart';
+import 'package:sixam_mart/features/chat/screens/conversation_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/checkout_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/offline_payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/order_successful_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_screen.dart';
 import 'package:sixam_mart/view/screens/checkout/payment_webview_screen.dart';
-import 'package:sixam_mart/view/screens/coupon/coupon_screen.dart';
-import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
-import 'package:sixam_mart/view/screens/digital_payment/digital_payment_screen.dart';
+import 'package:sixam_mart/features/coupon/screens/coupon_screen.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
 import 'package:sixam_mart/view/screens/flash_sale/flash_sale_details_screen.dart';
 import 'package:sixam_mart/view/screens/item/item_campaign_screen.dart';
@@ -152,7 +151,6 @@ class RouteHelper {
   static const String orderStatusScreen = '/order-status-screen';
   static const String tripCompletedConfirmationScreen = '/trip-complete-confirmation-screen';
   static const String taxiCouponScreen = '/taxi-coupon-screen';
-  static const String digitalPaymentScreen = '/digital-payment-screen';
   static const String offlinePaymentScreen = '/offline-payment-screen';
   static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
   static const String guestTrackOrderScreen = '/guest-track-order-screen';
@@ -312,7 +310,6 @@ class RouteHelper {
   static String getOrderStatusScreen() => orderStatusScreen;
   static String getTripCompletedConfirmationScreen() => tripCompletedConfirmationScreen;
   static String getTaxiCouponScreen() => taxiCouponScreen;
-  static String getDigitalPaymentScreen() => digitalPaymentScreen;
   static String getOfflinePaymentScreen({
     required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
@@ -553,7 +550,6 @@ class RouteHelper {
     GetPage(name: orderStatusScreen, page: () => const OrderStatusScreen()),
     GetPage(name: tripCompletedConfirmationScreen, page: () => const TripCompletedConfirmationScreen()),
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
-    GetPage(name: digitalPaymentScreen, page: () => const DigitalPaymentScreen()),
     GetPage(name: offlinePaymentScreen, page: () {
       List<int> decode = base64Decode(Get.parameters['order_body']!.replaceAll(' ', '+'));
       PlaceOrderBody orderBody = PlaceOrderBody.fromJson(jsonDecode(utf8.decode(decode)));

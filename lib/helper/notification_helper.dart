@@ -15,7 +15,7 @@ import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:http/http.dart' as http;
-import 'package:sixam_mart/view/screens/dashboard/dashboard_screen.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/view/screens/notification/widget/notifiation_popup_dialog.dart';
 
 class NotificationHelper {

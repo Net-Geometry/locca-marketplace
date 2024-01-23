@@ -7,7 +7,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/coupon/widget/coupon_card.dart';
+import 'package:sixam_mart/features/coupon/widgets/coupon_card_widget.dart';
 class CouponBottomSheet extends StatelessWidget {
   final int? storeId;
   const CouponBottomSheet({Key? key, required this.storeId}) : super(key: key);
@@ -65,7 +65,7 @@ class CouponBottomSheet extends StatelessWidget {
                   onTap: () {
                     Get.back(result: couponList![index].code);
                   },
-                  child: CouponCard(coupon: couponList![index], index: index),
+                  child: CouponCardWidget(coupon: couponList![index], index: index),
                 );
               },
             ) : Column(children: [

@@ -13,7 +13,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/item_view.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
-import 'package:sixam_mart/view/screens/dashboard/widget/address_bottom_sheet.dart';
+import 'package:sixam_mart/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/module_widget.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/middle_section_multiple_banner_view.dart';
 import 'package:sixam_mart/view/screens/home/web/web_new/web_basic_medicine_nearby_view.dart';
@@ -69,7 +69,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     active = await Get.find<LocationController>().checkLocationActive();
     if(!Get.find<SplashController>().webSuggestedLocation && active){
       Future.delayed(const Duration(seconds: 1), () {
-        Get.dialog( const Center(child: SizedBox(height: 470, width: 550, child: AddressBottomSheet(fromDialog: true))));
+        Get.dialog( const Center(child: SizedBox(height: 470, width: 550, child: AddressBottomSheetWidget(fromDialog: true))));
       });
     }
   }

@@ -16,7 +16,7 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
-import 'package:sixam_mart/view/screens/cart/widget/delivery_option_button.dart';
+import 'package:sixam_mart/features/cart/widgets/delivery_option_button_widget.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/coupon_section.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_instruction_view.dart';
 import 'package:sixam_mart/view/screens/checkout/widget/delivery_section.dart';
@@ -209,17 +209,17 @@ class TopSection extends StatelessWidget {
               Text('delivery_type'.tr, style: robotoMedium),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              storeId != null ? DeliveryOptionButton(
+              storeId != null ? DeliveryOptionButtonWidget(
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                 isFree: storeController.store!.freeDelivery, fromWeb: true, total: total,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
-                Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && storeController.store!.delivery! ? DeliveryOptionButton(
+                Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && storeController.store!.delivery! ? DeliveryOptionButtonWidget(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge,
                   isFree: storeController.store!.freeDelivery,  fromWeb: true, total: total,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                Get.find<SplashController>().configModel!.takeawayStatus == 1 && storeController.store!.takeAway! ? DeliveryOptionButton(
+                Get.find<SplashController>().configModel!.takeawayStatus == 1 && storeController.store!.takeAway! ? DeliveryOptionButtonWidget(
                   value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,  fromWeb: true, total: total,
                 ) : const SizedBox(),
               ]),

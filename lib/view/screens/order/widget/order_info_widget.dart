@@ -17,7 +17,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
-import 'package:sixam_mart/view/screens/chat/widget/image_dialog.dart';
+import 'package:sixam_mart/features/chat/widgets/image_dialog_widget.dart';
 import 'package:sixam_mart/view/screens/order/widget/delivery_details.dart';
 import 'package:sixam_mart/view/screens/order/widget/offline_info_edit_dialog.dart';
 import 'package:sixam_mart/view/screens/order/widget/order_banner_view.dart';
@@ -238,7 +238,7 @@ class OrderInfoWidget extends StatelessWidget {
 
                   (order.refund != null && order.refund!.image != null && order.refund!.image!.isNotEmpty) ? InkWell(
                     onTap: () => showDialog(context: context, builder: (context) {
-                      return ImageDialog(imageUrl: '${Get.find<SplashController>().configModel!.baseUrls!.refundImageUrl}/${order.refund!.image!.isNotEmpty ? order.refund!.image![0] : ''}');
+                      return ImageDialogWidget(imageUrl: '${Get.find<SplashController>().configModel!.baseUrls!.refundImageUrl}/${order.refund!.image!.isNotEmpty ? order.refund!.image![0] : ''}');
                     }),
                     child: CustomImage(
                       height: 40, width: 40, fit: BoxFit.cover,
