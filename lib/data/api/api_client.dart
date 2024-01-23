@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/request/request.dart';
+import 'package:sixam_mart/data/api/api_checker.dart';
 
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/error_response.dart';
@@ -64,7 +65,7 @@ class ApiClient extends GetxService {
     return header;
   }
 
-  Future<Response> getData(String uri, {Map<String, dynamic>? query, Map<String, String>? headers}) async {
+  Future<Response> getData(String uri, {Map<String, dynamic>? query, Map<String, String>? headers, bool handleError = true}) async {
     try {
       if (kDebugMode) {
         print('====> API Call: $uri\nHeader: $_mainHeaders');
@@ -73,7 +74,7 @@ class ApiClient extends GetxService {
         Uri.parse(appBaseUrl+uri),
         headers: headers ?? _mainHeaders,
       ).timeout(Duration(seconds: timeoutInSeconds));
-      return handleResponse(response, uri);
+      return handleResponse(response, uri, handleError);
     } catch (e) {
       if (kDebugMode) {
         print('------------${e.toString()}');
@@ -82,7 +83,7 @@ class ApiClient extends GetxService {
     }
   }
 
-  Future<Response> postData(String uri, dynamic body, {Map<String, String>? headers, int? timeout}) async {
+  Future<Response> postData(String uri, dynamic body, {Map<String, String>? headers, int? timeout, bool handleError = true}) async {
     try {
       if(kDebugMode) {
         print('====> API Call: $uri\nHeader: $_mainHeaders');
@@ -93,13 +94,13 @@ class ApiClient extends GetxService {
         body: jsonEncode(body),
         headers: headers ?? _mainHeaders,
       ).timeout(Duration(seconds: timeout ?? timeoutInSeconds));
-      return handleResponse(response, uri);
+      return handleResponse(response, uri, handleError);
     } catch (e) {
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
   }
 
-  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers}) async {
+  Future<Response> postMultipartData(String uri, Map<String, String> body, List<MultipartBody> multipartBody, {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if(kDebugMode) {
         print('====> API Call: $uri\nHeader: $_mainHeaders');
@@ -118,13 +119,13 @@ class ApiClient extends GetxService {
       }
       request.fields.addAll(body);
       http.Response response = await http.Response.fromStream(await request.send());
-      return handleResponse(response, uri);
+      return handleResponse(response, uri, handleError);
     } catch (e) {
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
   }
 
-  Future<Response> putData(String uri, dynamic body, {Map<String, String>? headers}) async {
+  Future<Response> putData(String uri, dynamic body, {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if(kDebugMode) {
         print('====> API Call: $uri\nHeader: $_mainHeaders');
@@ -135,13 +136,13 @@ class ApiClient extends GetxService {
         body: jsonEncode(body),
         headers: headers ?? _mainHeaders,
       ).timeout(Duration(seconds: timeoutInSeconds));
-      return handleResponse(response, uri);
+      return handleResponse(response, uri, handleError);
     } catch (e) {
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
   }
 
-  Future<Response> deleteData(String uri, {Map<String, String>? headers}) async {
+  Future<Response> deleteData(String uri, {Map<String, String>? headers, bool handleError = true}) async {
     try {
       if(kDebugMode) {
         print('====> API Call: $uri\nHeader: $_mainHeaders');
@@ -150,13 +151,13 @@ class ApiClient extends GetxService {
         Uri.parse(appBaseUrl+uri),
         headers: headers ?? _mainHeaders,
       ).timeout(Duration(seconds: timeoutInSeconds));
-      return handleResponse(response, uri);
+      return handleResponse(response, uri, handleError);
     } catch (e) {
       return Response(statusCode: 1, statusText: noInternetMessage);
     }
   }
 
-  Response handleResponse(http.Response response, String uri) {
+  Response handleResponse(http.Response response, String uri, bool handleError) {
     dynamic body;
     try {
       body = jsonDecode(response.body);
@@ -182,7 +183,16 @@ class ApiClient extends GetxService {
         print('${response0.body}');
       }
     }
-    return response0;
+    if(handleError) {
+      if(response0.statusCode == 200) {
+        return response0;
+      } else {
+        ApiChecker.checkApi(response0);
+        return const Response();
+      }
+    } else {
+      return response0;
+    }
   }
 }
 
