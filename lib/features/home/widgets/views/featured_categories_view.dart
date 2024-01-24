@@ -88,7 +88,7 @@ class FeaturedCategoriesView extends StatelessWidget {
                     crossAxisCount: 2,
                     crossAxisSpacing: Dimensions.paddingSizeDefault,
                     mainAxisSpacing: Dimensions.paddingSizeDefault,
-                    mainAxisExtent: 250,
+                    mainAxisExtent: 257,
                   ),
                   shrinkWrap: true,
                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),

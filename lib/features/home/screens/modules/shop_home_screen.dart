@@ -4,7 +4,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/features/flash_sale/widgets/flash_sale_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/bad_weather_widget.dart';
-import 'package:sixam_mart/features/home/widgets/views/basic_medicine_nearby_view.dart';
+import 'package:sixam_mart/features/home/widgets/views/product_with_categories_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/featured_categories_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/popular_store_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/item_that_you_love_view.dart';

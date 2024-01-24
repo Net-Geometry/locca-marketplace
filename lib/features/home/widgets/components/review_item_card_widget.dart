@@ -80,7 +80,6 @@ class ReviewItemCard extends StatelessWidget {
                   ),
 
                   Text(item!.name!, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoBold),
-                  const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                   Row(mainAxisAlignment: isFeatured ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
                     Icon(Icons.star, size: 14, color: Theme.of(context).primaryColor),
@@ -90,22 +89,26 @@ class ReviewItemCard extends StatelessWidget {
                     Text("(${item!.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                   ]),
 
-                  item!.discount != null && item!.discount! > 0  ? Text(
-                    PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!)),
-                    style: robotoRegular.copyWith(
-                      fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                      decoration: TextDecoration.lineThrough,
+                  Wrap(crossAxisAlignment: WrapCrossAlignment.center, alignment: WrapAlignment.start, children: [
+                    item!.discount != null && item!.discount! > 0  ? Text(
+                      PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!)),
+                      style: robotoRegular.copyWith(
+                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                        decoration: TextDecoration.lineThrough,
+                      ),
+                    ) : const SizedBox(),
+                    SizedBox(width: item!.discount != null && item!.discount! > 0  ? Dimensions.paddingSizeExtraSmall : 0),
+
+                    Text(
+                      PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!), discount: item!.discount,
+                          discountType: item!.discountType),
+                      style: robotoMedium, textDirection: TextDirection.ltr,
                     ),
-                  ) : const SizedBox(),
+                  ]),
                   // SizedBox(height: item!.discount != null && item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                  Text(
-                    PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item!), discount: item!.discount,
-                        discountType: item!.discountType),
-                    style: robotoMedium, textDirection: TextDirection.ltr,
-                  ),
-                ],
-                ),
+
+                ]),
               ),
             ),
           ]),

@@ -24,13 +24,15 @@ class CategoryView extends StatelessWidget {
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
 
       return GetBuilder<CategoryController>(builder: (categoryController) {
-        return (categoryController.categoryList != null && categoryController.categoryList!.isEmpty) ? const SizedBox() : isPharmacy ? PharmacyCategoryView(categoryController: categoryController) : isFood ? FoodCategoryView(categoryController: categoryController) : Column(
+        return (categoryController.categoryList != null && categoryController.categoryList!.isEmpty)
+        ? const SizedBox() : isPharmacy ? PharmacyCategoryView(categoryController: categoryController)
+          : isFood ? FoodCategoryView(categoryController: categoryController) : Column(
           children: [
             Row(
               children: [
                 Expanded(
                   child: SizedBox(
-                    height: 155,
+                    height: 158,
                     child: categoryController.categoryList != null ? ListView.builder(
                       controller: scrollController,
                       itemCount: categoryController.categoryList!.length,

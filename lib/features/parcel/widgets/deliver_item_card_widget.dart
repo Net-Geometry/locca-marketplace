@@ -29,16 +29,15 @@ class DeliverItemCardWidget extends StatelessWidget {
 
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: ResponsiveHelper.isDesktop(context) ? MainAxisAlignment.start : MainAxisAlignment.spaceBetween, children: [
-                Text(itemName, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium),
-                SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
+              Text(itemName, maxLines: 1, overflow: TextOverflow.ellipsis, style: robotoMedium),
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),
 
-                Text(
-                  description,
-                  maxLines: 2, overflow: TextOverflow.ellipsis,
-                  style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
-                ),
-              ],
-            ),
+              Text(
+                description,
+                maxLines: 2, overflow: TextOverflow.ellipsis,
+                style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+              ),
+            ]),
           ),
         ],
       ),

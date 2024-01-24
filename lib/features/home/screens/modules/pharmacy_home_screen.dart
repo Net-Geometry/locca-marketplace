@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/features/home/widgets/bad_weather_widget.dart';
-import 'package:sixam_mart/features/home/widgets/views/basic_medicine_nearby_view.dart';
+import 'package:sixam_mart/features/home/widgets/views/product_with_categories_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/best_store_nearby_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/common_condition_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/just_for_you_view.dart';

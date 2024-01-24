@@ -54,7 +54,6 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
               height: 50,
               child: Container(
                 height: 40,
-                // color: Theme.of(context).cardColor,
                 color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.1) : Theme.of(context).primaryColor.withOpacity(0.1),
                 child: ListView.builder(
                   itemCount: categories.length,
@@ -103,9 +102,8 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
               decoration: BoxDecoration(
                 color: widget.fromShop ? Theme.of(context).disabledColor.withOpacity(0.1) : Theme.of(context).primaryColor.withOpacity(0.1),
               ),
-              // padding: const EdgeInsets.only(top: 40),
               child: SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 285 : 240, width: Get.width,
+                height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 292 : 247, width: Get.width,
                 child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),

@@ -99,7 +99,7 @@ class _CartScreenState extends State<CartScreen> {
                             Expanded(
                               flex: 7,
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                // Product
+
                                 WebConstrainedBox(
                                   dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
                                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -308,10 +308,7 @@ class _CartScreenState extends State<CartScreen> {
 
   Widget suggestedItemView(List<CartModel> cartList){
     return Container(
-      decoration: BoxDecoration(
-        color: Theme.of(context).cardColor,
-        // boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), blurRadius: 10)]
-      ),
+      decoration: BoxDecoration(color: Theme.of(context).cardColor),
       width: double.infinity,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -339,7 +336,7 @@ class _CartScreenState extends State<CartScreen> {
               ),
 
               SizedBox(
-                height: ResponsiveHelper.isDesktop(context) ? 160 : 125,
+                height: ResponsiveHelper.isDesktop(context) ? 160 : 130,
                 child: ListView.builder(
                   scrollDirection: Axis.horizontal,
                   itemCount: suggestedItems.length,

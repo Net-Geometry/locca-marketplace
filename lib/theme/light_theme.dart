@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
-  useMaterial3: false,
   fontFamily: AppConstants.fontFamily,
   primaryColor: color,
   secondaryHeaderColor: const Color(0xFF1ED7AA),
@@ -11,5 +10,14 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
   hintColor: const Color(0xFF9F9F9F),
   cardColor: Colors.white,
   textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: color)),
-  colorScheme: ColorScheme.light(primary: color, secondary: color).copyWith(background: const Color(0xFFFCFCFC)).copyWith(error: const Color(0xFFE84D4F)),
+  colorScheme: ColorScheme.light(primary: color, secondary: color).copyWith(
+      background: const Color(0xFFFCFCFC)).copyWith(error: const Color(0xFFE84D4F)),
+  popupMenuTheme: const PopupMenuThemeData(color: Colors.white, surfaceTintColor: Colors.white),
+  dialogTheme: const DialogTheme(surfaceTintColor: Colors.white),
+  floatingActionButtonTheme: FloatingActionButtonThemeData(shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(500))),
+  bottomAppBarTheme: const BottomAppBarTheme(
+    surfaceTintColor: Colors.white, height: 60,
+    padding: EdgeInsets.symmetric(vertical: 5),
+  ),
+  dividerTheme: const DividerThemeData(thickness: 0.2, color: Color(0xFFA0A4A8)),
 );

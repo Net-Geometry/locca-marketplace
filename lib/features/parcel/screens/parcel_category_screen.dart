@@ -111,7 +111,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           crossAxisCount: ResponsiveHelper.isDesktop(context) ? 3 : 2,
                           crossAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
                           mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : Dimensions.paddingSizeSmall,
-                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 75,
+                          mainAxisExtent: ResponsiveHelper.isDesktop(context) ? 90 : 80,
                         ),
                         itemCount: parcelController.parcelCategoryList!.length,
                         shrinkWrap: true,
@@ -121,7 +121,6 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                           return InkWell(
                             onTap: () {
                               Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index]));
-
                             },
                             child: DeliverItemCardWidget(
                               isDeliverItem: true,

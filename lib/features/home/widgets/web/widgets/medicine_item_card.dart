@@ -108,7 +108,6 @@ class MedicineItemCard extends StatelessWidget {
                     Text("(${item.ratingCount})", style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
 
                   ]) : const SizedBox(),
-                  // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
                   item.discount != null && item.discount! > 0  ? Text(
                     PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
@@ -117,8 +116,6 @@ class MedicineItemCard extends StatelessWidget {
                       decoration: TextDecoration.lineThrough,
                     ), textDirection: TextDirection.ltr,
                   ) : const SizedBox(),
-                  // SizedBox(height: item.discount != null && item.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-
 
                   Align(
                     alignment: isShop ? Alignment.center : Alignment.centerLeft,

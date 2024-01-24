@@ -84,7 +84,7 @@ class ItemThatYouLoveCard extends StatelessWidget {
                 ),
               ]),
             ),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Expanded(
               flex: Get.find<LocalizationController>().isLtr ? 3 : 4,
@@ -107,12 +107,12 @@ class ItemThatYouLoveCard extends StatelessWidget {
 
                   (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item.unitType != null) ? Text(
                     item.unitType ?? '',
-                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
+                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall),
                   ) : const SizedBox(),
 
-                  Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  Wrap(alignment: WrapAlignment.center, crossAxisAlignment: WrapCrossAlignment.center, children: [
 
-                    item.discount != null && item.discount! > 0  ? Text(
+                    item.discount != null && item.discount! > 0 ? Text(
                       PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(item)),
                       style: robotoMedium.copyWith(
                         fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,

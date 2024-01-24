@@ -93,7 +93,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
             ],
           ),
         ) : AspectRatio(
-          aspectRatio: ResponsiveHelper.isTab(context) ? 2.5 : 1.05,
+          aspectRatio: ResponsiveHelper.isTab(context) ? 2.5 : 1.0,
           child: PageView.builder(
             itemCount: recommendItems.length,
             allowImplicitScrolling: true,
