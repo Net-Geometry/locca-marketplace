@@ -22,7 +22,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/discount_tag.dart';
 import 'package:sixam_mart/view/base/new_tag.dart';
 import 'package:sixam_mart/view/base/not_available_widget.dart';
-import 'package:sixam_mart/view/screens/store/store_screen.dart';
+import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class StoreCardWithDistance extends StatelessWidget {
   final Store store;

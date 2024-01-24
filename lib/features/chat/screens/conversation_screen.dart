@@ -22,7 +22,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/view/base/paginated_list_view.dart';
 import 'package:sixam_mart/features/chat/widgets/web_chat_view_widget.dart';
-import 'package:sixam_mart/view/screens/search/widget/search_field.dart';
+import 'package:sixam_mart/features/search/widgets/search_field_widget.dart';
 
 class ConversationScreen extends StatefulWidget {
   final bool fromNavBar;
@@ -89,7 +89,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           child: Column(children: [
 
             (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
-            && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: SearchField(
+            && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: SearchFieldWidget(
               controller: _searchController,
               hint: 'search'.tr,
               suffixIcon: chatController.searchConversationModel != null ? Icons.close : Icons.search,

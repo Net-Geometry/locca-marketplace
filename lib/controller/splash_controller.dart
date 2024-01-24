@@ -14,7 +14,7 @@ import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/features/home/screens/home_screen.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashRepo splashRepo;

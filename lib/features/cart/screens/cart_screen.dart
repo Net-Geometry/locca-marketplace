@@ -27,8 +27,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/cart/widgets/web_cart_items_widget.dart';
 import 'package:sixam_mart/features/cart/widgets/web_suggested_item_view_widget.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
-import 'package:sixam_mart/view/screens/store/store_screen.dart';
+import 'package:sixam_mart/features/home/screens/home_screen.dart';
+import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 import '../widgets/not_available_bottom_sheet_widget.dart';
 

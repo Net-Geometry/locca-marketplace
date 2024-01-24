@@ -7,6 +7,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
+import 'package:sixam_mart/features/location/widgets/location_search_dialog_Widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -14,7 +15,6 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
-import 'package:sixam_mart/view/screens/location/widget/location_search_dialog.dart';
 
 class SelectLocationViewWidget extends StatefulWidget {
   final bool fromView;
@@ -207,7 +207,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
              Positioned(top: 10, left: 10,
               child: InkWell(
                 onTap: () async {
-                  var p = await Get.dialog(LocationSearchDialog(mapController: widget.fromView ? _mapController : _screenMapController));
+                  var p = await Get.dialog(LocationSearchDialogWidget(mapController: widget.fromView ? _mapController : _screenMapController));
                   Position? position = p;
                   if(position != null) {
                     _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);

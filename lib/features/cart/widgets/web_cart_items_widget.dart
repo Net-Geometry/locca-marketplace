@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/web_constrained_box.dart';
 import 'package:sixam_mart/features/cart/widgets/cart_item_widget.dart';
-import 'package:sixam_mart/view/screens/store/store_screen.dart';
+import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class WebCardItemsWidget extends StatelessWidget {
   final List<CartModel> cartList;

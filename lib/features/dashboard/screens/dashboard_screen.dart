@@ -17,13 +17,13 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/cart_widget.dart';
 import 'package:sixam_mart/view/base/custom_dialog.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/congratulation_dialogue.dart';
+import 'package:sixam_mart/features/checkout/widgets/congratulation_dialogue.dart';
 import 'package:sixam_mart/features/dashboard/widgets/address_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/dashboard/widgets/parcel_bottom_sheet_widget.dart';
-import 'package:sixam_mart/view/screens/favourite/favourite_screen.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
-import 'package:sixam_mart/view/screens/menu/menu_screen_new.dart';
-import 'package:sixam_mart/view/screens/order/order_screen.dart';
+import 'package:sixam_mart/features/favourite/screens/favourite_screen.dart';
+import 'package:sixam_mart/features/home/screens/home_screen.dart';
+import 'package:sixam_mart/features/menu/screens/menu_screen.dart';
+import 'package:sixam_mart/features/order/screens/order_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -75,7 +75,7 @@ class DashboardScreenState extends State<DashboardScreen> {
       const FavouriteScreen(),
       const SizedBox(),
       const OrderScreen(),
-      const MenuScreenNew()
+      const MenuScreen()
     ];
 
     Future.delayed(const Duration(seconds: 1), () {
@@ -168,7 +168,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                               isParcel ? const AddressScreen(fromDashboard: true) : const FavouriteScreen(),
                               const SizedBox(),
                               const OrderScreen(),
-                              const MenuScreenNew()
+                              const MenuScreen()
                             ];
                             return Container(
                               width: size.width, height: GetPlatform.isIOS ? 80 : 65,

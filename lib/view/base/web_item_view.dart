@@ -1,6 +1,7 @@
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/features/home/widgets/web/web_store_shimmer_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
@@ -8,7 +9,6 @@ import 'package:sixam_mart/view/base/item_shimmer.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/web_item_widget.dart';
-import 'package:sixam_mart/view/screens/home/web/web_store_widget.dart';
 
 class WebItemsView extends StatefulWidget {
   final List<Item?>? items;
@@ -85,7 +85,7 @@ class _WebItemsViewState extends State<WebItemsView> {
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return ResponsiveHelper.isDesktop(context) ? const WebStoreShimmer()
+          return ResponsiveHelper.isDesktop(context) ? const WebStoreShimmerWidget()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },
       ),

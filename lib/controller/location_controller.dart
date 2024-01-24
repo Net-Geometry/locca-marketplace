@@ -15,6 +15,7 @@ import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/data/model/response/response_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/location_repo.dart';
+import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -22,15 +23,14 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/confirmation_dialog.dart';
 import 'package:sixam_mart/view/base/custom_loader.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/view/screens/location/pick_map_screen.dart';
-import 'package:sixam_mart/view/screens/location/widget/module_dialog.dart';
-import 'package:sixam_mart/view/screens/location/widget/permission_dialog.dart';
+import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
+import 'package:sixam_mart/features/location/widgets/module_dialog_widget.dart';
 
 class LocationController extends GetxController implements GetxService {
   final LocationRepo locationRepo;
@@ -423,7 +423,7 @@ class LocationController extends GetxController implements GetxService {
       if (Get.isDialogOpen!) {
         Get.back();
       }
-      Get.dialog(ModuleDialog(callback: () {
+      Get.dialog(ModuleDialogWidget(callback: () {
         saveData(address, fromSignUp, route, canRoute, isDesktop);
       }), barrierDismissible: false, barrierColor: Colors.black.withOpacity(0.7));
     } else {
@@ -571,7 +571,7 @@ class LocationController extends GetxController implements GetxService {
     if(permission == LocationPermission.denied) {
       showCustomSnackBar('you_have_to_allow'.tr);
     }else if(permission == LocationPermission.deniedForever) {
-      Get.dialog(const PermissionDialog());
+      Get.dialog(const PermissionDialogWidget());
     }else {
       onTap();
     }

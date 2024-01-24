@@ -9,7 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/screens/store/store_screen.dart';
+import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class VisitAgainCard extends StatelessWidget {
   final Store store;

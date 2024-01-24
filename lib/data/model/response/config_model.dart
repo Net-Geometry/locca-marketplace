@@ -162,17 +162,17 @@ class ConfigModel {
         : null;
     currencySymbol = json['currency_symbol'];
     currencySymbolDirection = json['currency_symbol_direction'];
-    appMinimumVersionAndroid = json['app_minimum_version_android'] != null ? json['app_minimum_version_android'].toDouble() : 0.0;
+    appMinimumVersionAndroid = json['app_minimum_version_android']?.toDouble() ?? 0.0;
     appUrlAndroid = json['app_url_android'];
-    appMinimumVersionIos = json['app_minimum_version_ios'] != null ? json['app_minimum_version_ios'].toDouble() : 0.0;
+    appMinimumVersionIos = json['app_minimum_version_ios']?.toDouble() ?? 0.0;
     appUrlIos = json['app_url_ios'];
     customerVerification = json['customer_verification'];
     scheduleOrder = json['schedule_order'];
     orderDeliveryVerification = json['order_delivery_verification'];
     cashOnDelivery = json['cash_on_delivery'];
     digitalPayment = json['digital_payment'];
-    perKmShippingCharge = json['per_km_shipping_charge'].toDouble();
-    minimumShippingCharge = json['minimum_shipping_charge'].toDouble();
+    perKmShippingCharge = json['per_km_shipping_charge']?.toDouble();
+    minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
     freeDeliveryOver = json['free_delivery_over']?.toDouble();
     demo = json['demo'];
     maintenanceMode = json['maintenance_mode'];
@@ -197,8 +197,8 @@ class ConfigModel {
     moduleConfig = json['module_config'] != null
         ? ModuleConfig.fromJson(json['module_config'])
         : null;
-    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge'].toDouble();
-    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge'].toDouble();
+    parcelPerKmShippingCharge = json['parcel_per_km_shipping_charge']?.toDouble();
+    parcelMinimumShippingCharge = json['parcel_minimum_shipping_charge']?.toDouble();
     landingPageSettings = json['landing_page_settings'] != null
         ? LandingPageSettings.fromJson(json['landing_page_settings'])
         : null;
@@ -211,14 +211,14 @@ class ConfigModel {
     footerText = json['footer_text'];
     landingPageLinks = json['landing_page_links'] != null ? LandingPageLinks.fromJson(json['landing_page_links']) : null;
     loyaltyPointExchangeRate = json['loyalty_point_exchange_rate'];
-    loyaltyPointItemPurchasePoint = json['loyalty_point_item_purchase_point'].toDouble();
+    loyaltyPointItemPurchasePoint = json['loyalty_point_item_purchase_point']?.toDouble();
     loyaltyPointStatus = json['loyalty_point_status'] ;
     minimumPointToTransfer = json['loyalty_point_minimum_point'];
     customerWalletStatus = json['customer_wallet_status'];
     dmTipsStatus = json['dm_tips_status'];
     refEarningStatus = json['ref_earning_status'];
     refundActiveStatus = json['refund_active_status'];
-    refEarningExchangeRate = json['ref_earning_exchange_rate'].toDouble();
+    refEarningExchangeRate = json['ref_earning_exchange_rate']?.toDouble();
     if (json['social_login'] != null) {
       socialLogin = <SocialLogin>[];
       json['social_login'].forEach((v) {

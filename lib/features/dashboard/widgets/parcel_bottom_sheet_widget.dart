@@ -5,7 +5,7 @@ import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/screens/parcel/widget/deliver_item_card.dart';
+import 'package:sixam_mart/features/parcel/widgets/deliver_item_card_widget.dart';
 
 class ParcelBottomSheetWidget extends StatelessWidget {
   final List<ParcelCategoryModel>? parcelCategoryList;
@@ -67,7 +67,7 @@ class ParcelBottomSheetWidget extends StatelessWidget {
                             Get.back();
                             Get.toNamed(RouteHelper.getParcelLocationRoute(parcelCategoryList![index]));
                           },
-                          child: DeliverItemCard(
+                          child: DeliverItemCardWidget(
                             isDeliverItem: true,
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'
                                 '/${parcelCategoryList![index].image}',

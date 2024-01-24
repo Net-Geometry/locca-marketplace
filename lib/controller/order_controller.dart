@@ -34,9 +34,9 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/order_successfull_dialog.dart';
-import 'package:sixam_mart/view/screens/checkout/widget/partial_pay_dialog.dart';
-import 'package:sixam_mart/view/screens/home/home_screen.dart';
+import 'package:sixam_mart/features/checkout/widgets/order_successfull_dialog.dart';
+import 'package:sixam_mart/features/checkout/widgets/partial_pay_dialog.dart';
+import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:universal_html/html.dart' as html;
 
 class OrderController extends GetxController implements GetxService {
