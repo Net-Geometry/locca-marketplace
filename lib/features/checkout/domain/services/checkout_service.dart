@@ -1,8 +1,11 @@
 
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/timeslote_model.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
@@ -106,6 +109,17 @@ class CheckoutService implements CheckoutServiceInterface {
   @override
   Future<double> getExtraCharge(double? distance) async {
     return await checkoutRepositoryInterface.getExtraCharge(distance);
+  }
+
+  @override
+  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, XFile? orderAttachment) async {
+    return await checkoutRepositoryInterface.placeOrder(orderBody, orderAttachment);
+  }
+
+  @override
+  Future<Response> placePrescriptionOrder(int? storeId, double? distance, String address, String longitude, String latitude, String note,
+      List<MultipartBody> orderAttachment, String dmTips, String deliveryInstruction) async {
+    return await checkoutRepositoryInterface.placePrescriptionOrder(storeId, distance, address, longitude, latitude, note, orderAttachment, dmTips, deliveryInstruction);
   }
 
 }

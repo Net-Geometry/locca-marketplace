@@ -1,9 +1,11 @@
 
 import 'package:get/get_connect/connect.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/features/checkout/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -41,6 +43,7 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
     );
   }
 
+  @override
   Future<double> getExtraCharge(double? distance) async {
     double extraCharge = 0;
     Response response = await apiClient.getData('${AppConstants.vehicleChargeUri}?distance=$distance', handleError: false);
@@ -48,6 +51,32 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
       extraCharge = double.parse(response.body.toString());
     }
     return extraCharge;
+  }
+
+  @override
+  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, XFile? orderAttachment) async {
+    return await apiClient.postMultipartData(
+      AppConstants.placeOrderUri, orderBody.toJson(),
+      [MultipartBody('order_attachment', orderAttachment)],
+      handleError: false,
+    );
+  }
+
+  @override
+  Future<Response> placePrescriptionOrder(int? storeId, double? distance, String address, String longitude, String latitude, String note,
+      List<MultipartBody> orderAttachment, String dmTips, String deliveryInstruction) async {
+
+    Map<String, String> body = {
+      'store_id': storeId.toString(),
+      'distance': distance.toString(),
+      'address': address,
+      'longitude': longitude,
+      'latitude': latitude,
+      'order_note': note,
+      'dm_tips': dmTips,
+      'delivery_instruction': deliveryInstruction,
+    };
+    return await apiClient.postMultipartData(AppConstants.placePrescriptionOrderUri, body, orderAttachment, handleError: false);
   }
 
   @override

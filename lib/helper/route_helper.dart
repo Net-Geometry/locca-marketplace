@@ -35,7 +35,7 @@ import 'package:sixam_mart/features/category/screens/category_item_screen.dart';
 import 'package:sixam_mart/features/chat/screens/chat_screen.dart';
 import 'package:sixam_mart/features/chat/screens/conversation_screen.dart';
 import 'package:sixam_mart/features/checkout/screens/checkout_screen.dart';
-import 'package:sixam_mart/features/checkout/screens/offline_payment_screen.dart';
+import 'package:sixam_mart/features/payment/screens/offline_payment_screen.dart';
 import 'package:sixam_mart/features/checkout/screens/order_successful_screen.dart';
 import 'package:sixam_mart/features/checkout/screens/payment_screen.dart';
 import 'package:sixam_mart/features/checkout/screens/payment_webview_screen.dart';

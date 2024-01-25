@@ -13,16 +13,18 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/distance_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/timeslote_model.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
 import 'package:sixam_mart/features/checkout/widgets/order_successfull_dialog.dart';
 import 'package:sixam_mart/features/checkout/widgets/partial_pay_dialog_widget.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -125,6 +127,10 @@ class CheckoutController extends GetxController implements GetxService {
   bool _isDmTipSave = false;
   bool get isDmTipSave => _isDmTipSave;
 
+  String? _digitalPaymentName;
+  String? get digitalPaymentName => _digitalPaymentName;
+
+
   Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
     clearPrevData();
@@ -137,6 +143,11 @@ class CheckoutController extends GetxController implements GetxService {
     if(isUpdate){
       update();
     }
+  }
+
+  void changeDigitalPaymentName(String name){
+    _digitalPaymentName = name;
+    update();
   }
 
   void setOrderType(String? type, {bool notify = true}) {
@@ -349,7 +360,7 @@ class CheckoutController extends GetxController implements GetxService {
     _isLoading = true;
     update();
     String orderID = '';
-    Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment);
+    Response response = await checkoutServiceInterface.placeOrder(placeOrderBody, _orderAttachment);
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body['message'];
@@ -376,6 +387,31 @@ class CheckoutController extends GetxController implements GetxService {
     return orderID;
   }
 
+  Future<void> placePrescriptionOrder(int? storeId, int? zoneID, double? distance, String address, String longitude, String latitude, String note, List<XFile> orderAttachment,
+      String dmTips, String deliveryInstruction, double orderAmount, double maxCodAmount, bool fromCart, bool isCashOnDeliveryActive) async {
+    List<MultipartBody> multiParts = [];
+    for(XFile file in orderAttachment) {
+      multiParts.add(MultipartBody('order_attachment[]', file));
+    }
+    _isLoading = true;
+    update();
+    Response response = await checkoutServiceInterface.placePrescriptionOrder(storeId, distance, address,longitude, latitude, note, multiParts, dmTips, deliveryInstruction);
+    _isLoading = false;
+    if (response.statusCode == 200) {
+      String? message = response.body['message'];
+      String orderID = response.body['order_id'].toString();
+      callback(true, message, orderID, zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive, null);
+      _orderAttachment = null;
+      _rawAttachment = null;
+      if (kDebugMode) {
+        print('-------- Order placed successfully $orderID ----------');
+      }
+    } else {
+      callback(false, response.statusText, '-1', zoneID, orderAmount, maxCodAmount, fromCart, isCashOnDeliveryActive, null);
+    }
+    update();
+  }
+
   void callback(
       bool isSuccess, String? message, String orderID, int? zoneID, double amount,
       double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, String? contactNumber,
@@ -393,41 +429,41 @@ class CheckoutController extends GetxController implements GetxService {
       }
       stopLoader(canUpdate: false);
       HomeScreen.loadData(true);
-      if(Get.find<OrderController>().paymentMethodIndex == 2) {
+      if(paymentMethodIndex == 2) {
         if(GetPlatform.isWeb) {
           // Get.back();
           await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
-          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${Get.find<AuthController>().getGuestId()}');
-          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
-              '&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${AuthHelper.getGuestId()}');
+          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? AuthHelper.getGuestId()}'
+              '&payment_method=$digitalPaymentName&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
 
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel?.id ?? 0, Get.find<OrderController>().orderType, amount,
-            isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
+            orderID, Get.find<UserController>().userInfoModel?.id ?? 0, orderType, amount,
+            isCashOnDeliveryActive, digitalPaymentName, guestId: AuthHelper.getGuestId(),
             contactNumber: contactNumber,
           ));
         }
       } else {
         double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-        if(Get.find<AuthController>().isLoggedIn()) {
+        if(AuthHelper.isLoggedIn()) {
           Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
         }
-        if (ResponsiveHelper.isDesktop(Get.context) && Get.find<AuthController>().isLoggedIn()){
+        if (ResponsiveHelper.isDesktop(Get.context) && AuthHelper.isLoggedIn()){
           Get.offNamed(RouteHelper.getInitialRoute());
           Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
         } else {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
         }
       }
-      Get.find<OrderController>().clearPrevData(zoneID);
+      clearPrevData();
       Get.find<CouponController>().removeCouponData(false);
-      Get.find<OrderController>().updateTips(
-        Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0,
+      updateTips(
+        getSharedPrefDmTipIndex().isNotEmpty ? int.parse(getSharedPrefDmTipIndex()) : 0,
         notify: false,
       );
     }else {

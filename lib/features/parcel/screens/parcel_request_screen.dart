@@ -542,7 +542,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                    CheckoutCondition(orderController: Get.find<OrderController>(), parcelController: parcelController, isParcel: true),
+                    const CheckoutCondition(isParcel: true),
 
                     SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0),
                     ResponsiveHelper.isDesktop(context) ? _bottomButton(parcelController, total) : const SizedBox(),

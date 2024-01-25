@@ -4,8 +4,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
-import 'package:sixam_mart/features/checkout/domain/models/offline_method_model.dart';
+import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
+import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -51,18 +53,18 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
   Future<void> initCall() async {
     if(widget.forParcel) {
       pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<ParcelController>().selectedOfflineBankIndex);
-      Get.find<OrderController>().selectOfflineBank(Get.find<ParcelController>().selectedOfflineBankIndex, canUpdate: false);
-      Get.find<OrderController>().changesMethod(canUpdate: false);
+      Get.find<PaymentController>().selectOfflineBank(Get.find<ParcelController>().selectedOfflineBankIndex, canUpdate: false);
+      Get.find<PaymentController>().changesMethod(canUpdate: false);
     }
-    if(Get.find<OrderController>().offlineMethodList == null){
-      await Get.find<OrderController>().getOfflineMethodList();
+    if(Get.find<PaymentController>().offlineMethodList == null){
+      await Get.find<PaymentController>().getOfflineMethodList();
     }
-    Get.find<OrderController>().informationControllerList = [];
-    Get.find<OrderController>().informationFocusList = [];
-    if(Get.find<OrderController>().offlineMethodList != null && Get.find<OrderController>().offlineMethodList!.isNotEmpty) {
-      for(int index=0; index<Get.find<OrderController>().offlineMethodList![Get.find<OrderController>().selectedOfflineBankIndex].methodInformations!.length; index++) {
-        Get.find<OrderController>().informationControllerList.add(TextEditingController());
-        Get.find<OrderController>().informationFocusList.add(FocusNode());
+    Get.find<PaymentController>().informationControllerList = [];
+    Get.find<PaymentController>().informationFocusList = [];
+    if(Get.find<PaymentController>().offlineMethodList != null && Get.find<PaymentController>().offlineMethodList!.isNotEmpty) {
+      for(int index=0; index<Get.find<PaymentController>().offlineMethodList![Get.find<PaymentController>().selectedOfflineBankIndex].methodInformations!.length; index++) {
+        Get.find<PaymentController>().informationControllerList.add(TextEditingController());
+        Get.find<PaymentController>().informationFocusList.add(FocusNode());
       }
     }
   }
@@ -72,7 +74,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: 'offline_payment'.tr),
       body: SafeArea(
-        child: GetBuilder<OrderController>(
+        child: GetBuilder<PaymentController>(
           builder: (orderController) {
             List<MethodInformations>? methodInformation = orderController.offlineMethodList != null ? orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations! : [];
 
@@ -173,18 +175,18 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
     );
   }
 
-  Widget completeButton(OrderController orderController, List<MethodInformations>? methodInformation, ) {
+  Widget completeButton(PaymentController paymentController, List<MethodInformations>? methodInformation, ) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeSmall),
       child: CustomButton(
         buttonText: 'complete'.tr,
-        isLoading: orderController.isLoading,
+        isLoading: paymentController.isLoading,
         onPressed: () async {
           bool complete = false;
           String text = '';
           for(int i=0; i<methodInformation!.length; i++){
             if(methodInformation[i].isRequired!) {
-              if(orderController.informationControllerList[i].text.isEmpty){
+              if(paymentController.informationControllerList[i].text.isEmpty){
                 complete = false;
                 text = methodInformation[i].customerPlaceholder!;
                 break;
@@ -197,9 +199,18 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
           }
 
           if(complete) {
-            String methodId = orderController.offlineMethodList![orderController.selectedOfflineBankIndex].id.toString();
+            String methodId = paymentController.offlineMethodList![paymentController.selectedOfflineBankIndex].id.toString();
 
-            String? orderId = await orderController.placeOrder(widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart, widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
+            String? orderId = '';
+            if(widget.forParcel) {
+              orderId = await Get.find<OrderController>().placeOrder(
+                  widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart,
+                  widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
+            } else {
+              orderId = await Get.find<CheckoutController>().placeOrder(
+                  widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart,
+                  widget.isCashOnDeliveryActive, isOfflinePay: true);
+            }
 
             if(orderId.isNotEmpty) {
               Map<String, String> data = {
@@ -211,13 +222,13 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
               for(int i=0; i<methodInformation.length; i++){
                 data.addAll({
-                  methodInformation[i].customerInput! : orderController.informationControllerList[i].text,
+                  methodInformation[i].customerInput! : paymentController.informationControllerList[i].text,
                 });
               }
 
-              orderController.saveOfflineInfo(jsonEncode(data)).then((success) {
+              paymentController.saveOfflineInfo(jsonEncode(data)).then((success) {
                 if(success){
-                  Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId), fromOffline: true, contactNumber: widget.placeOrderBody.contactPersonNumber));
+                  Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(orderId!), fromOffline: true, contactNumber: widget.placeOrderBody.contactPersonNumber));
                 }
               });
             }
@@ -269,7 +280,6 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
             ]),
           );
         })
-
 
       ]),
     );

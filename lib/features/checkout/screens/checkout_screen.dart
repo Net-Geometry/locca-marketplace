@@ -3,8 +3,6 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
@@ -458,7 +456,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                   cart.discountedPrice.toString(), '',
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? null : cart.variation,
                   Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation! ? variations : null,
-                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "App\Models\ItemCampaign" : null,
+                  cart.quantity, addOnIdList, cart.addOns, addOnQtyList, 'Item', itemType: !widget.fromCart ? "AppModelsItemCampaign" : null,
                 ));
               }
 
@@ -466,7 +464,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cart: carts, couponDiscountAmount: Get.find<CouponController>().discount, distance: checkoutController.distance,
                 scheduleAt: !checkoutController.store!.scheduleOrder! ? null : (checkoutController.selectedDateSlot == 0
                     && checkoutController.selectedTimeSlot == 0) ? null : DateConverter.dateToDateAndTime(scheduleEndDate),
-                orderAmount: total, orderNote: Get.find<checkoutController>().noteController.text, orderType: checkoutController.orderType,
+                orderAmount: total, orderNote: checkoutController.noteController.text, orderType: checkoutController.orderType,
                 paymentMethod: checkoutController.paymentMethodIndex == 0 ? 'cash_on_delivery'
                     : checkoutController.paymentMethodIndex == 1 ? 'wallet'
                     : checkoutController.paymentMethodIndex == 2 ? 'digital_payment' : 'offline_payment',

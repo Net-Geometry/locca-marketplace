@@ -1,6 +1,7 @@
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -25,34 +26,34 @@ class _DeliveryOptionButtonWidgetState extends State<DeliveryOptionButtonWidget>
     super.initState();
 
     Future.delayed(const Duration(milliseconds: 200), (){
-      Get.find<OrderController>().setOrderType(Get.find<SplashController>().configModel!.homeDeliveryStatus == 1
-          && Get.find<StoreController>().store!.delivery! ? 'delivery' : 'take_away', notify: true);
+      Get.find<CheckoutController>().setOrderType(Get.find<SplashController>().configModel!.homeDeliveryStatus == 1
+          && Get.find<CheckoutController>().store!.delivery! ? 'delivery' : 'take_away', notify: true);
     });
   }
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OrderController>(
-      builder: (orderController) {
-        bool select = orderController.orderType == widget.value;
+    return GetBuilder<CheckoutController>(
+      builder: (checkoutController) {
+        bool select = checkoutController.orderType == widget.value;
 
         return InkWell(
           onTap: () {
-            orderController.setOrderType(widget.value);
-            orderController.setInstruction(-1);
+            checkoutController.setOrderType(widget.value);
+            checkoutController.setInstruction(-1);
 
-            if(orderController.orderType == 'take_away') {
-              if(orderController.isPartialPay) {
+            if(checkoutController.orderType == 'take_away') {
+              if(checkoutController.isPartialPay) {
                 double tips = 0;
                 try{
-                  tips = double.parse(orderController.tipController.text);
+                  tips = double.parse(checkoutController.tipController.text);
                 } catch(_) {}
-                orderController.checkBalanceStatus(widget.total, widget.charge! + tips);
+                checkoutController.checkBalanceStatus(widget.total, widget.charge! + tips);
               }
             } else {
-              if(orderController.isPartialPay){
-                orderController.changePartialPayment();
+              if(checkoutController.isPartialPay){
+                checkoutController.changePartialPayment();
               } else {
-                orderController.setPaymentMethod(-1);
+                checkoutController.setPaymentMethod(-1);
               }
 
             }
@@ -69,10 +70,10 @@ class _DeliveryOptionButtonWidgetState extends State<DeliveryOptionButtonWidget>
               children: [
                 Radio(
                   value: widget.value,
-                  groupValue: orderController.orderType,
+                  groupValue: checkoutController.orderType,
                   materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   onChanged: (String? value) {
-                    orderController.setOrderType(value);
+                    checkoutController.setOrderType(value);
                   },
                   activeColor: Theme.of(context).primaryColor,
                   visualDensity: const VisualDensity(horizontal: -3, vertical: -3),

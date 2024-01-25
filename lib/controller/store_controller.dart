@@ -1,4 +1,3 @@
-import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
@@ -14,6 +13,7 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -302,9 +302,9 @@ class StoreController extends GetxController implements GetxService {
       Response response = await storeRepo.getStoreDetails(store.id.toString(), fromCart, slug);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
-        Get.find<OrderController>().initializeTimeSlot(_store!);
+        Get.find<CheckoutController>().initializeTimeSlot(_store!);
         if(!fromCart && slug.isEmpty){
-          Get.find<OrderController>().getDistanceInKM(
+          Get.find<CheckoutController>().getDistanceInKM(
             LatLng(
               double.parse(Get.find<LocationController>().getUserAddress()!.latitude!),
               double.parse(Get.find<LocationController>().getUserAddress()!.longitude!),
@@ -318,7 +318,7 @@ class StoreController extends GetxController implements GetxService {
         if(fromModule) {
           HomeScreen.loadData(true);
         }else {
-          Get.find<OrderController>().clearPrevData(_store!.zoneId);
+          Get.find<CheckoutController>().clearPrevData();
         }
       } else {
         ApiChecker.checkApi(response);
