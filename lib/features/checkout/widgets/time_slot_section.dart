@@ -2,33 +2,32 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/features/checkout/widgets/time_slot_bottom_sheet.dart';
+
 class TimeSlotSection extends StatelessWidget {
   final int? storeId;
-  final StoreController storeController;
+  final CheckoutController checkoutController;
   final List<CartModel?>? cartList;
   final JustTheController tooltipController2;
   final bool tomorrowClosed;
   final bool todayClosed;
   final Module? module;
-  final OrderController orderController;
   const TimeSlotSection({
-    Key? key, this.storeId, required this.storeController, this.cartList, required this.tooltipController2,
-    required this.tomorrowClosed, required this.todayClosed, this.module, required this.orderController,
+    Key? key, this.storeId, required this.checkoutController, this.cartList, required this.tooltipController2,
+    required this.tomorrowClosed, required this.todayClosed, this.module,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
     bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
     return Column(children: [
-      !isGuestLoggedIn && storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Container(
+      !isGuestLoggedIn && storeId == null && checkoutController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Container(
         decoration: BoxDecoration(
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
@@ -84,9 +83,12 @@ class TimeSlotSection extends StatelessWidget {
               height: 50,
               child: Row(children: [
                 const SizedBox(width: Dimensions.paddingSizeLarge),
-                Expanded(child: ((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed))
+
+                Expanded(
+                  child: ((checkoutController.selectedDateSlot == 0 && todayClosed) || (checkoutController.selectedDateSlot == 1 && tomorrowClosed))
                     ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr))
-                    : Text(orderController.preferableTime.isNotEmpty ? orderController.preferableTime : 'instance'.tr)),
+                    : Text(checkoutController.preferableTime.isNotEmpty ? checkoutController.preferableTime : 'instance'.tr),
+                ),
 
                 const Icon(Icons.arrow_drop_down, size: 28),
                 Icon(Icons.access_time_filled_outlined, color: Theme.of(context).primaryColor),
@@ -98,7 +100,7 @@ class TimeSlotSection extends StatelessWidget {
         ]),
       ) : const SizedBox(),
 
-      SizedBox(height: !isGuestLoggedIn && storeId == null && storeController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
+      SizedBox(height: !isGuestLoggedIn && storeId == null && checkoutController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Dimensions.paddingSizeSmall : 0),
 
     ]);
   }

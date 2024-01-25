@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/image_picker_widget.dart';
+
 class NoteAndPrescriptionSection extends StatelessWidget {
-  final OrderController orderController;
+  final CheckoutController checkoutController;
   final int? storeId;
-  const NoteAndPrescriptionSection({Key? key, required this.orderController, this.storeId, }) : super(key: key);
+  const NoteAndPrescriptionSection({Key? key, required this.checkoutController, this.storeId, }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +19,7 @@ class NoteAndPrescriptionSection extends StatelessWidget {
       const SizedBox(height: Dimensions.paddingSizeSmall),
 
       CustomTextField(
-        controller: orderController.noteController,
+        controller: checkoutController.noteController,
         titleText: 'please_provide_extra_napkin'.tr,
         maxLines: 3,
         inputType: TextInputType.multiline,
@@ -33,6 +34,7 @@ class NoteAndPrescriptionSection extends StatelessWidget {
           Row(children: [
             Text('prescription'.tr, style: robotoMedium),
             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
             Text(
               '(${'max_size_2_mb'.tr})',
               style: robotoRegular.copyWith(
@@ -42,9 +44,10 @@ class NoteAndPrescriptionSection extends StatelessWidget {
             ),
           ]),
           const SizedBox(height: Dimensions.paddingSizeSmall),
+
           ImagePickerWidget(
-            image: '', rawFile: orderController.rawAttachment,
-            onTap: () => orderController.pickImage(),
+            image: '', rawFile: checkoutController.rawAttachment,
+            onTap: () => checkoutController.pickImage(),
           ),
         ],
       ) : const SizedBox(),

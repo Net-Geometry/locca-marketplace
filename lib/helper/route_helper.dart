@@ -6,7 +6,7 @@ import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
-import 'package:sixam_mart/data/model/body/place_order_body.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
@@ -311,7 +311,7 @@ class RouteHelper {
   static String getTripCompletedConfirmationScreen() => tripCompletedConfirmationScreen;
   static String getTaxiCouponScreen() => taxiCouponScreen;
   static String getOfflinePaymentScreen({
-    required PlaceOrderBody placeOrderBody, required int? zoneId, required double total,
+    required PlaceOrderBodyModel placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
     required bool forParcel,
   }) {
@@ -552,7 +552,7 @@ class RouteHelper {
     GetPage(name: taxiCouponScreen, page: () => const TaxiCouponScreen()),
     GetPage(name: offlinePaymentScreen, page: () {
       List<int> decode = base64Decode(Get.parameters['order_body']!.replaceAll(' ', '+'));
-      PlaceOrderBody orderBody = PlaceOrderBody.fromJson(jsonDecode(utf8.decode(decode)));
+      PlaceOrderBodyModel orderBody = PlaceOrderBodyModel.fromJson(jsonDecode(utf8.decode(decode)));
 
       return OfflinePaymentScreen(
         placeOrderBody: orderBody, zoneId: int.parse(Get.parameters['zone_id']!),

@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -11,15 +11,16 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/features/checkout/widgets/coupon_bottom_sheet.dart';
+
 class CouponSection extends StatelessWidget {
   final int? storeId;
-  final OrderController orderController;
+  final CheckoutController checkoutController;
   final double total;
   final double price;
   final double discount;
   final double addOns;
   final double deliveryCharge;
-  const CouponSection({Key? key, this.storeId, required this.orderController, required this.total, required this.price, required this.discount, required this.addOns, required this.deliveryCharge, }) : super(key: key);
+  const CouponSection({Key? key, this.storeId, required this.checkoutController, required this.total, required this.price, required this.discount, required this.addOns, required this.deliveryCharge, }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -42,7 +43,7 @@ class CouponSection extends StatelessWidget {
                   if(ResponsiveHelper.isDesktop(context)){
                     Get.dialog(Dialog(child: CouponBottomSheet(storeId: Get.find<StoreController>().store!.id))).then((value) {
                       if(value != null) {
-                        orderController.couponController.text = value.toString();
+                        checkoutController.couponController.text = value.toString();
                       }
                     });
                   }else{
@@ -52,31 +53,31 @@ class CouponSection extends StatelessWidget {
                     ).then((value) async {
                       if(value != null){
                         if(value != null) {
-                          orderController.couponController.text = value.toString();
+                          checkoutController.couponController.text = value.toString();
                         }
-                        if(orderController.couponController.text.isNotEmpty){
+                        if(checkoutController.couponController.text.isNotEmpty){
                           if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
-                            if(orderController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
-                              Get.find<CouponController>().applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                            if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
+                              Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
                                   Get.find<StoreController>().store!.id).then((discount) {
                                 if (discount! > 0) {
-                                  orderController.couponController.text = 'coupon_applied'.tr;
+                                  checkoutController.couponController.text = 'coupon_applied'.tr;
                                   showCustomSnackBar(
                                     '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                     isError: false,
                                   );
-                                  if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
+                                  if(checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1) {
                                     totalPrice = totalPrice - discount;
-                                    orderController.checkBalanceStatus(totalPrice, 0);
+                                    checkoutController.checkBalanceStatus(totalPrice, 0);
                                   }
                                 }
                               });
-                            } else if(orderController.couponController.text.isEmpty) {
+                            } else if(checkoutController.couponController.text.isEmpty) {
                               showCustomSnackBar('enter_a_coupon_code'.tr);
                             }
                           } else {
                             Get.find<CouponController>().removeCouponData(true);
-                            orderController.couponController.text = '';
+                            checkoutController.couponController.text = '';
                           }
                         }
 
@@ -108,7 +109,7 @@ class CouponSection extends StatelessWidget {
                   child: SizedBox(
                     height: 45,
                     child: TextField(
-                      controller: orderController.couponController,
+                      controller: checkoutController.couponController,
                       style: robotoRegular.copyWith(height: ResponsiveHelper.isMobile(context) ? null : 2),
                       decoration: InputDecoration(
                         hintText: 'enter_promo_code'.tr,
@@ -134,32 +135,32 @@ class CouponSection extends StatelessWidget {
                 ),
                 InkWell(
                   onTap: () async {
-                    if(orderController.couponController.text.isNotEmpty){
+                    if(checkoutController.couponController.text.isNotEmpty){
                       if(Get.find<CouponController>().discount! < 1 && !Get.find<CouponController>().freeDelivery) {
-                        if(orderController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
-                          Get.find<CouponController>().applyCoupon(orderController.couponController.text, (price-discount)+addOns, deliveryCharge,
+                        if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
+                          Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
                               Get.find<StoreController>().store!.id).then((discount) {
                             if (discount! > 0) {
-                              orderController.couponController.text = 'coupon_applied'.tr;
+                              checkoutController.couponController.text = 'coupon_applied'.tr;
                               showCustomSnackBar(
                                 '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                 isError: false,
                               );
-                              if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
+                              if(checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1) {
                                 totalPrice = totalPrice - discount;
-                                orderController.checkBalanceStatus(totalPrice, discount);
+                                checkoutController.checkBalanceStatus(totalPrice, discount);
                               }
                             }
                           });
-                        } else if(orderController.couponController.text.isEmpty) {
+                        } else if(checkoutController.couponController.text.isEmpty) {
                           showCustomSnackBar('enter_a_coupon_code'.tr);
                         }
                       } else {
                         totalPrice = totalPrice + couponController.discount!;
                         Get.find<CouponController>().removeCouponData(true);
-                        orderController.couponController.text = '';
-                        if(orderController.isPartialPay || orderController.paymentMethodIndex == 1){
-                          orderController.checkBalanceStatus(totalPrice, 0);
+                        checkoutController.couponController.text = '';
+                        if(checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1){
+                          checkoutController.checkBalanceStatus(totalPrice, 0);
                         }
                       }
                     }

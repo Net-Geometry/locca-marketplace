@@ -7,10 +7,10 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
-class PartialPayDialog extends StatelessWidget {
+class PartialPayDialogWidget extends StatelessWidget {
   final bool isPartialPay;
   final double totalPrice;
-  const PartialPayDialog({Key? key, required this.isPartialPay, required this.totalPrice}): super(key: key);
+  const PartialPayDialogWidget({Key? key, required this.isPartialPay, required this.totalPrice}): super(key: key);
 
   @override
   Widget build(BuildContext context) {

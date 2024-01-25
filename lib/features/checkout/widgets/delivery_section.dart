@@ -3,9 +3,8 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,9 +12,9 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/features/checkout/widgets/guest_delivery_address.dart';
+
 class DeliverySection extends StatelessWidget {
-  final OrderController orderController;
-  final StoreController storeController;
+  final CheckoutController checkoutController;
   final List<AddressModel> address;
   final List<DropdownItem<int>> addressList;
   final TextEditingController guestNameTextEditingController;
@@ -24,7 +23,7 @@ class DeliverySection extends StatelessWidget {
   final FocusNode guestNumberNode;
   final FocusNode guestEmailNode;
   const DeliverySection({
-    Key? key, required this.orderController, required this.storeController,
+    Key? key, required this.checkoutController,
     required this.address, required this.addressList, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
     required this.guestEmailController, required this.guestEmailNode,
@@ -33,11 +32,11 @@ class DeliverySection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
-    bool takeAway = (orderController.orderType == 'take_away');
+    bool takeAway = (checkoutController.orderType == 'take_away');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     return Column(children: [
       isGuestLoggedIn ? GuestDeliveryAddress(
-        orderController: orderController, storeController: storeController, guestNumberNode: guestNumberNode,
+        checkoutController: checkoutController, guestNumberNode: guestNumberNode,
         guestNameTextEditingController: guestNameTextEditingController, guestNumberTextEditingController: guestNumberTextEditingController,
         guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
       ) : !takeAway ? Container(
@@ -51,15 +50,15 @@ class DeliverySection extends StatelessWidget {
             Text('deliver_to'.tr, style: robotoMedium),
             TextButton.icon(
               onPressed: () async {
-                var address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, false, storeController.store!.zoneId));
+                var address = await Get.toNamed(RouteHelper.getAddAddressRoute(true, false, checkoutController.store!.zoneId));
                 if(address != null) {
-                  orderController.getDistanceInKM(
+                  checkoutController.getDistanceInKM(
                     LatLng(double.parse(address.latitude), double.parse(address.longitude)),
-                    LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                    LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
                   );
-                  orderController.streetNumberController.text = address.streetNumber ?? '';
-                  orderController.houseController.text = address.house ?? '';
-                  orderController.floorController.text = address.floor ?? '';
+                  checkoutController.streetNumberController.text = address.streetNumber ?? '';
+                  checkoutController.houseController.text = address.house ?? '';
+                  checkoutController.floorController.text = address.floor ?? '';
                 }
               },
               icon: const Icon(Icons.add, size: 20),
@@ -82,7 +81,7 @@ class DeliverySection extends StatelessWidget {
                   horizontal: Dimensions.paddingSizeExtraSmall,
                 ),
                 child: AddressWidget(
-                  address: address[orderController.addressIndex!],
+                  address: address[checkoutController.addressIndex!],
                   fromAddress: false, fromCheckout: true,
                 ),
               ),
@@ -99,17 +98,17 @@ class DeliverySection extends StatelessWidget {
                         address.length, (index) => PopupMenuItem(
                       child: InkWell(
                         onTap: () {
-                          orderController.getDistanceInKM(
+                          checkoutController.getDistanceInKM(
                             LatLng(
                               double.parse(address[index].latitude!),
                               double.parse(address[index].longitude!),
                             ),
-                            LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                            LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
                           );
-                          orderController.setAddressIndex(index);
-                          orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
-                          orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
-                          orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
+                          checkoutController.setAddressIndex(index);
+                          checkoutController.streetNumberController.text = address[checkoutController.addressIndex!].streetNumber ?? '';
+                          checkoutController.houseController.text = address[checkoutController.addressIndex!].house ?? '';
+                          checkoutController.floorController.text = address[checkoutController.addressIndex!].floor ?? '';
                           Navigator.pop(context);
                         },
                         child: Row(
@@ -120,9 +119,9 @@ class DeliverySection extends StatelessWidget {
                                 padding: const EdgeInsets.all(3),
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  border: Border.all(color: orderController.addressIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
+                                  border: Border.all(color: checkoutController.addressIndex == index ? Theme.of(context).primaryColor : Theme.of(context).disabledColor),
                                 ),
-                                child: orderController.addressIndex == index ? Container(
+                                child: checkoutController.addressIndex == index ? Container(
                                   height: 15, width: 15,
                                   decoration: BoxDecoration(shape: BoxShape.circle, color: Theme.of(context).primaryColor),
                                 ) : const SizedBox(),
@@ -160,18 +159,18 @@ class DeliverySection extends StatelessWidget {
             child: CustomDropdown<int>(
 
               onChange: (int? value, int index) {
-                orderController.getDistanceInKM(
+                checkoutController.getDistanceInKM(
                   LatLng(
                     double.parse(address[index].latitude!),
                     double.parse(address[index].longitude!),
                   ),
-                  LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                  LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
                 );
-                orderController.setAddressIndex(index);
+                checkoutController.setAddressIndex(index);
 
-                orderController.streetNumberController.text = address[orderController.addressIndex!].streetNumber ?? '';
-                orderController.houseController.text = address[orderController.addressIndex!].house ?? '';
-                orderController.floorController.text = address[orderController.addressIndex!].floor ?? '';
+                checkoutController.streetNumberController.text = address[checkoutController.addressIndex!].streetNumber ?? '';
+                checkoutController.houseController.text = address[checkoutController.addressIndex!].house ?? '';
+                checkoutController.floorController.text = address[checkoutController.addressIndex!].floor ?? '';
 
               },
               dropdownButtonStyle: DropdownButtonStyle(
@@ -189,7 +188,7 @@ class DeliverySection extends StatelessWidget {
               ),
               items: addressList,
               child: AddressWidget(
-                address: address[orderController.addressIndex!],
+                address: address[checkoutController.addressIndex!],
                 fromAddress: false, fromCheckout: true,
               ),
             ),
@@ -200,9 +199,9 @@ class DeliverySection extends StatelessWidget {
             hintText: ' ',
             titleText: 'street_number'.tr,
             inputType: TextInputType.streetAddress,
-            focusNode: orderController.streetNode,
-            nextFocus: orderController.houseNode,
-            controller: orderController.streetNumberController,
+            focusNode: checkoutController.streetNode,
+            nextFocus: checkoutController.houseNode,
+            controller: checkoutController.streetNumberController,
           ) : const SizedBox(),
           SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
 
@@ -214,9 +213,9 @@ class DeliverySection extends StatelessWidget {
                     hintText: ' ',
                     titleText: 'street_number'.tr,
                     inputType: TextInputType.streetAddress,
-                    focusNode: orderController.streetNode,
-                    nextFocus: orderController.houseNode,
-                    controller: orderController.streetNumberController,
+                    focusNode: checkoutController.streetNode,
+                    nextFocus: checkoutController.houseNode,
+                    controller: checkoutController.streetNumberController,
                   ),
                 ) : const SizedBox(),
                 SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
@@ -227,9 +226,9 @@ class DeliverySection extends StatelessWidget {
                     hintText: ' ',
                     titleText: 'house'.tr,
                     inputType: TextInputType.text,
-                    focusNode: orderController.houseNode,
-                    nextFocus: orderController.floorNode,
-                    controller: orderController.houseController,
+                    focusNode: checkoutController.houseNode,
+                    nextFocus: checkoutController.floorNode,
+                    controller: checkoutController.houseController,
                   ),
                 ),
                 const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -240,9 +239,9 @@ class DeliverySection extends StatelessWidget {
                     hintText: ' ',
                     titleText: 'floor'.tr,
                     inputType: TextInputType.text,
-                    focusNode: orderController.floorNode,
+                    focusNode: checkoutController.floorNode,
                     inputAction: TextInputAction.done,
-                    controller: orderController.floorController,
+                    controller: checkoutController.floorController,
                   ),
                 ),
                 //const SizedBox(height: Dimensions.paddingSizeLarge),

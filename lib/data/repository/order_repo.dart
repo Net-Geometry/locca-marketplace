@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/place_order_body.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -43,7 +43,7 @@ class OrderRepo {
     );
   }
 
-  Future<Response> placeOrder(PlaceOrderBody orderBody, XFile? orderAttachment) async {
+  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, XFile? orderAttachment) async {
     return await apiClient.postMultipartData(
       AppConstants.placeOrderUri, orderBody.toJson(),
       [MultipartBody('order_attachment', orderAttachment)],

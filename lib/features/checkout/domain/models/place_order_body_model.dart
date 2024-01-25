@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 
-class PlaceOrderBody {
+class PlaceOrderBodyModel {
   List<OnlineCart>? _cart;
   double? _couponDiscountAmount;
   double? _orderAmount;
@@ -38,7 +38,7 @@ class PlaceOrderBody {
   int? _isBuyNow;
   String? _guestEmail;
 
-  PlaceOrderBody(
+  PlaceOrderBodyModel(
       {required List<OnlineCart> cart,
         required double? couponDiscountAmount,
         required String? couponCode,
@@ -141,7 +141,7 @@ class PlaceOrderBody {
   int? get isBuyNow => _isBuyNow;
   String? get guestEmail => _guestEmail;
 
-  PlaceOrderBody.fromJson(Map<String, dynamic> json) {
+  PlaceOrderBodyModel.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
       _cart = [];
       jsonDecode(json['cart']).forEach((v) {

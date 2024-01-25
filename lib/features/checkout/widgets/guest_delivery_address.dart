@@ -2,35 +2,31 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
+
 class GuestDeliveryAddress extends StatelessWidget {
-  final OrderController orderController;
-  final StoreController storeController;
+  final CheckoutController checkoutController;
   final TextEditingController guestNameTextEditingController;
   final TextEditingController guestNumberTextEditingController;
   final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
   final FocusNode guestEmailNode;
   const GuestDeliveryAddress({
-    Key? key, required this.orderController, required this.storeController, required this.guestNameTextEditingController,
+    Key? key, required this.checkoutController, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
     required this.guestEmailController, required this.guestEmailNode,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    bool takeAway = (orderController.orderType == 'take_away');
+    bool takeAway = (checkoutController.orderType == 'take_away');
 
     return Container(
       decoration: BoxDecoration(
@@ -48,37 +44,13 @@ class GuestDeliveryAddress extends StatelessWidget {
 
           takeAway ? const SizedBox() : InkWell(
             onTap: () async {
-              var address = await Get.toNamed(RouteHelper.getEditAddressRoute(orderController.guestAddress, fromGuest: true));
-
-              // var address ;
-              // // if(ResponsiveHelper.isDesktop(context)) {
-              // if(ResponsiveHelper.isDesktop(context)) {
-              //   showGeneralDialog(context: context, pageBuilder: (_,__,___) {
-              //     return SizedBox(
-              //       height: 300, width: 300,
-              //       child: AddAddressScreen(
-              //         fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
-              //         address: orderController.guestAddress,
-              //       ),
-              //     );
-              //   }).then((value) {
-              //     address = value;
-              //   });
-              // } else {
-              //   address = await Get.toNamed(RouteHelper.getEditAddressRoute(orderController.guestAddress, fromGuest: true));
-              // }
-              /*} else {
-                address = await Get.to(() => AddAddressScreen(
-                  fromCheckout: true, fromRide: false, zoneId: storeController.store!.zoneId, forGuest: true,
-                  address: orderController.guestAddress,
-                ));
-              }*/
+              var address = await Get.toNamed(RouteHelper.getEditAddressRoute(checkoutController.guestAddress, fromGuest: true));
 
               if(address != null) {
-                orderController.setGuestAddress(address);
-                orderController.getDistanceInKM(
+                checkoutController.setGuestAddress(address);
+                checkoutController.getDistanceInKM(
                   LatLng(double.parse(address.latitude), double.parse(address.longitude)),
-                  LatLng(double.parse(storeController.store!.latitude!), double.parse(storeController.store!.longitude!)),
+                  LatLng(double.parse(checkoutController.store!.latitude!), double.parse(checkoutController.store!.longitude!)),
                 );
               }
             },
@@ -114,9 +86,9 @@ class GuestDeliveryAddress extends StatelessWidget {
             inputType: TextInputType.phone,
             isPhone: true,
             onCountryChanged: (CountryCode countryCode) {
-              orderController.countryDialCode = countryCode.dialCode;
+              checkoutController.countryDialCode = countryCode.dialCode;
             },
-            countryDialCode: orderController.countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
+            countryDialCode: checkoutController.countryDialCode ?? Get.find<LocalizationController>().locale.countryCode,
           ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
@@ -131,7 +103,7 @@ class GuestDeliveryAddress extends StatelessWidget {
           ),
           const SizedBox(height: Dimensions.paddingSizeLarge),
 
-        ]) : orderController.guestAddress == null ? InkWell(
+        ]) : checkoutController.guestAddress == null ? InkWell(
           onTap: (){},
           child: Padding(
             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
@@ -150,7 +122,7 @@ class GuestDeliveryAddress extends StatelessWidget {
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
             Flexible(child: Text(
-              orderController.guestAddress!.address!,
+              checkoutController.guestAddress!.address!,
               style: robotoRegular, maxLines: 1, overflow: TextOverflow.ellipsis,
             )),
           ]),
@@ -158,15 +130,15 @@ class GuestDeliveryAddress extends StatelessWidget {
 
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Column(children: [
-              addressInfo('address_type'.tr, orderController.guestAddress!.addressType!),
-              addressInfo('name'.tr, orderController.guestAddress!.contactPersonName!),
-              addressInfo('phone'.tr, orderController.guestAddress!.contactPersonNumber!),
-              addressInfo('email'.tr, orderController.guestAddress!.email!),
+              addressInfo('address_type'.tr, checkoutController.guestAddress!.addressType!),
+              addressInfo('name'.tr, checkoutController.guestAddress!.contactPersonName!),
+              addressInfo('phone'.tr, checkoutController.guestAddress!.contactPersonNumber!),
+              addressInfo('email'.tr, checkoutController.guestAddress!.email!),
             ])),
             Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
-              addressInfo('street'.tr, orderController.guestAddress!.streetNumber!),
-              addressInfo('house'.tr, orderController.guestAddress!.house!),
-              addressInfo('floor'.tr, orderController.guestAddress!.floor!),
+              addressInfo('street'.tr, checkoutController.guestAddress!.streetNumber!),
+              addressInfo('house'.tr, checkoutController.guestAddress!.house!),
+              addressInfo('floor'.tr, checkoutController.guestAddress!.floor!),
             ])),
           ])
         ]),

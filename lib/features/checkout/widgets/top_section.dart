@@ -5,12 +5,11 @@ import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -29,10 +28,9 @@ import 'package:sixam_mart/features/store/widgets/camera_button_sheet_widget.dar
 import 'dart:io';
 
 class TopSection extends StatelessWidget {
-  final StoreController storeController;
-  final double  charge;
+  final CheckoutController checkoutController;
+  final double charge;
   final double deliveryCharge;
-  final OrderController orderController;
   final LocationController locationController;
   final List<DropdownItem<int>> addressList;
   final bool tomorrowClosed;
@@ -61,8 +59,8 @@ class TopSection extends StatelessWidget {
   const TopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
-    required this.addressList, required this.storeController, required this.orderController,
-    required this.locationController, this.module, this.storeId, required this.address, required this.cartList,
+    required this.addressList, required this.checkoutController, required this.locationController, 
+    this.module, this.storeId, required this.address, required this.cartList,
     required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
     required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,
     required this.guestNumberTextEditingController, required this.guestNumberNode,
@@ -72,7 +70,7 @@ class TopSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool takeAway = (orderController.orderType == 'take_away');
+    bool takeAway = (checkoutController.orderType == 'take_away');
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
 
@@ -119,14 +117,14 @@ class TopSection extends StatelessWidget {
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 physics: const BouncingScrollPhysics(),
-                itemCount: storeController.pickedPrescriptions.length+1,
+                itemCount: checkoutController.pickedPrescriptions.length+1,
                 itemBuilder: (context, index) {
-                  XFile? file = index == storeController.pickedPrescriptions.length ? null : storeController.pickedPrescriptions[index];
-                  if(index < 5 && index == storeController.pickedPrescriptions.length) {
+                  XFile? file = index == checkoutController.pickedPrescriptions.length ? null : checkoutController.pickedPrescriptions[index];
+                  if(index < 5 && index == checkoutController.pickedPrescriptions.length) {
                     return InkWell(
                       onTap: () {
                         if(ResponsiveHelper.isDesktop(context)){
-                          storeController.pickPrescriptionImage(isRemove: false, isCamera: false);
+                          checkoutController.pickPrescriptionImage(isRemove: false, isCamera: false);
                         }else{
                           Get.bottomSheet(const CameraButtonSheetWidget());
                         }
@@ -178,7 +176,7 @@ class TopSection extends StatelessWidget {
                           Positioned(
                             right: 0, top: 0,
                             child: InkWell(
-                              onTap: () => storeController.removePrescriptionImage(index),
+                              onTap: () => checkoutController.removePrescriptionImage(index),
                               child: const Padding(
                                 padding: EdgeInsets.all(Dimensions.paddingSizeSmall),
                                 child: Icon(Icons.delete_forever, color: Colors.red),
@@ -211,15 +209,15 @@ class TopSection extends StatelessWidget {
 
               storeId != null ? DeliveryOptionButtonWidget(
                 value: 'delivery', title: 'home_delivery'.tr, charge: charge,
-                isFree: storeController.store!.freeDelivery, fromWeb: true, total: total,
+                isFree: checkoutController.store!.freeDelivery, fromWeb: true, total: total,
               ) : SingleChildScrollView(scrollDirection: Axis.horizontal, child: Row(children: [
-                Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && storeController.store!.delivery! ? DeliveryOptionButtonWidget(
+                Get.find<SplashController>().configModel!.homeDeliveryStatus == 1 && checkoutController.store!.delivery! ? DeliveryOptionButtonWidget(
                   value: 'delivery', title: 'home_delivery'.tr, charge: charge,
-                  isFree: storeController.store!.freeDelivery,  fromWeb: true, total: total,
+                  isFree: checkoutController.store!.freeDelivery,  fromWeb: true, total: total,
                 ) : const SizedBox(),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
-                Get.find<SplashController>().configModel!.takeawayStatus == 1 && storeController.store!.takeAway! ? DeliveryOptionButtonWidget(
+                Get.find<SplashController>().configModel!.takeawayStatus == 1 && checkoutController.store!.takeAway! ? DeliveryOptionButtonWidget(
                   value: 'take_away', title: 'take_away'.tr, charge: deliveryCharge, isFree: true,  fromWeb: true, total: total,
                 ) : const SizedBox(),
               ]),
@@ -233,15 +231,15 @@ class TopSection extends StatelessWidget {
         !takeAway && !isGuestLoggedIn ? Center(child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
           Text('${'delivery_charge'.tr}: '),
           Text(
-            storeController.store!.freeDelivery! ? 'free'.tr
-                : orderController.distance != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr,
+            checkoutController.store!.freeDelivery! ? 'free'.tr
+                : checkoutController.distance != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr,
             textDirection: TextDirection.ltr,
           ),
         ])) : const SizedBox(),
         SizedBox(height: !takeAway && !isGuestLoggedIn ? Dimensions.paddingSizeLarge : 0),
 
         ///delivery section
-        DeliverySection(orderController: orderController, storeController: storeController, address: address, addressList: addressList,
+        DeliverySection(checkoutController: checkoutController, address: address, addressList: addressList,
           guestNameTextEditingController: guestNameTextEditingController, guestNumberTextEditingController: guestNumberTextEditingController,
           guestNumberNode: guestNumberNode, guestEmailController: guestEmailController, guestEmailNode: guestEmailNode,
         ),
@@ -255,13 +253,13 @@ class TopSection extends StatelessWidget {
 
         /// Time Slot
         TimeSlotSection(
-          storeId: storeId, storeController: storeController, cartList: cartList, tooltipController2: tooltipController2,
-          tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module: module, orderController: orderController,
+          storeId: storeId, checkoutController: checkoutController, cartList: cartList, tooltipController2: tooltipController2,
+          tomorrowClosed: tomorrowClosed, todayClosed: todayClosed, module: module,
         ),
 
         /// Coupon..
         !isDesktop && !isGuestLoggedIn ? CouponSection(
-          storeId: storeId, orderController: orderController, total: total, price: price,
+          storeId: storeId, checkoutController: checkoutController, total: total, price: price,
           discount: discount, addOns: addOns, deliveryCharge: deliveryCharge,
         ) : const SizedBox(),
 
@@ -282,7 +280,7 @@ class TopSection extends StatelessWidget {
 
             PaymentSection(
               storeId: storeId, isCashOnDeliveryActive: isCashOnDeliveryActive, isDigitalPaymentActive: isDigitalPaymentActive,
-              isWalletActive: isWalletActive, total: total, orderController: orderController, isOfflinePaymentActive: isOfflinePaymentActive,
+              isWalletActive: isWalletActive, total: total, checkoutController: checkoutController, isOfflinePaymentActive: isOfflinePaymentActive,
             ),
             SizedBox(height: isGuestLoggedIn ? 0 : Dimensions.paddingSizeLarge),
 

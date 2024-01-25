@@ -49,6 +49,11 @@ import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/repository/user_repo.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/data/repository/wishlist_repo.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository.dart';
+import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
+import 'package:sixam_mart/features/checkout/domain/services/checkout_service.dart';
+import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:flutter/services.dart';
@@ -87,6 +92,12 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CarSelectionRepo(apiClient: Get.find()));
   Get.lazyPut(() => FlashSaleRepo(apiClient: Get.find()));
 
+  ///interface
+  CheckoutRepositoryInterface checkoutRepositoryInterface = CheckoutRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => checkoutRepositoryInterface);
+  CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
+  Get.lazyPut(() => checkoutServiceInterface);
+
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -113,6 +124,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CarSelectionController(carSelectionRepo: Get.find()));
   Get.lazyPut(() => BookingCheckoutController(riderRepo: Get.find()));
   Get.lazyPut(() => FlashSaleController(flashSaleRepo: Get.find()));
+  Get.lazyPut(() => CheckoutController(checkoutServiceInterface: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> languages = {};

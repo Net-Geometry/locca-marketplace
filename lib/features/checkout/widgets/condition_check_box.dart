@@ -8,10 +8,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class CheckoutCondition extends StatelessWidget {
-  final OrderController orderController;
-  final ParcelController parcelController;
   final bool isParcel;
-  const CheckoutCondition({Key? key, required this.orderController, this.isParcel = false, required this.parcelController}) : super(key: key);
+  const CheckoutCondition({Key? key,  this.isParcel = false}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
