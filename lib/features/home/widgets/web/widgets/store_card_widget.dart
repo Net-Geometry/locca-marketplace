@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -81,7 +81,7 @@ class StoreCardWidget extends StatelessWidget {
                       bool isWished = wishController.wishStoreIdList.contains(store!.id);
                       return InkWell(
                         onTap: () {
-                          if(Get.find<AuthController>().isLoggedIn()) {
+                          if(AuthHelper.isLoggedIn()) {
                             isWished ? wishController.removeFromWishList(store!.id, true)
                                 : wishController.addToWishList(null, store!, true);
                           }else {

@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -27,7 +27,7 @@ class ItemTitleViewWidget extends StatelessWidget {
     if (kDebugMode) {
       print(inStock ? 'out_of_stock'.tr : 'in_stock'.tr);
     }
-    final bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    final bool isLoggedIn = AuthHelper.isLoggedIn();
     double? startingPrice;
     double? endingPrice;
     if(item!.variations!.isNotEmpty) {
@@ -85,7 +85,7 @@ class ItemTitleViewWidget extends StatelessWidget {
                   builder: (wishController) {
                     return InkWell(
                       onTap: () {
-                        if(Get.find<AuthController>().isLoggedIn()){
+                        if(AuthHelper.isLoggedIn()){
                           if(wishController.wishItemIdList.contains(itemController.item!.id)) {
                             wishController.removeFromWishList(itemController.item!.id, false);
                           }else {

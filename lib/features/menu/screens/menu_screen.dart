@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -30,7 +31,7 @@ class _MenuScreenState extends State<MenuScreen> {
       backgroundColor: Theme.of(context).cardColor,
       body: GetBuilder<UserController>(
         builder: (userController) {
-          final bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+          final bool isLoggedIn = AuthHelper.isLoggedIn();
 
           return Column(children: [
 
@@ -242,7 +243,7 @@ class _MenuScreenState extends State<MenuScreen> {
 
                   InkWell(
                     onTap: (){
-                      if(Get.find<AuthController>().isLoggedIn()) {
+                      if(AuthHelper.isLoggedIn()) {
                         Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
                           Get.find<UserController>().clearUserInfo();
                           Get.find<AuthController>().clearSharedData();
@@ -269,7 +270,7 @@ class _MenuScreenState extends State<MenuScreen> {
                         ),
                         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
-                        Text(Get.find<AuthController>().isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))
+                        Text(AuthHelper.isLoggedIn() ? 'logout'.tr : 'sign_in'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))
                       ]),
                     ),
                   ),

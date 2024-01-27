@@ -3,16 +3,17 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -49,7 +50,7 @@ class ParcelRequestScreen extends StatefulWidget {
 
 class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   final TextEditingController _tipController = TextEditingController();
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = AuthHelper.isLoggedIn();
   bool? _isCashOnDeliveryActive = false;
   bool? _isDigitalPaymentActive = false;
   bool canCheckSmall = false;
@@ -94,9 +95,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
-    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
-    bool guestCheckoutPermission = Get.find<AuthController>().isGuestLoggedIn() && Get.find<SplashController>().configModel!.guestCheckoutStatus!;
+    _isLoggedIn = AuthHelper.isLoggedIn();
+    bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
+    bool guestCheckoutPermission = AuthHelper.isGuestLoggedIn() && Get.find<SplashController>().configModel!.guestCheckoutStatus!;
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_request'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -597,7 +598,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: Get.find<OrderController>().tips.toString(),
             cutlery: 0, unavailableItemNote: '',
             deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
-            partialPayment: 0, guestId: Get.find<AuthController>().isGuestLoggedIn() ? int.parse(Get.find<AuthController>().getGuestId()) : 0, isBuyNow: 0, guestEmail: null,
+            partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0, guestEmail: null,
           );
 
           if(parcelController.paymentIndex == 3) {

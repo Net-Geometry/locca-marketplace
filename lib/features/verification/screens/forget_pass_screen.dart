@@ -1,9 +1,10 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/gestures.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
+import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -72,10 +73,10 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
             ),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-            GetBuilder<AuthController>(builder: (authController) {
+            GetBuilder<VerificationController>(builder: (verificationController) {
               return CustomButton(
                 buttonText: 'next'.tr,
-                isLoading: authController.isLoading,
+                isLoading: verificationController.isLoading,
                 onPressed: () => _forgetPass(_countryDialCode!),
               );
             }),
@@ -115,7 +116,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
         widget.socialLogInBody!.phone = numberWithCountryCode;
         Get.find<AuthController>().registerWithSocialMedia(widget.socialLogInBody!);
       }else {
-        Get.find<AuthController>().forgetPassword(numberWithCountryCode).then((status) async {
+        Get.find<VerificationController>().forgetPassword(numberWithCountryCode).then((status) async {
           if (status.isSuccess) {
             Get.toNamed(RouteHelper.getVerificationRoute(numberWithCountryCode, '', RouteHelper.forgotPassword, ''));
           }else {

@@ -1,6 +1,6 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -30,7 +30,7 @@ class FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProvi
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<WishListController>().getWishList();
     }
   }
@@ -40,7 +40,7 @@ class FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProvi
     return Scaffold(
       appBar: CustomAppBar(title: 'favourite'.tr, backButton: false),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: Get.find<AuthController>().isLoggedIn() ? SafeArea(child: Column(children: [
+      body: AuthHelper.isLoggedIn() ? SafeArea(child: Column(children: [
 
         Container(
           width: Dimensions.webMaxWidth,

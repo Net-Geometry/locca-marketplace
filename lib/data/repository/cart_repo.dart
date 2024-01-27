@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -52,11 +52,11 @@ class CartRepo{
   }
 
   Future<Response> addToCartOnline(OnlineCart cart) async {
-    return apiClient.postData('${AppConstants.addCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
+    return apiClient.postData('${AppConstants.addCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', cart.toJson());
   }
 
   Future<Response> updateCartOnline(OnlineCart cart) async {
-    return apiClient.postData('${AppConstants.updateCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', cart.toJson());
+    return apiClient.postData('${AppConstants.updateCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', cart.toJson());
   }
 
   Future<Response> updateCartQuantityOnline(int cartId, double price, int quantity) async {
@@ -65,7 +65,7 @@ class CartRepo{
       "price": price,
       "quantity": quantity,
     };
-    return apiClient.postData('${AppConstants.updateCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}', data);
+    return apiClient.postData('${AppConstants.updateCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', data);
   }
 
   Future<Response> getCartDataOnline() async {
@@ -77,7 +77,7 @@ class CartRepo{
     };
 
     return apiClient.getData(
-      '${AppConstants.getCartListUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}',
+      '${AppConstants.getCartListUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}',
       headers: Get.find<SplashController>().module?.id == null ? header : null,
     );
   }
@@ -87,7 +87,7 @@ class CartRepo{
   }
 
   Future<Response> clearCartOnline() async {
-    return apiClient.deleteData('${AppConstants.removeAllCartUri}${!Get.find<AuthController>().isLoggedIn() ? '?guest_id=${Get.find<AuthController>().getGuestId()}' : ''}');
+    return apiClient.deleteData('${AppConstants.removeAllCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}');
   }
 
 }

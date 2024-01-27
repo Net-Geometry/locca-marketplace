@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 
@@ -35,7 +35,7 @@ class AddressDialogWidget extends StatelessWidget {
                 //     }
                 //   }
                 // }
-                return Get.find<AuthController>().isLoggedIn() ? locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
+                return AuthHelper.isLoggedIn() ? locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
                   // shrinkWrap: true,
                   itemCount: locationController.addressList!.length,

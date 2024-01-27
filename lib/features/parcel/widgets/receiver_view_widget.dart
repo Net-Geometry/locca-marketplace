@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 import 'package:sixam_mart/features/location/widgets/serach_location_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -42,10 +42,10 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
 
     Get.find<ParcelController>().setPickupAddress(Get.find<LocationController>().getUserAddress(), false);
     Get.find<ParcelController>().setIsPickedUp(false, false);
-    if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
+    if(AuthHelper.isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
-    if (Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
+    if (AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
   }

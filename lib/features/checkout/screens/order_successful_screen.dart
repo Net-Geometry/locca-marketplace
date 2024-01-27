@@ -1,10 +1,11 @@
 import 'dart:async';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -101,7 +102,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                Get.find<AuthController>().isGuestLoggedIn() ? Text(
+                AuthHelper.isGuestLoggedIn() ? Text(
                   '${'order_id'.tr}: $orderId',
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ) : const SizedBox(),
@@ -116,7 +117,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                   ),
                 ),
 
-                ResponsiveHelper.isDesktop(context) && (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 ) && Get.find<AuthController>().isLoggedIn()  ? Column(children: [
+                ResponsiveHelper.isDesktop(context) && (success && Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 && total.floor() > 0 ) && AuthHelper.isLoggedIn()  ? Column(children: [
 
                   Image.asset(Get.find<ThemeController>().darkTheme ? Images.congratulationDark : Images.congratulationLight, width: 150, height: 150),
 

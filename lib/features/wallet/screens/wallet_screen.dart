@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/features/wallet/widgets/bonus_banner_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -43,7 +43,7 @@ class _WalletScreenState extends State<WalletScreen> {
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()){
+    if(AuthHelper.isLoggedIn()){
 
       Get.find<WalletController>().insertFilterList();
       Get.find<WalletController>().setWalletFilerType('all', isUpdate: false);
@@ -100,7 +100,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = AuthHelper.isLoggedIn();
 
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,

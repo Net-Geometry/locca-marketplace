@@ -1,10 +1,11 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/menu_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -31,7 +32,7 @@ class MenuButtonWidget extends StatelessWidget {
       onTap: () async {
         if(isLogout) {
           Get.back();
-          if(Get.find<AuthController>().isLoggedIn()) {
+          if(AuthHelper.isLoggedIn()) {
             Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
               Get.find<UserController>().clearUserInfo();
               Get.find<AuthController>().clearSharedData();
@@ -68,7 +69,7 @@ class MenuButtonWidget extends StatelessWidget {
           margin: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-            color: isLogout ? Get.find<AuthController>().isLoggedIn() ? Colors.red : Colors.green : Theme.of(context).primaryColor,
+            color: isLogout ? AuthHelper.isLoggedIn() ? Colors.red : Colors.green : Theme.of(context).primaryColor,
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, spreadRadius: 1, blurRadius: 5)],
           ),
           alignment: Alignment.center,
@@ -95,7 +96,7 @@ class ProfileImageWidget extends StatelessWidget {
         child: ClipOval(
           child: CustomImage(
             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                '/${(userController.userInfoModel != null && Get.find<AuthController>().isLoggedIn()) ? userController.userInfoModel!.image ?? '' : ''}',
+                '/${(userController.userInfoModel != null && AuthHelper.isLoggedIn()) ? userController.userInfoModel!.image ?? '' : ''}',
             width: size, height: size, fit: BoxFit.cover,
           ),
         ),

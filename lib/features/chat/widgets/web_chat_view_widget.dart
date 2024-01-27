@@ -1,13 +1,12 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -65,7 +64,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
         Expanded(child: Scrollbar(controller: widget.scrollController, child: SingleChildScrollView(
           controller: widget.scrollController,
           physics: const BouncingScrollPhysics(),
-          child: Get.find<AuthController>().isLoggedIn() ? FooterView(child: SizedBox(
+          child: AuthHelper.isLoggedIn() ? FooterView(child: SizedBox(
             width: Dimensions.webMaxWidth,
             child:  Row(
               children: [
@@ -98,7 +97,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
                       /// Search
-                      (Get.find<AuthController>().isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
+                      (AuthHelper.isLoggedIn() && widget.conversation != null && widget.conversation?.conversations != null
                       && widget.chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: WebSearchField(
                         prefixWidget: widget.chatController.searchConversationModel != null ? null: Padding(
                           padding: const EdgeInsets.only(right: Dimensions.paddingSizeDefault, left: Dimensions.paddingSizeSmall),

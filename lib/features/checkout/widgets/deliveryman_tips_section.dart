@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -129,7 +129,7 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                         if(value.isNotEmpty) {
                           try {
                             if(double.parse(value) >= 0){
-                              if(Get.find<AuthController>().isLoggedIn()) {
+                              if(AuthHelper.isLoggedIn()) {
                                 total = total - orderController.tips;
                                 await orderController.addTips(double.parse(value));
                                 total = total + orderController.tips;

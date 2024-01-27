@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
@@ -13,6 +12,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -79,7 +79,7 @@ class CheckoutHelper {
     if (orderType == 'take_away' || (store != null && store.freeDelivery!)
         || (Get.find<SplashController>().configModel!.freeDeliveryOver != null && orderAmount
             >= Get.find<SplashController>().configModel!.freeDeliveryOver!)
-        || Get.find<CouponController>().freeDelivery || (Get.find<AuthController>().isGuestLoggedIn() && (Get.find<OrderController>().guestAddress == null && Get.find<OrderController>().orderType != 'take_away'))) {
+        || Get.find<CouponController>().freeDelivery || (AuthHelper.isGuestLoggedIn() && (Get.find<OrderController>().guestAddress == null && Get.find<OrderController>().orderType != 'take_away'))) {
       deliveryCharge = 0;
     }
 

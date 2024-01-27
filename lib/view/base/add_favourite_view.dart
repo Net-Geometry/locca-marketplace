@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class AddFavouriteView extends StatelessWidget {
@@ -19,7 +19,7 @@ class AddFavouriteView extends StatelessWidget {
         bool isWished = wishController.wishItemIdList.contains(item.id);
         return InkWell(
           onTap: () {
-            if(Get.find<AuthController>().isLoggedIn()) {
+            if(AuthHelper.isLoggedIn()) {
               isWished ? wishController.removeFromWishList(item.id, false)
                   : wishController.addToWishList(item, null, false);
             }else {

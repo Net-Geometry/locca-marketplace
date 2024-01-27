@@ -1,6 +1,5 @@
-
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -33,14 +32,14 @@ class _CouponScreenState extends State<CouponScreen> {
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<CouponController>().getCouponList();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: CustomAppBar(title: 'coupon'.tr),

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_up_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/guest_button_widget.dart';
@@ -50,15 +50,13 @@ class SignInScreenState extends State<SignInScreen> {
         : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
     _phoneController.text =  Get.find<AuthController>().getUserNumber();
     _passwordController.text = Get.find<AuthController>().getUserPassword();
-    if(Get.find<AuthController>().showPassView){
-      Get.find<AuthController>().showHidePass(isUpdate: false);
-    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: Navigator.canPop(context),
+      onPopInvoked: (value) async {
         if(widget.exitFromApp) {
           if (_canExit) {
             if (GetPlatform.isAndroid) {
@@ -68,7 +66,6 @@ class SignInScreenState extends State<SignInScreen> {
             } else {
               Navigator.pushNamed(context, RouteHelper.getInitialRoute());
             }
-            return Future.value(false);
           } else {
             ScaffoldMessenger.of(context).showSnackBar(SnackBar(
               content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
@@ -81,10 +78,9 @@ class SignInScreenState extends State<SignInScreen> {
             Timer(const Duration(seconds: 2), () {
               _canExit = false;
             });
-            return Future.value(false);
           }
         }else {
-          return true;
+          return;
         }
       },
       child: Scaffold(
@@ -166,18 +162,6 @@ class SignInScreenState extends State<SignInScreen> {
                                 isPassword: true,
                                 showTitle: ResponsiveHelper.isDesktop(context),
                                 onSubmit: (text) => (GetPlatform.isWeb) ? _login(authController, _countryDialCode!) : null,
-                                onChanged: (value){
-                                  if(value != null && value.isNotEmpty){
-                                    if(!authController.showPassView){
-                                      authController.showHidePass();
-                                    }
-                                    authController.validPassCheck(value);
-                                  }else{
-                                    if(authController.showPassView){
-                                      authController.showHidePass();
-                                    }
-                                  }
-                                },
                               ),
                               const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -206,9 +190,9 @@ class SignInScreenState extends State<SignInScreen> {
                               ]),
                               const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                              Align(
+                              const Align(
                                 alignment: Alignment.center,
-                                child: ConditionCheckBoxWidget(authController: authController, fromSignUp: false)
+                                child: ConditionCheckBoxWidget(forDeliveryMan: false),
                               ),
 
                               const SizedBox(height: Dimensions.paddingSizeDefault),
@@ -302,7 +286,7 @@ class SignInScreenState extends State<SignInScreen> {
         if (status.isSuccess) {
           Get.find<CartController>().getCartDataOnline();
           if (authController.isActiveRememberMe) {
-            authController.saveUserNumberAndPassword(phone, password, countryDialCode);
+            authController.saveUserNumberAndPasswordSharedPref(phone, password, countryDialCode);
           } else {
             authController.clearUserNumberAndPassword();
           }

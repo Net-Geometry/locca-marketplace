@@ -1,8 +1,9 @@
 import 'dart:async';
 
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -77,7 +78,7 @@ class VerificationScreenState extends State<VerificationScreen> {
             color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
             boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
           ) : null,
-          child: GetBuilder<AuthController>(builder: (authController) {
+          child: GetBuilder<VerificationController>(builder: (verificationController) {
             return Column(children: [
 
               Get.find<SplashController>().configModel!.demo! ? Text(
@@ -110,7 +111,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                   animationDuration: const Duration(milliseconds: 300),
                   backgroundColor: Colors.transparent,
                   enableActiveFill: true,
-                  onChanged: authController.updateVerificationCode,
+                  onChanged: verificationController.updateVerificationCode,
                   beforeTextPaste: (text) => true,
                 ),
               ),
@@ -123,7 +124,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                 TextButton(
                   onPressed: _seconds < 1 ? () {
                     if(widget.fromSignUp) {
-                      authController.login(_number, widget.password).then((value) {
+                      Get.find<AuthController>().login(_number, widget.password).then((value) {
                         if (value.isSuccess) {
                           _startTimer();
                           showCustomSnackBar('resend_code_successful'.tr, isError: false);
@@ -132,7 +133,7 @@ class VerificationScreenState extends State<VerificationScreen> {
                         }
                       });
                     }else {
-                      authController.forgetPassword(_number).then((value) {
+                      verificationController.forgetPassword(_number).then((value) {
                         if (value.isSuccess) {
                           _startTimer();
                           showCustomSnackBar('resend_code_successful'.tr, isError: false);
@@ -146,14 +147,14 @@ class VerificationScreenState extends State<VerificationScreen> {
                 ),
               ]),
 
-              authController.verificationCode.length == 4 ? Padding(
+              verificationController.verificationCode.length == 4 ? Padding(
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: CustomButton(
                   buttonText: 'verify'.tr,
-                  isLoading: authController.isLoading,
+                  isLoading: verificationController.isLoading,
                   onPressed: () {
                     if(widget.fromSignUp) {
-                      authController.verifyPhone(_number, widget.token).then((value) {
+                      verificationController.verifyPhone(_number, widget.token).then((value) {
                         if(value.isSuccess) {
                           showAnimatedDialog(context, Center(
                             child: Container(
@@ -178,9 +179,9 @@ class VerificationScreenState extends State<VerificationScreen> {
                         }
                       });
                     }else {
-                      authController.verifyToken(_number).then((value) {
+                      verificationController.verifyToken(_number).then((value) {
                         if(value.isSuccess) {
-                          Get.toNamed(RouteHelper.getResetPasswordRoute(_number, authController.verificationCode, 'reset-password'));
+                          Get.toNamed(RouteHelper.getResetPasswordRoute(_number, verificationController.verificationCode, 'reset-password'));
                         }else {
                           showCustomSnackBar(value.message);
                         }

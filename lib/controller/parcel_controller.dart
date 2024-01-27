@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -15,6 +15,7 @@ import 'package:sixam_mart/data/model/response/video_content_model.dart';
 import 'package:sixam_mart/data/model/response/why_choose_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/parcel_repo.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -318,7 +319,7 @@ class ParcelController extends GetxController implements GetxService {
       )));
     }
 
-    if(addressList != null && Get.find<AuthController>().isLoggedIn()) {
+    if(addressList != null && AuthHelper.isLoggedIn()) {
       for(int index=0; index<addressList.length; index++) {
 
         dropDownAddressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
@@ -342,7 +343,7 @@ class ParcelController extends GetxController implements GetxService {
       address.add(_destinationAddress ?? Get.find<LocationController>().getUserAddress()!);
     }
 
-    if(addressList != null && Get.find<AuthController>().isLoggedIn()) {
+    if(addressList != null && AuthHelper.isLoggedIn()) {
       for(int index=0; index<addressList.length; index++) {
         address.add(addressList[index]);
       }

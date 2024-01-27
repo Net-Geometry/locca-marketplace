@@ -1,4 +1,3 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
@@ -29,6 +28,7 @@ import 'package:sixam_mart/features/home/widgets/web/web_recomanded_store_view_w
 import 'package:sixam_mart/features/home/widgets/web/web_special_offer_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_visit_again_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/store_sorting_button.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -57,7 +57,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
   @override
   void initState() {
     super.initState();
-    _isLogin = Get.find<AuthController>().isLoggedIn();
+    _isLogin = AuthHelper.isLoggedIn();
     Get.find<SplashController>().getWebSuggestedLocationStatus();
 
     if(_isLogin){
@@ -81,7 +81,7 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
     bool isFood = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.food;
     bool isShop = Get.find<SplashController>().module != null && Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce;
     Get.find<BannerController>().setCurrentIndex(0, false);
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = AuthHelper.isLoggedIn();
 
     return Stack(clipBehavior: Clip.none, children: [
 

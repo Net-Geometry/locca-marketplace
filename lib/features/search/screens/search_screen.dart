@@ -1,8 +1,8 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -39,7 +39,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
   void initState() {
     super.initState();
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    _isLoggedIn = AuthHelper.isLoggedIn();
     if(_isLoggedIn) {
       Get.find<SearchingController>().getSuggestedItems();
     }

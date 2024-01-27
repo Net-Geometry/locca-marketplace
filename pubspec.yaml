@@ -54,7 +54,7 @@ dependencies:
   animated_flip_counter: ^0.2.5
   youtube_player_iframe: ^4.0.4
   card_swiper: ^3.0.1
-  audioplayers: ^0.20.1
+  audioplayers: ^5.2.1
   firebase_crashlytics: ^3.4.8
   video_player: ^2.8.1
 

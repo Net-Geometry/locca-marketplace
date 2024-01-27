@@ -4,8 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
 import 'package:sixam_mart/features/location/widgets/location_search_dialog_Widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -36,17 +37,17 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthController>(builder: (authController) {
+    return GetBuilder<StoreRegistrationController>(builder: (storeRegController) {
       List<int> zoneIndexList = [];
       List<DropdownItem<int>> zoneList = [];
-      if(authController.zoneList != null && authController.zoneIds != null) {
-        for(int index=0; index<authController.zoneList!.length; index++) {
-          if(authController.zoneIds!.contains(authController.zoneList![index].id)) {
+      if(storeRegController.zoneList != null && storeRegController.zoneIds != null) {
+        for(int index=0; index<storeRegController.zoneList!.length; index++) {
+          if(storeRegController.zoneIds!.contains(storeRegController.zoneList![index].id)) {
             zoneIndexList.add(index);
             zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
               child: Padding(
                 padding: const EdgeInsets.all(8.0),
-                child: Text('${authController.zoneList![index].name}'),
+                child: Text('${storeRegController.zoneList![index].name}'),
               ),
             )));
           }
@@ -56,18 +57,18 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
       return SizedBox(width: Dimensions.webMaxWidth, child: Padding(
         padding: EdgeInsets.all(widget.fromView ? 0 : Dimensions.paddingSizeSmall),
         child: SingleChildScrollView(
-          child: ResponsiveHelper.isDesktop(context)? webView(authController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          child: ResponsiveHelper.isDesktop(context)? webView(storeRegController, zoneList): Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Row(children: [
-              Expanded(child: authController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
-              SizedBox(width: authController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
+              Expanded(child: storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
+              SizedBox(width: storeRegController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
 
-              Expanded(child: zoneSection(authController, zoneList)),
+              Expanded(child: zoneSection(storeRegController, zoneList)),
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
-            mapView(authController),
+            mapView(storeRegController),
             SizedBox(height: !widget.fromView ? Dimensions.paddingSizeSmall : 0),
 
             !widget.fromView ? CustomButton(
@@ -88,7 +89,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
     });
   }
 
-  Widget webView(AuthController authController, List<DropdownItem<int>> zoneList) {
+  Widget webView(StoreRegistrationController storeRegController, List<DropdownItem<int>> zoneList) {
     return Row(children: [
       (widget.fromView && widget.zoneModuleView) ?  Expanded(child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -97,8 +98,8 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               Text('module'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               const SizedBox(height: Dimensions.paddingSizeDefault),
 
-              authController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
-              SizedBox(height: authController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
+              storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox(),
+              SizedBox(height: storeRegController.moduleList != null ? Dimensions.paddingSizeLarge : 0),
             ],
           ),
         ),
@@ -108,7 +109,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
           child: Column( crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text('zone'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
               const SizedBox(height: Dimensions.paddingSizeDefault),
-              zoneSection(authController, zoneList),
+              zoneSection(storeRegController, zoneList),
             ],
           ),
         ),
@@ -121,14 +122,14 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const SizedBox(height: Dimensions.paddingSizeLarge),
-          mapView(authController),
+          mapView(storeRegController),
         ],
       )) : const SizedBox(),
     ]);
   }
 
-  Widget zoneSection(AuthController authController, List<DropdownItem<int>> zoneList) {
-    return authController.zoneIds != null ?  Container(
+  Widget zoneSection(StoreRegistrationController storeRegController, List<DropdownItem<int>> zoneList) {
+    return storeRegController.zoneIds != null ?  Container(
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           color: Theme.of(context).cardColor,
@@ -136,7 +137,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
       ),
       child: CustomDropdown<int>(
         onChange: (int? value, int index) {
-          authController.setZoneIndex(value);
+          storeRegController.setZoneIndex(value);
         },
         dropdownButtonStyle: DropdownButtonStyle(
           height: 45,
@@ -154,14 +155,14 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
         items: zoneList,
         child: Padding(
           padding: const EdgeInsets.only(left: 8),
-          child: Text(authController.selectedZoneIndex == -1 ? 'select_zone'.tr : authController.zoneList![authController.selectedZoneIndex!].name.toString()),
+          child: Text(storeRegController.selectedZoneIndex == -1 ? 'select_zone'.tr : storeRegController.zoneList![storeRegController.selectedZoneIndex!].name.toString()),
         ),
       ),
     ) : Center(child: Text('service_not_available_in_this_area'.tr));
   }
 
-  Widget mapView(AuthController authController) {
-    return authController.zoneList!.isNotEmpty ? Center(
+  Widget mapView(StoreRegistrationController storeRegController) {
+    return storeRegController.zoneList!.isNotEmpty ? Center(
       child: Container(
         height: ResponsiveHelper.isDesktop(context) ? widget.fromView ? 180 : 300 : widget.fromView ? 125 : (context.height * 0.55),
         width: Dimensions.webMaxWidth,
@@ -188,7 +189,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
               zoomGesturesEnabled: true,
               polygons: _polygons,
               onCameraIdle: () {
-                authController.setLocation(_cameraPosition.target);
+                storeRegController.setLocation(_cameraPosition.target);
                 if(!widget.fromView) {
                   widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
                 }
@@ -213,7 +214,7 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
                     _cameraPosition = CameraPosition(target: LatLng(position.latitude, position.longitude), zoom: 16);
                     if(!widget.fromView) {
                       widget.mapController!.moveCamera(CameraUpdate.newCameraPosition(_cameraPosition));
-                      authController.setLocation(_cameraPosition.target);
+                      storeRegController.setLocation(_cameraPosition.target);
                     }
                   }
                 },

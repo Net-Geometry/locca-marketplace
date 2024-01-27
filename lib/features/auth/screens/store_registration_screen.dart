@@ -5,12 +5,12 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/store_body.dart';
+import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/data/model/body/translation.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
+import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/features/auth/widgets/custom_time_picker_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/select_location_view_widget.dart';
@@ -72,16 +72,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
       _nameFocus.add(FocusNode());
       _addressFocus.add(FocusNode());
     }
-    Get.find<AuthController>().storeStatusChange(0.4, isUpdate: false);
-    Get.find<AuthController>().getZoneList();
-    Get.find<AuthController>().selectModuleIndex(-1, canUpdate: false);
+    Get.find<StoreRegistrationController>().storeStatusChange(0.4, isUpdate: false);
+    Get.find<StoreRegistrationController>().getZoneList();
+    Get.find<StoreRegistrationController>().selectModuleIndex(-1, canUpdate: false);
 
     _languageList?.forEach((language) {
       _tabs.add(Tab(text: language.value));
     });
 
-    if(Get.find<AuthController>().showPassView){
-      Get.find<AuthController>().showHidePass(isUpdate: false);
+    if(Get.find<StoreRegistrationController>().showPassView){
+      Get.find<StoreRegistrationController>().showHidePass(isUpdate: false);
     }
 
   }
@@ -90,18 +90,18 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: (){
-        if(Get.find<AuthController>().dmStatus == 0.4 && firstTime){
-          Get.find<AuthController>().storeStatusChange(0.4);
+        if(Get.find<StoreRegistrationController>().storeStatus == 0.4 && firstTime){
+          Get.find<StoreRegistrationController>().storeStatusChange(0.4);
           firstTime = false;
         }else{
           Get.back();
         }
       }),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-      body: SafeArea(child: GetBuilder<AuthController>(builder: (authController) {
+      body: SafeArea(child: GetBuilder<StoreRegistrationController>(builder: (storeRegController) {
 
-        if(authController.storeAddress != null && _languageList!.isNotEmpty){
-          _addressController[0].text = authController.storeAddress.toString();
+        if(storeRegController.storeAddress != null && _languageList!.isNotEmpty){
+          _addressController[0].text = storeRegController.storeAddress.toString();
         }
 
         return Column(children: [
@@ -111,7 +111,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical:  Dimensions.paddingSizeSmall),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                authController.storeStatus == 0.4 ? 'provide_store_information_to_proceed_next'.tr : 'provide_owner_information_to_confirm'.tr,
+                storeRegController.storeStatus == 0.4 ? 'provide_store_information_to_proceed_next'.tr : 'provide_owner_information_to_confirm'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).hintColor),
               ),
 
@@ -119,7 +119,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
 
               LinearProgressIndicator(
                 backgroundColor: Theme.of(context).disabledColor, minHeight: 2,
-                value: authController.storeStatus,
+                value: storeRegController.storeStatus,
               ),
             ]),
           ),
@@ -128,11 +128,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             child: SingleChildScrollView(
               padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeDefault),
               child: FooterView(
-                child: SizedBox(width: Dimensions.webMaxWidth, child: ResponsiveHelper.isDesktop(context) ? webView(authController)
+                child: SizedBox(width: Dimensions.webMaxWidth, child: ResponsiveHelper.isDesktop(context) ? webView(storeRegController)
                 : Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                   Visibility(
-                    visible: authController.storeStatus == 0.4,
+                    visible: storeRegController.storeStatus == 0.4,
                     child: Column(children: [
 
                       Row(children: [
@@ -141,10 +141,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                             padding: const EdgeInsets.all(5.0),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              child: authController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
-                                authController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
+                              child: storeRegController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
+                                storeRegController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
                               ) : Image.file(
-                                File(authController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
+                                File(storeRegController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
                               ) : SizedBox(
                                 width: 150, height: 120,
                                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -163,7 +163,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           Positioned(
                             bottom: 0, right: 0, top: 0, left: 0,
                             child: InkWell(
-                              onTap: () => authController.pickImage(true, false),
+                              onTap: () => storeRegController.pickImage(true, false),
                               child: DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 strokeWidth: 1,
@@ -174,7 +174,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                 radius: const Radius.circular(Dimensions.radiusDefault),
                                 child: Center(
                                   child: Visibility(
-                                    visible: authController.pickedLogo != null,
+                                    visible: storeRegController.pickedLogo != null,
                                     child: Container(
                                       padding: const EdgeInsets.all(25),
                                       decoration: BoxDecoration(
@@ -196,10 +196,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                             padding: const EdgeInsets.all(5.0),
                             child: ClipRRect(
                               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              child: authController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
-                                authController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
+                              child: storeRegController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
+                                storeRegController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
                               ) : Image.file(
-                                File(authController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
+                                File(storeRegController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
                               ) : SizedBox(
                                 width: context.width, height: 120,
                                 child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -218,7 +218,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           Positioned(
                             bottom: 0, right: 0, top: 0, left: 0,
                             child: InkWell(
-                              onTap: () => authController.pickImage(false, false),
+                              onTap: () => storeRegController.pickImage(false, false),
                               child: DottedBorder(
                                 color: Theme.of(context).primaryColor,
                                 strokeWidth: 1,
@@ -229,7 +229,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                                 radius: const Radius.circular(Dimensions.radiusDefault),
                                 child: Center(
                                   child: Visibility(
-                                    visible: authController.pickedCover != null,
+                                    visible: storeRegController.pickedCover != null,
                                     child: Container(
                                       padding: const EdgeInsets.all(25),
                                       decoration: BoxDecoration(
@@ -266,7 +266,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           }
                       ),
 
-                      authController.zoneList != null ? const SelectLocationViewWidget(fromView: true) : const Center(child: CircularProgressIndicator()),
+                      storeRegController.zoneList != null ? const SelectLocationViewWidget(fromView: true) : const Center(child: CircularProgressIndicator()),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       ListView.builder(
@@ -313,7 +313,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                           padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                           child: Row(children: [
                             Expanded(child: Text(
-                              '${authController.storeMinTime} : ${authController.storeMaxTime} ${authController.storeTimeUnit}',
+                              '${storeRegController.storeMinTime} : ${storeRegController.storeMaxTime} ${storeRegController.storeTimeUnit}',
                               style: robotoMedium,
                             )),
                             Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
@@ -325,7 +325,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   ),
 
                   Visibility(
-                    visible: authController.storeStatus != 0.4,
+                    visible: storeRegController.storeStatus != 0.4,
                     child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
                       Row(children: [
@@ -385,18 +385,18 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                         isPassword: true,
                         onChanged: (value){
                           if(value != null && value.isNotEmpty){
-                            if(!authController.showPassView){
-                              authController.showHidePass();
+                            if(!storeRegController.showPassView){
+                              storeRegController.showHidePass();
                             }
-                            authController.validPassCheck(value);
+                            storeRegController.validPassCheck(value);
                           }else{
-                            if(authController.showPassView){
-                              authController.showHidePass();
+                            if(storeRegController.showPassView){
+                              storeRegController.showHidePass();
                             }
                           }
                         },
                       ),
-                      authController.showPassView ? const PassViewWidget() : const SizedBox(),
+                      storeRegController.showPassView ? const PassViewWidget() : const SizedBox(),
 
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
@@ -426,7 +426,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     );
   }
 
-  Widget webView(AuthController authController) {
+  Widget webView(StoreRegistrationController storeRegController) {
     return Column(children: [
       Container(
         decoration: BoxDecoration(
@@ -495,7 +495,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             Expanded(
               child: Column( children: [
                 const SizedBox(height: Dimensions.paddingSizeSmall),
-                authController.zoneList != null ? const SelectLocationViewWidget(fromView: true, mapView: true) : const Center(child: CircularProgressIndicator()),
+                storeRegController.zoneList != null ? const SelectLocationViewWidget(fromView: true, mapView: true) : const Center(child: CircularProgressIndicator()),
                 ],
               ),
             )
@@ -554,7 +554,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                         child: Row(children: [
                           Expanded(child: Text(
-                            '${authController.storeMinTime} : ${authController.storeMaxTime} ${authController.storeTimeUnit}',
+                            '${storeRegController.storeMinTime} : ${storeRegController.storeMaxTime} ${storeRegController.storeTimeUnit}',
                             style: robotoMedium,
                           )),
                           Icon(Icons.access_time_filled, color: Theme.of(context).primaryColor,)
@@ -564,7 +564,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 ])),
               ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
-              authController.zoneList != null ? const SelectLocationViewWidget(fromView: true, zoneModuleView : true) : const Center(child: CircularProgressIndicator()),
+              storeRegController.zoneList != null ? const SelectLocationViewWidget(fromView: true, zoneModuleView : true) : const Center(child: CircularProgressIndicator()),
             ])),
 
             Expanded(child:  Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
@@ -576,10 +576,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     padding: const EdgeInsets.all(5.0),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      child: authController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
-                        authController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
+                      child: storeRegController.pickedLogo != null ? GetPlatform.isWeb ? Image.network(
+                        storeRegController.pickedLogo!.path, width: 150, height: 120, fit: BoxFit.cover,
                       ) : Image.file(
-                        File(authController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
+                        File(storeRegController.pickedLogo!.path), width: 150, height: 120, fit: BoxFit.cover,
                       ) : SizedBox(
                         width: 150, height: 120,
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -598,7 +598,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   Positioned(
                     bottom: 0, right: 0, top: 0, left: 0,
                     child: InkWell(
-                      onTap: () => authController.pickImage(true, false),
+                      onTap: () => storeRegController.pickImage(true, false),
                       child: DottedBorder(
                         color: Theme.of(context).primaryColor,
                         strokeWidth: 1,
@@ -609,7 +609,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                         radius: const Radius.circular(Dimensions.radiusDefault),
                         child: Center(
                           child: Visibility(
-                            visible: authController.pickedLogo != null,
+                            visible: storeRegController.pickedLogo != null,
                             child: Container(
                               padding: const EdgeInsets.all(25),
                               decoration: BoxDecoration(
@@ -635,10 +635,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     padding: const EdgeInsets.all(5.0),
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                      child: authController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
-                        authController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
+                      child: storeRegController.pickedCover != null ? GetPlatform.isWeb ? Image.network(
+                        storeRegController.pickedCover!.path, width: context.width, height: 120, fit: BoxFit.cover,
                       ) : Image.file(
-                        File(authController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
+                        File(storeRegController.pickedCover!.path), width: context.width, height: 120, fit: BoxFit.cover,
                       ) : SizedBox(
                         width: context.width, height: 120,
                         child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -657,7 +657,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   Positioned(
                     bottom: 0, right: 0, top: 0, left: 0,
                     child: InkWell(
-                      onTap: () => authController.pickImage(false, false),
+                      onTap: () => storeRegController.pickImage(false, false),
                       child: DottedBorder(
                         color: Theme.of(context).primaryColor,
                         strokeWidth: 1,
@@ -668,7 +668,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                         radius: const Radius.circular(Dimensions.radiusDefault),
                         child: Center(
                           child: Visibility(
-                            visible: authController.pickedCover != null,
+                            visible: storeRegController.pickedCover != null,
                             child: Container(
                               padding: const EdgeInsets.all(25),
                               decoration: BoxDecoration(
@@ -794,20 +794,20 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                     isPassword: true,
                     onChanged: (value){
                       if(value != null && value.isNotEmpty){
-                        if(!authController.showPassView){
-                          authController.showHidePass();
+                        if(!storeRegController.showPassView){
+                          storeRegController.showHidePass();
                         }
-                        authController.validPassCheck(value);
+                        storeRegController.validPassCheck(value);
                       }else{
-                        if(authController.showPassView){
-                          authController.showHidePass();
+                        if(storeRegController.showPassView){
+                          storeRegController.showHidePass();
                         }
                       }
                     },
                     showTitle: ResponsiveHelper.isDesktop(context),
                   ),
 
-                  authController.showPassView ? const PassViewWidget() : const SizedBox(),
+                  storeRegController.showPassView ? const PassViewWidget() : const SizedBox(),
                 ],
               ),
             ),
@@ -855,7 +855,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               for(int i =0; i< _addressController.length; i++ ){
                 _addressController[i].text = '';
               }
-              authController.resetStoreRegistration();
+              storeRegController.resetStoreRegistration();
 
               //userController.initData(isUpdate: true);
             },
@@ -874,7 +874,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   }
 
   Widget buttonView(){
-    return GetBuilder<AuthController>(builder: (authController){
+    return GetBuilder<StoreRegistrationController>(builder: (authController){
       return CustomButton(
         isBold: ResponsiveHelper.isDesktop(context) ? false : true,
         radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
@@ -993,7 +993,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 ));
               }
 
-              authController.registerStore(StoreBody(
+              authController.registerStore(StoreBodyModel(
                 translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
                 maxDeliveryTime: maxTime, lat: authController.restaurantLocation!.latitude.toString(), email: email,
                 lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,

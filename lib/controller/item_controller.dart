@@ -9,7 +9,7 @@ import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/common_condition_model.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';

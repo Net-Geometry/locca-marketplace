@@ -1,6 +1,6 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -30,7 +30,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
     if(Get.find<SplashController>().configModel == null) {
       await Get.find<SplashController>().getConfigData();
     }
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<NotificationController>().getNotificationList(true);
     }
   }
@@ -63,7 +63,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
           }
         }),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-        body: Get.find<AuthController>().isLoggedIn() ? GetBuilder<NotificationController>(builder: (notificationController) {
+        body: AuthHelper.isLoggedIn() ? GetBuilder<NotificationController>(builder: (notificationController) {
           if(notificationController.notificationList != null) {
             notificationController.saveSeenNotificationCount(notificationController.notificationList!.length);
           }

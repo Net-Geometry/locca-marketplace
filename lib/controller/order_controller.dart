@@ -2,7 +2,7 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
@@ -12,6 +12,7 @@ import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/distance_model.dart';
@@ -20,10 +21,11 @@ import 'package:sixam_mart/data/model/response/order_cancellation_body.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/refund_model.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/timeslote_model.dart';
 import 'package:sixam_mart/data/repository/order_repo.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -445,7 +447,7 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
 
     if(_trackModel == null || (_trackModel!.orderType != 'parcel' && !_trackModel!.prescriptionOrder!)) {
-      Response response = await orderRepo.getOrderDetails(orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
+      Response response = await orderRepo.getOrderDetails(orderID, AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId());
       _isLoading = false;
       if (response.statusCode == 200) {
         _orderDetails = [];
@@ -487,7 +489,7 @@ class OrderController extends GetxController implements GetxService {
       //   update();
       // }
       Response response = await orderRepo.trackOrder(
-        orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
+        orderID, AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId(),
         contactNumber: contactNumber,
       );
       if (response.statusCode == 200) {
@@ -510,7 +512,7 @@ class OrderController extends GetxController implements GetxService {
     _showCancelled = false;
 
     Response response = await orderRepo.trackOrder(
-      orderID, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId(),
+      orderID, AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId(),
       contactNumber: contactNumber,
     );
     if (response.statusCode == 200) {
@@ -577,14 +579,14 @@ class OrderController extends GetxController implements GetxService {
           await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
-          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${Get.find<AuthController>().getGuestId()}');
-          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
+          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${AuthHelper.getGuestId()}');
+          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? AuthHelper.getGuestId()}'
               '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
             orderID, Get.find<UserController>().userInfoModel?.id ?? 0, 'parcel', orderAmount, isCashOnDeliveryActive,
-            Get.find<ParcelController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
+            Get.find<ParcelController>().digitalPaymentName, guestId: AuthHelper.getGuestId(),
             contactNumber: contactNumber,
           ));
         }
@@ -621,24 +623,24 @@ class OrderController extends GetxController implements GetxService {
           String? hostname = html.window.location.hostname;
           String protocol = html.window.location.protocol;
           String selectedUrl;
-          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${Get.find<AuthController>().getGuestId()}');
-          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? Get.find<AuthController>().getGuestId()}'
+          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${AuthHelper.getGuestId()}');
+          selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? AuthHelper.getGuestId()}'
               '&payment_method=${Get.find<OrderController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
 
           html.window.open(selectedUrl,"_self");
         } else{
           Get.offNamed(RouteHelper.getPaymentRoute(
             orderID, Get.find<UserController>().userInfoModel?.id ?? 0, Get.find<OrderController>().orderType, amount,
-            isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName, guestId: Get.find<AuthController>().getGuestId(),
+            isCashOnDeliveryActive, Get.find<OrderController>().digitalPaymentName, guestId: AuthHelper.getGuestId(),
             contactNumber: contactNumber,
           ));
         }
       } else {
         double total = ((amount / 100) * Get.find<SplashController>().configModel!.loyaltyPointItemPurchasePoint!);
-        if(Get.find<AuthController>().isLoggedIn()) {
+        if(AuthHelper.isLoggedIn()) {
           Get.find<AuthController>().saveEarningPoint(total.toStringAsFixed(0));
         }
-        if (ResponsiveHelper.isDesktop(Get.context) && Get.find<AuthController>().isLoggedIn()){
+        if (ResponsiveHelper.isDesktop(Get.context) && AuthHelper.isLoggedIn()){
           Get.offNamed(RouteHelper.getInitialRoute());
           Future.delayed(const Duration(seconds: 2) , () => Get.dialog(Center(child: SizedBox(height: 350, width : 500, child: OrderSuccessfulDialog( orderID: orderID)))));
         } else {
@@ -994,7 +996,7 @@ class OrderController extends GetxController implements GetxService {
   //     cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
   //     unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
   //     deliveryInstruction: orderController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[orderController.selectedInstruction] : '',
-  //     partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
+  //     partialPayment: orderController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
   //   ), storeController.store!.zoneId, _callback, total, maxCodOrderAmount);
   // }
 

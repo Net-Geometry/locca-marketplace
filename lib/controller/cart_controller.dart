@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -10,6 +10,7 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/online_cart_model.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -264,7 +265,7 @@ class CartController extends GetxController implements GetxService {
 
   void clearCartList() {
     _cartList = [];
-    if((Get.find<AuthController>().isLoggedIn() || Get.find<AuthController>().isGuestLoggedIn()) && (Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null)) {
+    if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && (Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null)) {
       clearCartOnline();
     }
   }
@@ -397,7 +398,7 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool isSuccess = false;
     update();
-    Response response = await cartRepo.removeCartItemOnline(cartId, Get.find<AuthController>().isLoggedIn() ? null : Get.find<AuthController>().getGuestId());
+    Response response = await cartRepo.removeCartItemOnline(cartId, AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId());
     if(response.statusCode == 200) {
       isSuccess = true;
       await getCartDataOnline();

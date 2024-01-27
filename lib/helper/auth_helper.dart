@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 
 class AuthHelper {
 
@@ -14,4 +14,6 @@ class AuthHelper {
   static bool isLoggedIn() {
     return Get.find<AuthController>().isLoggedIn();
   }
+
+
 }

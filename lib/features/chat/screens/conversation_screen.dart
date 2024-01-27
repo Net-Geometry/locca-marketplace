@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -44,7 +44,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
       Get.find<ChatController>().getConversationList(1, type: ResponsiveHelper.isDesktop(Get.context) ? 'vendor' : '');
     }
@@ -88,7 +88,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: Column(children: [
 
-            (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
+            (AuthHelper.isLoggedIn() && conversation != null && conversation.conversations != null
             && chatController.conversationModel!.conversations!.isNotEmpty) ? Center(child: SizedBox(width: Dimensions.webMaxWidth, child: SearchFieldWidget(
               controller: _searchController,
               hint: 'search'.tr,
@@ -113,10 +113,10 @@ class _ConversationScreenState extends State<ConversationScreen> {
                 }
               },
             ))) : const SizedBox(),
-            SizedBox(height: (Get.find<AuthController>().isLoggedIn() && conversation != null && conversation.conversations != null
+            SizedBox(height: (AuthHelper.isLoggedIn() && conversation != null && conversation.conversations != null
                 && chatController.conversationModel!.conversations!.isNotEmpty) ? Dimensions.paddingSizeSmall : 0),
 
-            Expanded(child: Get.find<AuthController>().isLoggedIn() ? (conversation != null && conversation.conversations != null)
+            Expanded(child: AuthHelper.isLoggedIn() ? (conversation != null && conversation.conversations != null)
             ? conversation.conversations!.isNotEmpty ? RefreshIndicator(
               onRefresh: () async {
                 await Get.find<ChatController>().getConversationList(1);

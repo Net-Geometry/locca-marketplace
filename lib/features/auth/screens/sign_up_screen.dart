@@ -1,11 +1,11 @@
 import 'dart:convert';
 
 import 'package:country_code_picker/country_code_picker.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/signup_body.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
@@ -51,9 +51,6 @@ class SignUpScreenState extends State<SignUpScreen> {
     super.initState();
 
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
-    if(Get.find<AuthController>().showPassView){
-      Get.find<AuthController>().showHidePass(isUpdate: false);
-    }
   }
 
   @override
@@ -72,14 +69,6 @@ class SignUpScreenState extends State<SignUpScreen> {
               // boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 700 : 300]!, blurRadius: 5, spreadRadius: 1)],
             ) : null,
             child: GetBuilder<AuthController>(builder: (authController) {
-
-              // ResponsiveHelper.isDesktop(context) ? Align(
-              //   alignment: Alignment.topRight,
-              //   child: IconButton(
-              //     onPressed: () => Get.back(),
-              //     icon: const Icon(Icons.clear),
-              //   ),
-              // ) : const SizedBox(),
 
               return SingleChildScrollView(
                 child: Stack(
@@ -204,18 +193,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                                 prefixIcon: Icons.lock,
                                 isPassword: true,
                                 showTitle: ResponsiveHelper.isDesktop(context),
-                                // onChanged: (value){
-                                //   if(value != null && value.isNotEmpty){
-                                //     if(!authController.showPassView){
-                                //       authController.showHidePass();
-                                //     }
-                                //     authController.validPassCheck(value);
-                                //   }else{
-                                //     if(authController.showPassView){
-                                //       authController.showHidePass();
-                                //     }
-                                //   }
-                                // },
                               ),
 
                               // authController.showPassView ? const PassView() : const SizedBox(),
@@ -268,7 +245,7 @@ class SignUpScreenState extends State<SignUpScreen> {
                         ) : const SizedBox(),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                        ConditionCheckBoxWidget(authController: authController, fromSignUp: true),
+                        const ConditionCheckBoxWidget(forDeliveryMan: true),
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         CustomButton(
@@ -353,7 +330,7 @@ class SignUpScreenState extends State<SignUpScreen> {
     }else if (password != confirmPassword) {
       showCustomSnackBar('confirm_password_does_not_matched'.tr);
     }else {
-      SignUpBody signUpBody = SignUpBody(
+      SignUpBodyModel signUpBody = SignUpBodyModel(
         fName: firstName, lName: lastName, email: email, phone: numberWithCountryCode,
         password: password, refCode: referCode,
       );

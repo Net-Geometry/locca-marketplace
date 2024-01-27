@@ -1,0 +1,11 @@
+import 'package:get/get.dart';
+import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/data/model/response/module_model.dart';
+
+class ModuleHelper {
+
+  static ModuleModel? getModule() {
+    return Get.find<SplashController>().module;
+  }
+
+}

@@ -2,13 +2,14 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -64,10 +65,10 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     Get.find<ParcelController>().setReceiverAddressIndex(0, canUpdate: false);
     Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
     Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
-    if(Get.find<AuthController>().isLoggedIn() && Get.find<LocationController>().addressList == null) {
+    if(AuthHelper.isLoggedIn() && Get.find<LocationController>().addressList == null) {
       Get.find<LocationController>().getAddressList();
     }
-    if (Get.find<AuthController>().isLoggedIn()){
+    if (AuthHelper.isLoggedIn()){
       if(Get.find<UserController>().userInfoModel == null){
         await Get.find<UserController>().getUserInfo();
         _senderNameController.text = Get.find<UserController>().userInfoModel != null ? '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' : '';

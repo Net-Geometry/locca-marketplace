@@ -1,30 +1,36 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/deliveryman_registration_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class PassViewWidget extends StatelessWidget {
-  const PassViewWidget({Key? key}) : super(key: key);
+  final bool forStoreRegistration;
+  const PassViewWidget({Key? key, this.forStoreRegistration = true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthController>(
-      builder: (authController) {
-        return Padding(
-          padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-          child: Wrap(children: [
+    return GetBuilder<StoreRegistrationController>(
+      builder: (storeRegController) {
+        return GetBuilder<DeliverymanRegistrationController>(
+          builder: (deliveryRegController) {
+            return Padding(
+              padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+              child: Wrap(children: [
 
-            view('8_or_more_character'.tr, authController.lengthCheck),
+                view('8_or_more_character'.tr, forStoreRegistration ? storeRegController.lengthCheck : deliveryRegController.lengthCheck),
 
-            view('1_number'.tr, authController.numberCheck),
+                view('1_number'.tr, forStoreRegistration ? storeRegController.numberCheck : deliveryRegController.numberCheck),
 
-            view('1_upper_case'.tr, authController.uppercaseCheck),
+                view('1_upper_case'.tr, forStoreRegistration ? storeRegController.uppercaseCheck : deliveryRegController.uppercaseCheck),
 
-            view('1_lower_case'.tr, authController.lowercaseCheck),
+                view('1_lower_case'.tr, forStoreRegistration ? storeRegController.lowercaseCheck : deliveryRegController.lowercaseCheck),
 
-            view('1_special_character'.tr, authController.spatialCheck),
+                view('1_special_character'.tr, forStoreRegistration ? storeRegController.spatialCheck : deliveryRegController.spatialCheck),
 
-          ]),
+              ]),
+            );
+          }
         );
       }
     );

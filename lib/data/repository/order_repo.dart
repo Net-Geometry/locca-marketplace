@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
@@ -29,8 +29,8 @@ class OrderRepo {
 
   Future<Response> cancelOrder(String orderID, String? reason) async {
     Map<String, String> data = {'_method': 'put', 'order_id': orderID, 'reason': reason!};
-    if(Get.find<AuthController>().isGuestLoggedIn()){
-      data.addAll({'guest_id': Get.find<AuthController>().getGuestId()});
+    if(AuthHelper.isGuestLoggedIn()){
+      data.addAll({'guest_id': AuthHelper.getGuestId()});
     }
     return await apiClient.postData(AppConstants.orderCancelUri, data);
   }
@@ -72,8 +72,8 @@ class OrderRepo {
 
   Future<Response> switchToCOD(String? orderID) async {
     Map<String, String> data = {'_method': 'put', 'order_id': orderID!};
-    if(Get.find<AuthController>().isGuestLoggedIn()) {
-      data.addAll({'guest_id': Get.find<AuthController>().getGuestId()});
+    if(AuthHelper.isGuestLoggedIn()) {
+      data.addAll({'guest_id': AuthHelper.getGuestId()});
     }
     return await apiClient.postData(AppConstants.codSwitchUri, data);
   }

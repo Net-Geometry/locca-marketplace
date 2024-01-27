@@ -1,6 +1,5 @@
 import 'package:flutter/rendering.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
@@ -11,6 +10,7 @@ import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -263,7 +263,7 @@ class _StoreScreenState extends State<StoreScreen> {
                                       bool isWished = wishController.wishStoreIdList.contains(store!.id);
                                       return InkWell(
                                         onTap: () {
-                                          if(Get.find<AuthController>().isLoggedIn()) {
+                                          if(AuthHelper.isLoggedIn()) {
                                             isWished ? wishController.removeFromWishList(store!.id, true)
                                                 : wishController.addToWishList(null, store, true);
                                           }else {
@@ -753,7 +753,7 @@ class _StoreScreenState extends State<StoreScreen> {
           return Visibility(
             visible: storeController.showFavButton && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!
                 && (storeController.store != null && storeController.store!.prescriptionOrder!)
-                && Get.find<SplashController>().configModel!.prescriptionStatus! && Get.find<AuthController>().isLoggedIn(),
+                && Get.find<SplashController>().configModel!.prescriptionStatus! && AuthHelper.isLoggedIn(),
             child: Container(
               decoration: BoxDecoration(
                 color: Theme.of(context).cardColor,

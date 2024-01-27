@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
@@ -17,6 +16,7 @@ import 'package:sixam_mart/features/home/screens/modules/food_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -63,7 +63,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getStoreList(1, reload);
       Get.find<StoreController>().getRecommendedStoreList();
     }
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
       Get.find<StoreController>().getVisitAgainStoreList();
@@ -73,7 +73,7 @@ class HomeScreen extends StatefulWidget {
     if(Get.find<SplashController>().module == null && Get.find<SplashController>().configModel!.module == null) {
       Get.find<BannerController>().getFeaturedBanner();
       Get.find<StoreController>().getFeaturedStoreList();
-      if(Get.find<AuthController>().isLoggedIn()) {
+      if(AuthHelper.isLoggedIn()) {
         Get.find<LocationController>().getAddressList();
       }
     }
@@ -150,7 +150,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
                 await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
                 await Get.find<StoreController>().getStoreList(1, true);
-                if(Get.find<AuthController>().isLoggedIn()) {
+                if(AuthHelper.isLoggedIn()) {
                   await Get.find<UserController>().getUserInfo();
                   await Get.find<NotificationController>().getNotificationList(true);
                   Get.find<CouponController>().getCouponList();
@@ -166,7 +166,7 @@ class _HomeScreenState extends State<HomeScreen> {
               }else {
                 await Get.find<BannerController>().getFeaturedBanner();
                 await Get.find<SplashController>().getModules();
-                if(Get.find<AuthController>().isLoggedIn()) {
+                if(AuthHelper.isLoggedIn()) {
                   await Get.find<LocationController>().getAddressList();
                 }
                 await Get.find<StoreController>().getFeaturedStoreList();

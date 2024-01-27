@@ -1,8 +1,9 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -10,7 +11,6 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
-import 'package:sixam_mart/view/base/web_menu_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -174,8 +174,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         );
 
                         if(widget.fromLandingPage) {
-                          print('---------from landing page..... 1 /// get guest id : ${Get.find<AuthController>().getGuestId()}');
-                          if(!Get.find<AuthController>().isGuestLoggedIn() && !Get.find<AuthController>().isLoggedIn()) {
+                          print('---------from landing page..... 1 /// get guest id : ${AuthHelper.getGuestId()}');
+                          if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
                             print('---------from landing page..... 2');
                             Get.find<AuthController>().guestLogin().then((response) {
                               if(response.isSuccess) {

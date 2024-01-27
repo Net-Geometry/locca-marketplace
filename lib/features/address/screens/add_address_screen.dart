@@ -1,12 +1,13 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:phone_number/phone_number.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -69,7 +70,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   void initCall(){
 
     Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
-    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
+    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
     if(widget.address == null) {

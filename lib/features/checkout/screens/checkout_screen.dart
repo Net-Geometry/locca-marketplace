@@ -1,5 +1,5 @@
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
@@ -75,7 +75,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   }
 
   Future<void> initCall() async {
-      bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+      bool isLoggedIn = AuthHelper.isLoggedIn();
       Get.find<CheckoutController>().setGuestAddress(null, isUpdate: false);
       Get.find<CheckoutController>().streetNumberController.text = Get.find<LocationController>().getUserAddress()!.streetNumber ?? '';
       Get.find<CheckoutController>().houseController.text = Get.find<LocationController>().getUserAddress()!.house ?? '';
@@ -334,7 +334,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           bool isAvailable = true;
           DateTime scheduleStartDate = DateTime.now();
           DateTime scheduleEndDate = DateTime.now();
-          bool isGuestLogIn = Get.find<AuthController>().isGuestLoggedIn();
+          bool isGuestLogIn = AuthHelper.isGuestLoggedIn();
           if(checkoutController.timeSlots == null || checkoutController.timeSlots!.isEmpty) {
             isAvailable = false;
           }else {
@@ -484,7 +484,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 cutlery: Get.find<CartController>().addCutlery ? 1 : 0,
                 unavailableItemNote: Get.find<CartController>().notAvailableIndex != -1 ? Get.find<CartController>().notAvailableList[Get.find<CartController>().notAvailableIndex] : '',
                 deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
-                partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(Get.find<AuthController>().getGuestId()) : 0,
+                partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
                 isBuyNow: widget.fromCart ? 0 : 1, guestEmail: isGuestLogIn ? finalAddress.email : null,
               );
 

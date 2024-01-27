@@ -1,5 +1,5 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -19,7 +19,7 @@ class OrderScreen extends StatefulWidget {
 
 class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin {
   TabController? _tabController;
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = AuthHelper.isLoggedIn();
 
   @override
   void initState() {
@@ -30,7 +30,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<OrderController>().getRunningOrders(1);
       Get.find<OrderController>().getHistoryOrders(1);
     }
@@ -38,7 +38,7 @@ class OrderScreenState extends State<OrderScreen> with TickerProviderStateMixin 
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    _isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: CustomAppBar(title: 'my_orders'.tr, backButton: ResponsiveHelper.isDesktop(context)),

@@ -1,10 +1,10 @@
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -73,7 +73,7 @@ class ModuleView extends StatelessWidget {
 
       GetBuilder<LocationController>(builder: (locationController) {
         List<AddressModel?> addressList = [];
-        if(Get.find<AuthController>().isLoggedIn() && locationController.addressList != null) {
+        if(AuthHelper.isLoggedIn() && locationController.addressList != null) {
           addressList = [];
           bool contain = false;
           if(locationController.getUserAddress()!.id != null) {
@@ -89,7 +89,7 @@ class ModuleView extends StatelessWidget {
           }
           addressList.addAll(locationController.addressList!);
         }
-        return (!Get.find<AuthController>().isLoggedIn() || locationController.addressList != null) ? addressList.isNotEmpty ? Column(
+        return (!AuthHelper.isLoggedIn() || locationController.addressList != null) ? addressList.isNotEmpty ? Column(
           children: [
 
             const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -128,7 +128,7 @@ class ModuleView extends StatelessWidget {
               ),
             ),
           ],
-        ) : const SizedBox() : AddressShimmer(isEnabled: Get.find<AuthController>().isLoggedIn() && locationController.addressList == null);
+        ) : const SizedBox() : AddressShimmer(isEnabled: AuthHelper.isLoggedIn() && locationController.addressList == null);
       }),
 
       const PopularStoreView(isPopular: false, isFeatured: true),

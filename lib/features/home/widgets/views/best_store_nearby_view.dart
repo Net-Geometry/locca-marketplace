@@ -2,22 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/add_favourite_view.dart';
 import 'package:sixam_mart/view/base/card_design/store_card.dart';
 import 'package:sixam_mart/view/base/card_design/store_card_with_distance.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
@@ -286,7 +284,7 @@ class BestStoreNearbyView extends StatelessWidget {
                                 bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
                                 return InkWell(
                                   onTap: () {
-                                    if(Get.find<AuthController>().isLoggedIn()) {
+                                    if(AuthHelper.isLoggedIn()) {
                                       isWished ? wishController.removeFromWishList(storeList[index].id, true)
                                           : wishController.addToWishList(null, storeList[index], true);
                                     }else {

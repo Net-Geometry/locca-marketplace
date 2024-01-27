@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -111,7 +111,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
                         }
 
-                        if(Get.find<AuthController>().isLoggedIn()) {
+                        if(AuthHelper.isLoggedIn()) {
                           Get.find<ChatController>().getMessages(1, NotificationBody(
                             type: widget.conversation!.conversations![index]!.senderType,
                             notificationType: NotificationType.message,

@@ -1,12 +1,13 @@
 import 'dart:async';
 
 import 'package:connectivity/connectivity.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -52,7 +53,7 @@ class SplashScreenState extends State<SplashScreen> {
     });
 
     Get.find<SplashController>().initSharedData();
-    if((Get.find<AuthController>().getGuestId().isNotEmpty || Get.find<AuthController>().isLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
+    if((AuthHelper.getGuestId().isNotEmpty || AuthHelper.isLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
       Get.find<CartController>().getCartData();
     }
     _route();
@@ -88,7 +89,7 @@ class SplashScreenState extends State<SplashScreen> {
                 Get.offNamed(RouteHelper.getChatRoute(notificationBody: widget.body, conversationID: widget.body!.conversationId, fromNotification: true));
               }
             }else {
-              if (Get.find<AuthController>().isLoggedIn()) {
+              if (AuthHelper.isLoggedIn()) {
                 Get.find<AuthController>().updateToken();
                 if (Get.find<LocationController>().getUserAddress() != null) {
                   if(Get.find<SplashController>().module != null) {
@@ -106,7 +107,7 @@ class SplashScreenState extends State<SplashScreen> {
                     Get.offNamed(RouteHelper.getOnBoardingRoute());
                   }
                 } else {
-                  if(Get.find<AuthController>().isGuestLoggedIn()) {
+                  if(AuthHelper.isGuestLoggedIn()) {
                     if (Get.find<LocationController>().getUserAddress() != null) {
                       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
                     } else {

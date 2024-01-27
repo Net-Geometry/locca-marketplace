@@ -1,9 +1,7 @@
-import 'dart:convert';
 
-class RestaurantBodyModel {
+class StoreBodyModel {
   String? translation;
-  String? deliveryTimeType;
-  String? vat;
+  String? tax;
   String? minDeliveryTime;
   String? maxDeliveryTime;
   String? lat;
@@ -14,12 +12,12 @@ class RestaurantBodyModel {
   String? email;
   String? password;
   String? zoneId;
-  List<String>? cuisineId;
+  String? moduleId;
+  String? deliveryTimeType;
 
-  RestaurantBodyModel(
-      {this.translation,
-        this.deliveryTimeType,
-        this.vat,
+  StoreBodyModel(
+      { this.translation,
+        this.tax,
         this.minDeliveryTime,
         this.maxDeliveryTime,
         this.lat,
@@ -30,43 +28,43 @@ class RestaurantBodyModel {
         this.email,
         this.password,
         this.zoneId,
-        this.cuisineId,
+        this.moduleId,
+        this.deliveryTimeType,
       });
 
-  RestaurantBodyModel.fromJson(Map<String, dynamic> json) {
-    translation = json['translations'];
-    deliveryTimeType = json['delivery_time_type'];
-    vat = json['vat'];
+  StoreBodyModel.fromJson(Map<String, dynamic> json) {
+    translation = json['translation'];
+    tax = json['tax'];
     minDeliveryTime = json['min_delivery_time'];
     maxDeliveryTime = json['max_delivery_time'];
     lat = json['lat'];
     lng = json['lng'];
-    fName = json['fName'];
-    lName = json['lName'];
+    fName = json['f_name'];
+    lName = json['l_name'];
     phone = json['phone'];
     email = json['email'];
     password = json['password'];
     zoneId = json['zone_id'];
-    cuisineId = json['cuisine_ids'];
+    moduleId = json['module_id'];
+    deliveryTimeType = json['delivery_time_type'];
   }
 
   Map<String, String> toJson() {
     final Map<String, String> data = <String, String>{};
     data['translations'] = translation!;
-    data['delivery_time_type'] = deliveryTimeType!;
-    data['vat'] = vat!;
-    data['min_delivery_time'] = minDeliveryTime!;
-    data['max_delivery_time'] = maxDeliveryTime!;
-    data['lat'] = lat!;
-    data['lng'] = lng!;
-    data['fName'] = fName!;
-    data['lName'] = lName!;
+    data['tax'] = tax!;
+    data['minimum_delivery_time'] = minDeliveryTime!;
+    data['maximum_delivery_time'] = maxDeliveryTime!;
+    data['latitude'] = lat!;
+    data['longitude'] = lng!;
+    data['f_name'] = fName!;
+    data['l_name'] = lName!;
     data['phone'] = phone!;
     data['email'] = email!;
     data['password'] = password!;
     data['zone_id'] = zoneId!;
-    data['cuisine_ids'] = jsonEncode(cuisineId);
-
+    data['module_id'] = moduleId!;
+    data['delivery_time_type'] = deliveryTimeType!;
     return data;
   }
 }

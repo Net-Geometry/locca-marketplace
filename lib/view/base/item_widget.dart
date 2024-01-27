@@ -1,4 +1,3 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -7,6 +6,7 @@ import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -207,7 +207,7 @@ class ItemWidget extends StatelessWidget {
                           : wishController.wishItemIdList.contains(item!.id);
                       return InkWell(
                         onTap: !wishController.isRemoving ? () {
-                          if(Get.find<AuthController>().isLoggedIn()) {
+                          if(AuthHelper.isLoggedIn()) {
                             isWished ? wishController.removeFromWishList(isStore ? store!.id : item!.id, isStore)
                                 : wishController.addToWishList(item, store, isStore);
                           }else {

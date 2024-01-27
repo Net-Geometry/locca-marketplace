@@ -1,6 +1,6 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
@@ -20,7 +20,7 @@ class TripHistoryScreen extends StatefulWidget {
 
 class TripHistoryScreenState extends State<TripHistoryScreen> with TickerProviderStateMixin {
   TabController? _tabController;
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = AuthHelper.isLoggedIn();
 
   @override
   void initState() {
@@ -38,7 +38,7 @@ class TripHistoryScreenState extends State<TripHistoryScreen> with TickerProvide
 
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    _isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'trip_history'.tr),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,

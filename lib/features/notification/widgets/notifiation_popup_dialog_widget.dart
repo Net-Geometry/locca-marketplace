@@ -26,8 +26,8 @@ class _NewRequestDialogState extends State<NotificationPopUpDialogWidget> {
   }
 
   void _startAlarm() async {
-    AudioCache audio = AudioCache();
-    audio.play('notification.wav');
+    AudioPlayer audio = AudioPlayer();
+    audio.play(AssetSource('notification.wav'));
   }
 
   @override
@@ -116,7 +116,7 @@ class _NewRequestDialogState extends State<NotificationPopUpDialogWidget> {
                           || widget.payloadModel.orderId == 'null'
                       ) {
                         // RouteHelper.getChatRoute(notificationBody: notificationBody)
-                         print('gho to chat screen');
+                         debugPrint('gh to to chat screen');
                       }else{
                         Get.toNamed(RouteHelper.getOrderDetailsRoute(int.tryParse(widget.payloadModel.orderId!)));
                       }

@@ -345,13 +345,13 @@ class _FooterViewState extends State<FooterView> {
                               return InkWell(
                                 hoverColor: Colors.transparent,
                                 onTap: () {
-                                  if (Get.find<AuthController>().isLoggedIn()) {
+                                  if (AuthHelper.isLoggedIn()) {
                                     Get.toNamed(RouteHelper.getProfileRoute());
                                   }else{
                                     Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));
                                   }
                                 },
-                                child: Text(Get.find<AuthController>().isLoggedIn() ? 'profile'.tr : 'login'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
+                                child: Text(AuthHelper.isLoggedIn() ? 'profile'.tr : 'login'.tr, style: hovered ? robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall)
                                     : robotoRegular.copyWith(color:  Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeExtraSmall)),
                               );
                             }),

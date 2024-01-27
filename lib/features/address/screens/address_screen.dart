@@ -1,7 +1,7 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/features/address/widgets/address_confirmation_dialogue.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -36,14 +36,14 @@ class _AddressScreenState extends State<AddressScreen> {
   }
 
   void initCall(){
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<LocationController>().getAddressList();
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = AuthHelper.isLoggedIn();
     return GetBuilder<LocationController>(
       builder: (locationController) {
         return Scaffold(

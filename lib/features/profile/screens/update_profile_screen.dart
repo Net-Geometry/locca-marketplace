@@ -1,8 +1,9 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -43,7 +44,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   }
 
   void initCall() {
-    if(Get.find<AuthController>().isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
+    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
     Get.find<UserController>().initData();
@@ -56,7 +57,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<UserController>(builder: (userController) {
-        bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+        bool isLoggedIn = AuthHelper.isLoggedIn();
         if(userController.userInfoModel != null && _phoneController.text.isEmpty) {
           _firstNameController.text = userController.userInfoModel!.fName ?? '';
           _lastNameController.text = userController.userInfoModel!.lName ?? '';

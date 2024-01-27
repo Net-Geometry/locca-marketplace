@@ -1,4 +1,5 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/deliveryman_registration_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -6,23 +7,27 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ConditionCheckBoxWidget extends StatelessWidget {
-  final AuthController authController;
-  final bool fromSignUp;
-  const ConditionCheckBoxWidget({Key? key, required this.authController, this.fromSignUp = false}) : super(key: key);
+  final bool forDeliveryMan;
+  final bool forSignUp;
+  const ConditionCheckBoxWidget({Key? key, this.forDeliveryMan = false, this.forSignUp = true}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return Row(mainAxisAlignment: fromSignUp ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
+    return Row(mainAxisAlignment: forDeliveryMan ? MainAxisAlignment.start : MainAxisAlignment.center, children: [
 
-      fromSignUp ? Checkbox(
-        activeColor: Theme.of(context).primaryColor,
-        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-        value: authController.acceptTerms,
-        onChanged: (bool? isChecked) => authController.toggleTerms(),
-      ) : const SizedBox(),
+      forDeliveryMan ? GetBuilder<DeliverymanRegistrationController>(builder: (dmRegController) {
+        return GetBuilder<AuthController>(builder: (authController) {
+          return Checkbox(
+            activeColor: Theme.of(context).primaryColor,
+            visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+            value: forSignUp ? authController.acceptTerms : dmRegController.acceptTerms,
+            onChanged: (bool? isChecked) => forSignUp ? authController.toggleTerms() : dmRegController.toggleTerms(),
+          );
+        });
+      }) : const SizedBox(),
 
-      fromSignUp ? const SizedBox() : Text( '* ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
-      Text(  fromSignUp ? 'i_agree_with_all_the'.tr :'by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: fromSignUp ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor, fontSize: fromSignUp ? Dimensions.fontSizeDefault : Dimensions.fontSizeSmall )),
+      forDeliveryMan ? const SizedBox() : Text( '* ', style: robotoRegular.copyWith(color: Theme.of(context).hintColor)),
+      Text(  forDeliveryMan ? 'i_agree_with_all_the'.tr :'by_login_i_agree_with_all_the'.tr, style: robotoRegular.copyWith(color: forDeliveryMan ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).hintColor, fontSize: forDeliveryMan ? Dimensions.fontSizeDefault : Dimensions.fontSizeSmall )),
 
       Expanded(child: InkWell(
         onTap: () => Get.toNamed(RouteHelper.getHtmlRoute('terms-and-condition')),

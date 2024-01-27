@@ -1,10 +1,10 @@
 import 'package:flutter/services.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -82,7 +82,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
               bool isWished = wishController.wishStoreIdList.contains(store!.id);
               return InkWell(
                 onTap: () {
-                  if(Get.find<AuthController>().isLoggedIn()) {
+                  if(AuthHelper.isLoggedIn()) {
                     isWished ? wishController.removeFromWishList(store!.id, true)
                         : wishController.addToWishList(null, store, true);
                   }else {

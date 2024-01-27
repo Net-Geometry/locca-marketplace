@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -40,7 +40,7 @@ class OrderInfoWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     ExpansionTileController controller = ExpansionTileController();
     bool isDesktop = ResponsiveHelper.isDesktop(context);
-    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
+    bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
     return Stack(children: [
 
       !isDesktop ? OrderBannerViewWidget(

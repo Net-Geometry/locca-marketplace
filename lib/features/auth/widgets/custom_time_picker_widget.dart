@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/features/auth/widgets/min_max_time_picker_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -24,8 +24,8 @@ class CustomTimePickerWidget extends StatelessWidget {
       child: Container(
         width: 500,
         padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-        child: GetBuilder<AuthController>(
-          builder: (authController) {
+        child: GetBuilder<StoreRegistrationController>(
+          builder: (storeRegController) {
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -75,19 +75,19 @@ class CustomTimePickerWidget extends StatelessWidget {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
 
                   MinMaxTimePickerWidget(
-                    times: time, onChanged: (int index)=> authController.minTimeChange(time[index]),
+                    times: time, onChanged: (int index)=> storeRegController.minTimeChange(time[index]),
                     initialPosition: 10,
                   ),
 
                   Text(':', style: robotoBold),
 
                   MinMaxTimePickerWidget(
-                    times: time, onChanged: (int index)=> authController.maxTimeChange(time[index]),
+                    times: time, onChanged: (int index)=> storeRegController.maxTimeChange(time[index]),
                     initialPosition: 10,
                   ),
 
                   MinMaxTimePickerWidget(
-                    times: unit, onChanged: (int index) => authController.timeUnitChange(unit[index]),
+                    times: unit, onChanged: (int index) => storeRegController.timeUnitChange(unit[index]),
                     initialPosition: 1,
                   ),
 
@@ -96,7 +96,7 @@ class CustomTimePickerWidget extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge),
                   child: Text(
-                    '${authController.storeMinTime} - ${authController.storeMaxTime} ${authController.storeTimeUnit}',
+                    '${storeRegController.storeMinTime} - ${storeRegController.storeMaxTime} ${storeRegController.storeTimeUnit}',
                     style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                   ),
                 ),
@@ -105,8 +105,8 @@ class CustomTimePickerWidget extends StatelessWidget {
                   width: 200,
                   buttonText: 'save'.tr,
                   onPressed: (){
-                    int min = int.parse(authController.storeMinTime);
-                    int max = int.parse(authController.storeMaxTime);
+                    int min = int.parse(storeRegController.storeMinTime);
+                    int max = int.parse(storeRegController.storeMaxTime);
                     if(min < max){
                       Get.back();
                     }else{

@@ -3,10 +3,10 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -26,7 +26,7 @@ class TaxiCouponScreen extends StatefulWidget {
 }
 
 class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
-  bool _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+  bool _isLoggedIn = AuthHelper.isLoggedIn();
 
   @override
   void initState() {
@@ -42,7 +42,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    _isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    _isLoggedIn = AuthHelper.isLoggedIn();
     return Scaffold(
       appBar: CustomAppBar(title: 'taxi_coupon'.tr),
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,

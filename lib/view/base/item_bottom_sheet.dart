@@ -1,4 +1,3 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -7,6 +6,7 @@ import 'package:sixam_mart/features/checkout/domain/models/place_order_body_mode
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -235,7 +235,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<WishListController>(builder: (wishList) {
                               return InkWell(
                                 onTap: () {
-                                  if(Get.find<AuthController>().isLoggedIn()) {
+                                  if(AuthHelper.isLoggedIn()) {
                                     wishList.wishItemIdList.contains(widget.item!.id) ? wishList.removeFromWishList(widget.item!.id, false, getXSnackBar: true)
                                         : wishList.addToWishList(widget.item, null, false, getXSnackBar: true);
                                   }else {

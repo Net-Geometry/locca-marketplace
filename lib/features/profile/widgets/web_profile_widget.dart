@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -23,7 +24,7 @@ class WebProfileWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<UserController> (
       builder: (userController) {
-        bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+        bool isLoggedIn = AuthHelper.isLoggedIn();
         return SizedBox(
           width: Dimensions.webMaxWidth,
           child: Column(children : [

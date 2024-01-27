@@ -1,7 +1,7 @@
 
 import 'dart:convert';
 
-import 'package:sixam_mart/controller/auth_controller.dart';
+// import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
@@ -49,6 +49,21 @@ import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/repository/user_repo.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/data/repository/wishlist_repo.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/deliveryman_registration_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/auth_repository.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/auth_repository_interface.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/deliveryman_registration_repository.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/store_registration_repository.dart';
+import 'package:sixam_mart/features/auth/domain/reposotories/store_registration_repository_interface.dart';
+import 'package:sixam_mart/features/auth/domain/services/auth_service.dart';
+import 'package:sixam_mart/features/auth/domain/services/auth_service_interface.dart';
+import 'package:sixam_mart/features/auth/domain/services/deliveryman_registration_service.dart';
+import 'package:sixam_mart/features/auth/domain/services/deliveryman_registration_service_interface.dart';
+import 'package:sixam_mart/features/auth/domain/services/store_registration_service.dart';
+import 'package:sixam_mart/features/auth/domain/services/store_registration_service_interface.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository.dart';
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
@@ -97,13 +112,27 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => checkoutRepositoryInterface);
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
   Get.lazyPut(() => checkoutServiceInterface);
+  AuthRepositoryInterface authRepositoryInterface = AuthRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => authRepositoryInterface);
+  AuthServiceInterface authServiceInterface = AuthService(authRepositoryInterface: Get.find());
+  Get.lazyPut(() => authServiceInterface);
+  DeliverymanRegistrationRepositoryInterface deliverymanRegistrationRepositoryInterface = DeliverymanRegistrationRepository(apiClient: Get.find());
+  Get.lazyPut(() => deliverymanRegistrationRepositoryInterface);
+  DeliverymanRegistrationServiceInterface deliverymanRegistrationServiceInterface = DeliverymanRegistrationService(deliverymanRegistrationRepoInterface: Get.find(), authRepositoryInterface: Get.find());
+  Get.lazyPut(() => deliverymanRegistrationServiceInterface);
+  StoreRegistrationRepositoryInterface storeRegistrationRepositoryInterface = StoreRegistrationRepository(apiClient: Get.find());
+  Get.lazyPut(() => storeRegistrationRepositoryInterface);
+  StoreRegistrationServiceInterface storeRegistrationServiceInterface = StoreRegistrationService(deliverymanRegistrationRepositoryInterface: Get.find(), storeRegistrationRepoInterface: Get.find());
+  Get.lazyPut(() => storeRegistrationServiceInterface);
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => OnBoardingController(onboardingRepo: Get.find()));
-  Get.lazyPut(() => AuthController(authRepo: Get.find()));
+  Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
+  Get.lazyPut(() => DeliverymanRegistrationController(deliverymanRegistrationServiceInterface: Get.find()));
+  Get.lazyPut(() => StoreRegistrationController(storeRegistrationServiceInterface: Get.find()));
   Get.lazyPut(() => LocationController(locationRepo: Get.find()));
   Get.lazyPut(() => UserController(userRepo: Get.find()));
   Get.lazyPut(() => BannerController(bannerRepo: Get.find()));

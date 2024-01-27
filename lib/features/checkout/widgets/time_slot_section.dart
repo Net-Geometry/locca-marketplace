@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -25,7 +25,7 @@ class TimeSlotSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
+    bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
     return Column(children: [
       !isGuestLoggedIn && storeId == null && checkoutController.store!.scheduleOrder! && cartList![0]!.item!.availableDateStarts == null ? Container(
         decoration: BoxDecoration(

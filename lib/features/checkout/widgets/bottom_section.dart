@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -47,7 +47,7 @@ class BottomSection extends StatelessWidget {
   Widget build(BuildContext context) {
     bool takeAway = checkoutController.orderType == 'take_away';
     bool isDesktop = ResponsiveHelper.isDesktop(context);
-    bool isGuestLoggedIn = Get.find<AuthController>().isGuestLoggedIn();
+    bool isGuestLoggedIn = AuthHelper.isGuestLoggedIn();
     return Container(
       decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
@@ -187,7 +187,7 @@ class BottomSection extends StatelessWidget {
             ) : const SizedBox.shrink(),
             SizedBox(height: !takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
 
-            (Get.find<AuthController>().isGuestLoggedIn() && checkoutController.guestAddress == null)
+            (AuthHelper.isGuestLoggedIn() && checkoutController.guestAddress == null)
             ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text('delivery_fee'.tr, style: robotoRegular),
               checkoutController.distance == -1 ? Text(
@@ -199,7 +199,7 @@ class BottomSection extends StatelessWidget {
               ),
             ]),
 
-            SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! && !(Get.find<AuthController>().isGuestLoggedIn() && checkoutController.guestAddress == null) ? Dimensions.paddingSizeSmall : 0),
+            SizedBox(height: Get.find<SplashController>().configModel!.additionalChargeStatus! && !(AuthHelper.isGuestLoggedIn() && checkoutController.guestAddress == null) ? Dimensions.paddingSizeSmall : 0),
 
             Get.find<SplashController>().configModel!.additionalChargeStatus! ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
               Text(Get.find<SplashController>().configModel!.additionalChargeName!, style: robotoRegular),

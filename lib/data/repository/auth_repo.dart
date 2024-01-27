@@ -6,11 +6,12 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/delivery_man_body.dart';
-import 'package:sixam_mart/data/model/body/store_body.dart';
-import 'package:sixam_mart/data/model/body/signup_body.dart';
-import 'package:sixam_mart/data/model/body/social_log_in_body.dart';
+import 'package:sixam_mart/features/auth/domain/models/delivery_man_body.dart';
+import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
+import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
+import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:get/get.dart';
@@ -21,7 +22,7 @@ class AuthRepo {
   final SharedPreferences sharedPreferences;
   AuthRepo({required this.apiClient, required this.sharedPreferences});
 
-  Future<Response> registration(SignUpBody signUpBody) async {
+  Future<Response> registration(SignUpBodyModel signUpBody) async {
     return await apiClient.postData(AppConstants.registerUri, signUpBody.toJson());
   }
 
@@ -212,7 +213,7 @@ class AuthRepo {
         updateToken(notificationDeviceToken: '@');
         FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
         if(isLoggedIn()) {
-          FirebaseMessaging.instance.unsubscribeFromTopic('zone_${Get.find<LocationController>().getUserAddress()!.zoneId}_customer');
+          FirebaseMessaging.instance.unsubscribeFromTopic('zone_${AddressHelper.getUserAddress()!.zoneId}_customer');
         }
       }
     }
@@ -229,7 +230,7 @@ class AuthRepo {
     return await apiClient.getData(AppConstants.zoneListUri);
   }
 
-  Future<Response> registerStore(StoreBody store, XFile? logo, XFile? cover) async {
+  Future<Response> registerStore(StoreBodyModel store, XFile? logo, XFile? cover) async {
     return apiClient.postMultipartData(
       AppConstants.storeRegisterUri, store.toJson(), [MultipartBody('logo', logo), MultipartBody('cover_photo', cover)],
     );

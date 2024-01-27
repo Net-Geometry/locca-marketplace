@@ -3,10 +3,10 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -40,7 +40,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
   @override
   void initState() {
     super.initState();
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       Get.find<LocationController>().getAddressList();
     }
   }
@@ -80,7 +80,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
           child: GetBuilder<LocationController>(builder: (locationController) {
-            bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+            bool isLoggedIn = AuthHelper.isLoggedIn();
             return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
               fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
             ) : isLoggedIn ? Column(children: [

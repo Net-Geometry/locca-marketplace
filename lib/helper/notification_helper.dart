@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -32,7 +32,7 @@ class NotificationHelper {
         if(load.payload!.isNotEmpty) {
           payload = NotificationBody.fromJson(jsonDecode(load.payload!));
           if(payload.notificationType == NotificationType.order) {
-            if(Get.find<AuthController>().isGuestLoggedIn()){
+            if(AuthHelper.isGuestLoggedIn()){
               Get.to(()=> const DashboardScreen(pageIndex: 3, fromSplash: false));
             } else {
               Get.offAllNamed(RouteHelper.getOrderDetailsRoute(int.parse(payload.orderId.toString()), fromNotification: true));
@@ -53,7 +53,7 @@ class NotificationHelper {
         print("onMessage type: ${message.data['type']}/${message.data}");
       }
       if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.messages)) {
-        if(Get.find<AuthController>().isLoggedIn()) {
+        if(AuthHelper.isLoggedIn()) {
           Get.find<ChatController>().getConversationList(1);
           if(Get.find<ChatController>().messageModel!.conversation!.id.toString() == message.data['conversation_id'].toString()) {
             Get.find<ChatController>().getMessages(
@@ -69,13 +69,13 @@ class NotificationHelper {
           }
         }
       }else if(message.data['type'] == 'message' && Get.currentRoute.startsWith(RouteHelper.conversation)) {
-        if(Get.find<AuthController>().isLoggedIn()) {
+        if(AuthHelper.isLoggedIn()) {
           Get.find<ChatController>().getConversationList(1);
         }
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
       }else {
         NotificationHelper.showNotification(message, flutterLocalNotificationsPlugin, false);
-        if(Get.find<AuthController>().isLoggedIn()) {
+        if(AuthHelper.isLoggedIn()) {
           Get.find<OrderController>().getRunningOrders(1);
           Get.find<OrderController>().getHistoryOrders(1);
           Get.find<NotificationController>().getNotificationList(true);

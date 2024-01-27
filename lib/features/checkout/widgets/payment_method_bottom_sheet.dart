@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -39,7 +39,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   void initState() {
     super.initState();
 
-    if(!Get.find<AuthController>().isGuestLoggedIn()) {
+    if(!AuthHelper.isGuestLoggedIn()) {
       double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
       if(walletBalance < widget.totalPrice){
         canSelectWallet = false;
@@ -61,7 +61,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
   }
   @override
   Widget build(BuildContext context) {
-    bool isLoggedIn = Get.find<AuthController>().isLoggedIn();
+    bool isLoggedIn = AuthHelper.isLoggedIn();
 
     return SizedBox(
       width: 550,

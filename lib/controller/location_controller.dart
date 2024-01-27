@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
-import 'package:sixam_mart/controller/auth_controller.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -12,10 +12,12 @@ import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
-import 'package:sixam_mart/data/model/response/response_model.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/location_repo.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -453,7 +455,7 @@ class LocationController extends GetxController implements GetxService {
       }
     }
     await Get.find<LocationController>().saveUserAddress(address);
-    if(Get.find<AuthController>().isLoggedIn()) {
+    if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
         await Get.find<WishListController>().getWishList();
       }
@@ -617,7 +619,7 @@ class LocationController extends GetxController implements GetxService {
       Get.find<LocationController>().autoNavigate(
         Get.find<LocationController>().getUserAddress(), fromSignup, null, false, ResponsiveHelper.isDesktop(Get.context),
       );
-    }else if(Get.find<AuthController>().isLoggedIn()) {
+    }else if(AuthHelper.isLoggedIn()) {
       Get.dialog(const CustomLoader(), barrierDismissible: false);
       await Get.find<LocationController>().getAddressList();
       Get.back();

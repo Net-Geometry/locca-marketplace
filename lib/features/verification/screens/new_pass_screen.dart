@@ -1,7 +1,8 @@
-import 'package:sixam_mart/controller/auth_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
+import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -90,7 +91,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
               return GetBuilder<AuthController>(builder: (authBuilder) {
                 return CustomButton(
                   buttonText: 'submit'.tr,
-                  isLoading: authBuilder.isLoading || userController.isLoading,
+                  isLoading: (authBuilder.isLoading || userController.isLoading),
                   onPressed: () => _resetPassword(),
                 );
               });
@@ -123,7 +124,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
           }
         });
       }else {
-        Get.find<AuthController>().resetPassword(widget.resetToken, '+${widget.number!.trim()}', password, confirmPassword).then((value) {
+        Get.find<VerificationController>().resetPassword(widget.resetToken, '+${widget.number!.trim()}', password, confirmPassword).then((value) {
           if (value.isSuccess) {
             Get.find<AuthController>().login('+${widget.number!.trim()}', password).then((value) async {
               Get.offAllNamed(RouteHelper.getSignInRoute('reset-password'));
