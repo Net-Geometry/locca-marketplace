@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/widgets/address_confirmation_dialogue.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -37,20 +37,20 @@ class _AddressScreenState extends State<AddressScreen> {
 
   void initCall(){
     if(AuthHelper.isLoggedIn()) {
-      Get.find<LocationController>().getAddressList();
+      Get.find<AddressController>().getAddressList();
     }
   }
 
   @override
   Widget build(BuildContext context) {
     bool isLoggedIn = AuthHelper.isLoggedIn();
-    return GetBuilder<LocationController>(
-      builder: (locationController) {
+    return GetBuilder<AddressController>(
+      builder: (addressController) {
         return Scaffold(
           appBar: CustomAppBar(title: 'my_address'.tr, backButton: widget.fromDashboard ? false : true),
           endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
-          floatingActionButton: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? null : (locationController.addressList != null
-          && locationController.addressList!.isEmpty) ? null : FloatingActionButton(
+          floatingActionButton: ResponsiveHelper.isDesktop(context) || !isLoggedIn ? null : (addressController.addressList != null
+          && addressController.addressList!.isEmpty) ? null : FloatingActionButton(
             backgroundColor: Theme.of(context).primaryColor,
             onPressed: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0, isNavbar: true)),
             child: Icon(Icons.add, color: Theme.of(context).cardColor),
@@ -65,76 +65,75 @@ class _AddressScreenState extends State<AddressScreen> {
             ),
 
             ),
-            child: isLoggedIn ? GetBuilder<LocationController>(builder: (locationController) {
-              return RefreshIndicator(
-                onRefresh: () async {
-                  await locationController.getAddressList();
-                },
-                child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
-                  controller: scrollController,
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  child: Column(
-                    children: [
-                      WebScreenTitleWidget(title: 'address'.tr),
-                      Center(child: FooterView(
-                        child: SizedBox(
-                          width: Dimensions.webMaxWidth,
-                          child: Column(
-                            children: [
-                              ResponsiveHelper.isDesktop(context) ? const SizedBox( height: Dimensions.paddingSizeSmall) : const SizedBox(),
+            child: isLoggedIn ? RefreshIndicator(
+              onRefresh: () async {
+                await addressController.getAddressList();
+              },
+              child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+                controller: scrollController,
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  children: [
+                    WebScreenTitleWidget(title: 'address'.tr),
+                    Center(child: FooterView(
+                      child: SizedBox(
+                        width: Dimensions.webMaxWidth,
+                        child: Column(
+                          children: [
+                            ResponsiveHelper.isDesktop(context) ? const SizedBox( height: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-                              // locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
-                              //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                              //   itemCount: locationController.addressList!.length,
-                              //   physics: const NeverScrollableScrollPhysics(),
-                              //   shrinkWrap: true,
-                              //   itemBuilder: (context, index) {
-                              //     return AddressWidget(
-                              //       address: locationController.addressList![index], fromAddress: true,
-                              //       onTap: () {
-                              //         Get.toNamed(RouteHelper.getMapRoute(locationController.addressList![index], 'address', false));
-                              //       },
-                              //       onEditPressed: () {
-                              //         Get.toNamed(RouteHelper.getEditAddressRoute(locationController.addressList![index]));
-                              //       },
-                              //       onRemovePressed: () {
-                              //         if(Get.isSnackbarOpen) {
-                              //           Get.back();
-                              //         }
-                              //         Get.dialog(AddressConfirmDialogue(
-                              //           icon: Images.locationConfirm,
-                              //           title: 'are_you_sure'.tr,
-                              //           description: 'you_want_to_delete_this_location'.tr,
-                              //           onYesPressed: () {
-                              //             locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
-                              //               Get.back();
-                              //               showCustomSnackBar(response.message, isError: !response.isSuccess);
-                              //             });
-                              //           }),
-                              //         );
-                              //       },
-                              //     );
-                              //   },
-                              // ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),
+                            // locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
+                            //   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                            //   itemCount: locationController.addressList!.length,
+                            //   physics: const NeverScrollableScrollPhysics(),
+                            //   shrinkWrap: true,
+                            //   itemBuilder: (context, index) {
+                            //     return AddressWidget(
+                            //       address: locationController.addressList![index], fromAddress: true,
+                            //       onTap: () {
+                            //         Get.toNamed(RouteHelper.getMapRoute(locationController.addressList![index], 'address', false));
+                            //       },
+                            //       onEditPressed: () {
+                            //         Get.toNamed(RouteHelper.getEditAddressRoute(locationController.addressList![index]));
+                            //       },
+                            //       onRemovePressed: () {
+                            //         if(Get.isSnackbarOpen) {
+                            //           Get.back();
+                            //         }
+                            //         Get.dialog(AddressConfirmDialogue(
+                            //           icon: Images.locationConfirm,
+                            //           title: 'are_you_sure'.tr,
+                            //           description: 'you_want_to_delete_this_location'.tr,
+                            //           onYesPressed: () {
+                            //             locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
+                            //               Get.back();
+                            //               showCustomSnackBar(response.message, isError: !response.isSuccess);
+                            //             });
+                            //           }),
+                            //         );
+                            //       },
+                            //     );
+                            //   },
+                            // ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),
 
-                              locationController.addressList != null ? locationController.addressList!.isNotEmpty ?
-                              Padding(
-                                padding: ResponsiveHelper.isMobile(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : EdgeInsets.zero,
-                                child: GridView.builder(
-                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisSpacing: Dimensions.paddingSizeLarge,
-                                    mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
-                                    childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : 4.8,
-                                    crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 3,
-                                  ),
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  shrinkWrap: true,
-                                  itemCount: ResponsiveHelper.isDesktop(context) ? (locationController.addressList!.length + 1)  : locationController.addressList!.length ,
-                                  itemBuilder: (context, index) {
-                                    return (ResponsiveHelper.isDesktop(context) && (index == locationController.addressList!.length)) ?
-                                    InkWell(
-                                      onTap: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
-                                      child: Container(
+                            addressController.addressList != null ? addressController.addressList!.isNotEmpty ?
+                            Padding(
+                              padding: ResponsiveHelper.isMobile(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : EdgeInsets.zero,
+                              child: GridView.builder(
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisSpacing: Dimensions.paddingSizeLarge,
+                                  mainAxisSpacing: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeLarge : 0.01,
+                                  childAspectRatio: ResponsiveHelper.isDesktop(context) ? 4 : 4.8,
+                                  crossAxisCount: ResponsiveHelper.isMobile(context) ? 1 : 3,
+                                ),
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                itemCount: ResponsiveHelper.isDesktop(context) ? (addressController.addressList!.length + 1)  : addressController.addressList!.length ,
+                                itemBuilder: (context, index) {
+                                  return (ResponsiveHelper.isDesktop(context) && (index == addressController.addressList!.length)) ?
+                                  InkWell(
+                                    onTap: () => Get.toNamed(RouteHelper.getAddAddressRoute(false, false, 0)),
+                                    child: Container(
                                         margin: const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
                                         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                                         decoration:  BoxDecoration(
@@ -150,45 +149,44 @@ class _AddressScreenState extends State<AddressScreen> {
                                             Text('add_new_address'.tr, style: robotoRegular.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeSmall)),
                                           ],
                                         )
-                                      ),
-                                    ) :
-                                    AddressWidget(
-                                      address: locationController.addressList![index], fromAddress: true,
-                                      onTap: () {
-                                        Get.toNamed(RouteHelper.getMapRoute(locationController.addressList![index], 'address', false));
-                                      },
-                                      onEditPressed: () {
-                                        Get.toNamed(RouteHelper.getEditAddressRoute(locationController.addressList![index]));
-                                      },
-                                      onRemovePressed: () {
-                                        if(Get.isSnackbarOpen) {
-                                          Get.back();
-                                        }
-                                        Get.dialog(AddressConfirmDialogue(
+                                    ),
+                                  ) :
+                                  AddressWidget(
+                                    address: addressController.addressList![index], fromAddress: true,
+                                    onTap: () {
+                                      Get.toNamed(RouteHelper.getMapRoute(addressController.addressList![index], 'address', false));
+                                    },
+                                    onEditPressed: () {
+                                      Get.toNamed(RouteHelper.getEditAddressRoute(addressController.addressList![index]));
+                                    },
+                                    onRemovePressed: () {
+                                      if(Get.isSnackbarOpen) {
+                                        Get.back();
+                                      }
+                                      Get.dialog(AddressConfirmDialogue(
                                           icon: Images.locationConfirm,
                                           title: 'are_you_sure'.tr,
                                           description: 'you_want_to_delete_this_location'.tr,
                                           onYesPressed: () {
-                                            locationController.deleteUserAddressByID(locationController.addressList![index].id, index).then((response) {
+                                            addressController.deleteUserAddressByID(addressController.addressList![index].id, index).then((response) {
                                               Get.back();
                                               showCustomSnackBar(response.message, isError: !response.isSuccess);
                                             });
                                           }),
-                                        );
-                                      },
-                                    );
-                                  },
-                                ),
-                              ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),
-                            ],
-                          ),
+                                      );
+                                    },
+                                  );
+                                },
+                              ),
+                            ) : NoDataScreen(text: 'no_saved_address_found'.tr, fromAddress: true) : const Center(child: CircularProgressIndicator()),
+                          ],
                         ),
-                      ))
-                    ],
-                  ),
-                )),
-              );
-            }) :  NotLoggedInScreen(callBack: (value) {
+                      ),
+                    ))
+                  ],
+                ),
+              )),
+            ) :  NotLoggedInScreen(callBack: (value) {
               initCall();
               setState(() {});
             }),

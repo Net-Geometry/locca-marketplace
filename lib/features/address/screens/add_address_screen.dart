@@ -4,7 +4,8 @@ import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -69,7 +70,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   void initCall(){
 
-    Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
+    Get.find<AddressController>().setAddressTypeIndex(0, isUpdate: false);
     if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
@@ -79,18 +80,18 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
       );
     }else {
-      Get.find<LocationController>().setUpdateAddress(widget.address!);
+      Get.find<AddressController>().setUpdateAddress(widget.address!);
       _initialPosition = LatLng(
         double.parse(widget.address!.latitude ?? '0'),
         double.parse(widget.address!.longitude ?? '0'),
       );
 
       if(widget.address!.addressType == 'home') {
-        Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
+        Get.find<AddressController>().setAddressTypeIndex(0, isUpdate: false);
       } else if (widget.address!.addressType == 'office') {
-        Get.find<LocationController>().setAddressTypeIndex(1, isUpdate: false);
+        Get.find<AddressController>().setAddressTypeIndex(1, isUpdate: false);
       } else {
-        Get.find<LocationController>().setAddressTypeIndex(2, isUpdate: false);
+        Get.find<AddressController>().setAddressTypeIndex(2, isUpdate: false);
         _levelController.text = widget.address!.addressType!;
         _otherSelect = true;
       }

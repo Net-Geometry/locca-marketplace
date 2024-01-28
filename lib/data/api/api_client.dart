@@ -3,7 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get_connect/http/src/request/request.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 
-import 'package:sixam_mart/data/model/response/address_model.dart';
+import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/error_response.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
