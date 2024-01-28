@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -28,8 +28,8 @@ class _WebDeliveryInstructionViewState extends State<WebDeliveryInstructionView>
           border: Border.all(color: Theme.of(context).primaryColor.withOpacity(0.20)),
         ),
         padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
-        child: GetBuilder<OrderController>(
-            builder: (orderController) {
+        child: GetBuilder<CheckoutController>(
+            builder: (checkoutController) {
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -38,14 +38,14 @@ class _WebDeliveryInstructionViewState extends State<WebDeliveryInstructionView>
                     IconButton(
                       padding: const EdgeInsets.all(0),
                       onPressed: (){
-                        orderController.toggleExpand();
+                        checkoutController.toggleExpand();
                       },
-                      icon: Icon(orderController.isExpand ?  Icons.keyboard_arrow_up : Icons.keyboard_arrow_down)
+                      icon: Icon(checkoutController.isExpand ?  Icons.keyboard_arrow_up : Icons.keyboard_arrow_down)
                     )
                   ],
                 ),
 
-                !orderController.isExpand ? const SizedBox() :
+                !checkoutController.isExpand ? const SizedBox() :
                 GridView.builder(
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisSpacing: Dimensions.paddingSizeSmall,
@@ -57,10 +57,10 @@ class _WebDeliveryInstructionViewState extends State<WebDeliveryInstructionView>
                   shrinkWrap: true,
                   itemCount: AppConstants.deliveryInstructionList.length,
                   itemBuilder: (context, index) {
-                    bool isSelected = orderController.selectedInstruction == index;
+                    bool isSelected = checkoutController.selectedInstruction == index;
                     return InkWell(
                       onTap: () {
-                        orderController.setInstruction(index);
+                        checkoutController.setInstruction(index);
                       },
                       child: Container(
                         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
@@ -85,7 +85,7 @@ class _WebDeliveryInstructionViewState extends State<WebDeliveryInstructionView>
                     );
                   },
                 ),
-                !orderController.isExpand ? const SizedBox() : const SizedBox( height: Dimensions.paddingSizeSmall),
+                !checkoutController.isExpand ? const SizedBox() : const SizedBox( height: Dimensions.paddingSizeSmall),
                 
                 // ExpansionTile(
                 //   key: widget.key,

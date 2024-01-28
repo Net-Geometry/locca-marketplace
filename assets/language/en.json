@@ -1138,5 +1138,6 @@
   "sender_info" : "Sender Info",
   "receiver_info" : "Receiver Info",
   "pickup_location" : "Pickup Location",
-  "delivery_location" : "Delivery Location"
+  "delivery_location" : "Delivery Location",
+  "what_are_you_wish_to_send" : "What are you wish to send?"
 }

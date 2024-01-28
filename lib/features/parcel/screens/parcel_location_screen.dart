@@ -139,7 +139,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       body: SafeArea(
         child: GetBuilder<ParcelController>(builder: (parcelController) {
           return Column(children: [
-            const SizedBox(height: Dimensions.paddingSizeSmall),
+            // const SizedBox(height: Dimensions.paddingSizeSmall),
 
             Expanded(child: Column(children: [
 
@@ -153,12 +153,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
                       TabBar(
                         controller: _tabController,
-                        indicatorColor: Theme.of(context).primaryColor,
-                        indicatorWeight: 0,
-                        indicator: BoxDecoration(
-                          borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
-                          color: Theme.of(context).primaryColor,
-                        ),
+                        // indicatorColor: Theme.of(context).primaryColor,
+                        // indicatorWeight: 0,
+                        // indicator: BoxDecoration(
+                        //   borderRadius: const BorderRadius.all(Radius.circular(Dimensions.radiusDefault)),
+                        //   color: Theme.of(context).primaryColor,
+                        // ),
                         labelColor: Theme.of(context).primaryColor,
                         unselectedLabelColor: Colors.black,
                         onTap: (int index) {
@@ -173,12 +173,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                             child: Text(
                               'sender_info'.tr,
-                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                              style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: parcelController.isSender ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color),
                             ),
                           ),
                           Text(
                             'receiver_info'.tr,
-                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !parcelController.isSender ? Theme.of(context).cardColor : Theme.of(context).primaryColor),
+                            style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: !parcelController.isSender ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color),
                           ),
                         ],
                       ),

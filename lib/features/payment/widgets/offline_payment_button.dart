@@ -1,26 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
+
 class OfflinePaymentButton extends StatelessWidget {
   final bool isSelected;
-  final List<OfflineMethodModel> offlineMethodList;
+  final List<OfflineMethodModel>? offlineMethodList;
   final bool isOfflinePaymentActive;
   final Function onTap;
-  final OrderController orderController;
+  final CheckoutController checkoutController;
   final ParcelController? parcelController;
   final bool forParcel;
   final JustTheController tooltipController;
-  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.orderController, this.parcelController, this.forParcel = false, required this.tooltipController}) : super(key: key);
+  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.checkoutController, this.parcelController, this.forParcel = false, required this.tooltipController}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
-    return (isOfflinePaymentActive && offlineMethodList.isNotEmpty) ? InkWell(
+    return (isOfflinePaymentActive && offlineMethodList != null && offlineMethodList!.isNotEmpty) ? InkWell(
       onTap: onTap as void Function()?,
       child: Container(
         width: Dimensions.webMaxWidth,
@@ -101,13 +102,13 @@ class OfflinePaymentButton extends StatelessWidget {
             ),
             physics: const NeverScrollableScrollPhysics(),
             shrinkWrap: true,
-            itemCount: offlineMethodList.length,
+            itemCount: offlineMethodList!.length,
             itemBuilder: (context, index) {
-              bool isSelected = !forParcel ? orderController.selectedOfflineBankIndex == index : parcelController?.selectedOfflineBankIndex == index;
+              bool isSelected = !forParcel ? checkoutController.selectedOfflineBankIndex == index : parcelController?.selectedOfflineBankIndex == index;
               return InkWell(
                 onTap: () {
                   if(!forParcel) {
-                    orderController.selectOfflineBank(index);
+                    checkoutController.selectOfflineBank(index);
                   } else {
                     parcelController?.selectOfflineBank(index);
                   }
@@ -117,7 +118,7 @@ class OfflinePaymentButton extends StatelessWidget {
                     color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
                   ),
-                  child: Center(child: Text(offlineMethodList[index].methodName!,
+                  child: Center(child: Text(offlineMethodList![index].methodName!,
                     style: robotoMedium.copyWith(color: isSelected ? Theme.of(context).cardColor : Theme.of(context).textTheme.bodyMedium!.color!),
                     maxLines: 1, overflow: TextOverflow.ellipsis,
                   )),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -24,7 +24,7 @@ class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
         boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10)],
       ),
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeExtraSmall),
-      child: GetBuilder<OrderController>(
+      child: GetBuilder<CheckoutController>(
         builder: (orderController) {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -34,7 +34,7 @@ class _DeliveryInstructionViewState extends State<DeliveryInstructionView> {
                 key: widget.key,
                 controller: controller,
                 title: Text('add_more_delivery_instruction'.tr, style: robotoMedium),
-                trailing:   Icon(orderController.isExpanded ? Icons.remove : Icons.add, size: 18),
+                trailing: Icon(orderController.isExpanded ? Icons.remove : Icons.add, size: 18),
                 tilePadding: const EdgeInsets.symmetric(horizontal: 0, vertical: 0),
                 onExpansionChanged: (value) => orderController.expandedUpdate(value),
 

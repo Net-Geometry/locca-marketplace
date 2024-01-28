@@ -130,12 +130,35 @@ class CheckoutController extends GetxController implements GetxService {
   String? _digitalPaymentName;
   String? get digitalPaymentName => _digitalPaymentName;
 
+  bool _canShowTipsField = false;
+  bool get canShowTipsField => _canShowTipsField;
+
+  bool _isExpanded = false;
+  bool get isExpanded => _isExpanded;
+
+  bool _isExpand = false;
+  bool get isExpand => _isExpand;
 
   Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
     clearPrevData();
     _store = await Get.find<StoreController>().getStoreDetails(Store(id: storeId), false);
     initializeTimeSlot(_store!);
+  }
+
+  void showTipsField(){
+    _canShowTipsField = !_canShowTipsField;
+    update();
+  }
+
+  Future<void> addTips(double tips)async {
+    _tips = tips;
+    update();
+  }
+
+  void expandedUpdate(bool status){
+    _isExpanded = status;
+    update();
   }
 
   void setPaymentMethod(int index, {bool isUpdate = true}) {
@@ -189,6 +212,7 @@ class CheckoutController extends GetxController implements GetxService {
   }
 
   Future<void> getOfflineMethodList()async {
+    _offlineMethodList = null;
     _offlineMethodList = await checkoutServiceInterface.getOfflineMethodList();
     update();
   }
@@ -468,6 +492,49 @@ class CheckoutController extends GetxController implements GetxService {
       );
     }else {
       showCustomSnackBar(message);
+    }
+  }
+
+  void toggleExpand(){
+    _isExpand = !_isExpand;
+    update();
+  }
+
+  void updateTimeSlot(int index) {
+    _selectedTimeSlot = index;
+    update();
+  }
+
+  void updateDateSlot(int index, int? interval) {
+    _selectedDateSlot = index;
+    if(_allTimeSlots != null) {
+      validateSlot(_allTimeSlots!, index, interval);
+    }
+    update();
+  }
+
+  void validateSlot(List<TimeSlotModel> slots, int dateIndex, int? interval, {bool notify = true}) {
+    _timeSlots = [];
+    DateTime now = DateTime.now();
+    if(Get.find<SplashController>().configModel!.moduleConfig!.module!.orderPlaceToScheduleInterval!) {
+      now = now.add(Duration(minutes: interval!));
+    }
+    int day = 0;
+    if(dateIndex == 0) {
+      day = DateTime.now().weekday;
+    }else {
+      day = DateTime.now().add(const Duration(days: 1)).weekday;
+    }
+    if(day == 7) {
+      day = 0;
+    }
+    for (var slot in slots) {
+      if (day == slot.day && (dateIndex == 0 ? slot.endTime!.isAfter(now) : true)) {
+        _timeSlots!.add(slot);
+      }
+    }
+    if(notify) {
+      update();
     }
   }
 

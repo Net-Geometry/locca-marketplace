@@ -8,6 +8,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
@@ -15,7 +16,6 @@ import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.d
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -495,7 +495,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         parcelController.setPaymentIndex(3, true);
                       },
                       parcelController: parcelController,
-                      forParcel: true, orderController: orderController, tooltipController: tooltipController,
+                      forParcel: true, checkoutController: Get.find<CheckoutController>(), tooltipController: tooltipController,
                     ) : const SizedBox(),
 
                     const SizedBox(height: Dimensions.paddingSizeSmall),

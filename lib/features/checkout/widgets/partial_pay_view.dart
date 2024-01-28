@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -16,8 +16,8 @@ class PartialPayView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<OrderController>(
-      builder: (orderController) {
+    return GetBuilder<CheckoutController>(
+      builder: (checkoutController) {
         return Get.find<SplashController>().configModel!.partialPaymentStatus! && !isPrescription
         && Get.find<SplashController>().configModel!.customerWalletStatus == 1
         && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
@@ -36,7 +36,7 @@ class PartialPayView extends StatelessWidget {
           child: ResponsiveHelper.isDesktop(context) ?  Row(children: [
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Row(children: [
+                checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Row(children: [
                   Container(
                     decoration: const BoxDecoration(color: Colors.green, shape: BoxShape.circle),
                     padding: const EdgeInsets.all(2),
@@ -59,7 +59,7 @@ class PartialPayView extends StatelessWidget {
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ),
 
-                orderController.paymentMethodIndex == 1 ? Text(
+                checkoutController.paymentMethodIndex == 1 ? Text(
                   '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                   maxLines: 2, overflow: TextOverflow.ellipsis,
@@ -70,26 +70,26 @@ class PartialPayView extends StatelessWidget {
             InkWell(
               onTap: (){
                 if(Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice){
-                  orderController.changePartialPayment();
+                  checkoutController.changePartialPayment();
                 } else{
-                  if(orderController.paymentMethodIndex != 1) {
-                    orderController.setPaymentMethod(1);
+                  if(checkoutController.paymentMethodIndex != 1) {
+                    checkoutController.setPaymentMethod(1);
                   }else{
-                    orderController.setPaymentMethod(-1);
+                    checkoutController.setPaymentMethod(-1);
                   }
                 }
 
               },
               child: Container(
                 decoration: BoxDecoration(
-                  color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
-                  border: Border.all(color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Colors.red : Theme.of(context).primaryColor, width: 0.5),
+                  color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
+                  border: Border.all(color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Colors.red : Theme.of(context).primaryColor, width: 0.5),
                   borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                 ),
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                 child: Text(
-                  orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? 'remove'.tr : 'use'.tr,
-                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Colors.red : Colors.white),
+                  checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? 'remove'.tr : 'use'.tr,
+                  style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault, color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Colors.red : Colors.white),
                 ),
               ),
             ),
@@ -108,7 +108,7 @@ class PartialPayView extends StatelessWidget {
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                 Text(
-                  orderController.isPartialPay ? 'has_paid_by_your_wallet'.tr : 'your_have_balance_in_your_wallet'.tr,
+                  checkoutController.isPartialPay ? 'has_paid_by_your_wallet'.tr : 'your_have_balance_in_your_wallet'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
                 ),
               ]),
@@ -118,7 +118,7 @@ class PartialPayView extends StatelessWidget {
 
             Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
 
-              orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Row(children: [
+              checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Row(children: [
                 Container(
                   decoration: const BoxDecoration(color: Colors.green, shape: BoxShape.circle),
                   padding: const EdgeInsets.all(2),
@@ -138,33 +138,33 @@ class PartialPayView extends StatelessWidget {
               InkWell(
                 onTap: (){
                   if(Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice){
-                    orderController.changePartialPayment();
+                    checkoutController.changePartialPayment();
                   } else{
-                    if(orderController.paymentMethodIndex != 1) {
-                      orderController.setPaymentMethod(1);
+                    if(checkoutController.paymentMethodIndex != 1) {
+                      checkoutController.setPaymentMethod(1);
                     }else{
-                      orderController.setPaymentMethod(-1);
+                      checkoutController.setPaymentMethod(-1);
                     }
                   }
 
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
-                    border: Border.all(color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Colors.red : Theme.of(context).primaryColor, width: 0.5),
+                    color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Theme.of(context).cardColor : Theme.of(context).primaryColor,
+                    border: Border.all(color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Colors.red : Theme.of(context).primaryColor, width: 0.5),
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                   ),
                   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                   child: Text(
-                    orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? 'remove'.tr : 'use'.tr,
-                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: orderController.isPartialPay || orderController.paymentMethodIndex == 1 ? Colors.red : Colors.white),
+                    checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? 'remove'.tr : 'use'.tr,
+                    style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1 ? Colors.red : Colors.white),
                   ),
                 ),
               ),
 
             ]),
 
-            orderController.paymentMethodIndex == 1 ? Text(
+            checkoutController.paymentMethodIndex == 1 ? Text(
               '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
             ) : const SizedBox(),

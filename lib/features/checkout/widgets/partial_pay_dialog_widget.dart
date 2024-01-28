@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -75,9 +75,9 @@ class PartialPayDialogWidget extends StatelessWidget {
             child: Row(children: [
               Expanded(child: CustomButton(buttonText: 'no'.tr, color: Theme.of(context).disabledColor,
                 onPressed: (){
-                Get.find<OrderController>().setPaymentMethod(-1);
-                if(Get.find<OrderController>().isPartialPay){
-                  Get.find<OrderController>().changePartialPayment();
+                Get.find<CheckoutController>().setPaymentMethod(-1);
+                if(Get.find<CheckoutController>().isPartialPay){
+                  Get.find<CheckoutController>().changePartialPayment();
                 }
                 Get.back();
                 },
@@ -86,11 +86,11 @@ class PartialPayDialogWidget extends StatelessWidget {
 
               Expanded(child: CustomButton(buttonText: 'yes_pay'.tr, onPressed: (){
                 if(isPartialPay){
-                  if(!Get.find<OrderController>().isPartialPay){
-                    Get.find<OrderController>().changePartialPayment();
+                  if(!Get.find<CheckoutController>().isPartialPay){
+                    Get.find<CheckoutController>().changePartialPayment();
                   }
                 }else{
-                  Get.find<OrderController>().setPaymentMethod(1);
+                  Get.find<CheckoutController>().setPaymentMethod(1);
                 }
                 Get.back();
               })),

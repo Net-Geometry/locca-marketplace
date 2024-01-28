@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -29,7 +30,7 @@ class CameraButtonSheetWidget extends StatelessWidget {
               if(Get.isBottomSheetOpen!){
                 Get.back();
               }
-              Get.find<StoreController>().pickPrescriptionImage(isRemove: false, isCamera: true);
+              Get.find<CheckoutController>().pickPrescriptionImage(isRemove: false, isCamera: true);
             },
             child: Column(children: [
               Container(
@@ -48,7 +49,7 @@ class CameraButtonSheetWidget extends StatelessWidget {
               if(Get.isBottomSheetOpen!){
                 Get.back();
               }
-              Get.find<StoreController>().pickPrescriptionImage(isRemove: false, isCamera: false);
+              Get.find<CheckoutController>().pickPrescriptionImage(isRemove: false, isCamera: false);
             },
             child: Column(children: [
               Container(

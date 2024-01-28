@@ -55,7 +55,7 @@ class ParcelBottomSheetWidget extends StatelessWidget {
                         crossAxisCount: 2,
                         crossAxisSpacing: Dimensions.paddingSizeSmall,
                         mainAxisSpacing: Dimensions.paddingSizeSmall,
-                        mainAxisExtent: 75,
+                        mainAxisExtent: 80,
                       ),
                       itemCount: parcelCategoryList!.length,
                       shrinkWrap: true,

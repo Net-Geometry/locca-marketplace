@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -43,31 +43,31 @@ class TimeSlotBottomSheet extends StatelessWidget {
           Flexible(
             child: SingleChildScrollView(
               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge, vertical: Dimensions.paddingSizeLarge),
-              child: GetBuilder<OrderController>(
-                  builder: (orderController) {
+              child: GetBuilder<CheckoutController>(
+                  builder: (checkoutController) {
                     return GetBuilder<StoreController>(
                       builder: (storeController) {
                         return Column(mainAxisSize: MainAxisSize.min, children: [
 
                           Row(children: [
                             Expanded(
-                              child: tobView(context:context, title: 'today'.tr, isSelected: orderController.selectedDateSlot == 0, onTap: (){
-                                orderController.updateDateSlot(0, Get.find<StoreController>().store!.orderPlaceToScheduleInterval);
+                              child: tobView(context:context, title: 'today'.tr, isSelected: checkoutController.selectedDateSlot == 0, onTap: (){
+                                checkoutController.updateDateSlot(0, Get.find<StoreController>().store!.orderPlaceToScheduleInterval);
                               }),
                             ),
 
                             Expanded(
-                              child: tobView(context:context, title: 'tomorrow'.tr, isSelected: orderController.selectedDateSlot == 1, onTap: (){
-                                orderController.updateDateSlot(1, Get.find<StoreController>().store!.orderPlaceToScheduleInterval);
+                              child: tobView(context:context, title: 'tomorrow'.tr, isSelected: checkoutController.selectedDateSlot == 1, onTap: (){
+                                checkoutController.updateDateSlot(1, Get.find<StoreController>().store!.orderPlaceToScheduleInterval);
                               }),
                             ),
                           ]),
                           const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                          ((orderController.selectedDateSlot == 0 && todayClosed) || (orderController.selectedDateSlot == 1 && tomorrowClosed))
+                          ((checkoutController.selectedDateSlot == 0 && todayClosed) || (checkoutController.selectedDateSlot == 1 && tomorrowClosed))
                             ? Center(child: Text(module!.showRestaurantText! ? 'restaurant_is_closed'.tr : 'store_is_closed'.tr))
-                              : orderController.timeSlots != null
-                            ? orderController.timeSlots!.isNotEmpty ? GridView.builder(
+                              : checkoutController.timeSlots != null
+                            ? checkoutController.timeSlots!.isNotEmpty ? GridView.builder(
                               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 3,
                                 mainAxisSpacing: Dimensions.paddingSizeSmall,
@@ -76,19 +76,19 @@ class TimeSlotBottomSheet extends StatelessWidget {
                               ),
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: orderController.timeSlots!.length,
+                              itemCount: checkoutController.timeSlots!.length,
                               itemBuilder: (context, index){
-                                String time = (index == 0 && orderController.selectedDateSlot == 0
+                                String time = (index == 0 && checkoutController.selectedDateSlot == 0
                                     && storeController.isStoreOpenNow(storeController.store!.active!, storeController.store!.schedules)
                                     && (Get.find<SplashController>().configModel!.moduleConfig!.module!.orderPlaceToScheduleInterval! ? storeController.store!.orderPlaceToScheduleInterval == 0 : true))
-                                    ? 'instance'.tr : '${DateConverter.dateToTimeOnly(orderController.timeSlots![index].startTime!)} '
-                                    '- ${DateConverter.dateToTimeOnly(orderController.timeSlots![index].endTime!)}';
+                                    ? 'instance'.tr : '${DateConverter.dateToTimeOnly(checkoutController.timeSlots![index].startTime!)} '
+                                    '- ${DateConverter.dateToTimeOnly(checkoutController.timeSlots![index].endTime!)}';
                             return SlotWidget(
                               title: time,
-                              isSelected: orderController.selectedTimeSlot == index,
+                              isSelected: checkoutController.selectedTimeSlot == index,
                               onTap: () {
-                                orderController.updateTimeSlot(index);
-                                orderController.setPreferenceTimeForView(time);
+                                checkoutController.updateTimeSlot(index);
+                                checkoutController.setPreferenceTimeForView(time);
                               },
                             );
                           }) : Center(child: Text('no_slot_available'.tr)) : const Center(child: CircularProgressIndicator()),

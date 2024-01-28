@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -14,6 +14,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/features/payment/widgets/offline_payment_button.dart';
 import 'package:sixam_mart/features/checkout/widgets/payment_button_new.dart';
+
 class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isCashOnDeliveryActive;
   final bool isDigitalPaymentActive;
@@ -44,7 +45,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
       if(walletBalance < widget.totalPrice){
         canSelectWallet = false;
       }
-      if(Get.find<OrderController>().isPartialPay){
+      if(Get.find<CheckoutController>().isPartialPay){
         notHideWallet = false;
         if(Get.find<SplashController>().configModel!.partialPaymentMethod! == 'cod'){
           notHideCod = true;
@@ -101,8 +102,8 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
           Flexible(
             child: SingleChildScrollView(
-              child: GetBuilder<OrderController>(
-                builder: (orderController) {
+              child: GetBuilder<CheckoutController>(
+                builder: (checkoutController) {
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -125,9 +126,9 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           child: PaymentButtonNew(
                             icon: Images.codIcon,
                             title: 'cash_on_delivery'.tr,
-                            isSelected: orderController.paymentMethodIndex == 0,
+                            isSelected: checkoutController.paymentMethodIndex == 0,
                             onTap: () {
-                              orderController.setPaymentMethod(0);
+                              checkoutController.setPaymentMethod(0);
                             },
                           ),
                         ) : const SizedBox(),
@@ -137,11 +138,11 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           child: PaymentButtonNew(
                             icon: Images.partialWallet,
                             title: 'pay_via_wallet'.tr,
-                            isSelected: orderController.paymentMethodIndex == 1,
+                            isSelected: checkoutController.paymentMethodIndex == 1,
                             onTap: () {
                               if(canSelectWallet) {
-                                orderController.setPaymentMethod(1);
-                              } else if(orderController.isPartialPay){
+                                checkoutController.setPaymentMethod(1);
+                              } else if(checkoutController.isPartialPay){
                                 showCustomSnackBar('you_can_not_user_wallet_in_partial_payment'.tr);
                                 Get.back();
                               } else{
@@ -170,11 +171,11 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
                           padding: EdgeInsets.zero,
                           itemCount: Get.find<SplashController>().configModel!.activePaymentMethodList!.length,
                           itemBuilder: (context, index) {
-                            bool isSelected = orderController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == orderController.digitalPaymentName;
+                            bool isSelected = checkoutController.paymentMethodIndex == 2 && Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay! == checkoutController.digitalPaymentName;
                           return InkWell(
                             onTap: (){
-                              orderController.setPaymentMethod(2);
-                              orderController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
+                              checkoutController.setPaymentMethod(2);
+                              checkoutController.changeDigitalPaymentName(Get.find<SplashController>().configModel!.activePaymentMethodList![index].getWay!);
                             },
                             child: Container(
                               decoration: BoxDecoration(
@@ -215,13 +216,13 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
 
 
                       OfflinePaymentButton(
-                        isSelected: orderController.paymentMethodIndex == 3,
-                        offlineMethodList: orderController.offlineMethodList!,
+                        isSelected: checkoutController.paymentMethodIndex == 3,
+                        offlineMethodList: checkoutController.offlineMethodList,
                         isOfflinePaymentActive: widget.isOfflinePaymentActive,
                         onTap: () {
-                          orderController.setPaymentMethod(3);
+                          checkoutController.setPaymentMethod(3);
                         },
-                        orderController: orderController, tooltipController: tooltipController,
+                        checkoutController: checkoutController, tooltipController: tooltipController,
                       ),
                     ],
                   );

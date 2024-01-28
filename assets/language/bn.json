@@ -1136,7 +1136,8 @@
   "or" : "অথবা",
   "add_custom_note" : "কাস্টম নোট যোগ করুন",
   "please_maintain_the_hygine" : "দয়া করে স্বাস্থ্যসম্মত রাখুন",
-  "sender_info" : "Sender Info",
-  "receiver_info" : "Receiver Info",
-  "pickup_location" : "Pickup Location"
+  "sender_info": "প্রেরকের তথ্য",
+  "receiver_info": "প্রাপকের তথ্য",
+  "pickup_location": "অবতরণ স্থান",
+  "what_are_you_wish_to_send": "আপনি কি পাঠাতে চান?"
 }

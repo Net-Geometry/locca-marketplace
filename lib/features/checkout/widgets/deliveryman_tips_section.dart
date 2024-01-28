@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -13,6 +13,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/features/checkout/widgets/tips_widget.dart';
+
 class DeliveryManTipsSection extends StatefulWidget {
   final bool takeAway;
   final JustTheController tooltipController3;
@@ -31,8 +32,8 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
   @override
   Widget build(BuildContext context) {
     double total = widget.totalPrice;
-    return GetBuilder<OrderController>(
-      builder: (orderController) {
+    return GetBuilder<CheckoutController>(
+      builder: (checkoutController) {
         return Column(
           children: [
             (!widget.takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
@@ -66,9 +67,9 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 SizedBox(
-                  height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField
+                  height: (checkoutController.selectedTips == AppConstants.tips.length-1) && checkoutController.canShowTipsField
                       ? 0 : ResponsiveHelper.isDesktop(context) ? 80 : 60,
-                  child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField
+                  child: (checkoutController.selectedTips == AppConstants.tips.length-1) && checkoutController.canShowTipsField
                   ? const SizedBox() : ListView.builder(
                     scrollDirection: Axis.horizontal,
                     shrinkWrap: true,
@@ -77,22 +78,22 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                     itemBuilder: (context, index) {
                       return TipsWidget(
                         title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
-                        isSelected: orderController.selectedTips == index,
-                        isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
+                        isSelected: checkoutController.selectedTips == index,
+                        isSuggested: index != 0 && AppConstants.tips[index] == checkoutController.mostDmTipAmount.toString(),
                         onTap: () async {
-                          total = total - orderController.tips;
-                          orderController.updateTips(index);
-                          if(orderController.selectedTips != AppConstants.tips.length-1) {
-                            orderController.addTips(double.parse(AppConstants.tips[index]));
+                          total = total - checkoutController.tips;
+                          checkoutController.updateTips(index);
+                          if(checkoutController.selectedTips != AppConstants.tips.length-1) {
+                            checkoutController.addTips(double.parse(AppConstants.tips[index]));
                           }
-                          if(orderController.selectedTips == AppConstants.tips.length-1) {
-                            orderController.showTipsField();
+                          if(checkoutController.selectedTips == AppConstants.tips.length-1) {
+                            checkoutController.showTipsField();
                           }
-                          orderController.tipController.text = orderController.tips.toString();
+                          checkoutController.tipController.text = checkoutController.tips.toString();
 
-                          if(orderController.isPartialPay || orderController.paymentMethodIndex == 1) {
+                          if(checkoutController.isPartialPay || checkoutController.paymentMethodIndex == 1) {
 
-                            orderController.checkBalanceStatus((total + orderController.tips), 0);
+                            checkoutController.checkBalanceStatus((total + checkoutController.tips), 0);
                           }
 
                         },
@@ -100,15 +101,15 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                     },
                   ),
                 ),
-                SizedBox(height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
+                SizedBox(height: (checkoutController.selectedTips == AppConstants.tips.length-1) && checkoutController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
 
-                orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
-                  onTap: () => orderController.toggleDmTipSave(),
+                checkoutController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
+                  onTap: () => checkoutController.toggleDmTipSave(),
                   leading: Checkbox(
                     visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
                     activeColor: Theme.of(context).primaryColor,
-                    value: orderController.isDmTipSave,
-                    onChanged: (bool? isChecked) => orderController.toggleDmTipSave(),
+                    value: checkoutController.isDmTipSave,
+                    onChanged: (bool? isChecked) => checkoutController.toggleDmTipSave(),
                   ),
                   title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
                   contentPadding: EdgeInsets.zero,
@@ -116,13 +117,13 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                   dense: true,
                   horizontalTitleGap: 0,
                 ),
-                SizedBox(height: orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
+                SizedBox(height: checkoutController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
 
-                orderController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+                checkoutController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
                   Expanded(
                     child: CustomTextField(
                       titleText: 'enter_amount'.tr,
-                      controller: orderController.tipController,
+                      controller: checkoutController.tipController,
                       inputAction: TextInputAction.done,
                       inputType: TextInputType.number,
                       onChanged: (String value) async {
@@ -130,18 +131,18 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                           try {
                             if(double.parse(value) >= 0){
                               if(AuthHelper.isLoggedIn()) {
-                                total = total - orderController.tips;
-                                await orderController.addTips(double.parse(value));
-                                total = total + orderController.tips;
+                                total = total - checkoutController.tips;
+                                await checkoutController.addTips(double.parse(value));
+                                total = total + checkoutController.tips;
                                 widget.onTotalChange(total);
-                                if(Get.find<UserController>().userInfoModel!.walletBalance! < total && orderController.paymentMethodIndex == 1){
-                                  orderController.checkBalanceStatus(total, 0);
+                                if(Get.find<UserController>().userInfoModel!.walletBalance! < total && checkoutController.paymentMethodIndex == 1){
+                                  checkoutController.checkBalanceStatus(total, 0);
                                   canCheckSmall = true;
-                                } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && orderController.isPartialPay){
-                                  orderController.checkBalanceStatus(total, 0);
+                                } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && checkoutController.isPartialPay){
+                                  checkoutController.checkBalanceStatus(total, 0);
                                 }
                               } else {
-                                orderController.addTips(double.parse(value));
+                                checkoutController.addTips(double.parse(value));
                               }
 
                             }else{
@@ -149,12 +150,12 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                             }
                           }catch(e) {
                             showCustomSnackBar('invalid_input'.tr);
-                            orderController.addTips(0.0);
-                            orderController.tipController.text = orderController.tipController.text.substring(0, orderController.tipController.text.length-1);
-                            orderController.tipController.selection = TextSelection.collapsed(offset: orderController.tipController.text.length);
+                            checkoutController.addTips(0.0);
+                            checkoutController.tipController.text = checkoutController.tipController.text.substring(0, checkoutController.tipController.text.length-1);
+                            checkoutController.tipController.selection = TextSelection.collapsed(offset: checkoutController.tipController.text.length);
                           }
                         }else {
-                          orderController.addTips(0.0);
+                          checkoutController.addTips(0.0);
                         }
                       },
 
@@ -164,10 +165,10 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
 
                   InkWell(
                     onTap: () {
-                      orderController.updateTips(0);
-                      orderController.showTipsField();
-                      if(orderController.isPartialPay) {
-                        orderController.changePartialPayment();
+                      checkoutController.updateTips(0);
+                      checkoutController.showTipsField();
+                      if(checkoutController.isPartialPay) {
+                        checkoutController.changePartialPayment();
                       }
                     },
                     child: Container(

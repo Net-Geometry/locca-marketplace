@@ -1136,7 +1136,8 @@
   "or" : "أو",
   "add_custom_note" : "إضافة ملاحظة مخصصة",
   "please_maintain_the_hygine" : "يرجى الحفاظ على النظافة",
-  "sender_info" : "Sender Info",
-  "receiver_info" : "Receiver Info",
-  "pickup_location" : "Pickup Location"
+  "sender_info": "معلومات المرسل",
+  "receiver_info": "معلومات الريسيفر",
+  "pickup_location": "موقع الاستلام",
+  "what_are_you_wish_to_send": "ما الذي ترغب في إرساله؟"
 }
