@@ -4,12 +4,12 @@ import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -373,39 +373,6 @@ class CheckoutHelper {
     }
     orderAmount = (price + variationPrice - discount) + addOns - couponDiscount;
     return PriceConverter.toFixed(orderAmount);
-  }
-
-  static double calculateParcelDeliveryCharge({required ParcelController parcelController, required ParcelCategoryModel parcelCategory, required int zoneId}) {
-    double charge = 0;
-    ZoneData? zoneData;
-    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      if(zData.id == zoneId) {
-        zoneData = zData;
-      }
-    }
-
-    if(parcelController.distance != -1 && parcelController.extraCharge != null) {
-      double parcelPerKmShippingCharge = parcelCategory.parcelPerKmShippingCharge! > 0
-          ? parcelCategory.parcelPerKmShippingCharge!
-          : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
-      double parcelMinimumShippingCharge = parcelCategory.parcelMinimumShippingCharge! > 0
-          ? parcelCategory.parcelMinimumShippingCharge!
-          : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
-      charge = parcelController.distance! * parcelPerKmShippingCharge;
-      if (charge < parcelMinimumShippingCharge) {
-        charge = parcelMinimumShippingCharge;
-      }
-
-      if (parcelController.extraCharge != null) {
-        charge = charge + parcelController.extraCharge!;
-      }
-
-      if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {
-        charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
-      }
-    }
-
-    return PriceConverter.toFixed(charge);
   }
 
 }

@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -42,10 +44,10 @@ class ParcelViewWidget extends StatelessWidget {
 
     return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<LocationController>(builder: (locationController) {
         return GetBuilder<ParcelController>(builder: (parcelController) {
-          List<DropdownItem<int>> senderAddressList = parcelController.getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: true);
-          List<DropdownItem<int>> receiverAddressList = parcelController.getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: false);
-          List<AddressModel> senderAddress = parcelController.getAddressList(addressList: locationController.addressList, isSender: true);
-          List<AddressModel> receiverAddress = parcelController.getAddressList(addressList: locationController.addressList, isSender: false);
+          List<DropdownItem<int>> senderAddressList = _getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<DropdownItem<int>> receiverAddressList = _getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<AddressModel> senderAddress = _getAddressList(addressList: locationController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<AddressModel> receiverAddress = _getAddressList(addressList: locationController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
 
           return SingleChildScrollView(
               controller: ScrollController(),
@@ -285,5 +287,58 @@ class ParcelViewWidget extends StatelessWidget {
       }
     ),
     );
+  }
+
+  List<DropdownItem<int>> _getDropdownAddressList({required BuildContext context, required List<AddressModel>? addressList, required bool isSender, required AddressModel? pickupAddress, required AddressModel? destinationAddress}) {
+    List<DropdownItem<int>> dropDownAddressList = [];
+
+    if(isSender) {
+      dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+        width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
+        child: AddressWidget(
+          address: pickupAddress,
+          fromAddress: false, fromCheckout: true,
+        ),
+      )));
+    } else {
+      dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
+        width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
+        child: AddressWidget(
+          address: destinationAddress ?? AddressHelper.getUserAddress(),
+          fromAddress: false, fromCheckout: true,
+        ),
+      )));
+    }
+
+    if(addressList != null && AuthHelper.isLoggedIn()) {
+      for(int index=0; index<addressList.length; index++) {
+
+        dropDownAddressList.add(DropdownItem<int>(value: index + 1, child: SizedBox(
+          width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth-50 : context.width-50,
+          child: AddressWidget(
+            address: addressList[index],
+            fromAddress: false, fromCheckout: true,
+          ),
+        )));
+      }
+    }
+    return dropDownAddressList;
+  }
+
+  List<AddressModel> _getAddressList({required List<AddressModel>? addressList, required bool isSender, required AddressModel? pickupAddress, required AddressModel? destinationAddress}) {
+    List<AddressModel> address = [];
+
+    if(isSender) {
+      address.add(pickupAddress!);
+    } else if(!isSender) {
+      address.add(destinationAddress ?? AddressHelper.getUserAddress()!);
+    }
+
+    if(addressList != null && AuthHelper.isLoggedIn()) {
+      for(int index=0; index<addressList.length; index++) {
+        address.add(addressList[index]);
+      }
+    }
+    return address;
   }
 }

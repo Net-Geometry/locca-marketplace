@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/features/checkout/widgets/offline_payment_button.dart';
+import 'package:sixam_mart/features/payment/widgets/offline_payment_button.dart';
 import 'package:sixam_mart/features/checkout/widgets/payment_button_new.dart';
 class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isCashOnDeliveryActive;

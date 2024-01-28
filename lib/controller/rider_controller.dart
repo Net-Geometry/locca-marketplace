@@ -10,7 +10,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
-import 'package:sixam_mart/data/model/response/place_details_model.dart';
+import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dart';
 import 'package:sixam_mart/data/model/response/rider_model.dart';
 import 'package:sixam_mart/data/model/response/trip_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';

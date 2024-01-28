@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
-import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
@@ -282,7 +282,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 
-    if(Get.find<ParcelController>().pickupAddress == null) {
+    if(parcelController.pickupAddress == null) {
       showCustomSnackBar('select_pickup_address'.tr);
       _tabController!.animateTo(0);
     } else if(_senderNameController.text.isEmpty){
@@ -296,22 +296,22 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       _tabController!.animateTo(0);
     } else{
       AddressModel pickup = AddressModel(
-        address: Get.find<ParcelController>().pickupAddress!.address,
-        additionalAddress: Get.find<ParcelController>().pickupAddress!.additionalAddress,
-        addressType: Get.find<ParcelController>().pickupAddress!.addressType,
+        address: parcelController.pickupAddress!.address,
+        additionalAddress: parcelController.pickupAddress!.additionalAddress,
+        addressType: parcelController.pickupAddress!.addressType,
         contactPersonName: _senderNameController.text.trim(),
         contactPersonNumber: numberWithCountryCode,
-        latitude: Get.find<ParcelController>().pickupAddress!.latitude,
-        longitude: Get.find<ParcelController>().pickupAddress!.longitude,
-        method: Get.find<ParcelController>().pickupAddress!.method,
+        latitude: parcelController.pickupAddress!.latitude,
+        longitude: parcelController.pickupAddress!.longitude,
+        method: parcelController.pickupAddress!.method,
         zoneId: parcelController.pickupAddress!.zoneId,
-        id: Get.find<ParcelController>().pickupAddress!.id,
-        zoneIds: Get.find<ParcelController>().pickupAddress!.zoneIds,
+        id: parcelController.pickupAddress!.id,
+        zoneIds: parcelController.pickupAddress!.zoneIds,
         streetNumber: _senderStreetNumberController.text.trim(),
         house: _senderHouseController.text.trim(),
         floor: _senderFloorController.text.trim(),
       );
-      Get.find<ParcelController>().setPickupAddress(pickup, true);
+      parcelController.setPickupAddress(pickup, true);
       _tabController!.animateTo(1);
     }
   }

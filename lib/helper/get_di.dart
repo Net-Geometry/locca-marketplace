@@ -69,6 +69,11 @@ import 'package:sixam_mart/features/checkout/domain/repositories/checkout_reposi
 import 'package:sixam_mart/features/checkout/domain/repositories/checkout_repository_interface.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service.dart';
 import 'package:sixam_mart/features/checkout/domain/services/checkout_service_interface.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository.dart';
+import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository_interface.dart';
+import 'package:sixam_mart/features/parcel/domain/services/parcel_service.dart';
+import 'package:sixam_mart/features/parcel/domain/services/parcel_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:flutter/services.dart';
@@ -124,6 +129,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => storeRegistrationRepositoryInterface);
   StoreRegistrationServiceInterface storeRegistrationServiceInterface = StoreRegistrationService(deliverymanRegistrationRepositoryInterface: Get.find(), storeRegistrationRepoInterface: Get.find());
   Get.lazyPut(() => storeRegistrationServiceInterface);
+  ParcelRepositoryInterface parcelRepositoryInterface = ParcelRepository(apiClient: Get.find());
+  Get.lazyPut(() => parcelRepositoryInterface);
+  ParcelServiceInterface parcelServiceInterface = ParcelService(parcelRepositoryInterface: Get.find(), checkoutRepositoryInterface: Get.find());
+  Get.lazyPut(() => parcelServiceInterface);
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -146,7 +155,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => OrderController(orderRepo: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => CampaignController(campaignRepo: Get.find()));
-  Get.lazyPut(() => ParcelController(parcelRepo: Get.find()));
+  Get.lazyPut(() => ParcelController(parcelServiceInterface: Get.find()));
   Get.lazyPut(() => WalletController(walletRepo: Get.find()));
   Get.lazyPut(() => ChatController(chatRepo: Get.find()));
   Get.lazyPut(() => RiderController(riderRepo: Get.find()));

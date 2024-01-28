@@ -6,6 +6,7 @@ import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
 import 'package:sixam_mart/features/payment/domain/models/offline_method_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -203,7 +204,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
             String? orderId = '';
             if(widget.forParcel) {
-              orderId = await Get.find<OrderController>().placeOrder(
+              orderId = await Get.find<ParcelController>().placeOrder(
                   widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart,
                   widget.isCashOnDeliveryActive, isOfflinePay: true, forParcel: widget.forParcel);
             } else {

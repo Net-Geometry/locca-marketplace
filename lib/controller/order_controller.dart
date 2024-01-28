@@ -527,77 +527,77 @@ class OrderController extends GetxController implements GetxService {
     return _responseModel;
   }
 
-  Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, {bool forParcel = false, bool isOfflinePay = false}) async {
-    _isLoading = true;
-    update();
-    String orderID = '';
-    Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment );
-    _isLoading = false;
-    if (response.statusCode == 200) {
-      String? message = response.body['message'];
-      orderID = response.body['order_id'].toString();
-      if(!isOfflinePay) {
-        if(forParcel) {
-          parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
-        } else {
-          callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
-        }
-      } else {
-        Get.find<CartController>().getCartDataOnline();
-      }
-      _orderAttachment = null;
-      _rawAttachment = null;
-      if (kDebugMode) {
-        print('-------- Order placed successfully $orderID ----------');
-      }
-    } else {
-      if(!isOfflinePay) {
-        if(forParcel){
-          parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
-        } else {
-          callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
-        }
-      } else {
-        showCustomSnackBar(response.statusText);
-      }
-    }
-    update();
+  // Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, {bool forParcel = false, bool isOfflinePay = false}) async {
+  //   _isLoading = true;
+  //   update();
+  //   String orderID = '';
+  //   Response response = await orderRepo.placeOrder(placeOrderBody, _orderAttachment );
+  //   _isLoading = false;
+  //   if (response.statusCode == 200) {
+  //     String? message = response.body['message'];
+  //     orderID = response.body['order_id'].toString();
+  //     if(!isOfflinePay) {
+  //       if(forParcel) {
+  //         parcelCallback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
+  //       } else {
+  //         callback(true, message, orderID, zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber!);
+  //       }
+  //     } else {
+  //       Get.find<CartController>().getCartDataOnline();
+  //     }
+  //     _orderAttachment = null;
+  //     _rawAttachment = null;
+  //     if (kDebugMode) {
+  //       print('-------- Order placed successfully $orderID ----------');
+  //     }
+  //   } else {
+  //     if(!isOfflinePay) {
+  //       if(forParcel){
+  //         parcelCallback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
+  //       } else {
+  //         callback(false, response.statusText, '-1', zoneID, amount, maximumCodOrderAmount, fromCart, isCashOnDeliveryActive, placeOrderBody.contactPersonNumber);
+  //       }
+  //     } else {
+  //       showCustomSnackBar(response.statusText);
+  //     }
+  //   }
+  //   update();
+  //
+  //   return orderID;
+  // }
 
-    return orderID;
-  }
-
-  Future<void> parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) async {
-    Get.find<ParcelController>().startLoader(false);
-    if(isSuccess) {
-      if(Get.find<OrderController>().isDmTipSave){
-        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
-      }
-      Get.find<OrderController>().setGuestAddress(null);
-      if(Get.find<ParcelController>().paymentIndex == 2) {
-        if(GetPlatform.isWeb) {
-          // Get.back();
-          await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
-          String? hostname = html.window.location.hostname;
-          String protocol = html.window.location.protocol;
-          print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${AuthHelper.getGuestId()}');
-          String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? AuthHelper.getGuestId()}'
-              '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
-          html.window.open(selectedUrl,"_self");
-        } else{
-          Get.offNamed(RouteHelper.getPaymentRoute(
-            orderID, Get.find<UserController>().userInfoModel?.id ?? 0, 'parcel', orderAmount, isCashOnDeliveryActive,
-            Get.find<ParcelController>().digitalPaymentName, guestId: AuthHelper.getGuestId(),
-            contactNumber: contactNumber,
-          ));
-        }
-      }else {
-        Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
-      }
-      Get.find<OrderController>().updateTips(0, notify: false);
-    }else {
-      showCustomSnackBar(message);
-    }
-  }
+  // Future<void> parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) async {
+  //   Get.find<ParcelController>().startLoader(false);
+  //   if(isSuccess) {
+  //     if(Get.find<OrderController>().isDmTipSave){
+  //       Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
+  //     }
+  //     Get.find<OrderController>().setGuestAddress(null);
+  //     if(Get.find<ParcelController>().paymentIndex == 2) {
+  //       if(GetPlatform.isWeb) {
+  //         // Get.back();
+  //         await Get.find<AuthController>().saveGuestNumber(contactNumber ?? '');
+  //         String? hostname = html.window.location.hostname;
+  //         String protocol = html.window.location.protocol;
+  //         print('===customer id: ${Get.find<UserController>().userInfoModel?.id} /// guest id: ${AuthHelper.getGuestId()}');
+  //         String selectedUrl = '${AppConstants.baseUrl}/payment-mobile?order_id=$orderID&&customer_id=${Get.find<UserController>().userInfoModel?.id ?? AuthHelper.getGuestId()}'
+  //             '&payment_method=${Get.find<ParcelController>().digitalPaymentName}&payment_platform=web&&callback=$protocol//$hostname${RouteHelper.orderSuccess}?id=$orderID&status=';
+  //         html.window.open(selectedUrl,"_self");
+  //       } else{
+  //         Get.offNamed(RouteHelper.getPaymentRoute(
+  //           orderID, Get.find<UserController>().userInfoModel?.id ?? 0, 'parcel', orderAmount, isCashOnDeliveryActive,
+  //           Get.find<ParcelController>().digitalPaymentName, guestId: AuthHelper.getGuestId(),
+  //           contactNumber: contactNumber,
+  //         ));
+  //       }
+  //     }else {
+  //       Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
+  //     }
+  //     Get.find<OrderController>().updateTips(0, notify: false);
+  //   }else {
+  //     showCustomSnackBar(message);
+  //   }
+  // }
 
   void callback(
       bool isSuccess, String? message, String orderID, int? zoneID, double amount,

@@ -7,7 +7,8 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class BadWeatherWidget extends StatefulWidget {
-  const BadWeatherWidget({Key? key}) : super(key: key);
+  final bool inParcel;
+  const BadWeatherWidget({Key? key, this.inParcel = false}) : super(key: key);
 
   @override
   State<BadWeatherWidget> createState() => _BadWeatherWidgetState();
@@ -47,7 +48,7 @@ class _BadWeatherWidgetState extends State<BadWeatherWidget> {
         color: Theme.of(context).primaryColor.withOpacity(0.7),
       ),
       padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeSmall),
-      margin: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
+      margin: EdgeInsets.symmetric(horizontal: ResponsiveHelper.isDesktop(context) ? 0 : widget.inParcel ? 0 : Dimensions.paddingSizeDefault, vertical: Dimensions.paddingSizeLarge),
       child: Row(
         children: [
           Image.asset(Images.weather, height: 50, width: 50),

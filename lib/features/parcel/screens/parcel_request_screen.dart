@@ -5,14 +5,15 @@ import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/address_model.dart';
-import 'package:sixam_mart/data/model/response/parcel_category_model.dart';
+import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/checkout_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -31,7 +32,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 import 'package:sixam_mart/features/checkout/widgets/condition_check_box.dart';
-import 'package:sixam_mart/features/checkout/widgets/offline_payment_button.dart';
+import 'package:sixam_mart/features/payment/widgets/offline_payment_button.dart';
 import 'package:sixam_mart/features/checkout/widgets/payment_button.dart';
 import 'package:sixam_mart/features/checkout/widgets/tips_widget.dart';
 import 'package:sixam_mart/features/parcel/widgets/card_widget.dart';
@@ -67,14 +68,14 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
     print('=====lll===> ${widget.pickedUpAddress.zoneId}');
 
-    Get.find<OrderController>().getOfflineMethodList();
-    Get.find<OrderController>().getDmTipMostTapped();
+    Get.find<ParcelController>().getOfflineMethodList();
+    Get.find<ParcelController>().getDmTipMostTapped();
     Get.find<ParcelController>().setPaymentIndex(-1, false);
     Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
     Get.find<ParcelController>().setPayerIndex(0, false);
     Get.find<ParcelController>().startLoader(false, canUpdate: false);
-      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!){
-        if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
+      for(ZoneData zData in AddressHelper.getUserAddress()!.zoneData!){
+        if(zData.id == AddressHelper.getUserAddress()!.zoneId){
           _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
           _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
 
@@ -83,7 +84,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       if (Get.find<UserController>().userInfoModel == null && _isLoggedIn) {
         Get.find<UserController>().getUserInfo();
       }
-      Get.find<OrderController>().updateTips(
+      Get.find<ParcelController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
 
@@ -110,10 +111,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
               bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress())*/;
 
-
               if(parcelController.distance != -1 && parcelController.extraCharge != null) {
-                charge = CheckoutHelper.calculateParcelDeliveryCharge(parcelController: parcelController, parcelCategory: widget.parcelCategory, zoneId: widget.pickedUpAddress.zoneId!);
-                dmTips = orderController.tips;
+                charge = _calculateParcelDeliveryCharge(parcelController: parcelController, parcelCategory: widget.parcelCategory, zoneId: widget.pickedUpAddress.zoneId!);
+                dmTips = parcelController.tips;
                 total = charge + dmTips + additionalCharge;
               }
 
@@ -270,113 +270,111 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                     ),
                     const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                    (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ?
-                    GetBuilder<OrderController>(builder: (orderController) {
-                        return Container(
-                          color: Theme.of(context).cardColor,
-                          padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
-                          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Container(
+                      color: Theme.of(context).cardColor,
+                      padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge, horizontal: Dimensions.paddingSizeSmall),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                            Text('delivery_man_tips'.tr, style: robotoMedium),
-                            const SizedBox(height: Dimensions.paddingSizeSmall),
+                        Text('delivery_man_tips'.tr, style: robotoMedium),
+                        const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                            SizedBox(
-                              height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? 0 : 60,
-                              child: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? const SizedBox() : ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                shrinkWrap: true,
-                                physics: const BouncingScrollPhysics(),
-                                itemCount: AppConstants.tips.length,
-                                itemBuilder: (context, index) {
-                                  return TipsWidget(
-                                    title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1) ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true) : AppConstants.tips[index].tr,
-                                    isSelected: orderController.selectedTips == index,
-                                    isSuggested: index != 0 && AppConstants.tips[index] == orderController.mostDmTipAmount.toString(),
-                                    onTap: () {
-                                      orderController.updateTips(index);
-                                      if(orderController.selectedTips != 0 && orderController.selectedTips != AppConstants.tips.length-1){
-                                        orderController.addTips(double.parse(AppConstants.tips[index]));
-                                      }
-                                      if(orderController.selectedTips == AppConstants.tips.length-1){
-                                        orderController.showTipsField();
-                                      }
-                                      _tipController.text = orderController.tips.toString();
-                                    },
-                                  );
+                        SizedBox(
+                          height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? 0 : 60,
+                          child: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? const SizedBox() : ListView.builder(
+                            scrollDirection: Axis.horizontal,
+                            shrinkWrap: true,
+                            physics: const BouncingScrollPhysics(),
+                            itemCount: AppConstants.tips.length,
+                            itemBuilder: (context, index) {
+                              return TipsWidget(
+                                title: AppConstants.tips[index] == '0' ? 'not_now'.tr : (index != AppConstants.tips.length -1)
+                                    ? PriceConverter.convertPrice(double.parse(AppConstants.tips[index].toString()), forDM: true)
+                                    : AppConstants.tips[index].tr,
+                                isSelected: parcelController.selectedTips == index,
+                                isSuggested: index != 0 && AppConstants.tips[index] == parcelController.mostDmTipAmount.toString(),
+                                onTap: () {
+                                  parcelController.updateTips(index);
+                                  if(parcelController.selectedTips != 0 && parcelController.selectedTips != AppConstants.tips.length-1){
+                                    parcelController.addTips(double.parse(AppConstants.tips[index]));
+                                  }
+                                  if(parcelController.selectedTips == AppConstants.tips.length-1){
+                                    parcelController.showTipsField();
+                                  }
+                                  _tipController.text = parcelController.tips.toString();
                                 },
-                              ),
+                              );
+                            },
+                          ),
+                        ),
+                        SizedBox(height: (parcelController.selectedTips == AppConstants.tips.length-1) && parcelController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
+
+                        parcelController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
+                          onTap: () => parcelController.toggleDmTipSave(),
+                          leading: Checkbox(
+                            visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                            activeColor: Theme.of(context).primaryColor,
+                            value: parcelController.isDmTipSave,
+                            onChanged: (bool? isChecked) => parcelController.toggleDmTipSave(),
+                          ),
+                          title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+                          contentPadding: EdgeInsets.zero,
+                          visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
+                          dense: true,
+                          horizontalTitleGap: 0,
+                        ),
+                        SizedBox(height: parcelController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
+
+                        parcelController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
+                          Expanded(
+                            child: CustomTextField(
+                              titleText: 'enter_amount'.tr,
+                              controller: _tipController,
+                              inputAction: TextInputAction.done,
+                              inputType: TextInputType.number,
+                              onSubmit: (value) {
+                                if(value.isNotEmpty){
+                                  if(double.parse(value) >= 0) {
+                                    parcelController.addTips(double.parse(value));
+                                  }else {
+                                    showCustomSnackBar('tips_can_not_be_negative'.tr);
+                                  }
+                                }else{
+                                  parcelController.addTips(0.0);
+                                }
+                              },
+                              onChanged: (String value) {
+                                if(value.isNotEmpty) {
+                                  if(double.parse(value) >= 0) {
+                                    parcelController.addTips(double.parse(value));
+                                  }else{
+                                    showCustomSnackBar('tips_can_not_be_negative'.tr);
+                                  }
+                                }else{
+                                  parcelController.addTips(0.0);
+                                }
+                              },
                             ),
-                            SizedBox(height: (orderController.selectedTips == AppConstants.tips.length-1) && orderController.canShowTipsField ? Dimensions.paddingSizeExtraSmall : 0),
+                          ),
+                          const SizedBox(width: Dimensions.paddingSizeSmall),
 
-                            orderController.selectedTips == AppConstants.tips.length-1 ? const SizedBox() : ListTile(
-                              onTap: () => orderController.toggleDmTipSave(),
-                              leading: Checkbox(
-                                visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
-                                activeColor: Theme.of(context).primaryColor,
-                                value: orderController.isDmTipSave,
-                                onChanged: (bool? isChecked) => orderController.toggleDmTipSave(),
+                          InkWell(
+                            onTap: (){
+                              parcelController.updateTips(0);
+                              parcelController.showTipsField();
+                            },
+                            child: Container(
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Theme.of(context).primaryColor.withOpacity(0.5),
                               ),
-                              title: Text('save_for_later'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-                              contentPadding: EdgeInsets.zero,
-                              visualDensity: const VisualDensity(horizontal: 0, vertical: -4),
-                              dense: true,
-                              horizontalTitleGap: 0,
+                              padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                              child: const Icon(Icons.clear),
                             ),
-                            SizedBox(height: orderController.selectedTips == AppConstants.tips.length-1 ? Dimensions.paddingSizeDefault : 0),
+                          ),
 
-                            orderController.selectedTips == AppConstants.tips.length-1 ? Row(children: [
-                              Expanded(
-                                child: CustomTextField(
-                                  titleText: 'enter_amount'.tr,
-                                  controller: _tipController,
-                                  inputAction: TextInputAction.done,
-                                  inputType: TextInputType.number,
-                                  onSubmit: (value) {
-                                    if(value.isNotEmpty){
-                                      if(double.parse(value) >= 0) {
-                                        orderController.addTips(double.parse(value));
-                                      }else {
-                                        showCustomSnackBar('tips_can_not_be_negative'.tr);
-                                      }
-                                    }else{
-                                      orderController.addTips(0.0);
-                                    }
-                                  },
-                                  onChanged: (String value) {
-                                    if(value.isNotEmpty) {
-                                      if(double.parse(value) >= 0) {
-                                        orderController.addTips(double.parse(value));
-                                      }else{
-                                        showCustomSnackBar('tips_can_not_be_negative'.tr);
-                                      }
-                                    }else{
-                                      orderController.addTips(0.0);
-                                    }
-                                  },
-                                ),
-                              ),
-                              const SizedBox(width: Dimensions.paddingSizeSmall),
+                        ]) : const SizedBox(),
 
-                              InkWell(
-                                onTap: (){
-                                  orderController.updateTips(0);
-                                  orderController.showTipsField();
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    shape: BoxShape.circle,
-                                    color: Theme.of(context).primaryColor.withOpacity(0.5),
-                                  ),
-                                  padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                  child: const Icon(Icons.clear),
-                                ),
-                              ),
-
-                            ]) : const SizedBox(),
-
-                          ]),
-                        );
-                      }
+                      ]),
                     ) : const SizedBox.shrink(),
                     SizedBox(height: (Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? Dimensions.paddingSizeExtraSmall : 0),
 
@@ -489,9 +487,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                     ]) : const SizedBox(),
 
-                    orderController.offlineMethodList != null && parcelController.payerIndex == 0 ? OfflinePaymentButton(
+                    parcelController.offlineMethodList != null && parcelController.payerIndex == 0 ? OfflinePaymentButton(
                       isSelected: parcelController.paymentIndex == 3,
-                      offlineMethodList: orderController.offlineMethodList!,
+                      offlineMethodList: parcelController.offlineMethodList!,
                       isOfflinePaymentActive: isOfflinePaymentActive,
                       onTap: () {
                         parcelController.setPaymentIndex(3, true);
@@ -575,7 +573,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
       onPressed: parcelController.acceptTerms ? () {
         if(parcelController.distance == -1) {
           showCustomSnackBar('delivery_fee_not_set_yet'.tr);
-        }else if(Get.find<OrderController>().tips < 0) {
+        }else if(parcelController.tips < 0) {
           showCustomSnackBar('tips_can_not_be_negative'.tr);
         }else if(parcelController.paymentIndex == -1) {
           showCustomSnackBar('please_select_payment_method_first'.tr);
@@ -604,12 +602,45 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
           if(parcelController.paymentIndex == 3) {
             Get.toNamed(RouteHelper.getOfflinePaymentScreen(placeOrderBody: placeOrderBody, zoneId: widget.pickedUpAddress.zoneId, total: charge, maxCodOrderAmount: 0, fromCart: false, isCodActive: false, forParcel: true));
           } else {
-            Get.find<ParcelController>().startLoader(true);
-            Get.find<OrderController>().placeOrder(placeOrderBody, widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
+            parcelController.startLoader(true);
+            parcelController.placeOrder(placeOrderBody, widget.pickedUpAddress.zoneId, 0, 0, false, false, forParcel: true);
           }
         }
       } : null,
     );
+  }
+
+  double _calculateParcelDeliveryCharge({required ParcelController parcelController, required ParcelCategoryModel parcelCategory, required int zoneId}) {
+    double charge = 0;
+    ZoneData? zoneData;
+    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      if(zData.id == zoneId) {
+        zoneData = zData;
+      }
+    }
+
+    if(parcelController.distance != -1 && parcelController.extraCharge != null) {
+      double parcelPerKmShippingCharge = parcelCategory.parcelPerKmShippingCharge! > 0
+          ? parcelCategory.parcelPerKmShippingCharge!
+          : Get.find<SplashController>().configModel!.parcelPerKmShippingCharge!;
+      double parcelMinimumShippingCharge = parcelCategory.parcelMinimumShippingCharge! > 0
+          ? parcelCategory.parcelMinimumShippingCharge!
+          : Get.find<SplashController>().configModel!.parcelMinimumShippingCharge!;
+      charge = parcelController.distance! * parcelPerKmShippingCharge;
+      if (charge < parcelMinimumShippingCharge) {
+        charge = parcelMinimumShippingCharge;
+      }
+
+      if (parcelController.extraCharge != null) {
+        charge = charge + parcelController.extraCharge!;
+      }
+
+      if (zoneData != null && zoneData.increaseDeliveryFeeStatus == 1) {
+        charge = charge + (charge * (zoneData.increaseDeliveryFee! / 100));
+      }
+    }
+
+    return PriceConverter.toFixed(charge);
   }
 
 }
