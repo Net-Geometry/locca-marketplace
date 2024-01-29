@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -120,6 +121,7 @@ class ParcelController extends GetxController implements GetxService {
 
   bool _isDmTipSave = false;
   bool get isDmTipSave => _isDmTipSave;
+
 
   void showTipsField(){
     _canShowTipsField = !_canShowTipsField;
@@ -267,12 +269,12 @@ class ParcelController extends GetxController implements GetxService {
 
   void getDistance(AddressModel pickedUpAddress, AddressModel destinationAddress) async {
     _distance = -1;
-    _distance = await Get.find<OrderController>().getDistanceInKM(
+    _distance = await Get.find<CheckoutController>().getDistanceInKM(
       LatLng(double.parse(pickedUpAddress.latitude!), double.parse(pickedUpAddress.longitude!)),
       LatLng(double.parse(destinationAddress.latitude!), double.parse(destinationAddress.longitude!)),
     );
 
-    _extraCharge = Get.find<OrderController>().extraCharge;
+    _extraCharge = Get.find<CheckoutController>().extraCharge;
 
     update();
   }
@@ -397,8 +399,8 @@ class ParcelController extends GetxController implements GetxService {
   Future<void> parcelCallback(bool isSuccess, String? message, String orderID, int? zoneID, double orderAmount, double? maxCodAmount, bool isCashOnDeliveryActive, String? contactNumber,) async {
     Get.find<ParcelController>().startLoader(false);
     if(isSuccess) {
-      if(Get.find<OrderController>().isDmTipSave){
-        Get.find<AuthController>().saveDmTipIndex(Get.find<OrderController>().selectedTips.toString());
+      if(isDmTipSave){
+        Get.find<AuthController>().saveDmTipIndex(selectedTips.toString());
       }
       Get.find<OrderController>().setGuestAddress(null);
       if(Get.find<ParcelController>().paymentIndex == 2) {
@@ -421,7 +423,7 @@ class ParcelController extends GetxController implements GetxService {
       }else {
         Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
       }
-      Get.find<OrderController>().updateTips(0, notify: false);
+      updateTips(0, notify: false);
     }else {
       showCustomSnackBar(message);
     }
