@@ -2,9 +2,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -32,7 +33,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
               child: Row(children: [
                 SizedBox(
                   width: 500,
-                  child: Get.find<LocationController>().getUserAddress() != null ? InkWell(
+                  child: AddressHelper.getUserAddressFromSharedPref() != null ? InkWell(
                     onTap: () => Get.find<LocationController>().navigateToLocationScreen('home'),
                     child: Padding(
                       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -40,14 +41,14 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                         return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             Icon(
-                              locationController.getUserAddress()!.addressType == 'home' ? Icons.home_filled
-                                  : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
+                              AddressHelper.getUserAddressFromSharedPref()!.addressType == 'home' ? Icons.home_filled
+                                  : AddressHelper.getUserAddressFromSharedPref()!.addressType == 'office' ? Icons.work : Icons.location_on,
                               size: 16, color: Theme.of(context).primaryColor,
                             ),
                             const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                             Text(
-                              '${locationController.getUserAddress()!.addressType!.tr}: ',
+                              '${AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr}: ',
                               style: robotoMedium.copyWith(
                                 color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeExtraSmall,
                               ),
@@ -56,7 +57,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
                             Flexible(
                               child: Text(
-                                locationController.getUserAddress()!.address!,
+                                AddressHelper.getUserAddressFromSharedPref()!.address!,
                                 style: robotoRegular.copyWith(
                                   color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
                                 ),

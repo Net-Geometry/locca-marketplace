@@ -3,10 +3,11 @@ import 'dart:async';
 import 'package:connectivity/connectivity.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -91,7 +92,7 @@ class SplashScreenState extends State<SplashScreen> {
             }else {
               if (AuthHelper.isLoggedIn()) {
                 Get.find<AuthController>().updateToken();
-                if (Get.find<LocationController>().getUserAddress() != null) {
+                if (AddressHelper.getUserAddressFromSharedPref() != null) {
                   if(Get.find<SplashController>().module != null) {
                     await Get.find<WishListController>().getWishList();
                   }
@@ -108,7 +109,7 @@ class SplashScreenState extends State<SplashScreen> {
                   }
                 } else {
                   if(AuthHelper.isGuestLoggedIn()) {
-                    if (Get.find<LocationController>().getUserAddress() != null) {
+                    if (AddressHelper.getUserAddressFromSharedPref() != null) {
                       Get.offNamed(RouteHelper.getInitialRoute(fromSplash: true));
                     } else {
                       Get.find<LocationController>().navigateToLocationScreen('splash', offNamed: true);
@@ -128,7 +129,7 @@ class SplashScreenState extends State<SplashScreen> {
   @override
   Widget build(BuildContext context) {
     Get.find<SplashController>().initSharedData();
-    if(Get.find<LocationController>().getUserAddress() != null && Get.find<LocationController>().getUserAddress()!.zoneIds == null) {
+    if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
       Get.find<AuthController>().clearSharedAddress();
     }
 

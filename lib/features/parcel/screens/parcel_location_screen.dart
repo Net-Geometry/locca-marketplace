@@ -2,13 +2,14 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_number/phone_number.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -57,16 +58,16 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     _countryDialCode = Get.find<AuthController>().getUserCountryCode().isNotEmpty ? Get.find<AuthController>().getUserCountryCode()
         : CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
 
-    Get.find<ParcelController>().setPickupAddress(Get.find<LocationController>().getUserAddress(), false);
-    Get.find<ParcelController>().setDestinationAddress(Get.find<LocationController>().getUserAddress(), notify: false);
+    Get.find<ParcelController>().setPickupAddress(AddressHelper.getUserAddressFromSharedPref(), false);
+    Get.find<ParcelController>().setDestinationAddress(AddressHelper.getUserAddressFromSharedPref(), notify: false);
     Get.find<ParcelController>().setIsPickedUp(true, false);
     Get.find<ParcelController>().setIsSender(true, false);
     Get.find<ParcelController>().setSenderAddressIndex(0, canUpdate: false);
     Get.find<ParcelController>().setReceiverAddressIndex(0, canUpdate: false);
     Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
     Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
-    if(AuthHelper.isLoggedIn() && Get.find<LocationController>().addressList == null) {
-      Get.find<LocationController>().getAddressList();
+    if(AuthHelper.isLoggedIn() && Get.find<AddressController>().addressList == null) {
+      Get.find<AddressController>().getAddressList();
     }
     if (AuthHelper.isLoggedIn()){
       if(Get.find<UserController>().userInfoModel == null){

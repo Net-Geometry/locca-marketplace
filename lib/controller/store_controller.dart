@@ -1,7 +1,8 @@
+import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
@@ -11,9 +12,10 @@ import 'package:sixam_mart/data/model/response/recommended_product_model.dart';
 import 'package:sixam_mart/data/model/response/store_banner_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
@@ -73,6 +75,14 @@ class StoreController extends GetxController implements GetxService {
   bool get isSearching => _isSearching;
   List<StoreBannerModel>? get  storeBanners => _storeBanners;
   List<Store>? get recommendedStoreList => _recommendedStoreList;
+
+  double getRestaurantDistance(LatLng storeLatLng){
+    double distance = 0;
+    distance = Geolocator.distanceBetween(storeLatLng.latitude, storeLatLng.longitude,
+        double.parse(AddressHelper.getUserAddressFromSharedPref()!.latitude!), double.parse(AddressHelper.getUserAddressFromSharedPref()!.longitude!)) / 1000;
+
+    return distance;
+  }
 
   String filteringUrl(String slug){
     List<String> routes = Get.currentRoute.split('?');
@@ -226,7 +236,7 @@ class StoreController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _featuredStoreList = [];
       List<Modules> moduleList = [];
-      for (ZoneData zone in Get.find<LocationController>().getUserAddress()!.zoneData ?? []) {
+      for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData ?? []) {
         for (Modules module in zone.modules ?? []) {
           moduleList.add(module);
         }
@@ -252,7 +262,7 @@ class StoreController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _visitAgainStoreList = [];
       List<Modules> moduleList = [];
-      for (ZoneData zone in Get.find<LocationController>().getUserAddress()!.zoneData ?? []) {
+      for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData ?? []) {
         for (Modules module in zone.modules ?? []) {
           moduleList.add(module);
         }
@@ -266,7 +276,6 @@ class StoreController extends GetxController implements GetxService {
           }
         }
       });
-      print('---------ss-------$_visitAgainStoreList');
     } else {
       ApiChecker.checkApi(response);
     }
@@ -306,8 +315,8 @@ class StoreController extends GetxController implements GetxService {
         if(!fromCart && slug.isEmpty){
           Get.find<CheckoutController>().getDistanceInKM(
             LatLng(
-              double.parse(Get.find<LocationController>().getUserAddress()!.latitude!),
-              double.parse(Get.find<LocationController>().getUserAddress()!.longitude!),
+              double.parse(AddressHelper.getUserAddressFromSharedPref()!.latitude!),
+              double.parse(AddressHelper.getUserAddressFromSharedPref()!.longitude!),
             ),
             LatLng(double.parse(_store!.latitude!), double.parse(_store!.longitude!)),
           );

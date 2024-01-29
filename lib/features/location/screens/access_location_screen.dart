@@ -3,9 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -41,7 +43,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
   void initState() {
     super.initState();
     if(AuthHelper.isLoggedIn()) {
-      Get.find<LocationController>().getAddressList();
+      Get.find<AddressController>().getAddressList();
     }
   }
 
@@ -79,9 +81,9 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
         backgroundColor: Theme.of(context).colorScheme.background,
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          child: GetBuilder<LocationController>(builder: (locationController) {
+          child: GetBuilder<AddressController>(builder: (locationController) {
             bool isLoggedIn = AuthHelper.isLoggedIn();
-            return (ResponsiveHelper.isDesktop(context) && locationController.getUserAddress() == null) ? WebLandingPage(
+            return (ResponsiveHelper.isDesktop(context) && AddressHelper.getUserAddressFromSharedPref() == null) ? WebLandingPage(
               fromSignUp: widget.fromSignUp, fromHome: widget.fromHome, route: widget.route,
             ) : isLoggedIn ? Column(children: [
               Expanded(child: SingleChildScrollView(
@@ -98,7 +100,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
                         onTap: () {
                           Get.dialog(const CustomLoader(), barrierDismissible: false);
                           AddressModel address = locationController.addressList![index];
-                          locationController.saveAddressAndNavigate(
+                          Get.find<LocationController>().saveAddressAndNavigate(
                             address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(context),
                           );
                         },
@@ -107,11 +109,11 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
                   ) : NoDataScreen(text: 'no_saved_address_found'.tr) : const Center(child: CircularProgressIndicator()),
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
-                  ResponsiveHelper.isDesktop(context) ? BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route) : const SizedBox(),
+                  ResponsiveHelper.isDesktop(context) ? BottomButton(fromSignUp: widget.fromSignUp, route: widget.route) : const SizedBox(),
 
                 ])),
               )),
-              ResponsiveHelper.isDesktop(context) ? const SizedBox() : BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+              ResponsiveHelper.isDesktop(context) ? const SizedBox() : BottomButton(fromSignUp: widget.fromSignUp, route: widget.route),
             ]) : Center(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               child: FooterView(child: SizedBox( width: 700,
@@ -129,7 +131,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
 
                     Padding(
                       padding: ResponsiveHelper.isWeb() ? EdgeInsets.zero : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                      child: BottomButton(locationController: locationController, fromSignUp: widget.fromSignUp, route: widget.route),
+                      child: BottomButton(fromSignUp: widget.fromSignUp, route: widget.route),
                     ),
               ]))),
             ));
@@ -141,10 +143,9 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
 }
 
 class BottomButton extends StatelessWidget {
-  final LocationController locationController;
   final bool fromSignUp;
   final String? route;
-  const BottomButton({Key? key, required this.locationController, required this.fromSignUp, required this.route}) : super(key: key);
+  const BottomButton({Key? key, required this.fromSignUp, required this.route}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {
@@ -156,9 +157,9 @@ class BottomButton extends StatelessWidget {
           Get.find<LocationController>().checkPermission(() async {
             Get.dialog(const CustomLoader(), barrierDismissible: false);
             AddressModel address = await Get.find<LocationController>().getCurrentLocation(true);
-            ZoneResponseModel response = await locationController.getZone(address.latitude, address.longitude, false);
+            ZoneResponseModel response = await Get.find<LocationController>().getZone(address.latitude, address.longitude, false);
             if(response.isSuccess) {
-              locationController.saveAddressAndNavigate(
+              Get.find<LocationController>().saveAddressAndNavigate(
                 address, fromSignUp, route, route != null, ResponsiveHelper.isDesktop(Get.context),
               );
             }else {

@@ -2,16 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
-import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -92,7 +90,7 @@ class CheckoutHelper {
     dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
       width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
       child: AddressWidget(
-        address: Get.find<LocationController>().getUserAddress(),
+        address: AddressHelper.getUserAddressFromSharedPref(),
         fromAddress: false, fromCheckout: true,
       ),
     )));
@@ -117,7 +115,7 @@ class CheckoutHelper {
   static List<AddressModel> getAddressList({required List<AddressModel>? addressList, required Store? store, }) {
     List<AddressModel> address = [];
 
-    address.add(Get.find<LocationController>().getUserAddress()!);
+    address.add(AddressHelper.getUserAddressFromSharedPref()!);
 
     if(addressList != null && store != null) {
       for(int index=0; index<addressList.length; index++) {
@@ -132,7 +130,7 @@ class CheckoutHelper {
   static Pivot? getModuleData({required Store? store}) {
     Pivot? moduleData;
     if(store != null) {
-      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id && m.pivot!.zoneId == store.zoneId) {
             moduleData = m.pivot;
@@ -147,7 +145,7 @@ class CheckoutHelper {
   static bool checkCODActive({required Store? store}) {
     bool isCashOnDeliveryActive = false;
     if(store != null){
-      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         if(zData.id ==  store.zoneId) {
           isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
         }
@@ -159,7 +157,7 @@ class CheckoutHelper {
   static bool checkDigitalPaymentActive({required Store? store}) {
     bool isDigitalPaymentActive = false;
     if(store != null){
-      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         if(zData.id ==  store.zoneId) {
           isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
         }

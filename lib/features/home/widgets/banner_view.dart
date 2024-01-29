@@ -1,16 +1,15 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
@@ -61,14 +60,14 @@ class BannerView extends StatelessWidget {
                         Get.find<ItemController>().navigateToItemPage(item, context);
                       }else if(bannerDataList[index] is Store) {
                         Store? store = bannerDataList[index];
-                        if(isFeatured && (Get.find<LocationController>().getUserAddress()!.zoneData != null && Get.find<LocationController>().getUserAddress()!.zoneData!.isNotEmpty)) {
+                        if(isFeatured && (AddressHelper.getUserAddressFromSharedPref()!.zoneData != null && AddressHelper.getUserAddressFromSharedPref()!.zoneData!.isNotEmpty)) {
                           for(ModuleModel module in Get.find<SplashController>().moduleList!) {
                             if(module.id == store!.moduleId) {
                               Get.find<SplashController>().setModule(module);
                               break;
                             }
                           }
-                          ZoneData zoneData = Get.find<LocationController>().getUserAddress()!.zoneData!.firstWhere((data) => data.id == store!.zoneId);
+                          ZoneData zoneData = AddressHelper.getUserAddressFromSharedPref()!.zoneData!.firstWhere((data) => data.id == store!.zoneId);
 
                           Modules module = zoneData.modules!.firstWhere((module) => module.id == store!.moduleId);
                           Get.find<SplashController>().setModule(ModuleModel(id: module.id, moduleName: module.moduleName, moduleType: module.moduleType, themeId: module.themeId, storesCount: module.storesCount));

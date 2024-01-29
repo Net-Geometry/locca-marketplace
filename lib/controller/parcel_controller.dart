@@ -3,7 +3,7 @@
 // import 'package:get/get.dart';
 // import 'package:google_maps_flutter/google_maps_flutter.dart';
 // import 'package:sixam_mart/common/widgets/address_widget.dart';
-// import 'package:sixam_mart/controller/location_controller.dart';
+// import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 // import 'package:sixam_mart/controller/order_controller.dart';
 // import 'package:sixam_mart/data/api/api_checker.dart';
 // import 'package:sixam_mart/data/model/response/address_model.dart';
@@ -145,13 +145,13 @@
 //         AddressModel address0 = AddressModel(
 //           address: address, addressType: 'others', latitude: placeDetails.result!.geometry!.location!.lat.toString(),
 //           longitude: placeDetails.result!.geometry!.location!.lng.toString(),
-//           contactPersonName: Get.find<LocationController>().getUserAddress()!.contactPersonName,
-//           contactPersonNumber: Get.find<LocationController>().getUserAddress()!.contactPersonNumber,
+//           contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+//           contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
 //         );
 //         ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
 //         if (response0.isSuccess) {
 //           bool inZone = false;
-//           for(int zoneId in Get.find<LocationController>().getUserAddress()!.zoneIds!) {
+//           for(int zoneId in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {
 //             if(response0.zoneIds.contains(zoneId)) {
 //               inZone = true;
 //               break;
@@ -312,7 +312,7 @@
 //       dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
 //         width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
 //         child: AddressWidget(
-//           address: _destinationAddress ?? Get.find<LocationController>().getUserAddress(),
+//           address: _destinationAddress ?? AddressHelper.getUserAddressFromSharedPref(),
 //           fromAddress: false, fromCheckout: true,
 //         ),
 //       )));
@@ -339,7 +339,7 @@
 //     if(isSender) {
 //       address.add(_pickupAddress!);
 //     } else if(!isSender) {
-//       address.add(_destinationAddress ?? Get.find<LocationController>().getUserAddress()!);
+//       address.add(_destinationAddress ?? AddressHelper.getUserAddressFromSharedPref()!);
 //     }
 //
 //     if(addressList != null && AuthHelper.isLoggedIn()) {

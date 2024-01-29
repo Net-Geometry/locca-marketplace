@@ -2,9 +2,10 @@ import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -42,12 +43,12 @@ class ParcelViewWidget extends StatelessWidget {
     bool isDesktop = ResponsiveHelper.isDesktop(context);
     String? countryDialCode;
 
-    return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<LocationController>(builder: (locationController) {
+    return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<AddressController>(builder: (addressController) {
         return GetBuilder<ParcelController>(builder: (parcelController) {
-          List<DropdownItem<int>> senderAddressList = _getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
-          List<DropdownItem<int>> receiverAddressList = _getDropdownAddressList(context: context, addressList: locationController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
-          List<AddressModel> senderAddress = _getAddressList(addressList: locationController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
-          List<AddressModel> receiverAddress = _getAddressList(addressList: locationController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<DropdownItem<int>> senderAddressList = _getDropdownAddressList(context: context, addressList: addressController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<DropdownItem<int>> receiverAddressList = _getDropdownAddressList(context: context, addressList: addressController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<AddressModel> senderAddress = _getAddressList(addressList: addressController.addressList, isSender: true, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
+          List<AddressModel> receiverAddress = _getAddressList(addressList: addressController.addressList, isSender: false, pickupAddress: parcelController.pickupAddress, destinationAddress: parcelController.destinationAddress);
 
           return SingleChildScrollView(
               controller: ScrollController(),
@@ -304,7 +305,7 @@ class ParcelViewWidget extends StatelessWidget {
       dropDownAddressList.add(DropdownItem<int>(value: 0, child: SizedBox(
         width: context.width > Dimensions.webMaxWidth ? Dimensions.webMaxWidth - 50 : context.width - 50,
         child: AddressWidget(
-          address: destinationAddress ?? AddressHelper.getUserAddress(),
+          address: destinationAddress ?? AddressHelper.getUserAddressFromSharedPref(),
           fromAddress: false, fromCheckout: true,
         ),
       )));
@@ -331,7 +332,7 @@ class ParcelViewWidget extends StatelessWidget {
     if(isSender) {
       address.add(pickupAddress!);
     } else if(!isSender) {
-      address.add(destinationAddress ?? AddressHelper.getUserAddress()!);
+      address.add(destinationAddress ?? AddressHelper.getUserAddressFromSharedPref()!);
     }
 
     if(addressList != null && AuthHelper.isLoggedIn()) {

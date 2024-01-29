@@ -1,6 +1,5 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
@@ -95,7 +94,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
                 scrollDirection: Axis.horizontal,
                 itemCount: storeList.length,
                 itemBuilder: (context, index){
-                  double distance = Get.find<LocationController>().getRestaurantDistance(
+                  double distance = Get.find<StoreController>().getRestaurantDistance(
                     LatLng(double.parse(storeList[index].latitude!), double.parse(storeList[index].longitude!)),
                   );
                   return Padding(

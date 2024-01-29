@@ -3,7 +3,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
@@ -13,7 +13,7 @@ import 'package:sixam_mart/features/checkout/domain/models/place_order_body_mode
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -74,8 +74,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
     Get.find<ParcelController>().getDistance(widget.pickedUpAddress, widget.destinationAddress);
     Get.find<ParcelController>().setPayerIndex(0, false);
     Get.find<ParcelController>().startLoader(false, canUpdate: false);
-      for(ZoneData zData in AddressHelper.getUserAddress()!.zoneData!){
-        if(zData.id == AddressHelper.getUserAddress()!.zoneId){
+      for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!){
+        if(zData.id == AddressHelper.getUserAddressFromSharedPref()!.zoneId){
           _isCashOnDeliveryActive = zData.cashOnDelivery! && Get.find<SplashController>().configModel!.cashOnDelivery!;
           _isDigitalPaymentActive = zData.digitalPayment! && Get.find<SplashController>().configModel!.digitalPayment!;
 
@@ -109,7 +109,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
               double total = 0;
               double dmTips = 0;
               double additionalCharge =  Get.find<SplashController>().configModel!.additionalChargeStatus! ? Get.find<SplashController>().configModel!.additionCharge! : 0;
-              bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: Get.find<LocationController>().getUserAddress())*/;
+              bool isOfflinePaymentActive = Get.find<SplashController>().configModel!.offlinePaymentStatus!/* && CheckoutHelper.checkZoneOfflinePaymentOnOff(addressModel: AddressHelper.getUserAddressFromSharedPref())*/;
 
               if(parcelController.distance != -1 && parcelController.extraCharge != null) {
                 charge = _calculateParcelDeliveryCharge(parcelController: parcelController, parcelCategory: widget.parcelCategory, zoneId: widget.pickedUpAddress.zoneId!);
@@ -613,7 +613,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
   double _calculateParcelDeliveryCharge({required ParcelController parcelController, required ParcelCategoryModel parcelCategory, required int zoneId}) {
     double charge = 0;
     ZoneData? zoneData;
-    for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+    for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
       if(zData.id == zoneId) {
         zoneData = zData;
       }

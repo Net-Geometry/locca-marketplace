@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'package:photo_view/photo_view.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -139,7 +139,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
             }
 
             if(!parcel && order.store != null) {
-              for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+              for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
                 if(zData.id == order.store!.zoneId){
                   _isCashOnDeliveryActive = zData.cashOnDelivery;
                 }

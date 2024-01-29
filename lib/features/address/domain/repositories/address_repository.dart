@@ -3,13 +3,13 @@ import 'package:get/get_utils/get_utils.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/features/address/domain/repositories/address_repo_interface.dart';
+import 'package:sixam_mart/features/address/domain/repositories/address_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
-class AddressRepo implements AddressRepoInterface<AddressModel> {
+class AddressRepository implements AddressRepositoryInterface<AddressModel> {
   final ApiClient apiClient;
 
-  AddressRepo({required this.apiClient});
+  AddressRepository({required this.apiClient});
 
   @override
   Future add(AddressModel addressModel) async {
@@ -66,9 +66,17 @@ class AddressRepo implements AddressRepoInterface<AddressModel> {
   }
 
   @override
-  Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
-    throw UnimplementedError();
+  Future update(Map<String, dynamic> body, int? id) async {
+    return await _updateAddress(body, id);
+  }
+
+  Future<ResponseModel> _updateAddress(Map<String, dynamic> addressBody, int? addressId) async {
+    Response response = await apiClient.putData('${AppConstants.updateAddressUri}$addressId', addressBody);
+    if (response.statusCode == 200) {
+      return ResponseModel(true, response.body["message"]);
+    } else {
+      return ResponseModel(false, response.statusText);
+    }
   }
 
 }

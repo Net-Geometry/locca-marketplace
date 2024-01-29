@@ -1,10 +1,11 @@
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:sixam_mart/data/repository/wishlist_repo.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:get/get.dart';
 
@@ -137,7 +138,7 @@ class WishListController extends GetxController implements GetxService {
 
             Item i = Item.fromJson(item);
             if(Get.find<SplashController>().module == null){
-              for (var zone in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+              for (var zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
                 for (var module in zone.modules!) {
                   if(module.id == i.moduleId){
                     if(module.pivot!.zoneId == i.zoneId){
@@ -157,7 +158,7 @@ class WishListController extends GetxController implements GetxService {
 
       response.body['store'].forEach((store) async {
         if(Get.find<SplashController>().module == null){
-          for (var zone in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+          for (var zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
             for (var module in zone.modules!) {
               if(module.id == Store.fromJson(store).moduleId){
                 if(module.pivot!.zoneId == Store.fromJson(store).zoneId){

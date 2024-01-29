@@ -1,11 +1,11 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
-import 'package:sixam_mart/data/model/response/zone_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/store_registration_service_interface.dart';
 
@@ -35,8 +35,8 @@ class StoreRegistrationController extends GetxController implements GetxService 
   int? _selectedZoneIndex = 0;
   int? get selectedZoneIndex => _selectedZoneIndex;
 
-  List<ZoneModel>? _zoneList;
-  List<ZoneModel>? get zoneList => _zoneList;
+  List<ZoneDataModel>? _zoneList;
+  List<ZoneDataModel>? get zoneList => _zoneList;
 
   List<ModuleModel>? _moduleList;
   List<ModuleModel>? get moduleList => _moduleList;
@@ -165,7 +165,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
     _selectedZoneIndex = -1;
     _restaurantLocation = null;
     _zoneIds = null;
-    List<ZoneModel>? zones = await storeRegistrationServiceInterface.getZoneList();
+    List<ZoneDataModel>? zones = await storeRegistrationServiceInterface.getZoneList();
     if (zones != null) {
       _zoneList = [];
       _zoneList!.addAll(zones);

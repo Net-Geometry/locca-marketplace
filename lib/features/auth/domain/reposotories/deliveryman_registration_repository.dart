@@ -2,7 +2,7 @@
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
-import 'package:sixam_mart/data/model/response/zone_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_body.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_vehicles_model.dart';
 import 'package:sixam_mart/features/auth/domain/reposotories/deliveryman_registration_repository_interface.dart';
@@ -47,12 +47,12 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
     }
   }
 
-  Future<List<ZoneModel>?> _getZoneList() async {
-    List<ZoneModel>? zoneList;
+  Future<List<ZoneDataModel>?> _getZoneList() async {
+    List<ZoneDataModel>? zoneList;
     Response response = await apiClient.getData(AppConstants.zoneListUri);
     if (response.statusCode == 200) {
       zoneList = [];
-      response.body.forEach((zone) => zoneList!.add(ZoneModel.fromJson(zone)));
+      response.body.forEach((zone) => zoneList!.add(ZoneDataModel.fromJson(zone)));
     }
     return zoneList;
   }

@@ -1,7 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:phone_number/phone_number.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -9,6 +9,7 @@ import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/location/widgets/permission_dialog_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
+import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -70,7 +71,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
   void initCall(){
 
-    Get.find<AddressController>().setAddressTypeIndex(0, isUpdate: false);
+    Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
     if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
       Get.find<UserController>().getUserInfo();
     }
@@ -80,18 +81,18 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         double.parse(Get.find<SplashController>().configModel!.defaultLocation!.lng ?? '0'),
       );
     }else {
-      Get.find<AddressController>().setUpdateAddress(widget.address!);
+      Get.find<LocationController>().setUpdateAddress(widget.address!);
       _initialPosition = LatLng(
         double.parse(widget.address!.latitude ?? '0'),
         double.parse(widget.address!.longitude ?? '0'),
       );
 
       if(widget.address!.addressType == 'home') {
-        Get.find<AddressController>().setAddressTypeIndex(0, isUpdate: false);
+        Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
       } else if (widget.address!.addressType == 'office') {
-        Get.find<AddressController>().setAddressTypeIndex(1, isUpdate: false);
+        Get.find<LocationController>().setAddressTypeIndex(1, isUpdate: false);
       } else {
-        Get.find<AddressController>().setAddressTypeIndex(2, isUpdate: false);
+        Get.find<LocationController>().setAddressTypeIndex(2, isUpdate: false);
         _levelController.text = widget.address!.addressType!;
         _otherSelect = true;
       }
@@ -448,7 +449,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               )
             : Column(children: [
               Expanded(child: Scrollbar(child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
+                // physics: const BouncingScrollPhysics(),
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                 child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -494,7 +495,10 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                           onCameraIdle: () {
                             locationController.updatePosition(_cameraPosition, true);
                           },
-                          onCameraMove: ((position) => _cameraPosition = position),
+                          onCameraMove: ((position) {
+                            _cameraPosition = position;
+                          }
+                          ),
                           onMapCreated: (GoogleMapController controller) {
                             locationController.setMapController(controller);
                             if(widget.address == null) {
@@ -722,63 +726,89 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
         radius: Dimensions.radiusSmall,
         isBold: false,
         isLoading: locationController.isLoading,
-        buttonText: widget.forGuest ? 'done'.tr : widget.address == null ? 'save_location'.tr : 'update_address'.tr,
-        onPressed: () {
-
-          String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
-          if(locationController.addressTypeIndex == 2){
-            addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
-          }
-          if(_addressController.text.isEmpty) {
-            showCustomSnackBar('please_enter_the_delivery_address'.tr);
-          } else if(_contactPersonNameController.text.isEmpty) {
-            showCustomSnackBar('please_enter_the_contact_person_name'.tr);
-          } else if(_contactPersonNumberController.text.isEmpty) {
-            showCustomSnackBar('please_enter_the_phone_number'.tr);
-          } else {
-            AddressModel addressModel = AddressModel(
-              id: widget.address?.id,
-              addressType: addressType,
-              contactPersonName: _contactPersonNameController.text,
-              contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
-              address: _addressController.text,
-              latitude: locationController.position.latitude.toString(),
-              longitude: locationController.position.longitude.toString(),
-              zoneId: locationController.zoneID,
-              streetNumber: _streetNumberController.text,
-              house: _houseController.text,
-              floor: _floorController.text,
-            );
-
-            if(widget.forGuest) {
-              addressModel.email = _emailController.text;
-              Get.back(result: addressModel);
-            } else {
-              if(widget.address == null) {
-                locationController.addAddress(addressModel, widget.fromCheckout,  widget.fromRide, widget.zoneId).then((response) {
-                  if(response.isSuccess) {
-                    widget.fromNavBar ? Get.back() : Get.offNamed(RouteHelper.getAddressRoute());
-                    showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
-                  }else {
-                    showCustomSnackBar(response.message);
-                  }
-                });
-              }else {
-                locationController.updateAddress(addressModel, widget.address!.id).then((response) {
-                  if(response.isSuccess) {
-                    Get.back();
-                    showCustomSnackBar(response.message, isError: false);
-                  }else {
-                    showCustomSnackBar(response.message);
-                  }
-                });
-              }
-            }
-
-          }
-
-        },
+        buttonText: widget.forGuest ? 'done'.tr : widget.address == null
+            ? 'save_location'.tr : 'update_address'.tr,
+        onPressed: () async => _onSaveOrUpdateButtonPressed(locationController),
       ),
     );
   }
+
+  void _onSaveOrUpdateButtonPressed(LocationController locationController) async {
+
+    String numberWithCountryCode = _countryDialCode! + _contactPersonNumberController.text;
+    PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
+    numberWithCountryCode = phoneValid.phone;
+
+    AddressModel? addressModel = _prepareAddressModel(locationController, phoneValid.isValid, numberWithCountryCode);
+    if(addressModel == null) {
+      return;
+    }
+
+    if(widget.forGuest) {
+      addressModel.email = _emailController.text;
+      Get.back(result: addressModel);
+    } else {
+      if(widget.address == null) {
+        _addAddress(addressModel);
+      }else {
+        _updateAddress(addressModel);
+      }
+    }
+
+  }
+
+  AddressModel? _prepareAddressModel(LocationController locationController, bool isValid, String numberWithCountryCode) {
+    String? addressType = locationController.addressTypeList[locationController.addressTypeIndex];
+    if(locationController.addressTypeIndex == 2){
+      addressType = _levelController.text.isNotEmpty ? _levelController.text.trim() : locationController.addressTypeList[locationController.addressTypeIndex];
+    }
+    if(_addressController.text.isEmpty) {
+      showCustomSnackBar('please_enter_the_delivery_address'.tr);
+    } else if(_contactPersonNameController.text.isEmpty) {
+      showCustomSnackBar('please_enter_the_contact_person_name'.tr);
+    } else if(_contactPersonNumberController.text.isEmpty) {
+      showCustomSnackBar('please_enter_the_phone_number'.tr);
+    } else if (!isValid) {
+      showCustomSnackBar('invalid_phone_number'.tr);
+    } else {
+      AddressModel addressModel = AddressModel(
+        id: widget.address?.id,
+        addressType: addressType,
+        contactPersonName: _contactPersonNameController.text,
+        contactPersonNumber: _countryDialCode! + _contactPersonNumberController.text,
+        address: _addressController.text,
+        latitude: locationController.position.latitude.toString(),
+        longitude: locationController.position.longitude.toString(),
+        zoneId: locationController.zoneID,
+        streetNumber: _streetNumberController.text,
+        house: _houseController.text,
+        floor: _floorController.text,
+      );
+      return addressModel;
+    }
+    return null;
+  }
+
+  void _addAddress(AddressModel addressModel) {
+    Get.find<AddressController>().addAddress(addressModel, widget.fromCheckout, widget.zoneId).then((response) {
+      if(response.isSuccess) {
+        widget.fromNavBar ? Get.back() : Get.offNamed(RouteHelper.getAddressRoute());
+        showCustomSnackBar('new_address_added_successfully'.tr, isError: false);
+      }else {
+        showCustomSnackBar(response.message);
+      }
+    });
+  }
+
+  void _updateAddress(AddressModel addressModel) {
+    Get.find<AddressController>().updateAddress(addressModel, widget.address!.id).then((response) {
+      if(response.isSuccess) {
+        Get.back();
+        showCustomSnackBar(response.message, isError: false);
+      }else {
+        showCustomSnackBar(response.message);
+      }
+    });
+  }
+
 }

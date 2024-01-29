@@ -5,17 +5,19 @@ import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/home/screens/modules/food_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/pharmacy_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/shop_home_screen.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -74,7 +76,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<BannerController>().getFeaturedBanner();
       Get.find<StoreController>().getFeaturedStoreList();
       if(AuthHelper.isLoggedIn()) {
-        Get.find<LocationController>().getAddressList();
+        Get.find<AddressController>().getAddressList();
       }
     }
     if(Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
@@ -103,8 +105,8 @@ class _HomeScreenState extends State<HomeScreen> {
     HomeScreen.loadData(false);
     if(!ResponsiveHelper.isWeb()) {
       Get.find<LocationController>().getZone(
-          Get.find<LocationController>().getUserAddress()!.latitude,
-          Get.find<LocationController>().getUserAddress()!.longitude, false, updateInAddress: true
+          AddressHelper.getUserAddressFromSharedPref()!.latitude,
+          AddressHelper.getUserAddressFromSharedPref()!.longitude, false, updateInAddress: true
       );
     }
   }
@@ -167,7 +169,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<BannerController>().getFeaturedBanner();
                 await Get.find<SplashController>().getModules();
                 if(AuthHelper.isLoggedIn()) {
-                  await Get.find<LocationController>().getAddressList();
+                  await Get.find<AddressController>().getAddressList();
                 }
                 await Get.find<StoreController>().getFeaturedStoreList();
               }
@@ -204,7 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           child: GetBuilder<LocationController>(builder: (locationController) {
                             return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(
-                                locationController.getUserAddress()!.addressType!.tr,
+                                AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr,
                                 style: robotoMedium.copyWith(
                                   color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeDefault,
                                 ),
@@ -214,7 +216,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               Row(children: [
                                 Flexible(
                                   child: Text(
-                                    locationController.getUserAddress()!.address!,
+                                    AddressHelper.getUserAddressFromSharedPref()!.address!,
                                     style: robotoRegular.copyWith(
                                       color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall,
                                     ),

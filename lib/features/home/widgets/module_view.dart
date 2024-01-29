@@ -1,9 +1,11 @@
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -71,21 +73,21 @@ class ModuleView extends StatelessWidget {
         padding: const EdgeInsets.only(top: Dimensions.paddingSizeSmall), child: Text('no_module_found'.tr),
       )) : ModuleShimmer(isEnabled: splashController.moduleList == null),
 
-      GetBuilder<LocationController>(builder: (locationController) {
+      GetBuilder<AddressController>(builder: (locationController) {
         List<AddressModel?> addressList = [];
         if(AuthHelper.isLoggedIn() && locationController.addressList != null) {
           addressList = [];
           bool contain = false;
-          if(locationController.getUserAddress()!.id != null) {
+          if(AddressHelper.getUserAddressFromSharedPref()!.id != null) {
             for(int index=0; index<locationController.addressList!.length; index++) {
-              if(locationController.addressList![index].id == locationController.getUserAddress()!.id) {
+              if(locationController.addressList![index].id == AddressHelper.getUserAddressFromSharedPref()!.id) {
                 contain = true;
                 break;
               }
             }
           }
           if(!contain) {
-            addressList.add(Get.find<LocationController>().getUserAddress());
+            addressList.add(AddressHelper.getUserAddressFromSharedPref());
           }
           addressList.addAll(locationController.addressList!);
         }
@@ -115,9 +117,9 @@ class ModuleView extends StatelessWidget {
                       address: addressList[index],
                       fromAddress: false,
                       onTap: () {
-                        if(locationController.getUserAddress()!.id != addressList[index]!.id) {
+                        if(AddressHelper.getUserAddressFromSharedPref()!.id != addressList[index]!.id) {
                           Get.dialog(const CustomLoader(), barrierDismissible: false);
-                          locationController.saveAddressAndNavigate(
+                          Get.find<LocationController>().saveAddressAndNavigate(
                             addressList[index], false, null, false, ResponsiveHelper.isDesktop(context),
                           );
                         }

@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -14,8 +14,9 @@ import 'package:sixam_mart/features/parcel/domain/models/place_details_model.dar
 import 'package:sixam_mart/data/model/response/rider_model.dart';
 import 'package:sixam_mart/data/model/response/trip_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/rider_type.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -146,7 +147,7 @@ class RiderController extends GetxController implements GetxService {
     if (kDebugMode) {
       print("riderType_initializeData:$riderType");
     }
-    _fromAddress = address ?? Get.find<LocationController>().getUserAddress();
+    _fromAddress = address ?? AddressHelper.getUserAddressFromSharedPref();
     _formTextEditingController.text = _fromAddress!.address!;
     _toAddress = null;
     _toTextEditingController.text = '';
@@ -263,12 +264,12 @@ class RiderController extends GetxController implements GetxService {
         AddressModel address0 = AddressModel(
           address: address, addressType: 'others', latitude: placeDetails.result!.geometry!.location!.lat.toString(),
           longitude: placeDetails.result!.geometry!.location!.lng.toString(),
-          contactPersonName: Get.find<LocationController>().getUserAddress()!.contactPersonName,
-          contactPersonNumber: Get.find<LocationController>().getUserAddress()!.contactPersonNumber,
+          contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
         );
         ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
         if (response0.isSuccess) {
-          if(Get.find<LocationController>().getUserAddress()!.zoneIds!.contains(response0.zoneIds[0])) {
+          if(AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(response0.zoneIds[0])) {
             address0.zoneId =  response0.zoneIds[0];
             address0.zoneIds = [];
             address0.zoneIds!.addAll(response0.zoneIds);

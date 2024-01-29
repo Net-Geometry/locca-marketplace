@@ -2,11 +2,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
@@ -209,13 +209,13 @@ class ParcelController extends GetxController implements GetxService {
       AddressModel address0 = AddressModel(
         address: address, addressType: 'others', latitude: placeDetails.result!.geometry!.location!.lat.toString(),
         longitude: placeDetails.result!.geometry!.location!.lng.toString(),
-        contactPersonName: AddressHelper.getUserAddress()!.contactPersonName,
-        contactPersonNumber: AddressHelper.getUserAddress()!.contactPersonNumber,
+        contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+        contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
       );
       ZoneResponseModel response0 = await Get.find<LocationController>().getZone(address0.latitude, address0.longitude, false);
       if (response0.isSuccess) {
         bool inZone = false;
-        for(int zoneId in Get.find<LocationController>().getUserAddress()!.zoneIds!) {
+        for(int zoneId in AddressHelper.getUserAddressFromSharedPref()!.zoneIds!) {
           if(response0.zoneIds.contains(zoneId)) {
             inZone = true;
             break;

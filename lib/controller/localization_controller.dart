@@ -1,10 +1,10 @@
 import 'dart:convert';
 
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:flutter/material.dart';
@@ -42,14 +42,13 @@ class LocalizationController extends GetxController implements GetxService {
     apiClient.updateHeader(
       sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds,
       addressModel?.areaIds,
-      locale.languageCode, Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
+      locale.languageCode, Get.find<SplashController>().module?.id,
       addressModel?.latitude, addressModel?.longitude,
     );
     saveLanguage(_locale);
-    if(Get.find<LocationController>().getUserAddress() != null) {
+    if(AddressHelper.getUserAddressFromSharedPref() != null) {
       HomeScreen.loadData(true);
-    }
-    if(Get.find<LocationController>().getUserAddress() == null) {
+    } else {
       Get.find<SplashController>().getLandingPageData();
     }
 

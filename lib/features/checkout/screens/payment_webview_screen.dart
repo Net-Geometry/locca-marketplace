@@ -4,11 +4,11 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/order_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/view/base/custom_app_bar.dart';
 import 'package:sixam_mart/features/checkout/widgets/payment_failed_dialog.dart';
@@ -52,7 +52,7 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
 
   void _initData() async {
     if(widget.addFundUrl == null  || (widget.addFundUrl != null && widget.addFundUrl!.isEmpty)){
-      for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+      for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
         for(Modules m in zData.modules!) {
           if(m.id == Get.find<SplashController>().module!.id) {
             _maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;

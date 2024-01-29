@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -22,8 +21,8 @@ class _BadWeatherWidgetState extends State<BadWeatherWidget> {
     super.initState();
 
     ZoneData? zoneData;
-    for (var data in Get.find<LocationController>().getUserAddress()!.zoneData!) {
-      if(data.id == Get.find<LocationController>().getUserAddress()!.zoneId){
+    for (var data in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
+      if(data.id == AddressHelper.getUserAddressFromSharedPref()!.zoneId){
         if(data.increaseDeliveryFeeStatus == 1 && data.increaseDeliveryFeeMessage != null){
           zoneData = data;
         }

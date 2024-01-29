@@ -3,7 +3,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:get/get.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -31,7 +30,6 @@ class TopSection extends StatelessWidget {
   final CheckoutController checkoutController;
   final double charge;
   final double deliveryCharge;
-  final LocationController locationController;
   final List<DropdownItem<int>> addressList;
   final bool tomorrowClosed;
   final bool todayClosed;
@@ -59,7 +57,7 @@ class TopSection extends StatelessWidget {
   const TopSection({
     Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
-    required this.addressList, required this.checkoutController, required this.locationController, 
+    required this.addressList, required this.checkoutController,
     this.module, this.storeId, required this.address, required this.cartList,
     required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive, required this.isWalletActive,
     required this.total, required this.isOfflinePaymentActive, required this.guestNameTextEditingController,

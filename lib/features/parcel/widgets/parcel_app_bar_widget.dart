@@ -1,9 +1,10 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -42,7 +43,7 @@ class ParcelAppBarWidget extends StatelessWidget implements PreferredSizeWidget 
                 child: GetBuilder<LocationController>(builder: (locationController) {
                   return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text(
-                      locationController.getUserAddress()!.addressType!.tr,
+                      AddressHelper.getUserAddressFromSharedPref()!.addressType!.tr,
                       style: robotoMedium.copyWith(
                         color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeDefault,
                       ),
@@ -52,7 +53,7 @@ class ParcelAppBarWidget extends StatelessWidget implements PreferredSizeWidget 
                     Row(children: [
                       Flexible(
                         child: Text(
-                          locationController.getUserAddress()!.address!,
+                          AddressHelper.getUserAddressFromSharedPref()!.address!,
                           style: robotoRegular.copyWith(
                             color: Theme.of(context).cardColor, fontSize: Dimensions.fontSizeSmall,
                           ),

@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/module_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -37,7 +38,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
 
     _isLoggedIn = AuthHelper.isLoggedIn();
     if(_isLoggedIn) {
-      Get.find<LocationController>().getAddressList();
+      Get.find<AddressController>().getAddressList();
     }
     Get.find<RiderController>().getTopRatedVehiclesList(1);
     Get.find<BannerController>().getTaxiBannerList(false);
@@ -49,7 +50,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: const RiderAppBar(),
-      body: GetBuilder<LocationController>(builder: (locationController) {
+      body: GetBuilder<AddressController>(builder: (locationController) {
         return Stack(clipBehavior: Clip.none, children: [
 
           RefreshIndicator(

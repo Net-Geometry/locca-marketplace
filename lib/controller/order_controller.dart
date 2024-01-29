@@ -724,7 +724,7 @@ class OrderController extends GetxController implements GetxService {
     _addressIndex = 0;
     _acceptTerms = true;
     // try {
-    //   ZoneData zoneData = Get.find<LocationController>().getUserAddress()!.zoneData!.firstWhere((element) => element.id == zoneID);
+    //   ZoneData zoneData = AddressHelper.getUserAddressFromSharedPref()!.zoneData!.firstWhere((element) => element.id == zoneID);
     //   _paymentMethodIndex = zoneData.cashOnDelivery! ? 0 : zoneData.digitalPayment! ? 1
     //       : Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? 2 : 0;
     // }catch(e) {

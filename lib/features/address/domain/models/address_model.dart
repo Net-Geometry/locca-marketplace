@@ -1,4 +1,4 @@
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 
 class AddressModel {
   int? id;

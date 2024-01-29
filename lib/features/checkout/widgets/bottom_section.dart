@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -26,7 +25,6 @@ class BottomSection extends StatelessWidget {
   final bool taxIncluded;
   final double tax;
   final double deliveryCharge;
-  final LocationController locationController;
   final bool todayClosed;
   final bool tomorrowClosed;
   final double orderAmount;
@@ -39,7 +37,7 @@ class BottomSection extends StatelessWidget {
   const BottomSection({
     Key? key, required this.checkoutController, required this.total, required this.module, required this.subTotal,
     required this.discount, required this.couponController, required this.taxIncluded, required this.tax,
-    required this.deliveryCharge, required this.locationController, required this.todayClosed, required this.tomorrowClosed,
+    required this.deliveryCharge, required this.todayClosed, required this.tomorrowClosed,
     required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price,
     required this.addOns, this.checkoutButton}) : super(key: key);
 

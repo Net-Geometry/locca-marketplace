@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/wishlist_controller.dart';
@@ -135,7 +134,7 @@ class BestStoreNearbyView extends StatelessWidget {
                       padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),
                       itemCount: storeList.length,
                       itemBuilder: (context, index) {
-                        double distance = Get.find<LocationController>().getRestaurantDistance(
+                        double distance = Get.find<StoreController>().getRestaurantDistance(
                           LatLng(double.parse(storeList[index].latitude!), double.parse(storeList[index].longitude!)),
                         );
 

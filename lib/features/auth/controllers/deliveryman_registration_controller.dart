@@ -1,12 +1,13 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
-import 'package:sixam_mart/data/model/response/zone_model.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_body.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_vehicles_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/deliveryman_registration_service_interface.dart';
@@ -55,8 +56,8 @@ class DeliverymanRegistrationController extends GetxController implements GetxSe
   int _dmTypeIndex = 0;
   int get dmTypeIndex => _dmTypeIndex;
 
-  List<ZoneModel>? _zoneList;
-  List<ZoneModel>? get zoneList => _zoneList;
+  List<ZoneDataModel>? _zoneList;
+  List<ZoneDataModel>? get zoneList => _zoneList;
 
   int? _selectedZoneIndex = 0;
   int? get selectedZoneIndex => _selectedZoneIndex;
@@ -189,7 +190,7 @@ class DeliverymanRegistrationController extends GetxController implements GetxSe
   Future<void> getZoneList() async {
     _selectedZoneIndex = -1;
     _zoneIds = null;
-    List<ZoneModel>? zones = await deliverymanRegistrationServiceInterface.getZoneList();
+    List<ZoneDataModel>? zones = await deliverymanRegistrationServiceInterface.getZoneList();
     if (zones != null) {
       _zoneList = [];
       _zoneList!.addAll(zones);

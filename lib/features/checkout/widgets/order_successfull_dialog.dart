@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/zone_response_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -45,14 +45,14 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
             success = orderController.trackModel!.paymentStatus == 'paid' || orderController.trackModel!.paymentMethod == 'cash_on_delivery'
                 || orderController.trackModel!.paymentMethod == 'partial_payment';
             parcel = orderController.trackModel!.paymentMethod == 'parcel';
-            for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+            for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
               for(Modules m in zData.modules!) {
                 if(m.id == Get.find<SplashController>().module!.id) {
                   maximumCodOrderAmount = m.pivot!.maximumCodOrderAmount;
                   break;
                 }
               }
-              if(zData.id ==  Get.find<LocationController>().getUserAddress()!.zoneId){
+              if(zData.id ==  AddressHelper.getUserAddressFromSharedPref()!.zoneId){
                 _isCashOnDeliveryActive = zData.cashOnDelivery;
               }
             }

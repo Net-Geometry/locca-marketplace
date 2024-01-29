@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
@@ -26,7 +28,7 @@ class AddressDialogWidget extends StatelessWidget {
 
           Expanded(
             child: Scrollbar(
-              child: GetBuilder<LocationController>(builder: (locationController) {
+              child: GetBuilder<AddressController>(builder: (addressController) {
                 // List<AddressModel> _addressList = [];
                 // if(locationController.addressList != null) {
                 //   for(int index=0; index<locationController.addressList.length; index++) {
@@ -35,30 +37,30 @@ class AddressDialogWidget extends StatelessWidget {
                 //     }
                 //   }
                 // }
-                return AuthHelper.isLoggedIn() ? locationController.addressList != null ? locationController.addressList!.isNotEmpty ? ListView.builder(
+                return AuthHelper.isLoggedIn() ? addressController.addressList != null ? addressController.addressList!.isNotEmpty ? ListView.builder(
                   physics: const AlwaysScrollableScrollPhysics(),
                   // shrinkWrap: true,
-                  itemCount: locationController.addressList!.length,
+                  itemCount: addressController.addressList!.length,
                   itemBuilder: (context, index) {
-                    if(locationController.getUserAddress()!.zoneIds!.contains(locationController.addressList![index].zoneId)) {
+                    if(AddressHelper.getUserAddressFromSharedPref()!.zoneIds!.contains(addressController.addressList![index].zoneId)) {
                       return Center(child: SizedBox(width: 700, child: AddressWidget(
-                        address: locationController.addressList![index],
+                        address: addressController.addressList![index],
                         fromAddress: false,
                         onTap: () {
 
-                          onTap(locationController.addressList![index]);
+                          onTap(addressController.addressList![index]);
 
                           AddressModel address = AddressModel(
-                            address: locationController.addressList![index].address,
-                            additionalAddress: locationController.addressList![index].additionalAddress,
-                            addressType: locationController.addressList![index].addressType,
-                            contactPersonName: locationController.addressList![index].contactPersonName,
-                            contactPersonNumber: locationController.addressList![index].contactPersonNumber,
-                            latitude: locationController.addressList![index].latitude,
-                            longitude: locationController.addressList![index].longitude,
-                            method: locationController.addressList![index].method,
-                            zoneId: locationController.addressList![index].zoneId,
-                            id: locationController.addressList![index].id,
+                            address: addressController.addressList![index].address,
+                            additionalAddress: addressController.addressList![index].additionalAddress,
+                            addressType: addressController.addressList![index].addressType,
+                            contactPersonName: addressController.addressList![index].contactPersonName,
+                            contactPersonNumber: addressController.addressList![index].contactPersonNumber,
+                            latitude: addressController.addressList![index].latitude,
+                            longitude: addressController.addressList![index].longitude,
+                            method: addressController.addressList![index].method,
+                            zoneId: addressController.addressList![index].zoneId,
+                            id: addressController.addressList![index].id,
                           );
                           if(Get.find<ParcelController>().isSender){
                             Get.find<ParcelController>().setPickupAddress(address, true);

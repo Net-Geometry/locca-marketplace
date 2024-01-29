@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -39,14 +40,14 @@ class RiderAppBar extends StatelessWidget implements PreferredSizeWidget {
                     return Row(crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         Icon(
-                          locationController.getUserAddress()!.addressType == 'home' ? Icons.home_filled
-                              : locationController.getUserAddress()!.addressType == 'office' ? Icons.work : Icons.location_on,
+                          AddressHelper.getUserAddressFromSharedPref()!.addressType == 'home' ? Icons.home_filled
+                              : AddressHelper.getUserAddressFromSharedPref()!.addressType == 'office' ? Icons.work : Icons.location_on,
                           size: 20, color: Theme.of(context).textTheme.bodyLarge!.color,
                         ),
                         const SizedBox(width: 10),
                         Flexible(
                           child: Text(
-                            locationController.getUserAddress()!.address!,
+                            AddressHelper.getUserAddressFromSharedPref()!.address!,
                             style: robotoRegular.copyWith(
                               color: Theme.of(context).textTheme.bodyLarge!.color, fontSize: Dimensions.fontSizeSmall,
                             ),

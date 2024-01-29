@@ -2,7 +2,7 @@
 // import 'package:google_maps_flutter/google_maps_flutter.dart';
 // import 'package:google_sign_in/google_sign_in.dart';
 // import 'package:image_picker/image_picker.dart';
-// import 'package:sixam_mart/controller/location_controller.dart';
+// import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 // import 'package:sixam_mart/controller/splash_controller.dart';
 // import 'package:sixam_mart/controller/user_controller.dart';
 // import 'package:sixam_mart/data/api/api_checker.dart';
@@ -14,7 +14,7 @@
 // import 'package:sixam_mart/features/auth/domain/models/delivery_man_vehicles_model.dart';
 // import 'package:sixam_mart/data/model/response/module_model.dart';
 // import 'package:sixam_mart/common/models/response_model.dart';
-// import 'package:sixam_mart/data/model/response/zone_model.dart';
+// import 'package:sixam_mart/data/model/response/zone_data_model.dart';
 // import 'package:sixam_mart/data/model/response/zone_response_model.dart';
 // import 'package:sixam_mart/data/repository/auth_repo.dart';
 // import 'package:sixam_mart/helper/responsive_helper.dart';

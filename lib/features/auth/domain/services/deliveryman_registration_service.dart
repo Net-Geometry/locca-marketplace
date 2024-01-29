@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
-import 'package:sixam_mart/data/model/response/zone_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_body.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_vehicles_model.dart';
 import 'package:sixam_mart/features/auth/domain/reposotories/auth_repository_interface.dart';
@@ -17,7 +17,7 @@ class DeliverymanRegistrationService implements DeliverymanRegistrationServiceIn
   DeliverymanRegistrationService({required this.deliverymanRegistrationRepoInterface, required this.authRepositoryInterface});
 
   @override
-  Future<List<ZoneModel>?> getZoneList() async {
+  Future<List<ZoneDataModel>?> getZoneList() async {
     return await deliverymanRegistrationRepoInterface.getList();
   }
 
@@ -32,7 +32,7 @@ class DeliverymanRegistrationService implements DeliverymanRegistrationServiceIn
   }
 
   @override
-  int? prepareSelectedZoneIndex(List<int>? zoneIds, List<ZoneModel>? zoneList) {
+  int? prepareSelectedZoneIndex(List<int>? zoneIds, List<ZoneDataModel>? zoneList) {
     int? selectedZoneIndex = 0;
     for(int index=0; index<zoneList!.length; index++) {
       if(zoneIds!.contains(zoneList[index].id)) {

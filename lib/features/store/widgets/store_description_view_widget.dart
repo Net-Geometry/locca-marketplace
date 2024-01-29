@@ -26,7 +26,7 @@ class StoreDescriptionViewWidget extends StatelessWidget {
     bool isAvailable = Get.find<StoreController>().isStoreOpenNow(store!.active!, store!.schedules);
     Color? textColor = ResponsiveHelper.isDesktop(context) ? Colors.white : null;
     // Module? moduleData;
-    // for(ZoneData zData in Get.find<LocationController>().getUserAddress()!.zoneData!) {
+    // for(ZoneData zData in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
     //   for(Modules m in zData.modules!) {
     //     if(m.id == Get.find<SplashController>().module!.id) {
     //       moduleData = m as Module?;

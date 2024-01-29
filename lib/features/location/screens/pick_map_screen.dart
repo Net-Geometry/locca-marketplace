@@ -1,8 +1,9 @@
-import 'package:sixam_mart/controller/location_controller.dart';
+import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -153,8 +154,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
                           latitude: locationController.pickPosition.latitude.toString(),
                           longitude: locationController.pickPosition.longitude.toString(),
                           addressType: 'others', address: locationController.pickAddress,
-                          contactPersonName: locationController.getUserAddress()!.contactPersonName,
-                          contactPersonNumber: locationController.getUserAddress()!.contactPersonNumber,
+                          contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+                          contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
                         );
                         widget.onPicked!(address);
                         Get.back();
@@ -174,9 +175,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         );
 
                         if(widget.fromLandingPage) {
-                          print('---------from landing page..... 1 /// get guest id : ${AuthHelper.getGuestId()}');
                           if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
-                            print('---------from landing page..... 2');
                             Get.find<AuthController>().guestLogin().then((response) {
                               if(response.isSuccess) {
                                 Get.find<UserController>().setForceFullyUserEmpty();
@@ -187,7 +186,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
                               }
                             });
                           } else {
-                            print('---------from landing page..... 3');
                             // if(Get.isDialogOpen!) {
                             //   Get.back();
                             // }
@@ -271,8 +269,8 @@ class _PickMapScreenState extends State<PickMapScreen> {
                         latitude: locationController.pickPosition.latitude.toString(),
                         longitude: locationController.pickPosition.longitude.toString(),
                         addressType: 'others', address: locationController.pickAddress,
-                        contactPersonName: locationController.getUserAddress()!.contactPersonName,
-                        contactPersonNumber: locationController.getUserAddress()!.contactPersonNumber,
+                        contactPersonName: AddressHelper.getUserAddressFromSharedPref()!.contactPersonName,
+                        contactPersonNumber: AddressHelper.getUserAddressFromSharedPref()!.contactPersonNumber,
                       );
                       widget.onPicked!(address);
                       Get.back();

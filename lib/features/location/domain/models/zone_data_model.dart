@@ -1,6 +1,6 @@
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 
-class ZoneModel {
+class ZoneDataModel {
   int? id;
   String? name;
   Coordinates? coordinates;
@@ -13,9 +13,9 @@ class ZoneModel {
   double? minimumShippingCharge;
   double? perKmShippingCharge;
 
-  ZoneModel({this.id, this.name, this.coordinates, this.status, this.createdAt, this.updatedAt, this.restaurantWiseTopic, this.customerWiseTopic, this.deliverymanWiseTopic, this.minimumShippingCharge, this.perKmShippingCharge});
+  ZoneDataModel({this.id, this.name, this.coordinates, this.status, this.createdAt, this.updatedAt, this.restaurantWiseTopic, this.customerWiseTopic, this.deliverymanWiseTopic, this.minimumShippingCharge, this.perKmShippingCharge});
 
-  ZoneModel.fromJson(Map<String, dynamic> json) {
+  ZoneDataModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
     name = json['name'];
     coordinates = json['coordinates'] != null ? Coordinates.fromJson(json['coordinates']) : null;
