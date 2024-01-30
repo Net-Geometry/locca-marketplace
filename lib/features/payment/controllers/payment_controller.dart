@@ -55,4 +55,13 @@ class PaymentController extends GetxController implements GetxService {
     update();
     return success;
   }
+
+  Future<bool> updateOfflineInfo(String data) async {
+    _isLoading = true;
+    update();
+    bool success = await paymentServiceInterface.updateOfflineInfo(data);
+    _isLoading = false;
+    update();
+    return success;
+  }
 }

@@ -11,7 +11,7 @@ import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';

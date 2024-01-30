@@ -1,11 +1,13 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:expandable_bottom_sheet/expandable_bottom_sheet.dart';
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/services.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/address/screens/address_screen.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/dashboard/widgets/bottom_nav_item_widget.dart';
@@ -106,22 +108,24 @@ class DashboardScreenState extends State<DashboardScreen> {
     bool keyboardVisible = MediaQuery.of(context).viewInsets.bottom != 0;
     return GetBuilder<SplashController>(
       builder: (splashController) {
-        return WillPopScope(
-          onWillPop: () async {
+        return PopScope(
+          canPop: Navigator.canPop(context),
+          onPopInvoked: (value) async {
             if (_pageIndex != 0) {
               _setPage(0);
-              return false;
             } else {
               if(splashController.isRefreshing) {
                 showCustomSnackBar('please_wait_until_refresh_complete'.tr, isError: true);
-                return false;
               }
               if(!ResponsiveHelper.isDesktop(context) && Get.find<SplashController>().module != null && Get.find<SplashController>().configModel!.module == null) {
                 Get.find<SplashController>().setModule(null);
-                return false;
               }else {
                 if(_canExit) {
-                  return true;
+                  if (GetPlatform.isAndroid) {
+                    SystemNavigator.pop();
+                  } else if (GetPlatform.isIOS) {
+                    exit(0);
+                  }
                 }else {
                   ScaffoldMessenger.of(context).showSnackBar(SnackBar(
                     content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
@@ -134,7 +138,6 @@ class DashboardScreenState extends State<DashboardScreen> {
                   Timer(const Duration(seconds: 2), () {
                     _canExit = false;
                   });
-                  return false;
                 }
               }
             }

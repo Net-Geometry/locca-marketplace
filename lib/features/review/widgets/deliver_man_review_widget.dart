@@ -1,6 +1,6 @@
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/review/widgets/delivery_man_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';

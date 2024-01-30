@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
@@ -334,8 +335,8 @@ class RiderController extends GetxController implements GetxService {
     _mapController?.animateCamera(CameraUpdate.newLatLngBounds(boundsFromLatLngList([from, to]), 100));
 
     generatePolyLines(from: from, to: to);
-    _distance = await Get.find<OrderController>().getDistanceInKM(from, to);
-    _duration = await Get.find<OrderController>().getDistanceInKM(from, to, isDuration: true);
+    _distance = await Get.find<CheckoutController>().getDistanceInKM(from, to);
+    _duration = await Get.find<CheckoutController>().getDistanceInKM(from, to, isDuration: true);
     if (kDebugMode) {
       print('--------------distance------ : $_distance');
       print('--------------duration------ : $_duration');

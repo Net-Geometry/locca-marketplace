@@ -7,7 +7,7 @@ import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/common_condition_model.dart';
-import 'package:sixam_mart/data/model/response/order_details_model.dart';
+import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';

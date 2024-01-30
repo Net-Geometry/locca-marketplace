@@ -256,8 +256,10 @@ class StoreController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getVisitAgainStoreList() async {
-    _visitAgainStoreList = null;
+  Future<void> getVisitAgainStoreList({bool fromModule = false}) async {
+    if(fromModule) {
+      _visitAgainStoreList = null;
+    }
     Response response = await storeRepo.getVisitAgainStoreList();
     if (response.statusCode == 200) {
       _visitAgainStoreList = [];
@@ -296,9 +298,9 @@ class StoreController extends GetxController implements GetxService {
 
   Future<void> initCheckoutData(int? storeId) async {
     Get.find<CouponController>().removeCouponData(false);
-    Get.find<OrderController>().clearPrevData(null);
+    Get.find<CheckoutController>().clearPrevData();
     await Get.find<StoreController>().getStoreDetails(Store(id: storeId), false);
-    Get.find<OrderController>().initializeTimeSlot(_store!);
+    Get.find<CheckoutController>().initializeTimeSlot(_store!);
   }
 
   Future<Store?> getStoreDetails(Store store, bool fromModule, {bool fromCart = false, String slug = ''}) async {
@@ -332,7 +334,7 @@ class StoreController extends GetxController implements GetxService {
       } else {
         ApiChecker.checkApi(response);
       }
-      Get.find<OrderController>().setOrderType(
+      Get.find<CheckoutController>().setOrderType(
         _store != null ? _store!.delivery! ? 'delivery' : 'take_away' : 'delivery', notify: false,
       );
 

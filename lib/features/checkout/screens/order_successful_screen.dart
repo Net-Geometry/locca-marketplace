@@ -1,9 +1,9 @@
 import 'dart:async';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -51,10 +51,10 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async{
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) async{
         await Get.offAllNamed(RouteHelper.getInitialRoute());
-        return false;
       },
       child: Scaffold(
         backgroundColor: Theme.of(context).cardColor,

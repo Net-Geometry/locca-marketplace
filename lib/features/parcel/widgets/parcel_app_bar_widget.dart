@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
@@ -23,6 +24,10 @@ class ParcelAppBarWidget extends StatelessWidget implements PreferredSizeWidget 
         width: .4,
         color: Theme.of(context).primaryColorLight.withOpacity(.2)),
       ),
+      // systemOverlayStyle: SystemUiOverlayStyle(
+      //   statusBarIconBrightness: Brightness.dark,
+      //   statusBarBrightness: Brightness.dark,
+      // ),
       elevation: 0, leadingWidth: backButton! ? Dimensions.paddingSizeLarge : 0,
       title: GetBuilder<SplashController>(
         builder: (splashController) {

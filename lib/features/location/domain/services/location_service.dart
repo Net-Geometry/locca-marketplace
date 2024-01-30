@@ -41,7 +41,7 @@ class LocationService implements LocationServiceInterface{
   Future<Position> getPosition(LatLng? defaultLatLng, LatLng configLatLng) async {
     Position myPosition;
     try {
-      await Geolocator.requestPermission();
+      // await Geolocator.requestPermission();
       Position newLocalData = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       myPosition = newLocalData;
     }catch(e) {

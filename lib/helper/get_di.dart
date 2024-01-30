@@ -78,6 +78,11 @@ import 'package:sixam_mart/features/location/domain/repositories/location_reposi
 import 'package:sixam_mart/features/location/domain/repositories/location_repository_interface.dart';
 import 'package:sixam_mart/features/location/domain/services/location_service.dart';
 import 'package:sixam_mart/features/location/domain/services/location_service_interface.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/order/domain/repositories/order_repository.dart';
+import 'package:sixam_mart/features/order/domain/repositories/order_repository_interface.dart';
+import 'package:sixam_mart/features/order/domain/services/order_service.dart';
+import 'package:sixam_mart/features/order/domain/services/order_service_interface.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository.dart';
 import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository_interface.dart';
@@ -150,6 +155,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => locationRepositoryInterface);
   LocationServiceInterface locationServiceInterface = LocationService(locationRepoInterface: Get.find());
   Get.lazyPut(() => locationServiceInterface);
+  OrderRepositoryInterface orderRepositoryInterface = OrderRepository(apiClient: Get.find());
+  Get.lazyPut(() => orderRepositoryInterface);
+  OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());
+  Get.lazyPut(() => orderServiceInterface);
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -170,7 +179,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => WishListController(wishListRepo: Get.find(), itemRepo: Get.find()));
   Get.lazyPut(() => SearchingController(searchRepo: Get.find()));
   Get.lazyPut(() => CouponController(couponRepo: Get.find()));
-  Get.lazyPut(() => OrderController(orderRepo: Get.find()));
+  Get.lazyPut(() => OrderController(orderServiceInterface: Get.find()));
   Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
   Get.lazyPut(() => CampaignController(campaignRepo: Get.find()));
   Get.lazyPut(() => ParcelController(parcelServiceInterface: Get.find()));

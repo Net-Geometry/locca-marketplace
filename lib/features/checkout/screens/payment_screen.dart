@@ -4,9 +4,9 @@ import 'dart:collection';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -107,8 +107,11 @@ class PaymentScreenState extends State<PaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: (() => _exitApp().then((value) => value!)),
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (val) {
+        _exitApp().then((value) => value!);
+      },
       child: Scaffold(
         backgroundColor: Theme.of(context).primaryColor,
         appBar: CustomAppBar(title: 'payment'.tr, onBackPressed: () => _exitApp()),
@@ -163,7 +166,6 @@ class MyInAppBrowser extends InAppBrowser {
     if (kDebugMode) {
       print("\n\nStarted: $url\n\n");
     }
-    // _redirect(url.toString());
     Get.find<OrderController>().paymentRedirect(url: url.toString(), canRedirect: _canRedirect, onClose: () => close(), addFundUrl: addFundUrl, orderID: orderID, contactNumber: contactNumber);
 
   }

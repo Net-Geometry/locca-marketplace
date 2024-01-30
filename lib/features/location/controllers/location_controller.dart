@@ -12,6 +12,7 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
@@ -291,7 +292,7 @@ class LocationController extends GetxController implements GetxService {
       Get.find<AuthController>().updateZone();
     }
     HomeScreen.loadData(true);
-    Get.find<OrderController>().clearPrevData(address.zoneId);
+    Get.find<CheckoutController>().clearPrevData();
     locationServiceInterface.handleRoute(fromSignUp, route, canRoute);
   }
 

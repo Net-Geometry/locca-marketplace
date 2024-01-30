@@ -242,7 +242,7 @@ class _MenuScreenState extends State<MenuScreen> {
                   ]),
 
                   InkWell(
-                    onTap: (){
+                    onTap: () async {
                       if(AuthHelper.isLoggedIn()) {
                         Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
                           Get.find<UserController>().clearUserInfo();
@@ -257,7 +257,10 @@ class _MenuScreenState extends State<MenuScreen> {
                         }), useSafeArea: false);
                       }else {
                         Get.find<WishListController>().removeWishes();
-                        Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                        await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
+                        if(AuthHelper.isLoggedIn()) {
+                          userController.getUserInfo();
+                        }
                       }
                     },
                     child: Padding(

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -17,16 +17,16 @@ class RunningOrderViewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<OrderController>(builder: (orderController) {
-
-     return Container(
-          decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius : const BorderRadius.only(
-                topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
-                topRight : Radius.circular(Dimensions.paddingSizeExtraLarge),
-              ),
-              boxShadow: [BoxShadow(color: Colors.grey[200]!, offset: const Offset(0, -5), blurRadius: 10)]),
-         child: Column(children: [
+      return Container(
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius : const BorderRadius.only(
+            topLeft: Radius.circular(Dimensions.paddingSizeExtraLarge),
+            topRight : Radius.circular(Dimensions.paddingSizeExtraLarge),
+          ),
+          boxShadow: [BoxShadow(color: Colors.grey[200]!, offset: const Offset(0, -5), blurRadius: 10)],
+        ),
+        child: Column(children: [
 
            Center(
             child: Container(

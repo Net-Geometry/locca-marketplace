@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
 ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
@@ -19,5 +20,7 @@ ThemeData dark({Color color = const Color(0xFF54b46b)}) => ThemeData(
     padding: EdgeInsets.symmetric(vertical: 5),
   ),
   dividerTheme: const DividerThemeData(thickness: 0.5, color: Color(0xFFA0A4A8)),
-
+  appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle(
+    statusBarIconBrightness: Brightness.light, statusBarBrightness: Brightness.light,
+  )),
 );

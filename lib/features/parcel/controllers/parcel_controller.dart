@@ -402,7 +402,7 @@ class ParcelController extends GetxController implements GetxService {
       if(isDmTipSave){
         Get.find<AuthController>().saveDmTipIndex(selectedTips.toString());
       }
-      Get.find<OrderController>().setGuestAddress(null);
+      Get.find<CheckoutController>().setGuestAddress(null);
       if(Get.find<ParcelController>().paymentIndex == 2) {
         if(GetPlatform.isWeb) {
           // Get.back();

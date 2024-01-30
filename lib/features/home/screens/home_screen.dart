@@ -40,7 +40,7 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({Key? key}) : super(key: key);
 
 
-  static Future<void> loadData(bool reload) async {
+  static Future<void> loadData(bool reload, {bool fromModule = false}) async {
     Get.find<LocationController>().syncZoneData();
     Get.find<FlashSaleController>().setEmptyFlashSale();
     if(Get.find<SplashController>().module != null && !Get.find<SplashController>().configModel!.moduleConfig!.module!.isParcel!) {
@@ -68,7 +68,7 @@ class HomeScreen extends StatefulWidget {
     if(AuthHelper.isLoggedIn()) {
       Get.find<UserController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
-      Get.find<StoreController>().getVisitAgainStoreList();
+      Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       Get.find<CouponController>().getCouponList();
     }
     Get.find<SplashController>().getModules();

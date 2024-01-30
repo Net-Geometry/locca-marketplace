@@ -3,7 +3,8 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -26,11 +27,11 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
   void initState() {
     super.initState();
 
-    Get.find<OrderController>().informationControllerList = [];
-    Get.find<OrderController>().informationFocusList = [];
+    Get.find<PaymentController>().informationControllerList = [];
+    Get.find<PaymentController>().informationFocusList = [];
     for (int i=0; i<widget.offlinePayment.input!.length ; i++) {
-      Get.find<OrderController>().informationControllerList.add(TextEditingController(text: widget.offlinePayment.input![i].userData));
-      Get.find<OrderController>().informationFocusList.add(FocusNode());
+      Get.find<PaymentController>().informationControllerList.add(TextEditingController(text: widget.offlinePayment.input![i].userData));
+      Get.find<PaymentController>().informationFocusList.add(FocusNode());
     }
   }
 
@@ -44,8 +45,8 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
         width: 500,
         child: Padding(
           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-          child: GetBuilder<OrderController>(
-            builder: (orderController) {
+          child: GetBuilder<PaymentController>(
+            builder: (paymentController) {
               return SingleChildScrollView(
                 child: Column(children: [
 
@@ -58,7 +59,7 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                   ListView.builder(
-                    itemCount: orderController.informationControllerList.length,
+                    itemCount: paymentController.informationControllerList.length,
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -67,10 +68,10 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
                         padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                         child: CustomTextField(
                           titleText: widget.offlinePayment.input![i].userInput.toString().replaceAll('_', ' '),
-                          controller: orderController.informationControllerList[i],
-                          focusNode: orderController.informationFocusList[i],
-                          nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : null,
-                          inputAction: i != orderController.informationControllerList.length-1 ? TextInputAction.next : TextInputAction.done,
+                          controller: paymentController.informationControllerList[i],
+                          focusNode: paymentController.informationFocusList[i],
+                          nextFocus: i != paymentController.informationControllerList.length-1 ? paymentController.informationFocusList[i+1] : null,
+                          inputAction: i != paymentController.informationControllerList.length-1 ? TextInputAction.next : TextInputAction.done,
                         ),
                       );
                     },
@@ -91,11 +92,11 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
                     CustomButton(
                       width: 100,
                       buttonText: 'update'.tr,
-                      isLoading: orderController.isLoading,
+                      isLoading: paymentController.isLoading,
                       onPressed: () {
 
-                        for(int i=0; i<orderController.informationControllerList.length; i++){
-                          if(orderController.informationControllerList[i].text.isEmpty) {
+                        for(int i=0; i<paymentController.informationControllerList.length; i++){
+                          if(paymentController.informationControllerList[i].text.isEmpty) {
                             showCustomSnackBar('please_provide_every_information'.tr);
                             break;
                           }else {
@@ -105,13 +106,13 @@ class _OfflineInfoEditDialogWidgetState extends State<OfflineInfoEditDialogWidge
                               "method_id": widget.offlinePayment.data!.methodId.toString(),
                             };
 
-                            for(int i=0; i<orderController.informationControllerList.length; i++){
+                            for(int i=0; i<paymentController.informationControllerList.length; i++){
                               data.addAll({
-                                widget.offlinePayment.input![i].userInput.toString() : orderController.informationControllerList[i].text,
+                                widget.offlinePayment.input![i].userInput.toString() : paymentController.informationControllerList[i].text,
                               });
                             }
 
-                            orderController.updateOfflineInfo(jsonEncode(data)).then((success) {
+                            paymentController.updateOfflineInfo(jsonEncode(data)).then((success) {
                               if(success) {
                                 Get.back();
                               }

@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/order_controller.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:flutter/material.dart';
@@ -50,12 +50,12 @@ class CancellationDialog extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                 TextButton(
-                  onPressed: () =>  onNoPressed != null ? onNoPressed!() : Get.back(),
+                  onPressed: () => onNoPressed != null ? onNoPressed!() : Get.back(),
                   style: TextButton.styleFrom(
                     backgroundColor: Theme.of(context).disabledColor.withOpacity(0.3), minimumSize: const Size(80, 50), padding: EdgeInsets.zero,
                     shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
                   ),
-                  child: Text( 'no'.tr, textAlign: TextAlign.center,
+                  child: Text('no'.tr, textAlign: TextAlign.center,
                     style: robotoBold.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color),
                   ),
                 ),

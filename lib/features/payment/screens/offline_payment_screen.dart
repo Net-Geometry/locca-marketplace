@@ -2,8 +2,6 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
-import 'package:sixam_mart/controller/parcel_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
@@ -40,7 +38,7 @@ class OfflinePaymentScreen extends StatefulWidget {
 }
 
 class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
-  PageController pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<OrderController>().selectedOfflineBankIndex);
+  PageController pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<PaymentController>().selectedOfflineBankIndex);
   final TextEditingController _customerNoteController = TextEditingController();
   final FocusNode _customerNoteNode = FocusNode();
 
@@ -76,10 +74,10 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
       appBar: CustomAppBar(title: 'offline_payment'.tr),
       body: SafeArea(
         child: GetBuilder<PaymentController>(
-          builder: (orderController) {
-            List<MethodInformations>? methodInformation = orderController.offlineMethodList != null ? orderController.offlineMethodList![orderController.selectedOfflineBankIndex].methodInformations! : [];
+          builder: (paymentController) {
+            List<MethodInformations>? methodInformation = paymentController.offlineMethodList != null ? paymentController.offlineMethodList![paymentController.selectedOfflineBankIndex].methodInformations! : [];
 
-            return orderController.offlineMethodList != null ? Column(children: [
+            return paymentController.offlineMethodList != null ? Column(children: [
               Expanded(child: SingleChildScrollView(
                 child: FooterView(
                   child: SizedBox(
@@ -99,15 +97,15 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                         height: 160,
                         child: PageView.builder(
                           onPageChanged: (int pageIndex) {
-                            orderController.selectOfflineBank(pageIndex);
-                            orderController.changesMethod();
+                            paymentController.selectOfflineBank(pageIndex);
+                            paymentController.changesMethod();
                           },
                           scrollDirection: Axis.horizontal,
                             controller: pageController,
-                            itemCount: orderController.offlineMethodList!.length,
+                            itemCount: paymentController.offlineMethodList!.length,
                             itemBuilder: (context, index) {
-                            bool selected = orderController.selectedOfflineBankIndex == index;
-                          return bankCard(context, orderController.offlineMethodList, index, selected);
+                            bool selected = paymentController.selectedOfflineBankIndex == index;
+                          return bankCard(context, paymentController.offlineMethodList, index, selected);
                         }),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -130,7 +128,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                           ),
 
                           ListView.builder(
-                            itemCount: orderController.informationControllerList.length,
+                            itemCount: paymentController.informationControllerList.length,
                             shrinkWrap: true,
                             physics: const NeverScrollableScrollPhysics(),
                             padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
@@ -139,9 +137,9 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                                 child: CustomTextField(
                                   titleText: methodInformation[i].customerPlaceholder!,
-                                  controller: orderController.informationControllerList[i],
-                                  focusNode: orderController.informationFocusList[i],
-                                  nextFocus: i != orderController.informationControllerList.length-1 ? orderController.informationFocusList[i+1] : _customerNoteNode,
+                                  controller: paymentController.informationControllerList[i],
+                                  focusNode: paymentController.informationFocusList[i],
+                                  nextFocus: i != paymentController.informationControllerList.length-1 ? paymentController.informationFocusList[i+1] : _customerNoteNode,
                                 ),
                               );
                             },
@@ -157,7 +155,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                         ]),
                       ),
 
-                      ResponsiveHelper.isDesktop(context) ? completeButton(orderController, methodInformation) : const SizedBox(),
+                      ResponsiveHelper.isDesktop(context) ? completeButton(paymentController, methodInformation) : const SizedBox(),
 
 
 
@@ -166,7 +164,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                 ),
               )),
 
-              !ResponsiveHelper.isDesktop(context) ? completeButton(orderController, methodInformation) : const SizedBox(),
+              !ResponsiveHelper.isDesktop(context) ? completeButton(paymentController, methodInformation) : const SizedBox(),
 
 
             ]) : const Center(child: CircularProgressIndicator());

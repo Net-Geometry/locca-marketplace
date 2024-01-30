@@ -52,6 +52,13 @@ class PaymentRepository implements PaymentRepositoryInterface {
   }
 
   @override
+  Future<bool> updateOfflineInfo(String data) async {
+    Response response = await apiClient.postData(AppConstants.offlinePaymentUpdateInfoUri, jsonDecode(data));
+    return (response.statusCode == 200);
+  }
+
+
+  @override
   Future update(Map<String, dynamic> body, int? id) {
     // TODO: implement update
     throw UnimplementedError();

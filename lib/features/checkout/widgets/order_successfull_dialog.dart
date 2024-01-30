@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -30,10 +30,10 @@ class _OrderSuccessfulDialogState extends State<OrderSuccessfulDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async{
+    return PopScope(
+      canPop: false,
+      onPopInvoked: (value) async{
         await Get.offAllNamed(RouteHelper.getInitialRoute());
-        return false;
       },
       child: GetBuilder<OrderController>(builder: (orderController){
           double total = 0;

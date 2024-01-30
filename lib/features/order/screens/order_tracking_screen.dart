@@ -3,12 +3,12 @@ import 'dart:collection';
 import 'dart:ui';
 
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
-import 'package:sixam_mart/data/model/response/order_model.dart';
+import 'package:sixam_mart/features/order/controllers/order_controller.dart';
+import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -182,7 +182,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
   void setMarker(Store? store, DeliveryMan? deliveryMan, AddressModel? addressModel, bool takeAway, bool parcel, bool isRestaurant) async {
     try {
       Uint8List restaurantImageData = await convertAssetToUnit8List(parcel ? Images.userMarker
-          : isRestaurant ? Images.restaurantMarker : Images.markerStore, width: isRestaurant ? 100 : 150);
+          : isRestaurant ? Images.restaurantMarker : Images.markerStore, width: (isRestaurant || parcel) ? 100 : 150);
       Uint8List deliveryBoyImageData = await convertAssetToUnit8List(Images.deliveryManMarker, width: 100);
       Uint8List destinationImageData = await convertAssetToUnit8List(
         takeAway ? Images.myLocationMarker : Images.userMarker,
