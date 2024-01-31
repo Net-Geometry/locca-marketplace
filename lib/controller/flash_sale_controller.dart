@@ -28,8 +28,10 @@ class FlashSaleController extends GetxController implements GetxService {
     update();
   }
 
-  void setEmptyFlashSale() {
-    _flashSaleModel = null;
+  void setEmptyFlashSale({bool fromModule = false}) {
+    if(fromModule) {
+      _flashSaleModel = null;
+    }
   }
 
   Future<void> getFlashSale(bool reload, bool notify) async {
