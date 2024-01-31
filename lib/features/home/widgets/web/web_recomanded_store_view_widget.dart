@@ -21,7 +21,7 @@ class WebRecommendedStoreView extends StatelessWidget {
       return storeController.recommendedStoreList != null ? Container(
         margin: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
         width: Get.width, height: 302,
-        padding: const EdgeInsets.all(12),
+        padding: const EdgeInsets.all(11),
         decoration: BoxDecoration(
           color: Theme.of(context).primaryColor.withOpacity(0.1),
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),

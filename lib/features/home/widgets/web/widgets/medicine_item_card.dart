@@ -82,7 +82,7 @@ class MedicineItemCard extends StatelessWidget {
             ),
 
             Expanded(
-              flex: 4,
+              flex: 5,
               child: Padding(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Column(

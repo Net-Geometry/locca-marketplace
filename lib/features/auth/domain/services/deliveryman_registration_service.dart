@@ -28,7 +28,7 @@ class DeliverymanRegistrationService implements DeliverymanRegistrationServiceIn
 
   @override
   Future<List<DeliveryManVehicleModel>?> getVehicleList() async {
-    return await deliverymanRegistrationRepoInterface.getList(isZone: false);
+    return await deliverymanRegistrationRepoInterface.getList(isZone: false, isVehicle: true);
   }
 
   @override

@@ -158,7 +158,7 @@ class WebNewOnShimmerView extends StatelessWidget {
                             child: Stack(clipBehavior: Clip.none, children: [
                               Container(
                                 height: double.infinity, width: double.infinity,
-                                color: Theme.of(context).primaryColor.withOpacity(0.1),
+                                color: Colors.grey[300],
                               ),
 
                               Positioned(
@@ -169,7 +169,7 @@ class WebNewOnShimmerView extends StatelessWidget {
                                     shape: BoxShape.circle,
                                     color: Theme.of(context).cardColor.withOpacity(0.8),
                                   ),
-                                  child: Icon(Icons.favorite_border, color: Theme.of(context).primaryColor, size: 20),
+                                  child: Icon(Icons.favorite_border, color: Colors.grey[300], size: 20),
                                 ),
                               ),
                             ]),
@@ -193,7 +193,7 @@ class WebNewOnShimmerView extends StatelessWidget {
                                   const SizedBox(height: 2),
 
                                   Row(children: [
-                                    const Icon(Icons.location_on_outlined, color: Colors.blue, size: 15),
+                                    Icon(Icons.location_on_outlined, color: Theme.of(context).cardColor, size: 15),
                                     const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                                     Expanded(
                                       child: Container(

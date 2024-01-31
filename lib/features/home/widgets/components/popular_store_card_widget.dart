@@ -16,6 +16,7 @@ class PopularStoreCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return InkWell(
+      hoverColor: Colors.transparent,
       onTap: (){
         Get.toNamed(RouteHelper.getStoreRoute(id: store.id, page: 'store'),
           arguments: StoreScreen(store: store, fromModule: false),
@@ -41,7 +42,7 @@ class PopularStoreCard extends StatelessWidget {
               Positioned(
                 bottom: 0, left: 0, right: 0,
                 child: Container(
-                  width: double.infinity, height: 87,
+                  width: double.infinity, height: 89,
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
                     borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
