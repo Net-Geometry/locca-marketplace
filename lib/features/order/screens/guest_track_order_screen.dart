@@ -20,7 +20,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 class GuestTrackOrderScreen extends StatefulWidget {
   final String orderId;
   final String number;
-  const GuestTrackOrderScreen({Key? key, required this.orderId, required this.number}) : super(key: key);
+  const GuestTrackOrderScreen({super.key, required this.orderId, required this.number});
 
   @override
   State<GuestTrackOrderScreen> createState() => _GuestTrackOrderScreenState();

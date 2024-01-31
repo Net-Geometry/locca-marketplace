@@ -34,7 +34,7 @@ import '../widgets/not_available_bottom_sheet_widget.dart';
 
 class CartScreen extends StatefulWidget {
   final bool fromNav;
-  const CartScreen({Key? key, required this.fromNav}) : super(key: key);
+  const CartScreen({super.key, required this.fromNav});
 
   @override
   State<CartScreen> createState() => _CartScreenState();
@@ -370,7 +370,7 @@ class _CartScreenState extends State<CartScreen> {
 class CheckoutButton extends StatelessWidget {
   final CartController cartController;
   final List<bool> availableList;
-  const CheckoutButton({Key? key, required this.cartController, required this.availableList}) : super(key: key);
+  const CheckoutButton({super.key, required this.cartController, required this.availableList});
 
   @override
   Widget build(BuildContext context) {

@@ -12,7 +12,7 @@ import 'package:sixam_mart/features/store/widgets/review_dialog_widget.dart';
 class ReviewWidget extends StatelessWidget {
   final ReviewModel review;
   final bool hasDivider;
-  const ReviewWidget({Key? key, required this.review, required this.hasDivider}) : super(key: key);
+  const ReviewWidget({super.key, required this.review, required this.hasDivider});
 
   @override
   Widget build(BuildContext context) {

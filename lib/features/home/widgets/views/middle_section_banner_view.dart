@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class MiddleSectionBannerView extends StatefulWidget {
-  const MiddleSectionBannerView({Key? key}) : super(key: key);
+  const MiddleSectionBannerView({super.key});
 
   @override
   State<MiddleSectionBannerView> createState() => _MiddleSectionBannerViewState();
@@ -97,7 +97,7 @@ class _MiddleSectionBannerViewState extends State<MiddleSectionBannerView> {
 
 class MiddleSectionBannerShimmerView extends StatelessWidget {
   final bool isPharmacy;
-  const MiddleSectionBannerShimmerView({Key? key, required this.isPharmacy}) : super(key: key);
+  const MiddleSectionBannerShimmerView({super.key, required this.isPharmacy});
 
   @override
   Widget build(BuildContext context) {

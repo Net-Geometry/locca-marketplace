@@ -16,7 +16,7 @@ import 'dart:ui';
 
 class TrackingMapWidget extends StatefulWidget {
   final OrderModel? track;
-  const TrackingMapWidget({Key? key, required this.track}) : super(key: key);
+  const TrackingMapWidget({super.key, required this.track});
 
   @override
   State<TrackingMapWidget> createState() => _TrackingMapWidgetState();

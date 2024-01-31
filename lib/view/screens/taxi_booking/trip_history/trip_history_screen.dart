@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/trip_history/widget/trip_history_list.dart';
 
 class TripHistoryScreen extends StatefulWidget {
-  const TripHistoryScreen({Key? key}) : super(key: key);
+  const TripHistoryScreen({super.key});
 
   @override
   TripHistoryScreenState createState() => TripHistoryScreenState();

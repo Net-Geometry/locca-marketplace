@@ -18,7 +18,7 @@ import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 
 class AddressBottomSheetWidget extends StatelessWidget {
   final bool fromDialog;
-  const AddressBottomSheetWidget({Key? key, this.fromDialog = false}) : super(key: key);
+  const AddressBottomSheetWidget({super.key, this.fromDialog = false});
 
   @override
   Widget build(BuildContext context) {

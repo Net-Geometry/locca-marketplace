@@ -14,7 +14,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 
 class CategoryScreen extends StatefulWidget {
-  const CategoryScreen({Key? key}) : super(key: key);
+  const CategoryScreen({super.key});
 
   @override
   State<CategoryScreen> createState() => _CategoryScreenState();

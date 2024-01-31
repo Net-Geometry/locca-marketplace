@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/base/card_design/visit_again_card.dart';
 
 class VisitAgainView extends StatefulWidget {
   final bool? fromFood;
-  const VisitAgainView({Key? key, this.fromFood = false}) : super(key: key);
+  const VisitAgainView({super.key, this.fromFood = false});
 
   @override
   State<VisitAgainView> createState() => _VisitAgainViewState();
@@ -76,7 +76,7 @@ class _VisitAgainViewState extends State<VisitAgainView> {
 }
 
 class VisitAgainShimmerView extends StatelessWidget {
-  const VisitAgainShimmerView({Key? key}) : super(key: key);
+  const VisitAgainShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

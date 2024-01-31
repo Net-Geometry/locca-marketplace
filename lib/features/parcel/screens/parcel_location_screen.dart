@@ -1,7 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:phone_number/phone_number.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -24,7 +24,7 @@ import 'package:sixam_mart/features/parcel/widgets/parcel_view_widget.dart';
 
 class ParcelLocationScreen extends StatefulWidget {
   final ParcelCategoryModel category;
-  const ParcelLocationScreen({Key? key, required this.category}) : super(key: key);
+  const ParcelLocationScreen({super.key, required this.category});
 
   @override
   State<ParcelLocationScreen> createState() => _ParcelLocationScreenState();
@@ -94,9 +94,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     String pNumber = '';
      if(GetPlatform.isAndroid || GetPlatform.isIOS) {
        try {
-         PhoneNumber phoneNumber = await PhoneNumberUtil().parse(number);
+         PhoneNumber phoneNumber = PhoneNumber.parse(number);
          code = '+${phoneNumber.countryCode}';
-         pNumber = phoneNumber.nationalNumber;
+         pNumber = phoneNumber.international;
          Get.find<ParcelController>().setCountryCode(code, true);
          Get.find<ParcelController>().setCountryCode(code, false);
        } catch (_) {}

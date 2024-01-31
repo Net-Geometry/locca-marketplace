@@ -25,7 +25,7 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class BestStoreNearbyView extends StatelessWidget {
-  const BestStoreNearbyView({Key? key}) : super(key: key);
+  const BestStoreNearbyView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -315,7 +315,7 @@ class BestStoreNearbyView extends StatelessWidget {
 class BestStoreNearbyShimmer extends StatelessWidget {
   final bool isPharmacy;
   final bool isFood;
-  const BestStoreNearbyShimmer({Key? key, required this.isPharmacy, required this.isFood}) : super(key: key);
+  const BestStoreNearbyShimmer({super.key, required this.isPharmacy, required this.isFood});
 
   @override
   Widget build(BuildContext context) {

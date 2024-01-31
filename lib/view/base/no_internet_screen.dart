@@ -1,4 +1,4 @@
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class NoInternetScreen extends StatelessWidget {
   final Widget? child;
-  const NoInternetScreen({Key? key, this.child}) : super(key: key);
+  const NoInternetScreen({super.key, this.child});
 
   @override
   Widget build(BuildContext context) {

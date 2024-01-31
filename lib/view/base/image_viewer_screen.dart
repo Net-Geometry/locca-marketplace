@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/custom_app_bar.dart';
 
 class ImageViewerScreen extends StatelessWidget {
   final Item item;
-  const ImageViewerScreen({Key? key, required this.item}) : super(key: key);
+  const ImageViewerScreen({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {

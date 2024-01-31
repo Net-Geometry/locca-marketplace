@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class DeliveryInstructionView extends StatefulWidget {
-  const DeliveryInstructionView({Key? key}) : super(key: key);
+  const DeliveryInstructionView({super.key});
 
   @override
   State<DeliveryInstructionView> createState() => _DeliveryInstructionViewState();

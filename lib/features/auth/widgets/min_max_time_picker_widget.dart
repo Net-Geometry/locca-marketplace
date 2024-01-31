@@ -7,7 +7,7 @@ class MinMaxTimePickerWidget extends StatefulWidget {
   final List<String> times;
   final Function(int index) onChanged;
   final int initialPosition;
-  const MinMaxTimePickerWidget({Key? key, required this.times, required this.onChanged, required this.initialPosition}) : super(key: key);
+  const MinMaxTimePickerWidget({super.key, required this.times, required this.onChanged, required this.initialPosition});
 
   @override
   State<MinMaxTimePickerWidget> createState() => _MinMaxTimePickerWidgetState();

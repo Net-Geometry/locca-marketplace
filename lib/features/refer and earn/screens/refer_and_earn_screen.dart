@@ -27,7 +27,7 @@ enum ShareType {
   whatsapp,
 }
 class ReferAndEarnScreen extends StatefulWidget {
-  const ReferAndEarnScreen({Key? key}) : super(key: key);
+  const ReferAndEarnScreen({super.key});
 
   @override
   State<ReferAndEarnScreen> createState() => _ReferAndEarnScreenState();

@@ -11,7 +11,7 @@ class NoDataScreen extends StatelessWidget {
   final bool showFooter;
   final String? text;
   final bool fromAddress;
-  const NoDataScreen({Key? key, required this.text, this.isCart = false, this.showFooter = false, this.fromAddress = false}) : super(key: key);
+  const NoDataScreen({super.key, required this.text, this.isCart = false, this.showFooter = false, this.fromAddress = false});
 
   @override
   Widget build(BuildContext context) {

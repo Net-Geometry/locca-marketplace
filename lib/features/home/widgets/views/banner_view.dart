@@ -6,7 +6,6 @@ import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -20,7 +19,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class BannerView extends StatelessWidget {
   final bool isFeatured;
-  const BannerView({Key? key, required this.isFeatured}) : super(key: key);
+  const BannerView({super.key, required this.isFeatured});
 
   @override
   Widget build(BuildContext context) {

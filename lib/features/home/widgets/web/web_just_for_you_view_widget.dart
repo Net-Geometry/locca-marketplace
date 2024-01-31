@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebJustForYouViewWidget extends StatefulWidget {
-  const WebJustForYouViewWidget({Key? key}) : super(key: key);
+  const WebJustForYouViewWidget({super.key});
 
   @override
   State<WebJustForYouViewWidget> createState() => _WebJustForYouViewWidgetState();
@@ -137,7 +137,7 @@ class _WebJustForYouViewWidgetState extends State<WebJustForYouViewWidget> {
 
 class WebJustForYouShimmerView extends StatelessWidget {
   final CampaignController campaignController;
-  const WebJustForYouShimmerView({Key? key, required this.campaignController}) : super(key: key);
+  const WebJustForYouShimmerView({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {

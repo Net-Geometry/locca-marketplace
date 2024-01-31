@@ -19,7 +19,7 @@ import 'widgets/select_payment_method.dart';
 class BookingCheckoutScreen extends StatefulWidget {
   final Vehicles vehicle;
   final UserInformationBody filterBody;
-  const BookingCheckoutScreen({Key? key, required this.vehicle, required this.filterBody}) : super(key: key);
+  const BookingCheckoutScreen({super.key, required this.vehicle, required this.filterBody});
 
   @override
   State<BookingCheckoutScreen> createState() => _BookingCheckoutScreenState();

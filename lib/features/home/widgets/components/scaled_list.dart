@@ -1,11 +1,8 @@
 import 'package:flutter/material.dart';
-import 'dart:ui' as ui;
-
 import 'package:flutter/rendering.dart';
 
 class ScaledList extends StatefulWidget {
-  const ScaledList({
-    Key? key,
+  const ScaledList({super.key,
     required this.itemBuilder,
     required this.itemCount,
     required this.itemColor,
@@ -36,10 +33,10 @@ class ScaledList extends StatefulWidget {
   final double unSelectedCardHeightRatio;
 
   @override
-  _ScaledListState createState() => _ScaledListState();
+  ScaledListState createState() => ScaledListState();
 }
 
-class _ScaledListState extends State<ScaledList> {
+class ScaledListState extends State<ScaledList> {
   ScrollController? _scrollController;
   int _selectedIndex = 0;
 

@@ -9,7 +9,7 @@ class DeliverItemCardWidget extends StatelessWidget {
   final String itemName;
   final String description;
   final bool isDeliverItem;
-  const DeliverItemCardWidget({Key? key, required this.image, required this.itemName, required this.description, this.isDeliverItem = false}) : super(key: key);
+  const DeliverItemCardWidget({super.key, required this.image, required this.itemName, required this.description, this.isDeliverItem = false});
 
   @override
   Widget build(BuildContext context) {

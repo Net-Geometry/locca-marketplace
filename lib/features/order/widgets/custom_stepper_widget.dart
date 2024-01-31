@@ -8,8 +8,8 @@ class CustomStepperWidget extends StatelessWidget {
   final bool haveRightBar;
   final String title;
   final bool rightActive;
-  const CustomStepperWidget({Key? key, required this.title, required this.isActive, required this.haveLeftBar, required this.haveRightBar,
-    required this.rightActive}) : super(key: key);
+  const CustomStepperWidget({super.key, required this.title, required this.isActive, required this.haveLeftBar, required this.haveRightBar,
+    required this.rightActive});
 
   @override
   Widget build(BuildContext context) {

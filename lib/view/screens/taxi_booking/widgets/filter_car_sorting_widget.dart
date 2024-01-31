@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class FilterCarSortingWidget extends StatelessWidget {
-   const FilterCarSortingWidget({Key? key}) : super(key: key);
+   const FilterCarSortingWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

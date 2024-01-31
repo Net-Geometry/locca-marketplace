@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 class SearchResultWidget extends StatefulWidget {
   final String searchText;
   final TabController? tabController;
-  const SearchResultWidget({Key? key, required this.searchText, this.tabController}) : super(key: key);
+  const SearchResultWidget({super.key, required this.searchText, this.tabController});
 
   @override
   SearchResultWidgetState createState() => SearchResultWidgetState();

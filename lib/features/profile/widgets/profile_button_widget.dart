@@ -10,7 +10,7 @@ class ProfileButtonWidget extends StatelessWidget {
   final Function onTap;
   final Color? color;
   final String? iconImage;
-  const ProfileButtonWidget({Key? key, this.icon, required this.title, required this.onTap, this.isButtonActive, this.color, this.iconImage}) : super(key: key);
+  const ProfileButtonWidget({super.key, this.icon, required this.title, required this.onTap, this.isButtonActive, this.color, this.iconImage});
 
   @override
   Widget build(BuildContext context) {

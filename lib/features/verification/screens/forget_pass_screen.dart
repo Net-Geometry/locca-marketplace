@@ -23,7 +23,7 @@ import 'package:get/get.dart';
 class ForgetPassScreen extends StatefulWidget {
   final bool fromSocialLogin;
   final SocialLogInBody? socialLogInBody;
-  const ForgetPassScreen({Key? key, required this.fromSocialLogin, required this.socialLogInBody}) : super(key: key);
+  const ForgetPassScreen({super.key, required this.fromSocialLogin, required this.socialLogInBody});
 
   @override
   State<ForgetPassScreen> createState() => _ForgetPassScreenState();

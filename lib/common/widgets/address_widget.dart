@@ -15,8 +15,8 @@ class AddressWidget extends StatelessWidget {
   final Function? onTap;
   final bool isSelected;
   final bool fromDashBoard;
-  const AddressWidget({Key? key, required this.address, required this.fromAddress, this.onRemovePressed, this.onEditPressed,
-    this.onTap, this.fromCheckout = false, this.isSelected = false, this.fromDashBoard = false}) : super(key: key);
+  const AddressWidget({super.key, required this.address, required this.fromAddress, this.onRemovePressed, this.onEditPressed,
+    this.onTap, this.fromCheckout = false, this.isSelected = false, this.fromDashBoard = false});
 
   @override
   Widget build(BuildContext context) {

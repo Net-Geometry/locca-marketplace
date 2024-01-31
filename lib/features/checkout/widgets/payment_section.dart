@@ -15,10 +15,9 @@ class PaymentSection extends StatelessWidget {
   final double total;
   final CheckoutController checkoutController;
   final bool isOfflinePaymentActive;
-  const PaymentSection({
-    Key? key, this.storeId, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
+  const PaymentSection({super.key, this.storeId, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
     required this.isWalletActive, required this.total, required this.checkoutController, required this.isOfflinePaymentActive,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

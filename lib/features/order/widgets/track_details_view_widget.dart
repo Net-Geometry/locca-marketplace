@@ -17,7 +17,7 @@ class TrackDetailsViewWidget extends StatelessWidget {
   final String? status;
   final OrderModel track;
   final Function? callback;
-  const TrackDetailsViewWidget({Key? key, required this.track, required this.status, this.callback}) : super(key: key);
+  const TrackDetailsViewWidget({super.key, required this.track, required this.status, this.callback});
 
   @override
   Widget build(BuildContext context) {

@@ -18,7 +18,7 @@ import 'package:sixam_mart/util/styles.dart';
 class CouponCardWidget extends StatelessWidget {
   final CouponModel coupon;
   final int index;
-  const CouponCardWidget({Key? key, required this.coupon, required this.index}) : super(key: key);
+  const CouponCardWidget({super.key, required this.coupon, required this.index});
 
   @override
   Widget build(BuildContext context) {

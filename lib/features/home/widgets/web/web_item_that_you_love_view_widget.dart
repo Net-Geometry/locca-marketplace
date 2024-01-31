@@ -17,7 +17,7 @@ import 'package:sixam_mart/view/base/hover/on_hover.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebItemThatYouLoveViewWidget extends StatefulWidget {
-  const WebItemThatYouLoveViewWidget({Key? key}) : super(key: key);
+  const WebItemThatYouLoveViewWidget({super.key});
 
   @override
   State<WebItemThatYouLoveViewWidget> createState() => _WebItemThatYouLoveViewWidgetState();
@@ -191,7 +191,7 @@ class _WebItemThatYouLoveViewWidgetState extends State<WebItemThatYouLoveViewWid
 }
 
 class WebItemThatYouLoveForShop extends StatefulWidget {
-  const WebItemThatYouLoveForShop({Key? key}) : super(key: key);
+  const WebItemThatYouLoveForShop({super.key});
 
   @override
   State<WebItemThatYouLoveForShop> createState() => _WebItemThatYouLoveForShopState();
@@ -388,7 +388,7 @@ class _WebItemThatYouLoveForShopState extends State<WebItemThatYouLoveForShop> {
 }
 
 class WebItemThatYouLoveForShopShimmer extends StatelessWidget {
-  const WebItemThatYouLoveForShopShimmer({Key? key}) : super(key: key);
+  const WebItemThatYouLoveForShopShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -493,7 +493,7 @@ class WebItemThatYouLoveForShopShimmer extends StatelessWidget {
 
 class WebItemThatYouLoveShimmerView extends StatelessWidget {
   final ItemController itemController;
-  const WebItemThatYouLoveShimmerView({Key? key, required this.itemController}) : super(key: key);
+  const WebItemThatYouLoveShimmerView({super.key, required this.itemController});
 
   @override
   Widget build(BuildContext context) {

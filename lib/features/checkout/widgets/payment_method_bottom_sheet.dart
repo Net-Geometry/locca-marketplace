@@ -22,8 +22,8 @@ class PaymentMethodBottomSheet extends StatefulWidget {
   final bool isWalletActive;
   final int? storeId;
   final double totalPrice;
-  const PaymentMethodBottomSheet({Key? key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
-    required this.isWalletActive, required this.storeId, required this.totalPrice, required this.isOfflinePaymentActive}) : super(key: key);
+  const PaymentMethodBottomSheet({super.key, required this.isCashOnDeliveryActive, required this.isDigitalPaymentActive,
+    required this.isWalletActive, required this.storeId, required this.totalPrice, required this.isOfflinePaymentActive});
 
   @override
   State<PaymentMethodBottomSheet> createState() => _PaymentMethodBottomSheetState();

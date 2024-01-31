@@ -17,7 +17,7 @@ import 'widgets/rider_car_list.dart';
 
 class SelectCarScreen extends StatefulWidget {
   final UserInformationBody filterBody;
-  const SelectCarScreen({Key? key, required this.filterBody}) : super(key: key);
+  const SelectCarScreen({super.key, required this.filterBody});
 
   @override
   State<SelectCarScreen> createState() => _SelectCarScreenState();
@@ -104,10 +104,10 @@ class _SelectCarScreenState extends State<SelectCarScreen> {
                       child: SingleChildScrollView(
                         controller: scrollController,
                         child: PaginatedListView(
-                          offset: carSelectionController.vehicleModel != null ? carSelectionController.vehicleModel!.offset : null,
+                          offset: carSelectionController.vehicleModel!.offset,
                           onPaginate: (int? offset) async => await carSelectionController.getVehiclesList(widget.filterBody, offset!),
                           scrollController: scrollController,
-                          totalSize: carSelectionController.vehicleModel != null ? carSelectionController.vehicleModel!.totalSize : null,
+                          totalSize: carSelectionController.vehicleModel!.totalSize,
                           itemView: RiderCarList(vehicleModel: carSelectionController.vehicleModel, filterBody: widget.filterBody),
                         ),
                       ),

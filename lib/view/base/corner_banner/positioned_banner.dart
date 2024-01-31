@@ -10,13 +10,13 @@ import 'banner.dart';
 /// consider using a [CornerBanner] widget, which can have any parent.
 class PositionedCornerBanner extends StatelessWidget {
   const PositionedCornerBanner({
-    Key? key,
+    super.key,
     required this.bannerPosition,
     required this.bannerColor,
     this.elevation = 0,
     this.shadowColor = const Color(0x44000000),
     required this.child,
-  }) : super(key: key);
+  });
 
   final CornerBannerPosition bannerPosition;
   final Color bannerColor;

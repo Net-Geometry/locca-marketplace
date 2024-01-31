@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/rating_bar.dart';
 
 class WebStoreShimmerWidget extends StatelessWidget {
-  const WebStoreShimmerWidget({Key? key}) : super(key: key);
+  const WebStoreShimmerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

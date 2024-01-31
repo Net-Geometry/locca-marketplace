@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 import 'package:sixam_mart/view/screens/taxi_booking/widgets/see_details_widget.dart';
 class TripInfoWidget extends StatelessWidget {
   final UserInformationBody filterBody;
-  const TripInfoWidget({Key? key, required this.filterBody}) : super(key: key);
+  const TripInfoWidget({super.key, required this.filterBody});
 
   @override
   Widget build(BuildContext context) {

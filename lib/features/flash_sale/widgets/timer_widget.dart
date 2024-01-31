@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/styles.dart';
 class TimerWidget extends StatelessWidget {
   final int timeCount;
   final String timeUnit;
-  const TimerWidget({Key? key, required this.timeUnit, required this.timeCount}) : super(key: key);
+  const TimerWidget({super.key, required this.timeUnit, required this.timeCount});
 
   @override
   Widget build(BuildContext context) {

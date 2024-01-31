@@ -15,7 +15,7 @@ import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.d
 class WebMostPopularItemViewWidget extends StatefulWidget {
   final bool isFood;
   final bool isShop;
-  const WebMostPopularItemViewWidget({Key? key, required this.isFood, required this.isShop}) : super(key: key);
+  const WebMostPopularItemViewWidget({super.key, required this.isFood, required this.isShop});
 
   @override
   State<WebMostPopularItemViewWidget> createState() => _WebMostPopularItemViewWidgetState();

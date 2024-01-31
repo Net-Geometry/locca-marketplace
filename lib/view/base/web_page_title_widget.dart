@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class WebScreenTitleWidget extends StatelessWidget {
   final String title;
-  const WebScreenTitleWidget({Key? key, required this.title}) : super(key: key);
+  const WebScreenTitleWidget({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {

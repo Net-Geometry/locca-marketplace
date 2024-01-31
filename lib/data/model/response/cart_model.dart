@@ -44,7 +44,7 @@ class CartModel {
     _stock = stock;
     _item = item;
     _quantityLimit = quantityLimit;
-    _isLoading = isLoading ?? false;
+    _isLoading = isLoading;
   }
 
   int? get id => _id;
@@ -63,6 +63,7 @@ class CartModel {
   int? get stock => _stock;
   Item? get item => _item;
   int? get quantityLimit => _quantityLimit;
+  // ignore: unnecessary_getters_setters
   bool? get isLoading => _isLoading;
   set isLoading(bool? status) => _isLoading = status;
 

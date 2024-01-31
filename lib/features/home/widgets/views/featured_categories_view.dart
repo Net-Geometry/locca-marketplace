@@ -9,7 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class FeaturedCategoriesView extends StatelessWidget {
-  const FeaturedCategoriesView({Key? key}) : super(key: key);
+  const FeaturedCategoriesView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -112,7 +112,7 @@ class FeaturedCategoriesView extends StatelessWidget {
 }
 
 class FeaturedCategoriesShimmerView extends StatelessWidget {
-  const FeaturedCategoriesShimmerView({Key? key}) : super(key: key);
+  const FeaturedCategoriesShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

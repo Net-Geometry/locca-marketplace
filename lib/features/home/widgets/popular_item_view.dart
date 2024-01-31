@@ -21,7 +21,7 @@ import 'package:get/get.dart';
 
 class PopularItemView extends StatelessWidget {
   final bool isPopular;
-  const PopularItemView({Key? key, required this.isPopular}) : super(key: key);
+  const PopularItemView({super.key, required this.isPopular});
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +174,7 @@ class PopularItemView extends StatelessWidget {
 
 class PopularItemShimmer extends StatelessWidget {
   final bool enabled;
-  const PopularItemShimmer({Key? key, required this.enabled}) : super(key: key);
+  const PopularItemShimmer({super.key, required this.enabled});
 
   @override
   Widget build(BuildContext context) {

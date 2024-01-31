@@ -23,7 +23,7 @@ import '../../../util/images.dart';
 
 class SearchScreen extends StatefulWidget {
   final String? queryText;
-  const SearchScreen({Key? key, required this.queryText}) : super(key: key);
+  const SearchScreen({super.key, required this.queryText});
 
   @override
   SearchScreenState createState() => SearchScreenState();
@@ -51,13 +51,13 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) async {
         if(Get.find<SearchingController>().isSearchMode) {
-          return true;
+          return;
         }else {
           Get.find<SearchingController>().setSearchMode(true);
-          return false;
         }
       },
       child: Scaffold(

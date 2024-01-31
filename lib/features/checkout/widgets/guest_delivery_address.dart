@@ -18,11 +18,9 @@ class GuestDeliveryAddress extends StatelessWidget {
   final TextEditingController guestEmailController;
   final FocusNode guestNumberNode;
   final FocusNode guestEmailNode;
-  const GuestDeliveryAddress({
-    Key? key, required this.checkoutController, required this.guestNameTextEditingController,
-    required this.guestNumberTextEditingController, required this.guestNumberNode,
-    required this.guestEmailController, required this.guestEmailNode,
-  }) : super(key: key);
+  const GuestDeliveryAddress({super.key, required this.checkoutController, required this.guestNameTextEditingController,
+    required this.guestNumberTextEditingController, required this.guestNumberNode, required this.guestEmailController, required this.guestEmailNode,
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -18,7 +18,7 @@ import 'package:sixam_mart/features/profile/widgets/profile_button_widget.dart';
 import 'package:sixam_mart/features/profile/widgets/profile_card_widget.dart';
 
 class WebProfileWidget extends StatelessWidget {
-  const WebProfileWidget({Key? key}) : super(key: key);
+  const WebProfileWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

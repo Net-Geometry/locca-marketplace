@@ -626,16 +626,14 @@ class ItemController extends GetxController implements GetxService {
 
   void itemDirectlyAddToCart(Item? item, BuildContext context, {bool inStore = false, bool isCampaign = false}) {
 
-    print('------check : (${(item!.foodVariations != null && item.foodVariations!.isEmpty)} && ${item.moduleType == AppConstants.food}) || (${(item.variations != null && item.variations!.isEmpty)} && ${item.moduleType != AppConstants.food})');
-    print('------check item : ${item.toJson()}');
-      if (((item.foodVariations != null && item.foodVariations!.isEmpty) && item.moduleType == AppConstants.food) || (item.variations != null && item.variations!.isEmpty && item.moduleType != AppConstants.food)) {
+      if (((item!.foodVariations != null && item.foodVariations!.isEmpty) && item.moduleType == AppConstants.food) || (item.variations != null && item.variations!.isEmpty && item.moduleType != AppConstants.food)) {
         double price = item.price!;
         double discount = item.discount!;
         double discountPrice = PriceConverter.convertWithDiscount(price, discount, item.discountType)!;
 
         CartModel cartModel = CartModel(
           null, price, discount, [], [], (price - discountPrice), 1, [], [], isCampaign,
-          item.stock, item, item.quantityLimit != null ? item.quantityLimit! : null,
+          item.stock, item, item.quantityLimit,
         );
 
         OnlineCart onlineCart = OnlineCart(

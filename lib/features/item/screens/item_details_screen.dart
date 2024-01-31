@@ -28,7 +28,7 @@ import 'package:sixam_mart/features/item/widgets/item_title_view_widget.dart';
 class ItemDetailsScreen extends StatefulWidget {
   final Item? item;
   final bool inStorePage;
-  const ItemDetailsScreen({Key? key, required this.item, required this.inStorePage}) : super(key: key);
+  const ItemDetailsScreen({super.key, required this.item, required this.inStorePage});
 
   @override
   State<ItemDetailsScreen> createState() => _ItemDetailsScreenState();
@@ -350,7 +350,7 @@ class QuantityButton extends StatelessWidget {
   final int cartIndex;
   final int? quantityLimit;
   final CartController cartController;
-  const QuantityButton({Key? key, 
+  const QuantityButton({super.key,
     required this.isIncrement,
     required this.quantity,
     required this.stock,
@@ -359,7 +359,7 @@ class QuantityButton extends StatelessWidget {
     this.isCartWidget = false,
     this.quantityLimit,
     required this.cartController,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

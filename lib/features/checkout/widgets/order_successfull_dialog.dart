@@ -13,7 +13,7 @@ import 'package:sixam_mart/features/checkout/widgets/payment_failed_dialog.dart'
 
 class OrderSuccessfulDialog extends StatefulWidget {
   final String? orderID;
-  const OrderSuccessfulDialog({Key? key, required this.orderID}) : super(key: key);
+  const OrderSuccessfulDialog({super.key, required this.orderID});
 
   @override
   State<OrderSuccessfulDialog> createState() => _OrderSuccessfulDialogState();

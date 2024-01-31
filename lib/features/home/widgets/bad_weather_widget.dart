@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class BadWeatherWidget extends StatefulWidget {
   final bool inParcel;
-  const BadWeatherWidget({Key? key, this.inParcel = false}) : super(key: key);
+  const BadWeatherWidget({super.key, this.inParcel = false});
 
   @override
   State<BadWeatherWidget> createState() => _BadWeatherWidgetState();

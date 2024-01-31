@@ -15,7 +15,7 @@ class OrderBannerViewWidget extends StatelessWidget {
   final bool parcel;
   final bool prescriptionOrder;
   final OrderController orderController;
-  const OrderBannerViewWidget({Key? key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController, }) : super(key: key);
+  const OrderBannerViewWidget({super.key, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.orderController, });
 
   @override
   Widget build(BuildContext context) {

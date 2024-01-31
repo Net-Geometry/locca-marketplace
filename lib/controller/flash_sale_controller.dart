@@ -46,7 +46,6 @@ class FlashSaleController extends GetxController implements GetxService {
 
         if(_flashSaleModel?.endDate != null) {
           DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
-          print('-----------end time  : $endTime');
           _duration = endTime.difference(DateTime.now());
           _timer?.cancel();
           _timer = null;

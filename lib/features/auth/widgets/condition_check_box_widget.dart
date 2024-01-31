@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 class ConditionCheckBoxWidget extends StatelessWidget {
   final bool forDeliveryMan;
   final bool forSignUp;
-  const ConditionCheckBoxWidget({Key? key, this.forDeliveryMan = false, this.forSignUp = true}) : super(key: key);
+  const ConditionCheckBoxWidget({super.key, this.forDeliveryMan = false, this.forSignUp = true});
 
   @override
   Widget build(BuildContext context) {

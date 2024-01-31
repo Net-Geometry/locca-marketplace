@@ -28,10 +28,8 @@ class ParcelViewWidget extends StatelessWidget {
   final TextEditingController floorController;
   final String? countryCode;
 
-  const ParcelViewWidget({
-    Key? key, required this.isSender, required this.nameController, required this.phoneController,
-    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryCode,
-  }) : super(key: key);
+  const ParcelViewWidget({super.key, required this.isSender, required this.nameController, required this.phoneController,
+    required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryCode});
 
   @override
   Widget build(BuildContext context) {

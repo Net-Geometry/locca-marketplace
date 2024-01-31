@@ -8,7 +8,7 @@ class TitleWidget extends StatelessWidget {
   final String title;
   final Function? onTap;
   final String? image;
-  const TitleWidget({Key? key, required this.title, this.onTap, this.image}) : super(key: key);
+  const TitleWidget({super.key, required this.title, this.onTap, this.image});
 
   @override
   Widget build(BuildContext context) {

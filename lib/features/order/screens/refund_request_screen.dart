@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 class RefundRequestScreen extends StatefulWidget {
   final String? orderId;
-  const RefundRequestScreen({Key? key, required this.orderId}) : super(key: key);
+  const RefundRequestScreen({super.key, required this.orderId});
 
   @override
   State<RefundRequestScreen> createState() => _RefundRequestScreenState();

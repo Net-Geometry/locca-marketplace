@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/base/image_picker_widget.dart';
 class NoteAndPrescriptionSection extends StatelessWidget {
   final CheckoutController checkoutController;
   final int? storeId;
-  const NoteAndPrescriptionSection({Key? key, required this.checkoutController, this.storeId, }) : super(key: key);
+  const NoteAndPrescriptionSection({super.key, required this.checkoutController, this.storeId, });
 
   @override
   Widget build(BuildContext context) {

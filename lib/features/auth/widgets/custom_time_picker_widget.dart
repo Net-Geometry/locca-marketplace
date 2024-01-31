@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 class CustomTimePickerWidget extends StatelessWidget {
-  const CustomTimePickerWidget({Key? key}) : super(key: key);
+  const CustomTimePickerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

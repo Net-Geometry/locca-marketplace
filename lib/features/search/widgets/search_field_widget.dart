@@ -11,7 +11,7 @@ class SearchFieldWidget extends StatefulWidget {
   final Color? iconColor;
   final Function? onSubmit;
   final Function? onChanged;
-  const SearchFieldWidget({Key? key, required this.controller, required this.hint, required this.suffixIcon, required this.iconPressed, this.filledColor, this.onSubmit, this.onChanged, this.iconColor}) : super(key: key);
+  const SearchFieldWidget({super.key, required this.controller, required this.hint, required this.suffixIcon, required this.iconPressed, this.filledColor, this.onSubmit, this.onChanged, this.iconColor});
 
   @override
   State<SearchFieldWidget> createState() => _SearchFieldWidgetState();

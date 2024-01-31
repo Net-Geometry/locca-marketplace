@@ -21,7 +21,7 @@ class MenuButtonWidget extends StatelessWidget {
   final MenuModel menu;
   final bool isProfile;
   final bool isLogout;
-  const MenuButtonWidget({Key? key, required this.menu, required this.isProfile, required this.isLogout}) : super(key: key);
+  const MenuButtonWidget({super.key, required this.menu, required this.isProfile, required this.isLogout});
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class MenuButtonWidget extends StatelessWidget {
 
 class ProfileImageWidget extends StatelessWidget {
   final double size;
-  const ProfileImageWidget({Key? key, required this.size}) : super(key: key);
+  const ProfileImageWidget({super.key, required this.size});
 
   @override
   Widget build(BuildContext context) {

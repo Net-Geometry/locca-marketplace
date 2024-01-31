@@ -16,7 +16,7 @@ import 'package:sixam_mart/features/wallet/widgets/wallet_bottom_sheet_widget.da
 class WalletCardWidget extends StatelessWidget {
   final bool fromWallet;
   final JustTheController tooltipController;
-  const WalletCardWidget({Key? key, required this.fromWallet, required this.tooltipController}) : super(key: key);
+  const WalletCardWidget({super.key, required this.fromWallet, required this.tooltipController});
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +125,7 @@ class WalletCardWidget extends StatelessWidget {
 
 class LoyalityStepper extends StatelessWidget {
   final bool fromWallet;
-  const LoyalityStepper({Key? key, required this.fromWallet}) : super(key: key);
+  const LoyalityStepper({super.key, required this.fromWallet});
 
   @override
   Widget build(BuildContext context) {
@@ -202,7 +202,7 @@ class LoyalityStepper extends StatelessWidget {
 }
 
 class WalletStepper extends StatelessWidget {
-  const WalletStepper({Key? key}) : super(key: key);
+  const WalletStepper({super.key});
 
   @override
   Widget build(BuildContext context) {

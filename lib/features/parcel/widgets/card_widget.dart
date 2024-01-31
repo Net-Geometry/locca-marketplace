@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 class CardWidget extends StatelessWidget {
   final Widget child;
   final bool showCard;
-  const CardWidget({Key? key, required this.child, this.showCard = true}) : super(key: key);
+  const CardWidget({super.key, required this.child, this.showCard = true});
 
   @override
   Widget build(BuildContext context) {

@@ -10,7 +10,7 @@ class WebLanguageWidget extends StatelessWidget {
   final LanguageModel languageModel;
   final LocalizationController localizationController;
   final int index;
-  const WebLanguageWidget({Key? key, required this.languageModel, required this.localizationController, required this.index}) : super(key: key);
+  const WebLanguageWidget({super.key, required this.languageModel, required this.localizationController, required this.index});
 
   @override
   Widget build(BuildContext context) {

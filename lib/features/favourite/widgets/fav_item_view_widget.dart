@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 class FavItemViewWidget extends StatelessWidget {
   final bool isStore;
   final bool isSearch;
-  const FavItemViewWidget({Key? key, required this.isStore, this.isSearch = false}) : super(key: key);
+  const FavItemViewWidget({super.key, required this.isStore, this.isSearch = false});
 
   @override
   Widget build(BuildContext context) {

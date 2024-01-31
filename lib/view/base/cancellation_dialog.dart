@@ -11,12 +11,12 @@ class CancellationDialog extends StatelessWidget {
   final Function onYesPressed;
   final bool isLogOut;
   final Function? onNoPressed;
-  const CancellationDialog({Key? key, 
+  const CancellationDialog({super.key, 
     required this.icon,
     this.title,
     required this.onYesPressed,
     this.isLogOut = false,
-    this.onNoPressed}) : super(key: key);
+    this.onNoPressed});
 
   @override
   Widget build(BuildContext context) {

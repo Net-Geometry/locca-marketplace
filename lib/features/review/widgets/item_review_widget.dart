@@ -15,7 +15,7 @@ import 'package:get/get.dart';
 
 class ItemReviewWidget extends StatefulWidget {
   final List<OrderDetailsModel> orderDetailsList;
-  const ItemReviewWidget({Key? key, required this.orderDetailsList}) : super(key: key);
+  const ItemReviewWidget({super.key, required this.orderDetailsList});
 
   @override
   State<ItemReviewWidget> createState() => _ItemReviewWidgetState();

@@ -6,7 +6,7 @@ import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 class GetServiceVideoWidget extends StatefulWidget {
   final String youtubeVideoUrl;
   final String fileVideoUrl;
-  const GetServiceVideoWidget({Key? key, required this.youtubeVideoUrl, required this.fileVideoUrl}) : super(key: key);
+  const GetServiceVideoWidget({super.key, required this.youtubeVideoUrl, required this.fileVideoUrl});
 
   @override
   State<GetServiceVideoWidget> createState() => _GetServiceVideoWidgetState();

@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class PromoCodeBannerView extends StatefulWidget {
-  const PromoCodeBannerView({Key? key}) : super(key: key);
+  const PromoCodeBannerView({super.key});
 
   @override
   State<PromoCodeBannerView> createState() => _PromoCodeBannerViewState();
@@ -136,7 +136,7 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
 }
 
 class PromoCodeShimmerView extends StatelessWidget {
-  const PromoCodeShimmerView({Key? key}) : super(key: key);
+  const PromoCodeShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

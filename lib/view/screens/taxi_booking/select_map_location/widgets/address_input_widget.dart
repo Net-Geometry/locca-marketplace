@@ -8,7 +8,7 @@ class AddressInputWidget extends StatelessWidget {
   final String? title;
   final Function? onTap;
   final String? address;
-  const AddressInputWidget({Key? key, this.logo, this.title, this.onTap, this.address}) : super(key: key);
+  const AddressInputWidget({super.key, this.logo, this.title, this.onTap, this.address});
 
   @override
   Widget build(BuildContext context) {

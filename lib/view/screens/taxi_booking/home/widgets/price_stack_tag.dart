@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class ReviewStackTag extends StatelessWidget {
   final String? value;
-  const ReviewStackTag({Key? key,  this.value}) : super(key: key);
+  const ReviewStackTag({super.key,  this.value});
 
   @override
   Widget build(BuildContext context) {

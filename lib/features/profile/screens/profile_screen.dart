@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/profile/widgets/web_profile_widget.dart';
 
 class ProfileScreen extends StatefulWidget {
-  const ProfileScreen({Key? key}) : super(key: key);
+  const ProfileScreen({super.key});
 
   @override
   State<ProfileScreen> createState() => _ProfileScreenState();

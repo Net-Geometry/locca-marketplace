@@ -14,7 +14,7 @@ class AllStoreScreen extends StatefulWidget {
   final bool isPopular;
   final bool isFeatured;
   final bool isNearbyStore;
-  const AllStoreScreen({Key? key, required this.isPopular, required this.isFeatured, required this.isNearbyStore}) : super(key: key);
+  const AllStoreScreen({super.key, required this.isPopular, required this.isFeatured, required this.isNearbyStore});
 
   @override
   State<AllStoreScreen> createState() => _AllStoreScreenState();

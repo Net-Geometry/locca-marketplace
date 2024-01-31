@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 
 class ItemThatYouLoveView extends StatefulWidget {
   final bool forShop ;
-  const ItemThatYouLoveView({Key? key, required this.forShop}) : super(key: key);
+  const ItemThatYouLoveView({super.key, required this.forShop});
 
   @override
   State<ItemThatYouLoveView> createState() => _ItemThatYouLoveViewState();
@@ -138,7 +138,7 @@ class _ItemThatYouLoveViewState extends State<ItemThatYouLoveView> {
 
 class ItemThatYouLoveShimmerView extends StatefulWidget {
   final bool forShop ;
-  const ItemThatYouLoveShimmerView({Key? key, required this.forShop}) : super(key: key);
+  const ItemThatYouLoveShimmerView({super.key, required this.forShop});
 
   @override
   State<ItemThatYouLoveShimmerView> createState() => _ItemThatYouLoveShimmerViewState();

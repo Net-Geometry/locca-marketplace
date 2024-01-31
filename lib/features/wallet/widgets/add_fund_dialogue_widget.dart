@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:sixam_mart/view/base/custom_text_field.dart';
 
 class AddFundDialogueWidget extends StatefulWidget {
-  const AddFundDialogueWidget({Key? key}) : super(key: key);
+  const AddFundDialogueWidget({super.key});
 
   @override
   State<AddFundDialogueWidget> createState() => _AddFundDialogueWidgetState();

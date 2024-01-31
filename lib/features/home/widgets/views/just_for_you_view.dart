@@ -9,7 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
 class JustForYouView extends StatefulWidget {
-  const JustForYouView({Key? key}) : super(key: key);
+  const JustForYouView({super.key});
 
   @override
   State<JustForYouView> createState() => _JustForYouViewState();
@@ -90,7 +90,7 @@ class _JustForYouViewState extends State<JustForYouView> {
 }
 
 class JustForYouShimmerView extends StatelessWidget {
-  const JustForYouShimmerView({Key? key}) : super(key: key);
+  const JustForYouShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

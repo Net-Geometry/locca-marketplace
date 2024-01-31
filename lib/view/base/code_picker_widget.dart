@@ -35,6 +35,7 @@ class CodePickerWidget extends StatefulWidget {
   final bool? showDropDownButton;
   final Decoration? flagDecoration;
   final List<Map<String, String>>? countryList;
+
   const CodePickerWidget({
     this.onChanged,
     this.onInit,
@@ -69,8 +70,9 @@ class CodePickerWidget extends StatefulWidget {
     this.dialogBackgroundColor,
     this.closeIcon = const Icon(Icons.close),
     this.countryList = codes,
-    Key? key,
-  }) : super(key: key);
+    super.key,
+  });
+
   @override
   State<CodePickerWidget> createState() => _CodePickerWidgetState();
 }

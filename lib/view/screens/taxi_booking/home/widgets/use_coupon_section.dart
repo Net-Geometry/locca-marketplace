@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class UseCouponSection extends StatelessWidget {
-  const UseCouponSection({Key? key}) : super(key: key);
+  const UseCouponSection({super.key});
 
   @override
   Widget build(BuildContext context) {

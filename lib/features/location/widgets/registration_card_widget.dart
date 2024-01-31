@@ -10,7 +10,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 class RegistrationCardWidget extends StatelessWidget {
   final bool isStore;
   final SplashController splashController;
-  const RegistrationCardWidget({Key? key, required this.isStore, required this.splashController}) : super(key: key);
+  const RegistrationCardWidget({super.key, required this.isStore, required this.splashController});
 
   @override
   Widget build(BuildContext context) {

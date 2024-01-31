@@ -8,7 +8,7 @@ import 'package:get/get.dart';
 class StoreSortingButton extends StatelessWidget {
   final String storeType;
   final String storeTypeText;
-  const StoreSortingButton({Key? key, required this.storeType, required this.storeTypeText}) : super(key: key);
+  const StoreSortingButton({super.key, required this.storeType, required this.storeTypeText});
 
   @override
   Widget build(BuildContext context) {

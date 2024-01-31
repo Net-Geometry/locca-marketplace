@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/widgets/cost_variations_dia
 
 class CarInfo extends StatelessWidget {
   final Vehicles vehicle;
-  const CarInfo({Key? key, required this.vehicle}) : super(key: key);
+  const CarInfo({super.key, required this.vehicle});
 
   @override
   Widget build(BuildContext context) {

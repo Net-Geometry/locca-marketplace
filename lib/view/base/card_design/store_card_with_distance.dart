@@ -25,7 +25,7 @@ class StoreCardWithDistance extends StatelessWidget {
   final Store store;
   final bool fromAllStore;
   final bool? isNewStore;
-  const StoreCardWithDistance({Key? key, required this.store, this.fromAllStore = false, this.isNewStore = false}) : super(key: key);
+  const StoreCardWithDistance({super.key, required this.store, this.fromAllStore = false, this.isNewStore = false});
 
   @override
   Widget build(BuildContext context) {

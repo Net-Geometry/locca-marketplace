@@ -1,8 +1,6 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
 import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -15,7 +13,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 class OfflineInfoEditDialogWidget extends StatefulWidget {
   final OfflinePayment offlinePayment;
   final int orderId;
-  const OfflineInfoEditDialogWidget({Key? key, required this.offlinePayment, required this.orderId}) : super(key: key);
+  const OfflineInfoEditDialogWidget({super.key, required this.offlinePayment, required this.orderId});
 
   @override
   State<OfflineInfoEditDialogWidget> createState() => _OfflineInfoEditDialogWidgetState();

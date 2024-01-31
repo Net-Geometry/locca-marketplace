@@ -55,7 +55,7 @@ class TopSection extends StatelessWidget {
   final JustTheController dmTipsTooltipController;
 
   const TopSection({
-    Key? key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
+    super.key, required this.deliveryCharge, required  this.charge, required this.tomorrowClosed,
     required this.todayClosed, required this.price, required this.discount, required this.addOns,
     required this.addressList, required this.checkoutController,
     this.module, this.storeId, required this.address, required this.cartList,
@@ -64,7 +64,7 @@ class TopSection extends StatelessWidget {
     required this.guestNumberTextEditingController, required this.guestNumberNode,
     required this.guestEmailController, required this.guestEmailNode, required this.tooltipController1,
     required this.tooltipController2, required this.dmTipsTooltipController,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

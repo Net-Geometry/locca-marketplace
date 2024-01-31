@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/image_picker_widget.dart';
 
 
 class WebUpdateProfileWidget extends StatefulWidget {
-  const WebUpdateProfileWidget({Key? key}) : super(key: key);
+  const WebUpdateProfileWidget({super.key});
 
   @override
   State<WebUpdateProfileWidget> createState() => _WebUpdateProfileWidgetState();
@@ -219,7 +219,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
 class UpdateProfileButton extends StatelessWidget {
   final bool isLoading;
   final Function onPressed;
-  const UpdateProfileButton({Key? key, required this.isLoading, required this.onPressed}) : super(key: key);
+  const UpdateProfileButton({super.key, required this.isLoading, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class ServiceInfoListWidget extends StatelessWidget {
   final ParcelController parcelController;
-  const ServiceInfoListWidget({Key? key, required this.parcelController}) : super(key: key);
+  const ServiceInfoListWidget({super.key, required this.parcelController});
 
   @override
   Widget build(BuildContext context) {

@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class AddAddressWidget extends StatelessWidget {
-  const AddAddressWidget({Key? key}) : super(key: key);
+  const AddAddressWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

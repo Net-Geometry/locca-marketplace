@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/features/location/widgets/location_search_dialog_Widget.dart';
+import 'package:sixam_mart/features/location/widgets/location_search_dialog_widget.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -13,7 +13,7 @@ class SearchLocationWidget extends StatelessWidget {
   final bool? isPickedUp;
   final bool? fromDialog;
   final String? hint;
-  const SearchLocationWidget({Key? key, required this.mapController, required this.pickedAddress, required this.isEnabled, this.isPickedUp, this.hint, this.fromDialog = false}) : super(key: key);
+  const SearchLocationWidget({super.key, required this.mapController, required this.pickedAddress, required this.isEnabled, this.isPickedUp, this.hint, this.fromDialog = false});
 
   @override
   Widget build(BuildContext context) {

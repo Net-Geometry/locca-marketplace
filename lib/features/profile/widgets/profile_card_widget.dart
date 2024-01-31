@@ -7,7 +7,7 @@ class ProfileCardWidget extends StatelessWidget {
   final String image;
   final String title;
   final String data;
-  const ProfileCardWidget({Key? key, required this.data, required this.title, required this.image}) : super(key: key);
+  const ProfileCardWidget({super.key, required this.data, required this.title, required this.image});
 
   @override
   Widget build(BuildContext context) {

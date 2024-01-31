@@ -13,7 +13,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class CategoryView extends StatelessWidget {
-  const CategoryView({Key? key}) : super(key: key);
+  const CategoryView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -114,7 +114,7 @@ class CategoryView extends StatelessWidget {
 
 class PharmacyCategoryView extends StatelessWidget {
   final CategoryController categoryController;
-  const PharmacyCategoryView({Key? key, required this.categoryController}) : super(key: key);
+  const PharmacyCategoryView({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {
@@ -179,7 +179,7 @@ class PharmacyCategoryView extends StatelessWidget {
 
 class FoodCategoryView extends StatelessWidget {
   final CategoryController categoryController;
-  const FoodCategoryView({Key? key, required this.categoryController}) : super(key: key);
+  const FoodCategoryView({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {
@@ -236,7 +236,7 @@ class FoodCategoryView extends StatelessWidget {
 
 class CategoryShimmer extends StatelessWidget {
   final CategoryController categoryController;
-  const CategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
+  const CategoryShimmer({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {
@@ -286,7 +286,7 @@ class CategoryShimmer extends StatelessWidget {
 
 class FoodCategoryShimmer extends StatelessWidget {
   final CategoryController categoryController;
-  const FoodCategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
+  const FoodCategoryShimmer({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {
@@ -333,7 +333,7 @@ class FoodCategoryShimmer extends StatelessWidget {
 
 class PharmacyCategoryShimmer extends StatelessWidget {
   final CategoryController categoryController;
-  const PharmacyCategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
+  const PharmacyCategoryShimmer({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'dart:ui' as ui;
 
 class TriangleWidget extends StatelessWidget {
-  const TriangleWidget({Key? key}) : super(key: key);
+  const TriangleWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

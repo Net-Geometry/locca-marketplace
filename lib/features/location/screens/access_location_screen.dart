@@ -30,7 +30,7 @@ class AccessLocationScreen extends StatefulWidget {
   final bool fromSignUp;
   final bool fromHome;
   final String? route;
-  const AccessLocationScreen({Key? key, required this.fromSignUp, required this.fromHome, required this.route}) : super(key: key);
+  const AccessLocationScreen({super.key, required this.fromSignUp, required this.fromHome, required this.route});
 
   @override
   State<AccessLocationScreen> createState() => _AccessLocationScreenState();
@@ -49,8 +49,9 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) async {
         if (_canExit) {
           if (GetPlatform.isAndroid) {
             SystemNavigator.pop();
@@ -59,7 +60,6 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
           } else {
             Navigator.pushNamed(context, RouteHelper.getInitialRoute());
           }
-          return Future.value(false);
         } else {
           ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text('back_press_again_to_exit'.tr, style: const TextStyle(color: Colors.white)),
@@ -72,7 +72,6 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
           Timer(const Duration(seconds: 2), () {
             _canExit = false;
           });
-          return Future.value(false);
         }
       },
       child: Scaffold(
@@ -145,7 +144,7 @@ class _AccessLocationScreenState extends State<AccessLocationScreen> {
 class BottomButton extends StatelessWidget {
   final bool fromSignUp;
   final String? route;
-  const BottomButton({Key? key, required this.fromSignUp, required this.route}) : super(key: key);
+  const BottomButton({super.key, required this.fromSignUp, required this.route});
 
   @override
   Widget build(BuildContext context) {

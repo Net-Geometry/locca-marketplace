@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 
 class ReviewScreen extends StatefulWidget {
   final String? storeID;
-  const ReviewScreen({Key? key, required this.storeID}) : super(key: key);
+  const ReviewScreen({super.key, required this.storeID});
 
   @override
   State<ReviewScreen> createState() => _ReviewScreenState();

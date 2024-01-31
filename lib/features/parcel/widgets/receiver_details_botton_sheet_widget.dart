@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/my_text_field.dart';
 
 class ReceiverDetailsBottomSheetWidget extends StatefulWidget {
   final ParcelCategoryModel category;
-  const ReceiverDetailsBottomSheetWidget({Key? key, required this.category}) : super(key: key);
+  const ReceiverDetailsBottomSheetWidget({super.key, required this.category});
 
   @override
   State<ReceiverDetailsBottomSheetWidget> createState() => _ReceiverDetailsBottomSheetWidgetState();

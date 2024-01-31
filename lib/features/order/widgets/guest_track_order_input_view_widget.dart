@@ -15,7 +15,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 import 'package:sixam_mart/view/base/footer_view.dart';
 
 class GuestTrackOrderInputViewWidget extends StatefulWidget {
-  const GuestTrackOrderInputViewWidget({Key? key}) : super(key: key);
+  const GuestTrackOrderInputViewWidget({super.key});
 
   @override
   State<GuestTrackOrderInputViewWidget> createState() => _GuestTrackOrderInputViewWidgetState();

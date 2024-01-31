@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class WebCouponBannerViewWidget extends StatefulWidget {
-  const WebCouponBannerViewWidget({Key? key}) : super(key: key);
+  const WebCouponBannerViewWidget({super.key});
 
   @override
   State<WebCouponBannerViewWidget> createState() => _WebCouponBannerViewWidgetState();

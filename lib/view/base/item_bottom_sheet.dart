@@ -34,7 +34,7 @@ class ItemBottomSheet extends StatefulWidget {
   final CartModel? cart;
   final int? cartIndex;
   final bool inStorePage;
-  const ItemBottomSheet({Key? key, required this.item, this.isCampaign = false, this.cart, this.cartIndex, this.inStorePage = false}) : super(key: key);
+  const ItemBottomSheet({super.key, required this.item, this.isCampaign = false, this.cart, this.cartIndex, this.inStorePage = false});
 
   @override
   State<ItemBottomSheet> createState() => _ItemBottomSheetState();
@@ -434,7 +434,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     CartModel cartModel = CartModel(
                                       null, price, priceWithDiscountAndAddons, variation != null ? [variation] : [], itemController.selectedVariations,
                                       (price! - PriceConverter.convertWithDiscount(price, discount, discountType)!),
-                                      itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item!.quantityLimit != null ? widget.item!.quantityLimit! : null
+                                      itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item?.quantityLimit
                                     );
 
                                     List<OrderVariation> variations = CartHelper.getSelectedVariations(
@@ -445,13 +445,11 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                     List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
                                     OnlineCart onlineCart = OnlineCart(
-                                      widget.cart != null ? widget.cart!.id : null, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
+                                      widget.cart?.id, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
                                       priceWithDiscountAndAddons.toString(), '', variation != null ? [variation] : null,
                                       Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation! ? variations : null,
                                       itemController.quantity, listOfAddOnId, addOnsList, listOfAddOnQty, 'Item'
                                     );
-
-                                    print('====online cart : ${onlineCart.toJson()}');
 
                                     if(widget.isCampaign) {
                                       Get.toNamed(RouteHelper.getCheckoutRoute('campaign'), arguments: CheckoutScreen(
@@ -534,7 +532,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 class AddonView extends StatelessWidget {
   final Item item;
   final ItemController itemController;
-  const AddonView({Key? key, required this.item, required this.itemController}) : super(key: key);
+  const AddonView({super.key, required this.item, required this.itemController});
 
   @override
   Widget build(BuildContext context) {
@@ -658,7 +656,7 @@ class AddonView extends StatelessWidget {
 class VariationView extends StatelessWidget {
   final Item? item;
   final ItemController itemController;
-  const VariationView({Key? key, required this.item, required this.itemController}) : super(key: key);
+  const VariationView({super.key, required this.item, required this.itemController});
 
   @override
   Widget build(BuildContext context) {
@@ -723,7 +721,7 @@ class NewVariationView extends StatelessWidget {
   final double? discount;
   final String? discountType;
   final bool showOriginalPrice;
-  const NewVariationView({Key? key, required this.item, required this.itemController, required this.discount, required this.discountType, required this.showOriginalPrice}) : super(key: key);
+  const NewVariationView({super.key, required this.item, required this.itemController, required this.discount, required this.discountType, required this.showOriginalPrice});
 
   @override
   Widget build(BuildContext context) {

@@ -21,7 +21,7 @@ import 'package:sixam_mart/features/parcel/widgets/get_service_video_widget.dart
 import 'package:sixam_mart/features/parcel/widgets/sevice_info_list_widget.dart';
 
 class ParcelCategoryScreen extends StatefulWidget {
-  const ParcelCategoryScreen({Key? key}) : super(key: key);
+  const ParcelCategoryScreen({super.key});
 
   @override
   State<ParcelCategoryScreen> createState() => _ParcelCategoryScreenState();
@@ -213,7 +213,7 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
   final bool isDeliveryItem;
-  const ParcelShimmer({Key? key, required this.isEnabled, required this.isDeliveryItem}) : super(key: key);
+  const ParcelShimmer({super.key, required this.isEnabled, required this.isDeliveryItem});
 
   @override
   Widget build(BuildContext context) {
@@ -266,7 +266,7 @@ class ParcelShimmer extends StatelessWidget {
 }
 
 class VideoContentDetailsShimmer extends StatelessWidget {
-  const VideoContentDetailsShimmer({Key? key}) : super(key: key);
+  const VideoContentDetailsShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

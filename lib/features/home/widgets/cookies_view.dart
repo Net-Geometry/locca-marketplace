@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class CookiesView extends StatelessWidget {
-  const CookiesView({Key? key}) : super(key: key);
+  const CookiesView({super.key});
 
   @override
   Widget build(BuildContext context) {

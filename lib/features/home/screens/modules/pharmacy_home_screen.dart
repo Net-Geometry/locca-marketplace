@@ -13,7 +13,7 @@ import 'package:sixam_mart/features/home/widgets/views/category_view.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 
 class PharmacyHomeScreen extends StatelessWidget {
-  const PharmacyHomeScreen({Key? key}) : super(key: key);
+  const PharmacyHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

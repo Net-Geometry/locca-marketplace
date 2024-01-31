@@ -1,4 +1,3 @@
-import 'package:flutter/services.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -17,7 +16,7 @@ class CustomAppBar extends StatelessWidget implements PreferredSizeWidget {
   final Function(String value)? onVegFilterTap;
   final String? type;
   final String? leadingIcon;
-  const CustomAppBar({Key? key, required this.title, this.backButton = true, this.onBackPressed, this.showCart = false, this.leadingIcon, this.onVegFilterTap, this.type}) : super(key: key);
+  const CustomAppBar({super.key, required this.title, this.backButton = true, this.onBackPressed, this.showCart = false, this.leadingIcon, this.onVegFilterTap, this.type});
 
   @override
   Widget build(BuildContext context) {

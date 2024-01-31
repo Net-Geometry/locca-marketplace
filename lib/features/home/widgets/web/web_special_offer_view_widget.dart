@@ -13,7 +13,7 @@ import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.d
 class WebSpecialOfferView extends StatefulWidget {
   final bool isFood;
   final bool isShop;
-  const WebSpecialOfferView({Key? key, required this.isFood, required this.isShop}) : super(key: key);
+  const WebSpecialOfferView({super.key, required this.isFood, required this.isShop});
 
   @override
   State<WebSpecialOfferView> createState() => _WebSpecialOfferViewState();
@@ -134,7 +134,7 @@ class _WebSpecialOfferViewState extends State<WebSpecialOfferView> {
 class WebItemShimmerView extends StatelessWidget {
   final ItemController itemController;
   final bool isPopularItem;
-  const WebItemShimmerView({Key? key, required this.itemController, this.isPopularItem = false}) : super(key: key);
+  const WebItemShimmerView({super.key, required this.itemController, this.isPopularItem = false});
 
   @override
   Widget build(BuildContext context) {

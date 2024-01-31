@@ -26,7 +26,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 
 class StoreRegistrationScreen extends StatefulWidget {
-  const StoreRegistrationScreen({Key? key}) : super(key: key);
+  const StoreRegistrationScreen({super.key});
 
   @override
   State<StoreRegistrationScreen> createState() => _StoreRegistrationScreenState();
@@ -63,7 +63,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     super.initState();
     _tabController = TabController(length: _languageList!.length, initialIndex: 0, vsync: this);
     _countryDialCode = CountryCode.fromCountryCode(Get.find<SplashController>().configModel!.country!).dialCode;
-    for (var language in _languageList!) {
+    for (var language in _languageList) {
       if (kDebugMode) {
         print(language);
       }
@@ -76,9 +76,9 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     Get.find<StoreRegistrationController>().getZoneList();
     Get.find<StoreRegistrationController>().selectModuleIndex(-1, canUpdate: false);
 
-    _languageList?.forEach((language) {
+    for (var language in _languageList) {
       _tabs.add(Tab(text: language.value));
-    });
+    }
 
     if(Get.find<StoreRegistrationController>().showPassView){
       Get.find<StoreRegistrationController>().showHidePass(isUpdate: false);
@@ -255,10 +255,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                             return Padding(
                               padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge),
                               child: CustomTextField(
-                                titleText: '${'store_name'.tr} (${_languageList![index].value!})',
+                                titleText: '${'store_name'.tr} (${_languageList[index].value!})',
                                 controller: _nameController[index],
                                 focusNode: _nameFocus[index],
-                                nextFocus: index != _languageList!.length-1 ? _nameFocus[index+1] : _addressFocus[0],
+                                nextFocus: index != _languageList.length-1 ? _nameFocus[index+1] : _addressFocus[0],
                                 inputType: TextInputType.name,
                                 capitalization: TextCapitalization.words,
                               ),
@@ -270,17 +270,17 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                       const SizedBox(height: Dimensions.paddingSizeLarge),
 
                       ListView.builder(
-                          itemCount: _languageList!.length,
+                          itemCount: _languageList.length,
                           shrinkWrap: true,
                           physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
                             return Padding(
                               padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraLarge),
                               child: CustomTextField(
-                                titleText: '${'store_address'.tr} (${_languageList![index].value!})',
+                                titleText: '${'store_address'.tr} (${_languageList[index].value!})',
                                 controller: _addressController[index],
                                 focusNode: _addressFocus[index],
-                                nextFocus: index != _languageList!.length-1 ? _addressFocus[index+1] : _vatFocus,
+                                nextFocus: index != _languageList.length-1 ? _addressFocus[index+1] : _vatFocus,
                                 inputType: TextInputType.text,
                                 capitalization: TextCapitalization.sentences,
                                 maxLines: 3,
@@ -470,7 +470,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                   titleText: '${'store_name'.tr} (${_languageList![_tabController!.index].value!})',
                   controller: _nameController[_tabController!.index],
                   focusNode: _nameFocus[_tabController!.index],
-                  nextFocus: _tabController!.index != _languageList!.length-1 ? _addressFocus[_tabController!.index] : _addressFocus[0],
+                  nextFocus: _tabController!.index != _languageList.length-1 ? _addressFocus[_tabController!.index] : _addressFocus[0],
                   inputType: TextInputType.name,
                   capitalization: TextCapitalization.words,
                   showTitle: true,
@@ -478,10 +478,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 CustomTextField(
-                  titleText: '${'store_address'.tr} (${_languageList![_tabController!.index].value!})',
+                  titleText: '${'store_address'.tr} (${_languageList[_tabController!.index].value!})',
                   controller: _addressController[_tabController!.index],
                   focusNode: _addressFocus[_tabController!.index],
-                  nextFocus: _tabController!.index != _languageList!.length-1 ? _addressFocus[_tabController!.index+1] : _vatFocus,
+                  nextFocus: _tabController!.index != _languageList.length-1 ? _addressFocus[_tabController!.index+1] : _vatFocus,
                   inputType: TextInputType.text,
                   capitalization: TextCapitalization.sentences,
                   maxLines: 3,
@@ -884,7 +884,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         onPressed: () {
           bool defaultDataNull = false;
           for(int index=0; index<_languageList!.length; index++) {
-            if(_languageList![index].key == 'en') {
+            if(_languageList[index].key == 'en') {
               if (_nameController[index].text.trim().isEmpty || _addressController[index].text.trim().isEmpty) {
                 defaultDataNull = true;
               }
@@ -980,14 +980,14 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               showCustomSnackBar('confirm_password_does_not_matched'.tr);
             }else {
               List<Translation> translation = [];
-              for(int index=0; index<_languageList!.length; index++) {
+              for(int index=0; index<_languageList.length; index++) {
                 translation.add(Translation(
-                  locale: _languageList![index].key, key: 'name',
+                  locale: _languageList[index].key, key: 'name',
                   value: _nameController[index].text.trim().isNotEmpty ? _nameController[index].text.trim()
                       : _nameController[0].text.trim(),
                 ));
                 translation.add(Translation(
-                  locale: _languageList![index].key, key: 'address',
+                  locale: _languageList[index].key, key: 'address',
                   value: _addressController[index].text.trim().isNotEmpty ? _addressController[index].text.trim()
                       : _addressController[0].text.trim(),
                 ));

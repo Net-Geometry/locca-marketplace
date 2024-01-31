@@ -9,7 +9,7 @@ class ServiceTypeCard extends StatelessWidget {
   final String rentPrice;
   final bool isSelected;
   final Function onTap;
-  const ServiceTypeCard({Key? key,required this.rentPrice, required this.rentType,required this.isSelected,required this.onTap}) : super(key: key);
+  const ServiceTypeCard({super.key,required this.rentPrice, required this.rentType,required this.isSelected,required this.onTap});
 
   @override
   Widget build(BuildContext context) {

@@ -43,7 +43,7 @@ import 'package:sixam_mart/features/home/widgets/bad_weather_widget.dart';
 
 class WebNewHomeScreen extends StatefulWidget {
   final ScrollController scrollController;
-  const WebNewHomeScreen({Key? key, required this.scrollController}) : super(key: key);
+  const WebNewHomeScreen({super.key, required this.scrollController});
 
   @override
   State<WebNewHomeScreen> createState() => _WebNewHomeScreenState();

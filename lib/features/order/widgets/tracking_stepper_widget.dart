@@ -6,7 +6,7 @@ import 'package:get/get.dart';
 class TrackingStepperWidget extends StatelessWidget {
   final String? status;
   final bool takeAway;
-  const TrackingStepperWidget({Key? key, required this.status, required this.takeAway}) : super(key: key);
+  const TrackingStepperWidget({super.key, required this.status, required this.takeAway});
 
   @override
   Widget build(BuildContext context) {

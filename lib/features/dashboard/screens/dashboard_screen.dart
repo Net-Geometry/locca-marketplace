@@ -35,7 +35,7 @@ import '../widgets/running_order_view_widget.dart';
 class DashboardScreen extends StatefulWidget {
   final int pageIndex;
   final bool fromSplash;
-  const DashboardScreen({Key? key, required this.pageIndex, this.fromSplash = false}) : super(key: key);
+  const DashboardScreen({super.key, required this.pageIndex, this.fromSplash = false});
 
   @override
   DashboardScreenState createState() => DashboardScreenState();

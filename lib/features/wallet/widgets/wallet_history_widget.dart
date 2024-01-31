@@ -10,7 +10,7 @@ import 'history_item_widget.dart';
 
 class WalletHistoryWidget extends StatelessWidget {
   final bool fromWallet;
-  const WalletHistoryWidget({Key? key, required this.fromWallet}) : super(key: key);
+  const WalletHistoryWidget({super.key, required this.fromWallet});
 
   @override
   Widget build(BuildContext context) {
@@ -118,7 +118,7 @@ class WalletHistoryWidget extends StatelessWidget {
 
 class WalletShimmer extends StatelessWidget {
   final WalletController walletController;
-  const WalletShimmer({Key? key, required this.walletController}) : super(key: key);
+  const WalletShimmer({super.key, required this.walletController});
 
   @override
   Widget build(BuildContext context) {

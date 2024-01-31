@@ -19,7 +19,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class WebNewBannerViewWidget extends StatelessWidget {
   final bool isFeatured;
-  const WebNewBannerViewWidget({Key? key, required this.isFeatured}) : super(key: key);
+  const WebNewBannerViewWidget({super.key, required this.isFeatured});
 
   @override
   Widget build(BuildContext context) {

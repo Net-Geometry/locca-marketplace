@@ -14,7 +14,7 @@ class LocationSearchDialogWidget extends StatelessWidget {
   final bool? isPickedUp;
   final bool isRider;
   final bool isFrom;
-  const LocationSearchDialogWidget({Key? key, required this.mapController, this.isPickedUp, this.isRider = false, this.isFrom = false}) : super(key: key);
+  const LocationSearchDialogWidget({super.key, required this.mapController, this.isPickedUp, this.isRider = false, this.isFrom = false});
 
   @override
   Widget build(BuildContext context) {

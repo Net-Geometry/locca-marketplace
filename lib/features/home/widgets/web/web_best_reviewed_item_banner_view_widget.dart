@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class WebStoreWiseBannerViewWidget extends StatelessWidget {
-  const WebStoreWiseBannerViewWidget({Key? key}) : super(key: key);
+  const WebStoreWiseBannerViewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

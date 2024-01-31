@@ -20,7 +20,7 @@ class DeliveryManTipsSection extends StatefulWidget {
   final double totalPrice;
   final Function(double x) onTotalChange;
   final int? storeId;
-  const DeliveryManTipsSection({ Key? key, required this.takeAway, required this.tooltipController3, required this.totalPrice, required this.onTotalChange, this.storeId}) : super(key: key);
+  const DeliveryManTipsSection({ super.key, required this.takeAway, required this.tooltipController3, required this.totalPrice, required this.onTotalChange, this.storeId});
 
   @override
   State<DeliveryManTipsSection> createState() => _DeliveryManTipsSectionState();

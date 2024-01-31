@@ -41,7 +41,7 @@ class ParcelRequestScreen extends StatefulWidget {
   final ParcelCategoryModel parcelCategory;
   final AddressModel pickedUpAddress;
   final AddressModel destinationAddress;
-  const ParcelRequestScreen({Key? key, required this.parcelCategory, required this.pickedUpAddress, required this.destinationAddress}) : super(key: key);
+  const ParcelRequestScreen({super.key, required this.parcelCategory, required this.pickedUpAddress, required this.destinationAddress});
 
   @override
   State<ParcelRequestScreen> createState() => _ParcelRequestScreenState();

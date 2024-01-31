@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:math';
-
 import 'package:flutter/material.dart';
 
 class Gallery3D extends StatefulWidget {
@@ -14,32 +13,21 @@ class Gallery3D extends StatefulWidget {
   final EdgeInsetsGeometry? padding;
   final bool isClip;
 
-  Gallery3D(
-      {Key? key,
-        this.onClickItem,
-        this.onItemChanged,
-        this.isClip = true,
-        this.height,
-        this.padding,
-        required this.itemConfig,
-        required this.controller,
-        required this.width,
-        required this.itemBuilder})
-      : super(key: key);
+  const Gallery3D({super.key, this.onClickItem, this.onItemChanged, this.isClip = true, this.height, this.padding,
+    required this.itemConfig, required this.controller, required this.width, required this.itemBuilder});
 
   @override
-  _Gallery3DState createState() => _Gallery3DState();
+  Gallery3DState createState() => Gallery3DState();
 }
 
-class _Gallery3DState extends State<Gallery3D>
-    with TickerProviderStateMixin, WidgetsBindingObserver, Gallery3DMixin {
+class Gallery3DState extends State<Gallery3D> with TickerProviderStateMixin, WidgetsBindingObserver, Gallery3DMixin {
+  
   List<Widget> _galleryItemWidgetList = [];
   AnimationController? _autoScrollAnimationController;
   Timer? _timer;
 
   late Gallery3DController controller = widget.controller;
-
-  ///生命周期状态,
+  
   AppLifecycleState appLifecycleState = AppLifecycleState.resumed;
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -55,16 +43,13 @@ class _Gallery3DState extends State<Gallery3D>
 
     _updateWidgetIndexOnStack();
     if (controller.autoLoop) {
-      this._timer =
-          Timer.periodic(Duration(milliseconds: controller.delayTime), (timer) {
-            if (!mounted) return;
-            if (appLifecycleState != AppLifecycleState.resumed) return;
-            if (DateTime.now().millisecondsSinceEpoch - _lastTouchMillisecond <
-                controller.delayTime) return;
-            if (_isTouching) return;
-            animateTo(controller.getOffsetAngleFormTargetIndex(
-                getNextIndex(controller.currentIndex)));
-          });
+      _timer = Timer.periodic(Duration(milliseconds: controller.delayTime), (timer) {
+        if (!mounted) return;
+        if (appLifecycleState != AppLifecycleState.resumed) return;
+        if (DateTime.now().millisecondsSinceEpoch - _lastTouchMillisecond < controller.delayTime) return;
+        if (_isTouching) return;
+        animateTo(controller.getOffsetAngleFormTargetIndex(getNextIndex(controller.currentIndex)));
+      });
     }
 
     WidgetsBinding.instance.addObserver(this);
@@ -135,9 +120,10 @@ class _Gallery3DState extends State<Gallery3D>
   Widget _buildWidgetList() {
     if (widget.isClip) {
       return ClipRect(
-          child: Stack(
-            children: _galleryItemWidgetList,
-          ));
+        child: Stack(
+          children: _galleryItemWidgetList,
+        ),
+      );
     }
     return Stack(
       children: _galleryItemWidgetList,
@@ -169,7 +155,6 @@ class _Gallery3DState extends State<Gallery3D>
     });
   }
 
-  //自动滚动,在手指抬起或者cancel回调的时候调用
   void _onFingerUp() {
     if (_lastUpdateLocation == null) {
       _isTouching = false;
@@ -180,12 +165,7 @@ class _Gallery3DState extends State<Gallery3D>
 
     var offsetX = _lastUpdateLocation!.dx - _panDownLocation!.dx;
     if (offsetX.abs() > widget.width * 0.1) {
-      targetAngle = controller
-          .getTransformInfo(offsetX > 0
-          ? getPreIndex(controller.currentIndex)
-          : getNextIndex(controller.currentIndex))
-          .angle -
-          180;
+      targetAngle = controller.getTransformInfo(offsetX > 0 ? getPreIndex(controller.currentIndex) : getNextIndex(controller.currentIndex)).angle - 180;
     } else {
       targetAngle = angle - 180;
     }
@@ -217,8 +197,7 @@ class _Gallery3DState extends State<Gallery3D>
       _updateWidgetIndexOnStack();
     }
   }
-
-  ///获取传入index的上一个index
+  
   int getPreIndex(int index) {
     var preIndex = index - 1;
     if (preIndex < 0) {
@@ -226,8 +205,7 @@ class _Gallery3DState extends State<Gallery3D>
     }
     return preIndex;
   }
-
-  ///获取传入index的下一个index
+  
   int getNextIndex(int index) {
     var nextIndex = index + 1;
     if (nextIndex == controller.itemCount) {
@@ -236,11 +214,10 @@ class _Gallery3DState extends State<Gallery3D>
     return nextIndex;
   }
 
-  List<GalleryItem> _leftWidgetList = [];
-  List<GalleryItem> _rightWidgetList = [];
-  List<GalleryItem> _tempList = [];
+  final List<GalleryItem> _leftWidgetList = [];
+  final List<GalleryItem> _rightWidgetList = [];
+  final List<GalleryItem> _tempList = [];
 
-  ///改变的widget的在Stack中的顺序
   void _updateWidgetIndexOnStack() {
     _leftWidgetList.clear();
     _rightWidgetList.clear();
@@ -255,8 +232,7 @@ class _Gallery3DState extends State<Gallery3D>
       }
     }
 
-    _rightWidgetList.sort((widget1, widget2) =>
-        widget1.transformInfo.angle.compareTo(widget2.transformInfo.angle));
+    _rightWidgetList.sort((widget1, widget2) => widget1.transformInfo.angle.compareTo(widget2.transformInfo.angle));
 
     for (var element in _rightWidgetList) {
       if (element.transformInfo.angle < controller.unitAngle / 2) {
@@ -293,17 +269,13 @@ class _Gallery3DState extends State<Gallery3D>
   }
 }
 
-class _GalleryItemTransformInfo {
+class GalleryItemTransformInfo {
   Offset offset;
   double scale;
   double angle;
   int index;
 
-  _GalleryItemTransformInfo(
-      {required this.index,
-        this.scale = 1,
-        this.angle = 0,
-        this.offset = Offset.zero});
+  GalleryItemTransformInfo({required this.index, this.scale = 1, this.angle = 0, this.offset = Offset.zero});
 }
 
 class GalleryItem extends StatelessWidget {
@@ -312,25 +284,17 @@ class GalleryItem extends StatelessWidget {
   final int index;
   final IndexedWidgetBuilder builder;
   final ValueChanged<int>? onClick;
-  final _GalleryItemTransformInfo transformInfo;
+  final GalleryItemTransformInfo transformInfo;
 
-  final double minScale; //最小缩放值
-  GalleryItem({
-    Key? key,
-    required this.index,
-    required this.transformInfo,
-    required this.config,
-    required this.builder,
-    this.minScale = 0.4,
-    this.onClick,
-    this.ellipseHeight = 0,
-  }) : super(key: key);
+  final double minScale;
+  const GalleryItem({super.key, required this.index, required this.transformInfo, required this.config, required this.builder,
+    this.minScale = 0.4, this.onClick, this.ellipseHeight = 0});
 
   Widget _buildItem(BuildContext context) {
-    return Container(
-        width: config.width,
-        height: config.height,
-        child: builder(context, index));
+    return SizedBox(
+      width: config.width, height: config.height,
+      child: builder(context, index),
+    );
   }
 
   Widget _buildMaskTransformItem(Widget child) {
@@ -340,30 +304,29 @@ class GalleryItem extends StatelessWidget {
       Container(
         width: config.width,
         height: config.height,
-        color: Color.fromARGB(
-            100 * (1 - transformInfo.scale) ~/ (1 - minScale), 0, 0, 0),
+        color: Color.fromARGB(100 * (1 - transformInfo.scale) ~/ (1 - minScale), 0, 0, 0),
       )
     ]);
   }
 
   Widget _buildRadiusItem(Widget child) {
     if (config.radius <= 0) return child;
-    return ClipRRect(
-        borderRadius: BorderRadius.circular(config.radius), child: child);
+    return ClipRRect(borderRadius: BorderRadius.circular(config.radius), child: child);
   }
 
   Widget _buildShadowItem(Widget child) {
     if (config.shadows.isEmpty) return child;
     return Container(
-        decoration: BoxDecoration(boxShadow: config.shadows),
-        child: child);
+      decoration: BoxDecoration(boxShadow: config.shadows),
+      child: child,
+    );
   }
 
   @override
   Widget build(BuildContext context) {
     return Transform.translate(
       offset: transformInfo.offset,
-      child: Container(
+      child: SizedBox(
         width: config.width,
         height: config.height,
         child: Transform.scale(
@@ -381,28 +344,22 @@ class GalleryItem extends StatelessWidget {
   }
 }
 
-///配置类
 class GalleryItemConfig {
-  final double width; //item的宽度
-  final double height; //item的高度
-  final double radius; //控制item的圆角
-  final List<BoxShadow> shadows; //控制item的阴影
-  final bool isShowTransformMask; //是否显示item的透明度蒙层的渐变
+  final double width;
+  final double height;
+  final double radius;
+  final List<BoxShadow> shadows;
+  final bool isShowTransformMask;
 
-  const GalleryItemConfig(
-      {this.width = 220,
-        this.height = 300,
-        this.radius = 0,
-        this.isShowTransformMask = true,
-        this.shadows = const []});
+  const GalleryItemConfig({this.width = 220, this.height = 300, this.radius = 0, this.isShowTransformMask = true, this.shadows = const []});
 }
 
 class Gallery3DController {
-  double perimeter = 0; //周长
-  double unitAngle = 0; //单位角度
-  final double minScale; //最小缩放值
-  double widgetWidth = 0; //控件宽度
-  double ellipseHeight; //椭圆高度
+  double perimeter = 0;
+  double unitAngle = 0;
+  final double minScale;
+  double widgetWidth = 0;
+  double ellipseHeight;
   int itemCount;
   late GalleryItemConfig itemConfig;
   int currentIndex = 0;
@@ -410,35 +367,30 @@ class Gallery3DController {
   final int scrollTime;
   final bool autoLoop;
   late Gallery3DMixin vsync;
-  List<_GalleryItemTransformInfo> _galleryItemTransformInfoList = [];
-  double baseAngleOffset = 0; //180度的基准角度偏差
-  Gallery3DController(
-      {required this.itemCount,
-        this.ellipseHeight = 0,
-        this.autoLoop = true,
-        this.minScale = 0.4,
-        this.delayTime = 5000,
-        this.scrollTime = 1000})
-      : assert(itemCount >= 3, 'ItemCount must be greater than or equal to 3');
+  final List<GalleryItemTransformInfo> _galleryItemTransformInfoList = [];
+  double baseAngleOffset = 0;
+
+  Gallery3DController({required this.itemCount, this.ellipseHeight = 0, this.autoLoop = true, this.minScale = 0.4,
+    this.delayTime = 5000, this.scrollTime = 1000}) : assert(itemCount >= 3, 'ItemCount must be greater than or equal to 3');
 
   void init(GalleryItemConfig itemConfig) {
     this.itemConfig = itemConfig;
     unitAngle = 360 / itemCount;
-    // perimeter = calculatePerimeter(itemConfig.width * 0.8, 50);
     perimeter = calculatePerimeter(widgetWidth * 0.7, 50);
 
     _galleryItemTransformInfoList.clear();
     for (var i = 0; i < itemCount; i++) {
       var itemAngle = getItemAngle(i);
-      _galleryItemTransformInfoList.add(_GalleryItemTransformInfo(
-          index: i,
-          angle: itemAngle,
-          scale: calculateScale(itemAngle),
-          offset: calculateOffset(itemAngle)));
+      _galleryItemTransformInfoList.add(GalleryItemTransformInfo(
+        index: i,
+        angle: itemAngle,
+        scale: calculateScale(itemAngle),
+        offset: calculateOffset(itemAngle),
+      ));
     }
   }
 
-  _GalleryItemTransformInfo getTransformInfo(int index) {
+  GalleryItemTransformInfo getTransformInfo(int index) {
     return _galleryItemTransformInfoList[index];
   }
 
@@ -454,7 +406,7 @@ class Gallery3DController {
   void updateTransformByAngle(double offsetAngle) {
     baseAngleOffset -= offsetAngle;
     for (int index = 0; index < _galleryItemTransformInfoList.length; index++) {
-      _GalleryItemTransformInfo transformInfo =
+      GalleryItemTransformInfo transformInfo =
       _galleryItemTransformInfoList[index];
 
       double angle = getItemAngle(index);
@@ -468,10 +420,8 @@ class Gallery3DController {
       angle += baseAngleOffset;
       angle = angle % 360;
 
-      //计算椭圆轨迹的点
       offset = calculateOffset(angle);
 
-      ///计算缩放参数
       scale = calculateScale(angle);
 
       transformInfo
@@ -481,35 +431,28 @@ class Gallery3DController {
     }
   }
 
-  ///更新偏移数据
   void updateTransformByOffsetDx(double offsetDx) {
     double offsetAngle = offsetDx / perimeter / 2 * 360;
     updateTransformByAngle(offsetAngle);
   }
 
-  ///计算缩放参数
   double calculateScale(double angle) {
     angle = angle % 360;
     if (angle > 180) {
       angle = 360 - angle;
     }
-
-    angle += 30; //修正一下，视觉效果貌似更好
-
+    angle += 30;
     var scale = angle / 180.0;
-
     if (scale > 1) {
       scale = 1;
     } else if (scale < minScale) {
       scale = minScale;
     }
-
     return scale;
   }
 
-  ///计算椭圆轨迹的点
   Offset calculateOffset(double angle) {
-    double width = widgetWidth * 0.7; //椭圆宽
+    double width = widgetWidth * 0.7;
     double radiusOuterX = width / 2;
     double radiusOuterY = ellipseHeight;
 
@@ -519,16 +462,13 @@ class Gallery3DController {
     return Offset(x + (widgetWidth - itemConfig.width) / 2, -y);
   }
 
-  ///计算椭圆周长
+
   double calculatePerimeter(double width, double height) {
-    // 椭圆周长公式：L=2πb+4(a-b)
     var a = width;
-    // var a = width * 0.8;
     var b = height;
     return 2 * pi * b + 4 * (a - b);
   }
 
-  ///获取最终的angle
   double getFinalAngle(double angle) {
     if (angle >= 360) {
       angle -= 360;

@@ -11,7 +11,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class ProductWithCategoriesView extends StatefulWidget {
   final bool fromShop;
-  const ProductWithCategoriesView({Key? key, this.fromShop = false}) : super(key: key);
+  const ProductWithCategoriesView({super.key, this.fromShop = false});
 
   @override
   State<ProductWithCategoriesView> createState() => _ProductWithCategoriesViewState();

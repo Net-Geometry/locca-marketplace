@@ -34,12 +34,11 @@ class BottomSection extends StatelessWidget {
   final  double price;
   final double addOns;
   final Widget? checkoutButton;
-  const BottomSection({
-    Key? key, required this.checkoutController, required this.total, required this.module, required this.subTotal,
+  const BottomSection({super.key, required this.checkoutController, required this.total, required this.module, required this.subTotal,
     required this.discount, required this.couponController, required this.taxIncluded, required this.tax,
     required this.deliveryCharge, required this.todayClosed, required this.tomorrowClosed,
     required this.orderAmount, this.maxCodOrderAmount, this.storeId, this.taxPercent, required this.price,
-    required this.addOns, this.checkoutButton}) : super(key: key);
+    required this.addOns, this.checkoutButton});
 
   @override
   Widget build(BuildContext context) {

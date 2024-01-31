@@ -16,7 +16,7 @@ import 'package:sixam_mart/view/base/custom_text_field.dart';
 class WalletBottomSheetWidget extends StatefulWidget {
   final bool fromWallet;
   final String amount;
-  const WalletBottomSheetWidget({Key? key, required this.fromWallet, required this.amount}) : super(key: key);
+  const WalletBottomSheetWidget({super.key, required this.fromWallet, required this.amount});
 
   @override
   State<WalletBottomSheetWidget> createState() => _WalletBottomSheetWidgetState();

@@ -12,7 +12,7 @@ import 'package:get/get.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 
 class SocialLoginWidget extends StatelessWidget {
-  const SocialLoginWidget({Key? key}) : super(key: key);
+  const SocialLoginWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

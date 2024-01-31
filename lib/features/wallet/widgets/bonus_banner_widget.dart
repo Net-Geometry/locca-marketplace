@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 class BonusBannerWidget extends StatelessWidget {
-  const BonusBannerWidget({Key? key}) : super(key: key);
+  const BonusBannerWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

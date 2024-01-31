@@ -8,7 +8,7 @@ import 'rider_car_card.dart';
 class RiderCarList extends StatelessWidget {
   final VehicleModel? vehicleModel;
   final UserInformationBody filterBody;
-  const RiderCarList({Key? key, required this.vehicleModel, required this.filterBody}) : super(key: key);
+  const RiderCarList({super.key, required this.vehicleModel, required this.filterBody});
 
   @override
   Widget build(BuildContext context) {

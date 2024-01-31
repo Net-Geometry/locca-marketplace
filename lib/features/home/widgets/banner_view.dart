@@ -21,7 +21,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class BannerView extends StatelessWidget {
   final bool isFeatured;
-  const BannerView({Key? key, required this.isFeatured}) : super(key: key);
+  const BannerView({super.key, required this.isFeatured});
 
   @override
   Widget build(BuildContext context) {

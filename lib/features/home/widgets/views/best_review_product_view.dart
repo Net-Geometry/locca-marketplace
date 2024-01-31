@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class BestReviewedProductView extends StatelessWidget {
-  const BestReviewedProductView({Key? key}) : super(key: key);
+  const BestReviewedProductView({super.key});
 
   @override
   Widget build(BuildContext context) {

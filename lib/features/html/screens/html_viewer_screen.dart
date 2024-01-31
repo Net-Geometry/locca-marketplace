@@ -15,7 +15,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 
 class HtmlViewerScreen extends StatefulWidget {
   final HtmlType htmlType;
-  const HtmlViewerScreen({Key? key, required this.htmlType}) : super(key: key);
+  const HtmlViewerScreen({super.key, required this.htmlType});
 
   @override
   State<HtmlViewerScreen> createState() => _HtmlViewerScreenState();

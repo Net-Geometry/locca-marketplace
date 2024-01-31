@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 
 class TaxiBannerView extends StatelessWidget {
-  const TaxiBannerView({Key? key}) : super(key: key);
+  const TaxiBannerView({super.key});
 
   @override
   Widget build(BuildContext context) {

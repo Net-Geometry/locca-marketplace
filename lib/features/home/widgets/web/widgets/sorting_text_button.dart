@@ -6,7 +6,7 @@ class SortingTextButton extends StatelessWidget {
   final String title;
   final void Function()? onTap;
   final bool isSelected;
-  const SortingTextButton({Key? key, required this.title, this.onTap,  this.isSelected = false}) : super(key: key);
+  const SortingTextButton({super.key, required this.title, this.onTap,  this.isSelected = false});
 
   @override
   Widget build(BuildContext context) {

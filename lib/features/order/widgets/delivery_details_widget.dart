@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/styles.dart';
 class DeliveryDetailsWidget extends StatelessWidget {
   final bool from;
   final String? address;
-  const DeliveryDetailsWidget({Key? key, this.from = true, this.address}) : super(key: key);
+  const DeliveryDetailsWidget({super.key, this.from = true, this.address});
 
   @override
   Widget build(BuildContext context) {

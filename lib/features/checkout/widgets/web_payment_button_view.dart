@@ -9,7 +9,7 @@ class WebPaymentButton extends StatelessWidget {
   final String subTitle;
   final bool isSelected;
   final Function onTap;
-  const WebPaymentButton({Key? key, required this.isSelected, required this.icon, required this.title, required this.onTap, required this.subTitle}) : super(key: key);
+  const WebPaymentButton({super.key, required this.isSelected, required this.icon, required this.title, required this.onTap, required this.subTitle});
 
   @override
   Widget build(BuildContext context) {

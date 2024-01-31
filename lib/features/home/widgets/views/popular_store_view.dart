@@ -10,7 +10,7 @@ import '../web/web_populer_store_view_widget.dart';
 
 
 class PopularStoreView extends StatelessWidget {
-  const PopularStoreView({Key? key}) : super(key: key);
+  const PopularStoreView({super.key});
 
   @override
   Widget build(BuildContext context) {

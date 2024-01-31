@@ -21,7 +21,7 @@ import 'package:url_launcher/url_launcher_string.dart';
 class BookingCompleteInfo extends StatelessWidget {
   final Vehicles vehicle;
   final UserInformationBody filterBody;
-  const BookingCompleteInfo({Key? key, required this.vehicle, required this.filterBody}) : super(key: key);
+  const BookingCompleteInfo({super.key, required this.vehicle, required this.filterBody});
 
   @override
   Widget build(BuildContext context) {

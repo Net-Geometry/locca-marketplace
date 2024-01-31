@@ -11,7 +11,7 @@ class AddressConfirmDialogue extends StatelessWidget {
   final String? title;
   final String description;
   final Function onYesPressed;
-  const AddressConfirmDialogue({Key? key, required this.icon, this.title, required this.description, required this.onYesPressed}) : super(key: key);
+  const AddressConfirmDialogue({super.key, required this.icon, this.title, required this.description, required this.onYesPressed});
 
   @override
   Widget build(BuildContext context) {

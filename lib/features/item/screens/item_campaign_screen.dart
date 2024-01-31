@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 
 class ItemCampaignScreen extends StatefulWidget {
   final bool isJustForYou;
-  const ItemCampaignScreen({Key? key, required this.isJustForYou}) : super(key: key);
+  const ItemCampaignScreen({super.key, required this.isJustForYou});
 
   @override
   State<ItemCampaignScreen> createState() => _ItemCampaignScreenState();

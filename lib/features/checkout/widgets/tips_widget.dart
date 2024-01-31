@@ -9,7 +9,7 @@ class TipsWidget extends StatelessWidget {
   final bool isSelected;
   final Function onTap;
   final bool isSuggested;
-  const TipsWidget({Key? key, required this.title, required this.isSelected, required this.onTap, required this.isSuggested}) : super(key: key);
+  const TipsWidget({super.key, required this.title, required this.isSelected, required this.onTap, required this.isSuggested});
 
   @override
   Widget build(BuildContext context) {

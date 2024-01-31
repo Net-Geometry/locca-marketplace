@@ -16,7 +16,7 @@ import 'package:get/get.dart';
 
 class CampaignScreen extends StatefulWidget {
   final BasicCampaignModel campaign;
-  const CampaignScreen({Key? key, required this.campaign}) : super(key: key);
+  const CampaignScreen({super.key, required this.campaign});
 
   @override
   State<CampaignScreen> createState() => _CampaignScreenState();
@@ -221,7 +221,7 @@ class _CampaignScreenState extends State<CampaignScreen> {
                 ItemsView(
                   isStore: true, items: null,
                   padding: EdgeInsets.zero,
-                  stores: campaignController.campaign != null ? campaignController.campaign!.store : null,
+                  stores: campaignController.campaign?.store,
                 ),
 
               ]),

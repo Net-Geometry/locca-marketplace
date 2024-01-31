@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/styles.dart';
 class CarCost extends StatelessWidget {
   final Vehicles vehicle;
   final String? fareCategory;
-  const CarCost({Key? key, required this.vehicle, required this.fareCategory}) : super(key: key);
+  const CarCost({super.key, required this.vehicle, required this.fareCategory});
 
   @override
   Widget build(BuildContext context) {

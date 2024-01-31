@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/ripple_button.dart';
 class RiderCarCard extends StatelessWidget {
   final Vehicles vehicle;
   final UserInformationBody filterBody;
-  const RiderCarCard({Key? key, required this.vehicle, required this.filterBody}) : super(key: key);
+  const RiderCarCard({super.key, required this.vehicle, required this.filterBody});
 
   @override
   Widget build(BuildContext context) {

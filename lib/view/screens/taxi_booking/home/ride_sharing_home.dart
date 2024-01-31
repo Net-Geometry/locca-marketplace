@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
-import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -22,7 +21,7 @@ import 'widgets/top_rated_cars_widget.dart';
 import 'widgets/use_coupon_section.dart';
 
 class RiderHomeScreen extends StatefulWidget {
-  const RiderHomeScreen({Key? key}) : super(key: key);
+  const RiderHomeScreen({super.key});
 
   @override
   State<RiderHomeScreen> createState() => _RiderHomeScreenState();
@@ -252,7 +251,7 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
 
 class ParcelShimmer extends StatelessWidget {
   final bool isEnabled;
-  const ParcelShimmer({Key? key, required this.isEnabled}) : super(key: key);
+  const ParcelShimmer({super.key, required this.isEnabled});
 
   @override
   Widget build(BuildContext context) {

@@ -11,12 +11,12 @@ class CustomNavigationDrawer extends StatefulWidget {
   final TextStyle defaultTextStyle;
   final TextStyle selectedTextStyle;
   final Widget child;
-  const CustomNavigationDrawer({Key? key, 
+  const CustomNavigationDrawer({super.key, 
     this.selectedColor = const Color(0xFF4AC8EA), this.backgroundColor,
     required this.child,
     this.defaultTextStyle = const TextStyle(color: Colors.white70, fontSize: 14, fontWeight: FontWeight.w600),
     this.selectedTextStyle = const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600),
-  }) : super(key: key);
+  });
 
   @override
   CustomNavigationDrawerState createState() => CustomNavigationDrawerState();
@@ -143,15 +143,8 @@ class CollapsingListTile extends StatefulWidget {
   final bool isSelected;
   final Function? onTap;
 
-  const CollapsingListTile(
-      {Key? key, required this.title,
-        required this.icon,
-        required this.selectedColor,
-        required this.animationController,
-        required this.defaultTextStyle,
-        required this.selectedTextStyle,
-        this.isSelected = false,
-        this.onTap}) : super(key: key);
+  const CollapsingListTile({super.key, required this.title, required this.icon, required this.selectedColor, required this.animationController,
+    required this.defaultTextStyle, required this.selectedTextStyle, this.isSelected = false, this.onTap});
 
   @override
   CollapsingListTileState createState() => CollapsingListTileState();

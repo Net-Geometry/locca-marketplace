@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
@@ -13,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class ParcelAppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   final bool? backButton;
-  const ParcelAppBarWidget({Key? key, this.backButton = true}) : super(key: key);
+  const ParcelAppBarWidget({super.key, this.backButton = true});
 
   @override
   Widget build(BuildContext context) {

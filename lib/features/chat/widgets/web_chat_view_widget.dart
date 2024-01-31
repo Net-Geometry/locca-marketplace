@@ -30,8 +30,8 @@ class WebChatViewWidget extends StatefulWidget {
   final Function initCall;
 
   const WebChatViewWidget({
-    Key? key, required this.scrollController, required this.conversation, required this.chatController, required this.searchController, required this.initCall,
-  }) : super(key: key);
+    super.key, required this.scrollController, required this.conversation, required this.chatController, required this.searchController, required this.initCall,
+  });
 
   @override
   State<WebChatViewWidget> createState() => _WebChatViewWidgetState();
@@ -238,7 +238,6 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                   physics: const NeverScrollableScrollPhysics(),
                                   children: [
 
-                                    // Todo: have to modify according to modified api [api is not ready yet]
                                     /// Store
                                     WebConversationListViewWidget(
                                       chatController: widget.chatController,
@@ -344,8 +343,8 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                         child: PaginatedListView(
                           scrollController: _scrollControllerChat,
                           reverse: true,
-                          totalSize: widget.chatController.messageModel != null ? widget.chatController.messageModel!.totalSize : null,
-                          offset: widget.chatController.messageModel != null ? widget.chatController.messageModel!.offset : null,
+                          totalSize: widget.chatController.messageModel?.totalSize,
+                          offset: widget.chatController.messageModel?.offset,
                           onPaginate: (int? offset) async => await widget.chatController.getMessages(
                             offset!, NotificationBody(
                             type: widget.chatController.notificationBody!.type,

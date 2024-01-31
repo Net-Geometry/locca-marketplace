@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -12,7 +11,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class WebRecommendedStoreView extends StatelessWidget {
-  const WebRecommendedStoreView({Key? key}) : super(key: key);
+  const WebRecommendedStoreView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -85,7 +84,7 @@ class WebRecommendedStoreView extends StatelessWidget {
 
 class WebRecommendedStoreShimmerView extends StatelessWidget {
   final bool isFood;
-  const WebRecommendedStoreShimmerView({Key? key, required this.isFood}) : super(key: key);
+  const WebRecommendedStoreShimmerView({super.key, required this.isFood});
 
   @override
   Widget build(BuildContext context) {

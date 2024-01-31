@@ -14,7 +14,7 @@ class TimeSlotBottomSheet extends StatelessWidget {
   final bool tomorrowClosed;
   final bool todayClosed;
   final Module? module;
-  const TimeSlotBottomSheet({Key? key, required this.tomorrowClosed, required this.todayClosed, required this.module}) : super(key: key);
+  const TimeSlotBottomSheet({super.key, required this.tomorrowClosed, required this.todayClosed, required this.module});
 
   @override
   Widget build(BuildContext context) {

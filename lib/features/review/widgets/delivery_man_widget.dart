@@ -9,7 +9,7 @@ import 'package:get/get.dart';
 
 class DeliveryManWidget extends StatelessWidget {
   final DeliveryMan? deliveryMan;
-  const DeliveryManWidget({Key? key, required this.deliveryMan}) : super(key: key);
+  const DeliveryManWidget({super.key, required this.deliveryMan});
 
   @override
   Widget build(BuildContext context) {

@@ -17,7 +17,7 @@ import 'package:get/get.dart';
 
 class NotificationScreen extends StatefulWidget {
   final bool fromNotification;
-  const NotificationScreen({Key? key, this.fromNotification = false}) : super(key: key);
+  const NotificationScreen({super.key, this.fromNotification = false});
 
   @override
   State<NotificationScreen> createState() => _NotificationScreenState();
@@ -44,14 +44,13 @@ class _NotificationScreenState extends State<NotificationScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return WillPopScope(
-      onWillPop: () async {
+    return PopScope(
+      canPop: true,
+      onPopInvoked: (didPop) async {
         if(widget.fromNotification) {
           Get.offAllNamed(RouteHelper.getInitialRoute());
-          return true;
         } else {
-          Get.back();
-          return true;
+          return;
         }
       },
       child: Scaffold(

@@ -21,7 +21,7 @@ class ItemCard extends StatelessWidget {
   final bool isFood;
   final bool isShop;
   final bool isPopularItemCart;
-  const ItemCard({Key? key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop, this.isPopularItemCart = false}) : super(key: key);
+  const ItemCard({super.key, required this.item, this.isPopularItem = false, required this.isFood, required this.isShop, this.isPopularItemCart = false});
 
   @override
   Widget build(BuildContext context) {

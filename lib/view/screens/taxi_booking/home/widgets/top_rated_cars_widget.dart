@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'price_stack_tag.dart';
 
 class TopRatedCars extends StatelessWidget {
-  const TopRatedCars({Key? key}) : super(key: key);
+  const TopRatedCars({super.key});
 
   @override
   Widget build(BuildContext context) {

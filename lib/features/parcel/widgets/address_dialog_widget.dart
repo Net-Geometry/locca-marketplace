@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
-import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
@@ -12,7 +11,7 @@ import 'package:sixam_mart/view/base/no_data_screen.dart';
 
 class AddressDialogWidget extends StatelessWidget {
   final Function(AddressModel address) onTap;
-  const AddressDialogWidget({Key? key, required this.onTap}) : super(key: key);
+  const AddressDialogWidget({super.key, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

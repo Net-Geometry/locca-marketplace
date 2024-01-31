@@ -23,10 +23,10 @@ class ItemsView extends StatefulWidget {
   final bool inStorePage;
   final bool isFeatured;
   final bool? isFoodOrGrocery;
-  const ItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
+  const ItemsView({super.key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
     this.isCampaign = false, this.inStorePage = false, this.isFeatured = false,
-    this.isFoodOrGrocery = true}) : super(key: key);
+    this.isFoodOrGrocery = true});
 
   @override
   State<ItemsView> createState() => _ItemsViewState();
@@ -109,7 +109,7 @@ class _ItemsViewState extends State<ItemsView> {
 }
 
 class NewOnShimmerView extends StatelessWidget {
-  const NewOnShimmerView({Key? key, }) : super(key: key);
+  const NewOnShimmerView({super.key, });
 
   @override
   Widget build(BuildContext context) {

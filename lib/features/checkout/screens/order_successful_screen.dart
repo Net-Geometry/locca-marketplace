@@ -22,7 +22,7 @@ import 'package:get/get.dart';
 class OrderSuccessfulScreen extends StatefulWidget {
   final String? orderID;
   final String? contactPersonNumber;
-  const OrderSuccessfulScreen({Key? key, required this.orderID, this.contactPersonNumber}) : super(key: key);
+  const OrderSuccessfulScreen({super.key, required this.orderID, this.contactPersonNumber});
 
   @override
   State<OrderSuccessfulScreen> createState() => _OrderSuccessfulScreenState();

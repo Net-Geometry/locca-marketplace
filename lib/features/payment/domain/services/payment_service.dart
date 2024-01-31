@@ -16,6 +16,7 @@ class PaymentService implements PaymentServiceInterface {
     return await paymentRepositoryInterface.saveOfflineInfo(data);
   }
 
+  @override
   Future<bool> updateOfflineInfo(String data) async {
     return await paymentRepositoryInterface.updateOfflineInfo(data);
   }

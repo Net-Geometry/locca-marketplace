@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 import 'package:sixam_mart/view/base/my_text_field.dart';
 
 class TripCompletedConfirmationScreen extends StatelessWidget {
-  const TripCompletedConfirmationScreen({Key? key}) : super(key: key);
+  const TripCompletedConfirmationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 
 class BottomCartWidget extends StatelessWidget {
-  const BottomCartWidget({Key? key}) : super(key: key);
+  const BottomCartWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

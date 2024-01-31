@@ -18,7 +18,7 @@ import 'package:sixam_mart/view/base/organic_tag.dart';
 class ReviewItemCard extends StatelessWidget {
   final bool isFeatured;
   final Item? item;
-  const ReviewItemCard({Key? key, this.isFeatured = false, this.item}) : super(key: key);
+  const ReviewItemCard({super.key, this.isFeatured = false, this.item});
 
   @override
   Widget build(BuildContext context) {

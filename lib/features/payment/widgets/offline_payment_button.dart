@@ -17,7 +17,7 @@ class OfflinePaymentButton extends StatelessWidget {
   final ParcelController? parcelController;
   final bool forParcel;
   final JustTheController tooltipController;
-  const OfflinePaymentButton({Key? key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.checkoutController, this.parcelController, this.forParcel = false, required this.tooltipController}) : super(key: key);
+  const OfflinePaymentButton({super.key, required this.isSelected, required this.offlineMethodList, required this.isOfflinePaymentActive, required this.onTap, required this.checkoutController, this.parcelController, this.forParcel = false, required this.tooltipController});
 
   @override
   Widget build(BuildContext context) {

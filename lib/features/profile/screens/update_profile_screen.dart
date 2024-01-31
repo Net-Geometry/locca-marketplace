@@ -20,7 +20,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class UpdateProfileScreen extends StatefulWidget {
-  const UpdateProfileScreen({Key? key}) : super(key: key);
+  const UpdateProfileScreen({super.key});
 
   @override
   State<UpdateProfileScreen> createState() => _UpdateProfileScreenState();
@@ -205,7 +205,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 class UpdateProfileButton extends StatelessWidget {
   final bool isLoading;
   final Function onPressed;
-  const UpdateProfileButton({Key? key, required this.isLoading, required this.onPressed}) : super(key: key);
+  const UpdateProfileButton({super.key, required this.isLoading, required this.onPressed});
 
   @override
   Widget build(BuildContext context) {

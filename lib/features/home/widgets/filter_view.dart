@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class FilterView extends StatelessWidget {
   final StoreController storeController;
-  const FilterView({Key? key, required this.storeController}) : super(key: key);
+  const FilterView({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

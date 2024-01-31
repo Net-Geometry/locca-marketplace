@@ -25,7 +25,7 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class WebBestStoreNearbyViewWidget extends StatefulWidget {
-  const WebBestStoreNearbyViewWidget({Key? key}) : super(key: key);
+  const WebBestStoreNearbyViewWidget({super.key});
 
   @override
   State<WebBestStoreNearbyViewWidget> createState() => _WebBestStoreNearbyViewWidgetState();
@@ -315,7 +315,7 @@ class _WebBestStoreNearbyViewWidgetState extends State<WebBestStoreNearbyViewWid
 
 class WebBestStoreNearbyShimmerView extends StatelessWidget {
   final StoreController storeController;
-  const WebBestStoreNearbyShimmerView({Key? key, required this.storeController}) : super(key: key);
+  const WebBestStoreNearbyShimmerView({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

@@ -28,7 +28,7 @@ import 'package:get/get.dart';
 class SignInScreen extends StatefulWidget {
   final bool exitFromApp;
   final bool backFromThis;
-  const SignInScreen({Key? key, required this.exitFromApp, required this.backFromThis}) : super(key: key);
+  const SignInScreen({super.key, required this.exitFromApp, required this.backFromThis});
 
   @override
   SignInScreenState createState() => SignInScreenState();

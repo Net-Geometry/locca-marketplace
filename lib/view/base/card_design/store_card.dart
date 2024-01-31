@@ -23,7 +23,7 @@ import 'package:sixam_mart/features/store/screens/store_screen.dart';
 class StoreCard extends StatelessWidget {
   final Store store;
   final bool? isNewStore;
-  const StoreCard({Key? key, required this.store, this.isNewStore = false}) : super(key: key);
+  const StoreCard({super.key, required this.store, this.isNewStore = false});
 
   @override
   Widget build(BuildContext context) {

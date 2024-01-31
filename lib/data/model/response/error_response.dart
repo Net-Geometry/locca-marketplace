@@ -1,5 +1,3 @@
-/// errors : [{"code":"l_name","message":"The last name field is required."},{"code":"password","message":"The password field is required."}]
-
 class ErrorResponse {
   List<Errors>? _errors;
 

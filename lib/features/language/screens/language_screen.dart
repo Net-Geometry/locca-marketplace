@@ -18,7 +18,7 @@ import 'package:get/get.dart';
 
 class ChooseLanguageScreen extends StatefulWidget {
   final bool fromMenu;
-  const ChooseLanguageScreen({Key? key, this.fromMenu = false}) : super(key: key);
+  const ChooseLanguageScreen({super.key, this.fromMenu = false});
 
   @override
   State<ChooseLanguageScreen> createState() => _ChooseLanguageScreenState();
@@ -109,7 +109,7 @@ class _ChooseLanguageScreenState extends State<ChooseLanguageScreen> {
 class LanguageSaveButton extends StatelessWidget {
   final LocalizationController localizationController;
   final bool? fromMenu;
-  const LanguageSaveButton({Key? key, required this.localizationController, this.fromMenu}) : super(key: key);
+  const LanguageSaveButton({super.key, required this.localizationController, this.fromMenu});
 
   @override
   Widget build(BuildContext context) {

@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/features/flash_sale/widgets/timer_widget.dart';
 class FlashSaleTimerView extends StatelessWidget {
   final Duration? eventDuration;
-  const FlashSaleTimerView({Key? key, this.eventDuration}) : super(key: key);
+  const FlashSaleTimerView({super.key, this.eventDuration});
 
   @override
   Widget build(BuildContext context) {

@@ -17,7 +17,7 @@ import 'widgets/provider_details.dart';
 class CarDetailsScreen extends StatelessWidget {
   final Vehicles vehicle;
   final UserInformationBody filterBody;
-  const CarDetailsScreen({Key? key, required this.vehicle, required this.filterBody}) : super(key: key);
+  const CarDetailsScreen({super.key, required this.vehicle, required this.filterBody});
 
   @override
   Widget build(BuildContext context) {

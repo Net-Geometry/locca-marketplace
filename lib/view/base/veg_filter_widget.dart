@@ -10,7 +10,7 @@ class VegFilterWidget extends StatelessWidget {
   final String? type;
   final bool fromAppBar;
   final Function(String value)? onSelected;
-  const VegFilterWidget({Key? key, required this.type, required this.onSelected, this.fromAppBar = false}) : super(key: key);
+  const VegFilterWidget({super.key, required this.type, required this.onSelected, this.fromAppBar = false});
 
   @override
   Widget build(BuildContext context) {

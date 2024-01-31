@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 
 class OrderStatusScreen extends StatefulWidget {
-  const OrderStatusScreen({Key? key}) : super(key: key);
+  const OrderStatusScreen({super.key});
 
   @override
   State<OrderStatusScreen> createState() => _OrderStatusScreenState();

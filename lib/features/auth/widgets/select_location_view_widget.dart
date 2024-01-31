@@ -1,14 +1,12 @@
 import 'dart:collection';
-
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
-import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/features/auth/widgets/module_view_widget.dart';
-import 'package:sixam_mart/features/location/widgets/location_search_dialog_Widget.dart';
+import 'package:sixam_mart/features/location/widgets/location_search_dialog_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -22,7 +20,7 @@ class SelectLocationViewWidget extends StatefulWidget {
   final bool mapView;
   final bool zoneModuleView;
   final GoogleMapController? mapController;
-  const SelectLocationViewWidget({Key? key, required this.fromView, this.mapController, this.mapView = false, this.zoneModuleView = false}) : super(key: key);
+  const SelectLocationViewWidget({super.key, required this.fromView, this.mapController, this.mapView = false, this.zoneModuleView = false});
 
   @override
   State<SelectLocationViewWidget> createState() => _SelectLocationViewWidgetState();

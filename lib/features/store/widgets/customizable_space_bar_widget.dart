@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
 
 class CustomizableSpaceBarWidget extends StatelessWidget {
-  const CustomizableSpaceBarWidget({Key? key, required this.builder})
-      : super(key: key);
+  const CustomizableSpaceBarWidget({super.key, required this.builder});
   final Widget Function(BuildContext context, double scrollingRate) builder;
   @override
   Widget build(BuildContext context) {

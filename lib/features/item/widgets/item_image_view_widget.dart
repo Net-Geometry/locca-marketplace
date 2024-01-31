@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 
 class ItemImageViewWidget extends StatelessWidget {
   final Item? item;
-  ItemImageViewWidget({Key? key, required this.item}) : super(key: key);
+  ItemImageViewWidget({super.key, required this.item});
 
   final PageController _controller = PageController();
 

@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 class StoreBannerWidget extends StatelessWidget {
   final StoreController storeController;
-  const StoreBannerWidget({Key? key, required this.storeController}) : super(key: key);
+  const StoreBannerWidget({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

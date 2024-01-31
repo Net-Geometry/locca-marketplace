@@ -7,7 +7,7 @@ class OnHover extends StatefulWidget {
   final Widget child;
   final bool isItem;
   final bool fromMenu;
-  const OnHover({Key? key, required this.child, this.isItem = false, this.fromMenu = false}) : super(key: key);
+  const OnHover({super.key, required this.child, this.isItem = false, this.fromMenu = false});
 
   @override
   State<OnHover> createState() => _OnHoverState();

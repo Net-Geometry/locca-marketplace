@@ -5,7 +5,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class NewTag extends StatelessWidget {
   final double? top, left, right;
-  const NewTag({Key? key, this.top = 5, this.left = 3, this.right}) : super(key: key);
+  const NewTag({super.key, this.top = 5, this.left = 3, this.right});
 
   @override
   Widget build(BuildContext context) {

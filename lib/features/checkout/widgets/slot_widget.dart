@@ -7,7 +7,7 @@ class SlotWidget extends StatelessWidget {
   final String title;
   final bool isSelected;
   final Function onTap;
-  const SlotWidget({Key? key, required this.title, required this.isSelected, required this.onTap}) : super(key: key);
+  const SlotWidget({super.key, required this.title, required this.isSelected, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

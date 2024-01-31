@@ -15,7 +15,7 @@ import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:sixam_mart/features/coupon/widgets/coupon_card_widget.dart';
 
 class CouponScreen extends StatefulWidget {
-  const CouponScreen({Key? key}) : super(key: key);
+  const CouponScreen({super.key});
 
   @override
   State<CouponScreen> createState() => _CouponScreenState();

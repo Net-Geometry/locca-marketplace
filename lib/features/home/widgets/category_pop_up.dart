@@ -11,7 +11,7 @@ import 'package:get/get.dart';
 
 class CategoryPopUp extends StatelessWidget {
   final CategoryController categoryController;
-  const CategoryPopUp({Key? key, required this.categoryController}) : super(key: key);
+  const CategoryPopUp({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {
@@ -86,7 +86,7 @@ class CategoryPopUp extends StatelessWidget {
 
 class CategoryShimmer extends StatelessWidget {
   final CategoryController categoryController;
-  const CategoryShimmer({Key? key, required this.categoryController}) : super(key: key);
+  const CategoryShimmer({super.key, required this.categoryController});
 
   @override
   Widget build(BuildContext context) {

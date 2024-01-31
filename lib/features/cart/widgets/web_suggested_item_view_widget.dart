@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/base/item_widget.dart';
 
 class WebSuggestedItemViewWidget extends StatelessWidget {
   final List<CartModel> cartList;
-  const WebSuggestedItemViewWidget({Key? key, required this.cartList}) : super(key: key);
+  const WebSuggestedItemViewWidget({super.key, required this.cartList});
 
   @override
   Widget build(BuildContext context) {

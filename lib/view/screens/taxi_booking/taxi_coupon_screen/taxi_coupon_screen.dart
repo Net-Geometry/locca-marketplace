@@ -19,7 +19,7 @@ import 'package:sixam_mart/view/base/menu_drawer.dart';
 import 'package:sixam_mart/view/base/no_data_screen.dart';
 import 'package:sixam_mart/view/base/not_logged_in_screen.dart';
 class TaxiCouponScreen extends StatefulWidget {
-  const TaxiCouponScreen({Key? key}) : super(key: key);
+  const TaxiCouponScreen({super.key});
 
   @override
   State<TaxiCouponScreen> createState() => _TaxiCouponScreenState();

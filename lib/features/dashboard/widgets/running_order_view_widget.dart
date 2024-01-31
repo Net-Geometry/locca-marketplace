@@ -12,7 +12,7 @@ import 'package:sixam_mart/features/order/screens/order_details_screen.dart';
 class RunningOrderViewWidget extends StatelessWidget {
   final List<OrderModel> reversOrder;
   final Function onOrderTap;
-  const RunningOrderViewWidget({Key? key, required this.reversOrder, required this.onOrderTap}) : super(key: key);
+  const RunningOrderViewWidget({super.key, required this.reversOrder, required this.onOrderTap});
 
   @override
   Widget build(BuildContext context) {

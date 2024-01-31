@@ -15,7 +15,7 @@ import 'package:sixam_mart/view/base/organic_tag.dart';
 
 class FlashProductCardWidget extends StatelessWidget {
   final Products product;
-  const FlashProductCardWidget({Key? key, required this.product}) : super(key: key);
+  const FlashProductCardWidget({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {

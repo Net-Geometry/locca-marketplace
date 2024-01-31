@@ -22,7 +22,7 @@ import 'package:get/get.dart';
 class PopularStoreView extends StatelessWidget {
   final bool isPopular;
   final bool isFeatured;
-  const PopularStoreView({Key? key, required this.isPopular, required this.isFeatured}) : super(key: key);
+  const PopularStoreView({super.key, required this.isPopular, required this.isFeatured});
 
   @override
   Widget build(BuildContext context) {
@@ -162,7 +162,7 @@ class PopularStoreView extends StatelessWidget {
 
 class PopularStoreShimmer extends StatelessWidget {
   final StoreController storeController;
-  const PopularStoreShimmer({Key? key, required this.storeController}) : super(key: key);
+  const PopularStoreShimmer({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

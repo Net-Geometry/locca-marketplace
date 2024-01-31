@@ -19,7 +19,7 @@ import 'package:universal_html/html.dart' as html;
 
 class StoreDescriptionViewWidget extends StatelessWidget {
   final Store? store;
-  const StoreDescriptionViewWidget({Key? key, required this.store}) : super(key: key);
+  const StoreDescriptionViewWidget({super.key, required this.store});
 
   @override
   Widget build(BuildContext context) {

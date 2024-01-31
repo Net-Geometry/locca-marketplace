@@ -14,7 +14,7 @@ import 'package:sixam_mart/view/base/card_design/item_card.dart';
 class MostPopularItemView extends StatelessWidget {
   final bool isFood;
   final bool isShop;
-  const MostPopularItemView({Key? key, required this.isFood, required this.isShop}) : super(key: key);
+  const MostPopularItemView({super.key, required this.isFood, required this.isShop});
 
   @override
   Widget build(BuildContext context) {

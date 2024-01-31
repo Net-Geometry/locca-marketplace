@@ -18,7 +18,7 @@ import 'package:sixam_mart/view/base/organic_tag.dart';
 
 class MedicineItemCard extends StatelessWidget {
   final Item item;
-  const MedicineItemCard({Key? key, required this.item}) : super(key: key);
+  const MedicineItemCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {

@@ -21,7 +21,7 @@ class MyTextField extends StatefulWidget {
   final bool autoFocus;
 
   const MyTextField({
-        Key? key,
+        super.key,
         this.hintText = '',
         this.controller,
         this.focusNode,
@@ -37,7 +37,7 @@ class MyTextField extends StatefulWidget {
         this.fillColor,
         this.isPassword = false,
         this.autoFocus = false,
-      }) : super(key: key);
+      });
 
   @override
   MyTextFieldState createState() => MyTextFieldState();

@@ -14,7 +14,7 @@ import 'package:sixam_mart/features/store/screens/store_screen.dart';
 class VisitAgainCard extends StatelessWidget {
   final Store store;
   final bool fromFood;
-  const VisitAgainCard({Key? key, required this.store, required this.fromFood}) : super(key: key);
+  const VisitAgainCard({super.key, required this.store, required this.fromFood});
 
   @override
   Widget build(BuildContext context) {

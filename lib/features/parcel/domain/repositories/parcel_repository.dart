@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:get/get_connect/connect.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';

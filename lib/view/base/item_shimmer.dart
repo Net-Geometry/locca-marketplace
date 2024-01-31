@@ -7,7 +7,7 @@ class ItemShimmer extends StatelessWidget {
   final bool isEnabled;
   final bool isStore;
   final bool hasDivider;
-  const ItemShimmer({Key? key, required this.isEnabled, required this.hasDivider, this.isStore = false}) : super(key: key);
+  const ItemShimmer({super.key, required this.isEnabled, required this.hasDivider, this.isStore = false});
 
   @override
   Widget build(BuildContext context) {

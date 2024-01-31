@@ -12,18 +12,16 @@ import 'package:sixam_mart/view/base/corner_banner/positioned_banner.dart';
 /// let the world know that your product is built with Flutter.
 class CornerDiscountTag extends StatelessWidget {
   const CornerDiscountTag.positioned({
-    Key? key, required this.bannerPosition,
+    super.key, required this.bannerPosition,
     this.elevation = 0, this.shadowColor = const Color(0xCC000000), required this.discount,
     required this.discountType, this.fontSize, this.freeDelivery = false,
-  })  : isPositioned = true,
-        super(key: key);
+  })  : isPositioned = true;
 
   const CornerDiscountTag({
-    Key? key, required this.bannerPosition,
+    super.key, required this.bannerPosition,
     this.elevation = 0, this.shadowColor = const Color(0xCC000000), required this.discount,
     required this.discountType, this.fontSize, this.freeDelivery = false,
-  })  : isPositioned = false,
-        super(key: key);
+  })  : isPositioned = false;
 
   final bool isPositioned;
   final CornerBannerPosition bannerPosition;

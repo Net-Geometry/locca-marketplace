@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class DetailsAppBarWidget extends StatefulWidget implements PreferredSizeWidget {
-  const DetailsAppBarWidget({Key? key}) : super(key: key);
+  const DetailsAppBarWidget({super.key});
 
   @override
   DetailsAppBarWidgetState createState() => DetailsAppBarWidgetState();

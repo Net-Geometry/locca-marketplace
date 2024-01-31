@@ -26,7 +26,7 @@ import 'package:sixam_mart/features/search/widgets/search_field_widget.dart';
 
 class ConversationScreen extends StatefulWidget {
   final bool fromNavBar;
-  const ConversationScreen({Key? key, this.fromNavBar = false}) : super(key: key);
+  const ConversationScreen({super.key, this.fromNavBar = false});
 
   @override
   State<ConversationScreen> createState() => _ConversationScreenState();

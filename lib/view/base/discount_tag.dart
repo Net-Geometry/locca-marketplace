@@ -13,10 +13,10 @@ class DiscountTag extends StatelessWidget {
   final bool inLeft;
   final bool? freeDelivery;
   final bool? isFloating;
-  const DiscountTag({Key? key, 
+  const DiscountTag({super.key,
     required this.discount, required this.discountType, this.fromTop = 10, this.fontSize, this.freeDelivery = false,
     this.inLeft = true, this.isFloating = true,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

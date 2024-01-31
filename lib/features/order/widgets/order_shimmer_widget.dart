@@ -6,7 +6,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 
 class OrderShimmerWidget extends StatelessWidget {
   final OrderController orderController;
-  const OrderShimmerWidget({Key? key, required this.orderController}) : super(key: key);
+  const OrderShimmerWidget({super.key, required this.orderController});
 
   @override
   Widget build(BuildContext context) {

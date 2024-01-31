@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/features/coupon/widgets/coupon_card_widget.dart';
 class CouponBottomSheet extends StatelessWidget {
   final int? storeId;
-  const CouponBottomSheet({Key? key, required this.storeId}) : super(key: key);
+  const CouponBottomSheet({super.key, required this.storeId});
 
   @override
   Widget build(BuildContext context) {

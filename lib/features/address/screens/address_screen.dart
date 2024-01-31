@@ -19,7 +19,7 @@ import 'package:get/get.dart';
 
 class AddressScreen extends StatefulWidget {
   final bool fromDashboard;
-  const AddressScreen({Key? key, this.fromDashboard = false}) : super(key: key);
+  const AddressScreen({super.key, this.fromDashboard = false});
 
   @override
   State<AddressScreen> createState() => _AddressScreenState();

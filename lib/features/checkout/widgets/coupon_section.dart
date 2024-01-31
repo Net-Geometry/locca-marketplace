@@ -20,7 +20,7 @@ class CouponSection extends StatelessWidget {
   final double discount;
   final double addOns;
   final double deliveryCharge;
-  const CouponSection({Key? key, this.storeId, required this.checkoutController, required this.total, required this.price, required this.discount, required this.addOns, required this.deliveryCharge, }) : super(key: key);
+  const CouponSection({super.key, this.storeId, required this.checkoutController, required this.total, required this.price, required this.discount, required this.addOns, required this.deliveryCharge, });
 
   @override
   Widget build(BuildContext context) {

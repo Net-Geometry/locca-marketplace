@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 
 class ModuleDialogWidget extends StatelessWidget {
   final Function callback;
-  const ModuleDialogWidget({Key? key, required this.callback}) : super(key: key);
+  const ModuleDialogWidget({super.key, required this.callback});
 
   @override
   Widget build(BuildContext context) {

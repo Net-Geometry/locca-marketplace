@@ -26,7 +26,7 @@ class DetailsWebViewWidget extends StatelessWidget {
   final int? stock;
   final double priceWithAddOns;
   final OnlineCart? cart;
-  const DetailsWebViewWidget({Key? key, required this.cartModel, required this.stock, required this.priceWithAddOns, this.cart}) : super(key: key);
+  const DetailsWebViewWidget({super.key, required this.cartModel, required this.stock, required this.priceWithAddOns, this.cart});
 
   @override
   Widget build(BuildContext context) {

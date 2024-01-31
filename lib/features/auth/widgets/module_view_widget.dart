@@ -4,7 +4,7 @@ import 'package:sixam_mart/features/auth/controllers/store_registration_controll
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_dropdown.dart';
 class ModuleViewWidget extends StatelessWidget {
-  const ModuleViewWidget({Key? key}) : super(key: key);
+  const ModuleViewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

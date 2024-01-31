@@ -9,7 +9,7 @@ class AddFavouriteView extends StatelessWidget {
   final Item item;
   final double? top, right;
   final double? left;
-  const AddFavouriteView({Key? key, required this.item, this.top = 15, this.right = 15, this.left}) : super(key: key);
+  const AddFavouriteView({super.key, required this.item, this.top = 15, this.right = 15, this.left});
 
   @override
   Widget build(BuildContext context) {

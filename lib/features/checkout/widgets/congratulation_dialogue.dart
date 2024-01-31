@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 class CongratulationDialogue extends StatelessWidget {
-  const CongratulationDialogue({Key? key}) : super(key: key);
+  const CongratulationDialogue({super.key});
 
   @override
   Widget build(BuildContext context) {

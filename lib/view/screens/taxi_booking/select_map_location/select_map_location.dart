@@ -21,7 +21,7 @@ class SelectMapLocation extends StatefulWidget {
   final String? riderType;
   final AddressModel? address;
   final Vehicles? vehicle;
-  const SelectMapLocation({Key? key,required this.riderType, required this.address, this.vehicle}) : super(key: key);
+  const SelectMapLocation({super.key,required this.riderType, required this.address, this.vehicle});
 
   @override
   State<SelectMapLocation> createState() => _SelectMapLocationState();

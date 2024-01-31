@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/base/footer_view.dart';
 
 class NotLoggedInScreen extends StatelessWidget {
   final Function(bool success) callBack;
-  const NotLoggedInScreen({Key? key, required this.callBack}) : super(key: key);
+  const NotLoggedInScreen({super.key, required this.callBack});
 
   @override
   Widget build(BuildContext context) {

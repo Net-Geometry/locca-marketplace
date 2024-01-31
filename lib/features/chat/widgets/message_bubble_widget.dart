@@ -17,7 +17,7 @@ class MessageBubbleWidget extends StatelessWidget {
   final Message message;
   final User? user;
   final String userType;
-  const MessageBubbleWidget({Key? key, required this.message, required this.user, required this.userType}) : super(key: key);
+  const MessageBubbleWidget({super.key, required this.message, required this.user, required this.userType});
 
   @override
   Widget build(BuildContext context) {
@@ -150,7 +150,7 @@ class MessageBubbleWidget extends StatelessWidget {
                         return  message.files!.isNotEmpty ?
                         InkWell(
                           onTap: () => showDialog(context: context, builder: (context) {
-                            return ImageDialogWidget(imageUrl: '${baseUrl!.chatImageUrl}/${message.files![index]}');
+                            return ImageDialogWidget(imageUrl: '${baseUrl.chatImageUrl}/${message.files![index]}');
                           }),
                           child: Padding(
                             padding: EdgeInsets.only(

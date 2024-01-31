@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class CameraButtonSheetWidget extends StatelessWidget {
-  const CameraButtonSheetWidget({Key? key}) : super(key: key);
+  const CameraButtonSheetWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -6,7 +6,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 class LandingCardWidget extends StatelessWidget {
   final String icon;
   final String title;
-  const LandingCardWidget({Key? key, required this.icon, required this.title}) : super(key: key);
+  const LandingCardWidget({super.key, required this.icon, required this.title});
 
   @override
   Widget build(BuildContext context) {

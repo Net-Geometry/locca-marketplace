@@ -18,10 +18,9 @@ class TimeSlotSection extends StatelessWidget {
   final bool tomorrowClosed;
   final bool todayClosed;
   final Module? module;
-  const TimeSlotSection({
-    Key? key, this.storeId, required this.checkoutController, this.cartList, required this.tooltipController2,
+  const TimeSlotSection({super.key, this.storeId, required this.checkoutController, this.cartList, required this.tooltipController2,
     required this.tomorrowClosed, required this.todayClosed, this.module,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

@@ -11,7 +11,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 
 class WebMostPopularItemBannerViewWidget extends StatelessWidget {
   final CampaignController campaignController;
-  const WebMostPopularItemBannerViewWidget({Key? key, required this.campaignController}) : super(key: key);
+  const WebMostPopularItemBannerViewWidget({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {
@@ -125,7 +125,7 @@ class WebMostPopularItemBannerViewWidget extends StatelessWidget {
 
 class WebBannerShimmer extends StatelessWidget {
   final CampaignController campaignController;
-  const WebBannerShimmer({Key? key, required this.campaignController}) : super(key: key);
+  const WebBannerShimmer({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {

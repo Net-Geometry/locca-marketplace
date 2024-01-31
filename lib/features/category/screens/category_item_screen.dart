@@ -18,7 +18,7 @@ import 'package:get/get.dart';
 class CategoryItemScreen extends StatefulWidget {
   final String? categoryID;
   final String categoryName;
-  const CategoryItemScreen({Key? key, required this.categoryID, required this.categoryName}) : super(key: key);
+  const CategoryItemScreen({super.key, required this.categoryID, required this.categoryName});
 
   @override
   CategoryItemScreenState createState() => CategoryItemScreenState();
@@ -96,13 +96,13 @@ class CategoryItemScreenState extends State<CategoryItemScreen> with TickerProvi
         }
       }
 
-      return WillPopScope(
-        onWillPop: () async {
+      return PopScope(
+        canPop: true,
+        onPopInvoked: (didPop) async {
           if(catController.isSearching) {
             catController.toggleSearch();
-            return false;
           }else {
-            return true;
+            return;
           }
         },
         child: Scaffold(

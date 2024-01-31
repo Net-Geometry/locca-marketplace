@@ -14,7 +14,7 @@ import 'package:sixam_mart/features/home/widgets/views/visit_again_view.dart';
 import 'package:sixam_mart/features/home/widgets/banner_view.dart';
 
 class FoodHomeScreen extends StatelessWidget {
-  const FoodHomeScreen({Key? key}) : super(key: key);
+  const FoodHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

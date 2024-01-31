@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class AddressDetailsWidget extends StatelessWidget {
   final AddressModel? addressDetails;
-  const AddressDetailsWidget({Key? key, required this.addressDetails,}) : super(key: key);
+  const AddressDetailsWidget({super.key, required this.addressDetails,});
 
   @override
   Widget build(BuildContext context) {

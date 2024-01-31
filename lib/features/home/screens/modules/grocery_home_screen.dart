@@ -18,7 +18,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 
 
 class GroceryHomeScreen extends StatelessWidget {
-  const GroceryHomeScreen({Key? key}) : super(key: key);
+  const GroceryHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

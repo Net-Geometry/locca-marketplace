@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/web_item_view.dart';
 
 class ItemViewWidget extends StatelessWidget {
   final bool isItem;
-  const ItemViewWidget({Key? key, required this.isItem}) : super(key: key);
+  const ItemViewWidget({super.key, required this.isItem});
 
   @override
   Widget build(BuildContext context) {

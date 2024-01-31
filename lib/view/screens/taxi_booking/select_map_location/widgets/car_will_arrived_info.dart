@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class CarWillArrivedInfo extends StatelessWidget {
-  const CarWillArrivedInfo({Key? key}) : super(key: key);
+  const CarWillArrivedInfo({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -9,7 +9,7 @@ class SupportButtonWidget extends StatelessWidget {
   final String? info;
   final Color color;
   final Function onTap;
-  const SupportButtonWidget({Key? key, required this.icon, required this.title, required this.info, required this.color, required this.onTap}) : super(key: key);
+  const SupportButtonWidget({super.key, required this.icon, required this.title, required this.info, required this.color, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

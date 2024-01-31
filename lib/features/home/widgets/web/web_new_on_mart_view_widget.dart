@@ -24,7 +24,7 @@ import 'package:get/get.dart';
 
 
 class WebNewOnMartViewWidget extends StatefulWidget {
-  const WebNewOnMartViewWidget({Key? key}) : super(key: key);
+  const WebNewOnMartViewWidget({super.key});
 
   @override
   State<WebNewOnMartViewWidget> createState() => _WebNewOnMartViewWidgetState();
@@ -273,7 +273,7 @@ class _WebNewOnMartViewWidgetState extends State<WebNewOnMartViewWidget> {
 
 class WebNewOnMartShimmer extends StatelessWidget {
   final StoreController storeController;
-  const WebNewOnMartShimmer({Key? key, required this.storeController}) : super(key: key);
+  const WebNewOnMartShimmer({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

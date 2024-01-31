@@ -17,7 +17,7 @@ import 'package:sixam_mart/view/base/not_available_widget.dart';
 
 class ItemThatYouLoveCard extends StatelessWidget {
   final Item item;
-  const ItemThatYouLoveCard({Key? key, required this.item,}) : super(key: key);
+  const ItemThatYouLoveCard({super.key, required this.item,});
 
   @override
   Widget build(BuildContext context) {

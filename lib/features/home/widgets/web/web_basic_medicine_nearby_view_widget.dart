@@ -11,7 +11,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class WebBasicMedicineNearbyViewWidget extends StatefulWidget {
-  const WebBasicMedicineNearbyViewWidget({Key? key}) : super(key: key);
+  const WebBasicMedicineNearbyViewWidget({super.key});
 
   @override
   State<WebBasicMedicineNearbyViewWidget> createState() => _WebBasicMedicineNearbyViewWidgetState();
@@ -172,7 +172,7 @@ class _WebBasicMedicineNearbyViewWidgetState extends State<WebBasicMedicineNearb
 
 
 class MedicineCardShimmer extends StatelessWidget {
-  const MedicineCardShimmer({Key? key,}) : super(key: key);
+  const MedicineCardShimmer({super.key,});
 
   @override
   Widget build(BuildContext context) {

@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 
 class OfflineSuccessDialog extends StatelessWidget {
   final int? orderId;
-  const OfflineSuccessDialog({Key? key, required this.orderId, }) : super(key: key);
+  const OfflineSuccessDialog({super.key, required this.orderId, });
 
   @override
   Widget build(BuildContext context) {

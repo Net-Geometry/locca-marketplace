@@ -3,8 +3,8 @@ import 'package:sixam_mart/view/base/hover/on_hover.dart';
 
 class ArrowIconButton extends StatelessWidget {
   final bool isRight;
-  void Function()? onTap;
-  ArrowIconButton({Key? key, this.isRight = true, this.onTap}) : super(key: key);
+  final void Function()? onTap;
+  const ArrowIconButton({super.key, this.isRight = true, this.onTap});
 
   @override
   Widget build(BuildContext context) {

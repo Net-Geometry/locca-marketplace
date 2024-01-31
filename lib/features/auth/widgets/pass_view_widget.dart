@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 class PassViewWidget extends StatelessWidget {
   final bool forStoreRegistration;
-  const PassViewWidget({Key? key, this.forStoreRegistration = true}) : super(key: key);
+  const PassViewWidget({super.key, this.forStoreRegistration = true});
 
   @override
   Widget build(BuildContext context) {

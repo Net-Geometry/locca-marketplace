@@ -20,7 +20,7 @@ class ItemTitleViewWidget extends StatelessWidget {
   final bool inStorePage;
   final bool isCampaign;
   final bool inStock;
-  const ItemTitleViewWidget({Key? key, required this.item,  this.inStorePage = false, this.isCampaign = false, required this.inStock}) : super(key: key);
+  const ItemTitleViewWidget({super.key, required this.item,  this.inStorePage = false, this.isCampaign = false, required this.inStock});
 
   @override
   Widget build(BuildContext context) {

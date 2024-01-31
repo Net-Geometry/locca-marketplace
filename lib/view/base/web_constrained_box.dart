@@ -6,7 +6,7 @@ class WebConstrainedBox extends StatelessWidget {
   final int minLength;
   final double minHeight;
   final Widget child ;
-  const WebConstrainedBox({Key? key, required this.dataLength, this.minLength = 5, this.minHeight = 0.6, required this.child}) : super(key: key);
+  const WebConstrainedBox({super.key, required this.dataLength, this.minLength = 5, this.minHeight = 0.6, required this.child});
 
   @override
   Widget build(BuildContext context) {

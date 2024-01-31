@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/styles.dart';
 class CartCountView extends StatelessWidget {
   final Item item;
   final Widget? child;
-  const CartCountView({Key? key, required this.item, this.child}) : super(key: key);
+  const CartCountView({super.key, required this.item, this.child});
 
   @override
   Widget build(BuildContext context) {

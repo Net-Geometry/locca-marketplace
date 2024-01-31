@@ -16,7 +16,7 @@ class NewOnMartView extends StatelessWidget {
   final bool isPharmacy;
   final bool isShop;
   final bool isNewStore;
-  const NewOnMartView({Key? key, required this.isPharmacy, required this.isShop, this.isNewStore = false}) : super(key: key);
+  const NewOnMartView({super.key, required this.isPharmacy, required this.isShop, this.isNewStore = false});
 
   @override
   Widget build(BuildContext context) {
@@ -73,7 +73,7 @@ class NewOnMartView extends StatelessWidget {
 
 class PopularStoreShimmer extends StatelessWidget {
   final StoreController storeController;
-  const PopularStoreShimmer({Key? key, required this.storeController}) : super(key: key);
+  const PopularStoreShimmer({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

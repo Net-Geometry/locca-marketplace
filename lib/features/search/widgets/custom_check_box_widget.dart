@@ -6,7 +6,7 @@ class CustomCheckBoxWidget extends StatelessWidget {
   final String title;
   final bool value;
   final Function onClick;
-  const CustomCheckBoxWidget({Key? key, required this.title, required this.value, required this.onClick}) : super(key: key);
+  const CustomCheckBoxWidget({super.key, required this.title, required this.value, required this.onClick});
 
   @override
   Widget build(BuildContext context) {

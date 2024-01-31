@@ -12,7 +12,7 @@ import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.d
 
 class WebVisitAgainView extends StatefulWidget {
   final bool fromFood;
-  const WebVisitAgainView({Key? key, required this.fromFood}) : super(key: key);
+  const WebVisitAgainView({super.key, required this.fromFood});
 
   @override
   State<WebVisitAgainView> createState() => _WebVisitAgainViewState();
@@ -97,7 +97,7 @@ class _WebVisitAgainViewState extends State<WebVisitAgainView> {
 
 class WebVisitAgainShimmerView extends StatelessWidget {
   final StoreController storeController;
-  const WebVisitAgainShimmerView({Key? key, required this.storeController}) : super(key: key);
+  const WebVisitAgainShimmerView({super.key, required this.storeController});
 
   @override
   Widget build(BuildContext context) {

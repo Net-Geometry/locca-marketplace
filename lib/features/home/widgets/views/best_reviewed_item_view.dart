@@ -9,7 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/title_widget.dart';
 
 class BestReviewItemView extends StatefulWidget {
-  const BestReviewItemView({Key? key}) : super(key: key);
+  const BestReviewItemView({super.key});
 
   @override
   State<BestReviewItemView> createState() => _BestReviewItemViewState();
@@ -60,7 +60,7 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
 }
 
 class BestReviewItemShimmer extends StatelessWidget {
-  const BestReviewItemShimmer({Key? key}) : super(key: key);
+  const BestReviewItemShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

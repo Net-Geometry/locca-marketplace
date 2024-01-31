@@ -23,8 +23,8 @@ class VerificationScreen extends StatefulWidget {
   final bool fromSignUp;
   final String? token;
   final String password;
-  const VerificationScreen({Key? key, required this.number, required this.password, required this.fromSignUp,
-    required this.token}) : super(key: key);
+  const VerificationScreen({super.key, required this.number, required this.password, required this.fromSignUp,
+    required this.token});
 
   @override
   VerificationScreenState createState() => VerificationScreenState();

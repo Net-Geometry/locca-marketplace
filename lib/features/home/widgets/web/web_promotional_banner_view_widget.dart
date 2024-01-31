@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class WebPromotionalBannerView extends StatelessWidget {
-  const WebPromotionalBannerView({Key? key}) : super(key: key);
+  const WebPromotionalBannerView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class WebPromotionalBannerView extends StatelessWidget {
 }
 
 class WebPromotionalBannerShimmerView extends StatelessWidget {
-  const WebPromotionalBannerShimmerView({Key? key}) : super(key: key);
+  const WebPromotionalBannerShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -25,10 +25,10 @@ class PickMapScreen extends StatefulWidget {
   final GoogleMapController? googleMapController;
   final Function(AddressModel address)? onPicked;
   final bool fromLandingPage;
-  const PickMapScreen({Key? key, 
+  const PickMapScreen({super.key,
     required this.fromSignUp, required this.fromAddAddress, required this.canRoute,
     required this.route, this.googleMapController, this.onPicked, this.fromLandingPage = false,
-  }) : super(key: key);
+  });
 
   @override
   State<PickMapScreen> createState() => _PickMapScreenState();

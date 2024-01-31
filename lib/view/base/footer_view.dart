@@ -15,7 +15,7 @@ class FooterView extends StatefulWidget {
   final Widget child;
   final double minHeight;
   final bool visibility;
-  const FooterView({Key? key, required this.child, this.minHeight = 0.65, this.visibility = true}) : super(key: key);
+  const FooterView({super.key, required this.child, this.minHeight = 0.65, this.visibility = true});
 
   @override
   State<FooterView> createState() => _FooterViewState();
@@ -165,16 +165,16 @@ class _FooterViewState extends State<FooterView> {
                 Row(children: [
 
                   _config!.landingPageLinks!.appUrlAndroidStatus == '1' ? InkWell(
-                    onTap: () => _launchURL(_config!.landingPageLinks!.appUrlAndroid ?? ''),
+                    onTap: () => _launchURL(_config.landingPageLinks!.appUrlAndroid ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                       child: Image.asset(Images.landingGooglePlay, height: 40, fit: BoxFit.contain),
                     ),
                   ) : const SizedBox(),
-                  SizedBox(width: _config!.landingPageLinks!.appUrlAndroidStatus == '1' ? Dimensions.paddingSizeSmall : 0.0),
+                  SizedBox(width: _config.landingPageLinks!.appUrlAndroidStatus == '1' ? Dimensions.paddingSizeSmall : 0.0),
 
-                  _config!.landingPageLinks!.appUrlIosStatus == '1' ? InkWell(
-                    onTap: () => _launchURL(_config!.landingPageLinks!.appUrlIos ?? ''),
+                  _config.landingPageLinks!.appUrlIosStatus == '1' ? InkWell(
+                    onTap: () => _launchURL(_config.landingPageLinks!.appUrlIos ?? ''),
                     child: Padding(
                       padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                       child: Image.asset(Images.landingAppStore, height: 40, fit: BoxFit.contain),
@@ -259,12 +259,12 @@ class _FooterViewState extends State<FooterView> {
 
                           InkWell(
                             onTap: () async {
-                              String url = 'mailto:${_config!.email ?? ''}';
+                              String url = 'mailto:${_config.email ?? ''}';
                               if(await canLaunchUrlString(url)) {
                                 _launchURL(url);
                               }
                             },
-                            child: Text(_config!.email ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                            child: Text(_config.email ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
                           ),
 
                         ]),
@@ -294,7 +294,7 @@ class _FooterViewState extends State<FooterView> {
                           Text('contact_us'.tr, style: robotoBold),
                           const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                          Text(_config!.phone ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
+                          Text(_config.phone ?? '', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall)),
 
                         ]),
 
@@ -326,7 +326,7 @@ class _FooterViewState extends State<FooterView> {
                           SizedBox(
                             width: 200,
                             child: Text(
-                              _config!.address ?? '',
+                              _config.address ?? '',
                               textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
                               style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                             ),
@@ -428,7 +428,7 @@ class _FooterViewState extends State<FooterView> {
                 width: Dimensions.webMaxWidth, height: 50,
                 child: Center(
                   child: Text(
-                    '© ${_config!.footerText ?? ''}',
+                    '© ${_config.footerText ?? ''}',
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, fontWeight: FontWeight.w400),
                   ),
                 ),
@@ -455,7 +455,7 @@ class FooterButton extends StatelessWidget {
   final String title;
   final String route;
   final bool url;
-  const FooterButton({Key? key, required this.title, required this.route, this.url = false}) : super(key: key);
+  const FooterButton({super.key, required this.title, required this.route, this.url = false});
 
   @override
   Widget build(BuildContext context) {

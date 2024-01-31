@@ -7,7 +7,7 @@ class ImagePickerWidget extends StatelessWidget {
   final Uint8List? rawFile;
   final String image;
   final Function onTap;
-  const ImagePickerWidget({Key? key, required this.rawFile, required this.image, required this.onTap}) : super(key: key);
+  const ImagePickerWidget({super.key, required this.rawFile, required this.image, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

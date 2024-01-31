@@ -22,9 +22,9 @@ class WebItemsView extends StatefulWidget {
   final bool isCampaign;
   final bool inStorePage;
   final bool isFeatured;
-  const WebItemsView({Key? key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
+  const WebItemsView({super.key, required this.stores, required this.items, required this.isStore, this.isScrollable = false,
     this.shimmerLength = 20, this.padding = const EdgeInsets.all(Dimensions.paddingSizeSmall), this.noDataText,
-    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.fromStore = false}) : super(key: key);
+    this.isCampaign = false, this.inStorePage = false, this.isFeatured = false, this.fromStore = false});
 
   @override
   State<WebItemsView> createState() => _WebItemsViewState();

@@ -13,7 +13,7 @@ import 'package:sixam_mart/features/flash_sale/widgets/flash_sale_timer_view_wid
 
 class FlashSaleDetailsScreen extends StatefulWidget {
   final int id;
-  const FlashSaleDetailsScreen({Key? key, required this.id}) : super(key: key);
+  const FlashSaleDetailsScreen({super.key, required this.id});
 
   @override
   State<FlashSaleDetailsScreen> createState() => _FlashSaleDetailsScreenState();
@@ -77,10 +77,8 @@ class _FlashSaleDetailsScreenState extends State<FlashSaleDetailsScreen> {
                         width: Dimensions.webMaxWidth,
                         child: PaginatedListView(
                           scrollController: _scrollController,
-                          totalSize: flashSaleController.productFlashSale != null ? flashSaleController.productFlashSale!.totalSize : null,
-                          offset: flashSaleController.productFlashSale != null
-                              ? flashSaleController.productFlashSale!.offset
-                              : null,
+                          totalSize: flashSaleController.productFlashSale?.totalSize,
+                          offset: flashSaleController.productFlashSale?.offset,
                           onPaginate: (int? offset) async => await flashSaleController.getFlashSaleWithId(offset!, false, widget.id),
                           itemView: flashSaleController.productFlashSale != null ? GridView.builder(
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
@@ -114,7 +112,7 @@ class _FlashSaleDetailsScreenState extends State<FlashSaleDetailsScreen> {
 }
 
 class FlashProductCardShimmer extends StatelessWidget {
-  const FlashProductCardShimmer({Key? key}) : super(key: key);
+  const FlashProductCardShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

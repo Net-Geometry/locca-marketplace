@@ -28,10 +28,8 @@ class OfflinePaymentScreen extends StatefulWidget {
   final bool isCashOnDeliveryActive;
   final bool forParcel;
 
-  const OfflinePaymentScreen({
-    Key? key, required this.placeOrderBody, required this.zoneId,
-    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive, required this.forParcel,
-  }) : super(key: key);
+  const OfflinePaymentScreen({super.key, required this.placeOrderBody, required this.zoneId,
+    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive, required this.forParcel});
 
   @override
   State<OfflinePaymentScreen> createState() => _OfflinePaymentScreenState();

@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/base/custom_button.dart';
 
 class NotificationPopUpDialogWidget extends StatefulWidget {
   final PayloadModel payloadModel;
-  const NotificationPopUpDialogWidget(this.payloadModel, {Key? key}) : super(key: key);
+  const NotificationPopUpDialogWidget(this.payloadModel, {super.key});
 
   @override
   State<NotificationPopUpDialogWidget> createState() => _NewRequestDialogState();

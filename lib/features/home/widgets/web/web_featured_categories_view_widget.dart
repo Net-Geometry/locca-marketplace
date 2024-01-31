@@ -10,7 +10,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class WebFeaturedCategoriesViewWidget extends StatefulWidget {
-  const WebFeaturedCategoriesViewWidget({Key? key}) : super(key: key);
+  const WebFeaturedCategoriesViewWidget({super.key});
 
   @override
   State<WebFeaturedCategoriesViewWidget> createState() => _WebFeaturedCategoriesViewWidgetState();
@@ -180,7 +180,7 @@ class _WebFeaturedCategoriesViewWidgetState extends State<WebFeaturedCategoriesV
 }
 
 class WebFeaturedCategoriesShimmerView extends StatelessWidget {
-  const WebFeaturedCategoriesShimmerView({Key? key}) : super(key: key);
+  const WebFeaturedCategoriesShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

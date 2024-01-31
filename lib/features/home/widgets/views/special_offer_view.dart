@@ -12,7 +12,7 @@ import 'package:sixam_mart/view/base/card_design/item_card.dart';
 class SpecialOfferView extends StatelessWidget {
   final bool isFood;
   final bool isShop;
-  const SpecialOfferView({Key? key, required this.isFood, required this.isShop}) : super(key: key);
+  const SpecialOfferView({super.key, required this.isFood, required this.isShop});
 
   @override
   Widget build(BuildContext context) {
@@ -58,7 +58,7 @@ class SpecialOfferView extends StatelessWidget {
 
 class ItemShimmerView extends StatelessWidget {
   final bool isPopularItem;
-  const ItemShimmerView({Key? key, required this.isPopularItem}) : super(key: key);
+  const ItemShimmerView({super.key, required this.isPopularItem});
 
   @override
   Widget build(BuildContext context) {

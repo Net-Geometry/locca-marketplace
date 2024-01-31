@@ -13,7 +13,7 @@ import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 class PopularItemScreen extends StatefulWidget {
   final bool isPopular;
   final bool isSpecial;
-  const PopularItemScreen({Key? key, required this.isPopular, required this.isSpecial}) : super(key: key);
+  const PopularItemScreen({super.key, required this.isPopular, required this.isSpecial});
 
   @override
   State<PopularItemScreen> createState() => _PopularItemScreenState();

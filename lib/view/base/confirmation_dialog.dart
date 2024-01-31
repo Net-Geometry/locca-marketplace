@@ -13,8 +13,8 @@ class ConfirmationDialog extends StatelessWidget {
   final Function onYesPressed;
   final bool isLogOut;
   final Function? onNoPressed;
-  const ConfirmationDialog({Key? key, required this.icon, this.title, required this.description, required this.onYesPressed,
-    this.isLogOut = false, this.onNoPressed}) : super(key: key);
+  const ConfirmationDialog({super.key, required this.icon, this.title, required this.description, required this.onYesPressed,
+    this.isLogOut = false, this.onNoPressed});
 
   @override
   Widget build(BuildContext context) {

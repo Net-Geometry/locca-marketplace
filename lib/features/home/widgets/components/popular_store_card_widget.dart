@@ -7,12 +7,11 @@ import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class PopularStoreCard extends StatelessWidget {
   final Store store;
-  const PopularStoreCard({Key? key, required this.store}) : super(key: key);
+  const PopularStoreCard({super.key, required this.store});
 
   @override
   Widget build(BuildContext context) {

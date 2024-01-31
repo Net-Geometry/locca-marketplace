@@ -9,7 +9,7 @@ import 'package:sixam_mart/features/parcel/widgets/deliver_item_card_widget.dart
 
 class ParcelBottomSheetWidget extends StatelessWidget {
   final List<ParcelCategoryModel>? parcelCategoryList;
-  const ParcelBottomSheetWidget({Key? key, this.parcelCategoryList}) : super(key: key);
+  const ParcelBottomSheetWidget({super.key, this.parcelCategoryList});
 
   @override
   Widget build(BuildContext context) {

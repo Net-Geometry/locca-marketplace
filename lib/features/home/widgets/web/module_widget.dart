@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class ModuleWidget extends StatelessWidget {
-  const ModuleWidget({Key? key}) : super(key: key);
+  const ModuleWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

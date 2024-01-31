@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/base/custom_snackbar.dart';
 
 class CancellationDialogueWidget extends StatelessWidget {
   final int? orderId;
-  const CancellationDialogueWidget({Key? key, required this.orderId}) : super(key: key);
+  const CancellationDialogueWidget({super.key, required this.orderId});
 
   @override
   Widget build(BuildContext context) {

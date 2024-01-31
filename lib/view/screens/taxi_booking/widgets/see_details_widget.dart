@@ -13,7 +13,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/dotted_line.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets/pick_and_destination_address_info.dart';
 class SeeDetailsWidget extends StatefulWidget {
-  const SeeDetailsWidget({Key? key}) : super(key: key);
+  const SeeDetailsWidget({super.key});
 
   @override
   State<SeeDetailsWidget> createState() => _SeeDetailsWidgetState();

@@ -31,8 +31,8 @@ class WebItemWidget extends StatelessWidget {
   final bool isCampaign;
   final bool isFeatured;
   final bool fromCartSuggestion;
-  const WebItemWidget({Key? key, required this.item, required this.isStore, required this.store, required this.index,
-    required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false}) : super(key: key);
+  const WebItemWidget({super.key, required this.item, required this.isStore, required this.store, required this.index,
+    required this.length, this.inStore = false, this.isCampaign = false, this.isFeatured = false, this.fromCartSuggestion = false});
 
   @override
   Widget build(BuildContext context) {

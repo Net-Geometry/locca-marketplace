@@ -8,7 +8,7 @@ import 'package:sixam_mart/view/base/custom_image.dart';
 import 'filter_car_sorting_widget.dart';
 
 class CarFilterWidget extends StatelessWidget {
-  const CarFilterWidget({Key? key}) : super(key: key);
+  const CarFilterWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

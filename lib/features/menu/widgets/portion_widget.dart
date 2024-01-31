@@ -8,7 +8,7 @@ class PortionWidget extends StatelessWidget {
   final bool hideDivider;
   final String route;
   final String? suffix;
-  const PortionWidget({Key? key, required this.icon, required this.title, required this.route, this.hideDivider = false, this.suffix}) : super(key: key);
+  const PortionWidget({super.key, required this.icon, required this.title, required this.route, this.hideDivider = false, this.suffix});
 
   @override
   Widget build(BuildContext context) {

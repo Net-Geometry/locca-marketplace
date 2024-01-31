@@ -14,11 +14,11 @@ class PaymentCompleteDialog extends StatelessWidget {
   final Function onYesPressed;
   final bool isLogOut;
   final Function? onNoPressed;
-  const PaymentCompleteDialog({Key? key, required this.icon, this.title,
+  const PaymentCompleteDialog({super.key, required this.icon, this.title,
     required this.description,
     required this.shortDescription,
     required this.onYesPressed,
-    this.isLogOut = false, this.onNoPressed}) : super(key: key);
+    this.isLogOut = false, this.onNoPressed});
 
   @override
   Widget build(BuildContext context) {

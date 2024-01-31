@@ -14,7 +14,7 @@ class RateReviewScreen extends StatefulWidget {
   final List<OrderDetailsModel> orderDetailsList;
   final DeliveryMan? deliveryMan;
   final int? orderID;
-  const RateReviewScreen({Key? key, required this.orderDetailsList, required this.deliveryMan, required this.orderID}) : super(key: key);
+  const RateReviewScreen({super.key, required this.orderDetailsList, required this.deliveryMan, required this.orderID});
 
   @override
   RateReviewScreenState createState() => RateReviewScreenState();

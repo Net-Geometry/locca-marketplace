@@ -18,7 +18,7 @@ import 'package:get/get.dart';
 
 class OrderViewWidget extends StatelessWidget {
   final bool isRunning;
-  const OrderViewWidget({Key? key, required this.isRunning}) : super(key: key);
+  const OrderViewWidget({super.key, required this.isRunning});
 
   @override
   Widget build(BuildContext context) {

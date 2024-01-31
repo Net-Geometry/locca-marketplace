@@ -22,7 +22,7 @@ import 'package:sixam_mart/features/store/screens/store_screen.dart';
 
 class StoreCardWidget extends StatelessWidget {
   final Store? store;
-  const StoreCardWidget({Key? key, required this.store}) : super(key: key);
+  const StoreCardWidget({super.key, required this.store});
 
   @override
   Widget build(BuildContext context) {
@@ -190,7 +190,7 @@ class StoreCardWidget extends StatelessWidget {
 
 
 class StoreCardShimmer extends StatelessWidget {
-  const StoreCardShimmer({Key? key}) : super(key: key);
+  const StoreCardShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

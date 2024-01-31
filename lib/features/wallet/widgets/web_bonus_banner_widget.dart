@@ -10,7 +10,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 
 class WebBonusBannerWidget extends StatelessWidget {
-  const WebBonusBannerWidget ({Key? key}) : super(key: key);
+  const WebBonusBannerWidget ({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -178,7 +178,7 @@ class WebBonusBannerWidget extends StatelessWidget {
 
 class WebBannerShimmer extends StatelessWidget {
   final WalletController walletController;
-  const WebBannerShimmer({Key? key, required this.walletController}) : super(key: key);
+  const WebBannerShimmer({super.key, required this.walletController});
 
   @override
   Widget build(BuildContext context) {

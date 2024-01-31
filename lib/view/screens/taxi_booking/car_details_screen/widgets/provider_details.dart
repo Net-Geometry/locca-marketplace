@@ -7,7 +7,7 @@ import 'package:sixam_mart/util/styles.dart';
 
 class ProviderDetails extends StatelessWidget {
   final Vehicles vehicle;
-  const ProviderDetails({Key? key, required this.vehicle}) : super(key: key);
+  const ProviderDetails({super.key, required this.vehicle});
 
   @override
   Widget build(BuildContext context) {

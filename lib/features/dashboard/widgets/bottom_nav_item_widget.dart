@@ -8,7 +8,7 @@ class BottomNavItemWidget extends StatelessWidget {
   final String title;
   final Function? onTap;
   final bool isSelected;
-  const BottomNavItemWidget({Key? key, this.onTap, this.isSelected = false, required this.title, required this.selectedIcon, required this.unSelectedIcon}) : super(key: key);
+  const BottomNavItemWidget({super.key, this.onTap, this.isSelected = false, required this.title, required this.selectedIcon, required this.unSelectedIcon});
 
   @override
   Widget build(BuildContext context) {

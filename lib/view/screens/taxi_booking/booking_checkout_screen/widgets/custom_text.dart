@@ -4,7 +4,7 @@ import 'package:sixam_mart/util/styles.dart';
 class CustomText extends StatelessWidget {
   final String text;
   final bool isActive;
-  const CustomText({Key? key,required this.text,required this.isActive}) : super(key: key);
+  const CustomText({super.key,required this.text,required this.isActive});
 
   @override
   Widget build(BuildContext context) {

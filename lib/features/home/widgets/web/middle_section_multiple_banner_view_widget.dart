@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/view/base/custom_image.dart';
 
 class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
-  const MiddleSectionMultipleBannerViewWidget ({Key? key}) : super(key: key);
+  const MiddleSectionMultipleBannerViewWidget ({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +55,7 @@ class MiddleSectionMultipleBannerViewWidget extends StatelessWidget {
 }
 
 class MiddleSectionMultipleBannerShimmer extends StatelessWidget {
-  const MiddleSectionMultipleBannerShimmer({Key? key}) : super(key: key);
+  const MiddleSectionMultipleBannerShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

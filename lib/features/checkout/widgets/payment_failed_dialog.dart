@@ -17,7 +17,7 @@ class PaymentFailedDialog extends StatelessWidget {
   final double? orderAmount;
   final double? maxCodOrderAmount;
   final bool? isCashOnDelivery;
-  const PaymentFailedDialog({Key? key, required this.orderID, required this.maxCodOrderAmount, required this.orderAmount, required this.orderType, required this.isCashOnDelivery}) : super(key: key);
+  const PaymentFailedDialog({super.key, required this.orderID, required this.maxCodOrderAmount, required this.orderAmount, required this.orderType, required this.isCashOnDelivery});
 
   @override
   Widget build(BuildContext context) {

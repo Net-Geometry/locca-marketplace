@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/base/title_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 
 class WebPopularStoresView extends StatefulWidget {
-  const WebPopularStoresView({Key? key}) : super(key: key);
+  const WebPopularStoresView({super.key});
 
   @override
   State<WebPopularStoresView> createState() => _WebPopularStoresViewState();
@@ -122,7 +122,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
 }
 
 class PopularStoreShimmer extends StatelessWidget {
-  const PopularStoreShimmer({Key? key}) : super(key: key);
+  const PopularStoreShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -11,7 +11,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 
 class TripHistoryItem extends StatelessWidget {
   final Data trip;
-  const TripHistoryItem({Key? key, required this.trip}) : super(key: key);
+  const TripHistoryItem({super.key, required this.trip});
 
   @override
   Widget build(BuildContext context) {

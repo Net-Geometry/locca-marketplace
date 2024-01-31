@@ -10,7 +10,7 @@ import '../../widgets/trip_history_item.dart';
 
 class TripHistoryList extends StatelessWidget {
   final String type;
-  const TripHistoryList({Key? key, required this.type}) : super(key: key);
+  const TripHistoryList({super.key, required this.type});
 
   @override
   Widget build(BuildContext context) {
@@ -25,7 +25,7 @@ class TripHistoryList extends StatelessWidget {
           onRefresh: () async {
             await riderController.getRunningTripList(1, isUpdate: true);
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(
@@ -34,7 +34,7 @@ class TripHistoryList extends StatelessWidget {
                 child: PaginatedListView(
                   scrollController: scrollController,
                   onPaginate: (int? offset) => Get.find<RiderController>().getRunningTripList(offset!, isUpdate: true),
-                  totalSize: riderController.runningTrip != null ? riderController.runningTrip!.totalSize : null,
+                  totalSize: riderController.runningTrip?.totalSize,
                   offset: riderController.runningTrip != null ? int.parse(riderController.runningTrip!.offset!) : null,
                   itemView: ListView.builder(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
@@ -49,7 +49,7 @@ class TripHistoryList extends StatelessWidget {
                 ),
               ),
             ),
-          )),
+          ),
         ) : NoDataScreen(text: 'no_trip_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
       }),
     );

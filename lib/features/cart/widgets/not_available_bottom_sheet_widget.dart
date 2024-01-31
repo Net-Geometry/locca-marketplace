@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/base/custom_button.dart';
 class NotAvailableBottomSheetWidget extends StatelessWidget {
-  const NotAvailableBottomSheetWidget({Key? key}) : super(key: key);
+  const NotAvailableBottomSheetWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

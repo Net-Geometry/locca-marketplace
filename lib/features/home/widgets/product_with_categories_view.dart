@@ -10,7 +10,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 
 class BasicCampaignView extends StatelessWidget {
   final CampaignController campaignController;
-  const BasicCampaignView({Key? key, required this.campaignController}) : super(key: key);
+  const BasicCampaignView({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +59,7 @@ class BasicCampaignView extends StatelessWidget {
 
 class CampaignShimmer extends StatelessWidget {
   final CampaignController campaignController;
-  const CampaignShimmer({Key? key, required this.campaignController}) : super(key: key);
+  const CampaignShimmer({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {

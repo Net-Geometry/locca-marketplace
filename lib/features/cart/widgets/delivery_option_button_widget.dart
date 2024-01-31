@@ -1,6 +1,4 @@
-import 'package:sixam_mart/controller/order_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -14,7 +12,8 @@ class DeliveryOptionButtonWidget extends StatefulWidget {
   final bool? isFree;
   final bool fromWeb;
   final double total;
-  const DeliveryOptionButtonWidget({Key? key, required this.value, required this.title, required this.charge, required this.isFree, this.fromWeb = false, required this.total}) : super(key: key);
+  const DeliveryOptionButtonWidget({super.key, required this.value, required this.title, required this.charge, required this.isFree,
+    this.fromWeb = false, required this.total});
 
   @override
   State<DeliveryOptionButtonWidget> createState() => _DeliveryOptionButtonWidgetState();

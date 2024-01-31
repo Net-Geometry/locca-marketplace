@@ -1,5 +1,4 @@
 import 'dart:collection';
-
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
@@ -22,7 +21,8 @@ class PaymentWebViewScreen extends StatefulWidget {
   final String paymentMethod;
   final String guestId;
   final String contactNumber;
-  const PaymentWebViewScreen({Key? key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod, required this.guestId, required this.contactNumber}) : super(key: key);
+  const PaymentWebViewScreen({super.key, required this.orderModel, required this.isCashOnDelivery, this.addFundUrl, required this.paymentMethod,
+    required this.guestId, required this.contactNumber});
 
   @override
   PaymentScreenState createState() => PaymentScreenState();
@@ -86,12 +86,13 @@ class PaymentScreenState extends State<PaymentWebViewScreen> {
         body: Stack(
           children: [
             InAppWebView(
-              initialUrlRequest: URLRequest(url: Uri.parse(selectedUrl)),
+              initialUrlRequest: URLRequest(url: WebUri(selectedUrl)),
               initialUserScripts: UnmodifiableListView<UserScript>([]),
               pullToRefreshController: pullToRefreshController,
-              initialOptions: InAppWebViewGroupOptions(crossPlatform: InAppWebViewOptions(
+              initialSettings: InAppWebViewSettings(
                 userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/78.0.3904.97 Safari/537.36',
-              ), android: AndroidInAppWebViewOptions(useHybridComposition: true)),
+                useHybridComposition: true,
+              ),
               onWebViewCreated: (controller) async {
                 webViewController = controller;
               },

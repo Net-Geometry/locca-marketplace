@@ -17,7 +17,7 @@ import 'package:sixam_mart/view/base/my_text_field.dart';
 import 'package:sixam_mart/view/base/text_field_shadow.dart';
 
 class ReceiverViewWidget extends StatefulWidget {
-  const ReceiverViewWidget({Key? key}) : super(key: key);
+  const ReceiverViewWidget({super.key});
 
   @override
   State<ReceiverViewWidget> createState() => _ReceiverViewWidgetState();

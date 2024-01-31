@@ -13,7 +13,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class InterestScreen extends StatefulWidget {
-  const InterestScreen({Key? key}) : super(key: key);
+  const InterestScreen({super.key});
 
   @override
   State<InterestScreen> createState() => _InterestScreenState();

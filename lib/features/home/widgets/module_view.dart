@@ -20,7 +20,7 @@ import 'package:sixam_mart/features/home/widgets/popular_store_view.dart';
 
 class ModuleView extends StatelessWidget {
   final SplashController splashController;
-  const ModuleView({Key? key, required this.splashController}) : super(key: key);
+  const ModuleView({super.key, required this.splashController});
 
   @override
   Widget build(BuildContext context) {
@@ -143,7 +143,7 @@ class ModuleView extends StatelessWidget {
 
 class ModuleShimmer extends StatelessWidget {
   final bool isEnabled;
-  const ModuleShimmer({Key? key, required this.isEnabled}) : super(key: key);
+  const ModuleShimmer({super.key, required this.isEnabled});
 
   @override
   Widget build(BuildContext context) {
@@ -185,7 +185,7 @@ class ModuleShimmer extends StatelessWidget {
 
 class AddressShimmer extends StatelessWidget {
   final bool isEnabled;
-  const AddressShimmer({Key? key, required this.isEnabled}) : super(key: key);
+  const AddressShimmer({super.key, required this.isEnabled});
 
   @override
   Widget build(BuildContext context) {

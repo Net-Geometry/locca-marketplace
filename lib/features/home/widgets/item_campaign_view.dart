@@ -16,7 +16,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:get/get.dart';
 
 class ItemCampaignView extends StatelessWidget {
-  const ItemCampaignView({Key? key}) : super(key: key);
+  const ItemCampaignView({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -128,7 +128,7 @@ class ItemCampaignView extends StatelessWidget {
 
 class ItemCampaignShimmer extends StatelessWidget {
   final CampaignController campaignController;
-  const ItemCampaignShimmer({Key? key, required this.campaignController}) : super(key: key);
+  const ItemCampaignShimmer({super.key, required this.campaignController});
 
   @override
   Widget build(BuildContext context) {

@@ -10,7 +10,7 @@ class OrganicTag extends StatelessWidget {
   final bool placeTop;
   final bool placeInImage;
   final bool fromDetails;
-  const OrganicTag({Key? key, this.fontSize, required this.item, this.placeTop = false, this.placeInImage = false, this.fromDetails = false}) : super(key: key);
+  const OrganicTag({super.key, this.fontSize, required this.item, this.placeTop = false, this.placeInImage = false, this.fromDetails = false});
 
   @override
   Widget build(BuildContext context) {

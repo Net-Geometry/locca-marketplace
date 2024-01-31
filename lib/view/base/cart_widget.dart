@@ -8,7 +8,7 @@ class CartWidget extends StatelessWidget {
   final Color? color;
   final double size;
   final bool fromStore;
-  const CartWidget({Key? key, required this.color, required this.size, this.fromStore = false}) : super(key: key);
+  const CartWidget({super.key, required this.color, required this.size, this.fromStore = false});
 
   @override
   Widget build(BuildContext context) {

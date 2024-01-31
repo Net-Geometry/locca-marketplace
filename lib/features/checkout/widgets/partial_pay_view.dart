@@ -12,7 +12,7 @@ import 'package:sixam_mart/util/styles.dart';
 class PartialPayView extends StatelessWidget {
   final double totalPrice;
   final bool isPrescription;
-  const PartialPayView({Key? key, required this.totalPrice, required this.isPrescription}) : super(key: key);
+  const PartialPayView({super.key, required this.totalPrice, required this.isPrescription});
 
   @override
   Widget build(BuildContext context) {

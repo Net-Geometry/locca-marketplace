@@ -6,7 +6,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class BottomSheetViewWidget extends StatelessWidget {
-  const BottomSheetViewWidget({Key? key}) : super(key: key);
+  const BottomSheetViewWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

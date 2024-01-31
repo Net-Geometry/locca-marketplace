@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 
 class CheckoutCondition extends StatelessWidget {
   final bool isParcel;
-  const CheckoutCondition({Key? key,  this.isParcel = false}) : super(key: key);
+  const CheckoutCondition({super.key,  this.isParcel = false});
 
   @override
   Widget build(BuildContext context) {

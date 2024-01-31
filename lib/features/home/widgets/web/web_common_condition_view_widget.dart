@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class WebCommonConditionViewWidget extends StatefulWidget {
-  const WebCommonConditionViewWidget({Key? key}) : super(key: key);
+  const WebCommonConditionViewWidget({super.key});
 
   @override
   State<WebCommonConditionViewWidget> createState() => _WebCommonConditionViewWidgetState();

@@ -34,7 +34,7 @@ class OrderDetailsScreen extends StatefulWidget {
   final bool fromNotification;
   final bool fromOfflinePayment;
   final String? contactNumber;
-  const OrderDetailsScreen({Key? key, required this.orderModel, required this.orderId, this.fromNotification = false, this.fromOfflinePayment = false, this.contactNumber}) : super(key: key);
+  const OrderDetailsScreen({super.key, required this.orderModel, required this.orderId, this.fromNotification = false, this.fromOfflinePayment = false, this.contactNumber});
 
   @override
   OrderDetailsScreenState createState() => OrderDetailsScreenState();
@@ -158,7 +158,6 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
           double subTotal = itemsPrice + addOns;
           double total = itemsPrice + addOns - discount + (taxIncluded ? 0 : tax) + deliveryCharge - couponDiscount + dmTips + additionalCharge;
 
-          print('-----check order details : ${orderController.orderDetails != null } && ${order != null}');
           return orderController.orderDetails != null && order != null && orderController.trackModel != null ? Column(children: [
             ResponsiveHelper.isDesktop(context) ? Container(
               height: 64,

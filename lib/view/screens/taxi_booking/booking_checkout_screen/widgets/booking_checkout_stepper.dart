@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/wid
 
 class BookingCheckoutStepper extends StatelessWidget {
   final String pageState;
-  const BookingCheckoutStepper({Key? key,required this.pageState}) : super(key: key);
+  const BookingCheckoutStepper({super.key,required this.pageState});
 
   @override
   Widget build(BuildContext context) {

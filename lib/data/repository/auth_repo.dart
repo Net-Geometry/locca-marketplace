@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/auth/domain/models/delivery_man_body.dart';
@@ -121,13 +119,13 @@ class AuthRepo {
       AddressModel? addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
       apiClient.updateHeader(
           token, addressModel.zoneIds, addressModel.areaIds, sharedPreferences.getString(AppConstants.languageCode),
-          Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
+          Get.find<SplashController>().module?.id,
           addressModel.latitude, addressModel.longitude,
       );
     }else{
       apiClient.updateHeader(
           token, null, null, sharedPreferences.getString(AppConstants.languageCode),
-          Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.id : null,
+          Get.find<SplashController>().module?.id,
           null, null
       );
     }

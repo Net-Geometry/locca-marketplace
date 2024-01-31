@@ -9,7 +9,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
 class CommonConditionView extends StatelessWidget {
-  const CommonConditionView({Key? key}) : super(key: key);
+  const CommonConditionView({super.key});
 
   @override
   Widget build(BuildContext context) {

@@ -22,7 +22,7 @@ class WebConversationListViewWidget extends StatefulWidget {
   final ChatController chatController;
   final String type;
 
-  const WebConversationListViewWidget({Key? key, required this.scrollController, required this.conversation, required this.chatController, required this.type, }) : super(key: key);
+  const WebConversationListViewWidget({super.key, required this.scrollController, required this.conversation, required this.chatController, required this.type, });
 
   @override
   State<WebConversationListViewWidget> createState() => _WebConversationListViewWidgetState();
@@ -210,7 +210,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
 }
 
 class ConversationShimmer extends StatelessWidget {
-  const ConversationShimmer({Key? key}) : super(key: key);
+  const ConversationShimmer({super.key});
 
   @override
   Widget build(BuildContext context) {

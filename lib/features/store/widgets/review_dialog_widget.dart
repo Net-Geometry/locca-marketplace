@@ -10,7 +10,7 @@ import 'package:sixam_mart/view/base/rating_bar.dart';
 class ReviewDialogWidget extends StatelessWidget {
   final ReviewModel review;
   final bool fromOrderDetails;
-  const ReviewDialogWidget({Key? key, required this.review, this.fromOrderDetails = false}) : super(key: key);
+  const ReviewDialogWidget({super.key, required this.review, this.fromOrderDetails = false});
 
   @override
   Widget build(BuildContext context) {

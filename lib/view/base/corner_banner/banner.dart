@@ -11,13 +11,13 @@ import 'package:flutter/widgets.dart';
 /// all of the [child] on screen.
 class CornerBanner extends SingleChildRenderObjectWidget {
   const CornerBanner({
-    Key? key,
+    super.key,
     this.bannerPosition = CornerBannerPosition.topLeft,
     required this.bannerColor,
     this.elevation = 0,
     this.shadowColor = const Color(0x44000000),
-    required Widget child,
-  }) : super(key: key, child: child);
+    required Widget super.child,
+  });
 
   /// The position where the banner is displayed.
   final CornerBannerPosition bannerPosition;

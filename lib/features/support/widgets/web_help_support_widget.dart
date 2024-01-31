@@ -9,7 +9,7 @@ import 'package:sixam_mart/view/base/web_page_title_widget.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
 class WebSupportScreen extends StatelessWidget {
-  const WebSupportScreen({Key? key}) : super(key: key);
+  const WebSupportScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

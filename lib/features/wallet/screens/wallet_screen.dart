@@ -24,7 +24,7 @@ class WalletScreen extends StatefulWidget {
   final bool fromWallet;
   final String? fundStatus;
   final String? token;
-  const WalletScreen({Key? key, required this.fromWallet, this.fundStatus, this.token}) : super(key: key);
+  const WalletScreen({super.key, required this.fromWallet, this.fundStatus, this.token});
 
   @override
   State<WalletScreen> createState() => _WalletScreenState();
@@ -200,7 +200,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
 class WalletShimmer extends StatelessWidget {
   final WalletController walletController;
-  const WalletShimmer({Key? key, required this.walletController}) : super(key: key);
+  const WalletShimmer({super.key, required this.walletController});
 
   @override
   Widget build(BuildContext context) {

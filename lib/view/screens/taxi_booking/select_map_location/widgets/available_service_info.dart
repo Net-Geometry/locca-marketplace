@@ -17,7 +17,7 @@ import 'pick_and_destination_address_info.dart';
 
 class AvailableServiceInfo extends StatefulWidget {
   final Vehicles? vehicle;
-  const AvailableServiceInfo({Key? key, required this.vehicle}) : super(key: key);
+  const AvailableServiceInfo({super.key, required this.vehicle});
 
   @override
   State<AvailableServiceInfo> createState() => _AvailableServiceInfoState();

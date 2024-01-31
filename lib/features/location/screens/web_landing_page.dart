@@ -36,7 +36,7 @@ class WebLandingPage extends StatefulWidget {
   final bool fromSignUp;
   final bool fromHome;
   final String? route;
-  const WebLandingPage({Key? key, required this.fromSignUp, required this.fromHome, required this.route}) : super(key: key);
+  const WebLandingPage({super.key, required this.fromSignUp, required this.fromHome, required this.route});
 
   @override
   State<WebLandingPage> createState() => _WebLandingPageState();
@@ -307,7 +307,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                             padding: EdgeInsets.zero,
                             child: Html(
                               data: splashController.moduleList![index].description ?? '', shrinkWrap: true,
-                              onLinkTap: (String? url, RenderContext context, Map<String, String> attributes, element) {
+                              onLinkTap: (url, context, attributes, element) {
                                 if(url!.startsWith('www.')) {
                                   url = 'https://$url';
                                 }

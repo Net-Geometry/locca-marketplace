@@ -27,7 +27,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 class OrderTrackingScreen extends StatefulWidget {
   final String? orderID;
   final String? contactNumber;
-  const OrderTrackingScreen({Key? key, required this.orderID, this.contactNumber}) : super(key: key);
+  const OrderTrackingScreen({super.key, required this.orderID, this.contactNumber});
 
   @override
   OrderTrackingScreenState createState() => OrderTrackingScreenState();

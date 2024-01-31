@@ -8,11 +8,11 @@ import 'package:pointer_interceptor/pointer_interceptor.dart';
 class CostVariationsDialog extends StatelessWidget {
   final Function onYesPressed;
   final bool isLogOut;
-  const CostVariationsDialog({Key? key, 
+  const CostVariationsDialog({super.key, 
 
     required this.onYesPressed,
     this.isLogOut = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {

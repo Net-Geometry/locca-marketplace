@@ -22,7 +22,7 @@ import 'package:sixam_mart/view/screens/taxi_booking/select_map_location/widgets
 class BookingDetailsInfo extends StatefulWidget {
   final Vehicles vehicle;
   final UserInformationBody filterBody;
-  const BookingDetailsInfo({Key? key, required this.vehicle, required this.filterBody}) : super(key: key);
+  const BookingDetailsInfo({super.key, required this.vehicle, required this.filterBody});
 
   @override
   State<BookingDetailsInfo> createState() => _BookingDetailsInfoState();

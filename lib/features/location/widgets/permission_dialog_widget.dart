@@ -6,7 +6,7 @@ import 'package:geolocator/geolocator.dart';
 import 'package:get/get.dart';
 
 class PermissionDialogWidget extends StatelessWidget {
-  const PermissionDialogWidget({Key? key}) : super(key: key);
+  const PermissionDialogWidget({super.key});
 
   @override
   Widget build(BuildContext context) {

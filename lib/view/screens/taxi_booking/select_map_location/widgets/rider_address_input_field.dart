@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 class RiderAddressInputField extends StatelessWidget {
   final bool isFormAddress;
-  const RiderAddressInputField({Key? key, required this.isFormAddress}) : super(key: key);
+  const RiderAddressInputField({super.key, required this.isFormAddress});
 
   @override
   Widget build(BuildContext context) {

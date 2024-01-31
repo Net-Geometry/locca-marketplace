@@ -8,7 +8,7 @@ class NotAvailableWidget extends StatelessWidget {
   final bool isStore;
   final bool isAllSideRound;
   final double? radius;
-  const NotAvailableWidget({Key? key, this.fontSize = 12, this.isStore = false, this.isAllSideRound = true, this.radius = Dimensions.radiusSmall}) : super(key: key);
+  const NotAvailableWidget({super.key, this.fontSize = 12, this.isStore = false, this.isAllSideRound = true, this.radius = Dimensions.radiusSmall});
 
   @override
   Widget build(BuildContext context) {

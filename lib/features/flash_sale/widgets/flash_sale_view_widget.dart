@@ -15,7 +15,7 @@ import 'package:sixam_mart/features/flash_sale/widgets/timer_widget.dart';
 import 'package:sixam_mart/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
 
 class FlashSaleViewWidget extends StatefulWidget {
-  const FlashSaleViewWidget({Key? key}) : super(key: key);
+  const FlashSaleViewWidget({super.key});
 
   @override
   State<FlashSaleViewWidget> createState() => _FlashSaleViewWidgetState();
@@ -142,7 +142,7 @@ class _FlashSaleViewWidgetState extends State<FlashSaleViewWidget> {
 }
 
 class FlashSaleShimmerView extends StatelessWidget {
-  const FlashSaleShimmerView({Key? key}) : super(key: key);
+  const FlashSaleShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {

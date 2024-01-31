@@ -8,7 +8,7 @@ import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/view/screens/taxi_booking/booking_checkout_screen/widgets/taxi_payment_button.dart';
 
 class SelectPaymentMethod extends StatelessWidget {
-  const SelectPaymentMethod({Key? key}) : super(key: key);
+  const SelectPaymentMethod({super.key});
 
   @override
   Widget build(BuildContext context) {

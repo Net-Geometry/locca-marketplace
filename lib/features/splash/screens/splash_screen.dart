@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:connectivity/connectivity.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -19,7 +19,7 @@ import 'package:get/get.dart';
 
 class SplashScreen extends StatefulWidget {
   final NotificationBody? body;
-  const SplashScreen({Key? key, required this.body}) : super(key: key);
+  const SplashScreen({super.key, required this.body});
 
   @override
   SplashScreenState createState() => SplashScreenState();

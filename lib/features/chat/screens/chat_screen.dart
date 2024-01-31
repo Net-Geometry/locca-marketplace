@@ -28,7 +28,7 @@ class ChatScreen extends StatefulWidget {
   final int? conversationID;
   final int? index;
   final bool fromNotification;
-  const ChatScreen({Key? key, required this.notificationBody, required this.user, this.conversationID, this.index, this.fromNotification = false}) : super(key: key);
+  const ChatScreen({super.key, required this.notificationBody, required this.user, this.conversationID, this.index, this.fromNotification = false});
 
   @override
   State<ChatScreen> createState() => _ChatScreenState();
@@ -78,14 +78,13 @@ class _ChatScreenState extends State<ChatScreen> {
         baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
       }
 
-      return WillPopScope(
-        onWillPop: () async{
+      return PopScope(
+        canPop: true,
+        onPopInvoked: (didPop) async{
           if(widget.fromNotification) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
-            return true;
           } else {
-            Get.back();
-            return true;
+            return;
           }
         },
         child: Scaffold(

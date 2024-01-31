@@ -17,7 +17,7 @@ import 'package:sixam_mart/view/base/custom_dropdown.dart';
 import 'package:sixam_mart/view/base/hover/text_hover.dart';
 
 class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
-  const WebMenuBar({Key? key}) : super(key: key);
+  const WebMenuBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -215,7 +215,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 
             InkWell(
               onTap: () => Get.toNamed(RouteHelper.getInitialRoute()),
-              child: Image.asset(Images.logo, width: 100),
+              child: Image.asset(Images.logo, width: 100, height: 50),
             ),
 
             const SizedBox(width: 20),
@@ -285,7 +285,7 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
 class MenuButton extends StatelessWidget {
   final String title;
   final Function onTap;
-  const MenuButton({Key? key, required this.title, required this.onTap}) : super(key: key);
+  const MenuButton({super.key, required this.title, required this.onTap});
 
   @override
   Widget build(BuildContext context) {
@@ -302,7 +302,7 @@ class MenuIconButton extends StatelessWidget {
   final IconData icon;
   final bool isCart;
   final Function onTap;
-  const MenuIconButton({Key? key, required this.icon, this.isCart = false, required this.onTap}) : super(key: key);
+  const MenuIconButton({super.key, required this.icon, this.isCart = false, required this.onTap});
 
   @override
   Widget build(BuildContext context) {

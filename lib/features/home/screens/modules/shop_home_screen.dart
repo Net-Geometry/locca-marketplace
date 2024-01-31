@@ -18,7 +18,7 @@ import 'package:sixam_mart/features/home/widgets/banner_view.dart';
 import 'package:sixam_mart/features/home/widgets/views/category_view.dart';
 
 class ShopHomeScreen extends StatelessWidget {
-  const ShopHomeScreen({Key? key}) : super(key: key);
+  const ShopHomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
