@@ -22,9 +22,9 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart/view/base/custom_loader.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
+import 'package:sixam_mart/common/widgets/custom_loader.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 
 class LocationController extends GetxController implements GetxService {
   final LocationServiceInterface locationServiceInterface;

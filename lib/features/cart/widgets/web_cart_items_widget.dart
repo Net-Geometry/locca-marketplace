@@ -6,7 +6,7 @@ import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/web_constrained_box.dart';
+import 'package:sixam_mart/common/widgets/web_constrained_box.dart';
 import 'package:sixam_mart/features/cart/widgets/cart_item_widget.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
 

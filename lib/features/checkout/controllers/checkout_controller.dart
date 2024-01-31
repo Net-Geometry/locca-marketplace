@@ -29,7 +29,7 @@ import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:universal_html/html.dart' as html;
 
 class CheckoutController extends GetxController implements GetxService {

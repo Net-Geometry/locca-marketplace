@@ -6,7 +6,7 @@ import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/features/home/widgets/components/circle_list_view_widget.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/common/widgets/title_widget.dart';
 
 class JustForYouView extends StatefulWidget {
   const JustForYouView({super.key});

@@ -10,7 +10,7 @@ import 'package:sixam_mart/features/home/widgets/components/review_item_card_wid
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/common/widgets/title_widget.dart';
 
 class ItemThatYouLoveView extends StatefulWidget {
   final bool forShop ;

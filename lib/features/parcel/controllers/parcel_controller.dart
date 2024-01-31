@@ -19,7 +19,7 @@ import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 
 import '../domain/models/parcel_instruction_model.dart';
 import 'package:universal_html/html.dart' as html;

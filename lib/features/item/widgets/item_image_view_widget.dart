@@ -6,7 +6,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 
 class ItemImageViewWidget extends StatelessWidget {
   final Item? item;

@@ -14,7 +14,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/custom_dropdown.dart';
+import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 
 class CheckoutHelper {
 

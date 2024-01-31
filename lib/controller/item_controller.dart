@@ -19,10 +19,10 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/view/base/cart_snackbar.dart';
-import 'package:sixam_mart/view/base/confirmation_dialog.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
-import 'package:sixam_mart/view/base/item_bottom_sheet.dart';
+import 'package:sixam_mart/common/widgets/cart_snackbar.dart';
+import 'package:sixam_mart/common/widgets/confirmation_dialog.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/item_bottom_sheet.dart';
 import 'package:sixam_mart/features/item/screens/item_details_screen.dart';
 
 class ItemController extends GetxController implements GetxService {

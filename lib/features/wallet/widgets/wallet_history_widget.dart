@@ -5,7 +5,7 @@ import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/no_data_screen.dart';
+import 'package:sixam_mart/common/widgets/no_data_screen.dart';
 import 'history_item_widget.dart';
 
 class WalletHistoryWidget extends StatelessWidget {

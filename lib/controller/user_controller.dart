@@ -11,7 +11,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/helper/network_info.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 
 class UserController extends GetxController implements GetxService {
   final UserRepo userRepo;

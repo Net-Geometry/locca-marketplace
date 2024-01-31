@@ -7,11 +7,11 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/add_favourite_view.dart';
-import 'package:sixam_mart/view/base/cart_count_view.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/discount_tag.dart';
-import 'package:sixam_mart/view/base/organic_tag.dart';
+import 'package:sixam_mart/common/widgets/add_favourite_view.dart';
+import 'package:sixam_mart/common/widgets/cart_count_view.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/discount_tag.dart';
+import 'package:sixam_mart/common/widgets/organic_tag.dart';
 
 class FlashProductCardWidget extends StatelessWidget {
   final Products product;

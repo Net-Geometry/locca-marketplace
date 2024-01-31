@@ -3,7 +3,7 @@ import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/data/repository/coupon_repo.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:get/get.dart';
 
 class CouponController extends GetxController implements GetxService {

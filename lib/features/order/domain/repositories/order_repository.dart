@@ -8,7 +8,7 @@ import 'package:sixam_mart/features/order/domain/models/refund_model.dart';
 import 'package:sixam_mart/features/order/domain/repositories/order_repository_interface.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 
 class OrderRepository implements OrderRepositoryInterface {
   final ApiClient apiClient;

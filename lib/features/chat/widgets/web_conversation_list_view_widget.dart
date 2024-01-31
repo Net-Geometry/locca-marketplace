@@ -12,9 +12,9 @@ import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
-import 'package:sixam_mart/view/base/custom_ink_well.dart';
-import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
+import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 
 class WebConversationListViewWidget extends StatefulWidget {
   final ScrollController scrollController;

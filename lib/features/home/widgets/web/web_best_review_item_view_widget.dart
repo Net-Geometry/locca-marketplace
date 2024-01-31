@@ -10,7 +10,7 @@ import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.d
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
+import 'package:sixam_mart/common/widgets/title_widget.dart';
 
 class WebBestReviewItemViewWidget extends StatefulWidget {
   const WebBestReviewItemViewWidget({super.key});

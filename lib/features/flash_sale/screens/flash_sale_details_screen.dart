@@ -5,9 +5,9 @@ import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_app_bar.dart';
-import 'package:sixam_mart/view/base/footer_view.dart';
-import 'package:sixam_mart/view/base/paginated_list_view.dart';
+import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
+import 'package:sixam_mart/common/widgets/footer_view.dart';
+import 'package:sixam_mart/common/widgets/paginated_list_view.dart';
 import 'package:sixam_mart/features/flash_sale/widgets/flash_product_card_widget.dart';
 import 'package:sixam_mart/features/flash_sale/widgets/flash_sale_timer_view_widget.dart';
 

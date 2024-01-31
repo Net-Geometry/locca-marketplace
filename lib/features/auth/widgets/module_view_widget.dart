@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/custom_dropdown.dart';
+import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
 class ModuleViewWidget extends StatelessWidget {
   const ModuleViewWidget({super.key});
 

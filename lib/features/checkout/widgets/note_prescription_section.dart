@@ -4,8 +4,8 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/image_picker_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/common/widgets/image_picker_widget.dart';
 
 class NoteAndPrescriptionSection extends StatelessWidget {
   final CheckoutController checkoutController;

@@ -13,9 +13,9 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
-import 'package:sixam_mart/view/base/custom_dropdown.dart';
-import 'package:sixam_mart/view/base/custom_text_field.dart';
-import 'package:sixam_mart/view/base/footer_view.dart';
+import 'package:sixam_mart/common/widgets/custom_dropdown.dart';
+import 'package:sixam_mart/common/widgets/custom_text_field.dart';
+import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 
 class ParcelViewWidget extends StatelessWidget {

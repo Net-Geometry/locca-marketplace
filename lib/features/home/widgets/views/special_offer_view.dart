@@ -6,8 +6,8 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
-import 'package:sixam_mart/view/base/title_widget.dart';
-import 'package:sixam_mart/view/base/card_design/item_card.dart';
+import 'package:sixam_mart/common/widgets/title_widget.dart';
+import 'package:sixam_mart/common/widgets/card_design/item_card.dart';
 
 class SpecialOfferView extends StatelessWidget {
   final bool isFood;

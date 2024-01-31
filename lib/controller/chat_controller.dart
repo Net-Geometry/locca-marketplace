@@ -13,7 +13,7 @@ import 'package:sixam_mart/data/repository/chat_repo.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/view/base/custom_snackbar.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 
 class ChatController extends GetxController implements GetxService {
   final ChatRepo chatRepo;

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/view/base/custom_image.dart';
+import 'package:sixam_mart/common/widgets/custom_image.dart';
 
 class WebPromotionalBannerView extends StatelessWidget {
   const WebPromotionalBannerView({super.key});
