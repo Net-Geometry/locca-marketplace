@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -18,7 +19,7 @@ import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
 
-class ParcelViewWidget extends StatelessWidget {
+class ParcelViewWidget extends StatefulWidget {
   final bool isSender ;
   final Widget bottomButton;
   final TextEditingController nameController;
@@ -32,13 +33,32 @@ class ParcelViewWidget extends StatelessWidget {
     required this.streetController, required this.houseController, required this.floorController, required this.bottomButton, required this.countryCode});
 
   @override
+  State<ParcelViewWidget> createState() => _ParcelViewWidgetState();
+}
+
+class _ParcelViewWidgetState extends State<ParcelViewWidget> {
+  final FocusNode streetNode = FocusNode();
+  final FocusNode houseNode = FocusNode();
+  final FocusNode floorNode = FocusNode();
+  final FocusNode nameNode = FocusNode();
+  final FocusNode phoneNode = FocusNode();
+  String? _countryCode;
+  String? _addressCountryCode;
+
+  @override
+  void initState() {
+    super.initState();
+    _countryCode = _addressCountryCode ?? widget.countryCode;
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final FocusNode streetNode = FocusNode();
-    final FocusNode houseNode = FocusNode();
-    final FocusNode floorNode = FocusNode();
-    final FocusNode nameNode = FocusNode();
-    final FocusNode phoneNode = FocusNode();
+
     bool isDesktop = ResponsiveHelper.isDesktop(context);
+    print('=====1=====> ${widget.countryCode}');
+    print('=====2=====> $_addressCountryCode');
+    _countryCode = _addressCountryCode ?? widget.countryCode;
+    print('======3=====> $_countryCode');
     String? countryDialCode;
 
     return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<AddressController>(builder: (addressController) {
@@ -62,7 +82,7 @@ class ParcelViewWidget extends StatelessWidget {
                       child: Column(children: [
 
                         Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                          Text(isSender ? 'pickup_location'.tr : 'delivery_location'.tr, style: robotoMedium),
+                          Text(widget.isSender ? 'pickup_location'.tr : 'delivery_location'.tr, style: robotoMedium),
 
                           TextButton.icon(
                             onPressed: () async {
@@ -127,20 +147,26 @@ class ParcelViewWidget extends StatelessWidget {
                             color: Theme.of(context).primaryColor.withOpacity(0.1),
                           ),
                           child: CustomDropdown<int>(
-                            onChange: (int? value, int index) {
+                            onChange: (int? value, int index) async {
 
                               if(parcelController.isSender){
                                 parcelController.setPickupAddress(senderAddress[index], true);
                                 parcelController.setSenderAddressIndex(index);
-                                streetController.text = senderAddress[index].streetNumber ?? '';
-                                houseController.text = senderAddress[index].house ?? '';
-                                floorController.text = senderAddress[index].floor ?? '';
+                                widget.streetController.text = senderAddress[index].streetNumber ?? '';
+                                widget.houseController.text = senderAddress[index].house ?? '';
+                                widget.floorController.text = senderAddress[index].floor ?? '';
+                                widget.nameController.text = senderAddress[index].contactPersonName ?? '';
+                                print('========www=====> ${senderAddress[index].contactPersonNumber}');
+                                await _splitPhoneNumber(senderAddress[index].contactPersonNumber??'');
+                                parcelController.setCountryCode(_addressCountryCode!, true);
+
+                                // widget.phoneController.text = senderAddress[index].contactPersonNumber ?? '';
                               }else{
                                 parcelController.setDestinationAddress(receiverAddress[index]);
                                 parcelController.setReceiverAddressIndex(index);
-                                streetController.text = receiverAddress[index].streetNumber ?? '';
-                                houseController.text = receiverAddress[index].house ?? '';
-                                floorController.text = receiverAddress[index].floor ?? '';
+                                widget.streetController.text = receiverAddress[index].streetNumber ?? '';
+                                widget.houseController.text = receiverAddress[index].house ?? '';
+                                widget.floorController.text = receiverAddress[index].floor ?? '';
                               }
                             },
                             dropdownButtonStyle: DropdownButtonStyle(
@@ -171,7 +197,7 @@ class ParcelViewWidget extends StatelessWidget {
                           inputType: TextInputType.streetAddress,
                           focusNode: streetNode,
                           nextFocus: houseNode,
-                          controller: streetController,
+                          controller: widget.streetController,
                         ) : const SizedBox(),
                         SizedBox(height: !isDesktop ? Dimensions.paddingSizeLarge : 0),
 
@@ -185,7 +211,7 @@ class ParcelViewWidget extends StatelessWidget {
                                   inputType: TextInputType.streetAddress,
                                   focusNode: streetNode,
                                   nextFocus: houseNode,
-                                  controller: streetController,
+                                  controller: widget.streetController,
                                 ),
                               ) : const SizedBox(),
                               SizedBox(width: isDesktop ? Dimensions.paddingSizeSmall : 0),
@@ -198,7 +224,7 @@ class ParcelViewWidget extends StatelessWidget {
                                   inputType: TextInputType.text,
                                   focusNode: houseNode,
                                   nextFocus: floorNode,
-                                  controller: houseController,
+                                  controller: widget.houseController,
                                 ),
                               ),
                               const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -211,7 +237,7 @@ class ParcelViewWidget extends StatelessWidget {
                                   inputType: TextInputType.text,
                                   focusNode: floorNode,
                                   nextFocus: nameNode,
-                                  controller: floorController,
+                                  controller: widget.floorController,
                                 ),
                               ),
                               //const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -240,7 +266,7 @@ class ParcelViewWidget extends StatelessWidget {
                           inputType: TextInputType.name,
                           focusNode: nameNode,
                           nextFocus: phoneNode,
-                          controller: nameController,
+                          controller: widget.nameController,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
 
@@ -256,7 +282,7 @@ class ParcelViewWidget extends StatelessWidget {
                         CustomTextField(
                           titleText: parcelController.isSender ? 'sender_phone_number'.tr : 'receiver_phone_number'.tr,
                           hintText: ' ',
-                          controller: phoneController,
+                          controller: widget.phoneController,
                           focusNode: phoneNode,
                           inputType: TextInputType.phone,
                           inputAction: TextInputAction.done,
@@ -266,7 +292,7 @@ class ParcelViewWidget extends StatelessWidget {
                             countryDialCode = countryCode.dialCode;
                             parcelController.setCountryCode(countryDialCode!, parcelController.isSender);
                           },
-                          countryDialCode: countryDialCode ?? countryCode,
+                          countryDialCode: countryDialCode ?? _countryCode,
                         ),
                         const SizedBox(height: Dimensions.paddingSizeDefault),
                       ]),
@@ -274,7 +300,7 @@ class ParcelViewWidget extends StatelessWidget {
 
                     ResponsiveHelper.isDesktop(context) ? Padding(
                       padding: EdgeInsets.symmetric(vertical: Dimensions.fontSizeSmall),
-                      child: bottomButton,
+                      child: widget.bottomButton,
                     ) : const SizedBox(),
 
                   ]),
@@ -339,5 +365,15 @@ class ParcelViewWidget extends StatelessWidget {
       }
     }
     return address;
+  }
+
+  Future<void> _splitPhoneNumber(String number) async {
+    try {
+      PhoneNumber phoneNumber = PhoneNumber.parse(number);
+      _addressCountryCode = '+${phoneNumber.countryCode}';
+      widget.phoneController.text = phoneNumber.international.substring(_addressCountryCode!.length);
+    } catch (e) {
+      debugPrint('number can\'t parse : $e');
+    }
   }
 }

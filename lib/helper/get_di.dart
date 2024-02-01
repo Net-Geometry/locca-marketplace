@@ -79,6 +79,11 @@ import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository
 import 'package:sixam_mart/features/parcel/domain/repositories/parcel_repository_interface.dart';
 import 'package:sixam_mart/features/parcel/domain/services/parcel_service.dart';
 import 'package:sixam_mart/features/parcel/domain/services/parcel_service_interface.dart';
+import 'package:sixam_mart/features/payment/controllers/payment_controller.dart';
+import 'package:sixam_mart/features/payment/domain/repositories/payement_repository.dart';
+import 'package:sixam_mart/features/payment/domain/repositories/payment_repository_interface.dart';
+import 'package:sixam_mart/features/payment/domain/services/payment_service.dart';
+import 'package:sixam_mart/features/payment/domain/services/payment_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:flutter/services.dart';
@@ -146,6 +151,10 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => orderRepositoryInterface);
   OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());
   Get.lazyPut(() => orderServiceInterface);
+  PaymentRepositoryInterface paymentRepositoryInterface = PaymentRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => paymentRepositoryInterface);
+  PaymentServiceInterface paymentServiceInterface = PaymentService(paymentRepositoryInterface: Get.find());
+  Get.lazyPut(() => paymentServiceInterface);
 
   // Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
@@ -177,6 +186,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => BookingCheckoutController(riderRepo: Get.find()));
   Get.lazyPut(() => FlashSaleController(flashSaleRepo: Get.find()));
   Get.lazyPut(() => CheckoutController(checkoutServiceInterface: Get.find()));
+  Get.lazyPut(() => PaymentController(paymentServiceInterface: Get.find()));
 
   // Retrieving localized data
   Map<String, Map<String, String>> languages = {};

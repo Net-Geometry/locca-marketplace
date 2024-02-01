@@ -1031,16 +1031,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
               String password = _passwordController.text.trim();
               String confirmPassword = _confirmPasswordController.text.trim();
               String numberWithCountryCode = _countryDialCode!+phone;
-              bool isValid = GetPlatform.isAndroid ? false : true;
-
-                try {
-                  PhoneNumber phoneNumber = PhoneNumber.parse(numberWithCountryCode);
-                  numberWithCountryCode = phoneNumber.international;
-                  isValid = true;
-                } catch (e) {
-                  debugPrint('Phone number is not valid: $e');
-                }
-
+              PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
 
               if(fName.isEmpty) {
                 showCustomSnackBar('enter_delivery_man_first_name'.tr);
@@ -1054,7 +1045,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
                 showCustomSnackBar('enter_a_valid_email_address'.tr);
               }else if(phone.isEmpty) {
                 showCustomSnackBar('enter_delivery_man_phone_number'.tr);
-              }else if(!isValid) {
+              }else if(!phoneValid.isValid) {
                 showCustomSnackBar('enter_a_valid_phone_number'.tr);
               }else if(password.isEmpty) {
                 showCustomSnackBar('enter_password_for_delivery_man'.tr);

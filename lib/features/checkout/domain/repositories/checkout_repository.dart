@@ -99,7 +99,7 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
 
   @override
   Future getList({int? offset}) async{
-    await _getOfflineMethodList();
+    return await _getOfflineMethodList();
   }
 
   Future<List<OfflineMethodModel>?> _getOfflineMethodList() async {

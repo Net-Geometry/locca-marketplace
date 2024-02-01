@@ -140,6 +140,7 @@ class ParcelController extends GetxController implements GetxService {
   void setCountryCode(String code, bool isSender) {
     if(isSender) {
       _senderCountryCode = code;
+      print('====its sender country code : $_senderCountryCode');
     } else {
       _receiverCountryCode = code;
     }

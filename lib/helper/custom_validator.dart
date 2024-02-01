@@ -1,4 +1,3 @@
-import 'package:get/get_utils/src/platform/platform.dart';
 import 'package:flutter/foundation.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
@@ -6,11 +5,10 @@ class CustomValidator {
 
   static Future<PhoneValid> isPhoneValid(String number) async {
     String phone = number;
-    bool isValid = !(GetPlatform.isAndroid && !kIsWeb);
+    bool isValid = false;
       try {
         PhoneNumber phoneNumber = PhoneNumber.parse(number);
-        phone = '+${phoneNumber.countryCode}${phoneNumber.international}';
-        isValid = true;
+        isValid = phoneNumber.isValid(type: PhoneNumberType.mobile);
       } catch (e) {
         debugPrint('Phone Number is not parsing: $e');
       }

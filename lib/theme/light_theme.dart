@@ -21,7 +21,8 @@ ThemeData light({Color color = const Color(0xFF039D55)}) => ThemeData(
     padding: EdgeInsets.symmetric(vertical: 5),
   ),
   dividerTheme: const DividerThemeData(thickness: 0.2, color: Color(0xFFA0A4A8)),
-  appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle(
-    statusBarIconBrightness: Brightness.dark, statusBarBrightness: Brightness.dark,
-  )),
+  // appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle(
+  //   statusBarIconBrightness: Brightness.dark, statusBarBrightness: Brightness.dark,
+  // )),
+  appBarTheme: const AppBarTheme(systemOverlayStyle: SystemUiOverlayStyle.dark),
 );

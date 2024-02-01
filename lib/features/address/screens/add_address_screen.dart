@@ -100,18 +100,12 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   }
 
   void splitPhoneNumber(String number) async {
-    if(GetPlatform.isAndroid || GetPlatform.isIOS) {
-      try {
-        PhoneNumber phoneNumber = PhoneNumber.parse(number);
-        _countryDialCode = '+${phoneNumber.countryCode}';
-        _contactPersonNumberController.text = phoneNumber.international;
-      } catch (_) {}
-    } else if(GetPlatform.isWeb) {
-      if(number.contains(_countryDialCode!)) {
-        _contactPersonNumberController.text = number.replaceAll(_countryDialCode!, '');
-      } else {
-        _contactPersonNumberController.text = number;
-      }
+    try {
+      PhoneNumber phoneNumber = PhoneNumber.parse(number);
+      _countryDialCode = '+${phoneNumber.countryCode}';
+      _contactPersonNumberController.text = phoneNumber.international.substring(_countryDialCode!.length);
+    } catch (e) {
+      debugPrint('number can\'t parse : $e');
     }
   }
 
@@ -311,7 +305,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     const SizedBox(height: Dimensions.paddingSizeSmall),
 
                                     _otherSelect ? SizedBox (
-                                      height: 81, width: 680,
+                                      height: 90, width: 680,
                                       child: CustomTextField(
                                         titleText: '${'level_name'.tr}(${'optional'.tr})',
                                         hintText: '',
@@ -325,7 +319,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                                     ) : const SizedBox(),
 
                                     const SizedBox(height: Dimensions.paddingSizeLarge),
-                                    SizedBox( height: 81, width: 680,
+                                    SizedBox(height: 90, width: 680,
                                       child: CustomTextField(
                                         suffixIcon: Icons.my_location,
                                         showTitle: true,
