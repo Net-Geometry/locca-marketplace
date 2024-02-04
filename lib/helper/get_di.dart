@@ -47,17 +47,14 @@ import 'package:sixam_mart/features/location/controllers/location_controller.dar
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
-import 'package:sixam_mart/data/repository/language_repo.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
-import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
@@ -124,6 +121,11 @@ import 'package:sixam_mart/features/search/domain/repositories/search_repository
 import 'package:sixam_mart/features/search/domain/repositories/search_repository_interface.dart';
 import 'package:sixam_mart/features/search/domain/services/search_service.dart';
 import 'package:sixam_mart/features/search/domain/services/search_service_interface.dart';
+import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/features/splash/domain/repositories/splash_repository.dart';
+import 'package:sixam_mart/features/splash/domain/repositories/splash_repository_interface.dart';
+import 'package:sixam_mart/features/splash/domain/services/splash_service.dart';
+import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:flutter/services.dart';
@@ -137,8 +139,8 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
 
   /// Repository
-  Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  Get.lazyPut(() => LanguageRepo());
+  //Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
+  //Get.lazyPut(() => LanguageRepo());
   //Get.lazyPut(() => OnBoardingRepo());
   //Get.lazyPut(() => UserRepo(apiClient: Get.find()));
   //Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
@@ -221,6 +223,9 @@ Future<Map<String, Map<String, String>>> init() async {
   SearchRepositoryInterface searchRepositoryInterface = SearchRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => searchRepositoryInterface);
 
+  SplashRepositoryInterface splashRepositoryInterface = SplashRepository(sharedPreferences: Get.find(), apiClient: Get.find());
+  Get.lazyPut(() => splashRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -286,9 +291,12 @@ Future<Map<String, Map<String, String>>> init() async {
   SearchServiceInterface searchServiceInterface = SearchService(searchRepositoryInterface: Get.find());
   Get.lazyPut(() => searchServiceInterface);
 
+  SplashServiceInterface splashServiceInterface = SplashService(splashRepositoryInterface: Get.find());
+  Get.lazyPut(() => splashServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
-  Get.lazyPut(() => SplashController(splashRepo: Get.find()));
+  Get.lazyPut(() => SplashController(splashServiceInterface: Get.find()));
   Get.lazyPut(() => AddressController(addressServiceInterface: Get.find()));
   Get.lazyPut(() => LocalizationController(languageServiceInterface: Get.find()));
   Get.lazyPut(() => OnBoardingController(onboardServiceInterface: Get.find()));
