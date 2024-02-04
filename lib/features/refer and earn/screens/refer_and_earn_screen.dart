@@ -20,12 +20,6 @@ import 'package:sixam_mart/common/widgets/not_logged_in_screen.dart';
 import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
 import 'package:sixam_mart/features/refer%20and%20earn/widgets/bottom_sheet_view_widget.dart';
 
-enum ShareType {
-  facebook,
-  messenger,
-  twitter,
-  whatsapp,
-}
 class ReferAndEarnScreen extends StatefulWidget {
   const ReferAndEarnScreen({super.key});
 
@@ -39,11 +33,10 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
   void initState() {
     super.initState();
 
-    initCall();
+    _initCall();
   }
-//
-  void initCall(){
 
+  void _initCall(){
     if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
       Get.find<ProfileController>().getUserInfo();
     }
@@ -154,19 +147,6 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                         const SizedBox(height: Dimensions.paddingSizeLarge),
 
                         Wrap(children: [
-                          // InkWell(
-                          //   onTap: () => onButtonTap(ShareType.messenger, profileController.userInfoModel!.refCode!),
-                          //     child: Image.asset(Images.messengerIcon, height: 40, width: 40),
-                          // ),
-                          // const SizedBox(width: Dimensions.paddingSizeSmall),
-                          //
-                          // InkWell(
-                          //   onTap: () => onButtonTap(ShareType.whatsapp, profileController.userInfoModel!.refCode!),
-                          //     child: Image.asset(Images.whatsappIcon, height: 40, width: 40),
-                          // ),
-                          // const SizedBox(width: Dimensions.paddingSizeSmall),
-
-
 
                           InkWell(
                             onTap: () => Share.share('${'this_is_my_refer_code'.tr}: ${profileController.userInfoModel!.refCode}'),
@@ -196,7 +176,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
             ],
           ),
         ) : NotLoggedInScreen(callBack: (value){
-          initCall();
+          _initCall();
           setState(() {});
         }),
 

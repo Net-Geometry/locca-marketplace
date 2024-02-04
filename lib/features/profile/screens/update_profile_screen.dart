@@ -169,7 +169,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
-  void _updateProfile(ProfileController ProfileController) async {
+  void _updateProfile(ProfileController profileController) async {
     String firstName = _firstNameController.text.trim();
     String lastName = _lastNameController.text.trim();
     String email = _emailController.text.trim();
