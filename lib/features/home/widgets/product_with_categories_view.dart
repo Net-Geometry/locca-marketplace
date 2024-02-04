@@ -1,5 +1,5 @@
 import 'package:sixam_mart/common/widgets/title_widget.dart';
-import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';

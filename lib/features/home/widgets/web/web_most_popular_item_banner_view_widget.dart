@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/campaign_controller.dart';
+import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
