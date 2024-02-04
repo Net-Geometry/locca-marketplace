@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/location/screens/pick_map_screen.dart';
@@ -46,8 +46,8 @@ class _ReceiverViewWidgetState extends State<ReceiverViewWidget> {
     if(AuthHelper.isLoggedIn() && Get.find<AddressController>().addressList == null) {
       Get.find<AddressController>().getAddressList();
     }
-    if (AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if (AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
   }
 

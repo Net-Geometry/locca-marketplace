@@ -1,6 +1,6 @@
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -35,8 +35,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
   void initState() {
     super.initState();
 
-    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
   }
 
@@ -50,9 +50,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       backgroundColor: Theme.of(context).colorScheme.background,
       key: UniqueKey(),
-      body: GetBuilder<UserController>(builder: (userController) {
+      body: GetBuilder<ProfileController>(builder: (profileController) {
         bool isLoggedIn = AuthHelper.isLoggedIn();
-        return (isLoggedIn && userController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) :
+        return (isLoggedIn && profileController.userInfoModel == null) ? const Center(child: CircularProgressIndicator()) :
 
             SingleChildScrollView(
               child: FooterView(
@@ -84,7 +84,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           ClipOval(child: CustomImage(
                             placeholder: Images.guestIcon,
                             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                                '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                                '/${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                             height: 70, width: 70, fit: BoxFit.cover,
                           )),
                           const SizedBox(width: Dimensions.paddingSizeDefault),
@@ -92,13 +92,13 @@ class _ProfileScreenState extends State<ProfileScreen> {
                           Expanded(
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                               Text(
-                                isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest_user'.tr,
+                                isLoggedIn ? '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}' : 'guest_user'.tr,
                                 style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                               ),
                               const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                               isLoggedIn ? Text(
-                                '${'joined'.tr} ${DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!)}',
+                                '${'joined'.tr} ${DateConverter.containTAndZToUTCFormat(profileController.userInfoModel!.createdAt!)}',
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
                               ) : InkWell(
                                 onTap: () async {
@@ -164,7 +164,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                               Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Expanded(child: ProfileCardWidget(
                                 image: Images.loyaltyIcon,
-                                data: userController.userInfoModel!.loyaltyPoint != null ? userController.userInfoModel!.loyaltyPoint.toString() : '0',
+                                data: profileController.userInfoModel!.loyaltyPoint != null ? profileController.userInfoModel!.loyaltyPoint.toString() : '0',
                                 title: 'loyalty_points'.tr,
                               )) : const SizedBox(),
 
@@ -172,7 +172,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                               isLoggedIn ?  Expanded(child: ProfileCardWidget(
                                 image: Images.shoppingBagIcon,
-                                data: userController.userInfoModel!.orderCount.toString(),
+                                data: profileController.userInfoModel!.orderCount.toString(),
                                 title: 'total_order'.tr,
                               )) : const SizedBox(),
 
@@ -180,7 +180,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
 
                               Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Expanded(child: ProfileCardWidget(
                                 image: Images.walletProfile,
-                                data: PriceConverter.convertPrice(userController.userInfoModel!.walletBalance),
+                                data: PriceConverter.convertPrice(profileController.userInfoModel!.walletBalance),
                                 title: 'wallet_balance'.tr,
                               )) : const SizedBox(),
 
@@ -203,10 +203,10 @@ class _ProfileScreenState extends State<ProfileScreen> {
                             }) : const SizedBox(),
                             SizedBox(height: isLoggedIn ? Dimensions.paddingSizeSmall : 0),
 
-                            isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
+                            isLoggedIn ? profileController.userInfoModel!.socialId == null ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
                               Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
                             }) : const SizedBox() : const SizedBox(),
-                            SizedBox(height: isLoggedIn ? userController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
+                            SizedBox(height: isLoggedIn ? profileController.userInfoModel!.socialId == null ? Dimensions.paddingSizeSmall : 0 : 0),
 
                             isLoggedIn ? ProfileButtonWidget(
                               icon: Icons.delete, title: 'delete_account'.tr,
@@ -216,7 +216,7 @@ class _ProfileScreenState extends State<ProfileScreen> {
                                 Get.dialog(ConfirmationDialog(icon: Images.support,
                                   title: 'are_you_sure_to_delete_account'.tr,
                                   description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
-                                  onYesPressed: () => userController.removeUser(),
+                                  onYesPressed: () => profileController.deleteUser(),
                                 ), useSafeArea: false);
                               },
                             ) : const SizedBox(),

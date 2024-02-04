@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
@@ -87,11 +87,11 @@ class _NewPassScreenState extends State<NewPassScreen> {
             ]),
             const SizedBox(height: 40),
 
-            GetBuilder<UserController>(builder: (userController) {
+            GetBuilder<ProfileController>(builder: (profileController) {
               return GetBuilder<AuthController>(builder: (authBuilder) {
                 return CustomButton(
                   buttonText: 'submit'.tr,
-                  isLoading: (authBuilder.isLoading || userController.isLoading),
+                  isLoading: (authBuilder.isLoading || profileController.isLoading),
                   onPressed: () => _resetPassword(),
                 );
               });
@@ -114,9 +114,9 @@ class _NewPassScreenState extends State<NewPassScreen> {
       showCustomSnackBar('confirm_password_does_not_matched'.tr);
     }else {
       if(widget.fromPasswordChange) {
-        UserInfoModel user = Get.find<UserController>().userInfoModel!;
+        UserInfoModel user = Get.find<ProfileController>().userInfoModel!;
         user.password = password;
-        Get.find<UserController>().changePassword(user).then((response) {
+        Get.find<ProfileController>().changePassword(user).then((response) {
           if(response.isSuccess) {
             showCustomSnackBar('password_updated_successfully'.tr, isError: false);
           }else {

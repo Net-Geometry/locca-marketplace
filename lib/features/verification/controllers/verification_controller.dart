@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/verification/domein/services/verification_service_interface.dart';
 
 class VerificationController extends GetxController implements GetxService {
@@ -42,7 +42,7 @@ class VerificationController extends GetxController implements GetxService {
     update();
     ResponseModel responseModel = await verificationServiceInterface.verifyPhone(phone, _verificationCode, token);
     if (responseModel.isSuccess) {
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
     }
     _isLoading = false;
     update();

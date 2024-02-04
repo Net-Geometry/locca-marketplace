@@ -1,5 +1,5 @@
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -44,10 +44,10 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
   }
 
   void initCall() {
-    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
-    Get.find<UserController>().initData();
+    Get.find<ProfileController>().initData();
   }
 
   @override
@@ -56,20 +56,20 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       backgroundColor: Theme.of(context).cardColor,
       appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: GetBuilder<UserController>(builder: (userController) {
+      body: GetBuilder<ProfileController>(builder: (profileController) {
         bool isLoggedIn = AuthHelper.isLoggedIn();
-        if(userController.userInfoModel != null && _phoneController.text.isEmpty) {
-          _firstNameController.text = userController.userInfoModel!.fName ?? '';
-          _lastNameController.text = userController.userInfoModel!.lName ?? '';
-          _phoneController.text = userController.userInfoModel!.phone ?? '';
-          _emailController.text = userController.userInfoModel!.email ?? '';
+        if(profileController.userInfoModel != null && _phoneController.text.isEmpty) {
+          _firstNameController.text = profileController.userInfoModel!.fName ?? '';
+          _lastNameController.text = profileController.userInfoModel!.lName ?? '';
+          _phoneController.text = profileController.userInfoModel!.phone ?? '';
+          _emailController.text = profileController.userInfoModel!.email ?? '';
         }
 
-        return isLoggedIn ? userController.userInfoModel != null ? ProfileBgWidget(
+        return isLoggedIn ? profileController.userInfoModel != null ? ProfileBgWidget(
           backButton: true,
           circularImage: ImagePickerWidget(
-            image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${userController.userInfoModel!.image}',
-            onTap: () => userController.pickImage(), rawFile: userController.rawFile,
+            image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${profileController.userInfoModel!.image}',
+            onTap: () => profileController.pickImage(), rawFile: profileController.rawFile,
           ),
           mainWidget: Column(children: [
 
@@ -146,8 +146,8 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                   //
                   ResponsiveHelper.isDesktop(context) ? Padding(
                     padding: const EdgeInsets.only(top: Dimensions.paddingSizeLarge),
-                    child: UpdateProfileButton(isLoading: userController.isLoading, onPressed: () {
-                      return _updateProfile(userController);
+                    child: UpdateProfileButton(isLoading: profileController.isLoading, onPressed: () {
+                      return _updateProfile(profileController);
                     }),
                   ) : const SizedBox.shrink() ,
 
@@ -157,7 +157,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
             ResponsiveHelper.isDesktop(context) ? const SizedBox.shrink() : Padding(
               padding: EdgeInsets.only(bottom: GetPlatform.isIOS ? Dimensions.paddingSizeLarge : 0),
-              child: UpdateProfileButton(isLoading: userController.isLoading, onPressed: () => _updateProfile(userController)),
+              child: UpdateProfileButton(isLoading: profileController.isLoading, onPressed: () => _updateProfile(profileController)),
             ),
 
           ]),
@@ -169,14 +169,14 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
     );
   }
 
-  void _updateProfile(UserController userController) async {
+  void _updateProfile(ProfileController ProfileController) async {
     String firstName = _firstNameController.text.trim();
     String lastName = _lastNameController.text.trim();
     String email = _emailController.text.trim();
     String phoneNumber = _phoneController.text.trim();
-    if (userController.userInfoModel!.fName == firstName &&
-        userController.userInfoModel!.lName == lastName && userController.userInfoModel!.phone == phoneNumber &&
-        userController.userInfoModel!.email == _emailController.text && userController.pickedFile == null) {
+    if (profileController.userInfoModel!.fName == firstName &&
+        profileController.userInfoModel!.lName == lastName && profileController.userInfoModel!.phone == phoneNumber &&
+        profileController.userInfoModel!.email == _emailController.text && profileController.pickedFile == null) {
       showCustomSnackBar('change_something_to_update'.tr);
     }else if (firstName.isEmpty) {
       showCustomSnackBar('enter_your_first_name'.tr);
@@ -192,7 +192,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       showCustomSnackBar('enter_a_valid_phone_number'.tr);
     } else {
       UserInfoModel updatedUser = UserInfoModel(fName: firstName, lName: lastName, email: email, phone: phoneNumber);
-      ResponseModel responseModel = await userController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken());
+      ResponseModel responseModel = await profileController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken());
       if(responseModel.isSuccess) {
         showCustomSnackBar('profile_updated_successfully'.tr, isError: false);
       }else {

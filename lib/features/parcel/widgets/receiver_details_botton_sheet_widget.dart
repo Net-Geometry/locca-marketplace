@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/features/parcel/domain/models/parcel_category_model.dart';
@@ -145,13 +145,13 @@ class _ReceiverDetailsBottomSheetWidgetState extends State<ReceiverDetailsBottom
                 Get.find<ParcelController>().setDestinationAddress(address);
                 AddressModel pickedAddress = Get.find<ParcelController>().pickupAddress!;
                 if((pickedAddress.contactPersonName == null || pickedAddress.contactPersonName!.isEmpty)
-                    && Get.find<UserController>().userInfoModel != null) {
-                  pickedAddress.contactPersonName = '${Get.find<UserController>().userInfoModel!.fName}'
-                      ' ${Get.find<UserController>().userInfoModel!.lName}';
+                    && Get.find<ProfileController>().userInfoModel != null) {
+                  pickedAddress.contactPersonName = '${Get.find<ProfileController>().userInfoModel!.fName}'
+                      ' ${Get.find<ProfileController>().userInfoModel!.lName}';
                 }
                 if((pickedAddress.contactPersonNumber == null || pickedAddress.contactPersonNumber!.isEmpty)
-                    && Get.find<UserController>().userInfoModel != null) {
-                  pickedAddress.contactPersonNumber = Get.find<UserController>().userInfoModel!.phone;
+                    && Get.find<ProfileController>().userInfoModel != null) {
+                  pickedAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
                 }
                 Get.toNamed(RouteHelper.getParcelRequestRoute(
                   widget.category,

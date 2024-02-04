@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
@@ -70,15 +70,15 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
       Get.find<AddressController>().getAddressList();
     }
     if (AuthHelper.isLoggedIn()){
-      if(Get.find<UserController>().userInfoModel == null){
-        await Get.find<UserController>().getUserInfo();
-        _senderNameController.text = Get.find<UserController>().userInfoModel != null ? '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}' : '';
-        _countryDialCode = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', true);
-        _senderPhoneController.text = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', false);
+      if(Get.find<ProfileController>().userInfoModel == null){
+        await Get.find<ProfileController>().getUserInfo();
+        _senderNameController.text = Get.find<ProfileController>().userInfoModel != null ? '${Get.find<ProfileController>().userInfoModel!.fName!} ${Get.find<ProfileController>().userInfoModel!.lName!}' : '';
+        _countryDialCode = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', true);
+        _senderPhoneController.text = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', false);
       }else{
-        _senderNameController.text = '${Get.find<UserController>().userInfoModel!.fName!} ${Get.find<UserController>().userInfoModel!.lName!}';
-        _countryDialCode = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', true);
-        _senderPhoneController.text = await splitPhoneNumber(Get.find<UserController>().userInfoModel != null ? Get.find<UserController>().userInfoModel!.phone! : '', false);
+        _senderNameController.text = '${Get.find<ProfileController>().userInfoModel!.fName!} ${Get.find<ProfileController>().userInfoModel!.lName!}';
+        _countryDialCode = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', true);
+        _senderPhoneController.text = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', false);
       }
 
     }

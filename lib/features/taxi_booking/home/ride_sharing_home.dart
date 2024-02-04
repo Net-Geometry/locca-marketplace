@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/module_widget.dart';
 import 'package:sixam_mart/features/taxi_booking/home/widgets/rider_app_bar.dart';
@@ -41,8 +41,8 @@ class _RiderHomeScreenState extends State<RiderHomeScreen> {
     }
     Get.find<RiderController>().getTopRatedVehiclesList(1);
     Get.find<BannerController>().getTaxiBannerList(false);
-    if(_isLoggedIn && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(_isLoggedIn && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
   }
   @override

@@ -4,7 +4,7 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -120,8 +120,8 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                             deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
 
                           ), user, widget.conversation?.conversations![index]!.id, firstLoad: true);
-                          if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
-                            Get.find<UserController>().getUserInfo();
+                          if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
+                            Get.find<ProfileController>().getUserInfo();
                           }
                           widget.chatController.setNotificationBody(
                             NotificationBody(
@@ -178,9 +178,9 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                           ),
                         ),
 
-                        GetBuilder<UserController>(builder: (userController) {
-                          return (userController.userInfoModel != null && userController.userInfoModel!.userInfo != null
-                              && widget.conversation!.conversations![index]!.lastMessage!.senderId != userController.userInfoModel!.userInfo!.id
+                        GetBuilder<ProfileController>(builder: (profileController) {
+                          return (profileController.userInfoModel != null && profileController.userInfoModel!.userInfo != null
+                              && widget.conversation!.conversations![index]!.lastMessage!.senderId != profileController.userInfoModel!.userInfo!.id
                               && widget.conversation!.conversations![index]!.unreadMessageCount! > 0) ? Positioned(right: Get.find<LocalizationController>().isLtr ? 5 : null, bottom: 8, left: Get.find<LocalizationController>().isLtr ? null : 5,
                             child: Container(
                               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),

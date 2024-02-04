@@ -857,7 +857,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               }
               storeRegController.resetStoreRegistration();
 
-              //userController.initData(isUpdate: true);
+              //profileController.initData(isUpdate: true);
             },
             buttonText: 'reset'.tr,
             isBold: false,

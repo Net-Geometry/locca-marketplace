@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/module_widget.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -32,8 +32,8 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
   @override
   void initState() {
     super.initState();
-    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
     Get.find<BannerController>().getParcelOtherBannerList(true);
     Get.find<ParcelController>().getWhyChooseDetails();

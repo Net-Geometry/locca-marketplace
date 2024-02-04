@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -41,7 +41,7 @@ class _PaymentMethodBottomSheetState extends State<PaymentMethodBottomSheet> {
     super.initState();
 
     if(!AuthHelper.isGuestLoggedIn()) {
-      double walletBalance = Get.find<UserController>().userInfoModel!.walletBalance!;
+      double walletBalance = Get.find<ProfileController>().userInfoModel!.walletBalance!;
       if(walletBalance < widget.totalPrice){
         canSelectWallet = false;
       }

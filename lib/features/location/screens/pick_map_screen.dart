@@ -1,6 +1,6 @@
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
@@ -178,7 +178,7 @@ class _PickMapScreenState extends State<PickMapScreen> {
                           if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
                             Get.find<AuthController>().guestLogin().then((response) {
                               if(response.isSuccess) {
-                                Get.find<UserController>().setForceFullyUserEmpty();
+                                Get.find<ProfileController>().setForceFullyUserEmpty();
                                 Get.back();
                                 locationController.saveAddressAndNavigate(
                                   address, widget.fromSignUp, widget.route, widget.canRoute, ResponsiveHelper.isDesktop(context),

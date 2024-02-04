@@ -3,7 +3,7 @@ import 'package:sixam_mart/features/address/controllers/address_controller.dart'
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
@@ -92,8 +92,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
 
       if(isLoggedIn) {
-        if(Get.find<UserController>().userInfoModel == null) {
-          Get.find<UserController>().getUserInfo();
+        if(Get.find<ProfileController>().userInfoModel == null) {
+          Get.find<ProfileController>().getUserInfo();
         }
 
         Get.find<CouponController>().getCouponList();
@@ -203,7 +203,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           if(widget.storeId != null){
             checkoutController.setPaymentMethod(0, isUpdate: false);
           }
-          checkoutController.setTotalAmount(total - (checkoutController.isPartialPay ? Get.find<UserController>().userInfoModel!.walletBalance! : 0));
+          checkoutController.setTotalAmount(total - (checkoutController.isPartialPay ? Get.find<ProfileController>().userInfoModel!.walletBalance! : 0));
 
           return (checkoutController.distance != null && checkoutController.store != null) ? Column(
             children: [
@@ -422,7 +422,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             }
 
             if(!isGuestLogIn && finalAddress!.contactPersonNumber == 'null'){
-              finalAddress.contactPersonNumber = Get.find<UserController>().userInfoModel!.phone;
+              finalAddress.contactPersonNumber = Get.find<ProfileController>().userInfoModel!.phone;
             }
 
             if(widget.storeId == null){
@@ -472,9 +472,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 storeId: _cartList![0]!.item!.storeId,
                 address: finalAddress!.address, latitude: finalAddress.latitude, longitude: finalAddress.longitude,
                 senderZoneId: null, addressType: finalAddress.addressType,
-                contactPersonName: finalAddress.contactPersonName ?? '${Get.find<UserController>().userInfoModel!.fName} '
-                    '${Get.find<UserController>().userInfoModel!.lName}',
-                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<UserController>().userInfoModel!.phone,
+                contactPersonName: finalAddress.contactPersonName ?? '${Get.find<ProfileController>().userInfoModel!.fName} '
+                    '${Get.find<ProfileController>().userInfoModel!.lName}',
+                contactPersonNumber: finalAddress.contactPersonNumber ?? Get.find<ProfileController>().userInfoModel!.phone,
                 streetNumber: isGuestLogIn ? finalAddress.streetNumber??'' : checkoutController.streetNumberController.text.trim(),
                 house: isGuestLogIn ? finalAddress.house??'' : checkoutController.houseController.text.trim(),
                 floor: isGuestLogIn ? finalAddress.floor??'' : checkoutController.floorController.text.trim(),

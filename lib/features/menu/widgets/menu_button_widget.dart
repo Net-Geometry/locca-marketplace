@@ -1,6 +1,6 @@
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/menu_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -34,7 +34,7 @@ class MenuButtonWidget extends StatelessWidget {
           Get.back();
           if(AuthHelper.isLoggedIn()) {
             Get.dialog(ConfirmationDialog(icon: Images.support, description: 'are_you_sure_to_logout'.tr, isLogOut: true, onYesPressed: () {
-              Get.find<UserController>().clearUserInfo();
+              Get.find<ProfileController>().clearUserInfo();
               Get.find<AuthController>().clearSharedData();
               Get.find<AuthController>().socialLogout();
               Get.find<CartController>().clearCartList();
@@ -90,13 +90,13 @@ class ProfileImageWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<UserController>(builder: (userController) {
+    return GetBuilder<ProfileController>(builder: (profileController) {
       return Container(
         decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(width: 2, color: Colors.white)),
         child: ClipOval(
           child: CustomImage(
             image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                '/${(userController.userInfoModel != null && AuthHelper.isLoggedIn()) ? userController.userInfoModel!.image ?? '' : ''}',
+                '/${(profileController.userInfoModel != null && AuthHelper.isLoggedIn()) ? profileController.userInfoModel!.image ?? '' : ''}',
             width: size, height: size, fit: BoxFit.cover,
           ),
         ),

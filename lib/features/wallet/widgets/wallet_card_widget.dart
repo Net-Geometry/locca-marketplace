@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -20,8 +20,8 @@ class WalletCardWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<UserController>(
-      builder: (userController) {
+    return GetBuilder<ProfileController>(
+      builder: (profileController) {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -43,7 +43,7 @@ class WalletCardWidget extends StatelessWidget {
 
                     Row(children: [
                       Text(
-                        PriceConverter.convertPrice(userController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
+                        PriceConverter.convertPrice(profileController.userInfoModel!.walletBalance), textDirection: TextDirection.ltr,
                         style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).cardColor),
                       ),
                       const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -75,7 +75,7 @@ class WalletCardWidget extends StatelessWidget {
                     ),
 
                     Text(
-                      userController.userInfoModel!.loyaltyPoint == null ? '0' : userController.userInfoModel!.loyaltyPoint.toString(),
+                      profileController.userInfoModel!.loyaltyPoint == null ? '0' : profileController.userInfoModel!.loyaltyPoint.toString(),
                       style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).textTheme.bodyLarge!.color),
                     ),
 
@@ -190,8 +190,8 @@ class LoyalityStepper extends StatelessWidget {
           onPressed: () {
             Get.dialog(
               Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheetWidget(
-                fromWallet: fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null
-                  ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+                fromWallet: fromWallet, amount: Get.find<ProfileController>().userInfoModel!.loyaltyPoint == null
+                  ? '0' : Get.find<ProfileController>().userInfoModel!.loyaltyPoint.toString(),
               )),
             );
           },

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -135,10 +135,10 @@ class _DeliveryManTipsSectionState extends State<DeliveryManTipsSection> {
                                 await checkoutController.addTips(double.parse(value));
                                 total = total + checkoutController.tips;
                                 widget.onTotalChange(total);
-                                if(Get.find<UserController>().userInfoModel!.walletBalance! < total && checkoutController.paymentMethodIndex == 1){
+                                if(Get.find<ProfileController>().userInfoModel!.walletBalance! < total && checkoutController.paymentMethodIndex == 1){
                                   checkoutController.checkBalanceStatus(total, 0);
                                   canCheckSmall = true;
-                                } else if(Get.find<UserController>().userInfoModel!.walletBalance! > total && canCheckSmall && checkoutController.isPartialPay){
+                                } else if(Get.find<ProfileController>().userInfoModel!.walletBalance! > total && canCheckSmall && checkoutController.isPartialPay){
                                   checkoutController.checkBalanceStatus(total, 0);
                                 }
                               } else {

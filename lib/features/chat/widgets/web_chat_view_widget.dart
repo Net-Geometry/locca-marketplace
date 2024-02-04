@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -147,8 +147,8 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                     restaurantId: null,
                                     deliverymanId: null,
                                   ), user, 0, firstLoad: true);
-                                  if(Get.find<UserController>().userInfoModel == null || Get.find<UserController>().userInfoModel!.userInfo == null) {
-                                    Get.find<UserController>().getUserInfo();
+                                  if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
+                                    Get.find<ProfileController>().getUserInfo();
                                   }
                                   widget.chatController.setNotificationBody(
                                     NotificationBody(

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/model/response/userinfo_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -32,14 +32,14 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<UserController> (
-        builder: (userController) {
+    return GetBuilder<ProfileController> (
+        builder: (profileController) {
           // bool isLoggedIn = AuthHelper.isLoggedIn();
-          if(userController.userInfoModel != null && _phoneController.text.isEmpty) {
-            _firstNameController.text = userController.userInfoModel!.fName ?? '';
-            _lastNameController.text = userController.userInfoModel!.lName ?? '';
-            _phoneController.text = userController.userInfoModel!.phone ?? '';
-            _emailController.text = userController.userInfoModel!.email ?? '';
+          if(profileController.userInfoModel != null && _phoneController.text.isEmpty) {
+            _firstNameController.text = profileController.userInfoModel!.fName ?? '';
+            _lastNameController.text = profileController.userInfoModel!.lName ?? '';
+            _phoneController.text = profileController.userInfoModel!.phone ?? '';
+            _emailController.text = profileController.userInfoModel!.email ?? '';
           }
 
           return SizedBox(
@@ -64,8 +64,8 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
                         top: 96,
                         left: (Dimensions.webMaxWidth/2) - 60,
                         child: ImagePickerWidget(
-                          image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${userController.userInfoModel!.image}',
-                          onTap: () => userController.pickImage(), rawFile: userController.rawFile,
+                          image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}/${profileController.userInfoModel!.image}',
+                          onTap: () => profileController.pickImage(), rawFile: profileController.rawFile,
                         )),
                   ],
                 ),
@@ -165,7 +165,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
                       _lastNameController.text =  '';
                       _phoneController.text = '';
                       _emailController.text = '';
-                      userController.initData(isUpdate: true);
+                      profileController.initData(isUpdate: true);
                     },
                     buttonText: 'reset'.tr,
                     isBold: false,
@@ -174,7 +174,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
                 ),
 
                 const SizedBox( width: Dimensions.paddingSizeLarge),
-                SizedBox(width: 165, child: UpdateProfileButton(isLoading: userController.isLoading, onPressed: () => _updateProfile(userController))),
+                SizedBox(width: 165, child: UpdateProfileButton(isLoading: profileController.isLoading, onPressed: () => _updateProfile(profileController))),
               ])
             ]
           ));
@@ -182,14 +182,14 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
     );
   }
 
-  void _updateProfile(UserController userController) async {
+  void _updateProfile(ProfileController ProfileController) async {
     String firstName = _firstNameController.text.trim();
     String lastName = _lastNameController.text.trim();
     String email = _emailController.text.trim();
     String phoneNumber = _phoneController.text.trim();
-    if (userController.userInfoModel!.fName == firstName &&
-        userController.userInfoModel!.lName == lastName && userController.userInfoModel!.phone == phoneNumber &&
-        userController.userInfoModel!.email == _emailController.text && userController.pickedFile == null) {
+    if (profileController.userInfoModel!.fName == firstName &&
+        profileController.userInfoModel!.lName == lastName && profileController.userInfoModel!.phone == phoneNumber &&
+        profileController.userInfoModel!.email == _emailController.text && profileController.pickedFile == null) {
       showCustomSnackBar('change_something_to_update'.tr);
     }else if (firstName.isEmpty) {
       showCustomSnackBar('enter_your_first_name'.tr);
@@ -205,7 +205,7 @@ class _WebUpdateProfileWidgetState extends State<WebUpdateProfileWidget> {
       showCustomSnackBar('enter_a_valid_phone_number'.tr);
     } else {
       UserInfoModel updatedUser = UserInfoModel(fName: firstName, lName: lastName, email: email, phone: phoneNumber);
-      ResponseModel responseModel = await userController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken());
+      ResponseModel responseModel = await profileController.updateUserInfo(updatedUser, Get.find<AuthController>().getUserToken());
       if(responseModel.isSuccess) {
         showCustomSnackBar('profile_updated_successfully'.tr, isError: false);
       }else {

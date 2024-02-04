@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
@@ -22,7 +22,7 @@ class MessageBubbleWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     BaseUrls? baseUrl = Get.find<SplashController>().configModel!.baseUrls;
-    bool isReply = message.senderId != Get.find<UserController>().userInfoModel!.userInfo!.id;
+    bool isReply = message.senderId != Get.find<ProfileController>().userInfoModel!.userInfo!.id;
 
     return (isReply) ? Container(
       margin: const EdgeInsets.symmetric(horizontal: 0.0, vertical: Dimensions.paddingSizeDefault),
@@ -105,7 +105,7 @@ class MessageBubbleWidget extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal:Dimensions.paddingSizeDefault),
       margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(borderRadius: BorderRadius.circular(Dimensions.paddingSizeSmall)),
-      child: GetBuilder<UserController>(builder: (profileController) {
+      child: GetBuilder<ProfileController>(builder: (profileController) {
 
         return Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
 

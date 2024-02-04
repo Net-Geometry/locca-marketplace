@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -207,15 +207,15 @@ class ChatController extends GetxController implements GetxService {
           }
         }
 
-        if(Get.find<UserController>().userInfoModel == null) {
-          await Get.find<UserController>().getUserInfo();
+        if(Get.find<ProfileController>().userInfoModel == null) {
+          await Get.find<ProfileController>().getUserInfo();
         }
         /// Manage Receiver
         _messageModel = ChatModel.fromJson(response.body);
         if(_messageModel!.conversation == null) {
           _messageModel!.conversation = Conversation(sender: User(
-            id: Get.find<UserController>().userInfoModel!.id, image: Get.find<UserController>().userInfoModel!.image,
-            fName: Get.find<UserController>().userInfoModel!.fName, lName: Get.find<UserController>().userInfoModel!.lName,
+            id: Get.find<ProfileController>().userInfoModel!.id, image: Get.find<ProfileController>().userInfoModel!.image,
+            fName: Get.find<ProfileController>().userInfoModel!.fName, lName: Get.find<ProfileController>().userInfoModel!.lName,
           ), receiver: notificationBody!.adminId != null ? User(
             id: 0, fName: Get.find<SplashController>().configModel!.businessName, lName: '',
             image: Get.find<SplashController>().configModel!.logo,
@@ -298,8 +298,8 @@ class ChatController extends GetxController implements GetxService {
         _conversationModel!.conversations!.add(_messageModel!.conversation);
         _hasAdmin = true;
       }
-      if(Get.find<UserController>().userInfoModel!.userInfo == null) {
-        Get.find<UserController>().updateUserWithNewData(_messageModel!.conversation!.sender);
+      if(Get.find<ProfileController>().userInfoModel!.userInfo == null) {
+        Get.find<ProfileController>().updateUserWithNewData(_messageModel!.conversation!.sender);
       }
       _sortMessage(notificationBody!.adminId);
       Future.delayed(const Duration(seconds: 2),() {

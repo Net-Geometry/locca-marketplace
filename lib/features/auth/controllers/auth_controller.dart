@@ -4,7 +4,7 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
 import 'package:sixam_mart/features/auth/domain/models/signup_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/services/auth_service_interface.dart';
@@ -45,7 +45,7 @@ class AuthController extends GetxController implements GetxService {
     update();
     ResponseModel responseModel = await authServiceInterface.registration(signUpBody, Get.find<SplashController>().configModel!.customerVerification!);
     if (responseModel.isSuccess && !Get.find<SplashController>().configModel!.customerVerification!) {
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
     }
     _isLoading = false;
     update();
@@ -57,7 +57,7 @@ class AuthController extends GetxController implements GetxService {
     update();
     ResponseModel responseModel = await authServiceInterface.login(phone: phone, password: password, isCustomerVerificationOn: Get.find<SplashController>().configModel!.customerVerification!);
     if (responseModel.isSuccess && !Get.find<SplashController>().configModel!.customerVerification! && responseModel.isPhoneVerified!) {
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
     }
     _isLoading = false;
     update();

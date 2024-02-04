@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -58,7 +58,7 @@ class PartialPayDialogWidget extends StatelessWidget {
           const SizedBox(height: Dimensions.paddingSizeSmall),
 
           Text(
-            PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!),
+            PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance!),
             style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).primaryColor),
           ),
 
@@ -66,7 +66,7 @@ class PartialPayDialogWidget extends StatelessWidget {
             padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
             child: Text(
               isPartialPay ? 'can_be_paid_via_wallet'.tr
-                  : '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
+                  : '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance! - totalPrice)}',
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).hintColor), textAlign: TextAlign.center,
             ),
           ),

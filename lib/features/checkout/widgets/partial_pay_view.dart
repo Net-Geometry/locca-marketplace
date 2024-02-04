@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -20,7 +20,7 @@ class PartialPayView extends StatelessWidget {
       builder: (checkoutController) {
         return Get.find<SplashController>().configModel!.partialPaymentStatus! && !isPrescription
         && Get.find<SplashController>().configModel!.customerWalletStatus == 1
-        && Get.find<UserController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
+        && Get.find<ProfileController>().userInfoModel!.walletBalance! > 0 ? AnimatedContainer(
           duration: const Duration(seconds: 2),
           decoration: BoxDecoration(
             color: Get.find<ThemeController>().darkTheme ? Theme.of(context).primaryColor.withOpacity(0.2) : Theme.of(context).primaryColor.withOpacity(0.05),
@@ -55,12 +55,12 @@ class PartialPayView extends StatelessWidget {
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Text(
-                  PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!),
+                  PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance!),
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ),
 
                 checkoutController.paymentMethodIndex == 1 ? Text(
-                  '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
+                  '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance! - totalPrice)}',
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                   maxLines: 2, overflow: TextOverflow.ellipsis,
                 ) : const SizedBox(),
@@ -69,7 +69,7 @@ class PartialPayView extends StatelessWidget {
 
             InkWell(
               onTap: (){
-                if(Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice){
+                if(Get.find<ProfileController>().userInfoModel!.walletBalance! < totalPrice){
                   checkoutController.changePartialPayment();
                 } else{
                   if(checkoutController.paymentMethodIndex != 1) {
@@ -102,7 +102,7 @@ class PartialPayView extends StatelessWidget {
 
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance!),
+                  PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance!),
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeOverLarge, color: Theme.of(context).primaryColor),
                 ),
                 const SizedBox(height: Dimensions.paddingSizeExtraSmall),
@@ -137,7 +137,7 @@ class PartialPayView extends StatelessWidget {
 
               InkWell(
                 onTap: (){
-                  if(Get.find<UserController>().userInfoModel!.walletBalance! < totalPrice){
+                  if(Get.find<ProfileController>().userInfoModel!.walletBalance! < totalPrice){
                     checkoutController.changePartialPayment();
                   } else{
                     if(checkoutController.paymentMethodIndex != 1) {
@@ -165,7 +165,7 @@ class PartialPayView extends StatelessWidget {
             ]),
 
             checkoutController.paymentMethodIndex == 1 ? Text(
-              '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<UserController>().userInfoModel!.walletBalance! - totalPrice)}',
+              '${'remaining_wallet_balance'.tr}: ${PriceConverter.convertPrice(Get.find<ProfileController>().userInfoModel!.walletBalance! - totalPrice)}',
               style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
             ) : const SizedBox(),
 

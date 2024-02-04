@@ -1,5 +1,5 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/wallet_filter_body.dart';
 import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
@@ -121,7 +121,7 @@ class WalletController extends GetxController implements GetxService{
       Get.back();
       setWalletFilerType('all');
       getWalletTransactionList('1', true, fromWallet, 'all');
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
       showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
     } else {
       ApiChecker.checkApi(response);

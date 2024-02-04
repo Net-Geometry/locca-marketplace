@@ -6,7 +6,7 @@ import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/prediction_model.dart';
@@ -213,7 +213,7 @@ class _WebLandingPageState extends State<WebLandingPage> {
                               if(!AuthHelper.isGuestLoggedIn() && !AuthHelper.isLoggedIn()) {
                                 Get.find<AuthController>().guestLogin().then((response) {
                                   if(response.isSuccess) {
-                                    Get.find<UserController>().setForceFullyUserEmpty();
+                                    Get.find<ProfileController>().setForceFullyUserEmpty();
                                     Get.find<LocationController>().saveAddressAndNavigate(
                                       _address, widget.fromSignUp, widget.route, widget.route != null, ResponsiveHelper.isDesktop(Get.context),
                                     );

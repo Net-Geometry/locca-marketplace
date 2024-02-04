@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
 import 'package:sixam_mart/features/wallet/widgets/bonus_banner_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -66,7 +66,7 @@ class _WalletScreenState extends State<WalletScreen> {
           Get.find<WalletController>().setWalletAccessToken(widget.token ?? '');
         });
       }
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
       if(widget.fromWallet){
         Get.find<WalletController>().getWalletBonusList(isUpdate: false);
       }
@@ -113,19 +113,19 @@ class _WalletScreenState extends State<WalletScreen> {
         onPressed: (){
           Get.dialog(
             Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheetWidget(
-                fromWallet: widget.fromWallet, amount: Get.find<UserController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<UserController>().userInfoModel!.loyaltyPoint.toString(),
+                fromWallet: widget.fromWallet, amount: Get.find<ProfileController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<ProfileController>().userInfoModel!.loyaltyPoint.toString(),
             )),
           );
         },
       ) : null,
-      body: GetBuilder<UserController>(
-          builder: (userController) {
-            return isLoggedIn ? userController.userInfoModel != null ? SafeArea(
+      body: GetBuilder<ProfileController>(
+          builder: (profileController) {
+            return isLoggedIn ? profileController.userInfoModel != null ? SafeArea(
               child: RefreshIndicator(
                 onRefresh: () async{
                   Get.find<WalletController>().setWalletFilerType('all');
                   Get.find<WalletController>().getWalletTransactionList('1', true, widget.fromWallet, 'all');
-                  Get.find<UserController>().getUserInfo();
+                  Get.find<ProfileController>().getUserInfo();
                 },
                 child: SingleChildScrollView(
                   controller: scrollController,

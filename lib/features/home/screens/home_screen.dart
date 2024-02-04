@@ -10,7 +10,7 @@ import 'package:sixam_mart/features/notification/controllers/notification_contro
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/home/screens/modules/food_home_screen.dart';
 import 'package:sixam_mart/features/home/screens/modules/grocery_home_screen.dart';
@@ -66,7 +66,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<StoreController>().getRecommendedStoreList();
     }
     if(AuthHelper.isLoggedIn()) {
-      Get.find<UserController>().getUserInfo();
+      Get.find<ProfileController>().getUserInfo();
       Get.find<NotificationController>().getNotificationList(reload);
       Get.find<StoreController>().getVisitAgainStoreList(fromModule: fromModule);
       Get.find<CouponController>().getCouponList();
@@ -153,7 +153,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
                 await Get.find<StoreController>().getStoreList(1, true);
                 if(AuthHelper.isLoggedIn()) {
-                  await Get.find<UserController>().getUserInfo();
+                  await Get.find<ProfileController>().getUserInfo();
                   await Get.find<NotificationController>().getNotificationList(true);
                   Get.find<CouponController>().getCouponList();
                 }

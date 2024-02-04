@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
@@ -77,8 +77,8 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
         }
       }
-      if (Get.find<UserController>().userInfoModel == null && _isLoggedIn) {
-        Get.find<UserController>().getUserInfo();
+      if (Get.find<ProfileController>().userInfoModel == null && _isLoggedIn) {
+        Get.find<ProfileController>().getUserInfo();
       }
       Get.find<ParcelController>().updateTips(
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,

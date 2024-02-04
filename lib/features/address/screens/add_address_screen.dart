@@ -3,7 +3,7 @@ import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -72,8 +72,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
   void initCall(){
 
     Get.find<LocationController>().setAddressTypeIndex(0, isUpdate: false);
-    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
     if(widget.address == null) {
       _initialPosition = LatLng(
@@ -115,7 +115,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
       appBar: CustomAppBar(title: widget.forGuest ? 'set_address'.tr : widget.address == null ? 'add_new_address'.tr : 'update_address'.tr),
       body: SafeArea(
-        child: GetBuilder<UserController>(builder: (userController) {
+        child: GetBuilder<ProfileController>(builder: (profileController) {
           if(widget.address != null) {
             splitPhoneNumber(widget.address!.contactPersonNumber!);
               _contactPersonNameController.text = widget.address!.contactPersonName ?? '';
@@ -124,9 +124,9 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
               _houseController.text = widget.address!.house ?? '';
               _floorController.text = widget.address!.floor ?? '';
 
-          }else if(userController.userInfoModel != null && _contactPersonNameController.text.isEmpty) {
-            _contactPersonNameController.text = '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}';
-            splitPhoneNumber(userController.userInfoModel!.phone!);
+          }else if(profileController.userInfoModel != null && _contactPersonNameController.text.isEmpty) {
+            _contactPersonNameController.text = '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}';
+            splitPhoneNumber(profileController.userInfoModel!.phone!);
           }
 
           return GetBuilder<LocationController>(builder: (locationController) {

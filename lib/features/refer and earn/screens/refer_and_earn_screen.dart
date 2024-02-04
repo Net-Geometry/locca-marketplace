@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:dotted_border/dotted_border.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -44,8 +44,8 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 //
   void initCall(){
 
-    if(AuthHelper.isLoggedIn() && Get.find<UserController>().userInfoModel == null) {
-      Get.find<UserController>().getUserInfo();
+    if(AuthHelper.isLoggedIn() && Get.find<ProfileController>().userInfoModel == null) {
+      Get.find<ProfileController>().getUserInfo();
     }
   }
 
@@ -65,7 +65,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                 child: Center(
                   child: SizedBox(
                     width: Dimensions.webMaxWidth,
-                    child: GetBuilder<UserController>(builder: (userController) {
+                    child: GetBuilder<ProfileController>(builder: (profileController) {
                       return Column(mainAxisAlignment: MainAxisAlignment.start, children: [
                         Image.asset(
                           Images.referImage, width: 500,
@@ -123,20 +123,20 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
                           radius: Radius.circular( ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : 50),
                           child: SizedBox(
                             height: 50,
-                            child: (userController.userInfoModel != null) ? Row(children: [
+                            child: (profileController.userInfoModel != null) ? Row(children: [
                               Expanded(
                                 child: Padding(
                                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeLarge, right: Dimensions.paddingSizeLarge),
                                   child: Text(
-                                    userController.userInfoModel != null ? userController.userInfoModel!.refCode ?? '' : '',
+                                    profileController.userInfoModel != null ? profileController.userInfoModel!.refCode ?? '' : '',
                                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                                   ),
                                 ),
                               ),
                               InkWell(
                                 onTap: () {
-                                  if(userController.userInfoModel!.refCode!.isNotEmpty){
-                                    Clipboard.setData(ClipboardData(text: '${userController.userInfoModel != null ? userController.userInfoModel!.refCode : ''}'));
+                                  if(profileController.userInfoModel!.refCode!.isNotEmpty){
+                                    Clipboard.setData(ClipboardData(text: '${profileController.userInfoModel != null ? profileController.userInfoModel!.refCode : ''}'));
                                     showCustomSnackBar('referral_code_copied'.tr, isError: false);
                                   }
                                 },
@@ -155,13 +155,13 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
                         Wrap(children: [
                           // InkWell(
-                          //   onTap: () => onButtonTap(ShareType.messenger, userController.userInfoModel!.refCode!),
+                          //   onTap: () => onButtonTap(ShareType.messenger, profileController.userInfoModel!.refCode!),
                           //     child: Image.asset(Images.messengerIcon, height: 40, width: 40),
                           // ),
                           // const SizedBox(width: Dimensions.paddingSizeSmall),
                           //
                           // InkWell(
-                          //   onTap: () => onButtonTap(ShareType.whatsapp, userController.userInfoModel!.refCode!),
+                          //   onTap: () => onButtonTap(ShareType.whatsapp, profileController.userInfoModel!.refCode!),
                           //     child: Image.asset(Images.whatsappIcon, height: 40, width: 40),
                           // ),
                           // const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -169,7 +169,7 @@ class _ReferAndEarnScreenState extends State<ReferAndEarnScreen> {
 
 
                           InkWell(
-                            onTap: () => Share.share('${'this_is_my_refer_code'.tr}: ${userController.userInfoModel!.refCode}'),
+                            onTap: () => Share.share('${'this_is_my_refer_code'.tr}: ${profileController.userInfoModel!.refCode}'),
                             child: Container(
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/controller/user_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -22,8 +22,8 @@ class WebProfileWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<UserController> (
-      builder: (userController) {
+    return GetBuilder<ProfileController> (
+      builder: (profileController) {
         bool isLoggedIn = AuthHelper.isLoggedIn();
         return SizedBox(
           width: Dimensions.webMaxWidth,
@@ -49,7 +49,7 @@ class WebProfileWidget extends StatelessWidget {
                       child: ClipOval(child: CustomImage(
                         placeholder: Images.guestIcon,
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                            '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                            '/${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                         height: 120, width: 120, fit: BoxFit.cover,
                     ))),
 
@@ -57,7 +57,7 @@ class WebProfileWidget extends StatelessWidget {
                       child: Align(
                         alignment: Alignment.bottomCenter,
                         child: Text(
-                          isLoggedIn ? '${userController.userInfoModel!.fName} ${userController.userInfoModel!.lName}' : 'guest_user'.tr,
+                          isLoggedIn ? '${profileController.userInfoModel!.fName} ${profileController.userInfoModel!.lName}' : 'guest_user'.tr,
                           style: robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                     ))),
 
@@ -69,7 +69,7 @@ class WebProfileWidget extends StatelessWidget {
                             Get.dialog(ConfirmationDialog(icon: Images.support,
                               title: 'are_you_sure_to_delete_account'.tr,
                               description: 'it_will_remove_your_all_information'.tr, isLogOut: true,
-                              onYesPressed: () => userController.removeUser(),
+                              onYesPressed: () => profileController.deleteUser(),
                             ), useSafeArea: false);
                           },
                           child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -100,13 +100,13 @@ class WebProfileWidget extends StatelessWidget {
                       ClipOval(child: CustomImage(
                         placeholder: Images.guestIcon,
                         image: '${Get.find<SplashController>().configModel!.baseUrls!.customerImageUrl}'
-                            '/${(userController.userInfoModel != null && isLoggedIn) ? userController.userInfoModel!.image : ''}',
+                            '/${(profileController.userInfoModel != null && isLoggedIn) ? profileController.userInfoModel!.image : ''}',
                         height: 30, width: 30, fit: BoxFit.cover,
                       )),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Text(
-                        DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!), textDirection: TextDirection.ltr,
+                        DateConverter.containTAndZToUTCFormat(profileController.userInfoModel!.createdAt!), textDirection: TextDirection.ltr,
                         style: robotoMedium.copyWith(fontSize: ResponsiveHelper.isDesktop(context) ? Dimensions.fontSizeDefault : Dimensions.fontSizeExtraLarge),
                       ),
                       const SizedBox(height: Dimensions.paddingSizeSmall),
@@ -120,7 +120,7 @@ class WebProfileWidget extends StatelessWidget {
 
                 // Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Expanded(child: ProfileCard(
                 //   image: Images.walletProfile,
-                //   data: DateConverter.containTAndZToUTCFormat(userController.userInfoModel!.createdAt!),
+                //   data: DateConverter.containTAndZToUTCFormat(profileController.userInfoModel!.createdAt!),
                 //   title: 'since_joining'.tr,
                 // )) : const SizedBox(),
                 const SizedBox( width: Dimensions.paddingSizeExtremeLarge),
@@ -128,21 +128,21 @@ class WebProfileWidget extends StatelessWidget {
 
                 Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Expanded(child: ProfileCardWidget(
                   image: Images.walletProfile,
-                  data: PriceConverter.convertPrice(userController.userInfoModel!.walletBalance),
+                  data: PriceConverter.convertPrice(profileController.userInfoModel!.walletBalance),
                   title: 'wallet_balance'.tr,
                 )) : const SizedBox(),
                 SizedBox(width: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Dimensions.paddingSizeExtremeLarge : 0),
 
                 isLoggedIn ?  Expanded(child: ProfileCardWidget(
                     image: Images.shoppingBagIcon,
-                    data: userController.userInfoModel!.orderCount.toString(),
+                    data: profileController.userInfoModel!.orderCount.toString(),
                     title: 'total_order'.tr,
                   )) : const SizedBox(),
                   SizedBox(width: Get.find<SplashController>().configModel!.customerWalletStatus == 1 ? Dimensions.paddingSizeExtremeLarge : 0),
 
                 Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Expanded(child: ProfileCardWidget(
                   image: Images.loyaltyIcon,
-                  data: userController.userInfoModel!.loyaltyPoint != null ? userController.userInfoModel!.loyaltyPoint.toString() : '0',
+                  data: profileController.userInfoModel!.loyaltyPoint != null ? profileController.userInfoModel!.loyaltyPoint.toString() : '0',
                   title: 'loyalty_points'.tr,
                 )) : const SizedBox(),
                 SizedBox(width: Get.find<SplashController>().configModel!.loyaltyPointStatus == 1 ? Dimensions.paddingSizeLarge : 0),
@@ -173,7 +173,7 @@ class WebProfileWidget extends StatelessWidget {
                   );
                 }) : const SizedBox(),
 
-                isLoggedIn ? userController.userInfoModel!.socialId == null ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
+                isLoggedIn ? profileController.userInfoModel!.socialId == null ? ProfileButtonWidget(icon: Icons.lock, title: 'change_password'.tr, onTap: () {
                   Get.toNamed(RouteHelper.getResetPasswordRoute('', '', 'password-change'));
                 }) : const SizedBox() : const SizedBox(),
 
