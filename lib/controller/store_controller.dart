@@ -1,6 +1,6 @@
 import 'package:geolocator/geolocator.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';

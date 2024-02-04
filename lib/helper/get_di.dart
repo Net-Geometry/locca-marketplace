@@ -4,11 +4,15 @@ import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/category_controller.dart';
 import 'package:sixam_mart/controller/chat_controller.dart';
 import 'package:sixam_mart/controller/coupon_controller.dart';
 import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/category/controllers/category_controller.dart';
+import 'package:sixam_mart/features/item/domain/repositories/campaign_repository.dart';
+import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
+import 'package:sixam_mart/features/item/domain/services/campaign_service.dart';
+import 'package:sixam_mart/features/item/domain/services/campaign_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/onboarding_controller.dart';
@@ -25,7 +29,6 @@ import 'package:sixam_mart/data/repository/banner_repo.dart';
 import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
-import 'package:sixam_mart/data/repository/category_repo.dart';
 import 'package:sixam_mart/data/repository/coupon_repo.dart';
 import 'package:sixam_mart/data/repository/flash_sale_repo.dart';
 import 'package:sixam_mart/data/repository/language_repo.dart';
@@ -92,18 +95,18 @@ import 'package:get/get.dart';
 import '../data/repository/chat_repo.dart';
 
 Future<Map<String, Map<String, String>>> init() async {
-  // Core
+  /// Core
   final sharedPreferences = await SharedPreferences.getInstance();
   Get.lazyPut(() => sharedPreferences);
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
 
-  // Repository
+  /// Repository
   Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(() => OnBoardingRepo());
   Get.lazyPut(() => UserRepo(apiClient: Get.find()));
   Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
-  Get.lazyPut(() => CategoryRepo(apiClient: Get.find()));
+  //Get.lazyPut(() => CategoryRepo(apiClient: Get.find()));
   Get.lazyPut(() => StoreRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => WishListRepo(apiClient: Get.find()));
   Get.lazyPut(() => ItemRepo(apiClient: Get.find()));
@@ -118,45 +121,70 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CarSelectionRepo(apiClient: Get.find()));
   Get.lazyPut(() => FlashSaleRepo(apiClient: Get.find()));
 
-  ///interface
+  /// Repository interface
   CheckoutRepositoryInterface checkoutRepositoryInterface = CheckoutRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => checkoutRepositoryInterface);
-  CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
-  Get.lazyPut(() => checkoutServiceInterface);
+
   AuthRepositoryInterface authRepositoryInterface = AuthRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => authRepositoryInterface);
-  AuthServiceInterface authServiceInterface = AuthService(authRepositoryInterface: Get.find());
-  Get.lazyPut(() => authServiceInterface);
+
   DeliverymanRegistrationRepositoryInterface deliverymanRegistrationRepositoryInterface = DeliverymanRegistrationRepository(apiClient: Get.find());
   Get.lazyPut(() => deliverymanRegistrationRepositoryInterface);
-  DeliverymanRegistrationServiceInterface deliverymanRegistrationServiceInterface = DeliverymanRegistrationService(deliverymanRegistrationRepoInterface: Get.find(), authRepositoryInterface: Get.find());
-  Get.lazyPut(() => deliverymanRegistrationServiceInterface);
+
   StoreRegistrationRepositoryInterface storeRegistrationRepositoryInterface = StoreRegistrationRepository(apiClient: Get.find());
   Get.lazyPut(() => storeRegistrationRepositoryInterface);
-  StoreRegistrationServiceInterface storeRegistrationServiceInterface = StoreRegistrationService(deliverymanRegistrationRepositoryInterface: Get.find(), storeRegistrationRepoInterface: Get.find());
-  Get.lazyPut(() => storeRegistrationServiceInterface);
+
   ParcelRepositoryInterface parcelRepositoryInterface = ParcelRepository(apiClient: Get.find());
   Get.lazyPut(() => parcelRepositoryInterface);
-  ParcelServiceInterface parcelServiceInterface = ParcelService(parcelRepositoryInterface: Get.find(), checkoutRepositoryInterface: Get.find());
-  Get.lazyPut(() => parcelServiceInterface);
+
   AddressRepositoryInterface addressRepositoryInterface = AddressRepository(apiClient: Get.find());
   Get.lazyPut(() => addressRepositoryInterface);
-  AddressServiceInterface addressServiceInterface = AddressService(addressRepoInterface: Get.find());
-  Get.lazyPut(() => addressServiceInterface);
+
   LocationRepositoryInterface locationRepositoryInterface = LocationRepository(apiClient: Get.find());
   Get.lazyPut(() => locationRepositoryInterface);
-  LocationServiceInterface locationServiceInterface = LocationService(locationRepoInterface: Get.find());
-  Get.lazyPut(() => locationServiceInterface);
+
   OrderRepositoryInterface orderRepositoryInterface = OrderRepository(apiClient: Get.find());
   Get.lazyPut(() => orderRepositoryInterface);
-  OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());
-  Get.lazyPut(() => orderServiceInterface);
+
   PaymentRepositoryInterface paymentRepositoryInterface = PaymentRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => paymentRepositoryInterface);
+
+  CampaignRepositoryInterface campaignRepositoryInterface = CampaignRepository(apiClient: Get.find());
+  Get.lazyPut(() => campaignRepositoryInterface);
+
+
+  /// Service Interface
+  CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
+  Get.lazyPut(() => checkoutServiceInterface);
+
+  AuthServiceInterface authServiceInterface = AuthService(authRepositoryInterface: Get.find());
+  Get.lazyPut(() => authServiceInterface);
+
+  DeliverymanRegistrationServiceInterface deliverymanRegistrationServiceInterface = DeliverymanRegistrationService(deliverymanRegistrationRepoInterface: Get.find(), authRepositoryInterface: Get.find());
+  Get.lazyPut(() => deliverymanRegistrationServiceInterface);
+
+  StoreRegistrationServiceInterface storeRegistrationServiceInterface = StoreRegistrationService(deliverymanRegistrationRepositoryInterface: Get.find(), storeRegistrationRepoInterface: Get.find());
+  Get.lazyPut(() => storeRegistrationServiceInterface);
+
+  ParcelServiceInterface parcelServiceInterface = ParcelService(parcelRepositoryInterface: Get.find(), checkoutRepositoryInterface: Get.find());
+  Get.lazyPut(() => parcelServiceInterface);
+
+  AddressServiceInterface addressServiceInterface = AddressService(addressRepoInterface: Get.find());
+  Get.lazyPut(() => addressServiceInterface);
+
+  LocationServiceInterface locationServiceInterface = LocationService(locationRepoInterface: Get.find());
+  Get.lazyPut(() => locationServiceInterface);
+
+  OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());
+  Get.lazyPut(() => orderServiceInterface);
+
   PaymentServiceInterface paymentServiceInterface = PaymentService(paymentRepositoryInterface: Get.find());
   Get.lazyPut(() => paymentServiceInterface);
 
-  // Controller
+  CampaignServiceInterface campaignServiceInterface = CampaignService(campaignRepositoryInterface: Get.find());
+  Get.lazyPut(() => campaignServiceInterface);
+
+  /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => AddressController(addressServiceInterface: Get.find()));
@@ -168,7 +196,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => LocationController(locationServiceInterface: Get.find()));
   Get.lazyPut(() => UserController(userRepo: Get.find()));
   Get.lazyPut(() => BannerController(bannerRepo: Get.find()));
-  Get.lazyPut(() => CategoryController(categoryRepo: Get.find()));
+  Get.lazyPut(() => CategoryController(categoryServiceInterface: Get.find()));
   Get.lazyPut(() => ItemController(itemRepo: Get.find()));
   Get.lazyPut(() => CartController(cartRepo: Get.find()));
   Get.lazyPut(() => StoreController(storeRepo: Get.find()));
@@ -188,7 +216,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CheckoutController(checkoutServiceInterface: Get.find()));
   Get.lazyPut(() => PaymentController(paymentServiceInterface: Get.find()));
 
-  // Retrieving localized data
+  /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
   for(LanguageModel languageModel in AppConstants.languages) {
     String jsonStringValues =  await rootBundle.loadString('assets/language/${languageModel.languageCode}.json');

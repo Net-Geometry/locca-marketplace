@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/category_controller.dart';
+import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
