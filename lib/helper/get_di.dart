@@ -30,6 +30,11 @@ import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_re
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service.dart';
 import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service_interface.dart';
+import 'package:sixam_mart/features/html/controllers/html_controller.dart';
+import 'package:sixam_mart/features/html/domain/repositories/html_repository.dart';
+import 'package:sixam_mart/features/html/domain/repositories/html_repository_interface.dart';
+import 'package:sixam_mart/features/html/domain/services/html_service.dart';
+import 'package:sixam_mart/features/html/domain/services/html_service_interface.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service.dart';
@@ -182,6 +187,9 @@ Future<Map<String, Map<String, String>>> init() async {
   BannerRepositoryInterface bannerRepositoryInterface = BannerRepository(apiClient: Get.find());
   Get.lazyPut(() => bannerRepositoryInterface);
 
+  HtmlRepositoryInterface htmlRepositoryInterface = HtmlRepository(apiClient: Get.find());
+  Get.lazyPut(() => htmlRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -229,6 +237,9 @@ Future<Map<String, Map<String, String>>> init() async {
   BannerServiceInterface bannerServiceInterface = BannerService(bannerRepositoryInterface: Get.find());
   Get.lazyPut(() => bannerServiceInterface);
 
+  HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
+  Get.lazyPut(() => htmlServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -260,6 +271,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => FlashSaleController(flashSaleServiceInterface: Get.find()));
   Get.lazyPut(() => CheckoutController(checkoutServiceInterface: Get.find()));
   Get.lazyPut(() => PaymentController(paymentServiceInterface: Get.find()));
+  Get.lazyPut(() => HtmlController(htmlServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};

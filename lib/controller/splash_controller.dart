@@ -28,7 +28,7 @@ class SplashController extends GetxController implements GetxService {
   List<ModuleModel>? _moduleList;
   int _moduleIndex = 0;
   Map<String, dynamic>? _data = {};
-  String? _htmlText;
+  //String? _htmlText;
   bool _isLoading = false;
   int _selectedModuleIndex = 0;
   LandingModel? _landingModel;
@@ -44,7 +44,7 @@ class SplashController extends GetxController implements GetxService {
   ModuleModel? get cacheModule => _cacheModule;
   int get moduleIndex => _moduleIndex;
   List<ModuleModel>? get moduleList => _moduleList;
-  String? get htmlText => _htmlText;
+  //String? get htmlText => _htmlText;
   bool get isLoading => _isLoading;
   int get selectedModuleIndex => _selectedModuleIndex;
   LandingModel? get landingModel => _landingModel;
@@ -199,7 +199,7 @@ class SplashController extends GetxController implements GetxService {
     splashRepo.setCacheModule(null);
   }
 
-  Future<void> getHtmlText(HtmlType htmlType) async {
+/*  Future<void> getHtmlText(HtmlType htmlType) async {
     _htmlText = null;
     Response response = await splashRepo.getHtmlText(htmlType);
     if (response.statusCode == 200) {
@@ -218,7 +218,7 @@ class SplashController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
-  }
+  }*/
 
   Future<bool> subscribeMail(String email) async {
     _isLoading = true;

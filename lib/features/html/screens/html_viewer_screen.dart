@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:flutter_widget_from_html/flutter_widget_from_html.dart';
-import 'package:sixam_mart/controller/splash_controller.dart';
+import 'package:sixam_mart/features/html/controllers/html_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/html_type.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -27,10 +27,8 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
   void initState() {
     super.initState();
 
-    Get.find<SplashController>().getHtmlText(widget.htmlType);
+    Get.find<HtmlController>().getHtmlText(widget.htmlType);
   }
-
-
 
   @override
   Widget build(BuildContext context) {
@@ -41,9 +39,9 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
           : widget.htmlType == HtmlType.refund ? 'refund_policy'.tr :  widget.htmlType == HtmlType.cancellation
           ? 'cancellation_policy'.tr : 'no_data_found'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: GetBuilder<SplashController>(builder: (splashController) {
+      body: GetBuilder<HtmlController>(builder: (htmlController) {
         return Center(
-          child: splashController.htmlText != null ? SingleChildScrollView(
+          child: htmlController.htmlText != null ? SingleChildScrollView(
             physics: const BouncingScrollPhysics(),
             child: Column(
               children: [
@@ -59,14 +57,14 @@ class _HtmlViewerScreenState extends State<HtmlViewerScreen> {
                   padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                   child: Column(mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                    (splashController.htmlText!.contains('<ol>') || splashController.htmlText!.contains('<ul>')) ? HtmlWidget(
-                      splashController.htmlText ?? '',
+                    (htmlController.htmlText!.contains('<ol>') || htmlController.htmlText!.contains('<ul>')) ? HtmlWidget(
+                      htmlController.htmlText ?? '',
                       key: Key(widget.htmlType.toString()),
                       onTapUrl: (String url) {
                         return launchUrlString(url, mode: LaunchMode.externalApplication);
                       },
                     ) : SelectableHtml(
-                      data: splashController.htmlText, shrinkWrap: true,
+                      data: htmlController.htmlText, shrinkWrap: true,
                       onLinkTap: (String? url, RenderContext context, Map<String, String> attributes, element) {
                         if(url!.startsWith('www.')) {
                           url = 'https://$url';

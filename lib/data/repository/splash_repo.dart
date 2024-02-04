@@ -135,7 +135,7 @@ class SplashRepo {
     return module;
   }
 
-  Future<Response> getHtmlText(HtmlType htmlType) async {
+/*  Future<Response> getHtmlText(HtmlType htmlType) async {
     return await apiClient.getData(
       htmlType == HtmlType.termsAndCondition ? AppConstants.termsAndConditionUri
         : htmlType == HtmlType.privacyPolicy ? AppConstants.privacyPolicyUri : htmlType == HtmlType.aboutUs
@@ -147,7 +147,7 @@ class SplashRepo {
         AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode,
       },
     );
-  }
+  }*/
 
   Future<Response> subscribeEmail(String email) async {
     return await apiClient.postData(AppConstants.subscriptionUri, {'email': email});
