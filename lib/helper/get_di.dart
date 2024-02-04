@@ -1,10 +1,14 @@
 import 'dart:convert';
-import 'package:sixam_mart/controller/banner_controller.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
+import 'package:sixam_mart/features/banner/domain/repositories/banner_repository.dart';
+import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
+import 'package:sixam_mart/features/banner/domain/services/banner_service.dart';
+import 'package:sixam_mart/features/banner/domain/services/banner_service_interface.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/domain/repositories/chat_repository.dart';
@@ -41,7 +45,6 @@ import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
-import 'package:sixam_mart/data/repository/banner_repo.dart';
 import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
@@ -117,7 +120,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => LanguageRepo());
   Get.lazyPut(() => OnBoardingRepo());
   Get.lazyPut(() => UserRepo(apiClient: Get.find()));
-  Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
+  //Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
   //Get.lazyPut(() => CategoryRepo(apiClient: Get.find()));
   Get.lazyPut(() => StoreRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   //Get.lazyPut(() => WishListRepo(apiClient: Get.find()));
@@ -176,6 +179,9 @@ Future<Map<String, Map<String, String>>> init() async {
   FlashSaleRepositoryInterface flashSaleRepositoryInterface = FlashSaleRepository(apiClient: Get.find());
   Get.lazyPut(() => flashSaleRepositoryInterface);
 
+  BannerRepositoryInterface bannerRepositoryInterface = BannerRepository(apiClient: Get.find());
+  Get.lazyPut(() => bannerRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -220,6 +226,9 @@ Future<Map<String, Map<String, String>>> init() async {
   FlashSaleServiceInterface flashSaleServiceInterface = FlashSaleService(flashSaleRepositoryInterface: Get.find());
   Get.lazyPut(() => flashSaleServiceInterface);
 
+  BannerServiceInterface bannerServiceInterface = BannerService(bannerRepositoryInterface: Get.find());
+  Get.lazyPut(() => bannerServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -231,7 +240,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => StoreRegistrationController(storeRegistrationServiceInterface: Get.find()));
   Get.lazyPut(() => LocationController(locationServiceInterface: Get.find()));
   Get.lazyPut(() => UserController(userRepo: Get.find()));
-  Get.lazyPut(() => BannerController(bannerRepo: Get.find()));
+  Get.lazyPut(() => BannerController(bannerServiceInterface: Get.find()));
   Get.lazyPut(() => CategoryController(categoryServiceInterface: Get.find()));
   Get.lazyPut(() => ItemController(itemRepo: Get.find()));
   Get.lazyPut(() => CartController(cartRepo: Get.find()));

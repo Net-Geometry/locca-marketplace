@@ -1,5 +1,5 @@
 import 'package:carousel_slider/carousel_slider.dart';
-import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/util/dimensions.dart';

@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:sixam_mart/controller/banner_controller.dart';
+import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
