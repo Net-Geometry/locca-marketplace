@@ -9,13 +9,11 @@ class LanguageRepository implements LanguageRepositoryInterface {
 
   @override
   Future add(value) {
-    // TODO: implement add
     throw UnimplementedError();
   }
 
   @override
   Future delete(int? id) {
-    // TODO: implement delete
     throw UnimplementedError();
   }
 

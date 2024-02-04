@@ -1,7 +1,7 @@
 import 'package:just_the_tooltip/just_the_tooltip.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/coupon_controller.dart';
+import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';

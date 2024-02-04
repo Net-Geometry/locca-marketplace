@@ -3,13 +3,11 @@ import 'package:sixam_mart/features/onboard/domain/repository/onboard_repository
 class OnboardRepository implements OnboardRepositoryInterface {
   @override
   Future add(value) {
-    // TODO: implement add
     throw UnimplementedError();
   }
 
   @override
   Future delete(int? id) {
-    // TODO: implement delete
     throw UnimplementedError();
   }
 

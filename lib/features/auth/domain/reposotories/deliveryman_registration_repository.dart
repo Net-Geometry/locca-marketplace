@@ -14,7 +14,6 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
 
   @override
   Future add(value) {
-    // TODO: implement add
     throw UnimplementedError();
   }
 
@@ -26,7 +25,6 @@ class DeliverymanRegistrationRepository implements DeliverymanRegistrationReposi
 
   @override
   Future delete(int? id) {
-    // TODO: implement delete
     throw UnimplementedError();
   }
 
