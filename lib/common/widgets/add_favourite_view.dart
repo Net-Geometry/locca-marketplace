@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -15,13 +15,13 @@ class AddFavouriteView extends StatelessWidget {
   Widget build(BuildContext context) {
     return Positioned(
       top: top, right: right, left: left,
-      child: GetBuilder<WishListController>(builder: (wishController) {
-        bool isWished = wishController.wishItemIdList.contains(item.id);
+      child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+        bool isWished = favouriteController.wishItemIdList.contains(item.id);
         return InkWell(
           onTap: () {
             if(AuthHelper.isLoggedIn()) {
-              isWished ? wishController.removeFromWishList(item.id, false)
-                  : wishController.addToWishList(item, null, false);
+              isWished ? favouriteController.removeFromFavouriteList(item.id, false)
+                  : favouriteController.addToFavouriteList(item, null, false);
             }else {
               showCustomSnackBar('you_are_not_logged_in'.tr);
             }

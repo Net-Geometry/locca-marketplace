@@ -7,7 +7,7 @@ import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.d
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -279,13 +279,13 @@ class BestStoreNearbyView extends StatelessWidget {
                               top: 40,
                               left: Get.find<LocalizationController>().isLtr ? null : 15,
                               right: Get.find<LocalizationController>().isLtr ? 15 : null,
-                              child: GetBuilder<WishListController>(builder: (wishController) {
-                                bool isWished = wishController.wishStoreIdList.contains(storeList[index].id);
+                              child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+                                bool isWished = favouriteController.wishStoreIdList.contains(storeList[index].id);
                                 return InkWell(
                                   onTap: () {
                                     if(AuthHelper.isLoggedIn()) {
-                                      isWished ? wishController.removeFromWishList(storeList[index].id, true)
-                                          : wishController.addToWishList(null, storeList[index], true);
+                                      isWished ? favouriteController.removeFromFavouriteList(storeList[index].id, true)
+                                          : favouriteController.addToFavouriteList(null, storeList[index], true);
                                     }else {
                                       showCustomSnackBar('you_are_not_logged_in'.tr);
                                     }

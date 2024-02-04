@@ -67,19 +67,16 @@ class VerificationRepository implements VerificationRepositoryInterface{
 
   @override
   Future get(String? id) {
-    // TODO: implement get
     throw UnimplementedError();
   }
 
   @override
   Future getList({int? offset}) {
-    // TODO: implement getList
     throw UnimplementedError();
   }
 
   @override
   Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
     throw UnimplementedError();
   }
 

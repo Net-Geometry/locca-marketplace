@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -81,22 +81,22 @@ class ItemTitleViewWidget extends StatelessWidget {
                 color: Theme.of(context).primaryColor.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               ),
-              child: GetBuilder<WishListController>(
-                  builder: (wishController) {
+              child: GetBuilder<FavouriteController>(
+                  builder: (favouriteController) {
                     return InkWell(
                       onTap: () {
                         if(AuthHelper.isLoggedIn()){
-                          if(wishController.wishItemIdList.contains(itemController.item!.id)) {
-                            wishController.removeFromWishList(itemController.item!.id, false);
+                          if(favouriteController.wishItemIdList.contains(itemController.item!.id)) {
+                            favouriteController.removeFromFavouriteList(itemController.item!.id, false);
                           }else {
-                            wishController.addToWishList(itemController.item, null, false);
+                            favouriteController.addToFavouriteList(itemController.item, null, false);
                           }
                         }else {
                           showCustomSnackBar('you_are_not_logged_in'.tr);
                         }
                       },
                       child: Icon(
-                        wishController.wishItemIdList.contains(itemController.item!.id) ? Icons.favorite : Icons.favorite_border, size: 25,
+                        favouriteController.wishItemIdList.contains(itemController.item!.id) ? Icons.favorite : Icons.favorite_border, size: 25,
                         color: Theme.of(context).primaryColor,
                       ),
                     );
@@ -180,12 +180,12 @@ class ItemTitleViewWidget extends StatelessWidget {
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               )),
 
-              item!.availableTimeStarts != null ? const SizedBox() : GetBuilder<WishListController>(
-                  builder: (wishController) {
+              item!.availableTimeStarts != null ? const SizedBox() : GetBuilder<FavouriteController>(
+                  builder: (favouriteController) {
                     return Row(
                       children: [
                         // Text(
-                        //   wishController.localWishes.contains(item.id) ? (item.wishlistCount+1).toString() : wishController.localRemovedWishes
+                        //   favouriteController.localWishes.contains(item.id) ? (item.wishlistCount+1).toString() : favouriteController.localRemovedWishes
                         //       .contains(item.id) ? (item.wishlistCount-1).toString() : item.wishlistCount.toString(),
                         //   style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.FONT_SIZE_EXTRA_LARGE),
                         // ),
@@ -194,18 +194,18 @@ class ItemTitleViewWidget extends StatelessWidget {
                         InkWell(
                           onTap: () {
                             if(isLoggedIn){
-                              if(wishController.wishItemIdList.contains(item!.id)) {
-                                wishController.removeFromWishList(item!.id, false);
+                              if(favouriteController.wishItemIdList.contains(item!.id)) {
+                                favouriteController.removeFromFavouriteList(item!.id, false);
                               }else {
-                                wishController.addToWishList(item, null, false);
+                                favouriteController.addToFavouriteList(item, null, false);
                               }
                             }else {
                               showCustomSnackBar('you_are_not_logged_in'.tr);
                             }
                           },
                           child: Icon(
-                            wishController.wishItemIdList.contains(item!.id) ? Icons.favorite : Icons.favorite_border, size: 25,
-                            color: wishController.wishItemIdList.contains(item!.id) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+                            favouriteController.wishItemIdList.contains(item!.id) ? Icons.favorite : Icons.favorite_border, size: 25,
+                            color: favouriteController.wishItemIdList.contains(item!.id) ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
                           ),
                         ),
                       ],

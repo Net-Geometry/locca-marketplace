@@ -4,7 +4,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -87,13 +87,13 @@ class StoreCardWithDistance extends StatelessWidget {
                       top: 15,
                       left: Get.find<LocalizationController>().isLtr ? null : 15,
                       right: Get.find<LocalizationController>().isLtr ? 15 : null,
-                      child: GetBuilder<WishListController>(builder: (wishController) {
-                        bool isWished = wishController.wishStoreIdList.contains(store.id);
+                      child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+                        bool isWished = favouriteController.wishStoreIdList.contains(store.id);
                         return InkWell(
                           onTap: () {
                             if(AuthHelper.isLoggedIn()) {
-                              isWished ? wishController.removeFromWishList(store.id, true)
-                                  : wishController.addToWishList(null, store, true);
+                              isWished ? favouriteController.removeFromFavouriteList(store.id, true)
+                                  : favouriteController.addToFavouriteList(null, store, true);
                             }else {
                               showCustomSnackBar('you_are_not_logged_in'.tr);
                             }

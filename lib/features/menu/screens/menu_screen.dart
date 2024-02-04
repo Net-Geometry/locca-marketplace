@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -248,7 +248,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           Get.find<UserController>().clearUserInfo();
                           Get.find<AuthController>().clearSharedData();
                           Get.find<AuthController>().socialLogout();
-                          Get.find<WishListController>().removeWishes();
+                          Get.find<FavouriteController>().removeFavourite();
                           if(ResponsiveHelper.isDesktop(context)){
                             Get.offAllNamed(RouteHelper.getInitialRoute());
                           }else{
@@ -256,7 +256,7 @@ class _MenuScreenState extends State<MenuScreen> {
                           }
                         }), useSafeArea: false);
                       }else {
-                        Get.find<WishListController>().removeWishes();
+                        Get.find<FavouriteController>().removeFavourite();
                         await Get.toNamed(RouteHelper.getSignInRoute(Get.currentRoute));
                         if(AuthHelper.isLoggedIn()) {
                           userController.getUserInfo();

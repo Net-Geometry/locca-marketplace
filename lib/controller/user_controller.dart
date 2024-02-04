@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
@@ -111,7 +111,7 @@ class UserController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       showCustomSnackBar('your_account_remove_successfully'.tr);
       Get.find<AuthController>().clearSharedData();
-      Get.find<WishListController>().removeWishes();
+      Get.find<FavouriteController>().removeFavourite();
       Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
 
     }else{

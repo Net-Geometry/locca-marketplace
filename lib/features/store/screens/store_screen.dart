@@ -6,10 +6,11 @@ import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
@@ -259,13 +260,13 @@ class _StoreScreenState extends State<StoreScreen> {
                                       ]),
                                     ])),
 
-                                    GetBuilder<WishListController>(builder: (wishController) {
-                                      bool isWished = wishController.wishStoreIdList.contains(store!.id);
+                                    GetBuilder<FavouriteController>(builder: (favouriteController) {
+                                      bool isWished = favouriteController.wishStoreIdList.contains(store!.id);
                                       return InkWell(
                                         onTap: () {
                                           if(AuthHelper.isLoggedIn()) {
-                                            isWished ? wishController.removeFromWishList(store!.id, true)
-                                                : wishController.addToWishList(null, store, true);
+                                            isWished ? favouriteController.removeFromFavouriteList(store!.id, true)
+                                                : favouriteController.addToFavouriteList(null, store, true);
                                           }else {
                                             showCustomSnackBar('you_are_not_logged_in'.tr);
                                           }

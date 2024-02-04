@@ -24,7 +24,6 @@ class PaymentRepository implements PaymentRepositoryInterface {
 
   @override
   Future get(String? id) {
-    // TODO: implement get
     throw UnimplementedError();
   }
 
@@ -58,7 +57,6 @@ class PaymentRepository implements PaymentRepositoryInterface {
 
   @override
   Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
     throw UnimplementedError();
   }
 

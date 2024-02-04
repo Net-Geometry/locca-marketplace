@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -77,13 +77,13 @@ class StoreCardWidget extends StatelessWidget {
                   isAvailable ? const SizedBox() : NotAvailableWidget(isStore: true, fontSize: Dimensions.fontSizeExtraSmall, isAllSideRound: false),
                   Positioned(
                     top: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall,
-                    child: GetBuilder<WishListController>(builder: (wishController) {
-                      bool isWished = wishController.wishStoreIdList.contains(store!.id);
+                    child: GetBuilder<FavouriteController>(builder: (favouriteController) {
+                      bool isWished = favouriteController.wishStoreIdList.contains(store!.id);
                       return InkWell(
                         onTap: () {
                           if(AuthHelper.isLoggedIn()) {
-                            isWished ? wishController.removeFromWishList(store!.id, true)
-                                : wishController.addToWishList(null, store!, true);
+                            isWished ? favouriteController.removeFromFavouriteList(store!.id, true)
+                                : favouriteController.addToFavouriteList(null, store!, true);
                           }else {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }

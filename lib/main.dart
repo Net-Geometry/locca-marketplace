@@ -9,7 +9,7 @@ import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
@@ -128,7 +128,7 @@ class _MyAppState extends State<MyApp> {
         if (AuthHelper.isLoggedIn()) {
           Get.find<AuthController>().updateToken();
           if(Get.find<SplashController>().module != null) {
-            await Get.find<WishListController>().getWishList();
+            await Get.find<FavouriteController>().getFavouriteList();
           }
         }
       }

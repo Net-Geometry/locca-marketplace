@@ -3,7 +3,7 @@ import 'package:sixam_mart/common/widgets/corner_banner/corner_discount_tag.dart
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -202,14 +202,14 @@ class ItemWidget extends StatelessWidget {
                       ),
                       padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                       child: Icon(Icons.add, color: Theme.of(context).cardColor, size: 12),
-                    ) : GetBuilder<WishListController>(builder: (wishController) {
-                      bool isWished = isStore ? wishController.wishStoreIdList.contains(store!.id)
-                          : wishController.wishItemIdList.contains(item!.id);
+                    ) : GetBuilder<FavouriteController>(builder: (favouriteController) {
+                      bool isWished = isStore ? favouriteController.wishStoreIdList.contains(store!.id)
+                          : favouriteController.wishItemIdList.contains(item!.id);
                       return InkWell(
-                        onTap: !wishController.isRemoving ? () {
+                        onTap: !favouriteController.isRemoving ? () {
                           if(AuthHelper.isLoggedIn()) {
-                            isWished ? wishController.removeFromWishList(isStore ? store!.id : item!.id, isStore)
-                                : wishController.addToWishList(item, store, isStore);
+                            isWished ? favouriteController.removeFromFavouriteList(isStore ? store!.id : item!.id, isStore)
+                                : favouriteController.addToFavouriteList(item, store, isStore);
                           }else {
                             showCustomSnackBar('you_are_not_logged_in'.tr);
                           }

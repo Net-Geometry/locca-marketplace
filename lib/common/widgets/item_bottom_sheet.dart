@@ -1,7 +1,7 @@
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/cart_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -232,12 +232,12 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
 
                           Column(mainAxisAlignment: MainAxisAlignment.spaceBetween, crossAxisAlignment: CrossAxisAlignment.end, children: [
 
-                            widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<WishListController>(builder: (wishList) {
+                            widget.isCampaign ? const SizedBox(height: 25) : GetBuilder<FavouriteController>(builder: (wishList) {
                               return InkWell(
                                 onTap: () {
                                   if(AuthHelper.isLoggedIn()) {
-                                    wishList.wishItemIdList.contains(widget.item!.id) ? wishList.removeFromWishList(widget.item!.id, false, getXSnackBar: true)
-                                        : wishList.addToWishList(widget.item, null, false, getXSnackBar: true);
+                                    wishList.wishItemIdList.contains(widget.item!.id) ? wishList.removeFromFavouriteList(widget.item!.id, false, getXSnackBar: true)
+                                        : wishList.addToFavouriteList(widget.item, null, false, getXSnackBar: true);
                                   }else {
                                     showCustomSnackBar('you_are_not_logged_in'.tr, getXSnackBar: true);
                                   }

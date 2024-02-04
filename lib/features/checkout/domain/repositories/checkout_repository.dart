@@ -91,7 +91,6 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
 
   @override
   Future get(String? id) {
-    // TODO: implement get
     throw UnimplementedError();
   }
 
@@ -112,7 +111,6 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
 
   @override
   Future update(Map<String, dynamic> body, int? id) {
-    // TODO: implement update
     throw UnimplementedError();
   }
 

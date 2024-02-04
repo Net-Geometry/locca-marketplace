@@ -1,7 +1,7 @@
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/model/response/menu_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
@@ -38,7 +38,7 @@ class MenuButtonWidget extends StatelessWidget {
               Get.find<AuthController>().clearSharedData();
               Get.find<AuthController>().socialLogout();
               Get.find<CartController>().clearCartList();
-              Get.find<WishListController>().removeWishes();
+              Get.find<FavouriteController>().removeFavourite();
               if(!ResponsiveHelper.isDesktop(context)) {
                 Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
               } else{
@@ -47,7 +47,7 @@ class MenuButtonWidget extends StatelessWidget {
             }), useSafeArea: false);
           }else {
             if (!ResponsiveHelper.isDesktop(context)) {
-              Get.find<WishListController>().removeWishes();
+              Get.find<FavouriteController>().removeFavourite();
               Get.toNamed(RouteHelper.getSignInRoute(RouteHelper.main));
             } else{
               Get.dialog(const SignInScreen(exitFromApp: true, backFromThis: true));

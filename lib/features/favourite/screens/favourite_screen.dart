@@ -1,5 +1,5 @@
 import 'package:sixam_mart/controller/splash_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -31,7 +31,7 @@ class FavouriteScreenState extends State<FavouriteScreen> with SingleTickerProvi
 
   void initCall(){
     if(AuthHelper.isLoggedIn()) {
-      Get.find<WishListController>().getWishList();
+      Get.find<FavouriteController>().getFavouriteList();
     }
   }
 

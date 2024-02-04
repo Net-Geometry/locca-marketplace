@@ -6,7 +6,7 @@ import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
-import 'package:sixam_mart/controller/wishlist_controller.dart';
+import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -135,7 +135,7 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           Get.find<AuthController>().clearSharedData();
           Get.find<CartController>().clearCartList();
           Get.find<AuthController>().socialLogout();
-          Get.find<WishListController>().removeWishes();
+          Get.find<FavouriteController>().removeFavourite();
           if(ResponsiveHelper.isDesktop(Get.context)) {
             Get.offAllNamed(RouteHelper.getInitialRoute());
           }else{
@@ -143,7 +143,7 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           }
         }), useSafeArea: false);
       }else {
-        Get.find<WishListController>().removeWishes();
+        Get.find<FavouriteController>().removeFavourite();
         if(ResponsiveHelper.isDesktop(context)){
           Get.dialog(const SignInScreen(exitFromApp: false, backFromThis: false));
         }else{
