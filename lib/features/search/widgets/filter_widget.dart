@@ -1,5 +1,4 @@
-
-import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -23,7 +22,7 @@ class FilterWidget extends StatelessWidget {
       child: Container(
         width: 600,
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-        child: GetBuilder<SearchingController>(builder: (searchController) {
+        child: GetBuilder<search.SearchController>(builder: (searchController) {
           return SingleChildScrollView(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
 

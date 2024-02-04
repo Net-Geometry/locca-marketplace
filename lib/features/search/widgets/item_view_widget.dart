@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
@@ -14,7 +14,7 @@ class ItemViewWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: GetBuilder<SearchingController>(builder: (searchController) {
+      body: GetBuilder<search.SearchController>(builder: (searchController) {
         return SingleChildScrollView(
           child: FooterView(
             child: SizedBox(

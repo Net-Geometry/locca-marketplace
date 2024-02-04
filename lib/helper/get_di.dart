@@ -47,7 +47,6 @@ import 'package:sixam_mart/features/location/controllers/location_controller.dar
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
-import 'package:sixam_mart/controller/search_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/controller/wallet_controller.dart';
@@ -58,7 +57,6 @@ import 'package:sixam_mart/data/repository/language_repo.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
-import 'package:sixam_mart/data/repository/search_repo.dart';
 import 'package:sixam_mart/data/repository/splash_repo.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/repository/wallet_repo.dart';
@@ -121,6 +119,11 @@ import 'package:sixam_mart/features/profile/domain/repositories/profile_reposito
 import 'package:sixam_mart/features/profile/domain/repositories/profile_repository_interface.dart';
 import 'package:sixam_mart/features/profile/domain/services/profile_service.dart';
 import 'package:sixam_mart/features/profile/domain/services/profile_service_interface.dart';
+import 'package:sixam_mart/features/search/controllers/search_controller.dart';
+import 'package:sixam_mart/features/search/domain/repositories/search_repository.dart';
+import 'package:sixam_mart/features/search/domain/repositories/search_repository_interface.dart';
+import 'package:sixam_mart/features/search/domain/services/search_service.dart';
+import 'package:sixam_mart/features/search/domain/services/search_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:flutter/services.dart';
@@ -144,7 +147,7 @@ Future<Map<String, Map<String, String>>> init() async {
   //Get.lazyPut(() => WishListRepo(apiClient: Get.find()));
   Get.lazyPut(() => ItemRepo(apiClient: Get.find()));
   Get.lazyPut(() => CartRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  Get.lazyPut(() => SearchRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+  //Get.lazyPut(() => SearchRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => CouponRepo(apiClient: Get.find()));
   //Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CampaignRepo(apiClient: Get.find()));
@@ -215,6 +218,9 @@ Future<Map<String, Map<String, String>>> init() async {
   ProfileRepositoryInterface profileRepositoryInterface = ProfileRepository(apiClient: Get.find());
   Get.lazyPut(() => profileRepositoryInterface);
 
+  SearchRepositoryInterface searchRepositoryInterface = SearchRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => searchRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -277,6 +283,9 @@ Future<Map<String, Map<String, String>>> init() async {
   ProfileServiceInterface profileServiceInterface = ProfileService(profileRepositoryInterface: Get.find());
   Get.lazyPut(() => profileServiceInterface);
 
+  SearchServiceInterface searchServiceInterface = SearchService(searchRepositoryInterface: Get.find());
+  Get.lazyPut(() => searchServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -294,7 +303,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CartController(cartRepo: Get.find()));
   Get.lazyPut(() => StoreController(storeRepo: Get.find()));
   Get.lazyPut(() => FavouriteController(favouriteServiceInterface: Get.find()));
-  Get.lazyPut(() => SearchingController(searchRepo: Get.find()));
+  Get.lazyPut(() => SearchController(searchServiceInterface: Get.find()));
   Get.lazyPut(() => CouponController(couponServiceInterface: Get.find()));
   Get.lazyPut(() => OrderController(orderServiceInterface: Get.find()));
   Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));

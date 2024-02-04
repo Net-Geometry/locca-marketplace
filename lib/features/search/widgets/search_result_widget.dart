@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -34,7 +34,7 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
   Widget build(BuildContext context) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-      GetBuilder<SearchingController>(builder: (searchController) {
+      GetBuilder<search.SearchController>(builder: (searchController) {
         bool isNull = true;
         int length = 0;
         if(searchController.isStore) {
@@ -63,14 +63,14 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
             ( ResponsiveHelper.isMobile(context)  && widget.searchText.isNotEmpty) ? InkWell(
               onTap: () {
                 List<double?> prices = [];
-                if(!Get.find<SearchingController>().isStore) {
-                  for (var product in Get.find<SearchingController>().allItemList!) {
+                if(!Get.find<search.SearchController>().isStore) {
+                  for (var product in Get.find<search.SearchController>().allItemList!) {
                     prices.add(product.price);
                   }
                   prices.sort();
                 }
                 double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
-                Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchingController>().isStore));
+                Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<search.SearchController>().isStore));
               },
               child: const Icon(Icons.filter_list),
             ) : const SizedBox(),
@@ -102,8 +102,8 @@ class SearchResultWidgetState extends State<SearchResultWidget> with TickerProvi
       Expanded(child: NotificationListener(
         onNotification: (dynamic scrollNotification) {
           if (scrollNotification is ScrollEndNotification) {
-            Get.find<SearchingController>().setStore(_tabController!.index == 1);
-            Get.find<SearchingController>().searchData(widget.searchText, false);
+            Get.find<search.SearchController>().setStore(_tabController!.index == 1);
+            Get.find<search.SearchController>().searchData(widget.searchText, false);
           }
           return false;
         },

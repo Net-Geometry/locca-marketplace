@@ -1,10 +1,11 @@
 import 'package:sixam_mart/controller/cart_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
-import 'package:sixam_mart/controller/search_controller.dart';
+import 'package:sixam_mart/features/search/controllers/search_controller.dart' as search;
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -18,8 +19,6 @@ import 'package:sixam_mart/features/search/widgets/search_result_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/store/widgets/bottom_cart_widget.dart';
-
-import '../../../util/images.dart';
 
 class SearchScreen extends StatefulWidget {
   final String? queryText;
@@ -41,9 +40,9 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     _isLoggedIn = AuthHelper.isLoggedIn();
     if(_isLoggedIn) {
-      Get.find<SearchingController>().getSuggestedItems();
+      Get.find<search.SearchController>().getSuggestedItems();
     }
-    Get.find<SearchingController>().getHistoryList();
+    Get.find<search.SearchController>().getHistoryList();
     if(widget.queryText!.isNotEmpty) {
       _actionSearch(true, widget.queryText, true);
     }
@@ -54,10 +53,10 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     return PopScope(
       canPop: true,
       onPopInvoked: (didPop) async {
-        if(Get.find<SearchingController>().isSearchMode) {
+        if(Get.find<search.SearchController>().isSearchMode) {
           return;
         }else {
-          Get.find<SearchingController>().setSearchMode(true);
+          Get.find<search.SearchController>().setSearchMode(true);
         }
       },
       child: Scaffold(
@@ -65,7 +64,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
         endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
         body: SafeArea(child: Padding(
           padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-          child: GetBuilder<SearchingController>(builder: (searchController) {
+          child: GetBuilder<search.SearchController>(builder: (searchController) {
             _searchController.text = searchController.searchText!;
             return Column(children: [
               ResponsiveHelper.isDesktop(context) ? Container(
@@ -79,7 +78,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                       Text('search_items_and_stores'.tr, style: robotoMedium),
                       const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                      SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<SearchingController>(builder: (searchController) {
+                      SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<search.SearchController>(builder: (searchController) {
                         _searchController.text = searchController.searchHomeText!;
                         return SearchFieldWidget(
                           controller: _searchController,
@@ -208,7 +207,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                 onTap: () => searchController.searchData(searchController.historyList[index], false),
                                 child: Row(
                                   children: [
-                                    Text(searchController.historyList[index]!, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis),
+                                    Text(searchController.historyList[index], style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis),
                                     InkWell(
                                       onTap: () => searchController.removeHistory(index),
                                       child: Padding(
@@ -227,7 +226,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                                   child: Padding(
                                     padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall),
                                     child: Text(
-                                      searchController.historyList[index]!,
+                                      searchController.historyList[index],
                                       style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
                                       maxLines: 1, overflow: TextOverflow.ellipsis,
                                     ),
@@ -316,23 +315,23 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
   }
 
   void _actionSearch(bool isSubmit, String? queryText, bool fromHome) {
-    if(Get.find<SearchingController>().isSearchMode || isSubmit) {
+    if(Get.find<search.SearchController>().isSearchMode || isSubmit) {
       if(queryText!.isNotEmpty) {
-        Get.find<SearchingController>().searchData(queryText, fromHome);
+        Get.find<search.SearchController>().searchData(queryText, fromHome);
       }else {
         showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
             ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr);
       }
     }else {
       List<double?> prices = [];
-      if(!Get.find<SearchingController>().isStore) {
-        for (var product in Get.find<SearchingController>().allItemList!) {
+      if(!Get.find<search.SearchController>().isStore) {
+        for (var product in Get.find<search.SearchController>().allItemList!) {
           prices.add(product.price);
         }
         prices.sort();
       }
       double? maxValue = prices.isNotEmpty ? prices[prices.length-1] : 1000;
-      Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<SearchingController>().isStore));
+      Get.dialog(FilterWidget(maxValue: maxValue, isStore: Get.find<search.SearchController>().isStore));
     }
   }
 }
