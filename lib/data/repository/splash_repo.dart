@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';

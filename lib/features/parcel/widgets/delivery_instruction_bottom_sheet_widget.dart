@@ -18,7 +18,7 @@ class _DeliveryInstructionBottomSheetWidgetState extends State<DeliveryInstructi
   @override
   void initState() {
     Get.find<ParcelController>().getParcelInstruction();
-    Get.find<ParcelController>().setInstructionSelectedIndex(Get.find<ParcelController>().selectedIndexNote ?? -1, notify: false);
+    Get.find<ParcelController>().setInstructionselectedLanguageIndex(Get.find<ParcelController>().selectedLanguageIndexNote ?? -1, notify: false);
     Get.find<ParcelController>().setCustomNoteController(Get.find<ParcelController>().customNote ?? '', notify: false);
     super.initState();
   }
@@ -73,9 +73,9 @@ class _DeliveryInstructionBottomSheetWidgetState extends State<DeliveryInstructi
                     padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
                     child: InkWell(
                       onTap: () {
-                        parcelController.setInstructionSelectedIndex(index);
+                        parcelController.setInstructionselectedLanguageIndex(index);
                       },
-                      child: SelectedCardWidget(title: parcelController.parcelInstructionList![index].instruction!, isSelect: parcelController.instructionSelectedIndex == index),
+                      child: SelectedCardWidget(title: parcelController.parcelInstructionList![index].instruction!, isSelect: parcelController.instructionselectedLanguageIndex == index),
                     ),
                   );
                 },
@@ -103,9 +103,9 @@ class _DeliveryInstructionBottomSheetWidgetState extends State<DeliveryInstructi
               const SizedBox(height: Dimensions.paddingSizeDefault),
 
               CustomButton(
-                onPressed: (parcelController.instructionSelectedIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
+                onPressed: (parcelController.instructionselectedLanguageIndex != -1 || parcelController.customNoteController.text.isNotEmpty) ? () {
 
-                  parcelController.setSelectedIndex(null);
+                  parcelController.setselectedLanguageIndex(null);
                   parcelController.setCustomNote(null);
                   Get.back();
 

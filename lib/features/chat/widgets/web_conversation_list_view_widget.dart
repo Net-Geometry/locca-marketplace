@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/controller/user_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -87,7 +87,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
 
                   Container(
                     decoration: BoxDecoration(
-                      color: (widget.chatController.selectedIndex == index && widget.chatController.type == type) ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                      color: (widget.chatController.selectedLanguageIndex == index && widget.chatController.type == type) ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     ),
                     child: CustomInkWell(
@@ -138,7 +138,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                             ),
                           );
 
-                          widget.chatController.setSelectedIndex(index);
+                          widget.chatController.setselectedLanguageIndex(index);
 
                         }
 

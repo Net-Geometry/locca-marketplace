@@ -79,7 +79,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               Padding(
                 padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                 child: Row(children: [
-                  onBoardingController.selectedIndex == 2 ? const SizedBox() : Expanded(
+                  onBoardingController.selectedLanguageIndex == 2 ? const SizedBox() : Expanded(
                     child: CustomButton(
                       transparent: true,
                       onPressed: () {
@@ -91,9 +91,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   ),
                   Expanded(
                     child: CustomButton(
-                      buttonText: onBoardingController.selectedIndex != 2 ? 'next'.tr : 'get_started'.tr,
+                      buttonText: onBoardingController.selectedLanguageIndex != 2 ? 'next'.tr : 'get_started'.tr,
                       onPressed: () {
-                        if(onBoardingController.selectedIndex != 2) {
+                        if(onBoardingController.selectedLanguageIndex != 2) {
                           _pageController.nextPage(duration: const Duration(seconds: 1), curve: Curves.ease);
                         }else {
                           Get.find<SplashController>().disableIntro();
@@ -122,8 +122,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           height: 7,
           margin: const EdgeInsets.only(right: 10),
           decoration: BoxDecoration(
-            color: i == onBoardingController.selectedIndex ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
-            borderRadius: i == onBoardingController.selectedIndex ? BorderRadius.circular(50) : BorderRadius.circular(25),
+            color: i == onBoardingController.selectedLanguageIndex ? Theme.of(context).primaryColor : Theme.of(context).disabledColor,
+            borderRadius: i == onBoardingController.selectedLanguageIndex ? BorderRadius.circular(50) : BorderRadius.circular(25),
           ),
         ),
       );

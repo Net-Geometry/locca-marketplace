@@ -8,13 +8,13 @@ class OnBoardingController extends GetxController implements GetxService {
   OnBoardingController({required this.onboardingRepo});
 
   List<OnBoardingModel> _onBoardingList = [];
-  int _selectedIndex = 0;
+  int _selectedLanguageIndex = 0;
 
   List<OnBoardingModel> get onBoardingList => _onBoardingList;
-  int get selectedIndex => _selectedIndex;
+  int get selectedLanguageIndex => _selectedLanguageIndex;
 
   void changeSelectIndex(int index) {
-    _selectedIndex = index;
+    _selectedLanguageIndex = index;
     update();
   }
 

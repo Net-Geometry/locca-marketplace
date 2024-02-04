@@ -1,5 +1,5 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/controller/splash_controller.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/arrow_icon_button.dart';
 import 'package:sixam_mart/helper/route_helper.dart';

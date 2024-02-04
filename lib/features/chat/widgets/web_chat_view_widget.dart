@@ -164,14 +164,14 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                     ),
                                   );
 
-                                  widget.chatController.setSelectedIndex(-1);
+                                  widget.chatController.setselectedLanguageIndex(-1);
                                 },
                                 child: Builder(
                                   builder: (context) {
                                     return Container(
                                       decoration: BoxDecoration(
                                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                        color: widget.chatController.selectedIndex == -1 ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                                        color: widget.chatController.selectedLanguageIndex == -1 ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
                                       ),
                                       margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
                                       child: Column(children: [

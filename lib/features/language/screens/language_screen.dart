@@ -8,7 +8,7 @@ import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
 import 'package:sixam_mart/features/language/widgets/language_widget.dart';
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -126,10 +126,10 @@ class LanguageSaveButton extends StatelessWidget {
           buttonText: 'save'.tr,
           margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           onPressed: () {
-            if(localizationController.languages.isNotEmpty && localizationController.selectedIndex != -1) {
+            if(localizationController.languages.isNotEmpty && localizationController.selectedLanguageIndex != -1) {
               localizationController.setLanguage(Locale(
-                AppConstants.languages[localizationController.selectedIndex].languageCode!,
-                AppConstants.languages[localizationController.selectedIndex].countryCode,
+                AppConstants.languages[localizationController.selectedLanguageIndex].languageCode!,
+                AppConstants.languages[localizationController.selectedLanguageIndex].countryCode,
               ));
               if (fromMenu!) {
                 Navigator.pop(context);

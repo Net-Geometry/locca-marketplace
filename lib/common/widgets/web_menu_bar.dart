@@ -2,7 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/common/widgets/hover/text_hover.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/theme_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
@@ -128,12 +128,12 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                         items: languageList,
                         child: Row(
                           children: [
-                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedIndex].imageUrl!)),
+                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl!)),
 
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Text(
-                                AppConstants.languages[localizationController.selectedIndex].languageName!,
+                                AppConstants.languages[localizationController.selectedLanguageIndex].languageName!,
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                               ),
                             ),

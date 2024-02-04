@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -51,7 +51,7 @@ class LanguageWidget extends StatelessWidget {
             ]),
           ),
 
-          localizationController.selectedIndex == index ? Positioned(
+          localizationController.selectedLanguageIndex == index ? Positioned(
             top: 0, right: 0,
             child: Icon(Icons.check_circle, color: Theme.of(context).primaryColor, size: 25),
           ) : const SizedBox(),

@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/localization_controller.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/data/model/response/language_model.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -29,7 +29,7 @@ class WebLanguageWidget extends StatelessWidget {
           color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           boxShadow: [BoxShadow(color: Colors.grey[Get.isDarkMode ? 800 : 200]!, blurRadius: 5, spreadRadius: 1)],
-          border: Border.all(color: localizationController.selectedIndex == index ? Theme.of(context).primaryColor : Colors.transparent)
+          border: Border.all(color: localizationController.selectedLanguageIndex == index ? Theme.of(context).primaryColor : Colors.transparent)
         ),
         child: Stack(children: [
           Center(
@@ -52,7 +52,7 @@ class WebLanguageWidget extends StatelessWidget {
             ]),
           ),
 
-          localizationController.selectedIndex == index ? Positioned(
+          localizationController.selectedLanguageIndex == index ? Positioned(
             top: 0, right: 0,
             child: Icon(Icons.check_circle, color: Theme.of(context).primaryColor, size: 25),
           ) : const SizedBox(),

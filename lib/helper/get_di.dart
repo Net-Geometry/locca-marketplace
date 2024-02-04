@@ -3,7 +3,6 @@ import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
@@ -39,6 +38,11 @@ import 'package:sixam_mart/features/item/domain/repositories/campaign_repository
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service_interface.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
+import 'package:sixam_mart/features/language/domain/repository/language_repository.dart';
+import 'package:sixam_mart/features/language/domain/repository/language_repository_interface.dart';
+import 'package:sixam_mart/features/language/domain/service/language_service.dart';
+import 'package:sixam_mart/features/language/domain/service/language_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/onboarding_controller.dart';
@@ -190,6 +194,9 @@ Future<Map<String, Map<String, String>>> init() async {
   HtmlRepositoryInterface htmlRepositoryInterface = HtmlRepository(apiClient: Get.find());
   Get.lazyPut(() => htmlRepositoryInterface);
 
+  LanguageRepositoryInterface languageRepositoryInterface = LanguageRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => languageRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -240,11 +247,14 @@ Future<Map<String, Map<String, String>>> init() async {
   HtmlServiceInterface htmlServiceInterface = HtmlService(htmlRepositoryInterface: Get.find());
   Get.lazyPut(() => htmlServiceInterface);
 
+  LanguageServiceInterface languageServiceInterface = LanguageService(languageRepositoryInterface: Get.find());
+  Get.lazyPut(() => languageServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => AddressController(addressServiceInterface: Get.find()));
-  Get.lazyPut(() => LocalizationController(sharedPreferences: Get.find(), apiClient: Get.find()));
+  Get.lazyPut(() => LocalizationController(languageServiceInterface: Get.find()));
   Get.lazyPut(() => OnBoardingController(onboardingRepo: Get.find()));
   Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
   Get.lazyPut(() => DeliverymanRegistrationController(deliverymanRegistrationServiceInterface: Get.find()));
