@@ -14,7 +14,7 @@ class MinMaxTimePickerWidget extends StatefulWidget {
 }
 
 class _MinMaxTimePickerWidgetState extends State<MinMaxTimePickerWidget> {
-  int selectedLanguageIndex = 10;
+  int selectedIndex = 10;
 
   @override
   Widget build(BuildContext context) {
@@ -34,7 +34,7 @@ class _MinMaxTimePickerWidgetState extends State<MinMaxTimePickerWidget> {
           autoPlayInterval: const Duration(seconds: 7),
           onPageChanged: (index, reason) {
             setState(() {
-              selectedLanguageIndex = index;
+              selectedIndex = index;
             });
             widget.onChanged(index);
           },
@@ -44,11 +44,11 @@ class _MinMaxTimePickerWidgetState extends State<MinMaxTimePickerWidget> {
         itemBuilder: (context, index, _) {
           return Container(
             decoration: BoxDecoration(
-              color: selectedLanguageIndex == index ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
+              color: selectedIndex == index ? Theme.of(context).primaryColor.withOpacity(0.1) : Colors.transparent,
             ),
             child: Center(child: Text(
               widget.times[index].toString(),
-              style: selectedLanguageIndex == index ? robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge) : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
+              style: selectedIndex == index ? robotoBold.copyWith(fontSize: Dimensions.fontSizeExtraLarge) : robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
             )),
           );
         },

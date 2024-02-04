@@ -51,7 +51,7 @@ class LanguageWidget extends StatelessWidget {
             ]),
           ),
 
-          localizationController.selectedLanguageIndex == index ? Positioned(
+          localizationController.selectedIndex == index ? Positioned(
             top: 0, right: 0,
             child: Icon(Icons.check_circle, color: Theme.of(context).primaryColor, size: 25),
           ) : const SizedBox(),

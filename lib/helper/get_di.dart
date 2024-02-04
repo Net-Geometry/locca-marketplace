@@ -44,7 +44,6 @@ import 'package:sixam_mart/features/language/domain/repository/language_reposito
 import 'package:sixam_mart/features/language/domain/service/language_service.dart';
 import 'package:sixam_mart/features/language/domain/service/language_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/controller/onboarding_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
 import 'package:sixam_mart/controller/store_controller.dart';
@@ -57,7 +56,6 @@ import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:sixam_mart/data/repository/language_repo.dart';
-import 'package:sixam_mart/data/repository/onboarding_repo.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/data/repository/store_repo.dart';
@@ -100,6 +98,11 @@ import 'package:sixam_mart/features/notification/domain/repository/notification_
 import 'package:sixam_mart/features/notification/domain/repository/notification_repository_interface.dart';
 import 'package:sixam_mart/features/notification/domain/service/notification_service.dart';
 import 'package:sixam_mart/features/notification/domain/service/notification_service_interface.dart';
+import 'package:sixam_mart/features/onboard/controllers/onboard_controller.dart';
+import 'package:sixam_mart/features/onboard/domain/repository/onboard_repository.dart';
+import 'package:sixam_mart/features/onboard/domain/repository/onboard_repository_interface.dart';
+import 'package:sixam_mart/features/onboard/domain/service/onboard_service.dart';
+import 'package:sixam_mart/features/onboard/domain/service/onboard_service_interface.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/repositories/order_repository.dart';
 import 'package:sixam_mart/features/order/domain/repositories/order_repository_interface.dart';
@@ -130,7 +133,7 @@ Future<Map<String, Map<String, String>>> init() async {
   /// Repository
   Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
   Get.lazyPut(() => LanguageRepo());
-  Get.lazyPut(() => OnBoardingRepo());
+  //Get.lazyPut(() => OnBoardingRepo());
   Get.lazyPut(() => UserRepo(apiClient: Get.find()));
   //Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
   //Get.lazyPut(() => CategoryRepo(apiClient: Get.find()));
@@ -203,6 +206,9 @@ Future<Map<String, Map<String, String>>> init() async {
   NotificationRepositoryInterface notificationRepositoryInterface = NotificationRepository(sharedPreferences: Get.find(), apiClient: Get.find());
   Get.lazyPut(() => notificationRepositoryInterface);
 
+  OnboardRepositoryInterface onboardRepositoryInterface = OnboardRepository();
+  Get.lazyPut(() => onboardRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -259,12 +265,15 @@ Future<Map<String, Map<String, String>>> init() async {
   NotificationServiceInterface notificationServiceInterface = NotificationService(notificationRepositoryInterface: Get.find());
   Get.lazyPut(() => notificationServiceInterface);
 
+  OnboardServiceInterface onboardServiceInterface = OnboardService(onboardRepositoryInterface: Get.find());
+  Get.lazyPut(() => onboardServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
   Get.lazyPut(() => AddressController(addressServiceInterface: Get.find()));
   Get.lazyPut(() => LocalizationController(languageServiceInterface: Get.find()));
-  Get.lazyPut(() => OnBoardingController(onboardingRepo: Get.find()));
+  Get.lazyPut(() => OnBoardingController(onboardServiceInterface: Get.find()));
   Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
   Get.lazyPut(() => DeliverymanRegistrationController(deliverymanRegistrationServiceInterface: Get.find()));
   Get.lazyPut(() => StoreRegistrationController(storeRegistrationServiceInterface: Get.find()));

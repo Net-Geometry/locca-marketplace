@@ -34,7 +34,7 @@
 //   ConversationsModel? _searchConversationModel;
 //   bool _hasAdmin = true;
 //   NotificationBody? _notificationBody;
-//   int? _selectedLanguageIndex;
+//   int? _selectedIndex;
 //   String _type = 'vendor';
 //   bool _clickTab = false;
 //
@@ -53,7 +53,7 @@
 //   ConversationsModel? get searchConversationModel => _searchConversationModel;
 //   bool get hasAdmin => _hasAdmin;
 //   NotificationBody? get notificationBody => _notificationBody;
-//   int? get selectedLanguageIndex => _selectedLanguageIndex;
+//   int? get selectedIndex => _selectedIndex;
 //   String? get type => _type;
 //   bool get clickTab => _clickTab;
 //
@@ -363,8 +363,8 @@
 //     update();
 //   }
 //
-//   void setselectedLanguageIndex(int index) {
-//     _selectedLanguageIndex = index;
+//   void setselectedIndex(int index) {
+//     _selectedIndex = index;
 //     update();
 //   }
 //

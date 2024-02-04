@@ -87,7 +87,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
 
                   Container(
                     decoration: BoxDecoration(
-                      color: (widget.chatController.selectedLanguageIndex == index && widget.chatController.type == type) ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                      color: (widget.chatController.selectedIndex == index && widget.chatController.type == type) ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
                       borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
                     ),
                     child: CustomInkWell(
@@ -138,7 +138,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                             ),
                           );
 
-                          widget.chatController.setselectedLanguageIndex(index);
+                          widget.chatController.setselectedIndex(index);
 
                         }
 

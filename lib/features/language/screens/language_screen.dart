@@ -126,10 +126,10 @@ class LanguageSaveButton extends StatelessWidget {
           buttonText: 'save'.tr,
           margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
           onPressed: () {
-            if(localizationController.languages.isNotEmpty && localizationController.selectedLanguageIndex != -1) {
+            if(localizationController.languages.isNotEmpty && localizationController.selectedIndex != -1) {
               localizationController.setLanguage(Locale(
-                AppConstants.languages[localizationController.selectedLanguageIndex].languageCode!,
-                AppConstants.languages[localizationController.selectedLanguageIndex].countryCode,
+                AppConstants.languages[localizationController.selectedIndex].languageCode!,
+                AppConstants.languages[localizationController.selectedIndex].countryCode,
               ));
               if (fromMenu!) {
                 Navigator.pop(context);

@@ -22,8 +22,8 @@ class LocalizationController extends GetxController implements GetxService {
   List<LanguageModel> _languages = [];
   List<LanguageModel> get languages => _languages;
 
-  int _selectedLanguageIndex = 0;
-  int get selectedLanguageIndex => _selectedLanguageIndex;
+  int _selectedIndex = 0;
+  int get selectedIndex => _selectedIndex;
 
   void setLanguage(Locale locale) {
     Get.updateLocale(locale);
@@ -43,7 +43,7 @@ class LocalizationController extends GetxController implements GetxService {
   void loadCurrentLanguage() async {
     _locale = languageServiceInterface.getLocaleFromSharedPref();
     _isLtr = _locale.languageCode != 'ar';
-    _selectedLanguageIndex = languageServiceInterface.setSelectedLanguageIndex(AppConstants.languages, _locale);
+    _selectedIndex = languageServiceInterface.setselectedIndex(AppConstants.languages, _locale);
     _languages = [];
     _languages.addAll(AppConstants.languages);
     update();
@@ -54,7 +54,7 @@ class LocalizationController extends GetxController implements GetxService {
   }
 
   void setSelectIndex(int index) {
-    _selectedLanguageIndex = index;
+    _selectedIndex = index;
     update();
   }
 
@@ -63,7 +63,7 @@ class LocalizationController extends GetxController implements GetxService {
       _languages  = [];
       _languages = AppConstants.languages;
     } else {
-      _selectedLanguageIndex = -1;
+      _selectedIndex = -1;
       _languages = [];
       for (var language in AppConstants.languages) {
         if (language.languageName!.toLowerCase().contains(query.toLowerCase())) {

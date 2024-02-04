@@ -64,8 +64,8 @@ class ChatController extends GetxController implements GetxService {
   NotificationBody? _notificationBody;
   NotificationBody? get notificationBody => _notificationBody;
   
-  int? _selectedLanguageIndex;
-  int? get selectedLanguageIndex => _selectedLanguageIndex;
+  int? _selectedIndex;
+  int? get selectedIndex => _selectedIndex;
   
   String _type = 'vendor';
   String? get type => _type;
@@ -374,8 +374,8 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  void setselectedLanguageIndex(int index) {
-    _selectedLanguageIndex = index;
+  void setselectedIndex(int index) {
+    _selectedIndex = index;
     update();
   }
   

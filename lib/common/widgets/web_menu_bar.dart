@@ -128,12 +128,12 @@ class WebMenuBar extends StatelessWidget implements PreferredSizeWidget {
                         items: languageList,
                         child: Row(
                           children: [
-                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedLanguageIndex].imageUrl!)),
+                            SizedBox(height: 15, width: 15, child: Image.asset(AppConstants.languages[localizationController.selectedIndex].imageUrl!)),
 
                             Padding(
                               padding: const EdgeInsets.symmetric(horizontal: 8.0),
                               child: Text(
-                                AppConstants.languages[localizationController.selectedLanguageIndex].languageName!,
+                                AppConstants.languages[localizationController.selectedIndex].languageName!,
                                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall),
                               ),
                             ),

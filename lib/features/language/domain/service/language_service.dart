@@ -27,15 +27,15 @@ class LanguageService implements LanguageServiceInterface {
   }
 
   @override
-  setSelectedLanguageIndex(List<LanguageModel> languages, Locale locale) {
-    int selectedLanguageIndex = 0;
+  setselectedIndex(List<LanguageModel> languages, Locale locale) {
+    int selectedIndex = 0;
     for(int index = 0; index<languages.length; index++) {
       if(languages[index].languageCode == locale.languageCode) {
-        selectedLanguageIndex = index;
+        selectedIndex = index;
         break;
       }
     }
-    return selectedLanguageIndex;
+    return selectedIndex;
   }
 
   @override

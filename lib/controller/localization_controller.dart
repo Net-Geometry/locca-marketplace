@@ -61,7 +61,7 @@
 //     _isLtr = _locale.languageCode != 'ar';
 //     for(int index = 0; index<AppConstants.languages.length; index++) {
 //       if(AppConstants.languages[index].languageCode == _locale.languageCode) {
-//         _selectedLanguageIndex = index;
+//         _selectedIndex = index;
 //         break;
 //       }
 //     }
@@ -75,12 +75,12 @@
 //     sharedPreferences.setString(AppConstants.countryCode, locale.countryCode!);
 //   }
 //
-//   int _selectedLanguageIndex = 0;
+//   int _selectedIndex = 0;
 //
-//   int get selectedLanguageIndex => _selectedLanguageIndex;
+//   int get selectedIndex => _selectedIndex;
 //
 //   void setSelectIndex(int index) {
-//     _selectedLanguageIndex = index;
+//     _selectedIndex = index;
 //     update();
 //   }
 //
@@ -89,7 +89,7 @@
 //       _languages  = [];
 //       _languages = AppConstants.languages;
 //     } else {
-//       _selectedLanguageIndex = -1;
+//       _selectedIndex = -1;
 //       _languages = [];
 //       for (var language in AppConstants.languages) {
 //         if (language.languageName!.toLowerCase().contains(query.toLowerCase())) {

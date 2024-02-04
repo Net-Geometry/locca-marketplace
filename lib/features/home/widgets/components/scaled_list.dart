@@ -16,7 +16,7 @@ class ScaledList extends StatefulWidget {
         assert(selectedCardHeightRatio > unSelectedCardHeightRatio,
         " selectedCardHeight should alwayes excceed the unSelectedCardHeight to show desire effect");
 
-  final Widget Function(int index, int selectedLanguageIndex) itemBuilder;
+  final Widget Function(int index, int selectedIndex) itemBuilder;
 
   final int itemCount;
 
@@ -38,7 +38,7 @@ class ScaledList extends StatefulWidget {
 
 class ScaledListState extends State<ScaledList> {
   ScrollController? _scrollController;
-  int _selectedLanguageIndex = 0;
+  int _selectedIndex = 0;
 
   late double parentWidth;
   double? parentHeight;
@@ -51,24 +51,24 @@ class ScaledListState extends State<ScaledList> {
     _scrollController!.addListener(() {
       final double offset = _scrollController!.offset;
       double deltaReverse =
-          (((_selectedLanguageIndex + 2) * fullCardWidth) - 1) * parentWidth;
+          (((_selectedIndex + 2) * fullCardWidth) - 1) * parentWidth;
 
       double deltaForward =
-          (((_selectedLanguageIndex - 1) * (fullCardWidth)) + widget.marginWidthRatio) *
+          (((_selectedIndex - 1) * (fullCardWidth)) + widget.marginWidthRatio) *
               parentWidth;
 
       if (offset > deltaReverse &&
           _scrollController!.position.userScrollDirection ==
               ScrollDirection.reverse) {
         setState(() {
-          _selectedLanguageIndex += 1;
+          _selectedIndex += 1;
         });
       }
       if (offset < deltaForward &&
           _scrollController!.position.userScrollDirection ==
               ScrollDirection.forward) {
         setState(() {
-          _selectedLanguageIndex -= 1;
+          _selectedIndex -= 1;
         });
       }
     });
@@ -115,7 +115,7 @@ class ScaledListState extends State<ScaledList> {
                                 ),
                                 child: Container(
                                   width: parentWidth * widget.cardWidthRatio,
-                                  height: _selectedLanguageIndex == index
+                                  height: _selectedIndex == index
                                       ? widget.selectedCardHeightRatio *
                                       parentHeight!
                                       : widget.unSelectedCardHeightRatio *
@@ -129,7 +129,7 @@ class ScaledListState extends State<ScaledList> {
                             ),
                             Positioned.fill(
                                 child:
-                                widget.itemBuilder(index, _selectedLanguageIndex))
+                                widget.itemBuilder(index, _selectedIndex))
                           ],
                         ),
                         const SizedBox(width: 15)
@@ -146,7 +146,7 @@ class ScaledListState extends State<ScaledList> {
             child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                buildDot(_selectedLanguageIndex, widget.itemCount),
+                buildDot(_selectedIndex, widget.itemCount),
               ],
             ),
           )
@@ -165,7 +165,7 @@ class ScaledListState extends State<ScaledList> {
           minHeight: 5,
           value: (0 + index + 1) / length,
           //backgroundColor: Colors.white,
-          valueColor: AlwaysStoppedAnimation<Color>(index == _selectedLanguageIndex
+          valueColor: AlwaysStoppedAnimation<Color>(index == _selectedIndex
               ? const Color(0xff1B7FED)
               : const Color(0xff1B7FED).withOpacity(0.5)),
         ),

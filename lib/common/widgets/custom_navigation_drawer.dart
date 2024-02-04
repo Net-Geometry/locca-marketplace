@@ -29,7 +29,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with Sin
   bool isCollapsed = true;
   AnimationController? _animationController;
   late Animation<double> widthAnimation;
-  int currentselectedLanguageIndex = -1;
+  int currentselectedIndex = -1;
 
   @override
   void initState() {
@@ -95,7 +95,7 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with Sin
                 itemBuilder: (context, counter) {
                   return CollapsingListTile(
                     onTap: () {},
-                    isSelected: currentselectedLanguageIndex == counter,
+                    isSelected: currentselectedIndex == counter,
                     title: splashController.moduleList![counter].moduleName,
                     icon: splashController.moduleList![counter].icon,
                     animationController: _animationController,

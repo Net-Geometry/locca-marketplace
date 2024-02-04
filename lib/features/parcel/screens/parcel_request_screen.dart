@@ -84,9 +84,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
         Get.find<AuthController>().getDmTipIndex().isNotEmpty ? int.parse(Get.find<AuthController>().getDmTipIndex()) : 0, notify: false,
       );
 
-    Get.find<ParcelController>().setInstructionselectedLanguageIndex(-1, notify: false);
+    Get.find<ParcelController>().setInstructionselectedIndex(-1, notify: false);
     Get.find<ParcelController>().setCustomNoteController('', notify: false);
-    Get.find<ParcelController>().setselectedLanguageIndex(-1);
+    Get.find<ParcelController>().setselectedIndex(-1);
     Get.find<ParcelController>().setCustomNote('');
   }
 
@@ -219,9 +219,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                           ),
                         ),
                       ]),
-                      SizedBox(height: parcelController.selectedLanguageIndexNote != -1 || parcelController.customNote!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
+                      SizedBox(height: parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty ? Dimensions.paddingSizeSmall : 0),
 
-                      (parcelController.selectedLanguageIndexNote != -1 || parcelController.customNote!.isNotEmpty) ? Row(children: [
+                      (parcelController.selectedIndexNote != -1 || parcelController.customNote!.isNotEmpty) ? Row(children: [
 
                         Image.asset(Images.parcelInstructionIcon, height: 30, width: 30),
                         const SizedBox(width: Dimensions.paddingSizeSmall),
@@ -229,11 +229,11 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
                         Flexible(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
 
-                            parcelController.selectedLanguageIndexNote != -1 ? Row(
+                            parcelController.selectedIndexNote != -1 ? Row(
                               children: [
                                 Flexible(
                                   child: Text(
-                                    parcelController.parcelInstructionList![parcelController.selectedLanguageIndexNote!].instruction ?? '',
+                                    parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction ?? '',
                                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor), maxLines: 1, overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
@@ -241,9 +241,9 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
                                 InkWell(
                                   onTap: () {
-                                    parcelController.setInstructionselectedLanguageIndex(-1, notify: false);
+                                    parcelController.setInstructionselectedIndex(-1, notify: false);
                                     parcelController.setCustomNoteController('');
-                                    Get.find<ParcelController>().setselectedLanguageIndex(-1);
+                                    Get.find<ParcelController>().setselectedIndex(-1);
                                     Get.find<ParcelController>().setCustomNote('');
                                   },
                                   child: Icon(Icons.clear, color: Theme.of(context).disabledColor, size: 20),
@@ -557,7 +557,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
 
   Widget _bottomButton(ParcelController parcelController, double charge) {
 
-    bool isInstructionSelected = parcelController.selectedLanguageIndexNote != -1;
+    bool isInstructionSelected = parcelController.selectedIndexNote != -1;
     bool isCustomNote = parcelController.customNote!.isNotEmpty;
 
     return CustomButton(
@@ -589,7 +589,7 @@ class _ParcelRequestScreenState extends State<ParcelRequestScreen> {
             discountAmount: 0, taxAmount: 0, parcelCategoryId: widget.parcelCategory.id.toString(),
             chargePayer: parcelController.payerTypes[parcelController.payerIndex], dmTips: parcelController.tips.toString(),
             cutlery: 0, unavailableItemNote: '',
-            deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedLanguageIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
+            deliveryInstruction: (isInstructionSelected ? '${parcelController.parcelInstructionList![parcelController.selectedIndexNote!].instruction}' : '') + (isInstructionSelected ? (isCustomNote ? " (${parcelController.customNote})" : '') : (isCustomNote ? parcelController.customNote ?? '' : '')),
             partialPayment: 0, guestId: AuthHelper.isGuestLoggedIn() ? int.parse(AuthHelper.getGuestId()) : 0, isBuyNow: 0, guestEmail: null,
           );
 
