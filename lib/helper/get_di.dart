@@ -44,7 +44,6 @@ import 'package:sixam_mart/features/language/domain/repository/language_reposito
 import 'package:sixam_mart/features/language/domain/service/language_service.dart';
 import 'package:sixam_mart/features/language/domain/service/language_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/controller/notification_controller.dart';
 import 'package:sixam_mart/controller/onboarding_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
@@ -58,7 +57,6 @@ import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
 import 'package:sixam_mart/data/repository/language_repo.dart';
-import 'package:sixam_mart/data/repository/notification_repo.dart';
 import 'package:sixam_mart/data/repository/onboarding_repo.dart';
 import 'package:sixam_mart/data/repository/item_repo.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
@@ -97,6 +95,11 @@ import 'package:sixam_mart/features/location/domain/repositories/location_reposi
 import 'package:sixam_mart/features/location/domain/repositories/location_repository_interface.dart';
 import 'package:sixam_mart/features/location/domain/services/location_service.dart';
 import 'package:sixam_mart/features/location/domain/services/location_service_interface.dart';
+import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
+import 'package:sixam_mart/features/notification/domain/repository/notification_repository.dart';
+import 'package:sixam_mart/features/notification/domain/repository/notification_repository_interface.dart';
+import 'package:sixam_mart/features/notification/domain/service/notification_service.dart';
+import 'package:sixam_mart/features/notification/domain/service/notification_service_interface.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/repositories/order_repository.dart';
 import 'package:sixam_mart/features/order/domain/repositories/order_repository_interface.dart';
@@ -137,7 +140,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CartRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => SearchRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => CouponRepo(apiClient: Get.find()));
-  Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
+  //Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CampaignRepo(apiClient: Get.find()));
   Get.lazyPut(() => WalletRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   //Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
@@ -197,6 +200,9 @@ Future<Map<String, Map<String, String>>> init() async {
   LanguageRepositoryInterface languageRepositoryInterface = LanguageRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => languageRepositoryInterface);
 
+  NotificationRepositoryInterface notificationRepositoryInterface = NotificationRepository(sharedPreferences: Get.find(), apiClient: Get.find());
+  Get.lazyPut(() => notificationRepositoryInterface);
+
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -250,6 +256,9 @@ Future<Map<String, Map<String, String>>> init() async {
   LanguageServiceInterface languageServiceInterface = LanguageService(languageRepositoryInterface: Get.find());
   Get.lazyPut(() => languageServiceInterface);
 
+  NotificationServiceInterface notificationServiceInterface = NotificationService(notificationRepositoryInterface: Get.find());
+  Get.lazyPut(() => notificationServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -270,7 +279,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => SearchingController(searchRepo: Get.find()));
   Get.lazyPut(() => CouponController(couponServiceInterface: Get.find()));
   Get.lazyPut(() => OrderController(orderServiceInterface: Get.find()));
-  Get.lazyPut(() => NotificationController(notificationRepo: Get.find()));
+  Get.lazyPut(() => NotificationController(notificationServiceInterface: Get.find()));
   Get.lazyPut(() => CampaignController(campaignRepo: Get.find()));
   Get.lazyPut(() => ParcelController(parcelServiceInterface: Get.find()));
   Get.lazyPut(() => WalletController(walletRepo: Get.find()));
