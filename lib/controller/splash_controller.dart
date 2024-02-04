@@ -1,7 +1,7 @@
 // import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 // import 'package:sixam_mart/controller/campaign_controller.dart';
 // import 'package:sixam_mart/controller/cart_controller.dart';
-// import 'package:sixam_mart/controller/store_controller.dart';
+// import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 // import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 // import 'package:sixam_mart/data/api/api_checker.dart';
 // import 'package:sixam_mart/data/api/api_client.dart';
