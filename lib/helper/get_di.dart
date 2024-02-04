@@ -4,7 +4,6 @@ import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/controller/campaign_controller.dart';
 import 'package:sixam_mart/controller/car_selection_controller.dart';
 import 'package:sixam_mart/controller/cart_controller.dart';
-import 'package:sixam_mart/controller/flash_sale_controller.dart';
 import 'package:sixam_mart/controller/localization_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
@@ -22,6 +21,11 @@ import 'package:sixam_mart/features/favourite/domain/repositories/favourite_repo
 import 'package:sixam_mart/features/favourite/domain/repositories/favourite_repository_interface.dart';
 import 'package:sixam_mart/features/favourite/domain/services/favourite_service.dart';
 import 'package:sixam_mart/features/favourite/domain/services/favourite_service_interface.dart';
+import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
+import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository.dart';
+import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
+import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service.dart';
+import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service_interface.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service.dart';
@@ -41,7 +45,6 @@ import 'package:sixam_mart/data/repository/banner_repo.dart';
 import 'package:sixam_mart/data/repository/campaign_repo.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';
 import 'package:sixam_mart/data/repository/cart_repo.dart';
-import 'package:sixam_mart/data/repository/flash_sale_repo.dart';
 import 'package:sixam_mart/data/repository/language_repo.dart';
 import 'package:sixam_mart/data/repository/notification_repo.dart';
 import 'package:sixam_mart/data/repository/onboarding_repo.dart';
@@ -128,7 +131,7 @@ Future<Map<String, Map<String, String>>> init() async {
   //Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => RiderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CarSelectionRepo(apiClient: Get.find()));
-  Get.lazyPut(() => FlashSaleRepo(apiClient: Get.find()));
+  //Get.lazyPut(() => FlashSaleRepo(apiClient: Get.find()));
 
   /// Repository interface
   CheckoutRepositoryInterface checkoutRepositoryInterface = CheckoutRepository(apiClient: Get.find(), sharedPreferences: Get.find());
@@ -169,6 +172,9 @@ Future<Map<String, Map<String, String>>> init() async {
 
   FavouriteRepositoryInterface favouriteRepositoryInterface = FavouriteRepository(apiClient: Get.find());
   Get.lazyPut(() => favouriteRepositoryInterface);
+
+  FlashSaleRepositoryInterface flashSaleRepositoryInterface = FlashSaleRepository(apiClient: Get.find());
+  Get.lazyPut(() => flashSaleRepositoryInterface);
 
 
   /// Service Interface
@@ -211,6 +217,9 @@ Future<Map<String, Map<String, String>>> init() async {
   FavouriteServiceInterface favouriteServiceInterface = FavouriteService(favouriteRepositoryInterface: Get.find());
   Get.lazyPut(() => favouriteServiceInterface);
 
+  FlashSaleServiceInterface flashSaleServiceInterface = FlashSaleService(flashSaleRepositoryInterface: Get.find());
+  Get.lazyPut(() => flashSaleServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashRepo: Get.find()));
@@ -239,7 +248,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => RiderController(riderRepo: Get.find()));
   Get.lazyPut(() => CarSelectionController(carSelectionRepo: Get.find()));
   Get.lazyPut(() => BookingCheckoutController(riderRepo: Get.find()));
-  Get.lazyPut(() => FlashSaleController(flashSaleRepo: Get.find()));
+  Get.lazyPut(() => FlashSaleController(flashSaleServiceInterface: Get.find()));
   Get.lazyPut(() => CheckoutController(checkoutServiceInterface: Get.find()));
   Get.lazyPut(() => PaymentController(paymentServiceInterface: Get.find()));
 
