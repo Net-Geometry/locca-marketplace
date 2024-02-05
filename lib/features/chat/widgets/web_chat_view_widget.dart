@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -164,7 +164,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                     ),
                                   );
 
-                                  widget.chatController.setselectedIndex(-1);
+                                  widget.chatController.setSelectedIndex(-1);
                                 },
                                 child: Builder(
                                   builder: (context) {
@@ -349,9 +349,9 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                             offset!, NotificationBody(
                             type: widget.chatController.notificationBody!.type,
                             notificationType: NotificationType.message,
-                            adminId: widget.chatController.notificationBody!.type == AppConstants.admin ? 0 : null,
-                            restaurantId: widget.chatController.notificationBody!.type == AppConstants.vendor ? user?.id : null,
-                            deliverymanId: widget.chatController.notificationBody!.type == AppConstants.deliveryMan ? user?.id : null,
+                            adminId: widget.chatController.notificationBody!.type == UserType.admin.name ? 0 : null,
+                            restaurantId: widget.chatController.notificationBody!.type == UserType.vendor.name ? user?.id : null,
+                            deliverymanId: widget.chatController.notificationBody!.type == UserType.delivery_man.name ? user?.id : null,
                           ), user, widget.chatController.notificationBody!.conversationId,
                           ),
                           itemView: ListView.builder(
@@ -363,8 +363,8 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                               return MessageBubbleWidget(
                                 message: widget.chatController.messageModel!.messages![index],
                                 user: widget.chatController.messageModel!.conversation!.receiver,
-                                userType: widget.chatController.notificationBody!.adminId != null ? AppConstants.admin
-                                    : widget.chatController.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
+                                userType: widget.chatController.notificationBody!.adminId != null ? UserType.admin.name
+                                    : widget.chatController.notificationBody!.deliverymanId != null ? UserType.delivery_man.name : UserType.vendor.name,
                               );
                             },
                           ),

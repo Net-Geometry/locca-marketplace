@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -10,7 +11,6 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -139,8 +139,8 @@ class _ConversationScreenState extends State<ConversationScreen> {
                       itemBuilder: (context, index) {
                         User? user;
                         String? type;
-                        if(conversation!.conversations![index]!.senderType == AppConstants.user
-                            || conversation.conversations![index]!.senderType == AppConstants.customer) {
+                        if(conversation!.conversations![index]!.senderType == UserType.user.name
+                            || conversation.conversations![index]!.senderType == UserType.customer.name) {
                           user = conversation.conversations![index]!.receiver;
                           type = conversation.conversations![index]!.receiverType;
                         }else {
@@ -149,11 +149,11 @@ class _ConversationScreenState extends State<ConversationScreen> {
                         }
 
                         String? baseUrl = '';
-                        if(type == AppConstants.vendor) {
+                        if(type == UserType.vendor.name) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-                        }else if(type == AppConstants.deliveryMan) {
+                        }else if(type == UserType.delivery_man.name) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
-                        }else if(type == AppConstants.admin){
+                        }else if(type == UserType.admin.name){
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
                         }
 
@@ -171,9 +171,9 @@ class _ConversationScreenState extends State<ConversationScreen> {
                                   notificationBody: NotificationBody(
                                     type: conversation!.conversations![index]!.senderType,
                                     notificationType: NotificationType.message,
-                                    adminId: type == AppConstants.admin ? 0 : null,
-                                    restaurantId: type == AppConstants.vendor ? user.id : null,
-                                    deliverymanId: type == AppConstants.deliveryMan ? user.id : null,
+                                    adminId: type == UserType.admin.name ? 0 : null,
+                                    restaurantId: type == UserType.vendor.name ? user.id : null,
+                                    deliverymanId: type == UserType.delivery_man.name ? user.id : null,
                                   ),
                                   conversationID: conversation.conversations![index]!.id,
                                   index: index,

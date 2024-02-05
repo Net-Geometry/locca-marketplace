@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
@@ -10,7 +11,6 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -150,8 +150,8 @@ class _ChatScreenState extends State<ChatScreen> {
                             return MessageBubbleWidget(
                               message: chatController.messageModel!.messages![index],
                               user: chatController.messageModel!.conversation!.receiver,
-                              userType: widget.notificationBody!.adminId != null ? AppConstants.admin
-                                  : widget.notificationBody!.deliverymanId != null ? AppConstants.deliveryMan : AppConstants.vendor,
+                              userType: widget.notificationBody!.adminId != null ? UserType.admin.name
+                                  : widget.notificationBody!.deliverymanId != null ? UserType.delivery_man.name : UserType.vendor.name,
                             );
                           },
                         ),

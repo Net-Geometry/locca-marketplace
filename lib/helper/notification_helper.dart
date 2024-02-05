@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
@@ -57,9 +58,9 @@ class NotificationHelper {
           if(Get.find<ChatController>().messageModel!.conversation!.id.toString() == message.data['conversation_id'].toString()) {
             Get.find<ChatController>().getMessages(
               1, NotificationBody(
-              notificationType: NotificationType.message, adminId: message.data['sender_type'] == AppConstants.admin ? 0 : null,
-              restaurantId: message.data['sender_type'] == AppConstants.vendor ? 0 : null,
-              deliverymanId: message.data['sender_type'] == AppConstants.deliveryMan ? 0 : null,
+              notificationType: NotificationType.message, adminId: message.data['sender_type'] == UserType.admin.name ? 0 : null,
+              restaurantId: message.data['sender_type'] == UserType.vendor.name ? 0 : null,
+              deliverymanId: message.data['sender_type'] == UserType.delivery_man.name ? 0 : null,
             ),
               null, int.parse(message.data['conversation_id'].toString()),
             );

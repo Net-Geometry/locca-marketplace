@@ -37,7 +37,7 @@
 //     }
 //     AddressModel? addressModel;
 //     try {
-//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(UserType.user.nameAddress)!));
 //     }catch(_) {}
 //     apiClient.updateHeader(
 //       sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds,

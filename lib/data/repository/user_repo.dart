@@ -10,7 +10,7 @@
 //   UserRepo({required this.apiClient});
 //
 //   Future<Response> getUserInfo() async {
-//     return await apiClient.getData(AppConstants.customerInfoUri);
+//     return await apiClient.getData(UserType.customer.nameInfoUri);
 //   }
 //
 //   Future<Response> updateProfile(UserInfoModel userInfoModel, XFile? data, String token) async {
@@ -27,7 +27,7 @@
 //   }
 //
 //   Future<Response> deleteUser() async {
-//     return await apiClient.deleteData(AppConstants.customerRemoveUri);
+//     return await apiClient.deleteData(UserType.customer.nameRemoveUri);
 //   }
 //
 // }
