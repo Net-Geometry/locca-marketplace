@@ -144,9 +144,9 @@
 //     }
 //   }
 //
-//   Future<void> getPromotionalBanner(bool reload) async {
+//   Future<void> getPromotionalBannerList(bool reload) async {
 //     if(_promotionalBanner == null || reload) {
-//       Response response = await bannerRepo.getPromotionalBanner();
+//       Response response = await bannerRepo.getPromotionalBannerList();
 //       if (response.statusCode == 200) {
 //         _promotionalBanner = PromotionalBanner.fromJson(response.body);
 //       } else {

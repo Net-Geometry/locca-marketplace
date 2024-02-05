@@ -1,4 +1,3 @@
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
@@ -66,16 +65,14 @@ class CategoryController extends GetxController implements GetxService {
   Future<void> getCategoryList(bool reload, {bool allCategory = false}) async {
     if(_categoryList == null || reload) {
       _categoryList = null;
-      Response response = await categoryServiceInterface.getCategoryList(allCategory);
-      if (response.statusCode == 200) {
+      List<CategoryModel>? categoryList = await categoryServiceInterface.getCategoryList(allCategory);
+      if (categoryList != null) {
         _categoryList = [];
         _interestSelectedList = [];
-        response.body.forEach((category) {
-          _categoryList!.add(CategoryModel.fromJson(category));
+        _categoryList!.addAll(categoryList);
+        for(int i = 0; i < _categoryList!.length; i++) {
           _interestSelectedList!.add(false);
-        });
-      } else {
-        ApiChecker.checkApi(response);
+        }
       }
       update();
     }
@@ -85,14 +82,12 @@ class CategoryController extends GetxController implements GetxService {
     _subCategoryIndex = 0;
     _subCategoryList = null;
     _categoryItemList = null;
-    Response response = await categoryServiceInterface.getSubCategoryList(categoryID);
-    if (response.statusCode == 200) {
+    List<CategoryModel>? subCategoryList = await categoryServiceInterface.getSubCategoryList(categoryID);
+    if (subCategoryList != null) {
       _subCategoryList= [];
       _subCategoryList!.add(CategoryModel(id: int.parse(categoryID!), name: 'all'.tr));
-      response.body.forEach((category) => _subCategoryList!.add(CategoryModel.fromJson(category)));
+      _subCategoryList!.addAll(subCategoryList);
       getCategoryItemList(categoryID, 1, 'all', false);
-    } else {
-      ApiChecker.checkApi(response);
     }
   }
 
@@ -117,16 +112,14 @@ class CategoryController extends GetxController implements GetxService {
       }
       _categoryItemList = null;
     }
-    Response response = await categoryServiceInterface.getCategoryItemList(categoryID, offset, type);
-    if (response.statusCode == 200) {
+    ItemModel? categoryItem = await categoryServiceInterface.getCategoryItemList(categoryID, offset, type);
+    if (categoryItem != null) {
       if (offset == 1) {
         _categoryItemList = [];
       }
-      _categoryItemList!.addAll(ItemModel.fromJson(response.body).items!);
-      _pageSize = ItemModel.fromJson(response.body).totalSize;
+      _categoryItemList!.addAll(categoryItem.items!);
+      _pageSize = categoryItem.totalSize;
       _isLoading = false;
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -143,16 +136,14 @@ class CategoryController extends GetxController implements GetxService {
       }
       _categoryStoreList = null;
     }
-    Response response = await categoryServiceInterface.getCategoryStoreList(categoryID, offset, type);
-    if (response.statusCode == 200) {
+    StoreModel? categoryStore = await categoryServiceInterface.getCategoryStoreList(categoryID, offset, type);
+    if (categoryStore != null) {
       if (offset == 1) {
         _categoryStoreList = [];
       }
-      _categoryStoreList!.addAll(StoreModel.fromJson(response.body).stores!);
-      _restPageSize = ItemModel.fromJson(response.body).totalSize;
+      _categoryStoreList!.addAll(categoryStore.stores!);
+      _restPageSize = categoryStore.totalSize;
       _isLoading = false;
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -161,22 +152,14 @@ class CategoryController extends GetxController implements GetxService {
     if((_isStore && query!.isNotEmpty && query != _storeResultText) || (!_isStore && query!.isNotEmpty && query != _itemResultText)) {
       _searchText = query;
       _type = type;
-      if (_isStore) {
-        _searchStoreList = null;
-      } else {
-        _searchItemList = null;
-      }
+      _isStore ? _searchStoreList = null : _searchItemList = null;
       _isSearching = true;
       update();
 
       Response response = await categoryServiceInterface.getSearchData(query, categoryID, _isStore, type);
       if (response.statusCode == 200) {
         if (query.isEmpty) {
-          if (_isStore) {
-            _searchStoreList = [];
-          } else {
-            _searchItemList = [];
-          }
+          _isStore ? _searchStoreList = [] : _searchItemList = [];
         } else {
           if (_isStore) {
             _storeResultText = query;
@@ -189,8 +172,6 @@ class CategoryController extends GetxController implements GetxService {
             _searchItemList!.addAll(ItemModel.fromJson(response.body).items!);
           }
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -213,14 +194,7 @@ class CategoryController extends GetxController implements GetxService {
   Future<bool> saveInterest(List<int?> interests) async {
     _isLoading = true;
     update();
-    Response response = await categoryServiceInterface.saveUserInterests(interests);
-    bool isSuccess;
-    if(response.statusCode == 200) {
-      isSuccess = true;
-    }else {
-      isSuccess = false;
-      ApiChecker.checkApi(response);
-    }
+    bool isSuccess = await categoryServiceInterface.saveUserInterests(interests);
     _isLoading = false;
     update();
     return isSuccess;
