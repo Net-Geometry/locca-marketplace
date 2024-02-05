@@ -1,4 +1,7 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/category_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/features/category/domain/reposotories/category_repository_interface.dart';
 import 'package:sixam_mart/features/category/domain/services/category_service_interface.dart';
 
@@ -7,23 +10,23 @@ class CategoryService implements CategoryServiceInterface {
   CategoryService({required this.categoryRepositoryInterface});
 
   @override
-  Future<Response> getCategoryList(bool allCategory) async {
-    return await categoryRepositoryInterface.getCategoryList(allCategory);
+  Future<List<CategoryModel>?> getCategoryList(bool allCategory) async {
+    return await categoryRepositoryInterface.getList(allCategory: allCategory, categoryList: true);
   }
 
   @override
-  Future<Response> getSubCategoryList(String? parentID) async {
-    return await categoryRepositoryInterface.getSubCategoryList(parentID);
+  Future<List<CategoryModel>?> getSubCategoryList(String? parentID) async {
+    return await categoryRepositoryInterface.getList(id: parentID, subCategoryList: true);
   }
 
   @override
-  Future<Response> getCategoryItemList(String? categoryID, int offset, String type) async {
-    return await categoryRepositoryInterface.getCategoryItemList(categoryID, offset, type);
+  Future<ItemModel?> getCategoryItemList(String? categoryID, int offset, String type) async {
+    return await categoryRepositoryInterface.getList(id: categoryID, offset: offset, type: type, categoryItemList: true);
   }
 
   @override
-  Future<Response> getCategoryStoreList(String? categoryID, int offset, String type) async {
-    return await categoryRepositoryInterface.getCategoryStoreList(categoryID, offset, type);
+  Future<StoreModel?> getCategoryStoreList(String? categoryID, int offset, String type) async {
+    return await categoryRepositoryInterface.getList(id: categoryID, offset: offset, type: type, categoryStoreList: true);
   }
 
   @override
@@ -32,7 +35,7 @@ class CategoryService implements CategoryServiceInterface {
   }
 
   @override
-  Future<Response> saveUserInterests(List<int?> interests) async {
+  Future<bool> saveUserInterests(List<int?> interests) async {
     return await categoryRepositoryInterface.saveUserInterests(interests);
   }
 

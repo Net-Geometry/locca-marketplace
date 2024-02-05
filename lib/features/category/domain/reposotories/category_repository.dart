@@ -1,4 +1,7 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/category_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -9,26 +12,59 @@ class CategoryRepository implements CategoryRepositoryInterface {
   CategoryRepository({required this.apiClient});
 
   @override
-  Future<Response> getCategoryList(bool allCategory) async {
-    return await apiClient.getData(AppConstants.categoryUri, headers: allCategory ? {
+  Future getList({int? offset, bool categoryList = false, bool subCategoryList = false, bool categoryItemList = false, bool categoryStoreList = false,
+    bool? allCategory, String? id, String? type}) async {
+    if (categoryList) {
+      return await _getCategoryList(allCategory!);
+    } else if (subCategoryList) {
+      return await _getSubCategoryList(id);
+    } else if (categoryItemList) {
+      return await _getCategoryItemList(id, offset!, type!);
+    } else if (categoryStoreList) {
+      return await _getCategoryStoreList(id, offset!, type!);
+    }
+  }
+
+  Future<List<CategoryModel>?> _getCategoryList(bool allCategory) async {
+    List<CategoryModel>? categoryList;
+    Response response = await apiClient.getData(AppConstants.categoryUri, headers: allCategory ? {
       'Content-Type': 'application/json; charset=UTF-8',
-      AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode
-    } : null);
+      AppConstants.localizationKey: Get.find<LocalizationController>().locale.languageCode} : null);
+    if (response.statusCode == 200) {
+      categoryList = [];
+      response.body.forEach((category) {
+        categoryList!.add(CategoryModel.fromJson(category));
+      });
+    }
+    return categoryList;
   }
 
-  @override
-  Future<Response> getSubCategoryList(String? parentID) async {
-    return await apiClient.getData('${AppConstants.subCategoryUri}$parentID');
+  Future<List<CategoryModel>?> _getSubCategoryList(String? parentID) async {
+    List<CategoryModel>? subCategoryList;
+    Response response = await apiClient.getData('${AppConstants.subCategoryUri}$parentID');
+    if (response.statusCode == 200) {
+      subCategoryList= [];
+      response.body.forEach((category) => subCategoryList!.add(CategoryModel.fromJson(category)));
+    }
+    return subCategoryList;
   }
 
-  @override
-  Future<Response> getCategoryItemList(String? categoryID, int offset, String type) async {
-    return await apiClient.getData('${AppConstants.categoryItemUri}$categoryID?limit=10&offset=$offset&type=$type');
+  Future<ItemModel?> _getCategoryItemList(String? categoryID, int offset, String type) async {
+    ItemModel? categoryItem;
+    Response response = await apiClient.getData('${AppConstants.categoryItemUri}$categoryID?limit=10&offset=$offset&type=$type');
+    if (response.statusCode == 200) {
+      categoryItem = ItemModel.fromJson(response.body);
+    }
+    return categoryItem;
   }
 
-  @override
-  Future<Response> getCategoryStoreList(String? categoryID, int offset, String type) async {
-    return await apiClient.getData('${AppConstants.categoryStoreUri}$categoryID?limit=10&offset=$offset&type=$type');
+  Future<StoreModel?> _getCategoryStoreList(String? categoryID, int offset, String type) async {
+    StoreModel? categoryStore;
+    Response response = await apiClient.getData('${AppConstants.categoryStoreUri}$categoryID?limit=10&offset=$offset&type=$type');
+    if (response.statusCode == 200) {
+      categoryStore = StoreModel.fromJson(response.body);
+    }
+    return categoryStore;
   }
 
   @override
@@ -39,8 +75,9 @@ class CategoryRepository implements CategoryRepositoryInterface {
   }
 
   @override
-  Future<Response> saveUserInterests(List<int?> interests) async {
-    return await apiClient.postData(AppConstants.interestUri, {"interest": interests});
+  Future<bool> saveUserInterests(List<int?> interests) async {
+    Response response = await apiClient.postData(AppConstants.interestUri, {"interest": interests});
+    return (response.statusCode == 200);
   }
 
   @override
@@ -55,11 +92,6 @@ class CategoryRepository implements CategoryRepositoryInterface {
 
   @override
   Future get(String? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future getList({int? offset}) {
     throw UnimplementedError();
   }
 
