@@ -31,10 +31,10 @@ class ItemController extends GetxController implements GetxService {
 
   // Latest products
   List<Item>? _popularItemList;
-  List<Item>? _reviewedItemList;
+  //List<Item>? _reviewedItemList;
   List<Item>? _recommendedItemList;
   List<Item>? _discountedItemList;
-  List<Categories>? _reviewedCategoriesList;
+  //List<Categories>? _reviewedCategoriesList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -42,7 +42,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> _addOnActiveList = [];
   List<int?> _addOnQtyList = [];
   String _popularType = 'all';
-  String _reviewedType = 'all';
+  //String _reviewedType = 'all';
   static final List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   int _imageIndex = 0;
   int _cartIndex = -1;
@@ -61,10 +61,10 @@ class ItemController extends GetxController implements GetxService {
 
 
   List<Item>? get popularItemList => _popularItemList;
-  List<Item>? get reviewedItemList => _reviewedItemList;
+  //List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
   List<Item>? get discountedItemList => _discountedItemList;
-  List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
+  //List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -72,7 +72,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> get addOnActiveList => _addOnActiveList;
   List<int?> get addOnQtyList => _addOnQtyList;
   String get popularType => _popularType;
-  String get reviewType => _reviewedType;
+  //String get reviewType => _reviewedType;
   List<String> get itemTypeList => _itemTypeList;
   int get imageIndex => _imageIndex;
   int get cartIndex => _cartIndex;
@@ -133,7 +133,7 @@ class ItemController extends GetxController implements GetxService {
     }
   }
 
-  Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
+  /*Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
     _reviewedType = type;
     if(reload) {
       _reviewedItemList = null;
@@ -154,7 +154,7 @@ class ItemController extends GetxController implements GetxService {
       }
       update();
     }
-  }
+  }*/
 
   Future<void> getFeaturedCategoriesItemList(bool reload, bool notify) async {
     if(reload) {
@@ -433,6 +433,7 @@ class ItemController extends GetxController implements GetxService {
     _collapsVariation[index] = !_collapsVariation[index];
     update();
   }
+
   void setNewCartVariationIndex(int index, int i, Item item) {
     if(!item.foodVariations![index].multiSelect!) {
       for(int j = 0; j < _selectedVariations[index].length; j++) {
@@ -474,83 +475,83 @@ class ItemController extends GetxController implements GetxService {
     update();
   }
 
-  List<int> _ratingList = [];
-  List<String> _reviewList = [];
-  List<bool> _loadingList = [];
-  List<bool> _submitList = [];
-  int _deliveryManRating = 0;
-
-  List<int> get ratingList => _ratingList;
-  List<String> get reviewList => _reviewList;
-  List<bool> get loadingList => _loadingList;
-  List<bool> get submitList => _submitList;
-  int get deliveryManRating => _deliveryManRating;
-
-  void initRatingData(List<OrderDetailsModel> orderDetailsList) {
-    _ratingList = [];
-    _reviewList = [];
-    _loadingList = [];
-    _submitList = [];
-    _deliveryManRating = 0;
-    for (var orderDetails in orderDetailsList) {
-      _ratingList.add(0);
-      _reviewList.add('');
-      _loadingList.add(false);
-      _submitList.add(false);
-      if (kDebugMode) {
-        print(orderDetails);
-      }
-    }
-  }
-
-  void setRating(int index, int rate) {
-    _ratingList[index] = rate;
-    update();
-  }
-
-  void setReview(int index, String review) {
-    _reviewList[index] = review;
-  }
-
-  void setDeliveryManRating(int rate) {
-    _deliveryManRating = rate;
-    update();
-  }
-
-  Future<ResponseModel> submitReview(int index, ReviewBody reviewBody) async {
-    _loadingList[index] = true;
-    update();
-
-    Response response = await itemRepo.submitReview(reviewBody);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      _submitList[index] = true;
-      responseModel = ResponseModel(true, 'Review submitted successfully');
-      update();
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-    }
-    _loadingList[index] = false;
-    update();
-    return responseModel;
-  }
-
-  Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
-    _isLoading = true;
-    update();
-    Response response = await itemRepo.submitDeliveryManReview(reviewBody);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
-      _deliveryManRating = 0;
-      responseModel = ResponseModel(true, 'Review submitted successfully');
-      update();
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-    }
-    _isLoading = false;
-    update();
-    return responseModel;
-  }
+  // List<int> _ratingList = [];
+  // List<String> _reviewList = [];
+  // List<bool> _loadingList = [];
+  // List<bool> _submitList = [];
+  // int _deliveryManRating = 0;
+  //
+  // List<int> get ratingList => _ratingList;
+  // List<String> get reviewList => _reviewList;
+  // List<bool> get loadingList => _loadingList;
+  // List<bool> get submitList => _submitList;
+  // int get deliveryManRating => _deliveryManRating;
+  //
+  // void initRatingData(List<OrderDetailsModel> orderDetailsList) {
+  //   _ratingList = [];
+  //   _reviewList = [];
+  //   _loadingList = [];
+  //   _submitList = [];
+  //   _deliveryManRating = 0;
+  //   for (var orderDetails in orderDetailsList) {
+  //     _ratingList.add(0);
+  //     _reviewList.add('');
+  //     _loadingList.add(false);
+  //     _submitList.add(false);
+  //     if (kDebugMode) {
+  //       print(orderDetails);
+  //     }
+  //   }
+  // }
+  //
+  // void setRating(int index, int rate) {
+  //   _ratingList[index] = rate;
+  //   update();
+  // }
+  //
+  // void setReview(int index, String review) {
+  //   _reviewList[index] = review;
+  // }
+  //
+  // void setDeliveryManRating(int rate) {
+  //   _deliveryManRating = rate;
+  //   update();
+  // }
+  //
+  // Future<ResponseModel> submitReview(int index, ReviewBody reviewBody) async {
+  //   _loadingList[index] = true;
+  //   update();
+  //
+  //   Response response = await itemRepo.submitReview(reviewBody);
+  //   ResponseModel responseModel;
+  //   if (response.statusCode == 200) {
+  //     _submitList[index] = true;
+  //     responseModel = ResponseModel(true, 'Review submitted successfully');
+  //     update();
+  //   } else {
+  //     responseModel = ResponseModel(false, response.statusText);
+  //   }
+  //   _loadingList[index] = false;
+  //   update();
+  //   return responseModel;
+  // }
+  //
+  // Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
+  //   _isLoading = true;
+  //   update();
+  //   Response response = await itemRepo.submitDeliveryManReview(reviewBody);
+  //   ResponseModel responseModel;
+  //   if (response.statusCode == 200) {
+  //     _deliveryManRating = 0;
+  //     responseModel = ResponseModel(true, 'Review submitted successfully');
+  //     update();
+  //   } else {
+  //     responseModel = ResponseModel(false, response.statusText);
+  //   }
+  //   _isLoading = false;
+  //   update();
+  //   return responseModel;
+  // }
 
   void setImageIndex(int index, bool notify) {
     _imageIndex = index;

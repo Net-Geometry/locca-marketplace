@@ -1,6 +1,6 @@
-import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -27,7 +27,7 @@ class RateReviewScreenState extends State<RateReviewScreen> with TickerProviderS
   void initState() {
     super.initState();
     _tabController = TabController(length: (widget.deliveryMan == null || widget.orderDetailsList.isEmpty) ? 1 : 2, initialIndex: 0, vsync: this);
-    Get.find<ItemController>().initRatingData(widget.orderDetailsList);
+    Get.find<ReviewController>().initRatingData(widget.orderDetailsList);
   }
   @override
   Widget build(BuildContext context) {

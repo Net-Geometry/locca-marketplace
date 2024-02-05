@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/features/review/domain/repositories/review_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -10,6 +11,21 @@ class ReviewRepository implements ReviewRepositoryInterface {
   @override
   Future<Response> getStoreReviewList(String? storeID) async {
     return await apiClient.getData('${AppConstants.storeReviewUri}?store_id=$storeID');
+  }
+
+  @override
+  Future<Response> getReviewedItemList(String type) async {
+    return await apiClient.getData('${AppConstants.reviewedItemUri}?type=$type');
+  }
+
+  @override
+  Future<Response> submitReview(ReviewBody reviewBody) async {
+    return await apiClient.postData(AppConstants.reviewUri, reviewBody.toJson());
+  }
+
+  @override
+  Future<Response> submitDeliveryManReview(ReviewBody reviewBody) async {
+    return await apiClient.postData(AppConstants.deliveryManReviewUri, reviewBody.toJson());
   }
 
   @override

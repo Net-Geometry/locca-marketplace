@@ -1,6 +1,6 @@
-import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
+import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/features/review/widgets/delivery_man_widget.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -25,7 +25,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ItemController>(builder: (itemController) {
+    return GetBuilder<ReviewController>(builder: (reviewController) {
       return Scrollbar(child: SingleChildScrollView(
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
@@ -59,13 +59,13 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                   itemBuilder: (context, i) {
                     return InkWell(
                       child: Icon(
-                        itemController.deliveryManRating < (i + 1) ? Icons.star_border : Icons.star,
+                        reviewController.deliveryManRating < (i + 1) ? Icons.star_border : Icons.star,
                         size: 25,
-                        color: itemController.deliveryManRating < (i + 1) ? Theme.of(context).disabledColor
+                        color: reviewController.deliveryManRating < (i + 1) ? Theme.of(context).disabledColor
                             : Theme.of(context).primaryColor,
                       ),
                       onTap: () {
-                        itemController.setDeliveryManRating(i + 1);
+                        reviewController.setDeliveryManRating(i + 1);
                       },
                     );
                   },
@@ -92,10 +92,10 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                 padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
                 child: Column(
                   children: [
-                    !itemController.isLoading ? CustomButton(
+                    !reviewController.isLoading ? CustomButton(
                       buttonText: 'submit'.tr,
                       onPressed: () {
-                        if (itemController.deliveryManRating == 0) {
+                        if (reviewController.deliveryManRating == 0) {
                           showCustomSnackBar('give_a_rating'.tr);
                         } else if (_controller.text.isEmpty) {
                           showCustomSnackBar('write_a_review'.tr);
@@ -106,11 +106,11 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
                           }
                           ReviewBody reviewBody = ReviewBody(
                             deliveryManId: widget.deliveryMan!.id.toString(),
-                            rating: itemController.deliveryManRating.toString(),
+                            rating: reviewController.deliveryManRating.toString(),
                             comment: _controller.text,
                             orderId: widget.orderID,
                           );
-                          itemController.submitDeliveryManReview(reviewBody).then((value) {
+                          reviewController.submitDeliveryManReview(reviewBody).then((value) {
                             if (value.isSuccess) {
                               showCustomSnackBar(value.message, isError: false);
                               _controller.text = '';

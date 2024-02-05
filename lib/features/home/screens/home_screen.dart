@@ -8,6 +8,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/notification/controllers/notification_controller.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -60,7 +61,7 @@ class HomeScreen extends StatefulWidget {
       Get.find<CampaignController>().getItemCampaignList(reload);
       Get.find<ItemController>().getPopularItemList(reload, 'all', false);
       Get.find<StoreController>().getLatestStoreList(reload, 'all', false);
-      Get.find<ItemController>().getReviewedItemList(reload, 'all', false);
+      Get.find<ReviewController>().getReviewedItemList(reload, 'all', false);
       Get.find<ItemController>().getRecommendedItemList(reload, 'all', false);
       Get.find<StoreController>().getStoreList(1, reload);
       Get.find<StoreController>().getRecommendedStoreList();
@@ -150,7 +151,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 Get.find<CampaignController>().getBasicCampaignList(true);
                 await Get.find<ItemController>().getPopularItemList(true, 'all', false);
                 await Get.find<StoreController>().getLatestStoreList(true, 'all', false);
-                await Get.find<ItemController>().getReviewedItemList(true, 'all', false);
+                await Get.find<ReviewController>().getReviewedItemList(true, 'all', false);
                 await Get.find<StoreController>().getStoreList(1, true);
                 if(AuthHelper.isLoggedIn()) {
                   await Get.find<ProfileController>().getUserInfo();

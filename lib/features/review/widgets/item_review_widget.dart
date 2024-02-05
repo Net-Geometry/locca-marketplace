@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
@@ -24,7 +24,7 @@ class ItemReviewWidget extends StatefulWidget {
 class _ItemReviewWidgetState extends State<ItemReviewWidget> {
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ItemController>(builder: (itemController) {
+    return GetBuilder<ReviewController>(builder: (reviewController) {
       return Scrollbar(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: ListView.builder(
@@ -94,14 +94,14 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                     itemBuilder: (context, i) {
                       return InkWell(
                         child: Icon(
-                          itemController.ratingList[index] < (i + 1) ? Icons.star_border : Icons.star,
+                          reviewController.ratingList[index] < (i + 1) ? Icons.star_border : Icons.star,
                           size: 25,
-                          color: itemController.ratingList[index] < (i + 1) ? Theme.of(context).disabledColor
+                          color: reviewController.ratingList[index] < (i + 1) ? Theme.of(context).disabledColor
                               : Theme.of(context).primaryColor,
                         ),
                         onTap: () {
-                          if(!itemController.submitList[index]) {
-                            itemController.setRating(index, i + 1);
+                          if(!reviewController.submitList[index]) {
+                            reviewController.setRating(index, i + 1);
                           }
                         },
                       );
@@ -117,23 +117,23 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                 MyTextField(
                   maxLines: 3,
                   capitalization: TextCapitalization.sentences,
-                  isEnabled: !itemController.submitList[index],
+                  isEnabled: !reviewController.submitList[index],
                   hintText: 'write_your_review_here'.tr,
                   fillColor: Theme.of(context).disabledColor.withOpacity(0.05),
-                  onChanged: (text) => itemController.setReview(index, text),
+                  onChanged: (text) => reviewController.setReview(index, text),
                 ),
                 const SizedBox(height: 20),
 
                 // Submit button
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                  child: !itemController.loadingList[index] ? CustomButton(
-                    buttonText: itemController.submitList[index] ? 'submitted'.tr : 'submit'.tr,
-                    onPressed: itemController.submitList[index] ? null : () {
-                      if(!itemController.submitList[index]) {
-                        if (itemController.ratingList[index] == 0) {
+                  child: !reviewController.loadingList[index] ? CustomButton(
+                    buttonText: reviewController.submitList[index] ? 'submitted'.tr : 'submit'.tr,
+                    onPressed: reviewController.submitList[index] ? null : () {
+                      if(!reviewController.submitList[index]) {
+                        if (reviewController.ratingList[index] == 0) {
                           showCustomSnackBar('give_a_rating'.tr);
-                        } else if (itemController.reviewList[index].isEmpty) {
+                        } else if (reviewController.reviewList[index].isEmpty) {
                           showCustomSnackBar('write_a_review'.tr);
                         } else {
                           FocusScopeNode currentFocus = FocusScope.of(context);
@@ -142,14 +142,14 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                           }
                           ReviewBody reviewBody = ReviewBody(
                             productId: widget.orderDetailsList[index].itemDetails!.id.toString(),
-                            rating: itemController.ratingList[index].toString(),
-                            comment: itemController.reviewList[index],
+                            rating: reviewController.ratingList[index].toString(),
+                            comment: reviewController.reviewList[index],
                             orderId: widget.orderDetailsList[index].orderId.toString(),
                           );
-                          itemController.submitReview(index, reviewBody).then((value) {
+                          reviewController.submitReview(index, reviewBody).then((value) {
                             if (value.isSuccess) {
                               showCustomSnackBar(value.message, isError: false);
-                              itemController.setReview(index, '');
+                              reviewController.setReview(index, '');
                             } else {
                               showCustomSnackBar(value.message);
                             }
