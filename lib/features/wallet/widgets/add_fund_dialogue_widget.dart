@@ -53,15 +53,15 @@ class _AddFundDialogueWidgetState extends State<AddFundDialogueWidget> {
       GetBuilder<WalletController>(
         builder: (walletController) {
           return Container(
+            constraints: BoxConstraints(minHeight: context.height * 0.2, maxHeight: context.height * 0.8),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               color: Theme.of(context).cardColor,
             ),
             width: context.width,
-            height: walletController.amountEmpty && inputAmountController.text.isNotEmpty && Get.find<SplashController>().configModel!.activePaymentMethodList!.isNotEmpty
-                ? context.height * 0.8 : context.height * 0.4,
             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
             child: Column(
+              mainAxisSize: MainAxisSize.min,
                 children: [
                   Flexible(
                     child: SingleChildScrollView(

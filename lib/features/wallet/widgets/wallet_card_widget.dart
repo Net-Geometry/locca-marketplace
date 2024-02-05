@@ -67,7 +67,9 @@ class WalletCardWidget extends StatelessWidget {
                 child: InkWell(
                   onTap: () {
                     Get.dialog(
-                      const Dialog(backgroundColor: Colors.transparent, child: SizedBox(width: 500, child: SingleChildScrollView(child: AddFundDialogueWidget()))),
+                      const Dialog(backgroundColor: Colors.transparent, surfaceTintColor: Colors.transparent, child: SizedBox(
+                        width: 500, child: SingleChildScrollView(child: AddFundDialogueWidget()),
+                      )),
                     );
                   },
                   child: Container(

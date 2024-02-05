@@ -157,7 +157,7 @@ class _WalletScreenState extends State<WalletScreen> {
 
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                                  child: WalletCardWidget( tooltipController: tooltipController),
+                                  child: WalletCardWidget(tooltipController: tooltipController),
                                 ),
                                 const BonusBannerWidget(),
 
