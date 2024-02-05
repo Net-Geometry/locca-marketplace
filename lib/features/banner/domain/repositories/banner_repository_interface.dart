@@ -1,9 +1,6 @@
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class BannerRepositoryInterface implements RepositoryInterface {
-  Future<dynamic> getBannerList();
-  Future<dynamic> getTaxiBannerList();
-  Future<dynamic> getFeaturedBannerList();
-  Future<dynamic> getParcelOtherBannerList();
-  Future<dynamic> getPromotionalBanner();
+  @override
+  Future getList({int? offset, bool isBanner = false, bool isTaxiBanner = false, bool isFeaturedBanner = false, bool isParcelOtherBanner = false, bool isPromotionalBanner = false});
 }

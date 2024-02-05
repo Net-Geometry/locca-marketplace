@@ -1,10 +1,7 @@
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/banner_model.dart';
 import 'package:sixam_mart/data/model/response/others_banner_model.dart';
 import 'package:sixam_mart/data/model/response/promotional_banner_model.dart';
-import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/features/banner/domain/services/banner_service_interface.dart';
 
@@ -40,17 +37,13 @@ class BannerController extends GetxController implements GetxService {
   PromotionalBanner? get promotionalBanner => _promotionalBanner;
 
   Future<void> getFeaturedBanner() async {
-    Response response = await bannerServiceInterface.getFeaturedBannerList();
-    if (response.statusCode == 200) {
+    BannerModel? bannerModel = await bannerServiceInterface.getFeaturedBannerList();
+    if (bannerModel != null) {
       _featuredBannerList = [];
       _featuredBannerDataList = [];
-      BannerModel bannerModel = BannerModel.fromJson(response.body);
-      List<int?> moduleIdList = [];
-      for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-        for (Modules module in zone.modules ?? []) {
-          moduleIdList.add(module.id);
-        }
-      }
+
+      List<int?> moduleIdList = bannerServiceInterface.moduleIdList();
+
       for (var campaign in bannerModel.campaigns!) {
         _featuredBannerList!.add(campaign.image);
         _featuredBannerDataList!.add(campaign);
@@ -67,8 +60,6 @@ class BannerController extends GetxController implements GetxService {
           _featuredBannerDataList!.add(null);
         }
       }
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -76,11 +67,10 @@ class BannerController extends GetxController implements GetxService {
   Future<void> getBannerList(bool reload) async {
     if(_bannerImageList == null || reload) {
       _bannerImageList = null;
-      Response response = await bannerServiceInterface.getBannerList();
-      if (response.statusCode == 200) {
+      BannerModel? bannerModel = await bannerServiceInterface.getBannerList();
+      if (bannerModel != null) {
         _bannerImageList = [];
         _bannerDataList = [];
-        BannerModel bannerModel = BannerModel.fromJson(response.body);
         for (var campaign in bannerModel.campaigns!) {
           _bannerImageList!.add(campaign.image);
           _bannerDataList!.add(campaign);
@@ -97,8 +87,6 @@ class BannerController extends GetxController implements GetxService {
             _bannerDataList!.add(null);
           }
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -107,11 +95,10 @@ class BannerController extends GetxController implements GetxService {
   Future<void> getTaxiBannerList(bool reload) async {
     if(_taxiBannerImageList == null || reload) {
       _taxiBannerImageList = null;
-      Response response = await bannerServiceInterface.getTaxiBannerList();
-      if (response.statusCode == 200) {
+      BannerModel? bannerModel = await bannerServiceInterface.getTaxiBannerList();
+      if (bannerModel != null) {
         _taxiBannerImageList = [];
         _taxiBannerDataList = [];
-        BannerModel bannerModel = BannerModel.fromJson(response.body);
         for (var campaign in bannerModel.campaigns!) {
           _taxiBannerImageList!.add(campaign.image);
           _taxiBannerDataList!.add(campaign);
@@ -132,8 +119,6 @@ class BannerController extends GetxController implements GetxService {
           _taxiBannerImageList!.add(_taxiBannerImageList![0]);
           _taxiBannerDataList!.add(_taxiBannerDataList![0]);
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -141,23 +126,19 @@ class BannerController extends GetxController implements GetxService {
 
   Future<void> getParcelOtherBannerList(bool reload) async {
     if(_parcelOtherBannerModel == null || reload) {
-      Response response = await bannerServiceInterface.getParcelOtherBannerList();
-      if (response.statusCode == 200) {
-        _parcelOtherBannerModel = ParcelOtherBannerModel.fromJson(response.body);
-      } else {
-        ApiChecker.checkApi(response);
+      ParcelOtherBannerModel? parcelOtherBannerModel = await bannerServiceInterface.getParcelOtherBannerList();
+      if (parcelOtherBannerModel != null) {
+        _parcelOtherBannerModel = parcelOtherBannerModel;
       }
       update();
     }
   }
 
-  Future<void> getPromotionalBanner(bool reload) async {
+  Future<void> getPromotionalBannerList(bool reload) async {
     if(_promotionalBanner == null || reload) {
-      Response response = await bannerServiceInterface.getPromotionalBanner();
-      if (response.statusCode == 200) {
-        _promotionalBanner = PromotionalBanner.fromJson(response.body);
-      } else {
-        ApiChecker.checkApi(response);
+      PromotionalBanner? promotionalBanner = await bannerServiceInterface.getPromotionalBannerList();
+      if (promotionalBanner != null) {
+        _promotionalBanner = promotionalBanner;
       }
       update();
     }

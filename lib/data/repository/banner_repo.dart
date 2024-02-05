@@ -21,7 +21,7 @@
 //     return await apiClient.getData(AppConstants.parcelOtherBannerUri);
 //   }
 //
-//   Future<Response> getPromotionalBanner() async {
+//   Future<Response> getPromotionalBannerList() async {
 //     return await apiClient.getData(AppConstants.promotionalBannerUri);
 //   }
 //

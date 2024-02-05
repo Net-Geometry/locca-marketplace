@@ -1,34 +1,49 @@
-import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/banner_model.dart';
+import 'package:sixam_mart/data/model/response/others_banner_model.dart';
+import 'package:sixam_mart/data/model/response/promotional_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
 import 'package:sixam_mart/features/banner/domain/services/banner_service_interface.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
+import 'package:sixam_mart/helper/address_helper.dart';
 
 class BannerService implements BannerServiceInterface {
   final BannerRepositoryInterface bannerRepositoryInterface;
   BannerService({required this.bannerRepositoryInterface});
 
   @override
-  Future<Response> getBannerList() async {
-    return await bannerRepositoryInterface.getBannerList();
+  Future<BannerModel?> getBannerList() async {
+    return await bannerRepositoryInterface.getList(isBanner: true);
   }
 
   @override
-  Future<Response> getTaxiBannerList() async {
-    return await bannerRepositoryInterface.getTaxiBannerList();
+  Future<BannerModel?> getTaxiBannerList() async {
+    return await bannerRepositoryInterface.getList(isTaxiBanner: true);
   }
 
   @override
-  Future<Response> getFeaturedBannerList() async {
-    return await bannerRepositoryInterface.getFeaturedBannerList();
+  Future<BannerModel?> getFeaturedBannerList() async {
+    return await bannerRepositoryInterface.getList(isFeaturedBanner: true);
   }
 
   @override
-  Future<Response> getParcelOtherBannerList() async {
-    return await bannerRepositoryInterface.getParcelOtherBannerList();
+  Future<ParcelOtherBannerModel?> getParcelOtherBannerList() async {
+    return await bannerRepositoryInterface.getList(isParcelOtherBanner: true);
   }
 
   @override
-  Future<Response> getPromotionalBanner() async {
-    return await bannerRepositoryInterface.getPromotionalBanner();
+  Future<PromotionalBanner?> getPromotionalBannerList() async {
+    return await bannerRepositoryInterface.getList(isPromotionalBanner: true);
+  }
+
+  @override
+  List<int?> moduleIdList() {
+    List<int?> moduleIdList = [];
+    for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
+      for (Modules module in zone.modules ?? []) {
+        moduleIdList.add(module.id);
+      }
+    }
+    return moduleIdList;
   }
 
 }

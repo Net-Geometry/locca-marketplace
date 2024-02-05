@@ -52,7 +52,7 @@ class HomeScreen extends StatefulWidget {
         Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
         Get.find<FlashSaleController>().getFlashSale(reload, false);
       }
-      Get.find<BannerController>().getPromotionalBanner(reload);
+      Get.find<BannerController>().getPromotionalBannerList(reload);
       Get.find<ItemController>().getDiscountedItemList(reload, false);
       Get.find<CategoryController>().getCategoryList(reload);
       Get.find<StoreController>().getPopularStoreList(reload, 'all', false);
@@ -142,7 +142,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 if(isGrocery) {
                   await Get.find<FlashSaleController>().getFlashSale(true, true);
                 }
-                await Get.find<BannerController>().getPromotionalBanner(true);
+                await Get.find<BannerController>().getPromotionalBannerList(true);
                 await Get.find<ItemController>().getDiscountedItemList(true, false);
                 await Get.find<CategoryController>().getCategoryList(true);
                 await Get.find<StoreController>().getPopularStoreList(true, 'all', false);

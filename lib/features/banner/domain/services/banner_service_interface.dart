@@ -3,5 +3,6 @@ abstract class BannerServiceInterface {
   Future<dynamic> getTaxiBannerList();
   Future<dynamic> getFeaturedBannerList();
   Future<dynamic> getParcelOtherBannerList();
-  Future<dynamic> getPromotionalBanner();
+  Future<dynamic> getPromotionalBannerList();
+  List<int?> moduleIdList();
 }
