@@ -8,4 +8,8 @@ class ModuleHelper {
     return Get.find<SplashController>().module;
   }
 
+  static ModuleModel? getCacheModule() {
+    return Get.find<SplashController>().cacheModule;
+  }
+
 }
