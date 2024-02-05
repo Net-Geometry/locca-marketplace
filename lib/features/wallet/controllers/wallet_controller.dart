@@ -1,12 +1,9 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
+import 'package:sixam_mart/common/models/transaction_model.dart';
 import 'package:sixam_mart/data/model/body/wallet_filter_body.dart';
 import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
-import 'package:sixam_mart/data/model/response/wallet_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:universal_html/html.dart' as html;
 import 'package:sixam_mart/features/wallet/domain/services/wallet_service_interface.dart';
 
@@ -77,12 +74,13 @@ class WalletController extends GetxController implements GetxService {
   void setOffset(int offset) {
     _offset = offset;
   }
+
   void showBottomLoader() {
     _isLoading = true;
     update();
   }
 
-  Future<void> getWalletTransactionList(String offset, bool reload, bool isWallet, String walletType) async {
+  Future<void> getWalletTransactionList(String offset, bool reload, String walletType) async {
     if(offset == '1' || reload) {
       _offsetList = [];
       _offset = 1;
@@ -94,24 +92,17 @@ class WalletController extends GetxController implements GetxService {
     }
     if (!_offsetList.contains(offset)) {
       _offsetList.add(offset);
-      Response response;
-      if(isWallet){
-        response = await walletServiceInterface.getWalletTransactionList(offset, walletType);
-      }else{
-        response = await walletServiceInterface.getLoyaltyTransactionList(offset);
-      }
+      TransactionModel? transactionModel = await walletServiceInterface.getWalletTransactionList(offset, walletType);
 
-      if (response.statusCode == 200) {
+      if (transactionModel != null) {
         if (offset == '1') {
           _transactionList = [];
         }
-        _transactionList!.addAll(WalletModel.fromJson(response.body).data!);
-        _pageSize = WalletModel.fromJson(response.body).totalSize;
+        _transactionList!.addAll(transactionModel.data!);
+        _pageSize = transactionModel.totalSize;
 
         _isLoading = false;
         update();
-      } else {
-        ApiChecker.checkApi(response);
       }
     } else {
       if(isLoading) {
@@ -119,23 +110,6 @@ class WalletController extends GetxController implements GetxService {
         update();
       }
     }
-  }
-
-  Future<void> pointToWallet(int point, bool fromWallet) async {
-    _isLoading = true;
-    update();
-    Response response = await walletServiceInterface.pointToWallet(point: point);
-    if (response.statusCode == 200) {
-      Get.back();
-      setWalletFilerType('all');
-      getWalletTransactionList('1', true, fromWallet, 'all');
-      Get.find<ProfileController>().getUserInfo();
-      showCustomSnackBar('converted_successfully_transfer_to_your_wallet'.tr, isError: false);
-    } else {
-      ApiChecker.checkApi(response);
-    }
-    _isLoading = false;
-    update();
   }
 
   Future<void> addFundToWallet(double amount, String paymentMethod) async {
@@ -151,8 +125,6 @@ class WalletController extends GetxController implements GetxService {
       } else{
         Get.toNamed(RouteHelper.getPaymentRoute('0', 0, '', 0, false, '', addFundUrl: redirectUrl, guestId: ''));
       }
-    } else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
@@ -164,17 +136,13 @@ class WalletController extends GetxController implements GetxService {
       update();
     }
 
-    Response response = await walletServiceInterface.getWalletBonusList();
-    if (response.statusCode == 200) {
+    List<FundBonusBody>? bonuses = await walletServiceInterface.getWalletBonusList();
+    if (bonuses != null) {
       _fundBonusList = [];
-      response.body.forEach((value){
-        _fundBonusList!.add(FundBonusBody.fromJson(value));
-      });
+      _fundBonusList!.addAll(bonuses);
 
       _isLoading = false;
       update();
-    } else {
-      ApiChecker.checkApi(response);
     }
   }
 

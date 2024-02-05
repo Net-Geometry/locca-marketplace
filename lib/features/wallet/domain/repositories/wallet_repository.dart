@@ -1,6 +1,8 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sixam_mart/common/models/transaction_model.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
 import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository_interface.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -10,21 +12,6 @@ class WalletRepository implements WalletRepositoryInterface{
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
   WalletRepository( {required this.apiClient, required this.sharedPreferences});
-
-  @override
-  Future<Response> getWalletTransactionList(String offset, String sortingType) async {
-    return await apiClient.getData('${AppConstants.walletTransactionUri}?offset=$offset&limit=10&type=$sortingType');
-  }
-
-  @override
-  Future<Response> getLoyaltyTransactionList(String offset) async {
-    return await apiClient.getData('${AppConstants.loyaltyTransactionUri}?offset=$offset&limit=10');
-  }
-
-  @override
-  Future<Response> pointToWallet({int? point}) async {
-    return await apiClient.postData(AppConstants.loyaltyPointTransferUri, {"point": point});
-  }
 
   @override
   Future<Response> addFundToWallet(double amount, String paymentMethod) async {
@@ -39,11 +26,6 @@ class WalletRepository implements WalletRepositoryInterface{
         "callback": '$protocol//$hostname${RouteHelper.wallet}',
       }
     );
-  }
-
-  @override
-  Future<Response> getWalletBonusList() async {
-    return await apiClient.getData(AppConstants.walletBonusUri);
   }
 
   @override
@@ -72,8 +54,33 @@ class WalletRepository implements WalletRepositoryInterface{
   }
 
   @override
-  Future getList({int? offset}) {
-    throw UnimplementedError();
+  Future getList({int? offset, String? sortingType, bool isBonusList = false}) async {
+    if(isBonusList) {
+      return await _getWalletBonusList();
+    } else{
+      return await _getWalletTransactionList(offset.toString(), sortingType!);
+    }
+  }
+
+  Future<TransactionModel?> _getWalletTransactionList(String offset, String sortingType) async {
+    TransactionModel? transactionModel;
+    Response response = await apiClient.getData('${AppConstants.walletTransactionUri}?offset=$offset&limit=10&type=$sortingType');
+    if (response.statusCode == 200) {
+      transactionModel = TransactionModel.fromJson(response.body);
+    }
+    return transactionModel;
+  }
+
+  Future<List<FundBonusBody>?> _getWalletBonusList() async {
+    List<FundBonusBody>? fundBonusList;
+    Response response = await apiClient.getData(AppConstants.walletBonusUri);
+    if (response.statusCode == 200) {
+      fundBonusList = [];
+      response.body.forEach((value){
+        fundBonusList!.add(FundBonusBody.fromJson(value));
+      });
+    }
+    return fundBonusList;
   }
 
   @override

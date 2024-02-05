@@ -1,11 +1,17 @@
-import 'package:shared_preferences/shared_preferences.dart';
+import 'package:get/get_connect.dart';
+import 'package:sixam_mart/common/models/transaction_model.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
+import 'package:sixam_mart/util/app_constants.dart';
 
 class LoyaltyRepository implements LoyaltyRepositoryInterface {
   final ApiClient apiClient;
-  final SharedPreferences sharedPreferences;
-  LoyaltyRepository({required this.apiClient, required this.sharedPreferences});
+  LoyaltyRepository({required this.apiClient});
+
+  @override
+  Future<Response> pointToWallet({int? point}) async {
+    return await apiClient.postData(AppConstants.loyaltyPointTransferUri, {"point": point});
+  }
 
   @override
   Future add(value) {
@@ -23,8 +29,17 @@ class LoyaltyRepository implements LoyaltyRepositoryInterface {
   }
 
   @override
-  Future getList({int? offset}) {
-    throw UnimplementedError();
+  Future getList({int? offset}) async {
+    return await _getLoyaltyTransactionList(offset);
+  }
+
+  Future<TransactionModel?> _getLoyaltyTransactionList(int? offset) async {
+    TransactionModel? transactionModel;
+    Response response = await apiClient.getData('${AppConstants.loyaltyTransactionUri}?offset=$offset&limit=10');
+    if (response.statusCode == 200) {
+      transactionModel = TransactionModel.fromJson(response.body);
+    }
+    return transactionModel;
   }
 
   @override

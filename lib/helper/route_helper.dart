@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/body/notification_body.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
@@ -137,6 +138,7 @@ class RouteHelper {
   static const String order = '/order';
   static const String itemDetails = '/item-details';
   static const String wallet = '/wallet';
+  static const String loyalty = '/loyalty';
   static const String referAndEarn = '/refer-and-earn';
   static const String messages = '/messages';
   static const String conversation = '/conversation';
@@ -263,7 +265,8 @@ class RouteHelper {
   static String getSearchStoreItemRoute(int? storeID) => '$searchStoreItem?id=$storeID';
   static String getOrderRoute() => order;
   static String getItemDetailsRoute(int? itemID, bool isRestaurant) => '$itemDetails?id=$itemID&page=${isRestaurant ? 'restaurant' : 'item'}';
-  static String getWalletRoute(bool fromWallet, {String? fundStatus, String? token}) => '$wallet?page=${fromWallet ? 'wallet' : 'loyalty_points'}&payment_status=$fundStatus&token=$token';
+  static String getWalletRoute({String? fundStatus, String? token}) => '$wallet?payment_status=$fundStatus&token=$token';
+  static String getLoyaltyRoute() => loyalty;
   static String getReferAndEarnRoute() => referAndEarn;
   static String getChatRoute({required NotificationBody? notificationBody, User? user, int? conversationID, int? index, bool? fromNotification}) {
     String notificationBody0 = 'null';
@@ -495,12 +498,14 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () {
+      print('===1===>>> ${Get.parameters['flag']} // ${Get.parameters['payment_status']}');
+      print('===2====>>> ${Get.parameters['token']}');
       return getRoute(WalletScreen(
-        fromWallet: Get.parameters['flag'] != null || Get.parameters['page'] == 'wallet',
         fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status'],
         token: Get.parameters['token'],
       ));
     }),
+    GetPage(name: loyalty, page: () => getRoute(const LoyaltyScreen())),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {
       NotificationBody? notificationBody;

@@ -46,7 +46,7 @@ class CongratulationDialogue extends StatelessWidget {
                   onPressed: (){
                     Get.find<AuthController>().saveEarningPoint('');
                     Get.back();
-                    Get.toNamed(RouteHelper.getWalletRoute(false));
+                    Get.toNamed(RouteHelper.getLoyaltyRoute());
                   },
                 )
               ]),

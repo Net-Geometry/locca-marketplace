@@ -6,11 +6,10 @@ import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/no_data_screen.dart';
-import 'history_item_widget.dart';
+import '../../../common/widgets/history_item_widget.dart';
 
 class WalletHistoryWidget extends StatelessWidget {
-  final bool fromWallet;
-  const WalletHistoryWidget({super.key, required this.fromWallet});
+  const WalletHistoryWidget({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,20 +17,19 @@ class WalletHistoryWidget extends StatelessWidget {
       builder: (walletController) {
         List<PopupMenuEntry> entryList = [];
         String filterName = '';
-        if(fromWallet){
-          for(int i=0; i < walletController.walletFilterList.length; i++){
-            entryList.add(PopupMenuItem<int>(value: i, child: Text(
-              walletController.walletFilterList[i].title!.tr,
-              style: robotoMedium.copyWith(
-                color: walletController.walletFilterList[i].value == walletController.type
-                    ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor,
-              ),
-            )));
-            if(walletController.walletFilterList[i].value == walletController.type) {
-              filterName = walletController.walletFilterList[i].title!.tr;
-            } else if(walletController.type == 'all') {
-              filterName = '';
-            }
+
+        for(int i=0; i < walletController.walletFilterList.length; i++){
+          entryList.add(PopupMenuItem<int>(value: i, child: Text(
+            walletController.walletFilterList[i].title!.tr,
+            style: robotoMedium.copyWith(
+              color: walletController.walletFilterList[i].value == walletController.type
+                  ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).disabledColor,
+            ),
+          )));
+          if(walletController.walletFilterList[i].value == walletController.type) {
+            filterName = walletController.walletFilterList[i].title!.tr;
+          } else if(walletController.type == 'all') {
+            filterName = '';
           }
         }
 
@@ -42,24 +40,24 @@ class WalletHistoryWidget extends StatelessWidget {
 
               Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
-                  fromWallet ? 'wallet_history'.tr : 'point_history'.tr,
+                  'wallet_history'.tr,
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                 ),
-                fromWallet ? const SizedBox(height: Dimensions.paddingSizeExtraSmall) : const SizedBox(),
+                const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
-                fromWallet ? Text(
+                Text(
                   filterName,
                   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).primaryColor),
-                ) : const SizedBox(),
+                ),
 
               ]),
 
-              fromWallet ? PopupMenuButton<dynamic>(
+              PopupMenuButton<dynamic>(
                 offset: const Offset(-20, 20),
                 itemBuilder: (BuildContext context) => entryList,
                 onSelected: (dynamic value) {
                   walletController.setWalletFilerType(walletController.walletFilterList[value].value!);
-                  walletController.getWalletTransactionList('1', false, fromWallet, walletController.type);
+                  walletController.getWalletTransactionList('1', false, walletController.type);
                 },
                 padding: const EdgeInsets.symmetric(horizontal: 2),
                 shape: const RoundedRectangleBorder(
@@ -82,7 +80,7 @@ class WalletHistoryWidget extends StatelessWidget {
                     ]),
                   ),
                 ),
-              ) : const SizedBox(),
+              ),
 
             ]),
           ),
@@ -99,7 +97,7 @@ class WalletHistoryWidget extends StatelessWidget {
             itemCount: walletController.transactionList!.length ,
             padding: EdgeInsets.only(top: ResponsiveHelper.isDesktop(context) ? 28 : 25),
             itemBuilder: (context, index) {
-              return HistoryItem(index: index, fromWallet: fromWallet, data: walletController.transactionList);
+              return HistoryItemWidget(index: index, fromWallet: true, data: walletController.transactionList);
             },
           ) : NoDataScreen(text: 'no_data_found'.tr) : WalletShimmer(walletController: walletController),
 

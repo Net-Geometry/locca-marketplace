@@ -9,22 +9,19 @@ import 'package:sixam_mart/features/wallet/widgets/bonus_banner_widget.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
-import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
 import 'package:sixam_mart/common/widgets/footer_view.dart';
 import 'package:sixam_mart/common/widgets/menu_drawer.dart';
 import 'package:sixam_mart/common/widgets/not_logged_in_screen.dart';
 import 'package:sixam_mart/common/widgets/web_page_title_widget.dart';
-import 'package:sixam_mart/features/wallet/widgets/wallet_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/wallet/widgets/wallet_card_widget.dart';
 import 'package:sixam_mart/features/wallet/widgets/wallet_history_widget.dart';
 import 'package:sixam_mart/features/wallet/widgets/web_bonus_banner_widget.dart';
 
 class WalletScreen extends StatefulWidget {
-  final bool fromWallet;
   final String? fundStatus;
   final String? token;
-  const WalletScreen({super.key, required this.fromWallet, this.fundStatus, this.token});
+  const WalletScreen({super.key, this.fundStatus, this.token});
 
   @override
   State<WalletScreen> createState() => _WalletScreenState();
@@ -67,10 +64,10 @@ class _WalletScreenState extends State<WalletScreen> {
         });
       }
       Get.find<ProfileController>().getUserInfo();
-      if(widget.fromWallet){
-        Get.find<WalletController>().getWalletBonusList(isUpdate: false);
-      }
-      Get.find<WalletController>().getWalletTransactionList('1', false, widget.fromWallet, Get.find<WalletController>().type);
+
+      Get.find<WalletController>().getWalletBonusList(isUpdate: false);
+
+      Get.find<WalletController>().getWalletTransactionList('1', false, Get.find<WalletController>().type);
 
       Get.find<WalletController>().setOffset(1);
 
@@ -85,7 +82,7 @@ class _WalletScreenState extends State<WalletScreen> {
               print('end of the page');
             }
             Get.find<WalletController>().showBottomLoader();
-            Get.find<WalletController>().getWalletTransactionList(Get.find<WalletController>().offset.toString(), false, widget.fromWallet, Get.find<WalletController>().type);
+            Get.find<WalletController>().getWalletTransactionList(Get.find<WalletController>().offset.toString(), false, Get.find<WalletController>().type);
           }
         }
       });
@@ -105,33 +102,21 @@ class _WalletScreenState extends State<WalletScreen> {
     return Scaffold(
       backgroundColor: Theme.of(context).cardColor,
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      appBar: CustomAppBar(title: widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr, backButton: true),
-      floatingActionButtonLocation: FloatingActionButtonLocation.centerFloat,
-      floatingActionButton: isLoggedIn && !ResponsiveHelper.isDesktop(context) && !widget.fromWallet ? FloatingActionButton.extended(
-        backgroundColor: Theme.of(context).primaryColor,
-        label: Text( 'convert_to_wallet_money'.tr, style: robotoBold.copyWith(color: Colors.white, fontSize: Dimensions.fontSizeDefault)),
-        onPressed: (){
-          Get.dialog(
-            Dialog(backgroundColor: Colors.transparent, child: WalletBottomSheetWidget(
-                fromWallet: widget.fromWallet, amount: Get.find<ProfileController>().userInfoModel!.loyaltyPoint == null ? '0' : Get.find<ProfileController>().userInfoModel!.loyaltyPoint.toString(),
-            )),
-          );
-        },
-      ) : null,
+      appBar: CustomAppBar(title: 'wallet'.tr, backButton: true),
       body: GetBuilder<ProfileController>(
           builder: (profileController) {
             return isLoggedIn ? profileController.userInfoModel != null ? SafeArea(
               child: RefreshIndicator(
                 onRefresh: () async{
                   Get.find<WalletController>().setWalletFilerType('all');
-                  Get.find<WalletController>().getWalletTransactionList('1', true, widget.fromWallet, 'all');
+                  Get.find<WalletController>().getWalletTransactionList('1', true, 'all');
                   Get.find<ProfileController>().getUserInfo();
                 },
                 child: SingleChildScrollView(
                   controller: scrollController,
                   child: Column(
                     children: [
-                      WebScreenTitleWidget(title:  widget.fromWallet ? 'wallet'.tr : 'loyalty_points'.tr),
+                      WebScreenTitleWidget(title: 'wallet'.tr),
                       FooterView(
                         child: SizedBox(width: Dimensions.webMaxWidth,
                           child: GetBuilder<WalletController>(
@@ -147,14 +132,14 @@ class _WalletScreenState extends State<WalletScreen> {
                                               boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                             ) : null,
                                             padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                                            child: WalletCardWidget(fromWallet: widget.fromWallet, tooltipController: tooltipController)
+                                            child: WalletCardWidget(tooltipController: tooltipController)
                                           ),
                                         ],
                                       )),
                                       const SizedBox(width: Dimensions.paddingSizeDefault),
 
                                       Expanded (flex: 6, child: Column(children: [
-                                        widget.fromWallet ? const WebBonusBannerWidget() : const SizedBox(),
+                                        const WebBonusBannerWidget(),
                                         Container(
                                           decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
                                             color: Theme.of(context).cardColor,
@@ -162,21 +147,23 @@ class _WalletScreenState extends State<WalletScreen> {
                                             boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
                                           ) : null,
                                           padding: const EdgeInsets.all(Dimensions.paddingSizeLarge),
-                                          child: WalletHistoryWidget(fromWallet: widget.fromWallet))],
-                                      )),
+                                          child: const WalletHistoryWidget(),
+                                        ),
+
+                                      ])),
                                     ]),
                                 )
                              : Column(children: [
 
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                                  child: WalletCardWidget(fromWallet: widget.fromWallet, tooltipController: tooltipController),
+                                  child: WalletCardWidget( tooltipController: tooltipController),
                                 ),
-                                widget.fromWallet ? const BonusBannerWidget() : const SizedBox(),
+                                const BonusBannerWidget(),
 
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
-                                  child: WalletHistoryWidget(fromWallet: widget.fromWallet),
+                                const Padding(
+                                  padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeLarge),
+                                  child: WalletHistoryWidget(),
                                 )
 
                               ]);

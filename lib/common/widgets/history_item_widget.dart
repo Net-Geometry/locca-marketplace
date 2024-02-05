@@ -1,17 +1,17 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/data/model/response/wallet_model.dart';
+import 'package:sixam_mart/common/models/transaction_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
-class HistoryItem extends StatelessWidget {
+
+class HistoryItemWidget extends StatelessWidget {
   final int index;
   final bool fromWallet;
   final List<Transaction>? data;
-  const HistoryItem({super.key, required this.index, required this.fromWallet, required this.data});
+  const HistoryItemWidget({super.key, required this.index, required this.fromWallet, required this.data});
 
   @override
   Widget build(BuildContext context) {

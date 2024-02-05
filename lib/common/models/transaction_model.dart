@@ -1,14 +1,14 @@
 
-class WalletModel {
+class TransactionModel {
 
   int? totalSize;
   String? limit;
   String? offset;
   List<Transaction>? data;
 
-  WalletModel({this.totalSize, this.limit, this.offset, this.data});
+  TransactionModel({this.totalSize, this.limit, this.offset, this.data});
 
-  WalletModel.fromJson(Map<String, dynamic> json) {
+  TransactionModel.fromJson(Map<String, dynamic> json) {
      totalSize = json["total_size"];
      limit = json["limit"].toString();
      offset = json["offset"].toString();

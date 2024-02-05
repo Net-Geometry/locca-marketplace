@@ -1,9 +1,8 @@
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/loyalty/controllers/loyalty_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/features/wallet/controllers/wallet_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -13,16 +12,15 @@ import 'package:sixam_mart/common/widgets/custom_button.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/custom_text_field.dart';
 
-class WalletBottomSheetWidget extends StatefulWidget {
-  final bool fromWallet;
+class LoyaltyBottomSheetWidget extends StatefulWidget {
   final String amount;
-  const WalletBottomSheetWidget({super.key, required this.fromWallet, required this.amount});
+  const LoyaltyBottomSheetWidget({super.key, required this.amount});
 
   @override
-  State<WalletBottomSheetWidget> createState() => _WalletBottomSheetWidgetState();
+  State<LoyaltyBottomSheetWidget> createState() => _LoyaltyBottomSheetWidgetState();
 }
 
-class _WalletBottomSheetWidgetState extends State<WalletBottomSheetWidget> {
+class _LoyaltyBottomSheetWidgetState extends State<LoyaltyBottomSheetWidget> {
 
   final TextEditingController _amountController = TextEditingController();
 
@@ -34,11 +32,7 @@ class _WalletBottomSheetWidgetState extends State<WalletBottomSheetWidget> {
   void initState() {
     super.initState();
 
-    if(widget.fromWallet){
-      _amountController.text = '';
-    }else {
-      _amountController.text = exchangePointRate!.toString();
-    }
+    _amountController.text = exchangePointRate!.toString();
   }
 
   @override
@@ -59,7 +53,7 @@ class _WalletBottomSheetWidgetState extends State<WalletBottomSheetWidget> {
               Image.asset(ResponsiveHelper.isDesktop(context) ? Images.loyaltyConvertIcon : Images.creditIcon, height: 50, width: 50),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              !widget.fromWallet ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+              Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Text(
                   '$exchangePointRate ${'points'.tr}= ',
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
@@ -68,22 +62,18 @@ class _WalletBottomSheetWidgetState extends State<WalletBottomSheetWidget> {
                   PriceConverter.convertPrice(1), textDirection: TextDirection.ltr,
                   style: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
                 ),
-              ]) : const SizedBox(),
+              ]),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              !widget.fromWallet ? Text(
+              Text(
                 '(${'from'.tr} ${widget.amount} ${'points'.tr})',
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 maxLines: 1, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-              ) : const SizedBox(),
+              ),
               const SizedBox(height: Dimensions.paddingSizeSmall),
 
-              !widget.fromWallet ? Text(
+              Text(
                 'amount_can_be_convert_into_wallet_money'.tr,
-                style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
-                maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
-              ) : Text(
-                'add_fund_from_your_digital_account'.tr,
                 style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor),
                 maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center,
               ),
@@ -100,44 +90,40 @@ class _WalletBottomSheetWidgetState extends State<WalletBottomSheetWidget> {
                 ),
               ),
 
-              SizedBox( height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
+              SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraLarge : Dimensions.paddingSizeLarge),
 
-              GetBuilder<WalletController>(builder: (walletController) {
+              GetBuilder<LoyaltyController>(builder: (walletController) {
                 return CustomButton(
-                      width: ResponsiveHelper.isDesktop(context) ? 136 : context.width/3, isBold: false,
-                      buttonText: widget.fromWallet ? 'add_fund'.tr : 'convert'.tr, radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : 50,
-                      isLoading: walletController.isLoading,
-                      onPressed: () {
-                        if(widget.fromWallet){
+                  width: ResponsiveHelper.isDesktop(context) ? 136 : context.width/3, isBold: false,
+                  buttonText: 'convert'.tr, radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : 50,
+                  isLoading: walletController.isLoading,
+                  onPressed: () {
+                    if(_amountController.text.isEmpty) {
+                      if(Get.isBottomSheetOpen!){
+                        Get.back();
+                      }
+                      showCustomSnackBar('input_field_is_empty'.tr);
+                    }else{
+                      int amount = int.parse(_amountController.text.trim());
+                      int? point = Get.find<ProfileController>().userInfoModel!.loyaltyPoint;
 
-                        }else{
-                          if(_amountController.text.isEmpty) {
-                            if(Get.isBottomSheetOpen!){
-                              Get.back();
-                            }
-                            showCustomSnackBar('input_field_is_empty'.tr);
-                          }else{
-                            int amount = int.parse(_amountController.text.trim());
-                            int? point = Get.find<ProfileController>().userInfoModel!.loyaltyPoint;
-
-                            if(amount <minimumExchangePoint!){
-                              if(Get.isBottomSheetOpen!){
-                                Get.back();
-                              }
-                              showCustomSnackBar('${'please_exchange_more_then'.tr} $minimumExchangePoint ${'points'.tr}');
-                            }else if(point! < amount){
-                              if(Get.isBottomSheetOpen!){
-                                Get.back();
-                              }
-                              showCustomSnackBar('you_do_not_have_enough_point_to_exchange'.tr);
-                            } else {
-                              walletController.pointToWallet(amount, widget.fromWallet);
-                            }
-                          }
+                      if(amount <minimumExchangePoint!){
+                        if(Get.isBottomSheetOpen!){
+                          Get.back();
                         }
+                        showCustomSnackBar('${'please_exchange_more_then'.tr} $minimumExchangePoint ${'points'.tr}');
+                      }else if(point! < amount){
+                        if(Get.isBottomSheetOpen!){
+                          Get.back();
+                        }
+                        showCustomSnackBar('you_do_not_have_enough_point_to_exchange'.tr);
+                      } else {
+                        walletController.pointToWallet(amount);
+                      }
+                    }
 
-                      },
-                    );
+                  },
+                );
               }),
             ]),
           ),

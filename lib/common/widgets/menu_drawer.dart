@@ -94,14 +94,14 @@ class MenuDrawerState extends State<MenuDrawer> with SingleTickerProviderStateMi
           Get.back();
         }
         Get.back();
-        Get.toNamed(RouteHelper.getWalletRoute(true));
+        Get.toNamed(RouteHelper.getWalletRoute());
       }));
     }
 
     if(Get.find<SplashController>().configModel!.loyaltyPointStatus == 1) {
       _menuList.add(Menu(icon: Images.loyal, title: 'loyalty_points'.tr, onTap: () {
         Get.back();
-        Get.toNamed(RouteHelper.getWalletRoute(false));
+        Get.toNamed(RouteHelper.getLoyaltyRoute());
       }));
     }
     if(Get.find<SplashController>().configModel!.refEarningStatus == 1) {

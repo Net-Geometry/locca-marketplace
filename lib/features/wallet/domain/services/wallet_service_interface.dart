@@ -1,9 +1,10 @@
+import 'package:sixam_mart/common/models/transaction_model.dart';
+import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
+
 abstract class WalletServiceInterface{
-  Future<dynamic> getWalletTransactionList(String offset, String sortingType);
-  Future<dynamic> getLoyaltyTransactionList(String offset);
-  Future<dynamic> pointToWallet({int? point});
+  Future<TransactionModel?> getWalletTransactionList(String offset, String sortingType);
   Future<dynamic> addFundToWallet(double amount, String paymentMethod);
-  Future<dynamic> getWalletBonusList();
+  Future<List<FundBonusBody>?> getWalletBonusList();
   Future<void> setWalletAccessToken(String token);
   String getWalletAccessToken();
 }

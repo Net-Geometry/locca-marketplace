@@ -3,7 +3,7 @@
 // import 'package:sixam_mart/data/api/api_checker.dart';
 // import 'package:sixam_mart/data/model/body/wallet_filter_body.dart';
 // import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
-// import 'package:sixam_mart/data/model/response/wallet_model.dart';
+// import 'package:sixam_mart/data/model/response/transaction_model.dart';
 // import 'package:sixam_mart/data/repository/wallet_repo.dart';
 // import 'package:sixam_mart/helper/route_helper.dart';
 // import 'package:sixam_mart/util/app_constants.dart';
