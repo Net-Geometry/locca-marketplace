@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';

@@ -1,6 +1,6 @@
 import 'package:sixam_mart/common/widgets/title_widget.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/controller/item_controller.dart';
+import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
