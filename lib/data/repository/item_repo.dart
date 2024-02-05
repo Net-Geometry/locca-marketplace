@@ -11,9 +11,9 @@ class ItemRepo extends GetxService {
     return await apiClient.getData('${AppConstants.popularItemUri}?type=$type');
   }
 
-/*  Future<Response> getReviewedItemList(String type) async {
+  Future<Response> getReviewedItemList(String type) async {
     return await apiClient.getData('${AppConstants.reviewedItemUri}?type=$type');
-  }*/
+  }
 
   Future<Response> getFeaturedCategoriesItemList() async {
     return await apiClient.getData('${AppConstants.featuredCategoriesItemsUri}?limit=30&offset=1');

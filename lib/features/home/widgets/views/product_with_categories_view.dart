@@ -5,7 +5,6 @@ import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/home/widgets/web/web_basic_medicine_nearby_view_widget.dart';
 import 'package:sixam_mart/features/home/widgets/web/widgets/medicine_item_card.dart';
-import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
@@ -24,15 +23,15 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
   @override
   Widget build(BuildContext context) {
 
-    return GetBuilder<ReviewController>(builder: (reviewController) {
+    return GetBuilder<ItemController>(builder: (itemController) {
       List<Categories>? categories = [];
       List<Item>? products = [];
-      if(widget.fromShop ? reviewController.reviewedCategoriesList != null && reviewController.reviewedItemList !=null : reviewController.basicMedicineModel != null){
+      if(widget.fromShop ? itemController.reviewedCategoriesList != null && itemController.reviewedItemList !=null : itemController.basicMedicineModel != null){
         categories.add(Categories(name: 'all'.tr, id: 0));
-        for (var category in widget.fromShop ? reviewController.reviewedCategoriesList! : reviewController.basicMedicineModel!.categories!) {
+        for (var category in widget.fromShop ? itemController.reviewedCategoriesList! : itemController.basicMedicineModel!.categories!) {
           categories.add(category);
         }
-        for (var product in widget.fromShop ? reviewController.reviewedItemList! : reviewController.basicMedicineModel!.products!) {
+        for (var product in widget.fromShop ? itemController.reviewedItemList! : itemController.basicMedicineModel!.products!) {
           if(selectedCategory == 0) {
             products.add(product);
           }
@@ -105,7 +104,7 @@ class _ProductWithCategoriesViewState extends State<ProductWithCategoriesView> {
               ),
               child: SizedBox(
                 height: ResponsiveHelper.isDesktop(context) ? widget.fromShop ? 290 : 260 : widget.fromShop ? 292 : 247, width: Get.width,
-                child: (widget.fromShop ? reviewController.reviewedCategoriesList != null : reviewController.basicMedicineModel != null) ? ListView.builder(
+                child: (widget.fromShop ? itemController.reviewedCategoriesList != null : itemController.basicMedicineModel != null) ? ListView.builder(
                   scrollDirection: Axis.horizontal,
                   physics: const BouncingScrollPhysics(),
                   padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault),

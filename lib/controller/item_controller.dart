@@ -31,10 +31,10 @@ class ItemController extends GetxController implements GetxService {
 
   // Latest products
   List<Item>? _popularItemList;
-  //List<Item>? _reviewedItemList;
+  List<Item>? _reviewedItemList;
   List<Item>? _recommendedItemList;
   List<Item>? _discountedItemList;
-  //List<Categories>? _reviewedCategoriesList;
+  List<Categories>? _reviewedCategoriesList;
   bool _isLoading = false;
   List<int>? _variationIndex;
   List<List<bool?>> _selectedVariations = [];
@@ -42,7 +42,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> _addOnActiveList = [];
   List<int?> _addOnQtyList = [];
   String _popularType = 'all';
-  //String _reviewedType = 'all';
+  String _reviewedType = 'all';
   static final List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   int _imageIndex = 0;
   int _cartIndex = -1;
@@ -61,10 +61,10 @@ class ItemController extends GetxController implements GetxService {
 
 
   List<Item>? get popularItemList => _popularItemList;
-  //List<Item>? get reviewedItemList => _reviewedItemList;
+  List<Item>? get reviewedItemList => _reviewedItemList;
   List<Item>? get recommendedItemList => _recommendedItemList;
   List<Item>? get discountedItemList => _discountedItemList;
-  //List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
+  List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
   bool get isLoading => _isLoading;
   List<int>? get variationIndex => _variationIndex;
   List<List<bool?>> get selectedVariations => _selectedVariations;
@@ -72,7 +72,7 @@ class ItemController extends GetxController implements GetxService {
   List<bool> get addOnActiveList => _addOnActiveList;
   List<int?> get addOnQtyList => _addOnQtyList;
   String get popularType => _popularType;
-  //String get reviewType => _reviewedType;
+  String get reviewType => _reviewedType;
   List<String> get itemTypeList => _itemTypeList;
   int get imageIndex => _imageIndex;
   int get cartIndex => _cartIndex;
@@ -133,7 +133,7 @@ class ItemController extends GetxController implements GetxService {
     }
   }
 
-  /*Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
+  Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
     _reviewedType = type;
     if(reload) {
       _reviewedItemList = null;
@@ -154,7 +154,7 @@ class ItemController extends GetxController implements GetxService {
       }
       update();
     }
-  }*/
+  }
 
   Future<void> getFeaturedCategoriesItemList(bool reload, bool notify) async {
     if(reload) {

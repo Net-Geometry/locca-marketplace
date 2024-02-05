@@ -4,7 +4,6 @@ import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/controller/item_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/home/widgets/components/review_item_card_widget.dart';
-import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/common/widgets/title_widget.dart';
@@ -21,8 +20,8 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<ReviewController>(builder: (reviewController) {
-      List<Item>? reviewItemList = reviewController.reviewedItemList;
+    return GetBuilder<ItemController>(builder: (itemController) {
+      List<Item>? reviewItemList = itemController.reviewedItemList;
 
       return Column(children: [
 
@@ -48,7 +47,7 @@ class _BestReviewItemViewState extends State<BestReviewItemView> {
                 child: InkWell(
                   onTap: () => Get.find<ItemController>().navigateToItemPage(reviewItemList[index], context),
                   child: ReviewItemCard(
-                    item: reviewController.reviewedItemList![index],
+                    item: itemController.reviewedItemList![index],
                   ),
                 ),
               );

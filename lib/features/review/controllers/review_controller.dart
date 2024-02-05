@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
-import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/review/domain/services/review_service_interface.dart';
@@ -15,15 +13,6 @@ class ReviewController extends GetxController implements GetxService {
 
   List<ReviewModel>? _storeReviewList;
   List<ReviewModel>? get storeReviewList => _storeReviewList;
-
-  String _reviewedType = 'all';
-  String get reviewedType => _reviewedType;
-
-  List<Item>? _reviewedItemList;
-  List<Item>? get reviewedItemList => _reviewedItemList;
-
-  List<Categories>? _reviewedCategoriesList;
-  List<Categories>? get reviewedCategoriesList => _reviewedCategoriesList;
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -53,29 +42,6 @@ class ReviewController extends GetxController implements GetxService {
       ApiChecker.checkApi(response);
     }
     update();
-  }
-
-  Future<void> getReviewedItemList(bool reload, String type, bool notify) async {
-    _reviewedType = type;
-    if(reload) {
-      _reviewedItemList = null;
-    }
-    if(notify) {
-      update();
-    }
-    if(_reviewedItemList == null || reload) {
-      Response response = await reviewServiceInterface.getReviewedItemList(type);
-      if (response.statusCode == 200) {
-        _reviewedItemList = [];
-        _reviewedCategoriesList = [];
-        _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
-        _reviewedCategoriesList!.addAll(ItemModel.fromJson(response.body).categories!);
-        _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
-      }
-      update();
-    }
   }
 
   void initRatingData(List<OrderDetailsModel> orderDetailsList) {

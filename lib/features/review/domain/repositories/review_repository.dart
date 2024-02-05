@@ -14,11 +14,6 @@ class ReviewRepository implements ReviewRepositoryInterface {
   }
 
   @override
-  Future<Response> getReviewedItemList(String type) async {
-    return await apiClient.getData('${AppConstants.reviewedItemUri}?type=$type');
-  }
-
-  @override
   Future<Response> submitReview(ReviewBody reviewBody) async {
     return await apiClient.postData(AppConstants.reviewUri, reviewBody.toJson());
   }

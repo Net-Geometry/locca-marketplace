@@ -11,10 +11,6 @@ class ReviewService implements ReviewServiceInterface {
   Future<Response> getStoreReviewList(String? storeID) async {
     return await reviewRepositoryInterface.getStoreReviewList(storeID);
   }
-  @override
-  Future<Response> getReviewedItemList(String type) async {
-    return await reviewRepositoryInterface.getReviewedItemList(type);
-  }
 
   @override
   Future<Response> submitReview(ReviewBody reviewBody) async {
