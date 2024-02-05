@@ -1,5 +1,3 @@
-import 'package:just_the_tooltip/just_the_tooltip.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
@@ -39,88 +37,86 @@ class CouponController extends GetxController implements GetxService {
   }
 
   Future<void> getCouponList() async {
-    Response response = await couponServiceInterface.getCouponList();
-    if (response.statusCode == 200) {
+    List<CouponModel>? couponList = await couponServiceInterface.getCouponList();
+    if (couponList != null) {
       _couponList = [];
-      response.body.forEach((category) {
-        CouponModel coupon = CouponModel.fromJson(category);
-        coupon.toolTip = JustTheController();
-        _couponList!.add(coupon);
-      });
-      update();
-    } else {
-      ApiChecker.checkApi(response);
+      _couponList!.addAll(couponList);
     }
+    update();
   }
 
   Future<void> getTaxiCouponList() async {
-    Response response = await couponServiceInterface.getTaxiCouponList();
-    if (response.statusCode == 200) {
+    List<CouponModel>? taxiCouponList = await couponServiceInterface.getTaxiCouponList();
+    if (taxiCouponList != null) {
       _taxiCouponList = [];
-      response.body.forEach((category) => _taxiCouponList!.add(CouponModel.fromJson(category)));
-      update();
-    } else {
-      ApiChecker.checkApi(response);
+      _taxiCouponList!.addAll(taxiCouponList);
     }
+    update();
   }
 
   Future<double?> applyCoupon(String coupon, double order, double? deliveryCharge, int? storeID) async {
     _isLoading = true;
     _discount = 0;
     update();
-    Response response = await couponServiceInterface.applyCoupon(coupon, storeID);
-    if (response.statusCode == 200) {
-      _coupon = CouponModel.fromJson(response.body);
+    CouponModel? couponModel = await couponServiceInterface.applyCoupon(coupon, storeID);
+    if (couponModel != null) {
+      _coupon = couponModel;
       if(_coupon!.couponType == 'free_delivery') {
-        if(deliveryCharge! > 0) {
-          if (_coupon!.minPurchase! <= order) {
-            _discount = 0;
-            _freeDelivery = true;
-          } else {
-            showCustomSnackBar('${'the_minimum_item_purchase_amount_for_this_coupon_is'.tr} '
-                '${PriceConverter.convertPrice(_coupon!.minPurchase)} '
-                '${'but_you_have'.tr} ${PriceConverter.convertPrice(order)}');
-            _coupon = null;
-            _discount = 0;
-          }
-        }else {
-          showCustomSnackBar('invalid_code_or'.tr);
-        }
+        _processFreeDeliveryCoupon(deliveryCharge!, order);
       }else {
-        if (_coupon!.minPurchase != null && _coupon!.minPurchase! <= order) {
-          if (_coupon!.discountType == 'percent') {
-            if (_coupon!.maxDiscount != null && _coupon!.maxDiscount! > 0) {
-              _discount = (_coupon!.discount! * order / 100) < _coupon!.maxDiscount! ? (_coupon!.discount! * order / 100) : _coupon!.maxDiscount;
-            } else {
-              _discount = _coupon!.discount! * order / 100;
-            }
-          } else {
-            _discount = _coupon!.discount;
-          }
-        } else {
-          _discount = 0.0;
-          showCustomSnackBar('${'the_minimum_item_purchase_amount_for_this_coupon_is'.tr} '
-              '${PriceConverter.convertPrice(_coupon!.minPurchase)} '
-              '${'but_you_have'.tr} ${PriceConverter.convertPrice(order)}');
-        }
+        _processCoupon(order);
       }
     } else {
       _discount = 0.0;
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
-
     update();
     return _discount;
+  }
+
+  _processFreeDeliveryCoupon(double deliveryCharge, double order) {
+    if(deliveryCharge > 0) {
+      if (_coupon!.minPurchase! <= order) {
+        _discount = 0;
+        _freeDelivery = true;
+      } else {
+        showCustomSnackBar('${'the_minimum_item_purchase_amount_for_this_coupon_is'.tr} '
+            '${PriceConverter.convertPrice(_coupon!.minPurchase)} '
+            '${'but_you_have'.tr} ${PriceConverter.convertPrice(order)}');
+        _coupon = null;
+        _discount = 0;
+      }
+    }else {
+      showCustomSnackBar('invalid_code_or'.tr);
+    }
+  }
+
+  _processCoupon(double order) {
+    if (_coupon!.minPurchase != null && _coupon!.minPurchase! <= order) {
+      if (_coupon!.discountType == 'percent') {
+        if (_coupon!.maxDiscount != null && _coupon!.maxDiscount! > 0) {
+          _discount = (_coupon!.discount! * order / 100) < _coupon!.maxDiscount! ? (_coupon!.discount! * order / 100) : _coupon!.maxDiscount;
+        } else {
+          _discount = _coupon!.discount! * order / 100;
+        }
+      } else {
+        _discount = _coupon!.discount;
+      }
+    } else {
+      _discount = 0.0;
+      showCustomSnackBar('${'the_minimum_item_purchase_amount_for_this_coupon_is'.tr} '
+          '${PriceConverter.convertPrice(_coupon!.minPurchase)} '
+          '${'but_you_have'.tr} ${PriceConverter.convertPrice(order)}');
+    }
   }
 
   Future<double?> applyTaxiCoupon(String coupon, double orderAmount, int? providerId) async {
     _isLoading = true;
     _discount = 0;
     update();
-    Response response = await couponServiceInterface.applyTaxiCoupon(coupon, providerId);
-    if (response.statusCode == 200) {
-      _coupon = CouponModel.fromJson(response.body);
+    CouponModel? taxiCouponModel = await couponServiceInterface.applyTaxiCoupon(coupon, providerId);
+    if (taxiCouponModel != null) {
+      _coupon = taxiCouponModel;
       if (_coupon!.minPurchase != null && _coupon!.minPurchase! < orderAmount) {
         if (_coupon!.discountType == 'percent') {
           if (_coupon!.maxDiscount != null && _coupon!.maxDiscount! > 0) {
@@ -133,7 +129,6 @@ class CouponController extends GetxController implements GetxService {
         }
       } else {
         _discount = 0.0;
-        ApiChecker.checkApi(response);
       }
     }
     _isLoading = false;

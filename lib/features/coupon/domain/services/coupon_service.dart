@@ -1,4 +1,4 @@
-import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/coupon_model.dart';
 import 'package:sixam_mart/features/coupon/domain/reposotories/coupon_repository_interface.dart';
 import 'package:sixam_mart/features/coupon/domain/services/coupon_service_interface.dart';
 
@@ -7,22 +7,22 @@ class CouponService implements CouponServiceInterface{
   CouponService({required this.couponRepositoryInterface});
 
   @override
-  Future<Response> getCouponList() async {
-    return await couponRepositoryInterface.getCouponList();
+  Future<List<CouponModel>?> getCouponList() async {
+    return await couponRepositoryInterface.getList(couponList: true);
   }
 
   @override
-  Future<Response> getTaxiCouponList() async {
-    return await couponRepositoryInterface.getTaxiCouponList();
+  Future<List<CouponModel>?> getTaxiCouponList() async {
+    return await couponRepositoryInterface.getList(taxiCouponList: true);
   }
 
   @override
-  Future<Response> applyCoupon(String couponCode, int? storeID) async {
+  Future<CouponModel?> applyCoupon(String couponCode, int? storeID) async {
     return await couponRepositoryInterface.applyCoupon(couponCode, storeID);
   }
 
   @override
-  Future<Response> applyTaxiCoupon(String couponCode, int? providerId) async {
+  Future<CouponModel?> applyTaxiCoupon(String couponCode, int? providerId) async {
     return await couponRepositoryInterface.applyTaxiCoupon(couponCode, providerId);
   }
 
