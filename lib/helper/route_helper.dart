@@ -497,8 +497,6 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () {
-      print('===1===>>> ${Get.parameters['flag']} // ${Get.parameters['payment_status']}');
-      print('===2====>>> ${Get.parameters['token']}');
       return getRoute(WalletScreen(
         fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status'],
         token: Get.parameters['token'],

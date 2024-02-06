@@ -250,7 +250,6 @@ class CartController extends GetxController implements GetxService {
     update();
     bool success = await cartServiceInterface.removeCartItemOnline(cartId);
     if(success) {
-      print('----remove==1===');
       await getCartDataOnline();
 
       if(item != null) {
