@@ -15,6 +15,7 @@ class FilterWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    print('--------------sss-------> $isStore');
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
       insetPadding: const EdgeInsets.all(30),
@@ -37,7 +38,11 @@ class FilterWidget extends StatelessWidget {
                 Text('filter'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                 CustomButton(
                   onPressed: () {
-                    searchController.resetFilter();
+                    if(isStore) {
+                      searchController.resetStoreFilter();
+                    } else {
+                      searchController.resetFilter();
+                    }
                   },
                   buttonText: 'reset'.tr, transparent: true, width: 65,
                 ),
@@ -46,6 +51,7 @@ class FilterWidget extends StatelessWidget {
 
               Text('sort_by'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
               const SizedBox(height: Dimensions.paddingSizeSmall),
+
               GridView.builder(
                 itemCount: searchController.sortList.length,
                 physics: const NeverScrollableScrollPhysics(),
@@ -57,22 +63,26 @@ class FilterWidget extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return InkWell(
                     onTap: () {
-                      searchController.setSortIndex(index);
+                      if(isStore) {
+                        searchController.setStoreSortIndex(index);
+                      } else {
+                        searchController.setSortIndex(index);
+                      }
                     },
                     child: Container(
                       alignment: Alignment.center,
                       decoration: BoxDecoration(
-                        border: Border.all(color: searchController.sortIndex == index ? Colors.transparent
+                        border: Border.all(color: (isStore ? searchController.storeSortIndex == index : searchController.sortIndex == index) ? Colors.transparent
                             : Theme.of(context).disabledColor),
                         borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                        color: searchController.sortIndex == index ? Theme.of(context).primaryColor
+                        color: (isStore ? searchController.storeSortIndex == index : searchController.sortIndex == index) ? Theme.of(context).primaryColor
                             : Theme.of(context).disabledColor.withOpacity(0.1),
                       ),
                       child: Text(
                         searchController.sortList[index],
                         textAlign: TextAlign.center,
                         style: robotoMedium.copyWith(
-                          color: searchController.sortIndex == index ? Colors.white : Theme.of(context).hintColor,
+                          color: (isStore ? searchController.storeSortIndex == index : searchController.sortIndex == index) ? Colors.white : Theme.of(context).hintColor,
                         ),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
@@ -85,32 +95,44 @@ class FilterWidget extends StatelessWidget {
 
               Text('filter_by'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
               const SizedBox(height: Dimensions.paddingSizeSmall),
+
               (Get.find<SplashController>().configModel!.toggleVegNonVeg!
               && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg!) ? CustomCheckBoxWidget(
                 title: 'veg'.tr,
-                value: searchController.veg,
-                onClick: () => searchController.toggleVeg(),
+                value: isStore ? searchController.storeVeg : searchController.veg,
+                onClick: () => isStore ? searchController.toggleStoreVeg() : searchController.toggleVeg(),
               ) : const SizedBox(),
+
               (Get.find<SplashController>().configModel!.toggleVegNonVeg!
               && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg!) ? CustomCheckBoxWidget(
                 title: 'non_veg'.tr,
-                value: searchController.nonVeg,
-                onClick: () => searchController.toggleNonVeg(),
+                value: isStore ? searchController.storeNonVeg : searchController.nonVeg,
+                onClick: () => isStore ? searchController.toggleStoreNonVeg() : searchController.toggleNonVeg(),
               ) : const SizedBox(),
+
               CustomCheckBoxWidget(
                 title: isStore ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                     ? 'currently_opened_restaurants'.tr : 'currently_opened_stores'.tr : 'currently_available_items'.tr,
-                value: searchController.isAvailableItems,
+                value: isStore ? searchController.isAvailableStore : searchController.isAvailableItems,
                 onClick: () {
-                  searchController.toggleAvailableItems();
+                  if(isStore) {
+                    searchController.toggleAvailableStore();
+                  } else {
+                    searchController.toggleAvailableItems();
+                  }
                 },
               ),
+
               CustomCheckBoxWidget(
                 title: isStore ? Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
                     ? 'discounted_restaurants'.tr : 'discounted_stores'.tr : 'discounted_items'.tr,
-                value: searchController.isDiscountedItems,
+                value: isStore ? searchController.isDiscountedStore : searchController.isDiscountedItems,
                 onClick: () {
-                  searchController.toggleDiscountedItems();
+                  if(isStore) {
+                    searchController.toggleDiscountedStore();
+                  } else {
+                    searchController.toggleDiscountedItems();
+                  }
                 },
               ),
               const SizedBox(height: Dimensions.paddingSizeLarge),
@@ -133,6 +155,7 @@ class FilterWidget extends StatelessWidget {
               ]),
 
               Text('rating'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
               Container(
                 height: 30, alignment: Alignment.center,
                 child: ListView.builder(
@@ -141,11 +164,11 @@ class FilterWidget extends StatelessWidget {
                   scrollDirection: Axis.horizontal,
                   itemBuilder: (context, index) {
                     return InkWell(
-                      onTap: () => searchController.setRating(index + 1),
+                      onTap: () => isStore ? searchController.setStoreRating(index + 1) : searchController.setRating(index + 1),
                       child: Icon(
-                        searchController.rating < (index + 1) ? Icons.star_border : Icons.star,
+                        (isStore ? searchController.storeRating < (index + 1) : searchController.rating < (index + 1)) ? Icons.star_border : Icons.star,
                         size: 30,
-                        color: searchController.rating < (index + 1) ? Theme.of(context).disabledColor
+                        color: (isStore ? searchController.storeRating < (index + 1) : searchController.rating < (index + 1)) ? Theme.of(context).disabledColor
                             : Theme.of(context).primaryColor,
                       ),
                     );

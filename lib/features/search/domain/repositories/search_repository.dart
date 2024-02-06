@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/search/domain/repositories/search_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -8,16 +9,6 @@ class SearchRepository implements SearchRepositoryInterface {
   final ApiClient apiClient;
   final SharedPreferences sharedPreferences;
   SearchRepository({required this.apiClient, required this.sharedPreferences});
-
-  @override
-  Future<Response> getSearchData(String? query, bool isStore) async {
-    return await apiClient.getData('${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
-  }
-
-  @override
-  Future<Response> getSuggestedItems() async {
-    return await apiClient.getData(AppConstants.suggestedItemUri);
-  }
 
   @override
   Future<bool> saveSearchHistory(List<String> searchHistories) async {
@@ -50,8 +41,26 @@ class SearchRepository implements SearchRepositoryInterface {
   }
 
   @override
-  Future getList({int? offset}) {
-    throw UnimplementedError();
+  Future getList({int? offset, String? query, bool? isStore, bool isSuggestedItems = false}) async {
+    if(isSuggestedItems) {
+      return await _getSuggestedItems();
+    } else {
+      return await _getSearchData(query, isStore!);
+    }
+  }
+
+  Future<List<Item>?> _getSuggestedItems() async {
+    List<Item>? suggestedItemList;
+    Response response = await apiClient.getData(AppConstants.suggestedItemUri);
+    if(response.statusCode == 200) {
+      suggestedItemList = [];
+      response.body.forEach((suggestedItem) => suggestedItemList!.add(Item.fromJson(suggestedItem)));
+    }
+    return suggestedItemList;
+  }
+
+  Future<Response> _getSearchData(String? query, bool isStore) async {
+    return await apiClient.getData('${AppConstants.searchUri}${isStore ? 'stores' : 'items'}/search?name=$query&offset=1&limit=50');
   }
 
   @override

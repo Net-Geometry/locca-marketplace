@@ -1,7 +1,5 @@
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/search/domain/services/search_service_interface.dart';
 
@@ -48,24 +46,42 @@ class SearchController extends GetxController implements GetxService {
   
   int _sortIndex = -1;
   int get sortIndex => _sortIndex;
+
+  int _storeSortIndex = -1;
+  int get storeSortIndex => _storeSortIndex;
   
   int _rating = -1;
   int get rating => _rating;
+
+  int _storeRating = -1;
+  int get storeRating => _storeRating;
   
   bool _isStore = false;
   bool get isStore => _isStore;
   
   bool _isAvailableItems = false;
   bool get isAvailableItems => _isAvailableItems;
+
+  bool _isAvailableStore = false;
+  bool get isAvailableStore => _isAvailableStore;
   
   bool _isDiscountedItems = false;
   bool get isDiscountedItems => _isDiscountedItems;
+
+  bool _isDiscountedStore = false;
+  bool get isDiscountedStore => _isDiscountedStore;
   
   bool _veg = false;
   bool get veg => _veg;
+
+  bool _storeVeg = false;
+  bool get storeVeg => _storeVeg;
   
   bool _nonVeg = false;
   bool get nonVeg => _nonVeg;
+
+  bool _storeNonVeg = false;
+  bool get storeNonVeg => _storeNonVeg;
   
   String? _searchHomeText = '';
   String? get searchHomeText => _searchHomeText;
@@ -75,8 +91,18 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
+  void toggleStoreVeg() {
+    _storeVeg = !_storeVeg;
+    update();
+  }
+
   void toggleNonVeg() {
     _nonVeg = !_nonVeg;
+    update();
+  }
+
+  void toggleStoreNonVeg() {
+    _storeNonVeg = !_storeNonVeg;
     update();
   }
 
@@ -85,8 +111,18 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
+  void toggleAvailableStore() {
+    _isAvailableStore = !_isAvailableStore;
+    update();
+  }
+
   void toggleDiscountedItems() {
     _isDiscountedItems = !_isDiscountedItems;
+    update();
+  }
+
+  void toggleDiscountedStore() {
+    _isDiscountedStore = !_isDiscountedStore;
     update();
   }
 
@@ -95,7 +131,7 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void setSearchMode(bool isSearchMode) {
+  void setSearchMode(bool isSearchMode, {bool canUpdate = true}) {
     _isSearchMode = isSearchMode;
     if(isSearchMode) {
       _searchText = '';
@@ -106,15 +142,26 @@ class SearchController extends GetxController implements GetxService {
       _searchItemList = null;
       _searchStoreList = null;
       _sortIndex = -1;
+      _storeSortIndex = -1;
       _isDiscountedItems = false;
+      _isDiscountedStore = false;
       _isAvailableItems = false;
+      _isAvailableStore = false;
       _veg = false;
+      _storeVeg = false;
       _nonVeg = false;
+      _storeNonVeg = false;
       _rating = -1;
+      _storeRating = -1;
       _upperValue = 0;
       _lowerValue = 0;
     }
-    update();
+    if(_isStore) {
+      _isStore = !_isStore;
+    }
+    if(canUpdate) {
+      update();
+    }
   }
 
   void setLowerAndUpperValue(double lower, double upper) {
@@ -124,69 +171,12 @@ class SearchController extends GetxController implements GetxService {
   }
 
   void sortItemSearchList() {
-    _searchItemList= [];
-    _searchItemList!.addAll(_allItemList!);
-    if(_upperValue > 0) {
-      _searchItemList!.removeWhere((product) => product.price! <= _lowerValue || product.price! > _upperValue);
-    }
-    if(_rating != -1) {
-      _searchItemList!.removeWhere((product) => product.avgRating! < _rating);
-    }
-    if(!_veg && _nonVeg) {
-      _searchItemList!.removeWhere((product) => product.veg == 1);
-    }
-    if(!_nonVeg && _veg) {
-      _searchItemList!.removeWhere((product) => product.veg == 0);
-    }
-    if(_isAvailableItems || _isDiscountedItems) {
-      if(_isAvailableItems) {
-        _searchItemList!.removeWhere((product) => !DateConverter.isAvailable(product.availableTimeStarts, product.availableTimeEnds));
-      }
-      if(_isDiscountedItems) {
-        _searchItemList!.removeWhere((product) => product.discount == 0);
-      }
-    }
-    if(_sortIndex != -1) {
-      if(_sortIndex == 0) {
-        _searchItemList!.sort((a, b) => a.name!.toLowerCase().compareTo(b.name!.toLowerCase()));
-      }else {
-        _searchItemList!.sort((a, b) => a.name!.toLowerCase().compareTo(b.name!.toLowerCase()));
-        Iterable iterable = _searchItemList!.reversed;
-        _searchItemList = iterable.toList() as List<Item>?;
-      }
-    }
+    _searchItemList = searchServiceInterface.sortItemSearchList(_allItemList, _upperValue, _lowerValue, _rating, _veg, _nonVeg, _isAvailableItems, _isDiscountedItems, _sortIndex);
     update();
   }
 
   void sortStoreSearchList() {
-    _searchStoreList = [];
-    _searchStoreList!.addAll(_allStoreList!);
-    if(_rating != -1) {
-      _searchStoreList!.removeWhere((store) => store.avgRating! < _rating);
-    }
-    if(!_veg && _nonVeg) {
-      _searchStoreList!.removeWhere((product) => product.nonVeg == 0);
-    }
-    if(!_nonVeg && _veg) {
-      _searchStoreList!.removeWhere((product) => product.veg == 0);
-    }
-    if(_isAvailableItems || _isDiscountedItems) {
-      if(_isAvailableItems) {
-        _searchStoreList!.removeWhere((store) => store.open == 0);
-      }
-      if(_isDiscountedItems) {
-        _searchStoreList!.removeWhere((store) => store.discount == null);
-      }
-    }
-    if(_sortIndex != -1) {
-      if(_sortIndex == 0) {
-        _searchStoreList!.sort((a, b) => a.name!.toLowerCase().compareTo(b.name!.toLowerCase()));
-      }else {
-        _searchStoreList!.sort((a, b) => a.name!.toLowerCase().compareTo(b.name!.toLowerCase()));
-        Iterable iterable = _searchStoreList!.reversed;
-        _searchStoreList = iterable.toList() as List<Store>?;
-      }
-    }
+    _searchStoreList = searchServiceInterface.sortStoreSearchList(_allStoreList, _storeRating, _storeVeg, _storeNonVeg, _isAvailableStore, _isDiscountedStore, _storeSortIndex);
     update();
   }
 
@@ -196,12 +186,10 @@ class SearchController extends GetxController implements GetxService {
   }
 
   void getSuggestedItems() async {
-    Response response = await searchServiceInterface.getSuggestedItems();
-    if(response.statusCode == 200) {
+    List<Item>? suggestedItemList = await searchServiceInterface.getSuggestedItems();
+    if(suggestedItemList != null) {
       _suggestedItemList = [];
-      response.body.forEach((suggestedItem) => _suggestedItemList!.add(Item.fromJson(suggestedItem)));
-    }else {
-      ApiChecker.checkApi(response);
+      _suggestedItemList!.addAll(suggestedItemList);
     }
     update();
   }
@@ -211,6 +199,7 @@ class SearchController extends GetxController implements GetxService {
       _searchHomeText = query;
       _searchText = query;
       _rating = -1;
+      _storeRating = -1;
       _upperValue = 0;
       _lowerValue = 0;
       if (_isStore) {
@@ -252,8 +241,6 @@ class SearchController extends GetxController implements GetxService {
             _allItemList!.addAll(ItemModel.fromJson(response.body).items!);
           }
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -272,7 +259,7 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
-  void clearSearchAddress() async {
+  void clearSearchHistory() async {
     searchServiceInterface.clearSearchHistory();
     _historyList = [];
     update();
@@ -283,8 +270,18 @@ class SearchController extends GetxController implements GetxService {
     update();
   }
 
+  void setStoreRating(int rate) {
+    _storeRating = rate;
+    update();
+  }
+
   void setSortIndex(int index) {
     _sortIndex = index;
+    update();
+  }
+
+  void setStoreSortIndex(int index) {
+    _storeSortIndex = index;
     update();
   }
 
@@ -297,6 +294,16 @@ class SearchController extends GetxController implements GetxService {
     _veg = false;
     _nonVeg = false;
     _sortIndex = -1;
+    update();
+  }
+
+  void resetStoreFilter() {
+    _storeRating = -1;
+    _isAvailableStore = false;
+    _isDiscountedStore = false;
+    _storeVeg = false;
+    _storeNonVeg = false;
+    _storeSortIndex = -1;
     update();
   }
 

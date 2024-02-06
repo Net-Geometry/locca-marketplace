@@ -39,6 +39,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     super.initState();
     _tabController = TabController(length: 2, initialIndex: 0, vsync: this);
     _isLoggedIn = AuthHelper.isLoggedIn();
+    Get.find<search.SearchController>().setSearchMode(true, canUpdate: false);
     if(_isLoggedIn) {
       Get.find<search.SearchController>().getSuggestedItems();
     }
@@ -177,7 +178,7 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
                     searchController.historyList.isNotEmpty ? Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text(ResponsiveHelper.isDesktop(context) ? 'recent_searches'.tr : 'history'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                       InkWell(
-                        onTap: () => searchController.clearSearchAddress(),
+                        onTap: () => searchController.clearSearchHistory(),
                         child: Padding(
                           padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: 4),
                           child: Text('clear_all'.tr, style: robotoRegular.copyWith(
@@ -318,11 +319,11 @@ class SearchScreenState extends State<SearchScreen> with TickerProviderStateMixi
     if(Get.find<search.SearchController>().isSearchMode || isSubmit) {
       if(queryText!.isNotEmpty) {
         Get.find<search.SearchController>().searchData(queryText, fromHome);
-      }else {
+      } else {
         showCustomSnackBar(Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText!
             ? 'search_food_or_restaurant'.tr : 'search_item_or_store'.tr);
       }
-    }else {
+    } else {
       List<double?> prices = [];
       if(!Get.find<search.SearchController>().isStore) {
         for (var product in Get.find<search.SearchController>().allItemList!) {
