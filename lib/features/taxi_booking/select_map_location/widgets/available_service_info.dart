@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/controller/rider_controller.dart';
-import 'package:sixam_mart/data/model/body/user_information_body.dart';
+import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/route_helper.dart';

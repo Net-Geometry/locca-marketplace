@@ -1,5 +1,5 @@
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/model/response/userinfo_model.dart';
+import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/auth/screens/sign_in_screen.dart';
 import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';

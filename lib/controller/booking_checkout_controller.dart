@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/user_information_body.dart';
+import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/repository/rider_repo.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';

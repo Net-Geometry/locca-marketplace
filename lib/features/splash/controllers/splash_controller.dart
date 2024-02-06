@@ -1,9 +1,9 @@
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
 import 'package:sixam_mart/data/model/response/landing_model.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -85,7 +85,6 @@ class SplashController extends GetxController implements GetxService {
       }
       isSuccess = true;
     }else {
-      ApiChecker.checkApi(response);
       if(response.statusText == ApiClient.noInternetMessage) {
         _hasConnection = false;
       }
@@ -96,11 +95,9 @@ class SplashController extends GetxController implements GetxService {
   }
 
   Future<void> getLandingPageData() async {
-    Response response = await splashServiceInterface.getLandingPageData();
-    if(response.statusCode == 200) {
-      _landingModel = LandingModel.fromJson(response.body);
-    }else {
-      ApiChecker.checkApi(response);
+    LandingModel? landingModel = await splashServiceInterface.getLandingPageData();
+    if(landingModel != null) {
+      _landingModel = landingModel;
     }
     update();
   }
@@ -156,22 +153,16 @@ class SplashController extends GetxController implements GetxService {
 
   Module getModuleConfig(String? moduleType) {
     Module module = Module.fromJson(_data!['module_config'][moduleType]);
-    if(moduleType == 'food') {
-      module.newVariation = true;
-    }else {
-      module.newVariation = false;
-    }
+    moduleType == 'food' ? module.newVariation = true : module.newVariation = false;
     return module;
   }
 
   Future<void> getModules({Map<String, String>? headers}) async {
     _moduleIndex = 0;
-    Response response = await splashServiceInterface.getModules(headers: headers);
-    if (response.statusCode == 200) {
+    List<ModuleModel>? moduleList = await splashServiceInterface.getModules(headers: headers);
+    if (moduleList != null) {
       _moduleList = [];
-      response.body.forEach((storeCategory) => _moduleList!.add(ModuleModel.fromJson(storeCategory)));
-    } else {
-      ApiChecker.checkApi(response);
+      _moduleList!.addAll(moduleList);
     }
     update();
   }
@@ -210,18 +201,16 @@ class SplashController extends GetxController implements GetxService {
 
   Future<bool> subscribeMail(String email) async {
     _isLoading = true;
-    bool isSuccess = false;
     update();
-    Response response = await splashServiceInterface.subscribeEmail(email);
-    if (response.statusCode == 200) {
-      showCustomSnackBar('subscribed_successfully'.tr, isError: false);
-      isSuccess = true;
+    ResponseModel responseModel = await splashServiceInterface.subscribeEmail(email);
+    if (responseModel.isSuccess) {
+      showCustomSnackBar(responseModel.message, isError: false);
     }else {
-      ApiChecker.checkApi(response);
+      showCustomSnackBar(responseModel.message, isError: true);
     }
     _isLoading = false;
     update();
-    return isSuccess;
+    return responseModel.isSuccess;
   }
 
   void saveCookiesData(bool data) {

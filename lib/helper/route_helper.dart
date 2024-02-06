@@ -1,14 +1,14 @@
 import 'dart:convert';
-
 import 'package:flutter/foundation.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
+import 'package:sixam_mart/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
-import 'package:sixam_mart/data/model/body/user_information_body.dart';
+import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
@@ -68,7 +68,6 @@ import 'package:sixam_mart/features/parcel/screens/parcel_location_screen.dart';
 import 'package:sixam_mart/features/parcel/screens/parcel_request_screen.dart';
 import 'package:sixam_mart/features/profile/screens/profile_screen.dart';
 import 'package:sixam_mart/features/profile/screens/update_profile_screen.dart';
-import 'package:sixam_mart/features/refer%20and%20earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart/features/store/screens/all_store_screen.dart';
 import 'package:sixam_mart/features/store/screens/store_item_search_screen.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
@@ -498,8 +497,6 @@ class RouteHelper {
     GetPage(name: order, page: () => getRoute(const OrderScreen())),
     GetPage(name: itemDetails, page: () => getRoute(Get.arguments ?? ItemDetailsScreen(item: Item(id: int.parse(Get.parameters['id']!)), inStorePage: Get.parameters['page'] == 'restaurant'))),
     GetPage(name: wallet, page: () {
-      print('===1===>>> ${Get.parameters['flag']} // ${Get.parameters['payment_status']}');
-      print('===2====>>> ${Get.parameters['token']}');
       return getRoute(WalletScreen(
         fundStatus: Get.parameters['flag'] ?? Get.parameters['payment_status'],
         token: Get.parameters['token'],

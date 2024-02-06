@@ -1,18 +1,21 @@
+import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/data/model/response/landing_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 
 abstract class SplashServiceInterface {
-  Future<dynamic> getConfigData();
-  Future<dynamic> getLandingPageData();
+  Future<Response> getConfigData();
+  Future<LandingModel?> getLandingPageData();
   Future<ModuleModel?> initSharedData();
   void disableIntro();
   bool? showIntro();
   Future<void> setStoreCategory(int storeCategoryID);
-  Future<dynamic> getModules({Map<String, String>? headers});
+  Future<List<ModuleModel>?> getModules({Map<String, String>? headers});
   Future<void> setModule(ModuleModel? module);
   Future<void> setCacheModule(ModuleModel? module);
   ModuleModel? getCacheModule();
   ModuleModel? getModule();
-  Future<dynamic> subscribeEmail(String email);
+  Future<ResponseModel> subscribeEmail(String email);
   bool getSavedCookiesData();
   Future<void> saveCookiesData(bool data);
   void cookiesStatusChange(String? data);

@@ -141,8 +141,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
   @override
   Widget build(BuildContext context) {
-    print('========country code: ${_countryDialCode}');
-    print('========number : ${_senderPhoneController.text}');
     return Scaffold(
       appBar: CustomAppBar(title: 'parcel_location'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
@@ -236,11 +234,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
             }
             else{
               String numberWithCountryCode = '${parcelController.receiverCountryCode??''}${_receiverPhoneController.text.trim()}';
-              // PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
-              // numberWithCountryCode = phoneValid.phone;
-
-              print('==========code check : ${parcelController.receiverCountryCode}');
-              print('========check : $numberWithCountryCode');
               PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
               numberWithCountryCode = phoneValid.phone;
 
@@ -291,11 +284,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
 
   Future<void> _validateSender(ParcelController parcelController) async {
     String numberWithCountryCode = '${parcelController.senderCountryCode??''}${_senderPhoneController.text.trim()}';
-    // if(GetPlatform.isWeb && _senderPhoneController.text.trim().contains('+')){
-    //   numberWithCountryCode = _senderPhoneController.text.trim();
-    // }
-    print('==========code check : ${parcelController.senderCountryCode}');
-    print('========check : $numberWithCountryCode');
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
     numberWithCountryCode = phoneValid.phone;
 

@@ -271,7 +271,6 @@ class SignInScreenState extends State<SignInScreen> {
     String password = _passwordController.text.trim();
     String numberWithCountryCode = countryDialCode+phone;
     PhoneValid phoneValid = await CustomValidator.isPhoneValid(numberWithCountryCode);
-    print('=========${phoneValid.isValid}');
     numberWithCountryCode = phoneValid.phone;
 
     if (phone.isEmpty) {

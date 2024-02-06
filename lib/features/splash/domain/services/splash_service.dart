@@ -1,4 +1,6 @@
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
+import 'package:sixam_mart/data/model/response/landing_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/features/splash/domain/repositories/splash_repository_interface.dart';
 import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
@@ -13,7 +15,7 @@ class SplashService implements SplashServiceInterface {
   }
 
   @override
-  Future<Response> getLandingPageData() async {
+  Future<LandingModel?> getLandingPageData() async {
     return await splashRepositoryInterface.getLandingPageData();
   }
 
@@ -38,7 +40,7 @@ class SplashService implements SplashServiceInterface {
   }
 
   @override
-  Future<Response> getModules({Map<String, String>? headers}) async {
+  Future<List<ModuleModel>?> getModules({Map<String, String>? headers}) async {
     return await splashRepositoryInterface.getModules(headers: headers);
   }
 
@@ -63,7 +65,7 @@ class SplashService implements SplashServiceInterface {
   }
 
   @override
-  Future<Response> subscribeEmail(String email) async {
+  Future<ResponseModel> subscribeEmail(String email) async {
     return await splashRepositoryInterface.subscribeEmail(email);
   }
 

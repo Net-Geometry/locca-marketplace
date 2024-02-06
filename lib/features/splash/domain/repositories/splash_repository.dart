@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/landing_model.dart';
 import 'dart:convert';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
@@ -19,8 +21,13 @@ class SplashRepository implements SplashRepositoryInterface {
   }
 
   @override
-  Future<Response> getLandingPageData() async {
-    return await apiClient.getData(AppConstants.landingPageUri);
+  Future<LandingModel?> getLandingPageData() async {
+    LandingModel? landingModel;
+    Response response = await apiClient.getData(AppConstants.landingPageUri);
+    if(response.statusCode == 200) {
+      landingModel = LandingModel.fromJson(response.body);
+    }
+    return landingModel;
   }
 
   @override
@@ -90,8 +97,14 @@ class SplashRepository implements SplashRepositoryInterface {
   }
 
   @override
-  Future<Response> getModules({Map<String, String>? headers}) async {
-    return await apiClient.getData(AppConstants.moduleUri, headers: headers);
+  Future<List<ModuleModel>?> getModules({Map<String, String>? headers}) async {
+    List<ModuleModel>? moduleList;
+    Response response = await apiClient.getData(AppConstants.moduleUri, headers: headers);
+    if (response.statusCode == 200) {
+      moduleList = [];
+      response.body.forEach((storeCategory) => moduleList!.add(ModuleModel.fromJson(storeCategory)));
+    }
+    return moduleList;
   }
 
   @override
@@ -150,8 +163,15 @@ class SplashRepository implements SplashRepositoryInterface {
   }
 
   @override
-  Future<Response> subscribeEmail(String email) async {
-    return await apiClient.postData(AppConstants.subscriptionUri, {'email': email});
+  Future<ResponseModel> subscribeEmail(String email) async {
+    ResponseModel responseModel;
+    Response response = await apiClient.postData(AppConstants.subscriptionUri, {'email': email}, handleError: false);
+    if(response.statusCode == 200) {
+      responseModel = ResponseModel(true, 'subscribed_successfully'.tr);
+    }else {
+      responseModel = ResponseModel(false, response.statusText);
+    }
+    return responseModel;
   }
 
   @override

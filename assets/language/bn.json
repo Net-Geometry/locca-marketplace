@@ -1139,5 +1139,6 @@
   "sender_info": "প্রেরকের তথ্য",
   "receiver_info": "প্রাপকের তথ্য",
   "pickup_location": "অবতরণ স্থান",
-  "what_are_you_wish_to_send": "আপনি কি পাঠাতে চান?"
+  "what_are_you_wish_to_send": "আপনি কি পাঠাতে চান?",
+  "review_submitted_successfully" : "পর্যালোচনা সফলভাবে জমা দেওয়া হয়েছে"
 }

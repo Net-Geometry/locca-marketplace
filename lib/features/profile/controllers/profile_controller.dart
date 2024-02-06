@@ -1,9 +1,8 @@
 import 'dart:typed_data';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/data/model/response/userinfo_model.dart';
+import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
@@ -28,20 +27,14 @@ class ProfileController extends GetxController implements GetxService {
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
-  Future<ResponseModel> getUserInfo() async {
+  Future<void> getUserInfo() async {
     _pickedFile = null;
     _rawFile = null;
-    ResponseModel responseModel;
-    Response response = await profileServiceInterface.getUserInfo();
-    if (response.statusCode == 200) {
-      _userInfoModel = UserInfoModel.fromJson(response.body);
-      responseModel = ResponseModel(true, 'successful');
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
-      ApiChecker.checkApi(response);
+    UserInfoModel? userInfoModel = await profileServiceInterface.getUserInfo();
+    if (userInfoModel != null) {
+      _userInfoModel = userInfoModel;
     }
     update();
-    return responseModel;
   }
 
   void setForceFullyUserEmpty() {
@@ -51,17 +44,16 @@ class ProfileController extends GetxController implements GetxService {
   Future<ResponseModel> updateUserInfo(UserInfoModel updateUserModel, String token) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel;
-    Response response = await profileServiceInterface.updateProfile(updateUserModel, _pickedFile, token);
+    ResponseModel responseModel = await profileServiceInterface.updateProfile(updateUserModel, _pickedFile, token);
     _isLoading = false;
-    if (response.statusCode == 200) {
+    if (responseModel.isSuccess) {
       _userInfoModel = updateUserModel;
-      responseModel = ResponseModel(true, response.bodyString);
+      responseModel = ResponseModel(true, responseModel.message);
       _pickedFile = null;
       _rawFile = null;
       getUserInfo();
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, responseModel.message);
     }
     update();
     return responseModel;
@@ -70,14 +62,12 @@ class ProfileController extends GetxController implements GetxService {
   Future<ResponseModel> changePassword(UserInfoModel updatedUserModel) async {
     _isLoading = true;
     update();
-    ResponseModel responseModel;
-    Response response = await profileServiceInterface.changePassword(updatedUserModel);
+    ResponseModel responseModel = await profileServiceInterface.changePassword(updatedUserModel);
     _isLoading = false;
-    if (response.statusCode == 200) {
-      String? message = response.body["message"];
-      responseModel = ResponseModel(true, message);
+    if (responseModel.isSuccess) {
+      responseModel = ResponseModel(true, responseModel.message);
     } else {
-      responseModel = ResponseModel(false, response.statusText);
+      responseModel = ResponseModel(false, responseModel.message);
     }
     update();
     return responseModel;
@@ -107,17 +97,16 @@ class ProfileController extends GetxController implements GetxService {
   Future deleteUser() async {
     _isLoading = true;
     update();
-    Response response = await profileServiceInterface.deleteUser();
+    ResponseModel responseModel = await profileServiceInterface.deleteUser();
     _isLoading = false;
-    if (response.statusCode == 200) {
-      showCustomSnackBar('your_account_remove_successfully'.tr);
+    if (responseModel.isSuccess) {
+      showCustomSnackBar(responseModel.message, isError: false);
       Get.find<AuthController>().clearSharedData();
       Get.find<FavouriteController>().removeFavourite();
       Get.offAllNamed(RouteHelper.getSignInRoute(RouteHelper.splash));
-
     }else{
       Get.back();
-      ApiChecker.checkApi(response);
+      showCustomSnackBar(responseModel.message, isError: true);
     }
   }
 

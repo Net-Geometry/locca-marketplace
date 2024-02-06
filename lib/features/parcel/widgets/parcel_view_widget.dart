@@ -55,10 +55,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
   Widget build(BuildContext context) {
 
     bool isDesktop = ResponsiveHelper.isDesktop(context);
-    print('=====1=====> ${widget.countryCode}');
-    print('=====2=====> $_addressCountryCode');
     _countryCode = _addressCountryCode ?? widget.countryCode;
-    print('======3=====> $_countryCode');
     String? countryDialCode;
 
     return SizedBox(width: Dimensions.webMaxWidth, child: GetBuilder<AddressController>(builder: (addressController) {
@@ -156,7 +153,6 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
                                 widget.houseController.text = senderAddress[index].house ?? '';
                                 widget.floorController.text = senderAddress[index].floor ?? '';
                                 widget.nameController.text = senderAddress[index].contactPersonName ?? '';
-                                print('========www=====> ${senderAddress[index].contactPersonNumber}');
                                 await _splitPhoneNumber(senderAddress[index].contactPersonNumber??'');
                                 parcelController.setCountryCode(_addressCountryCode!, true);
 
