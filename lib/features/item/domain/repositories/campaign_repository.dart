@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -8,18 +10,42 @@ class CampaignRepository implements CampaignRepositoryInterface {
   CampaignRepository({required this.apiClient});
 
   @override
-  Future<Response> getBasicCampaignList() async {
-    return await apiClient.getData(AppConstants.basicCampaignUri);
+  Future getList({int? offset, bool isBasicCampaign = false, bool isItemCampaign = false}) async {
+    if(isBasicCampaign) {
+      return await _getBasicCampaignList();
+    } else if(isItemCampaign) {
+      return await _getItemCampaignList();
+    }
+  }
+
+  Future<List<BasicCampaignModel>?> _getBasicCampaignList() async {
+    List<BasicCampaignModel>? basicCampaignList;
+    Response response = await apiClient.getData(AppConstants.basicCampaignUri);
+    if (response.statusCode == 200) {
+      basicCampaignList = [];
+      response.body.forEach((campaign) => basicCampaignList!.add(BasicCampaignModel.fromJson(campaign)));
+    }
+    return basicCampaignList;
+  }
+
+  Future<List<Item>?> _getItemCampaignList() async {
+    List<Item>? itemCampaignList;
+    Response response = await apiClient.getData(AppConstants.itemCampaignUri);
+    if (response.statusCode == 200) {
+      itemCampaignList = [];
+      response.body.forEach((camp) => itemCampaignList!.add(Item.fromJson(camp)));
+    }
+    return itemCampaignList;
   }
 
   @override
-  Future<Response> getCampaignDetails(String campaignID) async {
-    return await apiClient.getData('${AppConstants.basicCampaignDetailsUri}$campaignID');
-  }
-
-  @override
-  Future<Response> getItemCampaignList() async {
-    return await apiClient.getData(AppConstants.itemCampaignUri);
+  Future<BasicCampaignModel?> get(String? id) async {
+    BasicCampaignModel? basicCampaign;
+    Response response = await apiClient.getData('${AppConstants.basicCampaignDetailsUri}$id');
+    if (response.statusCode == 200) {
+      basicCampaign = BasicCampaignModel.fromJson(response.body);
+    }
+    return basicCampaign;
   }
 
   @override
@@ -29,16 +55,6 @@ class CampaignRepository implements CampaignRepositoryInterface {
 
   @override
   Future delete(int? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future get(String? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future getList({int? offset}) {
     throw UnimplementedError();
   }
 

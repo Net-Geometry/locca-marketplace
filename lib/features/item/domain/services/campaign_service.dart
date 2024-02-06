@@ -1,4 +1,5 @@
-import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/item/domain/repositories/campaign_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service_interface.dart';
 
@@ -7,18 +8,18 @@ class CampaignService implements CampaignServiceInterface {
   CampaignService({required this.campaignRepositoryInterface});
 
   @override
-  Future<Response> getBasicCampaignList() async {
-    return await campaignRepositoryInterface.getBasicCampaignList();
+  Future<List<BasicCampaignModel>?> getBasicCampaignList() async {
+    return await campaignRepositoryInterface.getList(isBasicCampaign: true);
   }
 
   @override
-  Future<Response> getCampaignDetails(String campaignID) async {
-    return await campaignRepositoryInterface.getCampaignDetails(campaignID);
+  Future<BasicCampaignModel?> getCampaignDetails(String campaignID) async {
+    return await campaignRepositoryInterface.get(campaignID);
   }
 
   @override
-  Future<Response> getItemCampaignList() async {
-    return await campaignRepositoryInterface.getItemCampaignList();
+  Future<List<Item>?> getItemCampaignList() async {
+    return await campaignRepositoryInterface.getList(isItemCampaign: true);
   }
 
 }
