@@ -1,5 +1,4 @@
-import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/response/onboarding_model.dart';
+import 'package:sixam_mart/features/onboard/domain/models/onboarding_model.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/onboard/domain/service/onboard_service_interface.dart';
 
@@ -23,8 +22,6 @@ class OnBoardingController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _onBoardingList = [];
       _onBoardingList.addAll(response.body);
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
