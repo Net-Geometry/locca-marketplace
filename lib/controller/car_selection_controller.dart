@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/body/user_information_body.dart';
+import 'package:sixam_mart/features/profile/domain/models/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/brand_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
 import 'package:sixam_mart/data/repository/car_selection_repo.dart';

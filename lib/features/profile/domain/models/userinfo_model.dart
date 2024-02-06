@@ -17,22 +17,23 @@ class UserInfoModel {
   String? socialId;
   User? userInfo;
 
-  UserInfoModel(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.email,
-        this.image,
-        this.phone,
-        this.createdAt,
-        this.password,
-        this.orderCount,
-        this.memberSinceDays,
-        this.walletBalance,
-        this.loyaltyPoint,
-        this.refCode,
-        this.socialId,
-        this.userInfo});
+  UserInfoModel({
+    this.id,
+    this.fName,
+    this.lName,
+    this.email,
+    this.image,
+    this.phone,
+    this.createdAt,
+    this.password,
+    this.orderCount,
+    this.memberSinceDays,
+    this.walletBalance,
+    this.loyaltyPoint,
+    this.refCode,
+    this.socialId,
+    this.userInfo,
+  });
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
