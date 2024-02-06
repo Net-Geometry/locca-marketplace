@@ -1138,5 +1138,6 @@
   "sender_info": "Información del remitente",
   "receiver_info": "Información del destinatario",
   "pickup_location": "Ubicación de recogida",
-  "what_are_you_wish_to_send": "¿Qué desea enviar?"
+  "what_are_you_wish_to_send": "¿Qué desea enviar?",
+  "review_submitted_successfully" : "Revisión enviada exitosamente"
 }

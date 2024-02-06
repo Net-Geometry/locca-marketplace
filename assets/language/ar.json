@@ -1139,5 +1139,6 @@
   "sender_info": "معلومات المرسل",
   "receiver_info": "معلومات الريسيفر",
   "pickup_location": "موقع الاستلام",
-  "what_are_you_wish_to_send": "ما الذي ترغب في إرساله؟"
+  "what_are_you_wish_to_send": "ما الذي ترغب في إرساله؟",
+  "review_submitted_successfully" : "تم إرسال المراجعة بنجاح"
 }

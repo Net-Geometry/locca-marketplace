@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/body/review_body.dart';
 import 'package:sixam_mart/data/model/response/review_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
@@ -34,12 +33,10 @@ class ReviewController extends GetxController implements GetxService {
 
   Future<void> getStoreReviewList(String? storeID) async {
     _storeReviewList = null;
-    Response response = await reviewServiceInterface.getStoreReviewList(storeID);
-    if (response.statusCode == 200) {
+    List<ReviewModel>? storeReviewList = await reviewServiceInterface.getStoreReviewList(storeID);
+    if (storeReviewList != null) {
       _storeReviewList = [];
-      response.body.forEach((review) => _storeReviewList!.add(ReviewModel.fromJson(review)));
-    } else {
-      ApiChecker.checkApi(response);
+      _storeReviewList!.addAll(storeReviewList);
     }
     update();
   }
@@ -78,15 +75,10 @@ class ReviewController extends GetxController implements GetxService {
   Future<ResponseModel> submitReview(int index, ReviewBody reviewBody) async {
     _loadingList[index] = true;
     update();
-
-    Response response = await reviewServiceInterface.submitReview(reviewBody);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
+    ResponseModel responseModel = await reviewServiceInterface.submitReview(reviewBody);
+    if (responseModel.isSuccess) {
       _submitList[index] = true;
-      responseModel = ResponseModel(true, 'Review submitted successfully');
       update();
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
     }
     _loadingList[index] = false;
     update();
@@ -96,14 +88,10 @@ class ReviewController extends GetxController implements GetxService {
   Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
     _isLoading = true;
     update();
-    Response response = await reviewServiceInterface.submitDeliveryManReview(reviewBody);
-    ResponseModel responseModel;
-    if (response.statusCode == 200) {
+    ResponseModel responseModel = await reviewServiceInterface.submitDeliveryManReview(reviewBody);
+    if (responseModel.isSuccess) {
       _deliveryManRating = 0;
-      responseModel = ResponseModel(true, 'Review submitted successfully');
       update();
-    } else {
-      responseModel = ResponseModel(false, response.statusText);
     }
     _isLoading = false;
     update();
