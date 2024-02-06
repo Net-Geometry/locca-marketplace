@@ -4,7 +4,6 @@ import 'package:sixam_mart/features/category/controllers/category_controller.dar
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
 import 'package:sixam_mart/data/model/response/category_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -155,33 +154,27 @@ class StoreController extends GetxController implements GetxService {
       _storeModel = null;
       update();
     }
-    Response response = await storeServiceInterface.getStoreRecommendedItemList(storeId);
-    if (response.statusCode == 200) {
-      _recommendedItemModel = RecommendedItemModel.fromJson(response.body);
-    } else {
-      ApiChecker.checkApi(response);
+    RecommendedItemModel? recommendedItemModel = await storeServiceInterface.getStoreRecommendedItemList(storeId);
+    if (recommendedItemModel != null) {
+      _recommendedItemModel = recommendedItemModel;
     }
     update();
   }
 
   Future<void> getCartStoreSuggestedItemList(int? storeId) async {
-    Response response = await storeServiceInterface.getCartStoreSuggestedItemList(storeId, Get.find<LocalizationController>().locale.languageCode,
+    CartSuggestItemModel? cartSuggestItemModel = await storeServiceInterface.getCartStoreSuggestedItemList(storeId, Get.find<LocalizationController>().locale.languageCode,
         Get.find<SplashController>().module, Get.find<SplashController>().cacheModule!.id, Get.find<SplashController>().module!.id);
-    if (response.statusCode == 200) {
-      _cartSuggestItemModel = CartSuggestItemModel.fromJson(response.body);
-    } else {
-      ApiChecker.checkApi(response);
+    if (cartSuggestItemModel != null) {
+      _cartSuggestItemModel = cartSuggestItemModel;
     }
     update();
   }
 
   Future<void> getStoreBannerList(int? storeId) async {
-    Response response = await storeServiceInterface.getStoreBannerList(storeId);
-    if (response.statusCode == 200) {
+    List<StoreBannerModel>? storeBanners = await storeServiceInterface.getStoreBannerList(storeId);
+    if (storeBanners != null) {
       _storeBanners = [];
-      response.body.forEach((banner) => _storeBanners!.add(StoreBannerModel.fromJson(banner)));
-    } else {
-      ApiChecker.checkApi(response);
+      _storeBanners!.addAll(storeBanners);
     }
     update();
   }
@@ -191,18 +184,16 @@ class StoreController extends GetxController implements GetxService {
       _storeModel = null;
       update();
     }
-    Response response = await storeServiceInterface.getStoreList(offset, _storeType);
-    if (response.statusCode == 200) {
+    StoreModel? storeModel = await storeServiceInterface.getStoreList(offset, _storeType);
+    if (storeModel != null) {
       if (offset == 1) {
-        _storeModel = StoreModel.fromJson(response.body);
+        _storeModel = storeModel;
       }else {
-        _storeModel!.totalSize = StoreModel.fromJson(response.body).totalSize;
-        _storeModel!.offset = StoreModel.fromJson(response.body).offset;
-        _storeModel!.stores!.addAll(StoreModel.fromJson(response.body).stores!);
+        _storeModel!.totalSize = storeModel.totalSize;
+        _storeModel!.offset = storeModel.offset;
+        _storeModel!.stores!.addAll(storeModel.stores!);
       }
       update();
-    } else {
-      ApiChecker.checkApi(response);
     }
   }
 
@@ -220,12 +211,10 @@ class StoreController extends GetxController implements GetxService {
       update();
     }
     if(_popularStoreList == null || reload) {
-      Response response = await storeServiceInterface.getPopularStoreList(type);
-      if (response.statusCode == 200) {
+      List<Store>? popularStoreList = await storeServiceInterface.getPopularStoreList(type);
+      if (popularStoreList != null) {
         _popularStoreList = [];
-        response.body['stores'].forEach((store) => _popularStoreList!.add(Store.fromJson(store)));
-      } else {
-        ApiChecker.checkApi(response);
+        _popularStoreList!.addAll(popularStoreList);
       }
       update();
     }
@@ -240,12 +229,10 @@ class StoreController extends GetxController implements GetxService {
       update();
     }
     if(_latestStoreList == null || reload) {
-      Response response = await storeServiceInterface.getLatestStoreList(type);
-      if (response.statusCode == 200) {
+      List<Store>? latestStoreList = await storeServiceInterface.getLatestStoreList(type);
+      if (latestStoreList != null) {
         _latestStoreList = [];
-        response.body['stores'].forEach((store) => _latestStoreList!.add(Store.fromJson(store)));
-      } else {
-        ApiChecker.checkApi(response);
+        _latestStoreList!.addAll(latestStoreList);
       }
       update();
     }
@@ -256,11 +243,7 @@ class StoreController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _featuredStoreList = [];
       List<Modules> moduleList = [];
-      for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData ?? []) {
-        for (Modules module in zone.modules ?? []) {
-          moduleList.add(module);
-        }
-      }
+      moduleList.addAll(storeServiceInterface.moduleList());
       response.body['stores'].forEach((store) {
         for (var module in moduleList) {
           if(module.id == Store.fromJson(store).moduleId){
@@ -270,8 +253,6 @@ class StoreController extends GetxController implements GetxService {
           }
         }
       });
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -284,11 +265,7 @@ class StoreController extends GetxController implements GetxService {
     if (response.statusCode == 200) {
       _visitAgainStoreList = [];
       List<Modules> moduleList = [];
-      for (ZoneData zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData ?? []) {
-        for (Modules module in zone.modules ?? []) {
-          moduleList.add(module);
-        }
-      }
+      moduleList.addAll(storeServiceInterface.moduleList());
       response.body.forEach((store) {
         for (var module in moduleList) {
           if(module.id == Store.fromJson(store).moduleId){
@@ -298,8 +275,6 @@ class StoreController extends GetxController implements GetxService {
           }
         }
       });
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -330,10 +305,10 @@ class StoreController extends GetxController implements GetxService {
     }else {
       _isLoading = true;
       _store = null;
-      Response response = await storeServiceInterface.getStoreDetails(store.id.toString(), fromCart, slug, Get.find<LocalizationController>().locale.languageCode, 
+      Store? storeDetails = await storeServiceInterface.getStoreDetails(store.id.toString(), fromCart, slug, Get.find<LocalizationController>().locale.languageCode,
           Get.find<SplashController>().module, Get.find<SplashController>().cacheModule!.id, Get.find<SplashController>().module!.id);
-      if (response.statusCode == 200) {
-        _store = Store.fromJson(response.body);
+      if (storeDetails != null) {
+        _store = storeDetails;
         Get.find<CheckoutController>().initializeTimeSlot(_store!);
         if(!fromCart && slug.isEmpty){
           Get.find<CheckoutController>().getDistanceInKM(
@@ -352,8 +327,6 @@ class StoreController extends GetxController implements GetxService {
         }else {
           Get.find<CheckoutController>().clearPrevData();
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       Get.find<CheckoutController>().setOrderType(
         _store != null ? _store!.delivery! ? 'delivery' : 'take_away' : 'delivery', notify: false,
@@ -366,12 +339,10 @@ class StoreController extends GetxController implements GetxService {
 
   Future<void> getRecommendedStoreList() async {
     _recommendedStoreList = null;
-    Response response = await storeServiceInterface.getRecommendedStoreList();
-    if (response.statusCode == 200) {
+    List<Store>? recommendedStoreList = await storeServiceInterface.getRecommendedStoreList();
+    if (recommendedStoreList != null) {
       _recommendedStoreList = [];
-      response.body['stores'].forEach((store) => _recommendedStoreList!.add(Store.fromJson(store)));
-    } else {
-      ApiChecker.checkApi(response);
+      _recommendedStoreList!.addAll(recommendedStoreList);
     }
     update();
   }
@@ -384,21 +355,18 @@ class StoreController extends GetxController implements GetxService {
         update();
       }
     }
-    Response response = await storeServiceInterface.getStoreItemList(
+    ItemModel? storeItemModel = await storeServiceInterface.getStoreItemList(
       storeID, offset,
-      (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0)
-          ? _categoryList![_categoryIndex].id : 0, type,
+      (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0) ? _categoryList![_categoryIndex].id : 0, type,
     );
-    if (response.statusCode == 200) {
+    if (storeItemModel != null) {
       if (offset == 1) {
-        _storeItemModel = ItemModel.fromJson(response.body);
+        _storeItemModel = storeItemModel;
       }else {
-        _storeItemModel!.items!.addAll(ItemModel.fromJson(response.body).items!);
-        _storeItemModel!.totalSize = ItemModel.fromJson(response.body).totalSize;
-        _storeItemModel!.offset = ItemModel.fromJson(response.body).offset;
+        _storeItemModel!.items!.addAll(storeItemModel.items!);
+        _storeItemModel!.totalSize = storeItemModel.totalSize;
+        _storeItemModel!.offset = storeItemModel.offset;
       }
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -415,18 +383,16 @@ class StoreController extends GetxController implements GetxService {
         _storeSearchItemModel = null;
         update();
       }
-      Response response = await storeServiceInterface.getStoreSearchItemList(searchText, storeID, offset, type,
+      ItemModel? storeSearchItemModel = await storeServiceInterface.getStoreSearchItemList(searchText, storeID, offset, type,
           (_store != null && _store!.categoryIds!.isNotEmpty && _categoryIndex != 0) ? _categoryList![_categoryIndex].id : 0);
-      if (response.statusCode == 200) {
+      if (storeSearchItemModel != null) {
         if (offset == 1) {
-          _storeSearchItemModel = ItemModel.fromJson(response.body);
+          _storeSearchItemModel = storeSearchItemModel;
         }else {
-          _storeSearchItemModel!.items!.addAll(ItemModel.fromJson(response.body).items!);
-          _storeSearchItemModel!.totalSize = ItemModel.fromJson(response.body).totalSize;
-          _storeSearchItemModel!.offset = ItemModel.fromJson(response.body).offset;
+          _storeSearchItemModel!.items!.addAll(storeSearchItemModel.items!);
+          _storeSearchItemModel!.totalSize = storeSearchItemModel.totalSize;
+          _storeSearchItemModel!.offset = storeSearchItemModel.offset;
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
