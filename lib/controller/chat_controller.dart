@@ -6,7 +6,7 @@
 // import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 // import 'package:sixam_mart/data/api/api_checker.dart';
 // import 'package:sixam_mart/data/api/api_client.dart';
-// import 'package:sixam_mart/data/model/body/notification_body.dart';
+// import 'package:sixam_mart/data/model/body/notification_body_model.dart';
 // import 'package:sixam_mart/data/model/response/conversation_model.dart';
 // import 'package:sixam_mart/data/model/response/chat_model.dart';
 // import 'package:sixam_mart/data/repository/chat_repo.dart';

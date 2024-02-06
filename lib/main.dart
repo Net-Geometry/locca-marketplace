@@ -10,7 +10,7 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/notification_helper.dart';
@@ -68,7 +68,7 @@ Future<void> main() async {
   await Firebase.initializeApp();
   Map<String, Map<String, String>> languages = await di.init();
 
-  NotificationBody? body;
+  NotificationBodyModel? body;
   try {
     if (GetPlatform.isMobile) {
       final RemoteMessage? remoteMessage = await FirebaseMessaging.instance.getInitialMessage();
@@ -93,7 +93,7 @@ Future<void> main() async {
 
 class MyApp extends StatefulWidget {
   final Map<String, Map<String, String>>? languages;
-  final NotificationBody? body;
+  final NotificationBodyModel? body;
   const MyApp({super.key, required this.languages, required this.body});
 
   @override

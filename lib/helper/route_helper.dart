@@ -5,7 +5,7 @@ import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/auth/domain/models/social_log_in_body.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';
@@ -161,7 +161,7 @@ class RouteHelper {
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
-  static String getSplashRoute(NotificationBody? body) {
+  static String getSplashRoute(NotificationBodyModel? body) {
     String data = 'null';
     if(body != null) {
       List<int> encoded = utf8.encode(jsonEncode(body.toJson()));
@@ -268,7 +268,7 @@ class RouteHelper {
   static String getWalletRoute({String? fundStatus, String? token}) => '$wallet?payment_status=$fundStatus&token=$token';
   static String getLoyaltyRoute() => loyalty;
   static String getReferAndEarnRoute() => referAndEarn;
-  static String getChatRoute({required NotificationBody? notificationBody, User? user, int? conversationID, int? index, bool? fromNotification}) {
+  static String getChatRoute({required NotificationBodyModel? notificationBody, User? user, int? conversationID, int? index, bool? fromNotification}) {
     String notificationBody0 = 'null';
     if(notificationBody != null) {
       notificationBody0 = base64Encode(utf8.encode(jsonEncode(notificationBody.toJson())));
@@ -331,10 +331,10 @@ class RouteHelper {
   static List<GetPage> routes = [
     GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
     GetPage(name: splash, page: () {
-      NotificationBody? data;
+      NotificationBodyModel? data;
       if(Get.parameters['data'] != 'null') {
         List<int> decode = base64Decode(Get.parameters['data']!.replaceAll(' ', '+'));
-        data = NotificationBody.fromJson(jsonDecode(utf8.decode(decode)));
+        data = NotificationBodyModel.fromJson(jsonDecode(utf8.decode(decode)));
       }
       return SplashScreen(body: data);
     }),
@@ -508,9 +508,9 @@ class RouteHelper {
     GetPage(name: loyalty, page: () => getRoute(const LoyaltyScreen())),
     GetPage(name: referAndEarn, page: () => getRoute(const ReferAndEarnScreen())),
     GetPage(name: messages, page: () {
-      NotificationBody? notificationBody;
+      NotificationBodyModel? notificationBody;
       if(Get.parameters['notification'] != 'null') {
-        notificationBody = NotificationBody.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification']!.replaceAll(' ', '+')))));
+        notificationBody = NotificationBodyModel.fromJson(jsonDecode(utf8.decode(base64Url.decode(Get.parameters['notification']!.replaceAll(' ', '+')))));
       }
       User? user;
       if(Get.parameters['user'] != 'null') {

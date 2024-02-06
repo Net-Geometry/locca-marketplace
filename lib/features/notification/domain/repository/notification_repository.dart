@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_model.dart';
 import 'package:sixam_mart/features/notification/domain/repository/notification_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -10,9 +11,16 @@ class NotificationRepository implements NotificationRepositoryInterface {
   NotificationRepository({required this.apiClient, required this.sharedPreferences});
 
   @override
-  Future<Response> getNotificationList() async {
-    return await apiClient.getData(AppConstants.notificationUri);
+  Future<List<NotificationModel>?> getList({int? offset}) async {
+    List<NotificationModel>? notificationList;
+    Response response = await apiClient.getData(AppConstants.notificationUri);
+    if(response.statusCode == 200) {
+      notificationList = [];
+      response.body.forEach((notification) => notificationList!.add(NotificationModel.fromJson(notification)));
+    }
+    return notificationList;
   }
+
 
   @override
   void saveSeenNotificationCount(int count) {
@@ -36,11 +44,6 @@ class NotificationRepository implements NotificationRepositoryInterface {
 
   @override
   Future get(String? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future getList({int? offset}) {
     throw UnimplementedError();
   }
 

@@ -6,7 +6,7 @@ import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -112,7 +112,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                         }
 
                         if(AuthHelper.isLoggedIn()) {
-                          Get.find<ChatController>().getMessages(1, NotificationBody(
+                          Get.find<ChatController>().getMessages(1, NotificationBodyModel(
                             type: widget.conversation!.conversations![index]!.senderType,
                             notificationType: NotificationType.message,
                             adminId: type == UserType.admin.name ? 0 : null,
@@ -124,7 +124,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                             Get.find<ProfileController>().getUserInfo();
                           }
                           widget.chatController.setNotificationBody(
-                            NotificationBody(
+                            NotificationBodyModel(
                               type: widget.conversation!.conversations![index]!.senderType,
                               notificationType: NotificationType.message,
                               adminId: type == UserType.admin.name ? 0 : null,

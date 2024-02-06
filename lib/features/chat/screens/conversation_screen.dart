@@ -5,7 +5,7 @@ import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -74,7 +74,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
           ),
           icon: const Icon(Icons.chat, color: Colors.white),
           backgroundColor: Theme.of(context).primaryColor,
-          onPressed: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: NotificationBody(
+          onPressed: () => Get.toNamed(RouteHelper.getChatRoute(notificationBody: NotificationBodyModel(
             notificationType: NotificationType.message, adminId: 0,
           ))),
         ) : null,
@@ -168,7 +168,7 @@ class _ConversationScreenState extends State<ConversationScreen> {
                             onTap: () {
                               if(user != null) {
                                 Get.toNamed(RouteHelper.getChatRoute(
-                                  notificationBody: NotificationBody(
+                                  notificationBody: NotificationBodyModel(
                                     type: conversation!.conversations![index]!.senderType,
                                     notificationType: NotificationType.message,
                                     adminId: type == UserType.admin.name ? 0 : null,

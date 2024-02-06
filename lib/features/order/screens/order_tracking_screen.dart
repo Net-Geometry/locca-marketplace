@@ -4,7 +4,7 @@ import 'dart:ui';
 
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
@@ -167,7 +167,7 @@ class OrderTrackingScreenState extends State<OrderTrackingScreen> {
             child: TrackDetailsViewWidget(status: track.orderStatus, track: track, callback: () async{
               _timer?.cancel();
               await Get.toNamed(RouteHelper.getChatRoute(
-                notificationBody: NotificationBody(deliverymanId: track!.deliveryMan!.id, orderId: int.parse(widget.orderID!)),
+                notificationBody: NotificationBodyModel(deliverymanId: track!.deliveryMan!.id, orderId: int.parse(widget.orderID!)),
                 user: User(id: track.deliveryMan!.id, fName: track.deliveryMan!.fName, lName: track.deliveryMan!.lName, image: track.deliveryMan!.image),
               ));
               _startApiCall();

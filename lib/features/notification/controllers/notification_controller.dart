@@ -1,5 +1,4 @@
-import 'package:sixam_mart/data/api/api_checker.dart';
-import 'package:sixam_mart/data/model/response/notification_model.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/notification/domain/service/notification_service_interface.dart';
@@ -16,18 +15,16 @@ class NotificationController extends GetxController implements GetxService {
 
   Future<int> getNotificationList(bool reload) async {
     if(_notificationList == null || reload) {
-      Response response = await notificationServiceInterface.getNotificationList();
-      if (response.statusCode == 200) {
+      List<NotificationModel>? notificationList = await notificationServiceInterface.getNotificationList();
+      if (notificationList != null) {
         _notificationList = [];
-        response.body.forEach((notification) => _notificationList!.add(NotificationModel.fromJson(notification)));
+        _notificationList!.addAll(notificationList);
         _notificationList!.sort((a, b) {
           return DateConverter.isoStringToLocalDate(a.updatedAt!).compareTo(DateConverter.isoStringToLocalDate(b.updatedAt!));
         });
         Iterable iterable = _notificationList!.reversed;
         _notificationList = iterable.toList() as List<NotificationModel>?;
         _hasNotification = _notificationList!.length != getSeenNotificationCount();
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }

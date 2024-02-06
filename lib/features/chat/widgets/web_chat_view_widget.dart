@@ -5,7 +5,7 @@ import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
 import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -140,7 +140,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
                               InkWell(
                                 onTap: () {
-                                  Get.find<ChatController>().getMessages(1, NotificationBody(
+                                  Get.find<ChatController>().getMessages(1, NotificationBodyModel(
                                     type: 'admin',
                                     notificationType: NotificationType.message,
                                     adminId: 0,
@@ -151,7 +151,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                                     Get.find<ProfileController>().getUserInfo();
                                   }
                                   widget.chatController.setNotificationBody(
-                                    NotificationBody(
+                                    NotificationBodyModel(
                                       type: 'admin',
                                       notificationType: NotificationType.message,
                                       adminId: 0,
@@ -346,7 +346,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                           totalSize: widget.chatController.messageModel?.totalSize,
                           offset: widget.chatController.messageModel?.offset,
                           onPaginate: (int? offset) async => await widget.chatController.getMessages(
-                            offset!, NotificationBody(
+                            offset!, NotificationBodyModel(
                             type: widget.chatController.notificationBody!.type,
                             notificationType: NotificationType.message,
                             adminId: widget.chatController.notificationBody!.type == UserType.admin.name ? 0 : null,

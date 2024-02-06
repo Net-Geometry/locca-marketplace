@@ -5,7 +5,7 @@ import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
@@ -59,8 +59,8 @@ class ChatController extends GetxController implements GetxService {
   bool _hasAdmin = true;
   bool get hasAdmin => _hasAdmin;
   
-  NotificationBody? _notificationBody;
-  NotificationBody? get notificationBody => _notificationBody;
+  NotificationBodyModel? _notificationBody;
+  NotificationBodyModel? get notificationBody => _notificationBody;
   
   int? _selectedIndex;
   int? get selectedIndex => _selectedIndex;
@@ -147,7 +147,7 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getMessages(int offset, NotificationBody? notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
+  Future<void> getMessages(int offset, NotificationBodyModel? notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
     Response? response;
     if(firstLoad) {
       _messageModel = null;
@@ -226,7 +226,7 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response?> sendMessage({required String message, required NotificationBody? notificationBody, required int? conversationID, required int? index}) async {
+  Future<Response?> sendMessage({required String message, required NotificationBodyModel? notificationBody, required int? conversationID, required int? index}) async {
     Response? response;
     _isLoading = true;
     update();
@@ -315,7 +315,7 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  void setNotificationBody(NotificationBody notificationBody) {
+  void setNotificationBody(NotificationBodyModel notificationBody) {
     _notificationBody = notificationBody;
     update();
   }
