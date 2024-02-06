@@ -788,11 +788,11 @@ class NewVariationView extends StatelessWidget {
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
               padding: EdgeInsets.zero,
-              itemCount: itemController.collapsVariation[index] ? item!.foodVariations![index].variationValues!.length > 4
+              itemCount: itemController.collapseVariation[index] ? item!.foodVariations![index].variationValues!.length > 4
                   ? 5 : item!.foodVariations![index].variationValues!.length : item!.foodVariations![index].variationValues!.length,
               itemBuilder: (context, i) {
 
-                if(i == 4 && itemController.collapsVariation[index]){
+                if(i == 4 && itemController.collapseVariation[index]){
                 return Padding(
                   padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
                   child: InkWell(

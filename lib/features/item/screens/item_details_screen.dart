@@ -58,6 +58,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             OnlineCart? cart;
             double priceWithAddons = 0;
             int? cartId = cartController.getCartId(itemController.cartIndex);
+            print('---000------> ${itemController.variationIndex}');
             if(itemController.item != null && itemController.variationIndex != null){
               List<String> variationList = [];
               for (int index = 0; index < itemController.item!.choiceOptions!.length; index++) {

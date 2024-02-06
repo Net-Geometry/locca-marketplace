@@ -1,7 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
@@ -10,6 +9,7 @@ import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -83,8 +83,8 @@ class ItemController extends GetxController implements GetxService {
   int _imageSliderIndex = 0;
   int get imageSliderIndex => _imageSliderIndex;
   
-  List<bool> _collapsVariation = [];
-  List<bool> get collapsVariation => _collapsVariation;
+  List<bool> _collapseVariation = [];
+  List<bool> get collapseVariation => _collapseVariation;
   
   int _currentIndex = 0;
   int get currentIndex => _currentIndex;
@@ -142,13 +142,11 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_popularItemList == null || reload) {
-      Response response = await itemServiceInterface.getPopularItemList(type);
-      if (response.statusCode == 200) {
+      List<Item>? items = await itemServiceInterface.getPopularItemList(type);
+      if (items != null) {
         _popularItemList = [];
-        _popularItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _popularItemList!.addAll(items);
         _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -163,15 +161,13 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_reviewedItemList == null || reload) {
-      Response response = await itemServiceInterface.getReviewedItemList(type);
-      if (response.statusCode == 200) {
+      ItemModel? itemModel = await itemServiceInterface.getReviewedItemList(type);
+      if (itemModel != null) {
         _reviewedItemList = [];
         _reviewedCategoriesList = [];
-        _reviewedItemList!.addAll(ItemModel.fromJson(response.body).items!);
-        _reviewedCategoriesList!.addAll(ItemModel.fromJson(response.body).categories!);
+        _reviewedItemList!.addAll(itemModel.items!);
+        _reviewedCategoriesList!.addAll(itemModel.categories!);
         _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -185,12 +181,7 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_featuredCategoriesItem == null || reload) {
-      Response response = await itemServiceInterface.getFeaturedCategoriesItemList();
-      if (response.statusCode == 200) {
-        _featuredCategoriesItem = ItemModel.fromJson(response.body);
-      } else {
-        ApiChecker.checkApi(response);
-      }
+      _featuredCategoriesItem = await itemServiceInterface.getFeaturedCategoriesItemList();
       update();
     }
   }
@@ -203,13 +194,11 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_recommendedItemList == null || reload) {
-      Response response = await itemServiceInterface.getRecommendedItemList(type);
-      if (response.statusCode == 200) {
+      List<Item>? items = await itemServiceInterface.getRecommendedItemList(type);
+      if (items != null) {
         _recommendedItemList = [];
-        _recommendedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _recommendedItemList!.addAll(items);
         _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -223,13 +212,8 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_basicMedicineModel == null || reload) {
-      Response response = await itemServiceInterface.getBasicMedicine();
-      if (response.statusCode == 200) {
-        _basicMedicineModel = BasicMedicineModel.fromJson(response.body);
-        _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
-      }
+      _basicMedicineModel = await itemServiceInterface.getBasicMedicine();
+      _isLoading = false;
       update();
     }
   }
@@ -239,13 +223,11 @@ class ItemController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
-    Response response = await itemServiceInterface.getConditionsWiseItem(id);
-    if (response.statusCode == 200) {
+    List<Item>? items = await itemServiceInterface.getConditionsWiseItems(id);
+    if (items != null) {
       _conditionWiseProduct = [];
-      _conditionWiseProduct!.addAll(ItemModel.fromJson(response.body).items!);
+      _conditionWiseProduct!.addAll(items);
       _isLoading = false;
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -255,12 +237,10 @@ class ItemController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
-    Response response = await itemServiceInterface.getCommonConditions();
-    if (response.statusCode == 200) {
-      response.body.forEach((condition) => _commonConditions!.add(CommonConditionModel.fromJson(condition)));
+    List<CommonConditionModel>? conditions = await itemServiceInterface.getCommonConditions();
+    if (conditions != null) {
+      _commonConditions!.addAll(conditions);
       _isLoading = false;
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -273,16 +253,26 @@ class ItemController extends GetxController implements GetxService {
       update();
     }
     if(_discountedItemList == null || reload) {
-      Response response = await itemServiceInterface.getDiscountedItemList();
-      if (response.statusCode == 200) {
+      List<Item>? items = await itemServiceInterface.getDiscountedItemList();
+      if (items != null) {
         _discountedItemList = [];
-        _discountedItemList!.addAll(ItemModel.fromJson(response.body).items!);
+        _discountedItemList!.addAll(items);
         _isLoading = false;
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
+  }
+
+  Future<void> getProductDetails(Item item) async {
+    _item = null;
+    if(item.name != null) {
+      _item = item;
+    }else {
+      _item = null;
+      _item = await itemServiceInterface.getItemDetails(item.id);
+    }
+    initData(_item, null);
+    setExistInCart(_item, /*notify: !ResponsiveHelper.isDesktop(Get.context)*/);
   }
 
   void showBottomLoader() {
@@ -295,54 +285,24 @@ class ItemController extends GetxController implements GetxService {
     _addOnQtyList = [];
     _addOnActiveList = [];
     _selectedVariations = [];
-    _collapsVariation = [];
+    _collapseVariation = [];
     if(cart != null) {
       _quantity = cart.quantity;
-      List<int?> addOnIdList = [];
-      for (var addOnId in cart.addOnIds!) {
-        addOnIdList.add(addOnId.id);
-      }
-      for (var addOn in item!.addOns!) {
-        if(addOnIdList.contains(addOn.id)) {
-          _addOnActiveList.add(true);
-          _addOnQtyList.add(cart.addOnIds![addOnIdList.indexOf(addOn.id)].quantity);
-        }else {
-          _addOnActiveList.add(false);
-          _addOnQtyList.add(1);
-        }
-      }
+      _addOnActiveList.addAll(itemServiceInterface.initializeCartAddonActiveList(cart.addOnIds, item!.addOns));
+      _addOnQtyList.addAll(itemServiceInterface.initializeCartAddonsQtyList(cart.addOnIds, item.addOns));
 
-      if(Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation!) {
+      if(ModuleHelper.getModuleConfig(item.moduleType).newVariation!) {
         _selectedVariations.addAll(cart.foodVariations!);
-        for(int index=0; index<item.foodVariations!.length; index++){
-          _collapsVariation.add(true);
-        }
+        _collapseVariation.addAll(itemServiceInterface.collapseVariation(item.foodVariations!));
       }else {
-        List<String> variationTypes = [];
-        if(cart.variation!.isNotEmpty && cart.variation![0].type != null) {
-          variationTypes.addAll(cart.variation![0].type!.split('-'));
-        }
-        int varIndex = 0;
-        for (var choiceOption in item.choiceOptions!) {
-          for(int index=0; index<choiceOption.options!.length; index++) {
-            if(choiceOption.options![index].trim().replaceAll(' ', '') == variationTypes[varIndex].trim()) {
-              _variationIndex!.add(index);
-              break;
-            }
-          }
-          varIndex++;
-        }
+        _variationIndex = itemServiceInterface.initializeCartVariationIndexes(cart.variation, item.choiceOptions);
       }
-    }else {
-      if(Get.find<SplashController>().getModuleConfig(item!.moduleType).newVariation!) {
-        for(int index=0; index<item.foodVariations!.length; index++) {
-          _selectedVariations.add([]);
-          _collapsVariation.add(true);
-          for(int i=0; i < item.foodVariations![index].variationValues!.length; i++) {
-            _selectedVariations[index].add(false);
-          }
-        }
-      }else {
+    } else {
+      if(ModuleHelper.getModuleConfig(item!.moduleType).newVariation!) {
+        _selectedVariations.addAll(itemServiceInterface.initializeSelectedVariation(item.foodVariations));
+        _collapseVariation.addAll(itemServiceInterface.initializeCollapseVariation(item.foodVariations));
+      } else {
+        // _variationIndex = itemServiceInterface.initializeVariationIndexes(item.choiceOptions);
         for (var element in item.choiceOptions!) {
           _variationIndex!.add(0);
           if (kDebugMode) {
@@ -351,13 +311,9 @@ class ItemController extends GetxController implements GetxService {
         }
       }
       _quantity = 1;
-      for (var addOn in item.addOns!) {
-        _addOnActiveList.add(false);
-        _addOnQtyList.add(1);
-        if (kDebugMode) {
-          print(addOn);
-        }
-      }
+      _addOnActiveList.addAll(itemServiceInterface.initializeAddonActiveList(item.addOns));
+      _addOnQtyList.addAll(itemServiceInterface.initializeAddonQtyList(item.addOns));
+
       setExistInCart(item, notify: false);
     }
 
@@ -451,7 +407,7 @@ class ItemController extends GetxController implements GetxService {
   }
 
   void showMoreSpecificSection(int index){
-    _collapsVariation[index] = !_collapsVariation[index];
+    _collapseVariation[index] = !_collapseVariation[index];
     update();
   }
 
@@ -501,23 +457,6 @@ class ItemController extends GetxController implements GetxService {
     if(notify) {
       update();
     }
-  }
-
-  Future<void> getProductDetails(Item item) async {
-    _item = null;
-    if(item.name != null) {
-      _item = item;
-    }else {
-      _item = null;
-      Response response = await itemServiceInterface.getItemDetails(item.id);
-      if (response.statusCode == 200) {
-        _item = Item.fromJson(response.body);
-      } else {
-        ApiChecker.checkApi(response);
-      }
-    }
-    initData(_item, null);
-    setExistInCart(_item, /*notify: !ResponsiveHelper.isDesktop(Get.context)*/);
   }
 
   void setSelect(int select, bool notify){
