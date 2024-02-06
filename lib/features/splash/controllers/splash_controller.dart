@@ -1,6 +1,6 @@
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
-import 'package:sixam_mart/controller/cart_controller.dart';
+import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/data/api/api_checker.dart';
@@ -141,7 +141,7 @@ class SplashController extends GetxController implements GetxService {
       }
       await splashServiceInterface.setCacheModule(module);
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
-        Get.find<CartController>().getCartData();
+        Get.find<CartController>().getCartDataOnline();
       }
     }
     if(AuthHelper.isLoggedIn()) {
@@ -179,7 +179,7 @@ class SplashController extends GetxController implements GetxService {
   void switchModule(int index, bool fromPhone) async {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
-      Get.find<CartController>().getCartData();
+      Get.find<CartController>().getCartDataOnline();
       HomeScreen.loadData(true, fromModule: true);
     }
   }

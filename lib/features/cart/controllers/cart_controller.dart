@@ -4,10 +4,13 @@ import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/online_cart_model.dart';
 import 'package:sixam_mart/features/cart/domain/services/cart_service_interface.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
+import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 
 class CartController extends GetxController implements GetxService {
@@ -17,9 +20,6 @@ class CartController extends GetxController implements GetxService {
 
   List<CartModel> _cartList = [];
   List<CartModel> get cartList => _cartList;
-
-  List<OnlineCartModel> _onlineCartList = [];
-  List<OnlineCartModel> get onlineCartList => _onlineCartList;
 
   double _subTotal = 0;
   double get subTotal => _subTotal;
@@ -89,7 +89,7 @@ class CartController extends GetxController implements GetxService {
     bool haveVariation = false;
     for (var cartModel in cartList) {
 
-      isFoodVariation = Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!;
+      isFoodVariation = ModuleHelper.getModuleConfig(cartModel.item!.moduleType).newVariation!;
       double? discount = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discount : cartModel.item!.storeDiscount;
       String? discountType = cartModel.item!.storeDiscount == 0 ? cartModel.item!.discountType : 'percent';
 
@@ -122,10 +122,6 @@ class CartController extends GetxController implements GetxService {
     return _subTotal;
   }
 
-  void getCartData() {
-    getCartDataOnline();
-  }
-
   Future<void> addToCart(CartModel cartModel, int? index) async {
     if(index != null && index != -1) {
       _cartList.replaceRange(index, index+1, [cartModel]);
@@ -143,18 +139,18 @@ class CartController extends GetxController implements GetxService {
     return cartServiceInterface.getCartId(cartIndex, _cartList);
   }
 
-  void setQuantity(bool isIncrement, int cartIndex, int? stock, int ? quantityLimit) {
+  Future<void> setQuantity(bool isIncrement, int cartIndex, int? stock, int ? quantityLimit) async {
     _isLoading = true;
     update();
 
     _cartList[cartIndex].quantity = cartServiceInterface.decideItemQuantity(isIncrement, _cartList, cartIndex, stock, quantityLimit, Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!);
 
-    double discountedPrice = cartServiceInterface.calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!, Get.find<SplashController>().getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!);
-    if(Get.find<SplashController>().getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!) {
+    double discountedPrice = cartServiceInterface.calculateDiscountedPrice(_cartList[cartIndex], _cartList[cartIndex].quantity!, ModuleHelper.getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!);
+    if(ModuleHelper.getModuleConfig(_cartList[cartIndex].item!.moduleType).newVariation!) {
       Get.find<ItemController>().setExistInCart(_cartList[cartIndex].item, notify: true);
     }
 
-    updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
+    await updateCartQuantityOnline(_cartList[cartIndex].id!, discountedPrice, _cartList[cartIndex].quantity!);
 
   }
 
@@ -166,56 +162,19 @@ class CartController extends GetxController implements GetxService {
 
   }
 
-  void removeAddOn(int index, int addOnIndex) {
-    _cartList[index].addOnIds!.removeAt(addOnIndex);
-    cartRepo.addToCartList(_cartList);
-    calculationCart();
-    update();
-  }
-
   void clearCartList() {
     _cartList = [];
-    if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && (Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null)) {
+    if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && (ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null)) {
       clearCartOnline();
     }
   }
 
   int isExistInCart(int? itemID, String variationType, bool isUpdate, int? cartIndex) {
-    for(int index=0; index<_cartList.length; index++) {
-      if(_cartList[index].item!.id == itemID && (_cartList[index].variation!.isNotEmpty ? _cartList[index].variation![0].type
-          == variationType : true)) {
-        if((isUpdate && index == cartIndex)) {
-          return -1;
-        }else {
-          return index;
-        }
-      }
-    }
-    return -1;
+    return cartServiceInterface.isExistInCart(_cartList, itemID, variationType, isUpdate, cartIndex);
   }
 
   bool existAnotherStoreItem(int? storeID, int? moduleId) {
-    for(CartModel cartModel in _cartList) {
-      if(cartModel.item!.storeId != storeID && cartModel.item!.moduleId == moduleId) {
-        return true;
-      }
-    }
-    return false;
-  }
-
-  void removeAllAndAddToCart(CartModel cartModel) async {
-    _cartList = [];
-    for(CartModel cartItem in cartRepo.getCartList()) {
-      if(cartItem.item!.moduleId != cartModel.item!.moduleId) {
-        _cartList.add(cartItem);
-      }
-    }
-    _cartList.add(cartModel);
-    await cartRepo.addToCartList(_cartList);
-    getCartData();
-    calculationCart();
-    Get.find<ItemController>().setExistInCart(cartModel.item, notify: true);
-    update();
+    return cartServiceInterface.existAnotherStoreItem(storeID, moduleId, _cartList);
   }
 
   void setCurrentIndex(int index, bool notify) {
@@ -229,16 +188,12 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool success = false;
     update();
-    Response response = await cartRepo.addToCartOnline(cart);
-    if(response.statusCode == 200) {
-      _onlineCartList = [];
+    List<OnlineCartModel> onlineCartList = await cartServiceInterface.addToCartOnline(cart);
+    if(onlineCartList.isNotEmpty) {
       _cartList = [];
-      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
-      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+      _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
       calculationCart();
       success = true;
-    }else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
@@ -250,16 +205,12 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool success = false;
     update();
-    Response response = await cartRepo.updateCartOnline(cart);
-    if(response.statusCode == 200) {
-      _onlineCartList = [];
+    List<OnlineCartModel> onlineCartList = await cartServiceInterface.updateCartOnline(cart);
+    if(onlineCartList.isNotEmpty) {
       _cartList = [];
-      response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
-      _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+      _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
       calculationCart();
       success = true;
-    }else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
@@ -270,32 +221,23 @@ class CartController extends GetxController implements GetxService {
   Future<void> updateCartQuantityOnline(int cartId, double price, int quantity) async {
     _isLoading = true;
     update();
-    Response response = await cartRepo.updateCartQuantityOnline(cartId, price, quantity);
-    if(response.statusCode == 200) {
+    bool success = await cartServiceInterface.updateCartQuantityOnline(cartId, price, quantity);
+    if(success) {
       getCartDataOnline();
       calculationCart();
-
-    }else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
   }
 
   Future<void> getCartDataOnline() async {
-    if(Get.find<SplashController>().module != null || Get.find<SplashController>().cacheModule != null) {
+    if(ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
       _isLoading = true;
-      Response response = await cartRepo.getCartDataOnline();
-      if(response.statusCode == 200) {
-        _onlineCartList = [];
+      List<OnlineCartModel> onlineCartList = await cartServiceInterface.getCartDataOnline();
+      if(onlineCartList.isNotEmpty) {
         _cartList = [];
-        response.body.forEach((cart) => _onlineCartList.add(OnlineCartModel.fromJson(cart)));
-
-        _cartList.addAll(CartHelper.formatOnlineCartToLocalCart(onlineCartModel: _onlineCartList));
+        _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
         calculationCart();
-
-      }else {
-        ApiChecker.checkApi(response);
       }
       _isLoading = false;
       update();
@@ -304,60 +246,37 @@ class CartController extends GetxController implements GetxService {
 
   Future<bool> removeCartItemOnline(int cartId, {Item? item}) async {
     _isLoading = true;
-    bool isSuccess = false;
     update();
-    Response response = await cartRepo.removeCartItemOnline(cartId, AuthHelper.isLoggedIn() ? null : AuthHelper.getGuestId());
-    if(response.statusCode == 200) {
-      isSuccess = true;
+    bool success = await cartServiceInterface.removeCartItemOnline(cartId);
+    if(success) {
       await getCartDataOnline();
       if(item != null) {
         Get.find<ItemController>().setExistInCart(item, notify: true);
       }
-    }else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
-    return isSuccess;
+    return success;
   }
 
   Future<bool> clearCartOnline() async {
     _isLoading = true;
-    bool isSuccess = false;
     update();
-    Response response = await cartRepo.clearCartOnline();
-    if(response.statusCode == 200) {
-      isSuccess = true;
+    bool success = await cartServiceInterface.clearCartOnline();
+    if(success) {
       getCartDataOnline();
-    }else {
-      ApiChecker.checkApi(response);
     }
     _isLoading = false;
     update();
-    return isSuccess;
+    return success;
   }
 
   int cartQuantity(int itemId) {
-    int quantity = 0;
-    for(CartModel cart in _cartList) {
-      if(cart.item!.id == itemId) {
-        quantity += cart.quantity!;
-      }
-
-    }
-    return quantity;
+    return cartServiceInterface.cartQuantity(itemId, _cartList);
   }
 
   String cartVariant(int itemId) {
-    String variant = '';
-    for(CartModel cart in _cartList) {
-      if(cart.item!.id == itemId) {
-        if(!Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
-          variant = (cart.variation != null && cart.variation!.isNotEmpty) ? cart.variation![0].type! : '';
-        }
-      }
-    }
-    return variant;
+    return cartServiceInterface.cartVariant(itemId, _cartList);
   }
 
 

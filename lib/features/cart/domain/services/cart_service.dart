@@ -3,14 +3,47 @@ import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
+import 'package:sixam_mart/features/cart/domain/models/online_cart_model.dart';
 import 'package:sixam_mart/features/cart/domain/repositories/cart_repository_interface.dart';
 import 'package:sixam_mart/features/cart/domain/services/cart_service_interface.dart';
+import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart' as item_variation;
 
 class CartService implements CartServiceInterface {
   final CartRepositoryInterface cartRepositoryInterface;
   CartService({required this.cartRepositoryInterface});
+
+  @override
+  Future<List<OnlineCartModel>> addToCartOnline(OnlineCart cart) async {
+    return await cartRepositoryInterface.add(cart);
+  }
+
+  @override
+  Future<List<OnlineCartModel>> updateCartOnline(OnlineCart cart) async {
+    return await cartRepositoryInterface.update(cart.toJson(), null);
+  }
+
+  @override
+  Future<bool> updateCartQuantityOnline(int cartId, double price, int quantity) async {
+    return await cartRepositoryInterface.update({}, cartId, price: price, quantity: quantity, isUpdateQty: true);
+  }
+
+  @override
+  Future<List<OnlineCartModel>> getCartDataOnline() async {
+    return await cartRepositoryInterface.getList();
+  }
+
+  @override
+  Future<bool> removeCartItemOnline(int cartId) async {
+    return await cartRepositoryInterface.delete(cartId);
+  }
+
+  @override
+  Future<bool> clearCartOnline() async {
+    return await cartRepositoryInterface.delete(null, isRemoveAll: true);
+  }
 
   @override
   int availableSelectedIndex(int selectedIndex, int index) {
@@ -190,6 +223,118 @@ class CartService implements CartServiceInterface {
     }
     double discountedPrice = addonPrice + variationPrice + (cartModel.item!.price! * quantity) - PriceConverter.calculation(cartModel.item!.price!, discount, discountType!, quantity);
     return discountedPrice;
+  }
+
+  @override
+  List<CartModel> formatOnlineCartToLocalCart({required List<OnlineCartModel> onlineCartModel}) {
+    List<CartModel> cartList = [];
+    for (OnlineCartModel cart in onlineCartModel) {
+      double price = cart.item!.price!;
+      double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
+      String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
+      double discountedPrice = PriceConverter.convertWithDiscount(price, discount, discountType)!;
+
+      double? discountAmount = price - discountedPrice;
+      int? quantity = cart.quantity;
+      int? stock = cart.item!.stock ?? 0;
+
+      List<List<bool?>> selectedFoodVariations = [];
+      List<bool> collapsVariation = [];
+
+      if(cart.item!.moduleType == 'food') {
+        for(int index=0; index<cart.item!.foodVariations!.length; index++) {
+          selectedFoodVariations.add([]);
+          collapsVariation.add(true);
+          for(int i=0; i < cart.item!.foodVariations![index].variationValues!.length; i++) {
+            if(cart.item!.foodVariations![index].variationValues![i].isSelected ?? false){
+              selectedFoodVariations[index].add(true);
+            } else {
+              selectedFoodVariations[index].add(false);
+            }
+          }
+        }
+      } else {
+        String variationType = cart.productVariation != null && cart.productVariation!.isNotEmpty ? cart.productVariation![0].type! : '';
+        for (item_variation.Variation variation in cart.item!.variations!) {
+          if (variation.type == variationType) {
+            discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
+            break;
+          }
+        }
+      }
+
+      List<AddOn> addOnIdList = [];
+      List<AddOns> addOnsList = [];
+      for (int index = 0; index < cart.addOnIds!.length; index++) {
+        addOnIdList.add(AddOn(id: cart.addOnIds![index], quantity: cart.addOnQtys![index]));
+        for (int i=0; i< cart.item!.addOns!.length; i++) {
+          if(cart.addOnIds![index] == cart.item!.addOns![i].id) {
+            addOnsList.add(AddOns(id: cart.item!.addOns![i].id, name: cart.item!.addOns![i].name, price: cart.item!.addOns![i].price));
+          }
+        }
+      }
+
+      int? quantityLimit = cart.item!.quantityLimit;
+
+      cartList.add(
+        CartModel(
+          cart.id, price, discountedPrice, cart.productVariation?? [], selectedFoodVariations, discountAmount, quantity,
+          addOnIdList, addOnsList, false, stock, cart.item, quantityLimit,
+        ),
+      );
+    }
+
+    return cartList;
+  }
+
+  @override
+  int isExistInCart(List<CartModel> cartList, int? itemID, String variationType, bool isUpdate, int? cartIndex) {
+    for(int index=0; index<cartList.length; index++) {
+      if(cartList[index].item!.id == itemID && (cartList[index].variation!.isNotEmpty
+          ? cartList[index].variation![0].type == variationType : true)) {
+        if((isUpdate && index == cartIndex)) {
+          return -1;
+        }else {
+          return index;
+        }
+      }
+    }
+    return -1;
+  }
+
+  @override
+  bool existAnotherStoreItem(int? storeID, int? moduleId, List<CartModel> cartList) {
+    for(CartModel cartModel in cartList) {
+      if(cartModel.item!.storeId != storeID && cartModel.item!.moduleId == moduleId) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  @override
+  int cartQuantity(int itemId, List<CartModel> cartList) {
+    int quantity = 0;
+    for(CartModel cart in cartList) {
+      if(cart.item!.id == itemId) {
+        quantity += cart.quantity!;
+      }
+
+    }
+    return quantity;
+  }
+
+  @override
+  String cartVariant(int itemId, List<CartModel> cartList) {
+    String variant = '';
+    for(CartModel cart in cartList) {
+      if(cart.item!.id == itemId) {
+        if(!ModuleHelper.getModuleConfig(cart.item!.moduleType).newVariation!) {
+          variant = (cart.variation != null && cart.variation!.isNotEmpty) ? cart.variation![0].type! : '';
+        }
+      }
+    }
+    return variant;
   }
 
 }
