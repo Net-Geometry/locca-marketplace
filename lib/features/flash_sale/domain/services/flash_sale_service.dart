@@ -1,4 +1,5 @@
-import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service_interface.dart';
 
@@ -7,12 +8,12 @@ class FlashSaleService implements FlashSaleServiceInterface{
   FlashSaleService({required this.flashSaleRepositoryInterface});
 
   @override
-  Future<Response> getFlashSale() async {
+  Future<FlashSaleModel?> getFlashSale() async {
     return await flashSaleRepositoryInterface.getFlashSale();
   }
 
   @override
-  Future<Response> getFlashSaleWithId(int id, int offset) async {
+  Future<ProductFlashSale?> getFlashSaleWithId(int id, int offset) async {
     return await flashSaleRepositoryInterface.getFlashSaleWithId(id, offset);
   }
 

@@ -212,12 +212,12 @@ class AppConstants {
   static const String pickedUp = 'picked_up';
   static const String delivered = 'delivered';
 
-  ///user type..
-  static const String user = 'user';
-  static const String customer = 'customer';
-  static const String admin = 'admin';
-  static const String deliveryMan = 'delivery_man';
-  static const String vendor = 'vendor';
+  // ///user type..
+  // static const String user = 'user';
+  // static const String customer = 'customer';
+  // static const String admin = 'admin';
+  // static const String deliveryMan = 'delivery_man';
+  // static const String vendor = 'vendor';
 
   ///modules..
   static const String pharmacy = 'pharmacy';

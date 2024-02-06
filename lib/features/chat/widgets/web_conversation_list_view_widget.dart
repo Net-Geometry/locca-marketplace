@@ -2,14 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/features/chat/controllers/chat_controller.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -64,8 +64,8 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
             itemBuilder: (context, index) {
 
               String? type;
-              if(widget.conversation!.conversations![index]!.senderType == AppConstants.user
-                  || widget.conversation?.conversations![index]!.senderType == AppConstants.customer) {
+              if(widget.conversation!.conversations![index]!.senderType == UserType.user.name
+                  || widget.conversation?.conversations![index]!.senderType == UserType.customer.name) {
                 user = widget.conversation?.conversations![index]!.receiver;
                 type = widget.conversation?.conversations![index]!.receiverType;
               }else {
@@ -74,11 +74,11 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
               }
 
               String? baseUrl = '';
-              if(type == AppConstants.vendor) {
+              if(type == UserType.vendor.name) {
                 baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-              }else if(type == AppConstants.deliveryMan) {
+              }else if(type == UserType.delivery_man.name) {
                 baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
-              }else if(type == AppConstants.admin){
+              }else if(type == UserType.admin.name){
                 baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
               }
 
@@ -93,8 +93,8 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                     child: CustomInkWell(
                       onTap: () {
                         String? type;
-                        if(widget.conversation!.conversations![index]!.senderType == AppConstants.user
-                            || widget.conversation?.conversations![index]!.senderType == AppConstants.customer) {
+                        if(widget.conversation!.conversations![index]!.senderType == UserType.user.name
+                            || widget.conversation?.conversations![index]!.senderType == UserType.customer.name) {
                           user = widget.conversation?.conversations![index]!.receiver;
                           type = widget.conversation?.conversations![index]!.receiverType;
                         }else {
@@ -103,33 +103,33 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                         }
 
                         String? baseUrl = '';
-                        if(type == AppConstants.vendor) {
+                        if(type == UserType.vendor.name) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl;
-                        }else if(type == AppConstants.deliveryMan) {
+                        }else if(type == UserType.delivery_man.name) {
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.deliveryManImageUrl;
-                        }else if(type == AppConstants.admin){
+                        }else if(type == UserType.admin.name){
                           baseUrl = Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl;
                         }
 
                         if(AuthHelper.isLoggedIn()) {
-                          Get.find<ChatController>().getMessages(1, NotificationBody(
+                          Get.find<ChatController>().getMessages(1, NotificationBodyModel(
                             type: widget.conversation!.conversations![index]!.senderType,
                             notificationType: NotificationType.message,
-                            adminId: type == AppConstants.admin ? 0 : null,
-                            restaurantId: type == AppConstants.vendor ? user?.id : null,
-                            deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
+                            adminId: type == UserType.admin.name ? 0 : null,
+                            restaurantId: type == UserType.vendor.name ? user?.id : null,
+                            deliverymanId: type == UserType.delivery_man.name ? user?.id : null,
 
                           ), user, widget.conversation?.conversations![index]!.id, firstLoad: true);
                           if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
                             Get.find<ProfileController>().getUserInfo();
                           }
                           widget.chatController.setNotificationBody(
-                            NotificationBody(
+                            NotificationBodyModel(
                               type: widget.conversation!.conversations![index]!.senderType,
                               notificationType: NotificationType.message,
-                              adminId: type == AppConstants.admin ? 0 : null,
-                              restaurantId: type == AppConstants.vendor ? user?.id : null,
-                              deliverymanId: type == AppConstants.deliveryMan ? user?.id : null,
+                              adminId: type == UserType.admin.name ? 0 : null,
+                              restaurantId: type == UserType.vendor.name ? user?.id : null,
+                              deliverymanId: type == UserType.delivery_man.name ? user?.id : null,
                               conversationId: widget.conversation?.conversations![index]!.id,
                               index: index,
                               image: '$baseUrl/${user != null ? user?.image : ''}',
@@ -138,7 +138,7 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
                             ),
                           );
 
-                          widget.chatController.setselectedIndex(index);
+                          widget.chatController.setSelectedIndex(index);
 
                         }
 

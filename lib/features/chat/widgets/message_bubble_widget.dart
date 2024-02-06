@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/data/model/response/config_model.dart';
@@ -7,7 +8,6 @@ import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_image.dart';
@@ -36,7 +36,7 @@ class MessageBubbleWidget extends StatelessWidget {
             borderRadius: BorderRadius.circular(20.0),
             child: CustomImage(
               fit: BoxFit.cover, width: 40, height: 40,
-              image: '${userType == AppConstants.admin ? baseUrl!.businessLogoUrl : userType == AppConstants.vendor
+              image: '${userType == UserType.admin.name ? baseUrl!.businessLogoUrl : userType == UserType.vendor.name
                   ? baseUrl!.storeImageUrl : baseUrl!.deliveryManImageUrl}/${user != null ? user!.image : ''}',
             ),
           ),

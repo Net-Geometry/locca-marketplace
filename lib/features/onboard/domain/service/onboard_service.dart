@@ -8,7 +8,7 @@ class OnboardService implements OnboardServiceInterface {
 
   @override
   Future<Response> getOnBoardingList() async {
-    return await onboardRepositoryInterface.getOnBoardingList();
+    return await onboardRepositoryInterface.getList();
   }
 
 }

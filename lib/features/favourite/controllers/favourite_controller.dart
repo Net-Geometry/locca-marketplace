@@ -1,8 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/store_model.dart';
-import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/favourite/domain/services/favourite_service_interface.dart';
@@ -36,9 +36,9 @@ class FavouriteController extends GetxController implements GetxService {
       _wishItemList!.add(product);
       _wishItemIdList.add(product!.id);
     }
-    Response response = await favouriteServiceInterface.addFavouriteList(isStore ? store!.id : product!.id, isStore);
-    if (response.statusCode == 200) {
-      showCustomSnackBar(response.body['message'], isError: false, getXSnackBar: getXSnackBar);
+    ResponseModel responseModel = await favouriteServiceInterface.addFavouriteList(isStore ? store!.id : product!.id, isStore);
+    if (responseModel.isSuccess) {
+      showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: getXSnackBar);
     } else {
       if(isStore) {
         for (var storeId in _wishStoreIdList) {
@@ -53,7 +53,7 @@ class FavouriteController extends GetxController implements GetxService {
           }
         }
       }
-      ApiChecker.checkApi(response, getXSnackBar: getXSnackBar);
+      showCustomSnackBar(responseModel.message, isError: true, getXSnackBar: getXSnackBar);
     }
     update();
   }
@@ -83,12 +83,12 @@ class FavouriteController extends GetxController implements GetxService {
         _wishItemList!.removeAt(idIndex);
       }
     }
-    Response response = await favouriteServiceInterface.removeFavouriteList(id, isStore);
-    if (response.statusCode == 200) {
-      showCustomSnackBar(response.body['message'], isError: false, getXSnackBar: getXSnackBar);
+    ResponseModel responseModel = await favouriteServiceInterface.removeFavouriteList(id, isStore);
+    if (responseModel.isSuccess) {
+      showCustomSnackBar(responseModel.message, isError: false, getXSnackBar: getXSnackBar);
     }
     else {
-      ApiChecker.checkApi(response, getXSnackBar: getXSnackBar);
+      showCustomSnackBar(responseModel.message, isError: true, getXSnackBar: getXSnackBar);
       if(isStore) {
         _wishStoreIdList.add(storeId);
         _wishStoreList!.add(store);
@@ -107,30 +107,20 @@ class FavouriteController extends GetxController implements GetxService {
     Response response = await favouriteServiceInterface.getFavouriteList();
     if (response.statusCode == 200) {
       update();
-
       _wishItemList = [];
       _wishStoreList = [];
       _wishStoreIdList = [];
       _wishItemIdList = [];
 
-      if(response.body['item'] != null){
+      if(response.body['item'] != null) {
         response.body['item'].forEach((item) async {
           if(item['module_type'] == null || !Get.find<SplashController>().getModuleConfig(item['module_type']).newVariation!
-              || item['variations'] == null || item['variations'].isEmpty
-              || (item['food_variations'] != null && item['food_variations'].isNotEmpty)){
+            || item['variations'] == null || item['variations'].isEmpty || (item['food_variations'] != null && item['food_variations'].isNotEmpty)){
 
             Item i = Item.fromJson(item);
             if(Get.find<SplashController>().module == null){
-              for (var zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-                for (var module in zone.modules!) {
-                  if(module.id == i.moduleId){
-                    if(module.pivot!.zoneId == i.zoneId){
-                      _wishItemList!.add(i);
-                      _wishItemIdList.add(i.id);
-                    }
-                  }
-                }
-              }
+              _wishItemList!.addAll(favouriteServiceInterface.wishItemList(i));
+              _wishItemIdList.addAll(favouriteServiceInterface.wishItemIdList(i));
             }else{
               _wishItemList!.add(i);
               _wishItemIdList.add(i.id);
@@ -141,30 +131,21 @@ class FavouriteController extends GetxController implements GetxService {
 
       response.body['store'].forEach((store) async {
         if(Get.find<SplashController>().module == null){
-          for (var zone in AddressHelper.getUserAddressFromSharedPref()!.zoneData!) {
-            for (var module in zone.modules!) {
-              if(module.id == Store.fromJson(store).moduleId){
-                if(module.pivot!.zoneId == Store.fromJson(store).zoneId){
-                  _wishStoreList!.add(Store.fromJson(store));
-                  _wishStoreIdList.add(Store.fromJson(store).id);
-                }
-              }
-            }
-          }
+          _wishStoreList!.addAll(favouriteServiceInterface.wishStoreList(store));
+          _wishStoreIdList.addAll(favouriteServiceInterface.wishStoreIdList(store));
         }else{
           Store? s;
           try{
             s = Store.fromJson(store);
-          }catch(_){}
+          }catch(e){
+            debugPrint('exception create in store list create : $e');
+          }
           if(s != null && Get.find<SplashController>().module!.id == s.moduleId) {
             _wishStoreList!.add(s);
             _wishStoreIdList.add(s.id);
           }
         }
-
       });
-    } else {
-      ApiChecker.checkApi(response);
     }
     update();
   }

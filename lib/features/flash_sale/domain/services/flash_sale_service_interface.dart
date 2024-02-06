@@ -1,4 +1,7 @@
+import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
+
 abstract class FlashSaleServiceInterface{
-  Future<dynamic> getFlashSale();
-  Future<dynamic> getFlashSaleWithId(int id, int offset);
+  Future<FlashSaleModel?> getFlashSale();
+  Future<ProductFlashSale?> getFlashSaleWithId(int id, int offset);
 }

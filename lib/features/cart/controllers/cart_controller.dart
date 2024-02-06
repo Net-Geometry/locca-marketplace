@@ -154,11 +154,12 @@ class CartController extends GetxController implements GetxService {
 
   }
 
-  void removeFromCart(int index, {Item? item}) {
-    removeCartItemOnline(_cartList[index].id!, item: item);
+  Future<void> removeFromCart(int index, {Item? item}) async {
+    await removeCartItemOnline(_cartList[index].id!, item: item);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();
     }
+    update();
 
   }
 
@@ -249,7 +250,9 @@ class CartController extends GetxController implements GetxService {
     update();
     bool success = await cartServiceInterface.removeCartItemOnline(cartId);
     if(success) {
+      print('----remove==1===');
       await getCartDataOnline();
+
       if(item != null) {
         Get.find<ItemController>().setExistInCart(item, notify: true);
       }

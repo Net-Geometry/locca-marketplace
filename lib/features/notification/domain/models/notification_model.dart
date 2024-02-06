@@ -35,7 +35,7 @@ class Data {
 
   Data.fromJson(Map<String, dynamic> json) {
     title = json['title'];
-    description = json['description'];
+    description = json['description'].toString();
     image = json['image'];
     type = json['type'];
   }

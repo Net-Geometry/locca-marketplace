@@ -1,12 +1,12 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/onboard/domain/repository/onboard_repository_interface.dart';
-import 'package:sixam_mart/data/model/response/onboarding_model.dart';
+import 'package:sixam_mart/features/onboard/domain/models/onboarding_model.dart';
 import 'package:sixam_mart/util/images.dart';
 
 class OnboardRepository implements OnboardRepositoryInterface {
 
   @override
-  Future<Response> getOnBoardingList() async {
+  Future<Response> getList({int? offset}) async {
     try {
       List<OnBoardingModel> onBoardingList = [
         OnBoardingModel(Images.onboard_1, 'on_boarding_1_title'.tr, 'on_boarding_1_description'.tr),
@@ -33,11 +33,6 @@ class OnboardRepository implements OnboardRepositoryInterface {
 
   @override
   Future get(String? id) {
-    throw UnimplementedError();
-  }
-
-  @override
-  Future getList({int? offset}) {
     throw UnimplementedError();
   }
 

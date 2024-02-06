@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:photo_view/photo_view.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -444,7 +444,7 @@ class OrderInfoWidget extends StatelessWidget {
                     onTap: () async{
                       timerCancel();
                       await Get.toNamed(RouteHelper.getChatRoute(
-                        notificationBody: NotificationBody(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
+                        notificationBody: NotificationBodyModel(deliverymanId: order.deliveryMan!.id, orderId: int.parse(order.id.toString())),
                         user: User(id: order.deliveryMan!.id, fName: order.deliveryMan!.fName, lName: order.deliveryMan!.lName, image: order.deliveryMan!.image),
                       ));
                       startApiCall();
@@ -567,7 +567,7 @@ class OrderInfoWidget extends StatelessWidget {
                 (!parcel && order.orderStatus != 'delivered' && order.orderStatus != 'failed' && order.orderStatus != 'canceled' && order.orderStatus != 'refunded') ? InkWell(
                   onTap: () async {
                     await Get.toNamed(RouteHelper.getChatRoute(
-                      notificationBody: NotificationBody(orderId: order.id, restaurantId: order.store!.vendorId),
+                      notificationBody: NotificationBodyModel(orderId: order.id, restaurantId: order.store!.vendorId),
                       user: User(id: order.store!.vendorId, fName: order.store!.name, lName: '', image: order.store!.logo),
                     ));
                   },

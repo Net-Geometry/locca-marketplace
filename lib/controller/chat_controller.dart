@@ -6,7 +6,7 @@
 // import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 // import 'package:sixam_mart/data/api/api_checker.dart';
 // import 'package:sixam_mart/data/api/api_client.dart';
-// import 'package:sixam_mart/data/model/body/notification_body.dart';
+// import 'package:sixam_mart/data/model/body/notification_body_model.dart';
 // import 'package:sixam_mart/data/model/response/conversation_model.dart';
 // import 'package:sixam_mart/data/model/response/chat_model.dart';
 // import 'package:sixam_mart/data/repository/chat_repo.dart';
@@ -82,11 +82,11 @@
 //       int index0 = -1;
 //       late bool sender;
 //       for(int index=0; index<_conversationModel!.conversations!.length; index++) {
-//         if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
+//         if(_conversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
 //           index0 = index;
 //           sender = false;
 //           break;
-//         }else if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
+//         }else if(_conversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
 //           index0 = index;
 //           sender = true;
 //           break;
@@ -124,11 +124,11 @@
 //       int index0 = -1;
 //       late bool sender;
 //       for(int index=0; index<_searchConversationModel!.conversations!.length; index++) {
-//         if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
+//         if(_searchConversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
 //           index0 = index;
 //           sender = false;
 //           break;
-//         }else if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
+//         }else if(_searchConversationModel!.conversations![index]!.receiverType == UserType.admin.name) {
 //           index0 = index;
 //           sender = true;
 //           break;
@@ -168,11 +168,11 @@
 //       _isLoading = false;
 //     }
 //     if(notificationBody == null || notificationBody.adminId != null) {
-//       response = await chatRepo.getMessages(offset, 0, AppConstants.admin, null);
+//       response = await chatRepo.getMessages(offset, 0, UserType.admin.name, null);
 //     } else if(notificationBody.restaurantId != null) {
-//       response = await chatRepo.getMessages(offset, notificationBody.restaurantId, AppConstants.vendor, conversationID);
+//       response = await chatRepo.getMessages(offset, notificationBody.restaurantId, UserType.vendor.name, conversationID);
 //     } else if(notificationBody.deliverymanId != null) {
-//       response = await chatRepo.getMessages(offset, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
+//       response = await chatRepo.getMessages(offset, notificationBody.deliverymanId, UserType.delivery_man.name, conversationID);
 //     }
 //
 //     if (response != null && response.body['messages'] != {} && response.statusCode == 200) {
@@ -261,11 +261,11 @@
 //     }
 //
 //     if(notificationBody == null || notificationBody.adminId != null) {
-//       response = await chatRepo.sendMessage(message, myImages, 0, AppConstants.admin, null);
+//       response = await chatRepo.sendMessage(message, myImages, 0, UserType.admin.name, null);
 //     } else if(notificationBody.restaurantId != null) {
-//       response = await chatRepo.sendMessage(message, myImages, notificationBody.restaurantId, AppConstants.vendor, conversationID);
+//       response = await chatRepo.sendMessage(message, myImages, notificationBody.restaurantId, UserType.vendor.name, conversationID);
 //     } else if(notificationBody.deliverymanId != null) {
-//       response = await chatRepo.sendMessage(message, myImages, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
+//       response = await chatRepo.sendMessage(message, myImages, notificationBody.deliverymanId, UserType.delivery_man.name, conversationID);
 //     }
 //     if (response!.statusCode == 200) {
 //       _chatImage = [];
@@ -278,7 +278,7 @@
 //       }else if(index != null && _conversationModel != null) {
 //         _conversationModel!.conversations![index]!.lastMessageTime = DateConverter.isoStringToLocalString(_messageModel!.messages![0].createdAt!);
 //       }
-//       if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == AppConstants.admin || _messageModel!.conversation!.receiverType == AppConstants.admin)
+//       if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == UserType.admin.name || _messageModel!.conversation!.receiverType == UserType.admin.name)
 //           && !ResponsiveHelper.isDesktop(Get.context)) {
 //         _conversationModel!.conversations!.add(_messageModel!.conversation);
 //         _hasAdmin = true;
@@ -296,8 +296,8 @@
 //   }
 //
 //   void _sortMessage(int? adminId) {
-//     if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == AppConstants.user
-//         || _messageModel!.conversation!.receiverType == AppConstants.customer)) {
+//     if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == UserType.user.name
+//         || _messageModel!.conversation!.receiverType == UserType.customer.name)) {
 //       User? receiver = _messageModel!.conversation!.receiver;
 //       _messageModel!.conversation!.receiver = _messageModel!.conversation!.sender;
 //       _messageModel!.conversation!.sender = receiver;

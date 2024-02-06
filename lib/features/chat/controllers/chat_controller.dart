@@ -1,17 +1,15 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
-import 'package:image_compression_flutter/image_compression_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/features/chat/enums/user_type_enum.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/chat_model.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/chat/domain/services/chat_service_interface.dart';
 
@@ -61,8 +59,8 @@ class ChatController extends GetxController implements GetxService {
   bool _hasAdmin = true;
   bool get hasAdmin => _hasAdmin;
   
-  NotificationBody? _notificationBody;
-  NotificationBody? get notificationBody => _notificationBody;
+  NotificationBodyModel? _notificationBody;
+  NotificationBodyModel? get notificationBody => _notificationBody;
   
   int? _selectedIndex;
   int? get selectedIndex => _selectedIndex;
@@ -85,28 +83,17 @@ class ChatController extends GetxController implements GetxService {
   Future<void> getConversationList(int offset, {String type = ''}) async {
     _hasAdmin = true;
     _searchConversationModel = null;
-    Response response = await chatServiceInterface.getConversationList(offset, type);
-    if(response.statusCode == 200) {
+    ConversationsModel? conversationModel = await chatServiceInterface.getConversationList(offset, type);
+    if(conversationModel != null) {
       if(offset == 1) {
-        _conversationModel = ConversationsModel.fromJson(response.body);
+        _conversationModel = conversationModel;
       }else {
-        _conversationModel!.totalSize = ConversationsModel.fromJson(response.body).totalSize;
-        _conversationModel!.offset = ConversationsModel.fromJson(response.body).offset;
-        _conversationModel!.conversations!.addAll(ConversationsModel.fromJson(response.body).conversations!);
+        _conversationModel!.totalSize = conversationModel.totalSize;
+        _conversationModel!.offset = conversationModel.offset;
+        _conversationModel!.conversations!.addAll(conversationModel.conversations!);
       }
-      int index0 = -1;
-      late bool sender;
-      for(int index=0; index<_conversationModel!.conversations!.length; index++) {
-        if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
-          index0 = index;
-          sender = false;
-          break;
-        }else if(_conversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
-          index0 = index;
-          sender = true;
-          break;
-        }
-      }
+      int index0 = chatServiceInterface.setIndex(_conversationModel!.conversations);
+      bool sender = chatServiceInterface.checkSender(_conversationModel!.conversations);
       _hasAdmin = false;
       if(index0 != -1 && !ResponsiveHelper.isDesktop(Get.context)) {
         _hasAdmin = true;
@@ -124,8 +111,6 @@ class ChatController extends GetxController implements GetxService {
           );
         }
       }
-    }else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -133,22 +118,11 @@ class ChatController extends GetxController implements GetxService {
   Future<void> searchConversation(String name) async {
     _searchConversationModel = ConversationsModel();
     update();
-    Response response = await chatServiceInterface.searchConversationList(name);
-    if(response.statusCode == 200) {
-      _searchConversationModel = ConversationsModel.fromJson(response.body);
-      int index0 = -1;
-      late bool sender;
-      for(int index=0; index<_searchConversationModel!.conversations!.length; index++) {
-        if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
-          index0 = index;
-          sender = false;
-          break;
-        }else if(_searchConversationModel!.conversations![index]!.receiverType == AppConstants.admin) {
-          index0 = index;
-          sender = true;
-          break;
-        }
-      }
+    ConversationsModel? searchConversationModel = await chatServiceInterface.searchConversationList(name);
+    if(searchConversationModel != null) {
+      _searchConversationModel = searchConversationModel;
+      int index0 = chatServiceInterface.setIndex(_searchConversationModel!.conversations);
+      bool sender = chatServiceInterface.checkSender(_searchConversationModel!.conversations);
       if(index0 != -1) {
         if(sender) {
           _searchConversationModel!.conversations![index0]!.sender = User(
@@ -164,8 +138,6 @@ class ChatController extends GetxController implements GetxService {
           );
         }
       }
-    }else {
-      ApiChecker.checkApi(response);
     }
     update();
   }
@@ -175,7 +147,7 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  Future<void> getMessages(int offset, NotificationBody? notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
+  Future<void> getMessages(int offset, NotificationBodyModel? notificationBody, User? user, int? conversationID, {bool firstLoad = false}) async {
     Response? response;
     if(firstLoad) {
       _messageModel = null;
@@ -183,30 +155,22 @@ class ChatController extends GetxController implements GetxService {
       _isLoading = false;
     }
     if(notificationBody == null || notificationBody.adminId != null) {
-      response = await chatServiceInterface.getMessages(offset, 0, AppConstants.admin, null);
+      response = await chatServiceInterface.getMessages(offset, 0, UserType.admin.name, null);
     } else if(notificationBody.restaurantId != null) {
-      response = await chatServiceInterface.getMessages(offset, notificationBody.restaurantId, AppConstants.vendor, conversationID);
+      response = await chatServiceInterface.getMessages(offset, notificationBody.restaurantId, UserType.vendor.name, conversationID);
     } else if(notificationBody.deliverymanId != null) {
-      response = await chatServiceInterface.getMessages(offset, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
+      response = await chatServiceInterface.getMessages(offset, notificationBody.deliverymanId, UserType.delivery_man.name, conversationID);
     }
 
     if (response != null && response.body['messages'] != {} && response.statusCode == 200) {
       if (offset == 1) {
-
         /// Unread-read
         if(conversationID != null && _conversationModel != null && !ResponsiveHelper.isDesktop(Get.context)) {
-          int index0 = -1;
-          for(int index=0; index<_conversationModel!.conversations!.length; index++) {
-            if(conversationID == _conversationModel!.conversations![index]!.id) {
-              index0 = index;
-              break;
-            }
-          }
+          int index0 = chatServiceInterface.findOutConversationUnreadIndex(_conversationModel!.conversations, conversationID);
           if(index0 != -1) {
             _conversationModel!.conversations![index0]!.unreadMessageCount = 0;
           }
         }
-
         if(Get.find<ProfileController>().userInfoModel == null) {
           await Get.find<ProfileController>().getUserInfo();
         }
@@ -227,8 +191,6 @@ class ChatController extends GetxController implements GetxService {
         _messageModel!.offset = ChatModel.fromJson(response.body).offset;
         _messageModel!.messages!.addAll(ChatModel.fromJson(response.body).messages!);
       }
-    } else {
-      ApiChecker.checkApi(response!);
     }
     update();
   }
@@ -245,7 +207,7 @@ class ChatController extends GetxController implements GetxService {
           showCustomSnackBar('can_not_add_more_than_3_image'.tr);
           break;
         }else {
-          XFile file = await compressImage(xFile);
+          XFile file = await chatServiceInterface.compressImage(xFile);
           _chatImage.add(file);
           _chatRawImage.add(await file.readAsBytes());
         }
@@ -264,23 +226,19 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  Future<Response?> sendMessage({required String message, required NotificationBody? notificationBody,
-    required int? conversationID, required int? index}) async {
+  Future<Response?> sendMessage({required String message, required NotificationBodyModel? notificationBody, required int? conversationID, required int? index}) async {
     Response? response;
     _isLoading = true;
     update();
-
-    List<MultipartBody> myImages = [];
-    for (var image in _chatImage) {
-      myImages.add(MultipartBody('image[]', image));
-    }
-
+    
+    List<MultipartBody> myImages = chatServiceInterface.processMultipartBody(_chatImage);
+    
     if(notificationBody == null || notificationBody.adminId != null) {
-      response = await chatServiceInterface.sendMessage(message, myImages, 0, AppConstants.admin, null);
+      response = await chatServiceInterface.sendMessage(message, myImages, 0, UserType.admin.name, null);
     } else if(notificationBody.restaurantId != null) {
-      response = await chatServiceInterface.sendMessage(message, myImages, notificationBody.restaurantId, AppConstants.vendor, conversationID);
+      response = await chatServiceInterface.sendMessage(message, myImages, notificationBody.restaurantId, UserType.vendor.name, conversationID);
     } else if(notificationBody.deliverymanId != null) {
-      response = await chatServiceInterface.sendMessage(message, myImages, notificationBody.deliverymanId, AppConstants.deliveryMan, conversationID);
+      response = await chatServiceInterface.sendMessage(message, myImages, notificationBody.deliverymanId, UserType.delivery_man.name, conversationID);
     }
     if (response!.statusCode == 200) {
       _chatImage = [];
@@ -293,7 +251,7 @@ class ChatController extends GetxController implements GetxService {
       }else if(index != null && _conversationModel != null) {
         _conversationModel!.conversations![index]!.lastMessageTime = DateConverter.isoStringToLocalString(_messageModel!.messages![0].createdAt!);
       }
-      if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == AppConstants.admin || _messageModel!.conversation!.receiverType == AppConstants.admin)
+      if(_conversationModel != null && !_hasAdmin && (_messageModel!.conversation!.senderType == UserType.admin.name || _messageModel!.conversation!.receiverType == UserType.admin.name)
           && !ResponsiveHelper.isDesktop(Get.context)) {
         _conversationModel!.conversations!.add(_messageModel!.conversation);
         _hasAdmin = true;
@@ -311,8 +269,8 @@ class ChatController extends GetxController implements GetxService {
   }
 
   void _sortMessage(int? adminId) {
-    if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == AppConstants.user
-        || _messageModel!.conversation!.receiverType == AppConstants.customer)) {
+    if(_messageModel!.conversation != null && (_messageModel!.conversation!.receiverType == UserType.user.name
+        || _messageModel!.conversation!.receiverType == UserType.customer.name)) {
       User? receiver = _messageModel!.conversation!.receiver;
       _messageModel!.conversation!.receiver = _messageModel!.conversation!.sender;
       _messageModel!.conversation!.sender = receiver;
@@ -357,24 +315,12 @@ class ChatController extends GetxController implements GetxService {
     update();
   }
 
-  Future<XFile> compressImage(XFile file) async {
-    final ImageFile input = ImageFile(filePath: file.path, rawBytes: await file.readAsBytes());
-    final Configuration config = Configuration(
-      outputType: ImageOutputType.webpThenPng,
-      useJpgPngNativeCompressor: false,
-      quality: (input.sizeInBytes/1048576) < 2 ? 50 : (input.sizeInBytes/1048576) < 5
-          ? 30 : (input.sizeInBytes/1048576) < 10 ? 2 : 1,
-    );
-    final ImageFile output = await compressor.compress(ImageFileConfiguration(input: input, config: config));
-    return XFile.fromData(output.rawBytes);
-  }
-
-  void setNotificationBody(NotificationBody notificationBody) {
+  void setNotificationBody(NotificationBodyModel notificationBody) {
     _notificationBody = notificationBody;
     update();
   }
 
-  void setselectedIndex(int index) {
+  void setSelectedIndex(int index) {
     _selectedIndex = index;
     update();
   }

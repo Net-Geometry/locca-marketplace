@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:sixam_mart/controller/booking_checkout_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
-import 'package:sixam_mart/data/model/body/notification_body.dart';
+import 'package:sixam_mart/features/notification/domain/models/notification_body_model.dart';
 import 'package:sixam_mart/data/model/body/user_information_body.dart';
 import 'package:sixam_mart/data/model/response/conversation_model.dart';
 import 'package:sixam_mart/data/model/response/vehicle_model.dart';
@@ -124,7 +124,7 @@ class BookingCompleteInfo extends StatelessWidget {
                           TextButton.icon(
                             onPressed: () async {
                               await Get.toNamed(RouteHelper.getChatRoute(
-                                notificationBody: NotificationBody(orderId: Get.find<BookingCheckoutController>().tripId, restaurantId: vehicle.provider!.vendorId),
+                                notificationBody: NotificationBodyModel(orderId: Get.find<BookingCheckoutController>().tripId, restaurantId: vehicle.provider!.vendorId),
                                 user: User(id: vehicle.provider!.vendorId, fName: vehicle.provider!.name, lName: '', image: vehicle.provider!.logo),
                               ));
                             },

@@ -32,7 +32,7 @@
 //   }*/
 //
 // /*  Future<Response> submitDeliveryManReview(ReviewBody reviewBody) async {
-//     return await apiClient.postData(AppConstants.deliveryManReviewUri, reviewBody.toJson());
+//     return await apiClient.postData(UserType.delivery_man.nameReviewUri, reviewBody.toJson());
 //   }*/
 //
 //   Future<Response> getItemDetails(int? itemID) async {

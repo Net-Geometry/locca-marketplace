@@ -75,7 +75,7 @@
 //   Future<void> setStoreCategory(int storeCategoryID) async {
 //     AddressModel? addressModel;
 //     try {
-//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(UserType.user.nameAddress)!));
 //     }catch(_) {}
 //     apiClient.updateHeader(
 //       sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds,
@@ -91,7 +91,7 @@
 //   Future<void> setModule(ModuleModel? module) async {
 //     AddressModel? addressModel;
 //     try {
-//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(AppConstants.userAddress)!));
+//       addressModel = AddressModel.fromJson(jsonDecode(sharedPreferences.getString(UserType.user.nameAddress)!));
 //     }catch(_) {}
 //     apiClient.updateHeader(
 //       sharedPreferences.getString(AppConstants.token), addressModel?.zoneIds, addressModel?.areaIds,
