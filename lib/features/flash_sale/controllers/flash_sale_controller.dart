@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
-import 'package:sixam_mart/data/api/api_checker.dart';
 import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
 import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/services/flash_sale_service_interface.dart';
@@ -43,10 +42,9 @@ class FlashSaleController extends GetxController implements GetxService {
       update();
     }
     if(_flashSaleModel == null || reload) {
-      Response response = await flashSaleServiceInterface.getFlashSale();
-      if (response.statusCode == 200) {
-        _flashSaleModel = FlashSaleModel.fromJson(response.body);
-
+      FlashSaleModel? flashSaleModel = await flashSaleServiceInterface.getFlashSale();
+      if (flashSaleModel != null) {
+        _flashSaleModel = flashSaleModel;
         if(_flashSaleModel?.endDate != null) {
           DateTime endTime = DateFormat('yyyy-MM-ddTHH:mm:ss.SSS').parse(_flashSaleModel!.endDate!, true).toLocal();
           _duration = endTime.difference(DateTime.now());
@@ -57,8 +55,6 @@ class FlashSaleController extends GetxController implements GetxService {
             update();
           });
         }
-      } else {
-        ApiChecker.checkApi(response);
       }
       update();
     }
@@ -69,16 +65,16 @@ class FlashSaleController extends GetxController implements GetxService {
       _productFlashSale = null;
       update();
     }
+    ProductFlashSale? productFlashSale = await flashSaleServiceInterface.getFlashSaleWithId(id, offset);
+    if (productFlashSale != null) {
 
-    Response response = await flashSaleServiceInterface.getFlashSaleWithId(id, offset);
-    if (response.statusCode == 200) {
       if(offset == 1){
-        _productFlashSale = ProductFlashSale.fromJson(response.body);
+        _productFlashSale = productFlashSale;
       } else {
-        _productFlashSale!.totalSize = ProductFlashSale.fromJson(response.body).totalSize;
-        _productFlashSale!.offset = ProductFlashSale.fromJson(response.body).offset;
-        _productFlashSale!.flashSale = ProductFlashSale.fromJson(response.body).flashSale;
-        _productFlashSale!.products!.addAll(ProductFlashSale.fromJson(response.body).products!);
+        _productFlashSale!.totalSize = productFlashSale.totalSize;
+        _productFlashSale!.offset = productFlashSale.offset;
+        _productFlashSale!.flashSale = productFlashSale.flashSale;
+        _productFlashSale!.products!.addAll(productFlashSale.products!);
       }
 
       if(_productFlashSale!.flashSale!.endDate != null) {
@@ -92,9 +88,6 @@ class FlashSaleController extends GetxController implements GetxService {
         });
       }
       update();
-
-    } else {
-      ApiChecker.checkApi(response);
     }
   }
   

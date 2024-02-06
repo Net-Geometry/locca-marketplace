@@ -1,5 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
+import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -8,13 +10,23 @@ class FlashSaleRepository implements FlashSaleRepositoryInterface {
   FlashSaleRepository({required this.apiClient});
 
   @override
-  Future<Response> getFlashSale() async {
-    return await apiClient.getData(AppConstants.flashSaleUri);
+  Future<FlashSaleModel?> getFlashSale() async {
+    FlashSaleModel? flashSaleModel;
+    Response response = await apiClient.getData(AppConstants.flashSaleUri);
+    if(response.statusCode == 200) {
+      flashSaleModel = FlashSaleModel.fromJson(response.body);
+    }
+    return flashSaleModel;
   }
 
   @override
-  Future<Response> getFlashSaleWithId(int id, int offset) async {
-    return await apiClient.getData('${AppConstants.flashSaleProductsUri}?flash_sale_id=$id&offset=$offset&limit=10');
+  Future<ProductFlashSale?> getFlashSaleWithId(int id, int offset) async {
+    ProductFlashSale? productFlashSale;
+    Response response = await apiClient.getData('${AppConstants.flashSaleProductsUri}?flash_sale_id=$id&offset=$offset&limit=10');
+    if(response.statusCode == 200) {
+      productFlashSale = ProductFlashSale.fromJson(response.body);
+    }
+    return productFlashSale;
   }
 
   @override
