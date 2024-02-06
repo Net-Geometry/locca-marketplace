@@ -44,11 +44,12 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
     return await _addToCartOnline(cart);
   }
 
-  Future<List<OnlineCartModel>> _addToCartOnline(OnlineCart cart) async {
-    List<OnlineCartModel> onlineCartList = [];
+  Future<List<OnlineCartModel>?> _addToCartOnline(OnlineCart cart) async {
+    List<OnlineCartModel>? onlineCartList;
     Response response = await apiClient.postData('${AppConstants.addCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', cart.toJson());
     if(response.statusCode == 200) {
-      response.body.forEach((cart) => onlineCartList.add(OnlineCartModel.fromJson(cart)));
+      onlineCartList = [];
+      response.body.forEach((cart) => onlineCartList!.add(OnlineCartModel.fromJson(cart)));
     }
     return onlineCartList;
   }
@@ -82,8 +83,8 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
     return await _getCartDataOnline();
   }
 
-  Future<List<OnlineCartModel>> _getCartDataOnline() async {
-    List<OnlineCartModel> onlineCartList = [];
+  Future<List<OnlineCartModel>?> _getCartDataOnline() async {
+    List<OnlineCartModel>? onlineCartList;
     Map<String, String>? header ={
       'Content-Type': 'application/json; charset=UTF-8',
       AppConstants.localizationKey: AppConstants.languages[0].languageCode!,
@@ -96,7 +97,8 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
       headers: ModuleHelper.getModule()?.id == null ? header : null,
     );
     if(response.statusCode == 200) {
-      response.body.forEach((cart) => onlineCartList.add(OnlineCartModel.fromJson(cart)));
+      onlineCartList = [];
+      response.body.forEach((cart) => onlineCartList!.add(OnlineCartModel.fromJson(cart)));
     }
     return onlineCartList;
   }
@@ -110,11 +112,12 @@ class CartRepository implements CartRepositoryInterface<OnlineCart> {
     }
   }
 
-  Future<List<OnlineCartModel>> _updateCartOnline(Map<String, dynamic> body) async {
-    List<OnlineCartModel> onlineCartList = [];
+  Future<List<OnlineCartModel>?> _updateCartOnline(Map<String, dynamic> body) async {
+    List<OnlineCartModel>? onlineCartList;
     Response response = await apiClient.postData('${AppConstants.updateCartUri}${!AuthHelper.isLoggedIn() ? '?guest_id=${AuthHelper.getGuestId()}' : ''}', body);
     if(response.statusCode == 200) {
-      response.body.forEach((cart) => onlineCartList.add(OnlineCartModel.fromJson(cart)));
+      onlineCartList = [];
+      response.body.forEach((cart) => onlineCartList!.add(OnlineCartModel.fromJson(cart)));
     }
     return onlineCartList;
   }

@@ -16,12 +16,12 @@ class CartService implements CartServiceInterface {
   CartService({required this.cartRepositoryInterface});
 
   @override
-  Future<List<OnlineCartModel>> addToCartOnline(OnlineCart cart) async {
+  Future<List<OnlineCartModel>?> addToCartOnline(OnlineCart cart) async {
     return await cartRepositoryInterface.add(cart);
   }
 
   @override
-  Future<List<OnlineCartModel>> updateCartOnline(OnlineCart cart) async {
+  Future<List<OnlineCartModel>?> updateCartOnline(OnlineCart cart) async {
     return await cartRepositoryInterface.update(cart.toJson(), null);
   }
 
@@ -31,7 +31,7 @@ class CartService implements CartServiceInterface {
   }
 
   @override
-  Future<List<OnlineCartModel>> getCartDataOnline() async {
+  Future<List<OnlineCartModel>?> getCartDataOnline() async {
     return await cartRepositoryInterface.getList();
   }
 

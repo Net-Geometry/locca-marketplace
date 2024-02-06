@@ -17,10 +17,10 @@ abstract class CartServiceInterface {
   int decideItemQuantity(bool isIncrement, List<CartModel> cartList, int cartIndex, int? stock, int ? quantityLimit, bool moduleStock);
   double calculateDiscountedPrice(CartModel cartModel, int quantity, bool isFoodVariation);
   Future<bool> updateCartQuantityOnline(int cartId, double price, int quantity);
-  Future<List<OnlineCartModel>> getCartDataOnline();
+  Future<List<OnlineCartModel>?> getCartDataOnline();
   List<CartModel> formatOnlineCartToLocalCart({required List<OnlineCartModel> onlineCartModel});
-  Future<List<OnlineCartModel>> updateCartOnline(OnlineCart cart);
-  Future<List<OnlineCartModel>> addToCartOnline(OnlineCart cart);
+  Future<List<OnlineCartModel>?> updateCartOnline(OnlineCart cart);
+  Future<List<OnlineCartModel>?> addToCartOnline(OnlineCart cart);
   Future<bool> removeCartItemOnline(int cartId);
   Future<bool> clearCartOnline();
   int isExistInCart(List<CartModel> cartList, int? itemID, String variationType, bool isUpdate, int? cartIndex);

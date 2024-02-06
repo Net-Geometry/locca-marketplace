@@ -159,7 +159,6 @@ class CartController extends GetxController implements GetxService {
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();
     }
-    update();
 
   }
 
@@ -189,8 +188,8 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool success = false;
     update();
-    List<OnlineCartModel> onlineCartList = await cartServiceInterface.addToCartOnline(cart);
-    if(onlineCartList.isNotEmpty) {
+    List<OnlineCartModel>? onlineCartList = await cartServiceInterface.addToCartOnline(cart);
+    if(onlineCartList != null) {
       _cartList = [];
       _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
       calculationCart();
@@ -206,8 +205,8 @@ class CartController extends GetxController implements GetxService {
     _isLoading = true;
     bool success = false;
     update();
-    List<OnlineCartModel> onlineCartList = await cartServiceInterface.updateCartOnline(cart);
-    if(onlineCartList.isNotEmpty) {
+    List<OnlineCartModel>? onlineCartList = await cartServiceInterface.updateCartOnline(cart);
+    if(onlineCartList != null) {
       _cartList = [];
       _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
       calculationCart();
@@ -234,8 +233,8 @@ class CartController extends GetxController implements GetxService {
   Future<void> getCartDataOnline() async {
     if(ModuleHelper.getModule() != null || ModuleHelper.getCacheModule() != null) {
       _isLoading = true;
-      List<OnlineCartModel> onlineCartList = await cartServiceInterface.getCartDataOnline();
-      if(onlineCartList.isNotEmpty) {
+      List<OnlineCartModel>? onlineCartList = await cartServiceInterface.getCartDataOnline();
+      if(onlineCartList != null) {
         _cartList = [];
         _cartList.addAll(cartServiceInterface.formatOnlineCartToLocalCart(onlineCartModel: onlineCartList));
         calculationCart();
@@ -250,9 +249,7 @@ class CartController extends GetxController implements GetxService {
     update();
     bool success = await cartServiceInterface.removeCartItemOnline(cartId);
     if(success) {
-      print('----remove==1===');
       await getCartDataOnline();
-
       if(item != null) {
         Get.find<ItemController>().setExistInCart(item, notify: true);
       }

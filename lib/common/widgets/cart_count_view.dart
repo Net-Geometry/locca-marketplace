@@ -15,6 +15,8 @@ class CartCountView extends StatelessWidget {
     return GetBuilder<CartController>(builder: (cartController) {
       int cartQty = cartController.cartQuantity(item.id!);
       int cartIndex = cartController.isExistInCart(item.id, cartController.cartVariant(item.id!), false, null);
+      print('-----------cart qty : $cartQty // -----cart index : $cartIndex');
+      print('-----------cart list : ${cartController.cartList}');
       return cartQty != 0 ? Center(
         child: Container(
           width: 100,
