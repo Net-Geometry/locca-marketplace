@@ -364,6 +364,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             showCustomSnackBar('please_enter_contact_person_name'.tr);
           } else if(isGuestLogIn && checkoutController.orderType == 'take_away' && guestContactPersonNumberController.text.isEmpty) {
             showCustomSnackBar('please_enter_contact_person_number'.tr);
+          }else if(isGuestLogIn && checkoutController.orderType == 'take_away' && guestEmailController.text.isEmpty) {
+            showCustomSnackBar('please_enter_contact_person_email'.tr);
           } else if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(checkoutController.paymentMethodIndex == -1) {

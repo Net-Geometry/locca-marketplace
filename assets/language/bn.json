@@ -1117,6 +1117,7 @@
   "contact_information" : "যোগাযোগের তথ্য",
   "please_enter_contact_person_name" : "দয়া করে যোগাযোগ ব্যক্তির নাম লিখুন",
   "please_enter_contact_person_number" : "দয়া করে যোগাযোগ ব্যক্তির নম্বর লিখুন",
+  "please_enter_contact_person_email" : "দয়া করে যোগাযোগ ব্যক্তির ইমেল লিখুন",
   "swipe_left" : "বামে স্যুইপ করুন",
   "denied" : "অনুমোদন দেওয়া হয়নি",
   "sold_out" : "বিক্রি শেষ",

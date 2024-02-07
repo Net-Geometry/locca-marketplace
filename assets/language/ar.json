@@ -1117,6 +1117,7 @@
   "contact_information" : "معلومات الاتصال",
   "please_enter_contact_person_name" : "يرجى إدخال اسم الشخص الاتصال",
   "please_enter_contact_person_number" : "يرجى إدخال رقم الشخص الاتصال",
+  "please_enter_contact_person_email" : "يرجى إدخال البريد الإلكتروني للشخص الاتصال",
   "swipe_left" : "اسحب يسارا",
   "denied" : "رُفِضَ",
   "sold_out" : "بيعت كل الكمية",
