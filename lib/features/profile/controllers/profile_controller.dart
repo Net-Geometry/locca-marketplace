@@ -47,7 +47,7 @@ class ProfileController extends GetxController implements GetxService {
     ResponseModel responseModel = await profileServiceInterface.updateProfile(updateUserModel, _pickedFile, token);
     _isLoading = false;
     if (responseModel.isSuccess) {
-      _userInfoModel = updateUserModel;
+      Get.back();
       responseModel = ResponseModel(true, responseModel.message);
       _pickedFile = null;
       _rawFile = null;
