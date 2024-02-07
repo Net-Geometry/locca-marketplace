@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 class CustomInkWell extends StatelessWidget {
   final double? radius;
   final Widget child;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final Color? highlightColor;
   const CustomInkWell({super.key, this.radius,required this.child,required this.onTap, this.highlightColor});
 

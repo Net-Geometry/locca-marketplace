@@ -1,5 +1,6 @@
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/common/widgets/address_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -39,15 +40,16 @@ class ModuleView extends StatelessWidget {
         itemCount: splashController.moduleList!.length,
         shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
         itemBuilder: (context, index) {
-          return InkWell(
-            onTap: () => splashController.switchModule(index, true),
-            child: Container(
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                color: Theme.of(context).cardColor,
-                border: Border.all(color: Theme.of(context).primaryColor, width: 0.15),
-                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
-              ),
+          return Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              color: Theme.of(context).cardColor,
+              border: Border.all(color: Theme.of(context).primaryColor, width: 0.15),
+              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.1), spreadRadius: 1, blurRadius: 3)],
+            ),
+            child: CustomInkWell(
+              onTap: () => splashController.switchModule(index, true),
+              radius: Dimensions.radiusDefault,
               child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                 ClipRRect(
@@ -103,12 +105,12 @@ class ModuleView extends StatelessWidget {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             SizedBox(
-              height: 75,
+              height: 80,
               child: ListView.builder(
                 physics: const BouncingScrollPhysics(),
                 itemCount: addressList.length,
                 scrollDirection: Axis.horizontal,
-                padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
+                padding: const EdgeInsets.only(left: Dimensions.paddingSizeSmall, right: Dimensions.paddingSizeSmall, top: Dimensions.paddingSizeExtraSmall),
                 itemBuilder: (context, index) {
                   return Container(
                     width: 300,

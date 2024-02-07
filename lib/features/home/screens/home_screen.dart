@@ -126,13 +126,12 @@ class _HomeScreenState extends State<HomeScreen> {
       bool isFood = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.food;
       bool isShop = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.ecommerce;
       bool isGrocery = splashController.module != null && splashController.module!.moduleType.toString() == AppConstants.grocery;
-      // bool isTaxiBooking = splashController.module != null && splashController.configModel!.moduleConfig!.module!.isTaxi!;
 
       return Scaffold(
         appBar: ResponsiveHelper.isDesktop(context) ? const WebMenuBar() : null,
         endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
         backgroundColor: Theme.of(context).colorScheme.background,
-        body: /*isTaxiBooking ? const RiderHomeScreen() :*/ isParcel ? const ParcelCategoryScreen() : SafeArea(
+        body: isParcel ? const ParcelCategoryScreen() : SafeArea(
           child: RefreshIndicator(
             onRefresh: () async {
               splashController.setRefreshing(true);
@@ -196,6 +195,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       ) : const SizedBox(),
                       SizedBox(width: (splashController.module != null && splashController.configModel!.module
                           == null) ? Dimensions.paddingSizeSmall : 0),
+
                       Expanded(child: InkWell(
                         onTap: () => Get.find<LocationController>().navigateToLocationScreen('home'),
                         child: Padding(
