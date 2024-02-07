@@ -87,7 +87,6 @@ class _CartScreenState extends State<CartScreen> {
                   padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
                     top: Dimensions.paddingSizeSmall,
                   ) : EdgeInsets.zero,
-                  physics: const BouncingScrollPhysics(),
                   child: FooterView(
                     child: SizedBox(
                       width: Dimensions.webMaxWidth,

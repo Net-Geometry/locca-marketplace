@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
@@ -302,13 +301,7 @@ class ItemController extends GetxController implements GetxService {
         _selectedVariations.addAll(itemServiceInterface.initializeSelectedVariation(item.foodVariations));
         _collapseVariation.addAll(itemServiceInterface.initializeCollapseVariation(item.foodVariations));
       } else {
-        // _variationIndex = itemServiceInterface.initializeVariationIndexes(item.choiceOptions);
-        for (var element in item.choiceOptions!) {
-          _variationIndex!.add(0);
-          if (kDebugMode) {
-            print(element);
-          }
-        }
+        _variationIndex = itemServiceInterface.initializeVariationIndexes(item.choiceOptions);
       }
       _quantity = 1;
       _addOnActiveList.addAll(itemServiceInterface.initializeAddonActiveList(item.addOns));
@@ -324,44 +317,18 @@ class ItemController extends GetxController implements GetxService {
   }
 
   int setExistInCart(Item? item, {bool notify = false}) {
-    String variationType = '';
-    if(!Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!){
-      List<String> variationList = [];
-      for (int index = 0; index < item!.choiceOptions!.length; index++) {
-        variationList.add(item.choiceOptions![index].options![_variationIndex![index]].replaceAll(' ', ''));
-      }
-      bool isFirst = true;
-      for (var variation in variationList) {
-        if (isFirst) {
-          variationType = '$variationType$variation';
-          isFirst = false;
-        } else {
-          variationType = '$variationType-$variation';
-        }
-      }
-    }
-    if(Get.find<SplashController>().getModuleConfig(Get.find<SplashController>().module != null ? Get.find<SplashController>().module!.moduleType : Get.find<SplashController>().cacheModule!.moduleType).newVariation!) {
+    String variationType = itemServiceInterface.prepareVariationType(item!.choiceOptions, _variationIndex);
+
+    if(ModuleHelper.getModuleConfig(ModuleHelper.getModule() != null ? ModuleHelper.getModule()!.moduleType : ModuleHelper.getCacheModule()!.moduleType).newVariation!) {
       _cartIndex = -1;
-    }else {
-      _cartIndex = Get.find<CartController>().isExistInCart(item!.id, variationType, false, null);
+    } else {
+      _cartIndex = Get.find<CartController>().isExistInCart(item.id, variationType, false, null);
     }
+
     if(_cartIndex != -1) {
       _quantity = Get.find<CartController>().cartList[_cartIndex].quantity;
-      _addOnActiveList = [];
-      _addOnQtyList = [];
-      List<int?> addOnIdList = [];
-      for (var addOnId in Get.find<CartController>().cartList[_cartIndex].addOnIds!) {
-        addOnIdList.add(addOnId.id);
-      }
-      for (var addOn in item!.addOns!) {
-        if(addOnIdList.contains(addOn.id)) {
-          _addOnActiveList.add(true);
-          _addOnQtyList.add(Get.find<CartController>().cartList[_cartIndex].addOnIds![addOnIdList.indexOf(addOn.id)].quantity);
-        }else {
-          _addOnActiveList.add(false);
-          _addOnQtyList.add(1);
-        }
-      }
+      _addOnActiveList = itemServiceInterface.initializeCartAddonActiveList(Get.find<CartController>().cartList[_cartIndex].addOnIds, item.addOns);
+      _addOnQtyList = itemServiceInterface.initializeCartAddonsQtyList(Get.find<CartController>().cartList[_cartIndex].addOnIds, item.addOns);
     }
     if(notify) {
       update();
@@ -370,32 +337,12 @@ class ItemController extends GetxController implements GetxService {
   }
 
   void setAddOnQuantity(bool isIncrement, int index) {
-    if (isIncrement) {
-      _addOnQtyList[index] = _addOnQtyList[index]! + 1;
-    } else {
-      _addOnQtyList[index] = _addOnQtyList[index]! - 1;
-    }
+    _addOnQtyList[index] = itemServiceInterface.setAddOnQuantity(isIncrement, _addOnQtyList[index]!);
     update();
   }
 
   void setQuantity(bool isIncrement, int? stock,  int? quantityLimit, {bool getxSnackBar = false}) {
-    if (isIncrement) {
-      if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && _quantity! >= stock!) {
-        showCustomSnackBar('out_of_stock'.tr);
-      }else {
-        if(quantityLimit != null ){
-          if(_quantity! >= quantityLimit && quantityLimit != 0) {
-            showCustomSnackBar('${'maximum_quantity_limit'.tr} $quantityLimit', getXSnackBar: getxSnackBar);
-          } else {
-            _quantity = _quantity! + 1;
-          }
-        }else {
-          _quantity = _quantity! + 1;
-        }
-      }
-    } else {
-      _quantity = _quantity! - 1;
-    }
+    _quantity = itemServiceInterface.setQuantity(isIncrement, Get.find<SplashController>().configModel!.moduleConfig!.module!.stock!, stock, _quantity!, quantityLimit, getxSnackBar: getxSnackBar);
     update();
   }
 
@@ -412,39 +359,34 @@ class ItemController extends GetxController implements GetxService {
   }
 
   void setNewCartVariationIndex(int index, int i, Item item) {
-    if(!item.foodVariations![index].multiSelect!) {
-      for(int j = 0; j < _selectedVariations[index].length; j++) {
-        if(item.foodVariations![index].required!){
-          _selectedVariations[index][j] = j == i;
-        }else{
-          if(_selectedVariations[index][j]!){
-            _selectedVariations[index][j] = false;
-          }else{
-            _selectedVariations[index][j] = j == i;
-          }
-        }
-      }
-    } else {
-      if(!_selectedVariations[index][i]! && selectedVariationLength(_selectedVariations, index) >= item.foodVariations![index].max!) {
-        showCustomSnackBar(
-          '${'maximum_variation_for'.tr} ${item.foodVariations![index].name} ${'is'.tr} ${item.foodVariations![index].max}',
-          getXSnackBar: true,
-        );
-      }else {
-        _selectedVariations[index][i] = !_selectedVariations[index][i]!;
-      }
-    }
+    _selectedVariations = itemServiceInterface.setNewCartVariationIndex(index, i, item.foodVariations!, _selectedVariations);
+    // if(!item.foodVariations![index].multiSelect!) {
+    //   for(int j = 0; j < _selectedVariations[index].length; j++) {
+    //     if(item.foodVariations![index].required!){
+    //       _selectedVariations[index][j] = j == i;
+    //     }else{
+    //       if(_selectedVariations[index][j]!){
+    //         _selectedVariations[index][j] = false;
+    //       }else{
+    //         _selectedVariations[index][j] = j == i;
+    //       }
+    //     }
+    //   }
+    // } else {
+    //   if(!_selectedVariations[index][i]! && selectedVariationLength(_selectedVariations, index) >= item.foodVariations![index].max!) {
+    //     showCustomSnackBar(
+    //       '${'maximum_variation_for'.tr} ${item.foodVariations![index].name} ${'is'.tr} ${item.foodVariations![index].max}',
+    //       getXSnackBar: true,
+    //     );
+    //   }else {
+    //     _selectedVariations[index][i] = !_selectedVariations[index][i]!;
+    //   }
+    // }
     update();
   }
 
   int selectedVariationLength(List<List<bool?>> selectedVariations, int index) {
-    int length = 0;
-    for(bool? isSelected in selectedVariations[index]) {
-      if(isSelected!) {
-        length++;
-      }
-    }
-    return length;
+    return itemServiceInterface.selectedVariationLength(selectedVariations, index);
   }
 
   void addAddOn(bool isAdd, int index) {
@@ -472,18 +414,7 @@ class ItemController extends GetxController implements GetxService {
   }
 
   double? getStartingPrice(Item item) {
-    double? startingPrice = 0;
-    if (item.choiceOptions != null && item.choiceOptions!.isNotEmpty) {
-      List<double?> priceList = [];
-      for (var variation in item.variations!) {
-        priceList.add(variation.price);
-      }
-      priceList.sort((a, b) => a!.compareTo(b!));
-      startingPrice = priceList[0];
-    } else {
-      startingPrice = item.price;
-    }
-    return startingPrice;
+    return itemServiceInterface.getStartingPrice(item);
   }
 
   bool isAvailable(Item item) {
@@ -521,14 +452,14 @@ class ItemController extends GetxController implements GetxService {
 
       OnlineCart onlineCart = OnlineCart(
         null, isCampaign ? null : item.id, isCampaign ? item.id : null, price.toString(),
-        '', null, Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! ? [] : null,
+        '', null, ModuleHelper.getModuleConfig(item.moduleType).newVariation! ? [] : null,
         1, [], [], [], 'Item',
       );
       if(Get.find<SplashController>().configModel!.moduleConfig!.module!.stock! && item.stock! <= 0){
         showCustomSnackBar('out_of_stock'.tr);
       }
-      else if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, Get.find<SplashController>().module != null
-          ? Get.find<SplashController>().module!.id : Get.find<SplashController>().cacheModule!.id)) {
+      else if (Get.find<CartController>().existAnotherStoreItem(cartModel.item!.storeId, ModuleHelper.getModule() != null
+          ? ModuleHelper.getModule()?.id : ModuleHelper.getCacheModule()?.id)) {
         Get.dialog(ConfirmationDialog(
           icon: Images.warning,
           title: 'are_you_sure_to_reset'.tr,

@@ -1,11 +1,13 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
 import 'package:sixam_mart/data/model/response/common_condition_model.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/repositories/item_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/item_service_interface.dart';
+import 'package:sixam_mart/helper/module_helper.dart';
 
 class ItemService implements ItemServiceInterface {
   final ItemRepositoryInterface itemRepositoryInterface;
@@ -143,9 +145,8 @@ class ItemService implements ItemServiceInterface {
   @override
   List<int> initializeVariationIndexes(List<ChoiceOptions>? choiceOptions) {
     List<int> variationIndex = [];
-    for(var element in choiceOptions!) {
+    for(int i=0; i<choiceOptions!.length; i++) {
       variationIndex.add(0);
-      debugPrint(element as String?);
     }
     return variationIndex;
   }
@@ -153,11 +154,8 @@ class ItemService implements ItemServiceInterface {
   @override
   List<bool> initializeAddonActiveList(List<AddOns>? addOns) {
     List<bool> addOnActiveList = [];
-    for (var addOn in addOns!) {
+    for(int i=0; i<addOns!.length; i++) {
       addOnActiveList.add(false);
-      if (kDebugMode) {
-        print(addOn);
-      }
     }
     return addOnActiveList;
   }
@@ -165,13 +163,120 @@ class ItemService implements ItemServiceInterface {
   @override
   List<int> initializeAddonQtyList(List<AddOns>? addOns) {
     List<int> addOnQtyList = [];
-    for (var addOn in addOns!) {
+    for(int i=0; i<addOns!.length; i++) {
       addOnQtyList.add(1);
-      if (kDebugMode) {
-        print(addOn);
-      }
     }
     return addOnQtyList;
+  }
+
+  @override
+  String prepareVariationType(List<ChoiceOptions>? choiceOptions, List<int>? variationIndex) {
+    String variationType = '';
+    if(!ModuleHelper.getModuleConfig(ModuleHelper.getModule() != null ? ModuleHelper.getModule()!.moduleType : ModuleHelper.getCacheModule()!.moduleType).newVariation!){
+      List<String> variationList = [];
+      for (int index = 0; index < choiceOptions!.length; index++) {
+        variationList.add(choiceOptions[index].options![variationIndex![index]].replaceAll(' ', ''));
+      }
+      bool isFirst = true;
+      for (var variation in variationList) {
+        if (isFirst) {
+          variationType = '$variationType$variation';
+          isFirst = false;
+        } else {
+          variationType = '$variationType-$variation';
+        }
+      }
+    }
+    return variationType;
+  }
+
+  @override
+  int setAddOnQuantity(bool isIncrement, int addOnQty) {
+    int qty = addOnQty;
+    if (isIncrement) {
+      qty = qty + 1;
+    } else {
+      qty = qty - 1;
+    }
+    return qty;
+  }
+
+  @override
+  int setQuantity(bool isIncrement, bool moduleStock, int? stock, int qty, int? quantityLimit, {bool getxSnackBar = false}) {
+    int quantity = qty;
+    if (isIncrement) {
+      if(moduleStock && quantity >= stock!) {
+        showCustomSnackBar('out_of_stock'.tr);
+      }else {
+        if(quantityLimit != null ){
+          if(quantity >= quantityLimit && quantityLimit != 0) {
+            showCustomSnackBar('${'maximum_quantity_limit'.tr} $quantityLimit', getXSnackBar: getxSnackBar);
+          } else {
+            quantity = quantity + 1;
+          }
+        }else {
+          quantity = quantity + 1;
+        }
+      }
+    } else {
+      quantity = quantity - 1;
+    }
+    return quantity;
+  }
+
+  @override
+  List<List<bool?>> setNewCartVariationIndex(int index, int i, List<FoodVariation>? foodVariations, List<List<bool?>> selectedVariations) {
+    List<List<bool?>> resultVariations = selectedVariations;
+    if(!foodVariations![index].multiSelect!) {
+      for(int j = 0; j < resultVariations[index].length; j++) {
+        if(foodVariations[index].required!){
+          resultVariations[index][j] = j == i;
+        }else{
+          if(resultVariations[index][j]!){
+            resultVariations[index][j] = false;
+          }else{
+            resultVariations[index][j] = j == i;
+          }
+        }
+      }
+    } else {
+      if(!resultVariations[index][i]! && selectedVariationLength(resultVariations, index) >= foodVariations[index].max!) {
+        showCustomSnackBar(
+          '${'maximum_variation_for'.tr} ${foodVariations[index].name} ${'is'.tr} ${foodVariations[index].max}',
+          getXSnackBar: true,
+        );
+      }else {
+        resultVariations[index][i] = !resultVariations[index][i]!;
+      }
+    }
+    return resultVariations;
+  }
+
+  @override
+  int selectedVariationLength(List<List<bool?>> selectedVariations, int index) {
+    int length = 0;
+    for(bool? isSelected in selectedVariations[index]) {
+      if(isSelected!) {
+        length++;
+      }
+    }
+    return length;
+  }
+
+  @override
+  double? getStartingPrice(Item item) {
+    double? startingPrice = 0;
+    if (item.choiceOptions != null && item.choiceOptions!.isNotEmpty) {
+      List<double?> priceList = [];
+      for (var variation in item.variations!) {
+        priceList.add(variation.price);
+      }
+      priceList.sort((a, b) => a!.compareTo(b!));
+      startingPrice = priceList[0];
+    } else {
+      startingPrice = item.price;
+    }
+    return startingPrice;
   }
 
 }

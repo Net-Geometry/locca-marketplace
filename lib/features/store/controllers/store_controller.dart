@@ -166,7 +166,7 @@ class StoreController extends GetxController implements GetxService {
 
   Future<void> getCartStoreSuggestedItemList(int? storeId) async {
     Response response = await storeServiceInterface.getCartStoreSuggestedItemList(storeId, Get.find<LocalizationController>().locale.languageCode,
-        Get.find<SplashController>().module, Get.find<SplashController>().cacheModule!.id, Get.find<SplashController>().module!.id);
+        Get.find<SplashController>().module, Get.find<SplashController>().cacheModule?.id, Get.find<SplashController>().module?.id);
     if (response.statusCode == 200) {
       _cartSuggestItemModel = CartSuggestItemModel.fromJson(response.body);
     } else {
@@ -331,7 +331,7 @@ class StoreController extends GetxController implements GetxService {
       _isLoading = true;
       _store = null;
       Response response = await storeServiceInterface.getStoreDetails(store.id.toString(), fromCart, slug, Get.find<LocalizationController>().locale.languageCode, 
-          Get.find<SplashController>().module, Get.find<SplashController>().cacheModule!.id, Get.find<SplashController>().module!.id);
+          Get.find<SplashController>().module, Get.find<SplashController>().cacheModule?.id, Get.find<SplashController>().module?.id);
       if (response.statusCode == 200) {
         _store = Store.fromJson(response.body);
         Get.find<CheckoutController>().initializeTimeSlot(_store!);
