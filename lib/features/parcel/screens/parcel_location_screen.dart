@@ -64,7 +64,7 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     Get.find<ParcelController>().setIsSender(true, false);
     Get.find<ParcelController>().setSenderAddressIndex(0, canUpdate: false);
     Get.find<ParcelController>().setReceiverAddressIndex(0, canUpdate: false);
-    // Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
+    Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
     Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
     if(AuthHelper.isLoggedIn() && Get.find<AddressController>().addressList == null) {
       Get.find<AddressController>().getAddressList();
@@ -99,23 +99,6 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
     } catch (e) {
       debugPrint('number can\'t parse : $e');
     }
-     // if(GetPlatform.isAndroid || GetPlatform.isIOS) {
-     //   try {
-     //     PhoneNumber phoneNumber = PhoneNumber.parse(number);
-     //     code = '+${phoneNumber.countryCode}';
-     //     pNumber = phoneNumber.international;
-     //     Get.find<ParcelController>().setCountryCode(code, true);
-     //     Get.find<ParcelController>().setCountryCode(code, false);
-     //   } catch (_) {}
-     // } else if(GetPlatform.isWeb) {
-     //   code = _countryDialCode!;
-     //   if(number.contains(_countryDialCode!)) {
-     //     pNumber = number.replaceAll(_countryDialCode!, '');
-     //   } else {
-     //     pNumber = number;
-     //   }
-     // }
-     // setState(() {});
      if(returnCountyCode) {
        return code;
      } else {
