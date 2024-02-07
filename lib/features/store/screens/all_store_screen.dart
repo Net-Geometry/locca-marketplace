@@ -70,7 +70,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                 );
               }
             },
-            child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+            child: SingleChildScrollView(
               controller: scrollController, child: FooterView(child: Column(
                 children: [
                   WebScreenTitleWidget(title: widget.isFeatured ? 'featured_stores'.tr :  widget.isPopular
@@ -90,7 +90,7 @@ class _AllStoreScreenState extends State<AllStoreScreen> {
                   }),
             ),
                 ],
-              )))),
+              ))),
           ),
         );
       }

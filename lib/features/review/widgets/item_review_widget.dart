@@ -25,7 +25,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ReviewController>(builder: (reviewController) {
-      return Scrollbar(child: SingleChildScrollView(
+      return SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: ListView.builder(
           itemCount: widget.orderDetailsList.length,
@@ -164,7 +164,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
             );
           },
         ))),
-      ));
+      );
     });
   }
 }

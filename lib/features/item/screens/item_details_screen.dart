@@ -58,7 +58,6 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
             OnlineCart? cart;
             double priceWithAddons = 0;
             int? cartId = cartController.getCartId(itemController.cartIndex);
-            print('---000------> ${itemController.variationIndex}');
             if(itemController.item != null && itemController.variationIndex != null){
               List<String> variationList = [];
               for (int index = 0; index < itemController.item!.choiceOptions!.length; index++) {
@@ -130,7 +129,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
               body: SafeArea(child: (itemController.item != null) ? ResponsiveHelper.isDesktop(context) ? DetailsWebViewWidget(
                 cartModel: cartModel, stock: stock, priceWithAddOns: priceWithAddons, cart: cart,
               ) : Column(children: [
-                Expanded(child: Scrollbar(child: SingleChildScrollView(
+                Expanded(child: SingleChildScrollView(
                     padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
                     physics: const BouncingScrollPhysics(),
                     child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(
@@ -269,8 +268,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                           ],
                         ) : const SizedBox(),
                       ],
-                    )))),
-                )),
+                    ))))),
 
                 GetBuilder<CartController>(
                   builder: (cartController) {

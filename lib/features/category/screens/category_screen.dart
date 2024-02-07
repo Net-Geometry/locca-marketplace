@@ -37,7 +37,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
       backgroundColor: Theme.of(context).colorScheme.background,
       appBar: CustomAppBar(title: 'categories'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: SafeArea(child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+      body: SafeArea(child: SingleChildScrollView(
         controller: scrollController, child: FooterView(child: Column(
           children: [
             WebScreenTitleWidget(title: 'categories'.tr),
@@ -92,7 +92,7 @@ class _CategoryScreenState extends State<CategoryScreen> {
             }),
       ),
           ],
-        ))))),
+        )))),
     );
   }
 }

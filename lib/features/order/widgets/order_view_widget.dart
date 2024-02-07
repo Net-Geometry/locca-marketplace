@@ -40,7 +40,7 @@ class OrderViewWidget extends StatelessWidget {
               await orderController.getHistoryOrders(1, isUpdate: true);
             }
           },
-          child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+          child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: FooterView(
@@ -229,7 +229,7 @@ class OrderViewWidget extends StatelessWidget {
                 ),
               ),
             ),
-          )),
+          ),
         ) : NoDataScreen(text: 'no_order_found'.tr, showFooter: true) : OrderShimmerWidget(orderController: orderController);
       }),
     );

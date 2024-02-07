@@ -19,15 +19,13 @@ class SupportScreen extends StatefulWidget {
   State<SupportScreen> createState() => _SupportScreenState();
 }
 
-// WebScreenTitleWidget(title: 'help_support'.tr),
-
 class _SupportScreenState extends State<SupportScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: 'help_support'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: Scrollbar(child: SingleChildScrollView(
+      body: SingleChildScrollView(
         padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
         child: Center(child: FooterView(
@@ -41,11 +39,7 @@ class _SupportScreenState extends State<SupportScreen> {
             const SizedBox(height: 30),
 
             Image.asset(Images.logo, width: 200),
-            const SizedBox(height: Dimensions.paddingSizeSmall),
-            /*Text(AppConstants.APP_NAME, style: robotoBold.copyWith(
-              fontSize: 20, color: Theme.of(context).primaryColor,
-            )),*/
-            const SizedBox(height: 30),
+            const SizedBox(height: 40),
 
             SupportButtonWidget(
               icon: Icons.location_on, title: 'address'.tr, color: Colors.blue,
@@ -81,7 +75,7 @@ class _SupportScreenState extends State<SupportScreen> {
 
           ])),
         )),
-      )),
+      ),
     );
   }
 }

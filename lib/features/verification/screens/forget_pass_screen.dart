@@ -38,7 +38,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
     return Scaffold(
       appBar: CustomAppBar(title: widget.fromSocialLogin ? 'phone'.tr : 'forgot_password'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+      body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
@@ -96,7 +96,7 @@ class _ForgetPassScreenState extends State<ForgetPassScreen> {
 
           ]),
         )),
-      )))),
+      ))),
     );
   }
 
