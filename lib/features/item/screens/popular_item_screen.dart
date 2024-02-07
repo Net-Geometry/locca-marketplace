@@ -58,7 +58,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             },
           ),
           endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-          body: Scrollbar(child: SingleChildScrollView(child: FooterView(child: Column(
+          body: SingleChildScrollView(child: FooterView(child: Column(
             children: [
               WebScreenTitleWidget(
                 title: widget.isPopular ? isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr : widget.isSpecial ? 'special_offer'.tr : 'best_reviewed_item'.tr,
@@ -74,7 +74,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
                 ),
               ),
             ],
-          )))),
+          ))),
         );
       }
     );

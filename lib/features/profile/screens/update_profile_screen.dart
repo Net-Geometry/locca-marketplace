@@ -73,7 +73,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
           ),
           mainWidget: Column(children: [
 
-            Expanded(child: Scrollbar(child: SingleChildScrollView(
+            Expanded(child: SingleChildScrollView(
               physics: const BouncingScrollPhysics(),
               padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.zero : const EdgeInsets.all(Dimensions.paddingSizeSmall),
               child: Center(child: FooterView(
@@ -153,7 +153,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
 
                 ])),
               )),
-            ))),
+            )),
 
             ResponsiveHelper.isDesktop(context) ? const SizedBox.shrink() : Padding(
               padding: EdgeInsets.only(bottom: GetPlatform.isIOS ? Dimensions.paddingSizeLarge : 0),

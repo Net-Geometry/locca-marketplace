@@ -49,7 +49,7 @@ class _CouponScreenState extends State<CouponScreen> {
           onRefresh: () async {
             await couponController.getCouponList();
           },
-          child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+          child: SingleChildScrollView(
             controller: scrollController,
             physics: const AlwaysScrollableScrollPhysics(),
             child: Column(
@@ -81,7 +81,7 @@ class _CouponScreenState extends State<CouponScreen> {
                 ))
               ],
             ),
-          )),
+          ),
         ) : NoDataScreen(text: 'no_coupon_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
       }) :  NotLoggedInScreen(callBack: (bool value)  {
         initCall();

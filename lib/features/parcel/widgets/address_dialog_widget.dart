@@ -26,7 +26,7 @@ class AddressDialogWidget extends StatelessWidget {
           Align(alignment: Alignment.topRight, child: IconButton(icon: const Icon(Icons.clear), onPressed: () => Get.back())),
 
           Expanded(
-            child: Scrollbar(
+            child: SingleChildScrollView(
               child: GetBuilder<AddressController>(builder: (addressController) {
                 // List<AddressModel> _addressList = [];
                 // if(locationController.addressList != null) {

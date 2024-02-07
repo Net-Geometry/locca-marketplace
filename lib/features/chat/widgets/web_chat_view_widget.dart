@@ -61,7 +61,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
           child: Center(child: Text('live_chat'.tr, style: robotoMedium)),
         ),
 
-        Expanded(child: Scrollbar(controller: widget.scrollController, child: SingleChildScrollView(
+        Expanded(child: SingleChildScrollView(
           controller: widget.scrollController,
           physics: const BouncingScrollPhysics(),
           child: AuthHelper.isLoggedIn() ? FooterView(child: SizedBox(
@@ -129,137 +129,134 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                       ))) : const SizedBox(),
 
                     Expanded(
-                      child: Scrollbar(
+                      child: SingleChildScrollView(
                         controller: _scrollController,
-                        child: SingleChildScrollView(
-                          controller: _scrollController,
-                          physics: const BouncingScrollPhysics(),
-                          child: Column(
-                            children: [
-                              /// admin conversationList
+                        physics: const BouncingScrollPhysics(),
+                        child: Column(
+                          children: [
+                            /// admin conversationList
 
-                              InkWell(
-                                onTap: () {
-                                  Get.find<ChatController>().getMessages(1, NotificationBodyModel(
+                            InkWell(
+                              onTap: () {
+                                Get.find<ChatController>().getMessages(1, NotificationBodyModel(
+                                  type: 'admin',
+                                  notificationType: NotificationType.message,
+                                  adminId: 0,
+                                  restaurantId: null,
+                                  deliverymanId: null,
+                                ), user, 0, firstLoad: true);
+                                if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
+                                  Get.find<ProfileController>().getUserInfo();
+                                }
+                                widget.chatController.setNotificationBody(
+                                  NotificationBodyModel(
                                     type: 'admin',
                                     notificationType: NotificationType.message,
                                     adminId: 0,
                                     restaurantId: null,
                                     deliverymanId: null,
-                                  ), user, 0, firstLoad: true);
-                                  if(Get.find<ProfileController>().userInfoModel == null || Get.find<ProfileController>().userInfoModel!.userInfo == null) {
-                                    Get.find<ProfileController>().getUserInfo();
-                                  }
-                                  widget.chatController.setNotificationBody(
-                                    NotificationBodyModel(
-                                      type: 'admin',
-                                      notificationType: NotificationType.message,
-                                      adminId: 0,
-                                      restaurantId: null,
-                                      deliverymanId: null,
-                                      conversationId: 0,
-                                      image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
-                                      name: '${Get.find<SplashController>().configModel!.businessName}',
-                                      receiverType: 'admin',
-                                    ),
-                                  );
+                                    conversationId: 0,
+                                    image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                    name: '${Get.find<SplashController>().configModel!.businessName}',
+                                    receiverType: 'admin',
+                                  ),
+                                );
 
-                                  widget.chatController.setSelectedIndex(-1);
-                                },
-                                child: Builder(
-                                  builder: (context) {
-                                    return Container(
-                                      decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                                        color: widget.chatController.selectedIndex == -1 ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                                widget.chatController.setSelectedIndex(-1);
+                              },
+                              child: Builder(
+                                builder: (context) {
+                                  return Container(
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                                      color: widget.chatController.selectedIndex == -1 ? Theme.of(context).primaryColor.withOpacity(0.10) : Theme.of(context).cardColor,
+                                    ),
+                                    margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
+                                    child: Column(children: [
+                                      Padding(
+                                        padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                        child: Row(children: [
+                                          ClipOval(child: CustomImage(
+                                            height: 50, width: 50,
+                                            image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
+                                          )),
+                                          const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                          Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
+
+                                            Text(
+                                              '${Get.find<SplashController>().configModel!.businessName}', style: robotoMedium,
+                                            ),
+                                            const SizedBox(height: Dimensions.paddingSizeExtraSmall),
+
+                                          ])),
+                                        ]),
                                       ),
-                                      margin: const EdgeInsets.only(top: Dimensions.paddingSizeSmall),
-                                      child: Column(children: [
-                                        Padding(
-                                          padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-                                          child: Row(children: [
-                                            ClipOval(child: CustomImage(
-                                              height: 50, width: 50,
-                                              image: '${Get.find<SplashController>().configModel!.baseUrls!.businessLogoUrl}/${Get.find<SplashController>().configModel!.logo}',
-                                            )),
-                                            const SizedBox(width: Dimensions.paddingSizeSmall),
+                                    ]),
+                                  );
+                                }
+                              ),
+                            ),
+                            Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
 
-                                            Expanded(child: Column(mainAxisAlignment: MainAxisAlignment.start, crossAxisAlignment: CrossAxisAlignment.start, children: [
-
-                                              Text(
-                                                '${Get.find<SplashController>().configModel!.businessName}', style: robotoMedium,
-                                              ),
-                                              const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-
-                                            ])),
-                                          ]),
-                                        ),
-                                      ]),
-                                    );
+                            /// TabBar
+                            Align(
+                              alignment: Alignment.centerLeft,
+                              child: TabBar(
+                                controller: _tabController,
+                                isScrollable: true,
+                                indicatorColor: Theme.of(context).primaryColor,
+                                labelColor: Theme.of(context).primaryColor,
+                                unselectedLabelColor: Theme.of(context).disabledColor,
+                                indicatorSize: TabBarIndicatorSize.label,
+                                labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                unselectedLabelStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
+                                tabs: [
+                                  Tab(text: 'store'.tr),
+                                  Tab(text: 'delivery_man'.tr),
+                                ],
+                                onTap: (int index){
+                                  if(index == 0){
+                                    widget.chatController.setType('vendor');
+                                    widget.chatController.setTabSelect();
+                                  } else {
+                                    widget.chatController.setType('delivery_man');
+                                    widget.chatController.setTabSelect();
                                   }
-                                ),
+                                },
                               ),
-                              Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
+                            ),
 
-                              /// TabBar
-                              Align(
-                                alignment: Alignment.centerLeft,
-                                child: TabBar(
-                                  controller: _tabController,
-                                  isScrollable: true,
-                                  indicatorColor: Theme.of(context).primaryColor,
-                                  labelColor: Theme.of(context).primaryColor,
-                                  unselectedLabelColor: Theme.of(context).disabledColor,
-                                  indicatorSize: TabBarIndicatorSize.label,
-                                  labelStyle: robotoBold.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                  unselectedLabelStyle: robotoRegular.copyWith(fontSize: Dimensions.fontSizeDefault),
-                                  tabs: [
-                                    Tab(text: 'store'.tr),
-                                    Tab(text: 'delivery_man'.tr),
-                                  ],
-                                  onTap: (int index){
-                                    if(index == 0){
-                                      widget.chatController.setType('vendor');
-                                      widget.chatController.setTabSelect();
-                                    } else {
-                                      widget.chatController.setType('delivery_man');
-                                      widget.chatController.setTabSelect();
-                                    }
-                                  },
-                                ),
+
+                            /// TabBarView
+                            SizedBox(
+                              height: MediaQuery.of(context).size.height * 0.5,
+                              child: TabBarView(
+                                controller: _tabController,
+                                physics: const NeverScrollableScrollPhysics(),
+                                children: [
+
+                                  /// Store
+                                  WebConversationListViewWidget(
+                                    chatController: widget.chatController,
+                                    conversation: widget.conversation,
+                                    scrollController: _scrollController1,
+                                    type: 'vendor',
+                                  ),
+
+                                  /// Delivery Man
+                                  WebConversationListViewWidget(
+                                    chatController: widget.chatController,
+                                    conversation: widget.conversation,
+                                    scrollController: _scrollController1,
+                                    type: 'delivery_man',
+                                  ),
+
+                                ],
                               ),
+                            ),
+                          ],
 
-
-                              /// TabBarView
-                              SizedBox(
-                                height: MediaQuery.of(context).size.height * 0.5,
-                                child: TabBarView(
-                                  controller: _tabController,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  children: [
-
-                                    /// Store
-                                    WebConversationListViewWidget(
-                                      chatController: widget.chatController,
-                                      conversation: widget.conversation,
-                                      scrollController: _scrollController1,
-                                      type: 'vendor',
-                                    ),
-
-                                    /// Delivery Man
-                                    WebConversationListViewWidget(
-                                      chatController: widget.chatController,
-                                      conversation: widget.conversation,
-                                      scrollController: _scrollController1,
-                                      type: 'delivery_man',
-                                    ),
-
-                                  ],
-                                ),
-                              ),
-                            ],
-
-                          ),
                         ),
                       ),
                     ),
@@ -310,13 +307,13 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
 
                                 Row(
                                   children: [
-                                    
+
                                     Flexible(
                                       child: Text(
                                         widget.chatController.notificationBody!.name!, style: robotoMedium, maxLines: 1, overflow: TextOverflow.ellipsis,
                                       ),
                                     ),
-                                    
+
                                     Text('(${widget.chatController.notificationBody!.receiverType!.tr})', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor)),
                                   ],
                                 ),
@@ -331,7 +328,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                             Divider(color: Theme.of(context).disabledColor.withOpacity(.5)),
-                            
+
                           ],
                         ),
                       ),
@@ -518,7 +515,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
             widget.initCall();
             setState(() {});
           }),
-        )))
+        ))
       ],
     );
   }

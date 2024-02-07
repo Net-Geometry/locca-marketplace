@@ -71,7 +71,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
             onRefresh: () async {
               await notificationController.getNotificationList(true);
             },
-            child: Scrollbar(child: SingleChildScrollView(
+            child: SingleChildScrollView(
               physics: const AlwaysScrollableScrollPhysics(),
               child: FooterView(
                 child: SizedBox(width: Dimensions.webMaxWidth, child: ListView.builder(
@@ -136,7 +136,7 @@ class _NotificationScreenState extends State<NotificationScreen> {
                   },
                 )),
               ),
-            )),
+            ),
           ) : NoDataScreen(text: 'no_notification_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
         }) :  NotLoggedInScreen(callBack: (value){
           _loadData();

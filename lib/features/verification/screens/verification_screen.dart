@@ -68,7 +68,7 @@ class VerificationScreenState extends State<VerificationScreen> {
       backgroundColor: Theme.of(context).cardColor,
       appBar: CustomAppBar(title: 'otp_verification'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: SafeArea(child: Center(child: Scrollbar(child: SingleChildScrollView(
+      body: SafeArea(child: Center(child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: Container(
           width: context.width > 700 ? 700 : context.width,
@@ -194,7 +194,7 @@ class VerificationScreenState extends State<VerificationScreen> {
             ]);
           }),
         )),
-      )))),
+      ))),
     );
   }
 }

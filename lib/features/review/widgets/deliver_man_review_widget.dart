@@ -26,7 +26,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<ReviewController>(builder: (reviewController) {
-      return Scrollbar(child: SingleChildScrollView(
+      return SingleChildScrollView(
         padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
         physics: const BouncingScrollPhysics(),
         child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -128,7 +128,7 @@ class _DeliveryManReviewWidgetState extends State<DeliveryManReviewWidget> {
           ),
 
         ]))),
-      ));
+      );
     });
   }
 }

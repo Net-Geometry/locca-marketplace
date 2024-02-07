@@ -80,74 +80,71 @@ class _CartScreenState extends State<CartScreen> {
             WebScreenTitleWidget(title: 'cart_list'.tr),
 
              Expanded(
-              child: Scrollbar(
+              child: SingleChildScrollView(
                 controller: scrollController,
-                child: SingleChildScrollView(
-                  controller: scrollController,
-                  padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
-                    top: Dimensions.paddingSizeSmall,
-                  ) : EdgeInsets.zero,
-                  child: FooterView(
-                    child: SizedBox(
-                      width: Dimensions.webMaxWidth,
-                      child: Column(children: [
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            ResponsiveHelper.isDesktop(context) ? WebCardItemsWidget(cartList: cartController.cartList) :
-                            Expanded(
-                              flex: 7,
-                              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(
+                  top: Dimensions.paddingSizeSmall,
+                ) : EdgeInsets.zero,
+                child: FooterView(
+                  child: SizedBox(
+                    width: Dimensions.webMaxWidth,
+                    child: Column(children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          ResponsiveHelper.isDesktop(context) ? WebCardItemsWidget(cartList: cartController.cartList) :
+                          Expanded(
+                            flex: 7,
+                            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
-                                WebConstrainedBox(
-                                  dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
-                                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                    ListView.builder(
-                                      physics: const NeverScrollableScrollPhysics(),
-                                      shrinkWrap: true,
-                                      itemCount: cartController.cartList.length,
-                                      padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                                      itemBuilder: (context, index) {
-                                        return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
+                              WebConstrainedBox(
+                                dataLength: cartController.cartList.length, minLength: 5, minHeight: 0.6,
+                                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                                  ListView.builder(
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    shrinkWrap: true,
+                                    itemCount: cartController.cartList.length,
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                    itemBuilder: (context, index) {
+                                      return CartItemWidget(cart: cartController.cartList[index], cartIndex: index, addOns: cartController.addOnsList[index], isAvailable: cartController.availableList[index]);
+                                    },
+                                  ),
+
+                                  const Divider(thickness: 0.5, height: 5),
+
+                                  Padding(
+                                    padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                                    child: TextButton.icon(
+                                      onPressed: (){
+                                        cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
+                                        //print('----current_route___ ${Get.routeTree.routes}');
+                                        Get.toNamed(
+                                          RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item'),
+                                          arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
+                                        );
                                       },
+                                      icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
+                                      label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
                                     ),
+                                  ),
+                                  !ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
 
-                                    const Divider(thickness: 0.5, height: 5),
+                                ]),
+                              ),
+                              const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                                    Padding(
-                                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
-                                      child: TextButton.icon(
-                                        onPressed: (){
-                                          cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
-                                          //print('----current_route___ ${Get.routeTree.routes}');
-                                          Get.toNamed(
-                                            RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item'),
-                                            arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
-                                          );
-                                        },
-                                        icon: Icon(Icons.add_circle_outline_sharp, color: Theme.of(context).primaryColor),
-                                        label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
-                                      ),
-                                    ),
-                                    !ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
+                              !ResponsiveHelper.isDesktop(context) ? pricingView(cartController, cartController.cartList[0].item!) : const SizedBox(),
 
-                                  ]),
-                                ),
-                                const SizedBox(height: Dimensions.paddingSizeSmall),
+                            ]),
+                          ),
+                          ResponsiveHelper.isDesktop(context) ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
 
-                                !ResponsiveHelper.isDesktop(context) ? pricingView(cartController, cartController.cartList[0].item!) : const SizedBox(),
+                          ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController, cartController.cartList[0].item!)) : const SizedBox(),
+                        ],
+                      ),
 
-                              ]),
-                            ),
-                            ResponsiveHelper.isDesktop(context) ? const SizedBox(width: Dimensions.paddingSizeSmall) : const SizedBox(),
-
-                            ResponsiveHelper.isDesktop(context) ? Expanded(flex: 4, child: pricingView(cartController, cartController.cartList[0].item!)) : const SizedBox(),
-                          ],
-                        ),
-
-                        ResponsiveHelper.isDesktop(context) ? WebSuggestedItemViewWidget(cartList: cartController.cartList) : const SizedBox(),
-                      ]),
-                    ),
+                      ResponsiveHelper.isDesktop(context) ? WebSuggestedItemViewWidget(cartList: cartController.cartList) : const SizedBox(),
+                    ]),
                   ),
                 ),
               ),

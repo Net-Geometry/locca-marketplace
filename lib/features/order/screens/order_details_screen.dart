@@ -165,7 +165,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
               child: Center(child: Text('order_details'.tr, style: robotoMedium)),
             ) : const SizedBox(),
 
-            Expanded(child: Scrollbar(controller: scrollController, child: SingleChildScrollView(
+            Expanded(child: SingleChildScrollView(
               controller: scrollController,
               physics: const BouncingScrollPhysics(),
               child: FooterView(child: SizedBox(width: Dimensions.webMaxWidth, child: Column (
@@ -210,7 +210,7 @@ class OrderDetailsScreenState extends State<OrderDetailsScreen> {
 
                 ],
               ))),
-            ))),
+            )),
 
             ResponsiveHelper.isDesktop(context) ? const SizedBox() : _bottomView(orderController, order, parcel, total),
 

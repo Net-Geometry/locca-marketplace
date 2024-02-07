@@ -51,7 +51,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
           onRefresh: () async {
             await couponController.getTaxiCouponList();
           },
-          child: Scrollbar(child: SingleChildScrollView(
+          child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
             child: Center(child: FooterView(
               child: SizedBox(width: Dimensions.webMaxWidth, child: GridView.builder(
@@ -179,7 +179,7 @@ class _TaxiCouponScreenState extends State<TaxiCouponScreen> {
                 },
               )),
             )),
-          )),
+          ),
         ) : NoDataScreen(text: 'no_coupon_found'.tr, showFooter: true) : const Center(child: CircularProgressIndicator());
       }) : NotLoggedInScreen(callBack: (value){
         initCall();

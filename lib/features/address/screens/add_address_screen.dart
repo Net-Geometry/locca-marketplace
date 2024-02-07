@@ -442,8 +442,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                 ),
               )
             : Column(children: [
-              Expanded(child: Scrollbar(child: SingleChildScrollView(
-                // physics: const BouncingScrollPhysics(),
+              Expanded(child: SingleChildScrollView(
                 padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeLarge),
                 child: Center(child: SizedBox(width: Dimensions.webMaxWidth, child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
@@ -688,7 +687,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
                   const SizedBox(height: Dimensions.paddingSizeLarge),
 
                 ]))),
-              ))),
+              )),
 
               button(locationController),
             ]);

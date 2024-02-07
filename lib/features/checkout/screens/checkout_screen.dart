@@ -213,7 +213,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 child: Center(child: Text('checkout'.tr, style: robotoMedium)),
               ) : const SizedBox(),
 
-              Expanded(child: Scrollbar(controller: _scrollController, child: SingleChildScrollView(
+              Expanded(child: SingleChildScrollView(
                 controller: _scrollController,
                 physics: const BouncingScrollPhysics(),
                 child: FooterView(child: SizedBox(
@@ -274,7 +274,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     )
                   ]),
                 )),
-              ))),
+              )),
 
               ResponsiveHelper.isDesktop(context) ? const SizedBox() : Container(
                 decoration: BoxDecoration(
