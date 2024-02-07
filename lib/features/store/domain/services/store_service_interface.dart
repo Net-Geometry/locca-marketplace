@@ -1,16 +1,24 @@
+import 'package:get/get.dart';
+import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
+import 'package:sixam_mart/data/model/response/item_model.dart';
 import 'package:sixam_mart/data/model/response/module_model.dart';
+import 'package:sixam_mart/data/model/response/recommended_product_model.dart';
+import 'package:sixam_mart/data/model/response/store_banner_model.dart';
+import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 
 abstract class StoreServiceInterface {
-  Future<dynamic> getStoreList(int offset, String filterBy);
-  Future<dynamic> getPopularStoreList(String type);
-  Future<dynamic> getLatestStoreList(String type);
-  Future<dynamic> getFeaturedStoreList();
-  Future<dynamic> getVisitAgainStoreList();
-  Future<dynamic> getStoreDetails(String storeID, bool fromCart, String slug, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
-  Future<dynamic> getStoreItemList(int? storeID, int offset, int? categoryID, String type);
-  Future<dynamic> getStoreSearchItemList(String searchText, String? storeID, int offset, String type, int? categoryID);
-  Future<dynamic> getStoreRecommendedItemList(int? storeId);
-  Future<dynamic> getCartStoreSuggestedItemList(int? storeId, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
-  Future<dynamic> getStoreBannerList(int? storeId);
-  Future<dynamic> getRecommendedStoreList();
+  Future<StoreModel?> getStoreList(int offset, String filterBy);
+  Future<List<Store>?> getPopularStoreList(String type);
+  Future<List<Store>?> getLatestStoreList(String type);
+  Future<Response> getFeaturedStoreList();
+  Future<Response> getVisitAgainStoreList();
+  Future<Store?> getStoreDetails(String storeID, bool fromCart, String slug, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
+  Future<ItemModel?> getStoreItemList(int? storeID, int offset, int? categoryID, String type);
+  Future<ItemModel?> getStoreSearchItemList(String searchText, String? storeID, int offset, String type, int? categoryID);
+  Future<RecommendedItemModel?> getStoreRecommendedItemList(int? storeId);
+  Future<CartSuggestItemModel?> getCartStoreSuggestedItemList(int? storeId, String languageCode, ModuleModel? module, int? cacheModuleId, int? moduleId);
+  Future<List<StoreBannerModel>?> getStoreBannerList(int? storeId);
+  Future<List<Store>?> getRecommendedStoreList();
+  List<Modules> moduleList();
 }
