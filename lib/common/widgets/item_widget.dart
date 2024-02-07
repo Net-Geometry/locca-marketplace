@@ -1,5 +1,6 @@
 import 'package:sixam_mart/common/widgets/corner_banner/banner.dart';
 import 'package:sixam_mart/common/widgets/corner_banner/corner_discount_tag.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -63,45 +64,46 @@ class ItemWidget extends StatelessWidget {
       isAvailable = DateConverter.isAvailable(item!.availableTimeStarts, item!.availableTimeEnds);
     }
 
-    return InkWell(
-      onTap: () {
-        if(isStore) {
-          if(store != null) {
-            if(isFeatured && Get.find<SplashController>().moduleList != null) {
-              for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-                if(module.id == store!.moduleId) {
-                  Get.find<SplashController>().setModule(module);
-                  break;
+    return Stack(
+      children: [
+        Container(
+          margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            color: Theme.of(context).cardColor,
+            boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5, offset: Offset(0, 0))],
+          ),
+          child: CustomInkWell(
+            onTap: () {
+              if(isStore) {
+                if(store != null) {
+                  if(isFeatured && Get.find<SplashController>().moduleList != null) {
+                    for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                      if(module.id == store!.moduleId) {
+                        Get.find<SplashController>().setModule(module);
+                        break;
+                      }
+                    }
+                  }
+                  Get.toNamed(
+                    RouteHelper.getStoreRoute(id: store!.id, page: isFeatured ? 'module' : 'item'),
+                    arguments: StoreScreen(store: store, fromModule: isFeatured),
+                  );
                 }
+              }else {
+                if(isFeatured && Get.find<SplashController>().moduleList != null) {
+                  for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                    if(module.id == item!.moduleId) {
+                      Get.find<SplashController>().setModule(module);
+                      break;
+                    }
+                  }
+                }
+                Get.find<ItemController>().navigateToItemPage(item, context, inStore: inStore, isCampaign: isCampaign);
               }
-            }
-            Get.toNamed(
-              RouteHelper.getStoreRoute(id: store!.id, page: isFeatured ? 'module' : 'item'),
-              arguments: StoreScreen(store: store, fromModule: isFeatured),
-            );
-          }
-        }else {
-          if(isFeatured && Get.find<SplashController>().moduleList != null) {
-            for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-              if(module.id == item!.moduleId) {
-                Get.find<SplashController>().setModule(module);
-                break;
-              }
-            }
-          }
-          Get.find<ItemController>().navigateToItemPage(item, context, inStore: inStore, isCampaign: isCampaign);
-        }
-      },
-      child: Stack(
-        children: [
-          Container(
+            },
+            radius: Dimensions.radiusDefault,
             padding: ResponsiveHelper.isDesktop(context) ? EdgeInsets.all(fromCartSuggestion ? Dimensions.paddingSizeExtraSmall : Dimensions.paddingSizeSmall) : const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
-            margin: ResponsiveHelper.isDesktop(context) ? null : const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall),
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              color: Theme.of(context).cardColor,
-              boxShadow: const [BoxShadow(color: Colors.black12, spreadRadius: 1, blurRadius: 5, offset: Offset(0, 0))],
-            ),
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
               Expanded(child: Padding(
@@ -231,18 +233,18 @@ class ItemWidget extends StatelessWidget {
 
             ]),
           ),
+        ),
 
-          (!isStore && isCornerTag! == false) ? Positioned(
-            right: ltr ? 0 : null, left: ltr ? null : 0,
-            child: CornerDiscountTag(
-              bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
-              elevation: 0,
-              discount: discount, discountType: discountType,
-              freeDelivery: isStore ? store!.freeDelivery : false,
-          )) : const SizedBox(),
+        (!isStore && isCornerTag! == false) ? Positioned(
+          right: ltr ? 0 : null, left: ltr ? null : 0,
+          child: CornerDiscountTag(
+            bannerPosition: ltr ? CornerBannerPosition.topRight : CornerBannerPosition.topLeft,
+            elevation: 0,
+            discount: discount, discountType: discountType,
+            freeDelivery: isStore ? store!.freeDelivery : false,
+        )) : const SizedBox(),
 
-        ],
-      ),
+      ],
     );
   }
 }

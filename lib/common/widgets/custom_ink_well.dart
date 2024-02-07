@@ -16,7 +16,7 @@ class CustomInkWell extends StatelessWidget {
         onTap: onTap,
         borderRadius: BorderRadius.circular(radius ?? 0.0),
         highlightColor: highlightColor ?? Theme.of(context).hintColor.withOpacity(0.2),
-        hoverColor: Theme.of(context).hintColor.withOpacity(0.5),
+        hoverColor: Theme.of(context).hintColor.withOpacity(0.02),
         splashColor: Theme.of(context).hintColor.withOpacity(0.5),
         child: Padding(
           padding: padding!,

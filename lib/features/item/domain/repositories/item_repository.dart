@@ -33,9 +33,9 @@ class ItemRepository implements ItemRepositoryInterface {
   @override
   Future get(String? id, {bool isConditionWiseItem = false}) async {
     if(isConditionWiseItem) {
-      return await _getConditionsWiseItems(id! as int);
+      return await _getConditionsWiseItems(int.parse(id!));
     } else {
-      return await _getItemDetails(id! as int?);
+      return await _getItemDetails(int.parse(id!));
     }
   }
 

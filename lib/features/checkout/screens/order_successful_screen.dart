@@ -102,7 +102,7 @@ class _OrderSuccessfulScreenState extends State<OrderSuccessfulScreen> {
                 ),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
-                AuthHelper.isGuestLoggedIn() ? Text(
+                AuthHelper.isGuestLoggedIn() ? SelectableText(
                   '${'order_id'.tr}: $orderId',
                   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                 ) : const SizedBox(),

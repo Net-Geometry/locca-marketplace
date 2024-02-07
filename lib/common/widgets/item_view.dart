@@ -69,8 +69,9 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: length,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore ? StoreCardWidget(store: widget.stores![index])
-                  : StoreCardWithDistance(store: widget.stores![index]!, fromAllStore: true)
+          return widget.stores != null && widget.isStore ?  widget.isFoodOrGrocery! && widget.isStore
+              ? StoreCardWidget(store: widget.stores![index])
+              : StoreCardWithDistance(store: widget.stores![index]!, fromAllStore: true)
               : ItemWidget(
             isStore: widget.isStore, item: widget.isStore ? null : widget.items![index], isFeatured: widget.isFeatured,
             store: widget.isStore ? widget.stores![index] : null, index: index, length: length, isCampaign: widget.isCampaign,
@@ -98,7 +99,8 @@ class _ItemsViewState extends State<ItemsView> {
         itemCount: widget.shimmerLength,
         padding: widget.padding,
         itemBuilder: (context, index) {
-          return widget.isStore ? widget.isFoodOrGrocery! ? const StoreCardShimmer()
+          return widget.isStore ? widget.isFoodOrGrocery!
+              ? const StoreCardShimmer()
               : const NewOnShimmerView()
               : ItemShimmer(isEnabled: isNull, isStore: widget.isStore, hasDivider: index != widget.shimmerLength-1);
         },

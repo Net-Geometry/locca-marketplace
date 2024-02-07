@@ -45,8 +45,8 @@ class CheckoutHelper {
       perKmCharge = store.perKmShippingCharge!;
       minimumCharge = store.minimumShippingCharge!;
       maximumCharge = store.maximumShippingCharge;
-    }else if(store != null && distance != null && distance != -1) {
-      perKmCharge = moduleData!.perKmShippingCharge!;
+    }else if(store != null && distance != null && distance != -1 && moduleData != null) {
+      perKmCharge = moduleData.perKmShippingCharge!;
       minimumCharge = moduleData.minimumShippingCharge!;
       maximumCharge = moduleData.maximumShippingCharge;
     }
