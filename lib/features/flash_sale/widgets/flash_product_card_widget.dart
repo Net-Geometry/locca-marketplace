@@ -95,47 +95,38 @@ class FlashProductCardWidget extends StatelessWidget {
           SizedBox(height: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeDefault : 0),
 
           Expanded(
-            flex: ResponsiveHelper.isDesktop(context) ? 3 : 1,
+            flex: ResponsiveHelper.isDesktop(context) ? 4 : 1,
             child: Padding(
               padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
               child: Column(
-                crossAxisAlignment: ResponsiveHelper.isDesktop(context) ? CrossAxisAlignment.center : CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(product.item!.name!, maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: ResponsiveHelper.isDesktop(context) ? TextAlign.start : TextAlign.center, style: robotoMedium),
+                  Text(product.item!.name ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: ResponsiveHelper.isDesktop(context) ? TextAlign.start : TextAlign.center, style: robotoMedium),
 
-                  ResponsiveHelper.isDesktop(context) ? const SizedBox() : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && product.item!.unitType != null)
-                      ? Text(
+                  (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && product.item!.unitType != null) ? Text(
                     '(${ product.item!.unitType ?? ''})',
-                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                    style: robotoRegular.copyWith(color: Theme.of(context).disabledColor, fontSize: Dimensions.fontSizeSmall),
                   ) : const SizedBox(),
 
-                  Row(mainAxisAlignment: ResponsiveHelper.isDesktop(context) ? MainAxisAlignment.spaceBetween : MainAxisAlignment.center, children: [
-                    ResponsiveHelper.isMobile(context) ? const SizedBox() : (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && product.item!.unitType != null)
-                        ? Text(
-                      '(${ product.item!.unitType ?? ''})',
-                      style: robotoRegular.copyWith(color: Theme.of(context).disabledColor),
+                  Wrap(children: [
+
+                    product.item!.discount != null && product.item!.discount! > 0  ? Text(
+                      PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(product.item!)),
+                      style: robotoMedium.copyWith(
+                        fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
+                        decoration: TextDecoration.lineThrough,
+                      ), textDirection: TextDirection.ltr,
                     ) : const SizedBox(),
+                    SizedBox(width: product.item!.discount != null && product.item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
 
-                    Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-
-                      product.item!.discount != null && product.item!.discount! > 0  ? Text(
-                        PriceConverter.convertPrice(Get.find<ItemController>().getStartingPrice(product.item!)),
-                        style: robotoMedium.copyWith(
-                          fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor,
-                          decoration: TextDecoration.lineThrough,
-                        ), textDirection: TextDirection.ltr,
-                      ) : const SizedBox(),
-                      SizedBox(width: product.item!.discount != null && product.item!.discount! > 0 ? Dimensions.paddingSizeExtraSmall : 0),
-
-                      Text(
-                        PriceConverter.convertPrice(
-                          Get.find<ItemController>().getStartingPrice(product.item!), discount: product.item!.discount,
-                          discountType: product.item!.discountType,
-                        ),
-                        textDirection: TextDirection.ltr, style: robotoMedium,
+                    Text(
+                      PriceConverter.convertPrice(
+                        Get.find<ItemController>().getStartingPrice(product.item!), discount: product.item!.discount,
+                        discountType: product.item!.discountType,
                       ),
+                      textDirection: TextDirection.ltr, style: robotoMedium,
+                    ),
 
-                    ]),
                   ]),
 
                   ResponsiveHelper.isMobile(context) ? const SizedBox() : Row(children: [
