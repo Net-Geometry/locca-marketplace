@@ -112,7 +112,7 @@ class AuthRepository implements AuthRepositoryInterface{
         FirebaseMessaging.instance.subscribeToTopic(AppConstants.topic);
       }
     }
-    return await apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": notificationDeviceToken.isNotEmpty ? notificationDeviceToken : deviceToken});
+    return await apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": notificationDeviceToken.isNotEmpty ? notificationDeviceToken : deviceToken}, handleError: false);
   }
 
   Future<String?> _saveDeviceToken() async {
@@ -165,7 +165,7 @@ class AuthRepository implements AuthRepositoryInterface{
   bool clearSharedData() {
     if(!GetPlatform.isWeb) {
       FirebaseMessaging.instance.unsubscribeFromTopic(AppConstants.topic);
-      apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'});
+      apiClient.postData(AppConstants.tokenUri, {"_method": "put", "cm_firebase_token": '@'}, handleError: false);
     }
     sharedPreferences.remove(AppConstants.token);
     sharedPreferences.remove(AppConstants.guestId);
