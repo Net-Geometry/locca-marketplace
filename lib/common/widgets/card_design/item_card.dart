@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -31,15 +32,15 @@ class ItemCard extends StatelessWidget {
     return OnHover(
       isItem: true,
       child: Stack(children: [
-        InkWell(
-          hoverColor: Colors.transparent,
-          onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
-          child: Container(
-            width: 200,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-              color: Theme.of(context).cardColor,
-            ),
+        Container(
+          width: 200,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+            color: Theme.of(context).cardColor,
+          ),
+          child: CustomInkWell(
+            onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
+            radius: Dimensions.radiusLarge,
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
               Expanded(

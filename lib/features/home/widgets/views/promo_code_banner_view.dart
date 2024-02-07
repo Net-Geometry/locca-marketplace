@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -77,17 +78,18 @@ class _PromoCodeBannerViewState extends State<PromoCodeBannerView> {
                           padding: const EdgeInsets.all(0),
                           borderType: BorderType.RRect,
                           radius: const Radius.circular(50),
-                          child: InkWell(
-                            onTap: () {
-                              if(couponController.couponList![itemIndex].code != null){
-                                Clipboard.setData(ClipboardData(text: couponController.couponList![itemIndex].code ?? ''));
-                                showCustomSnackBar('coupon_code_copied'.tr, isError: false);
-                              }
-                            },
-                            child: Container(
-                              height: 35, width: 130,
-                              alignment: Alignment.center,
-                              decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(50)),
+                          child: Container(
+                            height: 35, width: 130,
+                            alignment: Alignment.center,
+                            decoration: BoxDecoration(color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(50)),
+                            child: CustomInkWell(
+                              onTap: () {
+                                if(couponController.couponList![itemIndex].code != null){
+                                  Clipboard.setData(ClipboardData(text: couponController.couponList![itemIndex].code ?? ''));
+                                  showCustomSnackBar('coupon_code_copied'.tr, isError: false);
+                                }
+                              },
+                              radius: 50,
                               padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                               child: Row(mainAxisSize: MainAxisSize.min, children: [
                                 Icon(Icons.copy, color: Theme.of(context).primaryColor, size: 16),

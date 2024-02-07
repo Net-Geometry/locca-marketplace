@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -33,31 +34,31 @@ class StoreCardWithDistance extends StatelessWidget {
     double distance = Get.find<StoreController>().getRestaurantDistance(
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
-    return InkWell(
-      hoverColor: Colors.transparent,
-      onTap: () {
-        if(Get.find<SplashController>().moduleList != null) {
-          for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-            if(module.id == store.moduleId) {
-              Get.find<SplashController>().setModule(module);
-              break;
-            }
-          }
-        }
-        Get.toNamed(
-          RouteHelper.getStoreRoute(id: store.id, page: 'store'),
-          arguments: StoreScreen(store: store, fromModule: false),
-        );
-      },
-      child: Stack(
-        children: [
-          Container(
-            width: fromAllStore ? double.infinity : 260,
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 7, offset: const Offset(0, 1))],
-            ),
+    return Stack(
+      children: [
+        Container(
+          width: fromAllStore ? double.infinity : 260,
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 7, offset: const Offset(0, 1))],
+          ),
+          child: CustomInkWell(
+            onTap: () {
+              if(Get.find<SplashController>().moduleList != null) {
+                for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                  if(module.id == store.moduleId) {
+                    Get.find<SplashController>().setModule(module);
+                    break;
+                  }
+                }
+              }
+              Get.toNamed(
+                RouteHelper.getStoreRoute(id: store.id, page: 'store'),
+                arguments: StoreScreen(store: store, fromModule: false),
+              );
+            },
+            radius: Dimensions.radiusDefault,
             child: Column(children: [
               Expanded(
                 flex: 1,
@@ -194,49 +195,49 @@ class StoreCardWithDistance extends StatelessWidget {
               ),
             ]),
           ),
+        ),
 
-          Positioned(
-            top: 60, left: 15,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Container(
-                  height: 65, width: 65,
-                  padding: const EdgeInsets.all(2),
+        Positioned(
+          top: 60, left: 15,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Container(
+                height: 65, width: 65,
+                padding: const EdgeInsets.all(2),
+                decoration: BoxDecoration(
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                ),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                  child: CustomImage(
+                    image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}',
+                    fit: BoxFit.cover, height: double.infinity, width: double.infinity,
+                  ),
+                ),
+              ),
+
+              Positioned(
+                bottom: -5, right: 5, left: 5,
+                child: Container(
                   decoration: BoxDecoration(
                     color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                    borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+                    boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
                   ),
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                    child: CustomImage(
-                      image: '${Get.find<SplashController>().configModel!.baseUrls!.storeImageUrl}/${store.logo}',
-                      fit: BoxFit.cover, height: double.infinity, width: double.infinity,
-                    ),
-                  ),
-                ),
+                  child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Text(store.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                    const SizedBox(width: 3),
 
-                Positioned(
-                  bottom: -5, right: 5, left: 5,
-                  child: Container(
-                    decoration: BoxDecoration(
-                      color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                      boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 10)]
-                    ),
-                    child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Text(store.avgRating!.toStringAsFixed(1), style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
-                      const SizedBox(width: 3),
-
-                      Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
-                    ]),
-                  ),
+                    Icon(Icons.star, color: Theme.of(context).primaryColor, size: 15),
+                  ]),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

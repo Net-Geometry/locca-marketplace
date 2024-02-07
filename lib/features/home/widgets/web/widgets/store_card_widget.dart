@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -33,32 +34,32 @@ class StoreCardWidget extends StatelessWidget {
       isItem: true,
       child: Stack(
         children: [
-          InkWell(
-            onTap: () {
-              if(store != null) {
-                if(Get.find<SplashController>().moduleList != null) {
-                  for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-                    if(module.id == store!.moduleId) {
-                      Get.find<SplashController>().setModule(module);
-                      break;
+          Container(
+            width: double.infinity,
+            decoration: BoxDecoration(
+              color: Theme.of(context).cardColor,
+              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
+              boxShadow: ResponsiveHelper.isDesktop(context) ? [] : [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
+            ),
+            child: CustomInkWell(
+              onTap: () {
+                if(store != null) {
+                  if(Get.find<SplashController>().moduleList != null) {
+                    for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                      if(module.id == store!.moduleId) {
+                        Get.find<SplashController>().setModule(module);
+                        break;
+                      }
                     }
                   }
+                  Get.toNamed(
+                    RouteHelper.getStoreRoute(id: store!.id, page: 'item'),
+                    arguments: StoreScreen(store: store, fromModule: false),
+                  );
                 }
-                Get.toNamed(
-                  RouteHelper.getStoreRoute(id: store!.id, page: 'item'),
-                  arguments: StoreScreen(store: store, fromModule: false),
-                );
-              }
-            },
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            child: Container(
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: Theme.of(context).cardColor,
-                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-                border: Border.all(color: Theme.of(context).disabledColor.withOpacity(0.1)),
-                boxShadow: ResponsiveHelper.isDesktop(context) ? [] : [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 10)]
-              ),
+              },
+              radius: Dimensions.radiusDefault,
               padding: const EdgeInsets.all(1),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
 

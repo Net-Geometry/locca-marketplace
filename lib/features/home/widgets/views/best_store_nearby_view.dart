@@ -4,6 +4,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
 import 'package:sixam_mart/common/widgets/card_design/store_card.dart';
 import 'package:sixam_mart/common/widgets/card_design/store_card_with_distance.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -141,29 +142,30 @@ class BestStoreNearbyView extends StatelessWidget {
                         return Padding(
                           padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, top: Dimensions.paddingSizeDefault),
                           child: Stack(clipBehavior: Clip.none, children: [
-                            InkWell(
-                              onTap: () {
-                                if(Get.find<SplashController>().moduleList != null) {
-                                  for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-                                    if(module.id == storeList[index].moduleId) {
-                                      Get.find<SplashController>().setModule(module);
-                                      break;
+                            Container(
+                              width: 270,
+                              margin: const EdgeInsets.only(top: 30),
+                              decoration: BoxDecoration(
+                                color: Theme.of(context).cardColor,
+                                borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
+                              ),
+                              child: CustomInkWell(
+                                onTap: () {
+                                  if(Get.find<SplashController>().moduleList != null) {
+                                    for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                                      if(module.id == storeList[index].moduleId) {
+                                        Get.find<SplashController>().setModule(module);
+                                        break;
+                                      }
                                     }
                                   }
-                                }
-                                Get.toNamed(
-                                  RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store'),
-                                  arguments: StoreScreen(store: storeList[index], fromModule: true),
-                                );
-                              },
-                              child: Container(
-                                width: 270,
-                                margin: const EdgeInsets.only(top: 30),
+                                  Get.toNamed(
+                                    RouteHelper.getStoreRoute(id: storeList[index].id, page: 'store'),
+                                    arguments: StoreScreen(store: storeList[index], fromModule: true),
+                                  );
+                                },
+                                radius: Dimensions.radiusLarge,
                                 padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
-                                decoration: BoxDecoration(
-                                  color: Theme.of(context).cardColor,
-                                  borderRadius: BorderRadius.circular(Dimensions.radiusLarge),
-                                ),
                                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
                                   Expanded(

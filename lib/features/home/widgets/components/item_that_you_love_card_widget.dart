@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -25,15 +26,15 @@ class ItemThatYouLoveCard extends StatelessWidget {
     String? discountType = item.storeDiscount == 0 ? item.discountType : 'percent';
     return OnHover(
       isItem: true,
-      child: InkWell(
-        hoverColor: Colors.transparent,
-        onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            color: Theme.of(context).cardColor,
-            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))] : null,
-          ),
+      child: Container(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          color: Theme.of(context).cardColor,
+          boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))] : null,
+        ),
+        child: CustomInkWell(
+          onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
+          radius: Dimensions.radiusDefault,
           child: Column(children: [
 
             Expanded(

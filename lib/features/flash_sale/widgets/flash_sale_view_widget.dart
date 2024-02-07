@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -49,28 +50,28 @@ class _FlashSaleViewWidgetState extends State<FlashSaleViewWidget> {
           Padding(
             padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
             child: FittedBox(
-              child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-                InkWell(
-                  onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(flashSaleController.flashSaleModel!.activeProducts![0].flashSaleId!)),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              child: CustomInkWell(
+                onTap: () => Get.toNamed(RouteHelper.getFlashSaleDetailsScreen(flashSaleController.flashSaleModel!.activeProducts![0].flashSaleId!)),
+                radius: Dimensions.paddingSizeSmall,
+                child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+                  Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                     Text('flash_sale'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
                     const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
                     Text('limited_time_offer'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).disabledColor)),
                   ]),
-                ),
 
-                FlashSaleTimerView(eventDuration: flashSaleController.duration)
-              ]),
+                  FlashSaleTimerView(eventDuration: flashSaleController.duration)
+                ]),
+              ),
             ),
           ),
 
           flashSaleController.flashSaleModel!.activeProducts != null
-              ? FlashSaleCard(
+            ? FlashSaleCard(
             activeProducts: flashSaleController.flashSaleModel!.activeProducts!,
             soldOut: remaining == 0,
-          )
-              : const SizedBox(),
+          ) : const SizedBox(),
 
           SizedBox(
             width: Get.width * 0.7,

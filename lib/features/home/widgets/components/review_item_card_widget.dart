@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/item_model.dart';
@@ -34,9 +35,9 @@ class ReviewItemCard extends StatelessWidget {
           color: Theme.of(context).cardColor,
           boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 1))],
         ),
-        child: InkWell(
-          hoverColor: Colors.transparent,
+        child: CustomInkWell(
           onTap: () => Get.find<ItemController>().navigateToItemPage(item, context),
+          radius: Dimensions.radiusDefault,
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Expanded(

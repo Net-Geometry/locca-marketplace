@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -32,32 +33,32 @@ class StoreCard extends StatelessWidget {
       LatLng(double.parse(store.latitude!), double.parse(store.longitude!)),
     );
 
-    return InkWell(
-      hoverColor: Colors.transparent,
-      onTap: () {
-        if(Get.find<SplashController>().moduleList != null) {
-          for(ModuleModel module in Get.find<SplashController>().moduleList!) {
-            if(module.id == store.moduleId) {
-              Get.find<SplashController>().setModule(module);
-              break;
-            }
-          }
-        }
-        Get.toNamed(
-          RouteHelper.getStoreRoute(id: store.id, page: 'store'),
-          arguments: StoreScreen(store: store, fromModule: false),
-        );
-      },
-      child: Stack(children: [
+    return Stack(children: [
 
-        Container(
-          width: 300,
+      Container(
+        width: 300,
+        decoration: BoxDecoration(
+          color: Theme.of(context).cardColor,
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+          boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 0, blurRadius: 10, offset: const Offset(0, 1))] : null,
+        ),
+        child: CustomInkWell(
+          onTap: () {
+            if(Get.find<SplashController>().moduleList != null) {
+              for(ModuleModel module in Get.find<SplashController>().moduleList!) {
+                if(module.id == store.moduleId) {
+                  Get.find<SplashController>().setModule(module);
+                  break;
+                }
+              }
+            }
+            Get.toNamed(
+              RouteHelper.getStoreRoute(id: store.id, page: 'store'),
+              arguments: StoreScreen(store: store, fromModule: false),
+            );
+          },
           padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-          decoration: BoxDecoration(
-            color: Theme.of(context).cardColor,
-            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-            boxShadow: ResponsiveHelper.isMobile(context) ? [BoxShadow(color: Colors.black.withOpacity(0.05), spreadRadius: 0, blurRadius: 10, offset: const Offset(0, 1))] : null,
-          ),
+          radius: Dimensions.radiusDefault,
           child: Stack(children: [
 
             Column(children: [
@@ -164,13 +165,6 @@ class StoreCard extends StatelessWidget {
               ),
             ]),
 
-           /* AddFavouriteView(
-              top: 0,
-              left: Get.find<LocalizationController>().isLtr ? null : 0,
-              right: Get.find<LocalizationController>().isLtr ? 0 : null,
-              item: Item(id: store.id),
-            ),*/
-
             Positioned(
               top: 0,
               left: Get.find<LocalizationController>().isLtr ? null : 0,
@@ -196,9 +190,9 @@ class StoreCard extends StatelessWidget {
 
           ]),
         ),
+      ),
 
-        const NewTag(),
-      ]),
-    );
+      const NewTag(),
+    ]);
   }
 }
