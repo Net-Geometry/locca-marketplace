@@ -101,7 +101,7 @@ class FlashProductCardWidget extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center, mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(product.item!.name ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: ResponsiveHelper.isDesktop(context) ? TextAlign.start : TextAlign.center, style: robotoMedium),
+                  Text(product.item!.name ?? '', maxLines: 2, overflow: TextOverflow.ellipsis, textAlign: TextAlign.center, style: robotoMedium),
 
                   (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && product.item!.unitType != null) ? Text(
                     '(${ product.item!.unitType ?? ''})',
@@ -147,9 +147,14 @@ class FlashProductCardWidget extends StatelessWidget {
                         ),
                       ),
 
-                      !ResponsiveHelper.isDesktop(context) ? Align(
-                        alignment: Alignment.center,
-                        child: Text('${'sold'.tr} $sold/$stock', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).cardColor)),
+                      !ResponsiveHelper.isDesktop(context) ? Positioned(
+                        top: -1.5, left: 0, right: 0, bottom: 0,
+                        child: Text(
+                          '${'sold'.tr} $sold/$stock',
+                          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall,
+                          color: Theme.of(context).cardColor),
+                          textAlign: TextAlign.center,
+                        ),
                       ) : const SizedBox()
                     ],
                   ),
