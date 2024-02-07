@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
@@ -25,15 +26,16 @@ class FlashProductCardWidget extends StatelessWidget {
     int stock = product.stock!;
     int sold = product.sold!;
     int remaining = stock - sold;
-    return InkWell(
-      onTap: remaining == 0 ? null : () => Get.find<ItemController>().navigateToItemPage(product.item, context),
-      child: Container(
+    return Container(
+      decoration: BoxDecoration(
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 0))],
+      ),
+      child: CustomInkWell(
+        onTap: remaining == 0 ? null : () => Get.find<ItemController>().navigateToItemPage(product.item, context),
         padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-          boxShadow: [BoxShadow(color: Colors.grey.withOpacity(0.1), spreadRadius: 1, blurRadius: 5, offset: const Offset(0, 0))],
-        ),
+        radius: Dimensions.radiusDefault,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Expanded(
             flex: ResponsiveHelper.isDesktop(context) ? 5 : 1,
@@ -54,7 +56,6 @@ class FlashProductCardWidget extends StatelessWidget {
               ),
 
               OrganicTag(item: product.item!, placeInImage: false),
-
 
               AddFavouriteView(
                 top: 5, right: 5,

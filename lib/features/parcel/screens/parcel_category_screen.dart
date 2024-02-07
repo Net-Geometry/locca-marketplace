@@ -2,6 +2,7 @@ import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -118,10 +119,11 @@ class _ParcelCategoryScreenState extends State<ParcelCategoryScreen> {
                         physics: const NeverScrollableScrollPhysics(),
                         padding: EdgeInsets.zero,
                         itemBuilder: (context, index) {
-                          return InkWell(
+                          return CustomInkWell(
                             onTap: () {
                               Get.toNamed(RouteHelper.getParcelLocationRoute(parcelController.parcelCategoryList![index]));
                             },
+                            radius: Dimensions.radiusDefault,
                             child: DeliverItemCardWidget(
                               isDeliverItem: true,
                               image: '${Get.find<SplashController>().configModel!.baseUrls!.parcelCategoryImageUrl}'

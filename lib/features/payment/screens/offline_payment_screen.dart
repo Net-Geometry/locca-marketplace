@@ -178,6 +178,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
       child: CustomButton(
         buttonText: 'complete'.tr,
         isLoading: paymentController.isLoading,
+        width: ResponsiveHelper.isDesktop(context) ? 300 : 500,
         onPressed: () async {
           bool complete = false;
           String text = '';
@@ -248,37 +249,39 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
       ),
       padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
       margin: const EdgeInsets.all(Dimensions.paddingSizeSmall),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Row(children: [
-          Text('bank_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
-          const Spacer(),
+      child: SingleChildScrollView(
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+          Row(children: [
+            Text('bank_info'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor)),
+            const Spacer(),
 
-          selected ? Row(children: [
-            Text('pay_on_this_account'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),),
-            Icon(Icons.check_circle_rounded, size: 20, color: Theme.of(context).primaryColor),
-          ]) : const SizedBox(),
+            selected ? Row(children: [
+              Text('pay_on_this_account'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),),
+              Icon(Icons.check_circle_rounded, size: 20, color: Theme.of(context).primaryColor),
+            ]) : const SizedBox(),
+          ]),
+          const SizedBox(height: Dimensions.paddingSizeSmall),
+
+          ListView.builder(
+            itemCount: offlineMethodList![index].methodFields!.length,
+              addRepaintBoundaries: false,
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              itemBuilder: (context, i) {
+            return Padding(
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
+              child: Row(children: [
+                Text(
+                  '${offlineMethodList[index].methodFields![i].inputName!.toString().replaceAll('_', ' ')} : ',
+                  style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.5)),
+                ),
+                Text(offlineMethodList[index].methodFields![i].inputData!, style: robotoMedium),
+              ]),
+            );
+          })
+
         ]),
-        const SizedBox(height: Dimensions.paddingSizeSmall),
-
-        ListView.builder(
-          itemCount: offlineMethodList![index].methodFields!.length,
-            addRepaintBoundaries: false,
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            itemBuilder: (context, i) {
-          return Padding(
-            padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeExtraSmall),
-            child: Row(children: [
-              Text(
-                '${offlineMethodList[index].methodFields![i].inputName!.toString().replaceAll('_', ' ')} : ',
-                style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.5)),
-              ),
-              Text(offlineMethodList[index].methodFields![i].inputData!, style: robotoMedium),
-            ]),
-          );
-        })
-
-      ]),
+      ),
     );
   }
 }
