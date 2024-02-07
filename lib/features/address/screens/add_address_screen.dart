@@ -763,6 +763,8 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
       showCustomSnackBar('please_enter_the_phone_number'.tr);
     } else if (!isValid) {
       showCustomSnackBar('invalid_phone_number'.tr);
+    } else if(_emailController.text.isEmpty) {
+      showCustomSnackBar('please_enter_contact_person_email'.tr);
     } else {
       AddressModel addressModel = AddressModel(
         id: widget.address?.id,
