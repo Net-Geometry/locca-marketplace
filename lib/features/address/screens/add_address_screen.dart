@@ -378,7 +378,7 @@ class _AddAddressScreenState extends State<AddAddressScreen> {
 
                                         widget.forGuest ? CustomTextField(
                                           showTitle: true,
-                                          titleText: '${'email'.tr} (${'optional'.tr})',
+                                          titleText: 'email'.tr,
                                           hintText: ' ',
                                           controller: _emailController,
                                           focusNode: _emailFocus,
