@@ -7,7 +7,6 @@ import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
-import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
@@ -437,12 +436,12 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                       itemController.quantity, addOnIdList, addOnsList, widget.isCampaign, stock, widget.item,  widget.item?.quantityLimit
                                     );
 
-                                    List<OrderVariation> variations = CartHelper.getSelectedVariations(
+                                    List<OrderVariation> variations = _getSelectedVariations(
                                       isFoodVariation: Get.find<SplashController>().getModuleConfig(widget.item!.moduleType).newVariation!,
                                       foodVariations: widget.item!.foodVariations!, selectedVariations: itemController.selectedVariations,
                                     );
-                                    List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
-                                    List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
+                                    List<int?> listOfAddOnId = _getSelectedAddonIds(addOnIdList: addOnIdList);
+                                    List<int?> listOfAddOnQty = _getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
                                     OnlineCart onlineCart = OnlineCart(
                                       widget.cart?.id, widget.isCampaign ? null : widget.item!.id, widget.isCampaign ? widget.item!.id : null,
@@ -527,6 +526,40 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
       }),
     );
   }
+
+  List<OrderVariation> _getSelectedVariations({required bool isFoodVariation, required List<FoodVariation>? foodVariations, required List<List<bool?>> selectedVariations}) {
+    List<OrderVariation> variations = [];
+    if(isFoodVariation) {
+      for(int i=0; i<foodVariations!.length; i++) {
+        if(selectedVariations[i].contains(true)) {
+          variations.add(OrderVariation(name: foodVariations[i].name, values: OrderVariationValue(label: [])));
+          for(int j=0; j<foodVariations[i].variationValues!.length; j++) {
+            if(selectedVariations[i][j]!) {
+              variations[variations.length-1].values!.label!.add(foodVariations[i].variationValues![j].level);
+            }
+          }
+        }
+      }
+    }
+    return variations;
+  }
+
+  List<int?> _getSelectedAddonIds({required List<AddOn> addOnIdList }) {
+    List<int?> listOfAddOnId = [];
+    for (var addOn in addOnIdList) {
+      listOfAddOnId.add(addOn.id);
+    }
+    return listOfAddOnId;
+  }
+
+  List<int?> _getSelectedAddonQtnList({required List<AddOn> addOnIdList }) {
+    List<int?> listOfAddOnQty = [];
+    for (var addOn in addOnIdList) {
+      listOfAddOnQty.add(addOn.quantity);
+    }
+    return listOfAddOnQty;
+  }
+
 }
 
 class AddonView extends StatelessWidget {

@@ -4,7 +4,6 @@ import 'package:sixam_mart/features/language/controllers/language_controller.dar
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -26,10 +25,10 @@ class CartItemWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
 
-    double? startingPrice = CartHelper.calculatePriceWithVariation(item: cart.item);
-    double? endingPrice = CartHelper.calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
-    String? variationText = CartHelper.setupVariationText(cart: cart);
-    String addOnText = CartHelper.setupAddonsText(cart: cart) ?? '';
+    double? startingPrice = _calculatePriceWithVariation(item: cart.item);
+    double? endingPrice = _calculatePriceWithVariation(item: cart.item, isStartingPrice: false);
+    String? variationText = _setupVariationText(cart: cart);
+    String addOnText = _setupAddonsText(cart: cart) ?? '';
 
     double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount : cart.item!.storeDiscount;
     String? discountType = cart.item!.storeDiscount == 0 ? cart.item!.discountType : 'percent';
@@ -247,5 +246,81 @@ class CartItemWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  double? _calculatePriceWithVariation({required Item? item, bool isStartingPrice = true}) {
+    double? startingPrice;
+    double? endingPrice;
+
+    if(item!.variations!.isNotEmpty) {
+      List<double?> priceList = [];
+      for (var variation in item.variations!) {
+        priceList.add(variation.price);
+      }
+      priceList.sort((a, b) => a!.compareTo(b!));
+      startingPrice = priceList[0];
+      if(priceList[0]! < priceList[priceList.length-1]!) {
+        endingPrice = priceList[priceList.length-1];
+      }
+    }else {
+      startingPrice = item.price;
+    }
+    if(isStartingPrice) {
+      return startingPrice;
+    } else {
+      return endingPrice;
+    }
+  }
+
+  String? _setupVariationText({required CartModel cart}) {
+    String? variationText = '';
+
+    if(Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation!) {
+      if(cart.foodVariations!.isNotEmpty) {
+        for(int index=0; index<cart.foodVariations!.length; index++) {
+          if(cart.foodVariations![index].contains(true)) {
+            variationText = '${variationText!}${variationText.isNotEmpty ? ', ' : ''}${cart.item!.foodVariations![index].name} (';
+            for(int i=0; i<cart.foodVariations![index].length; i++) {
+              if(cart.foodVariations![index][i]!) {
+                variationText = '${variationText!}${variationText.endsWith('(') ? '' : ', '}${cart.item!.foodVariations![index].variationValues![i].level}';
+              }
+            }
+            variationText = '${variationText!})';
+          }
+        }
+      }
+    }else {
+      if(cart.variation!.isNotEmpty) {
+        List<String> variationTypes = cart.variation![0].type!.split('-');
+        if(variationTypes.length == cart.item!.choiceOptions!.length) {
+          int index0 = 0;
+          for (var choice in cart.item!.choiceOptions!) {
+            variationText = '${variationText!}${(index0 == 0) ? '' : ',  '}${choice.title} - ${variationTypes[index0]}';
+            index0 = index0 + 1;
+          }
+        }else {
+          variationText = cart.item!.variations![0].type;
+        }
+      }
+    }
+    return variationText;
+  }
+
+  String? _setupAddonsText({required CartModel cart}) {
+    String addOnText = '';
+    int index0 = 0;
+    List<int?> ids = [];
+    List<int?> qtys = [];
+    for (var addOn in cart.addOnIds!) {
+      ids.add(addOn.id);
+      qtys.add(addOn.quantity);
+    }
+    for (var addOn in cart.item!.addOns!) {
+      if (ids.contains(addOn.id)) {
+        addOnText = '$addOnText${(index0 == 0) ? '' : ',  '}${addOn.name} (${qtys[index0]})';
+        index0 = index0 + 1;
+      }
+    }
+    return addOnText;
   }
 }

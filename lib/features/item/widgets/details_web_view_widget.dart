@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
+import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
-import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -180,7 +180,7 @@ class DetailsWebViewWidget extends StatelessWidget {
                               Text('${'total_amount'.tr}:', style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge)),
                               const SizedBox(width: Dimensions.paddingSizeExtraSmall),
                               Text(PriceConverter.convertPrice(itemController.cartIndex != -1
-                                  ? CartHelper.getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
+                                  ? _getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
                                   : priceWithAddOns), textDirection: TextDirection.ltr, style: robotoBold.copyWith(
                                 color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge,
                               )),
@@ -279,5 +279,26 @@ class DetailsWebViewWidget extends StatelessWidget {
         ),
       ));
     });
+  }
+
+  double _getItemDetailsDiscountPrice({required CartModel cart}) {
+    double discountedPrice = 0;
+
+    double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
+    String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
+    String variationType = cart.variation != null && cart.variation!.isNotEmpty ? cart.variation![0].type! : '';
+
+    if(cart.variation != null && cart.variation!.isNotEmpty){
+      for (Variation variation in cart.item!.variations!) {
+        if (variation.type == variationType) {
+          discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
+          break;
+        }
+      }
+    } else {
+      discountedPrice = (PriceConverter.convertWithDiscount(cart.item!.price!, discount, discountType)! * cart.quantity!);
+    }
+
+    return discountedPrice;
   }
 }

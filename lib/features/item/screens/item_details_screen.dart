@@ -6,7 +6,6 @@ import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
-import 'package:sixam_mart/helper/cart_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
@@ -108,8 +107,8 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
                   itemController.item?.quantityLimit
               );
 
-              List<int?> listOfAddOnId = CartHelper.getSelectedAddonIds(addOnIdList: addOnIdList);
-              List<int?> listOfAddOnQty = CartHelper.getSelectedAddonQtnList(addOnIdList: addOnIdList);
+              List<int?> listOfAddOnId = _getSelectedAddonIds(addOnIdList: addOnIdList);
+              List<int?> listOfAddOnQty = _getSelectedAddonQtnList(addOnIdList: addOnIdList);
 
               cart = OnlineCart(
                   cartId, widget.item!.id, null, priceWithDiscount.toString(), '',
@@ -251,7 +250,7 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
 
                           Text(
                             PriceConverter.convertPrice(itemController.cartIndex != -1
-                                ? CartHelper.getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
+                                ? _getItemDetailsDiscountPrice(cart: Get.find<CartController>().cartList[itemController.cartIndex])
                                 : priceWithAddons), textDirection: TextDirection.ltr,
                             style:robotoBold.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeLarge),
                           ),
@@ -338,6 +337,44 @@ class _ItemDetailsScreenState extends State<ItemDetailsScreen> {
       }
     );
   }
+
+  List<int?> _getSelectedAddonIds({required List<AddOn> addOnIdList }) {
+    List<int?> listOfAddOnId = [];
+    for (var addOn in addOnIdList) {
+      listOfAddOnId.add(addOn.id);
+    }
+    return listOfAddOnId;
+  }
+
+  List<int?> _getSelectedAddonQtnList({required List<AddOn> addOnIdList }) {
+    List<int?> listOfAddOnQty = [];
+    for (var addOn in addOnIdList) {
+      listOfAddOnQty.add(addOn.quantity);
+    }
+    return listOfAddOnQty;
+  }
+
+  double _getItemDetailsDiscountPrice({required CartModel cart}) {
+    double discountedPrice = 0;
+
+    double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
+    String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
+    String variationType = cart.variation != null && cart.variation!.isNotEmpty ? cart.variation![0].type! : '';
+
+    if(cart.variation != null && cart.variation!.isNotEmpty){
+      for (Variation variation in cart.item!.variations!) {
+        if (variation.type == variationType) {
+          discountedPrice = (PriceConverter.convertWithDiscount(variation.price!, discount, discountType)! * cart.quantity!);
+          break;
+        }
+      }
+    } else {
+      discountedPrice = (PriceConverter.convertWithDiscount(cart.item!.price!, discount, discountType)! * cart.quantity!);
+    }
+
+    return discountedPrice;
+  }
+
 }
 
 class QuantityButton extends StatelessWidget {
