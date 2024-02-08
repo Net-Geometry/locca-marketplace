@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
@@ -90,8 +89,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                     child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                       Image.asset(Images.logo, width: 125),
-                      // SizedBox(height: Dimensions.PADDING_SIZE_SMALL),
-                      // Center(child: Text(AppConstants.APP_NAME, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge))),
                       const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
                       Align(
@@ -193,7 +190,6 @@ class SignUpScreenState extends State<SignUpScreen> {
                               showTitle: ResponsiveHelper.isDesktop(context),
                             ),
 
-                            // authController.showPassView ? const PassView() : const SizedBox(),
                           ]),
                         ),
                         SizedBox(width: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeSmall : 0),

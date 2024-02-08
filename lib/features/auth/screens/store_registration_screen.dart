@@ -33,6 +33,7 @@ class StoreRegistrationScreen extends StatefulWidget {
 }
 
 class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with TickerProviderStateMixin {
+
   final List<TextEditingController> _nameController = [];
   final List<TextEditingController> _addressController = [];
   final TextEditingController _vatController = TextEditingController();

@@ -24,16 +24,17 @@ class ZoneData {
   String? increaseDeliveryFeeMessage;
   List<Modules>? modules;
 
-  ZoneData(
-      {this.id,
-        this.status,
-        this.cashOnDelivery,
-        this.digitalPayment,
-        this.offlinePayment,
-        this.increaseDeliveryFee,
-        this.increaseDeliveryFeeStatus,
-        this.increaseDeliveryFeeMessage,
-        this.modules});
+  ZoneData({
+    this.id,
+    this.status,
+    this.cashOnDelivery,
+    this.digitalPayment,
+    this.offlinePayment,
+    this.increaseDeliveryFee,
+    this.increaseDeliveryFeeStatus,
+    this.increaseDeliveryFeeMessage,
+    this.modules,
+  });
 
   ZoneData.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -84,20 +85,21 @@ class Modules {
   int? allZoneService;
   Pivot? pivot;
 
-  Modules({this.id,
-        this.moduleName,
-        this.moduleType,
-        this.thumbnail,
-        this.status,
-        this.storesCount,
-        this.createdAt,
-        this.updatedAt,
-        this.icon,
-        this.themeId,
-        this.description,
-        this.allZoneService,
-        this.pivot,
-      });
+  Modules({
+    this.id,
+    this.moduleName,
+    this.moduleType,
+    this.thumbnail,
+    this.status,
+    this.storesCount,
+    this.createdAt,
+    this.updatedAt,
+    this.icon,
+    this.themeId,
+    this.description,
+    this.allZoneService,
+    this.pivot,
+  });
 
   Modules.fromJson(Map<String, dynamic> json) {
     id = json['id'];

@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/cart/widgets/not_available_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -29,8 +30,6 @@ import 'package:sixam_mart/features/cart/widgets/web_cart_items_widget.dart';
 import 'package:sixam_mart/features/cart/widgets/web_suggested_item_view_widget.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/store/screens/store_screen.dart';
-
-import '../widgets/not_available_bottom_sheet_widget.dart';
 
 class CartScreen extends StatefulWidget {
   final bool fromNav;
@@ -254,7 +253,6 @@ class _CartScreenState extends State<CartScreen> {
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                   Text('item_price'.tr, style: robotoRegular),
                   PriceConverter.convertAnimationPrice(cartController.itemPrice, textStyle: robotoRegular),
-                  // Text(PriceConverter.convertPrice(cartController.itemPrice), style: robotoRegular, textDirection: TextDirection.ltr),
                 ]),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
@@ -284,11 +282,6 @@ class _CartScreenState extends State<CartScreen> {
                     Text('(+) ${PriceConverter.convertPrice(cartController.addOns)}', style: robotoRegular, textDirection: TextDirection.ltr),
                   ],
                 ) : const SizedBox(),
-
-                // Padding(
-                //   padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
-                //   child: Divider(thickness: 1, color: Theme.of(context).hintColor.withOpacity(0.5)),
-                // ),
               ]),
             ),
 

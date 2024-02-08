@@ -1,4 +1,3 @@
-
 class TimeSlotModel {
   int? day;
   DateTime? startTime;

@@ -17,21 +17,22 @@ class OnlineCartModel {
   String? updatedAt;
   product_variation.Item? item;
 
-  OnlineCartModel(
-      {this.id,
-        this.userId,
-        this.moduleId,
-        this.itemId,
-        this.isGuest,
-        this.addOnIds,
-        this.addOnQtys,
-        this.itemType,
-        this.price,
-        this.quantity,
-        this.foodVariation,
-        this.createdAt,
-        this.updatedAt,
-        this.item});
+  OnlineCartModel({
+    this.id,
+    this.userId,
+    this.moduleId,
+    this.itemId,
+    this.isGuest,
+    this.addOnIds,
+    this.addOnQtys,
+    this.itemType,
+    this.price,
+    this.quantity,
+    this.foodVariation,
+    this.createdAt,
+    this.updatedAt,
+    this.item,
+  });
 
   OnlineCartModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -48,7 +49,7 @@ class OnlineCartModel {
       foodVariation = [];
       productVariation = [];
       json['variation'].forEach((v) {
-        if(v['name'] == null) {
+        if (v['name'] == null) {
           productVariation!.add(product_variation.Variation.fromJson(v));
         } else {
           foodVariation!.add(Variation.fromJson(v));

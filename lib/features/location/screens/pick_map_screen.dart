@@ -66,9 +66,6 @@ class _PickMapScreenState extends State<PickMapScreen> {
         ) : null,
 
         child: GetBuilder<LocationController>(builder: (locationController) {
-          /*print('--------------${'${locationController.pickPlaceMark.name ?? ''} '
-              '${locationController.pickPlaceMark.locality ?? ''} '
-              '${locationController.pickPlaceMark.postalCode ?? ''} ${locationController.pickPlaceMark.country ?? ''}'}');*/
 
           return ResponsiveHelper.isDesktop(context) ?
           Padding(

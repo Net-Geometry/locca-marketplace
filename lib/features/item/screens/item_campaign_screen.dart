@@ -16,7 +16,6 @@ class ItemCampaignScreen extends StatefulWidget {
 }
 
 class _ItemCampaignScreenState extends State<ItemCampaignScreen> {
-
   @override
   void initState() {
     super.initState();
@@ -28,16 +27,24 @@ class _ItemCampaignScreenState extends State<ItemCampaignScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: CustomAppBar(title: widget.isJustForYou ? 'just_for_you'.tr : 'campaigns'.tr),
-      endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
-      body: SingleChildScrollView(child: FooterView(child: SizedBox(
-        width: Dimensions.webMaxWidth,
-        child: GetBuilder<CampaignController>(builder: (campController) {
-          return ItemsView(
-            isStore: false, items: campController.itemCampaignList, stores: null,
-            isCampaign: true, noDataText: 'no_campaign_found'.tr,
-          );
-        }),
-      ))),
+      endDrawer: const MenuDrawer(),
+      endDrawerEnableOpenDragGesture: false,
+      body: SingleChildScrollView(
+        child: FooterView(
+          child: SizedBox(
+            width: Dimensions.webMaxWidth,
+            child: GetBuilder<CampaignController>(builder: (campController) {
+              return ItemsView(
+                isStore: false,
+                items: campController.itemCampaignList,
+                stores: null,
+                isCampaign: true,
+                noDataText: 'no_campaign_found'.tr,
+              );
+            }),
+          ),
+        ),
+      ),
     );
   }
 }

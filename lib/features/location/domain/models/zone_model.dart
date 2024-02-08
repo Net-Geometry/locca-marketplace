@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 
 class ZoneModel {

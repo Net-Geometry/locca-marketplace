@@ -504,9 +504,7 @@ class _WebChatViewWidgetState extends State<WebChatViewWidget> with TickerProvid
                       ),
                     ]),
                   ),
-                )
-
-
+                ),
 
               ],
             ),

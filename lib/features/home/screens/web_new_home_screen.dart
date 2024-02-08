@@ -173,52 +173,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
 
             isFood ? const SizedBox() : const WebPromotionalBannerView(),
 
-            /*GetBuilder<StoreController>(builder: (storeController) {
-              return Column(children: [
-                storeController.popularStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: true)
-                    : storeController.popularStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: true),
-
-                SizedBox(height: (storeController.popularStoreList != null && storeController.popularStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-              ]);
-            }),
-
-            GetBuilder<CampaignController>(builder: (campaignController) {
-              return Column(children: [
-                campaignController.itemCampaignList == null ? WebCampaignView(campaignController: campaignController)
-                    : campaignController.itemCampaignList!.isEmpty ? const SizedBox() : WebCampaignView(campaignController: campaignController),
-
-                SizedBox(height: (campaignController.itemCampaignList != null && campaignController.itemCampaignList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-
-              ]);
-            }),
-
-            GetBuilder<ItemController>(builder: (itemController) {
-              return Column(children: [
-                itemController.popularItemList == null ? WebPopularItemView(itemController: itemController, isPopular: true)
-                    : itemController.popularItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: true),
-
-                SizedBox(height: (itemController.popularItemList != null && itemController.popularItemList!.isNotEmpty) ? Dimensions.paddingSizeLarge : 0),
-              ]);
-            }),
-
-            GetBuilder<StoreController>(builder: (storeController) {
-              return Column(children: [
-                storeController.latestStoreList == null ? WebPopularStoreView(storeController: storeController, isPopular: false)
-                    : storeController.latestStoreList!.isEmpty ? const SizedBox() : WebPopularStoreView(storeController: storeController, isPopular: false),
-
-                SizedBox(height: (storeController.latestStoreList != null && storeController.latestStoreList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-              ]);
-            }),
-
-            GetBuilder<ItemController>(builder: (itemController) {
-              return Column(children: [
-                itemController.reviewedItemList == null ? WebPopularItemView(itemController: itemController, isPopular: false)
-                    : itemController.reviewedItemList!.isEmpty ? const SizedBox() : WebPopularItemView(itemController: itemController, isPopular: false),
-
-                SizedBox(height: (itemController.reviewedItemList != null && itemController.reviewedItemList!.isNotEmpty) ? Dimensions.paddingSizeDefault : 0),
-              ]);
-            }),*/
-
             Padding(
               padding: const EdgeInsets.fromLTRB(10, 20, 0, 5),
               child: GetBuilder<StoreController>(builder: (storeController) {
@@ -227,30 +181,6 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                     '${storeController.storeModel?.totalSize ?? 0} ${Get.find<SplashController>().configModel!.moduleConfig!.module!.showRestaurantText! ? 'restaurants'.tr : 'stores'.tr}',
                     style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge),
                   )),
-                  /*storeController.storeModel != null ? PopupMenuButton(
-                    itemBuilder: (context) {
-                      return [
-                        PopupMenuItem(value: 'all', textStyle: robotoMedium.copyWith(
-                          color: storeController.storeType == 'all'
-                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                        ), child: Text('all'.tr)),
-                        PopupMenuItem(value: 'take_away', textStyle: robotoMedium.copyWith(
-                          color: storeController.storeType == 'take_away'
-                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                        ), child: Text('take_away'.tr)),
-                        PopupMenuItem(value: 'delivery', textStyle: robotoMedium.copyWith(
-                          color: storeController.storeType == 'delivery'
-                              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-                        ), child: Text('delivery'.tr)),
-                      ];
-                    },
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
-                    child: const Padding(
-                      padding: EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                      child: Icon(Icons.tune_outlined),
-                    ),
-                    onSelected: (dynamic value) => storeController.setStoreType(value),
-                  ) : const SizedBox(),*/
 
                   storeController.storeModel != null ? Row(children: [
                     InkWell(

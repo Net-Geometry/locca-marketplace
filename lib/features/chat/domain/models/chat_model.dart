@@ -51,15 +51,16 @@ class Message {
   String? createdAt;
   String? updatedAt;
 
-  Message(
-      {this.id,
-        this.conversationId,
-        this.senderId,
-        this.message,
-        this.files,
-        this.isSeen,
-        this.createdAt,
-        this.updatedAt});
+  Message({
+    this.id,
+    this.conversationId,
+    this.senderId,
+    this.message,
+    this.files,
+    this.isSeen,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Message.fromJson(Map<String, dynamic> json) {
     id = json['id'];

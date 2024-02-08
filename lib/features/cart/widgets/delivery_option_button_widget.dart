@@ -82,11 +82,6 @@ class _DeliveryOptionButtonWidgetState extends State<DeliveryOptionButtonWidget>
                 Text(widget.title, style: robotoMedium.copyWith(color: select ? Theme.of(context).primaryColor : Theme.of(context).textTheme.bodyMedium!.color)),
                 const SizedBox(width: 5),
 
-                // Text(
-                //   '(${(value == 'take_away' || isFree!) ? 'free'.tr : charge != -1 ? PriceConverter.convertPrice(charge) : 'calculating'.tr})',
-                //   style: robotoMedium,
-                // ),
-
               ],
             ),
           ),

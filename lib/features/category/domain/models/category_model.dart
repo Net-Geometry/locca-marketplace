@@ -8,13 +8,13 @@ class CategoryModel {
   String? _image;
 
   CategoryModel(
-      {int? id,
-        String? name,
-        int? parentId,
-        int? position,
-        String? createdAt,
-        String? updatedAt,
-        String? image}) {
+    {int? id,
+    String? name,
+    int? parentId,
+    int? position,
+    String? createdAt,
+    String? updatedAt,
+    String? image}) {
     _id = id;
     _name = name;
     _parentId = parentId;
