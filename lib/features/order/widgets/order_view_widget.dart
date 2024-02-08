@@ -1,3 +1,4 @@
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/features/order/domain/models/order_model.dart';
@@ -69,30 +70,30 @@ class OrderViewWidget extends StatelessWidget {
                       ),
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge) : const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                      padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeLarge) : const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall),
                       itemCount: paginatedOrderModel.orders!.length,
                       itemBuilder: (context, index) {
                         bool isParcel = paginatedOrderModel!.orders![index].orderType == 'parcel';
                         bool isPrescription = paginatedOrderModel.orders![index].prescriptionOrder!;
 
-                        return InkWell(
-                          onTap: () {
-                            Get.toNamed(
-                              RouteHelper.getOrderDetailsRoute(paginatedOrderModel!.orders![index].id),
-                              arguments: OrderDetailsScreen(
-                                orderId: paginatedOrderModel.orders![index].id,
-                                orderModel: paginatedOrderModel.orders![index],
-                              ),
-                            );
-                          },
-                          hoverColor: Colors.transparent,
-                          child: Container(
-                            padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
-                            margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall) : null,
-                            decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
-                              color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
-                              boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 5))],
-                            ) : null,
+                        return Container(
+                          padding: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.all(Dimensions.paddingSizeSmall) : null,
+                          margin: ResponsiveHelper.isDesktop(context) ? const EdgeInsets.only(bottom: Dimensions.paddingSizeSmall) : null,
+                          decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
+                            color: Theme.of(context).cardColor, borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                            boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.05), blurRadius: 10, offset: const Offset(0, 5))],
+                          ) : null,
+                          child: CustomInkWell(
+                            onTap: () {
+                              Get.toNamed(
+                                RouteHelper.getOrderDetailsRoute(paginatedOrderModel!.orders![index].id),
+                                arguments: OrderDetailsScreen(
+                                  orderId: paginatedOrderModel.orders![index].id,
+                                  orderModel: paginatedOrderModel.orders![index],
+                                ),
+                              );
+                            },
+                            padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
                             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
 
                               Row(children: [

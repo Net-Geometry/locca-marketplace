@@ -1,4 +1,5 @@
 import 'package:flutter_slidable/flutter_slidable.dart';
+import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -35,43 +36,44 @@ class CartItemWidget extends StatelessWidget {
 
     return Padding(
       padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
-      child: InkWell(
-        onTap: () {
-          ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
-            context: context,
-            isScrollControlled: true,
-            backgroundColor: Colors.transparent,
-            builder: (con) => ItemBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
-          ) : showDialog(context: context, builder: (con) => Dialog(
-            child: ItemBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
-          ));
-        },
-        child: Slidable(
-          key: UniqueKey(),
-          endActionPane: ActionPane(
-            motion: const ScrollMotion(),
-            extentRatio: 0.2,
-            children: [
-              SlidableAction(
-                onPressed: (context) {
-                  Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
-                },
-                backgroundColor: Theme.of(context).colorScheme.error,
-                borderRadius: BorderRadius.horizontal(right: Radius.circular(Get.find<LocalizationController>().isLtr ? Dimensions.radiusDefault : 0), left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : Dimensions.radiusDefault)),
-                foregroundColor: Colors.white,
-                icon: Icons.delete_outline,
-              ),
-            ],
-          ),
-          child: Container(
-            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-            decoration: BoxDecoration(
-              color: Theme.of(context).cardColor,
-              borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
-              boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
-                color: Colors.black12, blurRadius: 5, spreadRadius: 1,
-              )],
+      child: Slidable(
+        key: UniqueKey(),
+        endActionPane: ActionPane(
+          motion: const ScrollMotion(),
+          extentRatio: 0.2,
+          children: [
+            SlidableAction(
+              onPressed: (context) {
+                Get.find<CartController>().removeFromCart(cartIndex, item: cart.item);
+              },
+              backgroundColor: Theme.of(context).colorScheme.error,
+              borderRadius: BorderRadius.horizontal(right: Radius.circular(Get.find<LocalizationController>().isLtr ? Dimensions.radiusDefault : 0), left: Radius.circular(Get.find<LocalizationController>().isLtr ? 0 : Dimensions.radiusDefault)),
+              foregroundColor: Colors.white,
+              icon: Icons.delete_outline,
             ),
+          ],
+        ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: Theme.of(context).cardColor,
+            borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+            boxShadow: !ResponsiveHelper.isMobile(context) ? [const BoxShadow()] : [const BoxShadow(
+              color: Colors.black12, blurRadius: 5, spreadRadius: 1,
+            )],
+          ),
+          child: CustomInkWell(
+            onTap: () {
+              ResponsiveHelper.isMobile(context) ? showModalBottomSheet(
+                context: context,
+                isScrollControlled: true,
+                backgroundColor: Colors.transparent,
+                builder: (con) => ItemBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
+              ) : showDialog(context: context, builder: (con) => Dialog(
+                child: ItemBottomSheet(item: cart.item, cartIndex: cartIndex, cart: cart),
+              ));
+            },
+            radius: Dimensions.radiusDefault,
+            padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
