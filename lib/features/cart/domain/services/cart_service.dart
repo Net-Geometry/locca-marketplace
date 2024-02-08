@@ -165,7 +165,7 @@ class CartService implements CartServiceInterface {
   @override
   int? getCartId(int cartIndex, List<CartModel> cartList) {
     if(cartIndex != -1) {
-      return cartList[cartIndex].id!;
+      return cartList[cartIndex].id;
     } else {
       return null;
     }

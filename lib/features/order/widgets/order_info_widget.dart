@@ -138,19 +138,22 @@ class OrderInfoWidget extends StatelessWidget {
                 child: Row(children: [
                   Text('${parcel ? 'charge_pay_by'.tr : 'item'.tr}:', style: robotoRegular),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                   Text(
                     parcel ? order.chargePayer!.tr : orderController.orderDetails!.length.toString(),
                     style: robotoMedium.copyWith(color: Theme.of(context).primaryColor),
                   ),
                   const Expanded(child: SizedBox()),
+
                   Container(height: 7, width: 7, decoration: BoxDecoration(
                     color: (order.orderStatus == 'failed' || order.orderStatus == 'canceled' || order.orderStatus == 'refund_request_canceled')
                         ? Colors.red : order.orderStatus == 'refund_requested' ? Colors.yellow : Colors.green,
                     shape: BoxShape.circle,
                   )),
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
                   Text(
-                    order.orderStatus == 'delivered' ? '${'delivered_at'.tr} ${DateConverter.dateTimeStringToDateTime(order.delivered!)}'
+                    order.orderStatus == 'delivered' ? '${'delivered_at'.tr} \n${DateConverter.dateTimeStringToDateTime(order.delivered!)}'
                         : order.orderStatus!.tr,
                     style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall),
                   ),
