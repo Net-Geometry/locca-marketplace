@@ -1,4 +1,3 @@
-
 class StoreBodyModel {
   String? translation;
   String? tax;
@@ -15,22 +14,22 @@ class StoreBodyModel {
   String? moduleId;
   String? deliveryTimeType;
 
-  StoreBodyModel(
-      { this.translation,
-        this.tax,
-        this.minDeliveryTime,
-        this.maxDeliveryTime,
-        this.lat,
-        this.lng,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.password,
-        this.zoneId,
-        this.moduleId,
-        this.deliveryTimeType,
-      });
+  StoreBodyModel({
+    this.translation,
+    this.tax,
+    this.minDeliveryTime,
+    this.maxDeliveryTime,
+    this.lat,
+    this.lng,
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email,
+    this.password,
+    this.zoneId,
+    this.moduleId,
+    this.deliveryTimeType,
+  });
 
   StoreBodyModel.fromJson(Map<String, dynamic> json) {
     translation = json['translation'];

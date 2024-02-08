@@ -46,7 +46,6 @@ class CartHelper {
 
     List<CartModel> cartList = [];
     for (OnlineCartModel cart in onlineCartModel) {
-      // print('=======caart module type : ${cart.item!.moduleType}');
       double price = cart.item!.price!;
       double? discount = cart.item!.storeDiscount == 0 ? cart.item!.discount! : cart.item!.storeDiscount!;
       String? discountType = (cart.item!.storeDiscount == 0) ? cart.item!.discountType : 'percent';
@@ -59,7 +58,7 @@ class CartHelper {
       List<List<bool?>> selectedFoodVariations = [];
       List<bool> collapsVariation = [];
 
-      if(cart.item!.moduleType == 'food'/*Get.find<SplashController>().getModuleConfig(cart.item!.moduleType).newVariation ?? false*/) {
+      if(cart.item!.moduleType == 'food') {
         for(int index=0; index<cart.item!.foodVariations!.length; index++) {
           selectedFoodVariations.add([]);
           collapsVariation.add(true);

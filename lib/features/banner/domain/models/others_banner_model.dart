@@ -34,15 +34,16 @@ class Banners {
   String? createdAt;
   String? updatedAt;
 
-  Banners(
-      {this.id,
-        this.moduleId,
-        this.key,
-        this.image,
-        this.type,
-        this.status,
-        this.createdAt,
-        this.updatedAt});
+  Banners({
+    this.id,
+    this.moduleId,
+    this.key,
+    this.image,
+    this.type,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+  });
 
   Banners.fromJson(Map<String, dynamic> json) {
     id = json['id'];

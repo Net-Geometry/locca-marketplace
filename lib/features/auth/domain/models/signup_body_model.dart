@@ -6,7 +6,14 @@ class SignUpBodyModel {
   String? password;
   String? refCode;
 
-  SignUpBodyModel({this.fName, this.lName, this.phone, this.email='', this.password, this.refCode = ''});
+  SignUpBodyModel({
+    this.fName,
+    this.lName,
+    this.phone,
+    this.email = '',
+    this.password,
+    this.refCode = '',
+  });
 
   SignUpBodyModel.fromJson(Map<String, dynamic> json) {
     fName = json['f_name'];

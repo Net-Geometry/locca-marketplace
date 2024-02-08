@@ -295,8 +295,6 @@ class CheckoutHelper {
       }
     }
 
-    // discount = discount + calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
-
     if (store != null && store.discount != null) {
       if (store.discount!.maxDiscount != 0 && store.discount!.maxDiscount! < discount) {
         discount = store.discount!.maxDiscount!;

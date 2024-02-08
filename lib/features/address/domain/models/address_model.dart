@@ -19,25 +19,25 @@ class AddressModel {
   List<int>? areaIds;
   String? email;
 
-  AddressModel(
-      {this.id,
-      this.addressType,
-      this.contactPersonNumber,
-      this.address,
-      this.additionalAddress,
-      this.latitude,
-      this.longitude,
-      this.zoneId,
-      this.zoneIds,
-      this.method,
-      this.contactPersonName,
-      this.streetNumber,
-      this.house,
-      this.floor,
-      this.zoneData,
-      this.areaIds,
-      this.email,
-      });
+  AddressModel({
+    this.id,
+    this.addressType,
+    this.contactPersonNumber,
+    this.address,
+    this.additionalAddress,
+    this.latitude,
+    this.longitude,
+    this.zoneId,
+    this.zoneIds,
+    this.method,
+    this.contactPersonName,
+    this.streetNumber,
+    this.house,
+    this.floor,
+    this.zoneData,
+    this.areaIds,
+    this.email,
+  });
 
   AddressModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

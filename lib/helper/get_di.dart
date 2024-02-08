@@ -165,25 +165,9 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ApiClient(appBaseUrl: AppConstants.baseUrl, sharedPreferences: Get.find()));
 
   /// Repository
-  //Get.lazyPut(() => SplashRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  //Get.lazyPut(() => LanguageRepo());
-  //Get.lazyPut(() => OnBoardingRepo());
-  //Get.lazyPut(() => UserRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => BannerRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => CategoryRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => StoreRepo(sharedPreferences: Get.find(), apiClient: Get.find()));
-  //Get.lazyPut(() => WishListRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => ItemRepo(apiClient: Get.find()));
   Get.lazyPut(() => CartRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  //Get.lazyPut(() => SearchRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  //Get.lazyPut(() => CouponRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => NotificationRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  //Get.lazyPut(() => CampaignRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => WalletRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
-  //Get.lazyPut(() => ChatRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => RiderRepo(apiClient: Get.find(), sharedPreferences: Get.find()));
   Get.lazyPut(() => CarSelectionRepo(apiClient: Get.find()));
-  //Get.lazyPut(() => FlashSaleRepo(apiClient: Get.find()));
 
   /// Repository interface
   CheckoutRepositoryInterface checkoutRepositoryInterface = CheckoutRepository(apiClient: Get.find(), sharedPreferences: Get.find());
