@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/response/flash_sale_model.dart';
-import 'package:sixam_mart/data/model/response/product_flash_sale.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/flash_sale/domain/models/flash_sale_model.dart';
+import 'package:sixam_mart/features/flash_sale/domain/models/product_flash_sale.dart';
 import 'package:sixam_mart/features/flash_sale/domain/repositories/flash_sale_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 

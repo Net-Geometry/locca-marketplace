@@ -1,4 +1,4 @@
-import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
+import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
 import 'package:sixam_mart/interfaces/repository_interface.dart';
 
 abstract class ItemRepositoryInterface implements RepositoryInterface {

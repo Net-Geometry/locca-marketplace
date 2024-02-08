@@ -1,5 +1,5 @@
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/util/html_type.dart';

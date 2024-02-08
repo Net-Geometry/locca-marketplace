@@ -1,6 +1,8 @@
 import 'dart:convert';
-import 'package:sixam_mart/controller/booking_checkout_controller.dart';
-import 'package:sixam_mart/controller/car_selection_controller.dart';
+import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository.dart';
+import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository_interface.dart';
+import 'package:sixam_mart/features/taxi_booking/controllers/booking_checkout_controller.dart';
+import 'package:sixam_mart/features/taxi_booking/controllers/car_selection_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository.dart';
@@ -22,8 +24,6 @@ import 'package:sixam_mart/features/chat/domain/repositories/chat_repository_int
 import 'package:sixam_mart/features/chat/domain/services/chat_service.dart';
 import 'package:sixam_mart/features/chat/domain/services/chat_service_interface.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
-import 'package:sixam_mart/features/coupon/domain/reposotories/coupon_repository.dart';
-import 'package:sixam_mart/features/coupon/domain/reposotories/coupon_repository_interface.dart';
 import 'package:sixam_mart/features/coupon/domain/services/coupon_service.dart';
 import 'package:sixam_mart/features/coupon/domain/services/coupon_service_interface.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -57,12 +57,12 @@ import 'package:sixam_mart/features/language/domain/repository/language_reposito
 import 'package:sixam_mart/features/language/domain/service/language_service.dart';
 import 'package:sixam_mart/features/language/domain/service/language_service_interface.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
-import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/features/taxi_booking/controllers/rider_controller.dart';
 import 'package:sixam_mart/common/controllers/theme_controller.dart';
-import 'package:sixam_mart/data/repository/car_selection_repo.dart';
-import 'package:sixam_mart/data/repository/cart_repo.dart';
-import 'package:sixam_mart/data/repository/rider_repo.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/features/taxi_booking/repo/car_selection_repo.dart';
+import 'package:sixam_mart/features/taxi_booking/repo/cart_repo.dart';
+import 'package:sixam_mart/features/taxi_booking/repo/rider_repo.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/address/domain/repositories/address_repository.dart';
 import 'package:sixam_mart/features/address/domain/repositories/address_repository_interface.dart';
@@ -153,7 +153,7 @@ import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository
 import 'package:sixam_mart/features/wallet/domain/services/wallet_service.dart';
 import 'package:sixam_mart/features/wallet/domain/services/wallet_service_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
-import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/features/language/domain/models/language_model.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:get/get.dart';

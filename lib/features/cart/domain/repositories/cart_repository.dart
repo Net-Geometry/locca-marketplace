@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:get/get_connect.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/online_cart_model.dart';
 import 'package:sixam_mart/features/cart/domain/repositories/cart_repository_interface.dart';

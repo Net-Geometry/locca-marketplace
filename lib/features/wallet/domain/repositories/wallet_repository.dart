@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/common/models/transaction_model.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/wallet/domain/models/fund_bonus_model.dart';
 import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository_interface.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
@@ -71,13 +71,13 @@ class WalletRepository implements WalletRepositoryInterface{
     return transactionModel;
   }
 
-  Future<List<FundBonusBody>?> _getWalletBonusList() async {
-    List<FundBonusBody>? fundBonusList;
+  Future<List<FundBonusModel>?> _getWalletBonusList() async {
+    List<FundBonusModel>? fundBonusList;
     Response response = await apiClient.getData(AppConstants.walletBonusUri);
     if (response.statusCode == 200) {
       fundBonusList = [];
       response.body.forEach((value){
-        fundBonusList!.add(FundBonusBody.fromJson(value));
+        fundBonusList!.add(FundBonusModel.fromJson(value));
       });
     }
     return fundBonusList;

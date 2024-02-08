@@ -1,5 +1,5 @@
-import 'package:sixam_mart/data/model/response/coupon_model.dart';
-import 'package:sixam_mart/features/coupon/domain/reposotories/coupon_repository_interface.dart';
+import 'package:sixam_mart/features/coupon/domain/models/coupon_model.dart';
+import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository_interface.dart';
 import 'package:sixam_mart/features/coupon/domain/services/coupon_service_interface.dart';
 
 class CouponService implements CouponServiceInterface{

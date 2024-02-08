@@ -1,7 +1,7 @@
 import 'package:get/get_connect/connect.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/verification/domein/reposotories/verification_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 

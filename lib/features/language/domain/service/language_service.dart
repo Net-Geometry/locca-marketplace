@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/features/language/domain/models/language_model.dart';
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/language/domain/repository/language_repository_interface.dart';
 import 'package:sixam_mart/features/language/domain/service/language_service_interface.dart';

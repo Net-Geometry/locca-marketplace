@@ -1,10 +1,10 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/data/model/response/cart_suggested_item_model.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
-import 'package:sixam_mart/data/model/response/module_model.dart';
-import 'package:sixam_mart/data/model/response/recommended_product_model.dart';
-import 'package:sixam_mart/data/model/response/store_banner_model.dart';
-import 'package:sixam_mart/data/model/response/store_model.dart';
+import 'package:sixam_mart/features/store/domain/models/cart_suggested_item_model.dart';
+import 'package:sixam_mart/features/item/domain/models/item_model.dart';
+import 'package:sixam_mart/common/models/module_model.dart';
+import 'package:sixam_mart/features/store/domain/models/recommended_product_model.dart';
+import 'package:sixam_mart/features/store/domain/models/store_banner_model.dart';
+import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_response_model.dart';
 import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service_interface.dart';

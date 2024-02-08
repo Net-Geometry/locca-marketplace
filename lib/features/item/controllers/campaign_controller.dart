@@ -1,6 +1,6 @@
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/basic_campaign_model.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/features/item/domain/models/basic_campaign_model.dart';
+import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/item/domain/services/campaign_service_interface.dart';
 

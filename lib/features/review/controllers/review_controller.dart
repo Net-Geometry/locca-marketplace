@@ -1,8 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/data/model/body/review_body.dart';
-import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/features/review/domain/models/review_body_model.dart';
+import 'package:sixam_mart/features/review/domain/models/review_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/features/review/domain/services/review_service_interface.dart';
 
@@ -72,7 +72,7 @@ class ReviewController extends GetxController implements GetxService {
     update();
   }
 
-  Future<ResponseModel> submitReview(int index, ReviewBody reviewBody) async {
+  Future<ResponseModel> submitReview(int index, ReviewBodyModel reviewBody) async {
     _loadingList[index] = true;
     update();
     ResponseModel responseModel = await reviewServiceInterface.submitReview(reviewBody);
@@ -85,7 +85,7 @@ class ReviewController extends GetxController implements GetxService {
     return responseModel;
   }
 
-  Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
+  Future<ResponseModel> submitDeliveryManReview(ReviewBodyModel reviewBody) async {
     _isLoading = true;
     update();
     ResponseModel responseModel = await reviewServiceInterface.submitDeliveryManReview(reviewBody);

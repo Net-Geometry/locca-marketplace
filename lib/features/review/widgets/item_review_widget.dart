@@ -1,6 +1,6 @@
 import 'package:sixam_mart/features/review/controllers/review_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/body/review_body.dart';
+import 'package:sixam_mart/features/review/domain/models/review_body_model.dart';
 import 'package:sixam_mart/features/order/domain/models/order_details_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/util/dimensions.dart';
@@ -140,7 +140,7 @@ class _ItemReviewWidgetState extends State<ItemReviewWidget> {
                           if (!currentFocus.hasPrimaryFocus) {
                             currentFocus.unfocus();
                           }
-                          ReviewBody reviewBody = ReviewBody(
+                          ReviewBodyModel reviewBody = ReviewBodyModel(
                             productId: widget.orderDetailsList[index].itemDetails!.id.toString(),
                             rating: reviewController.ratingList[index].toString(),
                             comment: reviewController.reviewList[index],

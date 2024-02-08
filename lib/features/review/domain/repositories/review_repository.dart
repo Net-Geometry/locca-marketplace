@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/body/review_body.dart';
-import 'package:sixam_mart/data/model/response/review_model.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/review/domain/models/review_body_model.dart';
+import 'package:sixam_mart/features/review/domain/models/review_model.dart';
 import 'package:sixam_mart/features/review/domain/repositories/review_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 
@@ -22,7 +22,7 @@ class ReviewRepository implements ReviewRepositoryInterface {
   }
 
   @override
-  Future<ResponseModel> submitReview(ReviewBody reviewBody) async {
+  Future<ResponseModel> submitReview(ReviewBodyModel reviewBody) async {
     ResponseModel responseModel;
     Response response = await apiClient.postData(AppConstants.reviewUri, reviewBody.toJson(), handleError: false);
     if (response.statusCode == 200) {
@@ -34,7 +34,7 @@ class ReviewRepository implements ReviewRepositoryInterface {
   }
 
   @override
-  Future<ResponseModel> submitDeliveryManReview(ReviewBody reviewBody) async {
+  Future<ResponseModel> submitDeliveryManReview(ReviewBodyModel reviewBody) async {
     ResponseModel responseModel;
     Response response = await apiClient.postData(AppConstants.deliveryManReviewUri, reviewBody.toJson(), handleError: false);
     if (response.statusCode == 200) {

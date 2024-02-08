@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/notification/domain/models/notification_model.dart';
 import 'package:sixam_mart/features/notification/domain/repository/notification_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';

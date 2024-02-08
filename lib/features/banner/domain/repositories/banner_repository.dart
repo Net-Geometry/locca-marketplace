@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/response/banner_model.dart';
-import 'package:sixam_mart/data/model/response/others_banner_model.dart';
-import 'package:sixam_mart/data/model/response/promotional_banner_model.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/banner/domain/models/banner_model.dart';
+import 'package:sixam_mart/features/banner/domain/models/others_banner_model.dart';
+import 'package:sixam_mart/features/banner/domain/models/promotional_banner_model.dart';
 import 'package:sixam_mart/features/banner/domain/repositories/banner_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 

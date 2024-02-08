@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/transaction_model.dart';
-import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
+import 'package:sixam_mart/features/wallet/domain/models/fund_bonus_model.dart';
 import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository_interface.dart';
 import 'package:sixam_mart/features/wallet/domain/services/wallet_service_interface.dart';
 
@@ -19,7 +19,7 @@ class WalletService implements WalletServiceInterface {
   }
 
   @override
-  Future<List<FundBonusBody>?> getWalletBonusList() async {
+  Future<List<FundBonusModel>?> getWalletBonusList() async {
     return await walletRepositoryInterface.getList(isBonusList: true);
   }
 

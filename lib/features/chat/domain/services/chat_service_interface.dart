@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:image_compression_flutter/image_compression_flutter.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
-import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/api/api_client.dart';
+import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 
 abstract class ChatServiceInterface{
   Future<ConversationsModel?> getConversationList(int offset, String type);

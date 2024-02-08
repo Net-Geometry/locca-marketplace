@@ -1,5 +1,5 @@
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
-import 'package:sixam_mart/data/model/response/language_model.dart';
+import 'package:sixam_mart/features/language/domain/models/language_model.dart';
 import 'package:sixam_mart/helper/address_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';

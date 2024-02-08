@@ -1,4 +1,4 @@
-import 'package:sixam_mart/controller/rider_controller.dart';
+import 'package:sixam_mart/features/taxi_booking/controllers/rider_controller.dart';
 import 'package:sixam_mart/features/order/controllers/order_controller.dart';
 import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';

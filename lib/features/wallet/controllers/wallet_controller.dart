@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/models/transaction_model.dart';
-import 'package:sixam_mart/data/model/body/wallet_filter_body.dart';
-import 'package:sixam_mart/data/model/response/fund_bonus_body.dart';
+import 'package:sixam_mart/features/wallet/domain/models/wallet_filter_body_model.dart';
+import 'package:sixam_mart/features/wallet/domain/models/fund_bonus_model.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:universal_html/html.dart' as html;
@@ -31,8 +31,8 @@ class WalletController extends GetxController implements GetxService {
   bool _amountEmpty = true;
   bool get amountEmpty => _amountEmpty;
   
-  List<FundBonusBody>? _fundBonusList;
-  List<FundBonusBody>? get fundBonusList => _fundBonusList;
+  List<FundBonusModel>? _fundBonusList;
+  List<FundBonusModel>? get fundBonusList => _fundBonusList;
   
   int _currentIndex = 0;
   int get currentIndex => _currentIndex;
@@ -40,8 +40,8 @@ class WalletController extends GetxController implements GetxService {
   String _type = 'all';
   String get type => _type;
   
-  List<WalletFilterBody> _walletFilterList = [];
-  List<WalletFilterBody> get walletFilterList => _walletFilterList;
+  List<WalletFilterBodyModel> _walletFilterList = [];
+  List<WalletFilterBodyModel> get walletFilterList => _walletFilterList;
 
   void setWalletFilerType(String type, {bool isUpdate = true}) {
     _type = type;
@@ -53,7 +53,7 @@ class WalletController extends GetxController implements GetxService {
   void insertFilterList(){
     _walletFilterList = [];
     for(int i=0; i < AppConstants.walletTransactionSortingList.length; i++){
-      _walletFilterList.add(WalletFilterBody.fromJson(AppConstants.walletTransactionSortingList[i]));
+      _walletFilterList.add(WalletFilterBodyModel.fromJson(AppConstants.walletTransactionSortingList[i]));
     }
   }
 
@@ -136,7 +136,7 @@ class WalletController extends GetxController implements GetxService {
       update();
     }
 
-    List<FundBonusBody>? bonuses = await walletServiceInterface.getWalletBonusList();
+    List<FundBonusModel>? bonuses = await walletServiceInterface.getWalletBonusList();
     if (bonuses != null) {
       _fundBonusList = [];
       _fundBonusList!.addAll(bonuses);

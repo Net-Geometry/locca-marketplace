@@ -1,8 +1,8 @@
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
-import 'package:sixam_mart/data/model/response/basic_medicine_model.dart';
-import 'package:sixam_mart/data/model/response/common_condition_model.dart';
-import 'package:sixam_mart/data/model/response/item_model.dart';
+import 'package:sixam_mart/features/item/domain/models/basic_medicine_model.dart';
+import 'package:sixam_mart/features/item/domain/models/common_condition_model.dart';
+import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/cart/domain/models/cart_model.dart';
 import 'package:sixam_mart/features/item/domain/repositories/item_repository_interface.dart';
 import 'package:sixam_mart/features/item/domain/services/item_service_interface.dart';

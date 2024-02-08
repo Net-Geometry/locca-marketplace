@@ -1,6 +1,6 @@
 import 'package:get/get_connect.dart';
 import 'package:sixam_mart/common/models/transaction_model.dart';
-import 'package:sixam_mart/data/api/api_client.dart';
+import 'package:sixam_mart/api/api_client.dart';
 import 'package:sixam_mart/features/loyalty/domain/repositories/loyalty_repository_interface.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 

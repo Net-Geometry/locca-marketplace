@@ -1,6 +1,6 @@
 import 'dart:typed_data';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
-import 'package:sixam_mart/data/model/response/conversation_model.dart';
+import 'package:sixam_mart/features/chat/domain/models/conversation_model.dart';
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/profile/domain/models/userinfo_model.dart';
 import 'package:get/get.dart';
