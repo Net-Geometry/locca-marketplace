@@ -52,11 +52,10 @@ class ItemWidget extends StatelessWidget {
     double? discount;
     String? discountType;
     bool isAvailable;
+    bool haveItemImage = (isStore ? true : item!.image != null);
     if(isStore) {
       discount = store!.discount != null ? store!.discount!.discount : 0;
       discountType = store!.discount != null ? store!.discount!.discountType : 'percent';
-      // bool _isClosedToday = Get.find<StoreController>().isRestaurantClosed(true, store.active, store.offDay);
-      // _isAvailable = DateConverter.isAvailable(store.openingTime, store.closeingTime) && store.active && !_isClosedToday;
       isAvailable = store!.open == 1 && store!.active!;
     }else {
       discount = (item!.storeDiscount == 0 || isCampaign) ? item!.discount : item!.storeDiscount;
@@ -110,7 +109,7 @@ class ItemWidget extends StatelessWidget {
                 padding: EdgeInsets.symmetric(vertical: desktop ? 0 : Dimensions.paddingSizeExtraSmall),
                 child: Row(children: [
 
-                  Stack(children: [
+                  haveItemImage ? Stack(children: [
                     ClipRRect(
                       borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                       child: CustomImage(
@@ -129,8 +128,8 @@ class ItemWidget extends StatelessWidget {
                     !isStore ? OrganicTag(item: item!, placeInImage: true) : const SizedBox(),
 
                     isAvailable ? const SizedBox() : NotAvailableWidget(isStore: isStore),
-                  ]),
-                  const SizedBox(width: Dimensions.paddingSizeSmall),
+                  ]) : const SizedBox(),
+                  SizedBox(width: haveItemImage ? Dimensions.paddingSizeSmall : 0),
 
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -146,6 +145,14 @@ class ItemWidget extends StatelessWidget {
                         (!isStore && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
                             ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
                             height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+
+                        !haveItemImage && isAvailable ? Padding(
+                          padding: const EdgeInsets.only(left: Dimensions.paddingSizeExtraSmall),
+                          child: Text(
+                            '(${'not_available_now'.tr})', textAlign: TextAlign.center,
+                            style: robotoRegular.copyWith(color: Colors.red, fontSize: Dimensions.fontSizeSmall),
+                          ),
+                        ) : const SizedBox(),
                       ]),
                       SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
 
