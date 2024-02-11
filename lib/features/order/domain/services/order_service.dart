@@ -99,16 +99,21 @@ class OrderService implements OrderServiceInterface {
   void paymentRedirect({required String url, required bool canRedirect, required String? contactNumber,
     required Function onClose, required final String? addFundUrl, required final String orderID}) {
 
+    bool forOrder = (addFundUrl == '' && addFundUrl!.isEmpty);
+
     if(canRedirect) {
-      bool isSuccess = url.contains('success') && url.contains(AppConstants.baseUrl);
-      bool isFailed = url.contains('fail') && url.contains(AppConstants.baseUrl);
-      bool isCancel = url.contains('cancel') && url.contains(AppConstants.baseUrl);
+      bool isSuccess = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-success')
+          : url.contains('success') && url.contains(AppConstants.baseUrl);
+      bool isFailed = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-fail')
+          : url.contains('fail') && url.contains(AppConstants.baseUrl);
+      bool isCancel = forOrder ? url.startsWith('${AppConstants.baseUrl}/payment-cancel')
+          : url.contains('cancel') && url.contains(AppConstants.baseUrl);
       if (isSuccess || isFailed || isCancel) {
         canRedirect = false;
         onClose();
       }
 
-      if((addFundUrl == '' && addFundUrl!.isEmpty)){
+      if(forOrder){
         if (isSuccess) {
           Get.offNamed(RouteHelper.getOrderSuccessRoute(orderID, contactNumber));
         } else if (isFailed || isCancel) {
