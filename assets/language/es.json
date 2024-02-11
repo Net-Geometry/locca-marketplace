@@ -1140,5 +1140,8 @@
   "receiver_info": "Información del destinatario",
   "pickup_location": "Ubicación de recogida",
   "what_are_you_wish_to_send": "¿Qué desea enviar?",
-  "review_submitted_successfully" : "Revisión enviada exitosamente"
+  "review_submitted_successfully" : "Revisión enviada exitosamente",
+  "minimum_delivery_time_can_not_be_empty" : "El tiempo de entrega mínimo no puede estar vacío",
+  "maximum_delivery_time_can_not_be_empty" : "El tiempo de entrega máximo no puede estar vacío",
+  "time_unit_can_not_be_empty" : "La unidad de tiempo no puede estar vacía"
 }

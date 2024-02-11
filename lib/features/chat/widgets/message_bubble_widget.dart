@@ -171,6 +171,14 @@ class MessageBubbleWidget extends StatelessWidget {
             ),
             const SizedBox(width: Dimensions.paddingSizeSmall),
 
+            ClipRRect(
+              borderRadius: BorderRadius.circular(20.0),
+              child: CustomImage(
+                fit: BoxFit.cover, width: 40, height: 40,
+                image: profileController.userInfoModel != null ? '${baseUrl!.customerImageUrl}/${profileController.userInfoModel!.image}' : '',
+              ),
+            ),
+
           ]),
 
           Icon(

@@ -118,6 +118,7 @@ class _NewPassScreenState extends State<NewPassScreen> {
         user.password = password;
         Get.find<ProfileController>().changePassword(user).then((response) {
           if(response.isSuccess) {
+            Get.back();
             showCustomSnackBar('password_updated_successfully'.tr, isError: false);
           }else {
             showCustomSnackBar(response.message);

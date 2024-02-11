@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
@@ -106,9 +108,22 @@ class CustomTimePickerWidget extends StatelessWidget {
                   width: 200,
                   buttonText: 'save'.tr,
                   onPressed: (){
-                    int min = int.parse(storeRegController.storeMinTime);
-                    int max = int.parse(storeRegController.storeMaxTime);
-                    if(min < max){
+                    int? min;
+                    int? max;
+                    try{
+                     min = int.parse(storeRegController.storeMinTime);
+                     max = int.parse(storeRegController.storeMaxTime);
+                    }catch(e){
+                      log(e.toString());
+                    }
+
+                    if(min == null){
+                      showCustomSnackBar('minimum_delivery_time_can_not_be_empty'.tr);
+                    }else if(max == null){
+                      showCustomSnackBar('maximum_delivery_time_can_not_be_empty'.tr);
+                    }else if(storeRegController.storeTimeUnit.isEmpty){
+                      showCustomSnackBar('time_unit_can_not_be_empty'.tr);
+                    }else if(min < max){
                       Get.back();
                     }else{
                       showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
