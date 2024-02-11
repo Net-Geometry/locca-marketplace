@@ -63,6 +63,7 @@ class PaymentScreenState extends State<PaymentScreen> {
 
     browser = MyInAppBrowser(orderID: widget.orderModel.id.toString(), orderType: widget.orderModel.orderType, orderAmount: widget.orderModel.orderAmount, maxCodOrderAmount: _maximumCodOrderAmount, isCashOnDelivery: widget.isCashOnDelivery, addFundUrl: widget.addFundUrl, contactNumber: widget.contactNumber);
 
+    if(!GetPlatform.isIOS) {
       await InAppWebViewController.setWebContentsDebuggingEnabled(true);
 
       bool swAvailable = await WebViewFeature.isFeatureSupported(WebViewFeature.SERVICE_WORKER_BASIC_USAGE);
@@ -76,6 +77,7 @@ class PaymentScreenState extends State<PaymentScreen> {
           },
         ));
       }
+    }
 
     await browser.openUrlRequest(
       urlRequest: URLRequest(url: WebUri(selectedUrl)),
