@@ -181,7 +181,6 @@ class DashboardScreenState extends State<DashboardScreen> {
                                   boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 5)],
                               ),
                               child: Stack(children: [
-                                // CustomPaint(size: Size(size.width, GetPlatform.isIOS ? 95 : 80), painter: BNBCustomPainter()),
 
                                 Center(
                                   heightFactor: 0.6,
@@ -193,7 +192,6 @@ class DashboardScreenState extends State<DashboardScreen> {
                                         borderRadius: BorderRadius.circular(30),
                                         boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.1), blurRadius: 2, offset: const Offset(0, -2), spreadRadius: 0)]
                                       ),
-                                      // margin: EdgeInsets.only(bottom: GetPlatform.isIOS ? 0 : Dimensions.paddingSizeLarge),
                                       child: FloatingActionButton(
                                         backgroundColor: Theme.of(context).primaryColor,
                                         onPressed: () {
@@ -207,9 +205,7 @@ class DashboardScreenState extends State<DashboardScreen> {
                                           }
                                         },
                                         elevation: 0,
-                                        child: isParcel
-                                            ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor)
-                                            : CartWidget(color: Theme.of(context).cardColor, size: 22),
+                                        child: isParcel ? Icon(CupertinoIcons.add, size: 34, color: Theme.of(context).cardColor) : CartWidget(color: Theme.of(context).cardColor, size: 22),
                                       ),
                                   ),
                                 ),

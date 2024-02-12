@@ -36,7 +36,6 @@ class WebItemWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    // final bool ltr = Get.find<LocalizationController>().isLtr;
     BaseUrls? baseUrls = Get.find<SplashController>().configModel!.baseUrls;
     bool desktop = ResponsiveHelper.isDesktop(context);
     double? discount;
@@ -150,17 +149,6 @@ class WebItemWidget extends StatelessWidget {
                             maxLines: 1, overflow: TextOverflow.ellipsis,
                           ) : const SizedBox(),
                           SizedBox(height: ((desktop || isStore) && (isStore ? store!.address != null : item!.storeName != null)) ? 5 : 0),
-
-                          // !isStore ? RatingBar(
-                          //   rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,
-                          //   ratingCount: isStore ? store!.ratingCount : item!.ratingCount,
-                          // ) : const SizedBox(),
-                          // SizedBox(height: (!isStore && desktop) ? Dimensions.paddingSizeExtraSmall : 0),
-
-                          // (Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item != null && item!.unitType != null) ? Text(
-                          //   '(${ item!.unitType ?? ''})',
-                          //   style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).hintColor),
-                          // ) : const SizedBox(),
 
                           isStore ? RatingBar(
                             rating: isStore ? store!.avgRating : item!.avgRating, size: desktop ? 15 : 12,

@@ -1,4 +1,3 @@
-
 import 'package:sixam_mart/features/chat/domain/models/chat_model.dart';
 
 class ConversationsModel {
@@ -31,7 +30,6 @@ class ConversationsModel {
     }
     return data;
   }
-
 }
 
 class Conversation {
@@ -49,21 +47,21 @@ class Conversation {
   User? receiver;
   Message? lastMessage;
 
-  Conversation(
-      {this.id,
-        this.senderId,
-        this.senderType,
-        this.receiverId,
-        this.receiverType,
-        this.unreadMessageCount,
-        this.lastMessageId,
-        this.lastMessageTime,
-        this.createdAt,
-        this.updatedAt,
-        this.sender,
-        this.receiver,
-        this.lastMessage,
-      });
+  Conversation({
+    this.id,
+    this.senderId,
+    this.senderType,
+    this.receiverId,
+    this.receiverType,
+    this.unreadMessageCount,
+    this.lastMessageId,
+    this.lastMessageTime,
+    this.createdAt,
+    this.updatedAt,
+    this.sender,
+    this.receiver,
+    this.lastMessage,
+  });
 
   Conversation.fromJson(Map<String, dynamic> json) {
     id = json['id'];
@@ -116,15 +114,7 @@ class User {
   String? createdAt;
   String? updatedAt;
 
-  User(
-      {this.id,
-        this.fName,
-        this.lName,
-        this.phone,
-        this.email,
-        this.image,
-        this.createdAt,
-        this.updatedAt});
+  User({this.id, this.fName, this.lName, this.phone, this.email, this.image, this.createdAt, this.updatedAt});
 
   User.fromJson(Map<String, dynamic> json) {
     id = json['id'];

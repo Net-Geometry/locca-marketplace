@@ -206,16 +206,6 @@ class CartItemWidget extends StatelessWidget {
                       ]);
                     }
                   ),
-
-                  // !ResponsiveHelper.isMobile(context) ? Padding(
-                  //   padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall),
-                  //   child: IconButton(
-                  //     onPressed: () {
-                  //       Get.find<CartController>().removeFromCart(cartIndex);
-                  //     },
-                  //     icon: const Icon(Icons.delete, color: Colors.red),
-                  //   ),
-                  // ) : const SizedBox(),
                 ]),
 
                 !ResponsiveHelper.isDesktop(context) ? (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(

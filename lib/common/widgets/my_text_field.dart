@@ -21,23 +21,23 @@ class MyTextField extends StatefulWidget {
   final bool autoFocus;
 
   const MyTextField({
-        super.key,
-        this.hintText = '',
-        this.controller,
-        this.focusNode,
-        this.nextFocus,
-        this.isEnabled = true,
-        this.inputType = TextInputType.text,
-        this.inputAction = TextInputAction.next,
-        this.maxLines = 1,
-        this.onSubmit,
-        this.onChanged,
-        this.capitalization = TextCapitalization.none,
-        this.onTap,
-        this.fillColor,
-        this.isPassword = false,
-        this.autoFocus = false,
-      });
+    super.key,
+    this.hintText = '',
+    this.controller,
+    this.focusNode,
+    this.nextFocus,
+    this.isEnabled = true,
+    this.inputType = TextInputType.text,
+    this.inputAction = TextInputAction.next,
+    this.maxLines = 1,
+    this.onSubmit,
+    this.onChanged,
+    this.capitalization = TextCapitalization.none,
+    this.onTap,
+    this.fillColor,
+    this.isPassword = false,
+    this.autoFocus = false,
+  });
 
   @override
   MyTextFieldState createState() => MyTextFieldState();
@@ -60,7 +60,6 @@ class MyTextFieldState extends State<MyTextField> {
       textCapitalization: widget.capitalization,
       enabled: widget.isEnabled,
       autofocus: widget.autoFocus,
-      //onChanged: widget.isSearch ? widget.languageProvider.searchLanguage : null,
       obscureText: widget.isPassword ? _obscureText : false,
       inputFormatters: widget.inputType == TextInputType.phone ? <TextInputFormatter>[FilteringTextInputFormatter.allow(RegExp('[0-9+]'))] : null,
       decoration: InputDecoration(

@@ -14,9 +14,7 @@ class ProductFlashSale {
     totalSize = json['total_size'];
     limit = int.parse(json['limit'].toString());
     offset = int.parse(json['offset'].toString());
-    flashSale = json['flash_sale'] != null
-        ?  FlashSaleModel.fromJson(json['flash_sale'])
-        : null;
+    flashSale = json['flash_sale'] != null ? FlashSaleModel.fromJson(json['flash_sale']) : null;
     if (json['products'] != null) {
       products = <Products>[];
       json['products'].forEach((v) {
@@ -39,7 +37,6 @@ class ProductFlashSale {
     return data;
   }
 }
-
 
 class Products {
   int? id;
@@ -150,20 +147,21 @@ class Module {
   int? allZoneService;
   List<Translations>? translations;
 
-  Module(
-      {this.id,
-        this.moduleName,
-        this.moduleType,
-        this.thumbnail,
-        this.status,
-        this.storesCount,
-        this.createdAt,
-        this.updatedAt,
-        this.icon,
-        this.themeId,
-        this.description,
-        this.allZoneService,
-        this.translations});
+  Module({
+    this.id,
+    this.moduleName,
+    this.moduleType,
+    this.thumbnail,
+    this.status,
+    this.storesCount,
+    this.createdAt,
+    this.updatedAt,
+    this.icon,
+    this.themeId,
+    this.description,
+    this.allZoneService,
+    this.translations,
+  });
 
   Module.fromJson(Map<String, dynamic> json) {
     id = json['id'];

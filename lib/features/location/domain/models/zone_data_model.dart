@@ -13,7 +13,19 @@ class ZoneDataModel {
   double? minimumShippingCharge;
   double? perKmShippingCharge;
 
-  ZoneDataModel({this.id, this.name, this.coordinates, this.status, this.createdAt, this.updatedAt, this.restaurantWiseTopic, this.customerWiseTopic, this.deliverymanWiseTopic, this.minimumShippingCharge, this.perKmShippingCharge});
+  ZoneDataModel({
+    this.id,
+    this.name,
+    this.coordinates,
+    this.status,
+    this.createdAt,
+    this.updatedAt,
+    this.restaurantWiseTopic,
+    this.customerWiseTopic,
+    this.deliverymanWiseTopic,
+    this.minimumShippingCharge,
+    this.perKmShippingCharge,
+  });
 
   ZoneDataModel.fromJson(Map<String, dynamic> json) {
     id = json['id'];

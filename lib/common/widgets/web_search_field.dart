@@ -12,7 +12,8 @@ class WebSearchField extends StatefulWidget {
   final Function? onSubmit;
   final Function? onChanged;
   final Widget? prefixWidget;
-  const WebSearchField({super.key, required this.controller, required this.hint, required this.suffixIcon, required this.iconPressed, this.filledColor, this.onSubmit, this.onChanged, this.iconColor, this.prefixWidget});
+  const WebSearchField({super.key, required this.controller, required this.hint, required this.suffixIcon, required this.iconPressed,
+    this.filledColor, this.onSubmit, this.onChanged, this.iconColor, this.prefixWidget});
 
   @override
   State<WebSearchField> createState() => _WebSearchFieldState();

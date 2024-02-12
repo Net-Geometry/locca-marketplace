@@ -125,7 +125,7 @@ class _MyAppState extends State<MyApp> {
     }
     Get.find<SplashController>().getConfigData(loadLandingData: GetPlatform.isWeb).then((bool isSuccess) async {
       if (isSuccess) {
-        if (AuthHelper.isLoggedIn()) {
+        if (Get.find<AuthController>().isLoggedIn()) {
           Get.find<AuthController>().updateToken();
           if(Get.find<SplashController>().module != null) {
             await Get.find<FavouriteController>().getFavouriteList();

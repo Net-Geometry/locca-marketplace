@@ -250,12 +250,12 @@ class OrderModel {
         }
       }else{
         orderProof = [];
-        orderProof!.add(json['order_proof'].toString());
+        if(json['order_proof'] != '') {
+          orderProof!.add(json['order_proof'].toString());
+        }
       }
     }
-    offlinePayment = json['offline_payment'] != null
-        ? OfflinePayment.fromJson(json['offline_payment'])
-        : null;
+    offlinePayment = json['offline_payment'] != null ? OfflinePayment.fromJson(json['offline_payment']) : null;
     flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble();
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
   }

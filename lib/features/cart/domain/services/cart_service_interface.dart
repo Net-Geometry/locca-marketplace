@@ -10,7 +10,7 @@ abstract class CartServiceInterface {
   List<AddOns> prepareAddonList(CartModel cartModel);
   double calculateAddonPrice(double addOns, List<AddOns> addOnList, CartModel cartModel);
   double calculateVariationPrice(bool isFoodVariation, CartModel cartModel, double? discount, String? discountType, double variationPrice);
-  double calculateVariationWithoutDiscountPrice(bool isFoodVariation, CartModel cartModel);
+  double calculateVariationWithoutDiscountPrice(bool isFoodVariation, CartModel cartModel, double variationWithoutDiscount);
   bool checkVariation(bool isFoodVariation, CartModel cartModel);
   Future<void> addSharedPrefCartList(List<CartModel> cartProductList);
   int? getCartId(int cartIndex, List<CartModel> cartList);

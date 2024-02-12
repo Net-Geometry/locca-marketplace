@@ -1141,5 +1141,8 @@
   "receiver_info": "معلومات الريسيفر",
   "pickup_location": "موقع الاستلام",
   "what_are_you_wish_to_send": "ما الذي ترغب في إرساله؟",
-  "review_submitted_successfully" : "تم إرسال المراجعة بنجاح"
+  "review_submitted_successfully" : "تم إرسال المراجعة بنجاح",
+  "minimum_delivery_time_can_not_be_empty" : "لا يمكن أن يكون الحد الأدنى لوقت التسليم فارغًا",
+  "maximum_delivery_time_can_not_be_empty" : "لا يمكن أن يكون الحد الأقصى لوقت التسليم فارغًا",
+  "time_unit_can_not_be_empty" : "لا يمكن أن يكون وحدة الوقت فارغة"
 }

@@ -165,13 +165,11 @@ class FlashProductCardShimmer extends StatelessWidget {
                         height: 10, width: 100,
                         color: Theme.of(context).cardColor,
                       ),
-                      //const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Container(
                         height: 10, width: 200,
                         color: Theme.of(context).cardColor,
                       ),
-                      //const SizedBox(height: Dimensions.paddingSizeSmall),
 
                       Container(
                         height: 10, width: 100,

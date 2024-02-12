@@ -1,5 +1,4 @@
 import 'dart:convert';
-
 import 'package:sixam_mart/features/address/domain/models/address_model.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 
@@ -38,41 +37,41 @@ class PlaceOrderBodyModel {
   int? _isBuyNow;
   String? _guestEmail;
 
-  PlaceOrderBodyModel(
-      {required List<OnlineCart> cart,
-        required double? couponDiscountAmount,
-        required String? couponCode,
-        required double orderAmount,
-        required String? orderType,
-        required String paymentMethod,
-        required int? storeId,
-        required double? distance,
-        required String? scheduleAt,
-        required double? discountAmount,
-        required double taxAmount,
-        required String orderNote,
-        required String? address,
-        required AddressModel? receiverDetails,
-        required String? latitude,
-        required String? longitude,
-        required int? senderZoneId,
-        required String contactPersonName,
-        required String? contactPersonNumber,
-        required String? addressType,
-        required String? parcelCategoryId,
-        required String? chargePayer,
-        required String streetNumber,
-        required String house,
-        required String floor,
-        required String dmTips,
-        required String unavailableItemNote,
-        required String deliveryInstruction,
-        required int cutlery,
-        required int partialPayment,
-        required int guestId,
-        required int isBuyNow,
-        required String? guestEmail,
-      }) {
+  PlaceOrderBodyModel({
+    required List<OnlineCart> cart,
+    required double? couponDiscountAmount,
+    required String? couponCode,
+    required double orderAmount,
+    required String? orderType,
+    required String paymentMethod,
+    required int? storeId,
+    required double? distance,
+    required String? scheduleAt,
+    required double? discountAmount,
+    required double taxAmount,
+    required String orderNote,
+    required String? address,
+    required AddressModel? receiverDetails,
+    required String? latitude,
+    required String? longitude,
+    required int? senderZoneId,
+    required String contactPersonName,
+    required String? contactPersonNumber,
+    required String? addressType,
+    required String? parcelCategoryId,
+    required String? chargePayer,
+    required String streetNumber,
+    required String house,
+    required String floor,
+    required String dmTips,
+    required String unavailableItemNote,
+    required String deliveryInstruction,
+    required int cutlery,
+    required int partialPayment,
+    required int guestId,
+    required int isBuyNow,
+    required String? guestEmail,
+  }) {
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
     _orderAmount = orderAmount;
@@ -148,7 +147,7 @@ class PlaceOrderBodyModel {
         _cart!.add(OnlineCart.fromJson(v));
       });
     }
-    _couponDiscountAmount = double.parse(json['coupon_discount_amount']??0.toString());
+    _couponDiscountAmount = double.parse(json['coupon_discount_amount'] ?? 0.toString());
     _orderAmount = double.parse(json['order_amount'].toString());
     _orderType = json['order_type'];
     _paymentMethod = json['payment_method'];
@@ -160,9 +159,8 @@ class PlaceOrderBodyModel {
     _discountAmount = double.parse(json['discount_amount'].toString());
     _taxAmount = double.parse(json['tax_amount'].toString());
     _address = json['address'];
-    _receiverDetails = json['receiver_details'] != null
-        ? AddressModel.fromJson(json['receiver_details'] is String ? jsonDecode(json['receiver_details']) : json['receiver_details'])
-        : null;
+    _receiverDetails = json['receiver_details'] != null ? AddressModel.fromJson(json['receiver_details'] is String ? jsonDecode(json['receiver_details'])
+        : json['receiver_details']) : null;
     _latitude = json['latitude'];
     _longitude = json['longitude'];
     _senderZoneId = json['sender_zone_id'] != null ? int.parse(json['sender_zone_id'].toString()) : null;
@@ -189,23 +187,23 @@ class PlaceOrderBodyModel {
     if (_cart != null) {
       data['cart'] = jsonEncode(_cart!.map((v) => v.toJson()).toList());
     }
-    if(_couponDiscountAmount != null) {
+    if (_couponDiscountAmount != null) {
       data['coupon_discount_amount'] = _couponDiscountAmount.toString();
     }
     data['order_amount'] = _orderAmount.toString();
     data['order_type'] = _orderType!;
     data['payment_method'] = _paymentMethod!;
-    if(_orderNote != null && _orderNote!.isNotEmpty) {
+    if (_orderNote != null && _orderNote!.isNotEmpty) {
       data['order_note'] = _orderNote!;
     }
-    if(_couponCode != null) {
+    if (_couponCode != null) {
       data['coupon_code'] = _couponCode!;
     }
-    if(_storeId != null) {
+    if (_storeId != null) {
       data['store_id'] = _storeId.toString();
     }
     data['distance'] = _distance.toString();
-    if(_scheduleAt != null) {
+    if (_scheduleAt != null) {
       data['schedule_at'] = _scheduleAt!;
     }
     data['discount_amount'] = _discountAmount.toString();
@@ -216,7 +214,7 @@ class PlaceOrderBodyModel {
     }
     data['latitude'] = _latitude ?? '';
     data['longitude'] = _longitude ?? '';
-    if(_senderZoneId != null) {
+    if (_senderZoneId != null) {
       data['sender_zone_id'] = _senderZoneId.toString();
     }
     data['contact_person_name'] = _contactPersonName!;
@@ -234,15 +232,15 @@ class PlaceOrderBodyModel {
     data['dm_tips'] = _dmTips.toString();
     data['unavailable_item_note'] = _unavailableItemNote.toString();
     data['delivery_instruction'] = _deliveryInstruction.toString();
-    if(_cutlery != null){
+    if (_cutlery != null) {
       data['cutlery'] = _cutlery.toString();
     }
     data['partial_payment'] = _partialPayment.toString();
-    if(_guestId != 0) {
+    if (_guestId != 0) {
       data['guest_id'] = _guestId.toString();
     }
     data['is_buy_now'] = _isBuyNow.toString();
-    if(_guestEmail != null) {
+    if (_guestEmail != null) {
       data['contact_person_email'] = _guestEmail!;
     }
     return data;
@@ -265,20 +263,19 @@ class OnlineCart {
   String? _itemType;
 
   OnlineCart(
-      int? cartId,
-      int? itemId,
-      int? itemCampaignId,
-      String price,
-      String variant,
-      List<Variation>? variation,
-      List<OrderVariation>? variations,
-      int? quantity,
-      List<int?> addOnIds,
-      List<AddOns>? addOns,
-      List<int?> addOnQtys,
-      String model,
-      {String? itemType}
-      ) {
+    int? cartId,
+    int? itemId,
+    int? itemCampaignId,
+    String price,
+    String variant,
+    List<Variation>? variation,
+    List<OrderVariation>? variations,
+    int? quantity,
+    List<int?> addOnIds,
+    List<AddOns>? addOns,
+    List<int?> addOnQtys,
+    String model,
+    {String? itemType}){
     _cartId = cartId;
     _itemId = itemId;
     _itemCampaignId = itemCampaignId;
@@ -318,7 +315,7 @@ class OnlineCart {
       json['variation'].forEach((v) {
         _variation!.add(Variation.fromJson(v));
       });
-    }else if (json['variation'] != null) {
+    } else if (json['variation'] != null) {
       _variations = [];
       json['variation'].forEach((v) {
         _variations!.add(OrderVariation.fromJson(v));
@@ -334,7 +331,7 @@ class OnlineCart {
     }
     _addOnQtys = json['add_on_qtys'].cast<int>();
     _model = json['model'];
-    if(json['item_type'] != null && json['item_type'] != 'null') {
+    if (json['item_type'] != null && json['item_type'] != 'null') {
       _itemType = json['item_type'];
     }
   }
@@ -348,7 +345,7 @@ class OnlineCart {
     data['variant'] = _variant;
     if (_variation != null) {
       data['variation'] = _variation!.map((v) => v.toJson()).toList();
-    }else if(_variations != null) {
+    } else if (_variations != null) {
       data['variation'] = _variations!.map((v) => v.toJson()).toList();
     }
     data['quantity'] = _quantity;
@@ -358,7 +355,7 @@ class OnlineCart {
     }
     data['add_on_qtys'] = _addOnQtys;
     data['model'] = _model;
-    if(_itemType != null) {
+    if (_itemType != null) {
       data['item_type'] = _itemType;
     }
     return data;
@@ -373,8 +370,7 @@ class OrderVariation {
 
   OrderVariation.fromJson(Map<String, dynamic> json) {
     name = json['name'];
-    values =
-    json['values'] != null ? OrderVariationValue.fromJson(json['values']) : null;
+    values = json['values'] != null ? OrderVariationValue.fromJson(json['values']) : null;
   }
 
   Map<String, dynamic> toJson() {

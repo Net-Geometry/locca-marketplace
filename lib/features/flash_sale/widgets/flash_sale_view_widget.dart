@@ -172,28 +172,30 @@ class FlashSaleShimmerView extends StatelessWidget {
               const Spacer(),
 
               Row(children: [
+
                 TimerWidget(
-                    timeCount: 00,
-                    timeUnit: 'days'.tr
+                  timeCount: 00,
+                  timeUnit: 'days'.tr,
                 ),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 TimerWidget(
-                    timeCount: 00,
-                    timeUnit: 'hours'.tr
+                  timeCount: 00,
+                  timeUnit: 'hours'.tr,
                 ),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 TimerWidget(
-                    timeCount: 00,
-                    timeUnit: 'mins'.tr
+                  timeCount: 00,
+                  timeUnit: 'mins'.tr,
                 ),
                 const SizedBox(width: Dimensions.paddingSizeDefault),
 
                 TimerWidget(
-                    timeCount: 00,
-                    timeUnit: 'sec'.tr
+                  timeCount: 00,
+                  timeUnit: 'sec'.tr,
                 ),
+
               ])
             ]),
           ),

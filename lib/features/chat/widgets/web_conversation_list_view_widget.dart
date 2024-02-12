@@ -34,7 +34,6 @@ class _WebConversationListViewWidgetState extends State<WebConversationListViewW
   void initState() {
     super.initState();
 
-    // Get.find<ChatController>().setType(widget.type);
     Get.find<ChatController>().getConversationList(1, type: widget.type);
   }
 

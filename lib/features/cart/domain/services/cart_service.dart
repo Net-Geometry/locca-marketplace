@@ -122,8 +122,8 @@ class CartService implements CartServiceInterface {
   }
 
   @override
-  double calculateVariationWithoutDiscountPrice(bool isFoodVariation, CartModel cartModel) {
-    double variationWithoutDiscountPrice = 0;
+  double calculateVariationWithoutDiscountPrice(bool isFoodVariation, CartModel cartModel, double variationWithoutDiscount) {
+    double variationWithoutDiscountPrice = variationWithoutDiscount;
     if(!isFoodVariation) {
       String variationType = '';
       for(int i=0; i<cartModel.variation!.length; i++) {
@@ -133,6 +133,14 @@ class CartService implements CartServiceInterface {
         if (variation.type == variationType) {
           variationWithoutDiscountPrice = (variation.price! * cartModel.quantity!);
           break;
+        }
+      }
+    } else {
+      for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
+        for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
+          if(cartModel.foodVariations![index][i]!) {
+            variationWithoutDiscountPrice += (cartModel.item!.foodVariations![index].variationValues![i].optionPrice! * cartModel.quantity!);
+          }
         }
       }
     }
@@ -154,6 +162,7 @@ class CartService implements CartServiceInterface {
         }
       }
     }
+    print('========have variation : $haveVariation');
     return haveVariation;
   }
 

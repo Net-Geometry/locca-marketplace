@@ -12,6 +12,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/features/item/domain/models/item_model.dart' as item_variation;
 
 class CartController extends GetxController implements GetxService {
   final CartServiceInterface cartServiceInterface;
@@ -100,13 +101,14 @@ class CartController extends GetxController implements GetxService {
 
       _addOns = cartServiceInterface.calculateAddonPrice(_addOns, addOnList, cartModel);
 
-      _variationPrice += cartServiceInterface.calculateVariationPrice(isFoodVariation, cartModel, discount, discountType, _variationPrice);
+      _variationPrice = cartServiceInterface.calculateVariationPrice(isFoodVariation, cartModel, discount, discountType, _variationPrice);
 
-      variationWithoutDiscountPrice = cartServiceInterface.calculateVariationWithoutDiscountPrice(isFoodVariation, cartModel);
+      variationWithoutDiscountPrice = cartServiceInterface.calculateVariationWithoutDiscountPrice(isFoodVariation, cartModel, variationWithoutDiscountPrice);
       haveVariation = cartServiceInterface.checkVariation(isFoodVariation, cartModel);
 
       double price = haveVariation ? variationWithoutDiscountPrice : (cartModel.item!.price! * cartModel.quantity!);
-      double discountPrice = haveVariation ? (variationWithoutDiscountPrice - _variationPrice) : (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
+      double discountPrice = haveVariation ? (variationWithoutDiscountPrice - _variationPrice)
+          : (price - (PriceConverter.convertWithDiscount(cartModel.item!.price!, discount, discountType)! * cartModel.quantity!));
 
       _itemPrice = _itemPrice + price;
       _itemDiscountPrice = _itemDiscountPrice + discountPrice;
@@ -114,6 +116,7 @@ class CartController extends GetxController implements GetxService {
       haveVariation = false;
     }
     if(isFoodVariation){
+      _itemDiscountPrice = _itemDiscountPrice + (variationWithoutDiscountPrice - _variationPrice);
       _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
     } else {
       _subTotal = (_itemPrice - _itemDiscountPrice);

@@ -106,25 +106,6 @@ class CustomNavigationDrawerState extends State<CustomNavigationDrawer> with Sin
                 },
                 itemCount: splashController.moduleList!.length,
               ),
-              // InkWell(
-              //   onTap: () {
-              //     setState(() {
-              //       isCollapsed = !isCollapsed;
-              //       isCollapsed
-              //           ? _animationController.forward()
-              //           : _animationController.reverse();
-              //     });
-              //   },
-              //   child: AnimatedIcon(
-              //     icon: AnimatedIcons.close_menu,
-              //     progress: _animationController,
-              //     color: selectedColor,
-              //     size: 25,
-              //   ),
-              // ),
-              // SizedBox(
-              //   height: 20,
-              // ),
             ],
           ),
         ),
@@ -180,7 +161,6 @@ class CollapsingListTileState extends State<CollapsingListTile> {
               borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
               child: CustomImage(
                 image: '${Get.find<SplashController>().configModel!.baseUrls!.moduleImageUrl}/${widget.icon}',
-                // color: widget.isSelected ? widget.selectedColor : Colors.white30,
                 width: 25, height: 25,
               ),
             ),
