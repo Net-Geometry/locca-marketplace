@@ -51,6 +51,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
     if(widget.forParcel) {
       pageController = PageController(viewportFraction: 0.85, initialPage: Get.find<ParcelController>().selectedOfflineBankIndex);
       Get.find<PaymentController>().selectOfflineBank(Get.find<ParcelController>().selectedOfflineBankIndex, canUpdate: false);
+      await Get.find<PaymentController>().getOfflineMethodList();
       Get.find<PaymentController>().changesMethod(canUpdate: false);
     }
     if(Get.find<PaymentController>().offlineMethodList == null){
