@@ -111,10 +111,10 @@ class _MyAppState extends State<MyApp> {
 
   void _route() async {
     if(GetPlatform.isWeb) {
-      await Get.find<SplashController>().initSharedData();
-      if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
-        Get.find<AuthController>().clearSharedAddress();
-      }
+       Get.find<SplashController>().initSharedData();
+      // if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
+      //   Get.find<AuthController>().clearSharedAddress();
+      // }
 
       if(!AuthHelper.isLoggedIn() && !AuthHelper.isGuestLoggedIn() /*&& !ResponsiveHelper.isDesktop(Get.context!)*/) {
         await Get.find<AuthController>().guestLogin();
