@@ -33,7 +33,7 @@ class _CircleListViewState extends State<CircleListView> {
           }
         } else if(campaignController.itemCampaignList!.length == 2){
           for(int i = 0; i < 3; i++){
-            itemCampaignList.add(campaignController.itemCampaignList![0]);
+            itemCampaignList.add(campaignController.itemCampaignList![i % 2]);
           }
         }else{
           itemCampaignList.addAll(campaignController.itemCampaignList!);
