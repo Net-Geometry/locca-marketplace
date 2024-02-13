@@ -147,6 +147,11 @@ import 'package:sixam_mart/features/store/domain/repositories/store_repository.d
 import 'package:sixam_mart/features/store/domain/repositories/store_repository_interface.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service.dart';
 import 'package:sixam_mart/features/store/domain/services/store_service_interface.dart';
+import 'package:sixam_mart/features/verification/controllers/verification_controller.dart';
+import 'package:sixam_mart/features/verification/domein/reposotories/verification_repository.dart';
+import 'package:sixam_mart/features/verification/domein/reposotories/verification_repository_interface.dart';
+import 'package:sixam_mart/features/verification/domein/services/verification_service.dart';
+import 'package:sixam_mart/features/verification/domein/services/verification_service_interface.dart';
 import 'package:sixam_mart/features/wallet/controllers/wallet_controller.dart';
 import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository.dart';
 import 'package:sixam_mart/features/wallet/domain/repositories/wallet_repository_interface.dart';
@@ -257,6 +262,8 @@ Future<Map<String, Map<String, String>>> init() async {
   CartRepositoryInterface cartRepositoryInterface = CartRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => cartRepositoryInterface);
 
+  VerificationRepositoryInterface verificationRepositoryInterface = VerificationRepository(apiClient: Get.find(), sharedPreferences: Get.find());
+  Get.lazyPut(() => verificationRepositoryInterface);
 
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
@@ -346,6 +353,9 @@ Future<Map<String, Map<String, String>>> init() async {
   CartServiceInterface cartServiceInterface = CartService(cartRepositoryInterface: Get.find());
   Get.lazyPut(() => cartServiceInterface);
 
+  VerificationServiceInterface verificationServiceInterface = VerificationService(verificationRepoInterface: Get.find(), authRepoInterface: Get.find());
+  Get.lazyPut(() => verificationServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashServiceInterface: Get.find()));
@@ -381,6 +391,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => ReviewController(reviewServiceInterface: Get.find()));
   Get.lazyPut(() => CategoryController(categoryServiceInterface: Get.find()));
   Get.lazyPut(() => LoyaltyController(loyaltyServiceInterface: Get.find()));
+  Get.lazyPut(() => VerificationController(verificationServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
