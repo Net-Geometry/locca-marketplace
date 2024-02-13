@@ -1144,5 +1144,6 @@
   "review_submitted_successfully" : "পর্যালোচনা সফলভাবে জমা দেওয়া হয়েছে",
   "minimum_delivery_time_can_not_be_empty" : "ন্যূনতম ডেলিভারি সময় খালি রাখা যাবে না",
   "maximum_delivery_time_can_not_be_empty" : "সর্বাধিক ডেলিভারি সময় খালি রাখা যাবে না",
-  "time_unit_can_not_be_empty" : "সময় একক খালি রাখা যাবে না"
+  "time_unit_can_not_be_empty" : "সময় একক খালি রাখা যাবে না",
+  "please_upload_identity_image" : "দয়া করে পরিচয় চিত্র আপলোড করুন"
 }

@@ -1122,6 +1122,8 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       showCustomSnackBar('upload_delivery_man_image'.tr);
     }else if(deliverymanRegiController.vehicleIndex! == -1) {
       showCustomSnackBar('please_select_vehicle_for_the_deliveryman'.tr);
+    }else if(deliverymanRegiController.pickedIdentities.isEmpty) {
+      showCustomSnackBar('please_upload_identity_image'.tr);
     }else {
       deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
