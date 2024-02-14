@@ -71,7 +71,7 @@ class ItemRepository implements ItemRepositoryInterface {
     } else if(isCommonConditions) {
       return await _getCommonConditions();
     } else if(isDiscountedItems) {
-      return await _getDiscountedItemList();
+      return await _getDiscountedItemList(type!);
     }
   }
 
@@ -123,9 +123,9 @@ class ItemRepository implements ItemRepositoryInterface {
     return commonConditions;
   }
 
-  Future<List<Item>?> _getDiscountedItemList() async {
+  Future<List<Item>?> _getDiscountedItemList(String type) async {
     List<Item>? discountedItemList;
-    Response response = await apiClient.getData('${AppConstants.discountedItemsUri}?offset=1&limit=50');
+    Response response = await apiClient.getData('${AppConstants.discountedItemsUri}?type=$type&offset=1&limit=50');
     if (response.statusCode == 200) {
       discountedItemList = [];
       discountedItemList.addAll(ItemModel.fromJson(response.body).items!);

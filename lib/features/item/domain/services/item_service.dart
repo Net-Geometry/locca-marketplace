@@ -33,8 +33,8 @@ class ItemService implements ItemServiceInterface {
   }
 
   @override
-  Future<List<Item>?> getDiscountedItemList() async {
-    return await itemRepositoryInterface.getList(isDiscountedItems: true);
+  Future<List<Item>?> getDiscountedItemList(String type) async {
+    return await itemRepositoryInterface.getList(isDiscountedItems: true, type: type);
   }
 
   @override

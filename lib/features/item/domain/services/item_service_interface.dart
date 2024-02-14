@@ -8,7 +8,7 @@ abstract class ItemServiceInterface {
   Future<ItemModel?> getReviewedItemList(String type);
   Future<ItemModel?> getFeaturedCategoriesItemList();
   Future<List<Item>?> getRecommendedItemList(String type);
-  Future<List<Item>?> getDiscountedItemList();
+  Future<List<Item>?> getDiscountedItemList(String type);
   Future<Item?> getItemDetails(int? itemID);
   Future<BasicMedicineModel?> getBasicMedicine();
   Future<List<CommonConditionModel>?> getCommonConditions();
