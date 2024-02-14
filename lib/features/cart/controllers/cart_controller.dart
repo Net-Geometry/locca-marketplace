@@ -158,7 +158,10 @@ class CartController extends GetxController implements GetxService {
   }
 
   Future<void> removeFromCart(int index, {Item? item}) async {
-    await removeCartItemOnline(_cartList[index].id!, item: item);
+    int cartId = _cartList[index].id!;
+    _cartList.removeAt(index);
+    update();
+    await removeCartItemOnline(cartId, item: item);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();
     }

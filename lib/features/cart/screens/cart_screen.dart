@@ -116,7 +116,6 @@ class _CartScreenState extends State<CartScreen> {
                                     child: TextButton.icon(
                                       onPressed: (){
                                         cartController.forcefullySetModule(cartController.cartList[0].item!.moduleId!);
-                                        //print('----current_route___ ${Get.routeTree.routes}');
                                         Get.toNamed(
                                           RouteHelper.getStoreRoute(id: cartController.cartList[0].item!.storeId, page: 'item'),
                                           arguments: StoreScreen(store: Store(id: cartController.cartList[0].item!.storeId), fromModule: false),
