@@ -83,6 +83,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
 
   Future<void> setZoneIndex(int? index, {bool canUpdate = true}) async {
     _selectedZoneIndex = index;
+    _moduleList = null;
+    _selectedModuleIndex = -1;
+    update();
     if(canUpdate){
       await getModules(zoneList![selectedZoneIndex!].id);
       update();

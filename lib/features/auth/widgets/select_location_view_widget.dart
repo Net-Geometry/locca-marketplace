@@ -59,10 +59,11 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
 
             Row(children: [
-              Expanded(child: storeRegController.moduleList != null ? const ModuleViewWidget() : const SizedBox()),
+              Expanded(child: zoneSection(storeRegController, zoneList)),
               SizedBox(width: storeRegController.moduleList != null ? Dimensions.paddingSizeSmall : 0),
 
-              Expanded(child: zoneSection(storeRegController, zoneList)),
+              const Expanded(child: ModuleViewWidget()),
+
             ]),
             const SizedBox(height: Dimensions.paddingSizeExtraLarge),
 
