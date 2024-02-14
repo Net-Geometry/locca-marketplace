@@ -12,7 +12,6 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/module_helper.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
-import 'package:sixam_mart/features/item/domain/models/item_model.dart' as item_variation;
 
 class CartController extends GetxController implements GetxService {
   final CartServiceInterface cartServiceInterface;
@@ -117,6 +116,7 @@ class CartController extends GetxController implements GetxService {
     }
     if(isFoodVariation){
       _itemDiscountPrice = _itemDiscountPrice + (variationWithoutDiscountPrice - _variationPrice);
+      _variationPrice =  variationWithoutDiscountPrice;
       _subTotal = (_itemPrice - _itemDiscountPrice) + _addOns + _variationPrice;
     } else {
       _subTotal = (_itemPrice - _itemDiscountPrice);

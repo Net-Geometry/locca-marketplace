@@ -160,7 +160,7 @@ class Pivot {
     moduleId = json['module_id'];
     perKmShippingCharge = json['per_km_shipping_charge']?.toDouble();
     minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
-    maximumShippingCharge = json['maximum_shipping_charge']?.toDouble();
+    maximumShippingCharge =  (json['maximum_shipping_charge'] != null && json['maximum_shipping_charge'] == 0) ? null : json['maximum_shipping_charge']?.toDouble();
     maximumCodOrderAmount = json['maximum_cod_order_amount']?.toDouble();
   }
 
