@@ -53,12 +53,6 @@ class CategoryController extends GetxController implements GetxService {
   String? _searchText = '';
   String? get searchText => _searchText;
 
-  String? _storeResultText = '';
-  String? get storeResultText => _storeResultText;
-
-  String? _itemResultText = '';
-  String? get itemResultText => _itemResultText;
-
   int _offset = 1;
   int get offset => _offset;
 
@@ -149,7 +143,7 @@ class CategoryController extends GetxController implements GetxService {
   }
 
   void searchData(String? query, String? categoryID, String type) async {
-    if((_isStore && query!.isNotEmpty /*&& query != _storeResultText*/) || (!_isStore && query!.isNotEmpty /*&& query != _itemResultText*/)) {
+    if((_isStore && query!.isNotEmpty) || (!_isStore && query!.isNotEmpty /*&& query != _itemResultText*/)) {
       _searchText = query;
       _type = type;
       _isStore ? _searchStoreList = null : _searchItemList = null;
@@ -162,12 +156,10 @@ class CategoryController extends GetxController implements GetxService {
           _isStore ? _searchStoreList = [] : _searchItemList = [];
         } else {
           if (_isStore) {
-            // _storeResultText = query;
             _searchStoreList = [];
             _searchStoreList!.addAll(StoreModel.fromJson(response.body).stores!);
             update();
           } else {
-            // _itemResultText = query;
             _searchItemList = [];
             _searchItemList!.addAll(ItemModel.fromJson(response.body).items!);
           }
