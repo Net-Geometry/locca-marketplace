@@ -1144,5 +1144,6 @@
   "minimum_delivery_time_can_not_be_empty" : "El tiempo de entrega mínimo no puede estar vacío",
   "maximum_delivery_time_can_not_be_empty" : "El tiempo de entrega máximo no puede estar vacío",
   "time_unit_can_not_be_empty" : "La unidad de tiempo no puede estar vacía",
-  "please_upload_identity_image" : "Por favor, sube la imagen de identidad"
+  "please_upload_identity_image" : "Por favor, sube la imagen de identidad",
+  "please_select_deliveryman_type" : "Por favor seleccione el tipo de repartidor"
 }

@@ -276,7 +276,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
                   '${offlineMethodList[index].methodFields![i].inputName!.toString().replaceAll('_', ' ')} : ',
                   style: robotoMedium.copyWith(color: Theme.of(context).textTheme.bodyMedium!.color!.withOpacity(0.5)),
                 ),
-                Text(offlineMethodList[index].methodFields![i].inputData!, style: robotoMedium),
+                Flexible(child: Text(offlineMethodList[index].methodFields![i].inputData!, style: robotoMedium, overflow: TextOverflow.ellipsis)),
               ]),
             );
           })

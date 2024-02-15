@@ -1145,5 +1145,6 @@
   "minimum_delivery_time_can_not_be_empty" : "Minimum delivery time can not be empty",
   "maximum_delivery_time_can_not_be_empty" : "Maximum delivery time can not be empty",
   "time_unit_can_not_be_empty" : "Time unit can not be empty",
-  "please_upload_identity_image" : "Please upload identity image"
+  "please_upload_identity_image" : "Please upload identity image",
+  "please_select_deliveryman_type" : "Please select deliveryman type"
 }
