@@ -74,7 +74,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         if(Get.find<DeliverymanRegistrationController>().dmStatus != 0.4 && !didPop){
           Get.find<DeliverymanRegistrationController>().dmStatusChange(0.4);
         }else{
-          Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4));
+          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4)));
         }
       },
       child: Scaffold(
@@ -83,7 +83,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
           if(Get.find<DeliverymanRegistrationController>().dmStatus != 0.4){
             Get.find<DeliverymanRegistrationController>().dmStatusChange(0.4);
           }else{
-            Get.back();
+            Future.delayed(const Duration(milliseconds: 0), () => Get.back());
           }
         },),
         endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,

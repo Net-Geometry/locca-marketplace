@@ -161,6 +161,7 @@ class CartController extends GetxController implements GetxService {
     int cartId = _cartList[index].id!;
     _cartList.removeAt(index);
     update();
+    Get.find<ItemController>().cartIndexSet();
     await removeCartItemOnline(cartId, item: item);
     if(Get.find<ItemController>().item != null) {
       Get.find<ItemController>().cartIndexSet();

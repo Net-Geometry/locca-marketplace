@@ -97,7 +97,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           Get.find<StoreRegistrationController>().storeStatusChange(0.4);
           firstTime = false;
         }else{
-          Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4));
+          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4)));
         }
       },
       child: Scaffold(
@@ -106,7 +106,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             Get.find<StoreRegistrationController>().storeStatusChange(0.4);
             firstTime = false;
           }else{
-            Get.back();
+            Future.delayed(const Duration(milliseconds: 0), () => Get.back());
           }
         }),
         endDrawer: const MenuDrawer(), endDrawerEnableOpenDragGesture: false,
