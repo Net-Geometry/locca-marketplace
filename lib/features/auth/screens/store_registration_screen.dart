@@ -5,6 +5,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
@@ -15,7 +16,6 @@ import 'package:sixam_mart/features/auth/widgets/custom_time_picker_widget.dart'
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/features/auth/widgets/select_location_view_widget.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -97,7 +97,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
           Get.find<StoreRegistrationController>().storeStatusChange(0.4);
           firstTime = false;
         }else{
-          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4)));
+          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAll(const DashboardScreen(pageIndex: 4)));
         }
       },
       child: Scaffold(

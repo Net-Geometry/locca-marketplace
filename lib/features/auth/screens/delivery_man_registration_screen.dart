@@ -4,6 +4,7 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/controllers/store_registration_controller.dart';
@@ -13,7 +14,6 @@ import 'package:sixam_mart/features/auth/widgets/condition_check_box_widget.dart
 import 'package:sixam_mart/features/auth/widgets/pass_view_widget.dart';
 import 'package:sixam_mart/helper/custom_validator.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_app_bar.dart';
@@ -74,7 +74,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
         if(Get.find<DeliverymanRegistrationController>().dmStatus != 0.4 && !didPop){
           Get.find<DeliverymanRegistrationController>().dmStatusChange(0.4);
         }else{
-          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAllNamed(RouteHelper.getInitialRoute(pageIndex: 4)));
+          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAll(const DashboardScreen(pageIndex: 4)));
         }
       },
       child: Scaffold(

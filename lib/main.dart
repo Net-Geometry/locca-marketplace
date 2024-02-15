@@ -112,16 +112,18 @@ class _MyAppState extends State<MyApp> {
   void _route() async {
     if(GetPlatform.isWeb) {
        Get.find<SplashController>().initSharedData();
-      // if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
-      //   Get.find<AuthController>().clearSharedAddress();
-      // }
+      if(AddressHelper.getUserAddressFromSharedPref() != null && AddressHelper.getUserAddressFromSharedPref()!.zoneIds == null) {
+        Get.find<AuthController>().clearSharedAddress();
+      }
 
       if(!AuthHelper.isLoggedIn() && !AuthHelper.isGuestLoggedIn() /*&& !ResponsiveHelper.isDesktop(Get.context!)*/) {
         await Get.find<AuthController>().guestLogin();
       }
+
       if((AuthHelper.isLoggedIn() || AuthHelper.isGuestLoggedIn()) && Get.find<SplashController>().cacheModule != null) {
         Get.find<CartController>().getCartDataOnline();
       }
+
     }
     Get.find<SplashController>().getConfigData(loadLandingData: GetPlatform.isWeb).then((bool isSuccess) async {
       if (isSuccess) {

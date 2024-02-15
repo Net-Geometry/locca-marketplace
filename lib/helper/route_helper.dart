@@ -159,7 +159,7 @@ class RouteHelper {
   static const String favourite = '/favourite';
 
 
-  static String getInitialRoute({int pageIndex = 0, bool fromSplash = false}) => '$initial?from-splash=$fromSplash&page-index=$pageIndex';
+  static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
   static String getSplashRoute(NotificationBodyModel? body) {
     String data = 'null';
     if(body != null) {
@@ -328,7 +328,7 @@ class RouteHelper {
 
 
   static List<GetPage> routes = [
-    GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: int.parse(Get.parameters['page-index']!), fromSplash: Get.parameters['from-splash'] == 'true'))),
+    GetPage(name: initial, page: () => getRoute(DashboardScreen(pageIndex: 0, fromSplash: Get.parameters['from-splash'] == 'true'))),
     GetPage(name: splash, page: () {
       NotificationBodyModel? data;
       if(Get.parameters['data'] != 'null') {
