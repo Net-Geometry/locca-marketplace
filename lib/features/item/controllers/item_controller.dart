@@ -63,6 +63,9 @@ class ItemController extends GetxController implements GetxService {
   
   String _reviewedType = 'all';
   String get reviewType => _reviewedType;
+
+  String _discountedType = 'all';
+  String get discountedType => _discountedType;
   
   static final List<String> _itemTypeList = ['all', 'veg', 'non_veg'];
   List<String> get itemTypeList => _itemTypeList;
@@ -172,6 +175,25 @@ class ItemController extends GetxController implements GetxService {
     }
   }
 
+  Future<void> getDiscountedItemList(bool reload, bool notify, String type) async {
+    _discountedType = type;
+    if(reload) {
+      _discountedItemList = null;
+    }
+    if(notify) {
+      update();
+    }
+    if(_discountedItemList == null || reload) {
+      List<Item>? items = await itemServiceInterface.getDiscountedItemList(type);
+      if (items != null) {
+        _discountedItemList = [];
+        _discountedItemList!.addAll(items);
+        _isLoading = false;
+      }
+      update();
+    }
+  }
+
   Future<void> getFeaturedCategoriesItemList(bool reload, bool notify) async {
     if(reload) {
       _featuredCategoriesItem = null;
@@ -242,24 +264,6 @@ class ItemController extends GetxController implements GetxService {
       _isLoading = false;
     }
     update();
-  }
-
-  Future<void> getDiscountedItemList(bool reload, bool notify) async {
-    if(reload) {
-      _discountedItemList = null;
-    }
-    if(notify) {
-      update();
-    }
-    if(_discountedItemList == null || reload) {
-      List<Item>? items = await itemServiceInterface.getDiscountedItemList();
-      if (items != null) {
-        _discountedItemList = [];
-        _discountedItemList!.addAll(items);
-        _isLoading = false;
-      }
-      update();
-    }
   }
 
   Future<void> getProductDetails(Item item) async {

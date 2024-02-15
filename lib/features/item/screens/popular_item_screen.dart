@@ -30,7 +30,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
     if(widget.isPopular) {
       Get.find<ItemController>().getPopularItemList(true, Get.find<ItemController>().popularType, false);
     }else if(widget.isSpecial){
-      Get.find<ItemController>().getDiscountedItemList(true, false);
+      Get.find<ItemController>().getDiscountedItemList(true, false, Get.find<ItemController>().discountedType);
     } else {
       Get.find<ItemController>().getReviewedItemList(true, Get.find<ItemController>().reviewType, false);
     }
@@ -52,6 +52,8 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             onVegFilterTap: (String type) {
               if(widget.isPopular) {
                 itemController.getPopularItemList(true, type, true);
+              }else if(widget.isSpecial){
+                itemController.getDiscountedItemList(true, true, type);
               }else {
                 itemController.getReviewedItemList(true, type, true);
               }
