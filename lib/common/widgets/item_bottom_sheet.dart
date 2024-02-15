@@ -296,7 +296,7 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         // Variation
                         _newVariation ? NewVariationView(
                           item: widget.item, itemController: itemController,
-                          discount: initialDiscount, discountType: discountType, showOriginalPrice: price > priceWithDiscount,
+                          discount: initialDiscount, discountType: discountType, showOriginalPrice: (price > priceWithDiscount) && (discountType == 'percent'),
                         ) : VariationView(
                           item: widget.item, itemController: itemController,
                         ),
@@ -887,13 +887,12 @@ class NewVariationView extends StatelessWidget {
                         showOriginalPrice ? Text(
                           '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice)}',
                           maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
-                          style:/* itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, decoration: TextDecoration.lineThrough)
-                              :*/ robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor, decoration: TextDecoration.lineThrough),
                         ) : const SizedBox(),
                         SizedBox(width: showOriginalPrice ? Dimensions.paddingSizeExtraSmall : 0),
 
                         Text(
-                          '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice, discount: discount, discountType: discountType)}',
+                          '+${PriceConverter.convertPrice(item!.foodVariations![index].variationValues![i].optionPrice, discount: discount, discountType: discountType, isFoodVariation: true)}',
                           maxLines: 1, overflow: TextOverflow.ellipsis, textDirection: TextDirection.ltr,
                           style: itemController.selectedVariations[index][i]! ? robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall)
                               : robotoRegular.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).disabledColor),

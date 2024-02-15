@@ -296,10 +296,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                           checkoutController.viewTotalPrice,
                           textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
                         ),
-                        // Text(
-                        //   PriceConverter.convertPrice(total), textDirection: TextDirection.ltr,
-                        //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-                        // ),
                       ]),
                     ),
 
@@ -693,7 +689,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             && cartModel.item!.flashSale != 1
             ? 'percent' : cartModel.item!.discountType;
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
-          double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
+          double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType, isFoodVariation: true)!) * cartModel.quantity!);
           discount = discount + d;
           if(disType == 'percent') {
             discount = discount + _calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);

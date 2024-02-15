@@ -112,10 +112,6 @@ class BottomSection extends StatelessWidget {
                 checkoutController.viewTotalPrice,
                 textStyle: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: checkoutController.isPartialPay ? Theme.of(context).textTheme.bodyMedium!.color : Theme.of(context).primaryColor),
               ),
-              // Text(
-              //   PriceConverter.convertPrice(orderController.viewTotalPrice), textDirection: TextDirection.ltr,
-              //   style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeLarge, color: Theme.of(context).primaryColor),
-              // ),
             ]) : const SizedBox(),
           ]),
         ),

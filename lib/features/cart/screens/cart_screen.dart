@@ -253,6 +253,15 @@ class _CartScreenState extends State<CartScreen> {
                   Text('item_price'.tr, style: robotoRegular),
                   PriceConverter.convertAnimationPrice(cartController.itemPrice, textStyle: robotoRegular),
                 ]),
+                SizedBox(height: cartController.variationPrice > 0 ? Dimensions.paddingSizeSmall : 0),
+
+                Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! && cartController.variationPrice > 0 ? Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text('variations'.tr, style: robotoRegular),
+                    Text('(+) ${PriceConverter.convertPrice(cartController.variationPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
+                  ],
+                ) : const SizedBox(),
                 const SizedBox(height: Dimensions.paddingSizeSmall),
 
                 Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
@@ -263,15 +272,6 @@ class _CartScreenState extends State<CartScreen> {
                   ]) : Text('calculating'.tr, style: robotoRegular),
                   // Text('(-) ${PriceConverter.convertPrice(cartController.itemDiscountPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
                 ]),
-                SizedBox(height: cartController.variationPrice > 0 ? Dimensions.paddingSizeSmall : 0),
-
-                Get.find<SplashController>().getModuleConfig(item.moduleType).newVariation! && cartController.variationPrice > 0 ? Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Text('variations'.tr, style: robotoRegular),
-                    Text('(+) ${PriceConverter.convertPrice(cartController.variationPrice)}', style: robotoRegular, textDirection: TextDirection.ltr),
-                  ],
-                ) : const SizedBox(),
                 SizedBox(height: Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? 10 : 0),
 
                 Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! ? Row(
