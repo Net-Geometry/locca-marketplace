@@ -8,7 +8,7 @@ abstract class LocationServiceInterface{
   Future<Position> getPosition(LatLng? defaultLatLng, LatLng configLatLng);
   void handleMapAnimation(GoogleMapController? mapController, Position myPosition);
   Future<String> getAddressFromGeocode(LatLng latLng);
-  Future<ZoneResponseModel> getZone(String? lat, String? lng);
+  Future<ZoneResponseModel> getZone(String? lat, String? lng, {bool handleError = false});
   Map<String, String> prepareHeader(List<int>? zoneIds);
   void configureFirebaseMessaging(AddressModel address);
   void handleRoute(bool fromSignUp, String? route, bool canRoute);

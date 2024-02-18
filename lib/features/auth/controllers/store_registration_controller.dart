@@ -1,7 +1,9 @@
 import 'package:get/get.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/location/controllers/location_controller.dart';
+import 'package:sixam_mart/features/location/domain/services/location_service_interface.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/common/models/module_model.dart';
 import 'package:sixam_mart/features/location/domain/models/zone_data_model.dart';
@@ -11,8 +13,9 @@ import 'package:sixam_mart/features/auth/domain/services/store_registration_serv
 
 class StoreRegistrationController extends GetxController implements GetxService {
   final StoreRegistrationServiceInterface storeRegistrationServiceInterface;
+  final LocationServiceInterface locationServiceInterface;
 
-  StoreRegistrationController({required this.storeRegistrationServiceInterface});
+  StoreRegistrationController({required this.locationServiceInterface, required this.storeRegistrationServiceInterface});
 
   bool _isLoading = false;
   bool get isLoading => _isLoading;
@@ -182,9 +185,7 @@ class StoreRegistrationController extends GetxController implements GetxService 
   }
 
   void setLocation(LatLng location) async {
-    ZoneResponseModel response = await Get.find<LocationController>().getZone(
-      location.latitude.toString(), location.longitude.toString(), false,
-    );
+    ZoneResponseModel response = await locationServiceInterface.getZone(location.latitude.toString(), location.longitude.toString(), handleError: true);
     _storeAddress = await Get.find<LocationController>().getAddressFromGeocode(LatLng(location.latitude, location.longitude));
     if(response.isSuccess && response.zoneIds.isNotEmpty) {
       _restaurantLocation = location;

@@ -25,8 +25,8 @@ class LocationRepository implements LocationRepositoryInterface {
   }
 
   @override
-  Future<ZoneResponseModel> getZone(String? lat, String? lng) async {
-    Response response = await apiClient.getData('${AppConstants.zoneUri}?lat=$lat&lng=$lng', handleError: false);
+  Future<ZoneResponseModel> getZone(String? lat, String? lng, {bool handleError = false}) async {
+    Response response = await apiClient.getData('${AppConstants.zoneUri}?lat=$lat&lng=$lng', handleError: handleError);
     if(response.statusCode == 200) {
       ZoneResponseModel responseModel;
       List<int>? zoneIds = ZoneModel.fromJson(response.body).zoneIds;
