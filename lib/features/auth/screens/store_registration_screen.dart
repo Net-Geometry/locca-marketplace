@@ -93,18 +93,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
     return PopScope(
       canPop: false,
       onPopInvoked: (didPop) {
-        if(Get.find<StoreRegistrationController>().storeStatus == 0.4 && firstTime && !didPop){
+        if(Get.find<StoreRegistrationController>().storeStatus != 0.4 && !didPop){
           Get.find<StoreRegistrationController>().storeStatusChange(0.4);
-          firstTime = false;
         }else{
           Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAll(const DashboardScreen(pageIndex: 4)));
         }
       },
       child: Scaffold(
         appBar: CustomAppBar(title: 'store_registration'.tr, onBackPressed: (){
-          if(Get.find<StoreRegistrationController>().storeStatus == 0.4 && firstTime){
+          if(Get.find<StoreRegistrationController>().storeStatus != 0.4){
             Get.find<StoreRegistrationController>().storeStatusChange(0.4);
-            firstTime = false;
           }else{
             Future.delayed(const Duration(milliseconds: 0), () => Get.back());
           }
