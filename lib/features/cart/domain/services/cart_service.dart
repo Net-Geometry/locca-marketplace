@@ -162,7 +162,6 @@ class CartService implements CartServiceInterface {
         }
       }
     }
-    print('========have variation : $haveVariation');
     return haveVariation;
   }
 
