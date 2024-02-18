@@ -1130,7 +1130,7 @@ class _DeliveryManRegistrationScreenState extends State<DeliveryManRegistrationS
       deliverymanRegiController.registerDeliveryMan(DeliveryManBody(
         fName: fName, lName: lName, password: password, phone: numberWithCountryCode, email: email,
         identityNumber: identityNumber, identityType: deliverymanRegiController.identityTypeList[deliverymanRegiController.identityTypeIndex],
-        earning: deliverymanRegiController.dmTypeIndex == 0 ? '1' : '0', zoneId: deliverymanRegiController.zoneList![deliverymanRegiController.selectedZoneIndex!].id.toString(),
+        earning: deliverymanRegiController.dmTypeIndex == 1 ? '1' : '0', zoneId: deliverymanRegiController.zoneList![deliverymanRegiController.selectedZoneIndex!].id.toString(),
         vehicleId: deliverymanRegiController.vehicles![deliverymanRegiController.vehicleIndex!].id.toString(),
       ));
     }
