@@ -40,15 +40,13 @@ class _SelectLocationViewWidgetState extends State<SelectLocationViewWidget> {
       List<DropdownItem<int>> zoneList = [];
       if(storeRegController.zoneList != null && storeRegController.zoneIds != null) {
         for(int index=0; index<storeRegController.zoneList!.length; index++) {
-          if(storeRegController.zoneIds!.contains(storeRegController.zoneList![index].id)) {
-            zoneIndexList.add(index);
-            zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
-              child: Padding(
-                padding: const EdgeInsets.all(8.0),
-                child: Text('${storeRegController.zoneList![index].name}'),
-              ),
-            )));
-          }
+          zoneIndexList.add(index);
+          zoneList.add(DropdownItem<int>(value: index, child: SizedBox(
+            child: Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: Text('${storeRegController.zoneList![index].name}'),
+            ),
+          )));
         }
       }
 

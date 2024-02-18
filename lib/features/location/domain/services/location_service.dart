@@ -29,15 +29,14 @@ class LocationService implements LocationServiceInterface{
   }
 
   @override
-  Future<ZoneResponseModel> getZone(String? lat, String? lng) async {
-    return await locationRepoInterface.getZone(lat, lng);
+  Future<ZoneResponseModel> getZone(String? lat, String? lng, {bool handleError = false}) async {
+    return await locationRepoInterface.getZone(lat, lng, handleError: handleError);
   }
 
   @override
   Future<Position> getPosition(LatLng? defaultLatLng, LatLng configLatLng) async {
     Position myPosition;
     try {
-      // await Geolocator.requestPermission();
       Position newLocalData = await Geolocator.getCurrentPosition(desiredAccuracy: LocationAccuracy.high);
       myPosition = newLocalData;
     }catch(e) {

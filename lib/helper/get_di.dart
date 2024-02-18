@@ -272,6 +272,9 @@ Future<Map<String, Map<String, String>>> init() async {
   AuthServiceInterface authServiceInterface = AuthService(authRepositoryInterface: Get.find());
   Get.lazyPut(() => authServiceInterface);
 
+  LocationServiceInterface locationServiceInterface = LocationService(locationRepoInterface: Get.find());
+  Get.lazyPut(() => locationServiceInterface);
+
   DeliverymanRegistrationServiceInterface deliverymanRegistrationServiceInterface = DeliverymanRegistrationService(deliverymanRegistrationRepoInterface: Get.find(), authRepositoryInterface: Get.find());
   Get.lazyPut(() => deliverymanRegistrationServiceInterface);
 
@@ -283,9 +286,6 @@ Future<Map<String, Map<String, String>>> init() async {
 
   AddressServiceInterface addressServiceInterface = AddressService(addressRepoInterface: Get.find());
   Get.lazyPut(() => addressServiceInterface);
-
-  LocationServiceInterface locationServiceInterface = LocationService(locationRepoInterface: Get.find());
-  Get.lazyPut(() => locationServiceInterface);
 
   OrderServiceInterface orderServiceInterface = OrderService(orderRepositoryInterface: Get.find());
   Get.lazyPut(() => orderServiceInterface);
@@ -364,7 +364,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => OnBoardingController(onboardServiceInterface: Get.find()));
   Get.lazyPut(() => AuthController(authServiceInterface: Get.find()));
   Get.lazyPut(() => DeliverymanRegistrationController(deliverymanRegistrationServiceInterface: Get.find()));
-  Get.lazyPut(() => StoreRegistrationController(storeRegistrationServiceInterface: Get.find()));
+  Get.lazyPut(() => StoreRegistrationController(storeRegistrationServiceInterface: Get.find(), locationServiceInterface: Get.find()));
   Get.lazyPut(() => LocationController(locationServiceInterface: Get.find()));
   Get.lazyPut(() => ProfileController(profileServiceInterface: Get.find()));
   Get.lazyPut(() => BannerController(bannerServiceInterface: Get.find()));
