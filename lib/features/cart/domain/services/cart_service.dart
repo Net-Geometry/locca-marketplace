@@ -100,7 +100,7 @@ class CartService implements CartServiceInterface {
       for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
         for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
           if(cartModel.foodVariations![index][i]!) {
-            price += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+            price += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
           }
         }
       }
@@ -211,7 +211,7 @@ class CartService implements CartServiceInterface {
       for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
         for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
           if(cartModel.foodVariations![index][i]!) {
-            variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+            variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
           }
         }
       }

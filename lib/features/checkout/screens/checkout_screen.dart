@@ -640,7 +640,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
           for(int index = 0; index< cartModel.item!.foodVariations!.length; index++) {
             for(int i=0; i<cartModel.item!.foodVariations![index].variationValues!.length; i++) {
               if(cartModel.foodVariations![index][i]!) {
-                variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType)! * cartModel.quantity!);
+                variationPrice += (PriceConverter.convertWithDiscount(cartModel.item!.foodVariations![index].variationValues![i].optionPrice!, discount, discountType, isFoodVariation: true)! * cartModel.quantity!);
                 variationDiscount += (cartModel.item!.foodVariations![index].variationValues![i].optionPrice! * cartModel.quantity!);
               }
             }
@@ -689,7 +689,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             && cartModel.item!.flashSale != 1
             ? 'percent' : cartModel.item!.discountType;
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
-          double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType, isFoodVariation: true)!) * cartModel.quantity!);
+          double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
           if(disType == 'percent') {
             discount = discount + _calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
