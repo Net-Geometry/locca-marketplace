@@ -48,7 +48,7 @@ class _PopularItemScreenState extends State<PopularItemScreen> {
             key: scaffoldKey,
             title: widget.isPopular ? isShop ? 'most_popular_products'.tr : 'most_popular_items'.tr : widget.isSpecial ? 'special_offer'.tr : 'best_reviewed_item'.tr,
             showCart: true,
-            type: widget.isPopular ? itemController.popularType : itemController.reviewType,
+            type: widget.isPopular ? itemController.popularType : widget.isSpecial ? itemController.discountedType : itemController.reviewType,
             onVegFilterTap: (String type) {
               if(widget.isPopular) {
                 itemController.getPopularItemList(true, type, true);
