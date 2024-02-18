@@ -885,13 +885,13 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
   }
 
   Widget buttonView(){
-    return GetBuilder<StoreRegistrationController>(builder: (authController){
+    return GetBuilder<StoreRegistrationController>(builder: (storeRegController) {
       return CustomButton(
         isBold: ResponsiveHelper.isDesktop(context) ? false : true,
         radius: ResponsiveHelper.isDesktop(context) ? Dimensions.radiusSmall : Dimensions.radiusDefault,
-        isLoading: authController.isLoading,
+        isLoading: storeRegController.isLoading,
         margin: EdgeInsets.all(ResponsiveHelper.isDesktop(context) ? 0 : Dimensions.paddingSizeSmall),
-        buttonText: authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
+        buttonText: storeRegController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context) ? 'next'.tr : 'submit'.tr,
         onPressed: () {
           bool defaultDataNull = false;
           for(int index=0; index<_languageList!.length; index++) {
@@ -903,8 +903,8 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             }
           }
           String vat = _vatController.text.trim();
-          String minTime = authController.storeMinTime;
-          String maxTime = authController.storeMaxTime;
+          String minTime = storeRegController.storeMinTime;
+          String maxTime = storeRegController.storeMaxTime;
           String fName = _fNameController.text.trim();
           String lName = _lNameController.text.trim();
           String phone = _phoneController.text.trim();
@@ -920,16 +920,16 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
             valid = false;
           }
 
-          if(authController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context)){
-            if(authController.pickedLogo == null) {
+          if(storeRegController.storeStatus == 0.4 && !ResponsiveHelper.isDesktop(context)){
+            if(storeRegController.pickedLogo == null) {
               showCustomSnackBar('select_store_logo'.tr);
-            }else if(authController.pickedCover == null) {
+            }else if(storeRegController.pickedCover == null) {
               showCustomSnackBar('select_store_cover_photo'.tr);
             }else if(defaultDataNull) {
               showCustomSnackBar('enter_store_name'.tr);
-            }else if(authController.selectedModuleIndex == -1) {
+            }else if(storeRegController.selectedModuleIndex == -1) {
               showCustomSnackBar('please_select_module_first'.tr);
-            }else if(authController.selectedZoneIndex == -1) {
+            }else if(storeRegController.selectedZoneIndex == -1) {
               showCustomSnackBar('please_select_zone'.tr);
             }/*else if(address.isEmpty) {
               showCustomSnackBar('enter_store_address'.tr);
@@ -943,10 +943,10 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
             }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
               showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-            }else if(authController.restaurantLocation == null) {
+            }else if(storeRegController.restaurantLocation == null) {
               showCustomSnackBar('set_store_location'.tr);
             }else{
-              authController.storeStatusChange(0.8);
+              storeRegController.storeStatusChange(0.8);
               firstTime = true;
             }
           }else{
@@ -965,11 +965,11 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 showCustomSnackBar('please_enter_the_max_min_delivery_time'.tr);
               }else if(valid && double.parse(minTime) > double.parse(maxTime)) {
                 showCustomSnackBar('maximum_delivery_time_can_not_be_smaller_then_minimum_delivery_time'.tr);
-              }else if(authController.pickedLogo == null) {
+              }else if(storeRegController.pickedLogo == null) {
                 showCustomSnackBar('select_store_logo'.tr);
-              }else if(authController.pickedCover == null) {
+              }else if(storeRegController.pickedCover == null) {
                 showCustomSnackBar('select_store_cover_photo'.tr);
-              }else if(authController.restaurantLocation == null) {
+              }else if(storeRegController.restaurantLocation == null) {
                 showCustomSnackBar('set_store_location'.tr);
               }
             }
@@ -985,10 +985,12 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
               showCustomSnackBar('enter_a_valid_email_address'.tr);
             }else if(password.isEmpty) {
               showCustomSnackBar('enter_password'.tr);
-            }else if(password.length < 6) {
+            }else if(password.length < 8) {
               showCustomSnackBar('password_should_be'.tr);
             }else if(password != confirmPassword) {
               showCustomSnackBar('confirm_password_does_not_matched'.tr);
+            }else if(!storeRegController.spatialCheck || !storeRegController.lowercaseCheck || !storeRegController.uppercaseCheck || !storeRegController.numberCheck || !storeRegController.lengthCheck) {
+              showCustomSnackBar('provide_valid_password'.tr);
             }else {
               List<Translation> translation = [];
               for(int index=0; index<_languageList.length; index++) {
@@ -1004,13 +1006,13 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
                 ));
               }
 
-              authController.registerStore(StoreBodyModel(
+              storeRegController.registerStore(StoreBodyModel(
                 translation: jsonEncode(translation), tax: vat, minDeliveryTime: minTime,
-                maxDeliveryTime: maxTime, lat: authController.restaurantLocation!.latitude.toString(), email: email,
-                lng: authController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
-                password: password, zoneId: authController.zoneList![authController.selectedZoneIndex!].id.toString(),
-                moduleId: authController.moduleList![authController.selectedModuleIndex!].id.toString(),
-                deliveryTimeType: authController.storeTimeUnit,
+                maxDeliveryTime: maxTime, lat: storeRegController.restaurantLocation!.latitude.toString(), email: email,
+                lng: storeRegController.restaurantLocation!.longitude.toString(), fName: fName, lName: lName, phone: _countryDialCode! + phone,
+                password: password, zoneId: storeRegController.zoneList![storeRegController.selectedZoneIndex!].id.toString(),
+                moduleId: storeRegController.moduleList![storeRegController.selectedModuleIndex!].id.toString(),
+                deliveryTimeType: storeRegController.storeTimeUnit,
               ));
             }
           }

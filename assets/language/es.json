@@ -30,7 +30,7 @@
   "invalid_phone_number": "Numero de telefono invalido.",
   "enter_password": "Ingresa tu contraseña",
   "confirm_password_does_not_matched": "La contraseña confirmada no coincide",
-  "password_should_be": "La contraseña debe ser mayor de 6 caracteres",
+  "password_should_be": "La contraseña debe ser mayor de 8 caracteres",
   "otp_verification": "Verificación OTP",
   "enter_the_verification_sent_to": "Ingrese el código de verificación (OTP) enviado a",
   "verify": "Verificar",
