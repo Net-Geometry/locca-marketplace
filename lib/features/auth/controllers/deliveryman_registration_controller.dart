@@ -73,7 +73,7 @@ class DeliverymanRegistrationController extends GetxController implements GetxSe
   List<int?>? _vehicleIds;
   List<int?>? get vehicleIds => _vehicleIds;
 
-  final List<String?> _dmTypeList = ['freelancer', 'salary_based'];
+  final List<String?> _dmTypeList = ['select_delivery_type', 'freelancer', 'salary_based'];
   List<String?> get dmTypeList => _dmTypeList;
 
   int? _vehicleIndex = 0;

@@ -60,8 +60,8 @@ class CouponSection extends StatelessWidget {
                             if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
                               Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
                                   Get.find<StoreController>().store!.id).then((discount) {
+                                checkoutController.couponController.text = 'coupon_applied'.tr;
                                 if (discount! > 0) {
-                                  checkoutController.couponController.text = 'coupon_applied'.tr;
                                   showCustomSnackBar(
                                     '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                     isError: false,
@@ -140,8 +140,8 @@ class CouponSection extends StatelessWidget {
                         if(checkoutController.couponController.text.isNotEmpty && !Get.find<CouponController>().isLoading) {
                           Get.find<CouponController>().applyCoupon(checkoutController.couponController.text, (price-discount)+addOns, deliveryCharge,
                               Get.find<StoreController>().store!.id).then((discount) {
+                            checkoutController.couponController.text = 'coupon_applied'.tr;
                             if (discount! > 0) {
-                              checkoutController.couponController.text = 'coupon_applied'.tr;
                               showCustomSnackBar(
                                 '${'you_got_discount_of'.tr} ${PriceConverter.convertPrice(discount)}',
                                 isError: false,
