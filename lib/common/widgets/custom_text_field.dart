@@ -131,7 +131,6 @@ class CustomTextFieldState extends State<CustomTextField> {
                   padding: EdgeInsets.zero,
                   onChanged: widget.onCountryChanged,
                   initialSelection: widget.countryDialCode,
-                  countryFilter: [widget.countryDialCode!],
                   favorite: [widget.countryDialCode!],
                   textStyle: robotoRegular.copyWith(
                     fontSize: Dimensions.fontSizeDefault, color: Theme.of(context).textTheme.bodyMedium!.color,

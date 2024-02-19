@@ -13,18 +13,27 @@ class FilterView extends StatelessWidget {
     return storeController.storeModel != null ? PopupMenuButton(
       itemBuilder: (context) {
         return [
-          PopupMenuItem(value: 'all', textStyle: robotoMedium.copyWith(
-            color: storeController.storeType == 'all'
+          PopupMenuItem(
+            value: 'all',
+            child: Text('all'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'all'
+              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+            )),
+          ),
+          PopupMenuItem(
+            value: 'take_away',
+            child: Text('take_away'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'take_away'
                 ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-          ), child: Text('all'.tr)),
-          PopupMenuItem(value: 'take_away', textStyle: robotoMedium.copyWith(
-            color: storeController.storeType == 'take_away'
-                ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-          ), child: Text('take_away'.tr)),
-          PopupMenuItem(value: 'delivery', textStyle: robotoMedium.copyWith(
-            color: storeController.storeType == 'delivery'
-                ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
-          ), child: Text('delivery'.tr)),
+            )),
+          ),
+          PopupMenuItem(
+            value: 'delivery',
+            child: Text('delivery'.tr, style: robotoMedium.copyWith(
+              color: storeController.storeType == 'delivery'
+              ? Theme.of(context).textTheme.bodyLarge!.color : Theme.of(context).disabledColor,
+            )),
+          ),
         ];
       },
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusSmall)),
