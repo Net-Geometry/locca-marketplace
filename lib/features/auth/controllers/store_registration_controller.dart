@@ -184,6 +184,9 @@ class StoreRegistrationController extends GetxController implements GetxService 
   }
 
   void setLocation(LatLng location) async {
+    // ZoneResponseModel response = await Get.find<LocationController>().getZone(
+    //   location.latitude.toString(), location.longitude.toString(), false, handleError: true,
+    // );
     ZoneResponseModel response = await locationServiceInterface.getZone(location.latitude.toString(), location.longitude.toString(), handleError: true);
     _storeAddress = await Get.find<LocationController>().getAddressFromGeocode(LatLng(location.latitude, location.longitude));
     if(response.isSuccess && response.zoneIds.isNotEmpty) {

@@ -58,7 +58,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   bool? _isDigitalPaymentActive = false;
   bool _isOfflinePaymentActive = false;
   List<CartModel?>? _cartList;
-  late bool _isWalletActive;
+  bool _isWalletActive = false;
 
   List<AddressModel> address = [];
   bool canCheckSmall = false;

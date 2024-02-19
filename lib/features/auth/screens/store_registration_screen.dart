@@ -5,7 +5,6 @@ import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:sixam_mart/features/dashboard/screens/dashboard_screen.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/auth/domain/models/store_body_model.dart';
@@ -96,7 +95,7 @@ class _StoreRegistrationScreenState extends State<StoreRegistrationScreen> with 
         if(Get.find<StoreRegistrationController>().storeStatus != 0.4 && !didPop){
           Get.find<StoreRegistrationController>().storeStatusChange(0.4);
         }else{
-          Future.delayed(const Duration(milliseconds: 0), ()=> Get.offAll(const DashboardScreen(pageIndex: 4)));
+          Future.delayed(const Duration(milliseconds: 0), ()=> Get.back());
         }
       },
       child: Scaffold(

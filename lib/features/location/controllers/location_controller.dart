@@ -151,7 +151,7 @@ class LocationController extends GetxController implements GetxService {
 
   }
 
-  Future<ZoneResponseModel> getZone(String? lat, String? lng, bool markerLoad, {bool updateInAddress = false}) async {
+  Future<ZoneResponseModel> getZone(String? lat, String? lng, bool markerLoad, {bool updateInAddress = false, bool handleError = false}) async {
     if(markerLoad) {
       _loading = true;
     }else {
@@ -160,7 +160,7 @@ class LocationController extends GetxController implements GetxService {
     if(!updateInAddress){
       update();
     }
-    ZoneResponseModel responseModel = await locationServiceInterface.getZone(lat, lng);
+    ZoneResponseModel responseModel = await locationServiceInterface.getZone(lat, lng, handleError: handleError);
     _inZone = responseModel.isSuccess;
     _zoneID = responseModel.zoneIds[0];
     if(updateInAddress && responseModel.isSuccess) {
