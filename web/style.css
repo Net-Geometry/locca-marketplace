@@ -3,7 +3,14 @@ html,
 body {
     height: 100%;
     width: 100%;
+}
+
+body {
     background-color: #FFFFFF;
+}
+
+body.theme-dark {
+    background-color: #111;
 }
 
 
