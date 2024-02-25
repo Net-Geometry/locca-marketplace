@@ -145,7 +145,7 @@ class Store {
     selfDeliverySystem = json['self_delivery_system'];
     posSystem = json['pos_system'];
     minimumShippingCharge = json['minimum_shipping_charge']?.toDouble();
-    maximumShippingCharge = (json['maximum_shipping_charge'] != null && json['maximum_shipping_charge'] == 0) ? null : json['maximum_shipping_charge']?.toDouble();
+    maximumShippingCharge = /*(json['maximum_shipping_charge'] != null && json['maximum_shipping_charge'] == 0) ? null : */json['maximum_shipping_charge']?.toDouble();
     perKmShippingCharge = json['per_km_shipping_charge'] != null ? json['per_km_shipping_charge'].toDouble() : 0;
     open = json['open'];
     active = json['active'];

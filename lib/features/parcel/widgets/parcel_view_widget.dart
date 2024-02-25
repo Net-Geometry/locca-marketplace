@@ -48,6 +48,7 @@ class _ParcelViewWidgetState extends State<ParcelViewWidget> {
   @override
   void initState() {
     super.initState();
+    _addressCountryCode = null;
     _countryCode = _addressCountryCode ?? widget.countryCode;
   }
 

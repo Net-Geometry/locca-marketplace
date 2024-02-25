@@ -80,6 +80,9 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
         _countryDialCode = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', true);
         _senderPhoneController.text = await splitPhoneNumber(Get.find<ProfileController>().userInfoModel != null ? Get.find<ProfileController>().userInfoModel!.phone! : '', false);
       }
+      Get.find<ParcelController>().setCountryCode(_countryDialCode!, true);
+      Get.find<ParcelController>().setCountryCode(_countryDialCode!, false);
+      setState(() {});
 
     }
 
@@ -179,12 +182,12 @@ class _ParcelLocationScreenState extends State<ParcelLocationScreen> with Ticker
                   ParcelViewWidget(
                     isSender: true, nameController: _senderNameController, phoneController: _senderPhoneController, bottomButton: _bottomButton(),
                     streetController: _senderStreetNumberController, floorController: _senderFloorController, houseController: _senderHouseController,
-                    countryCode: _countryDialCode,
+                    countryCode: parcelController.senderCountryCode/* _countryDialCode*/,
                   ),
                   ParcelViewWidget(
                     isSender: false, nameController: _receiverNameController, phoneController: _receiverPhoneController, bottomButton: _bottomButton(),
                     streetController: _receiverStreetNumberController, floorController: _receiverFloorController, houseController: _receiverHouseController,
-                    countryCode: _countryDialCode,
+                    countryCode: parcelController.receiverCountryCode /*_countryDialCode*/,
                   ),
                 ],
               )),

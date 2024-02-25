@@ -691,7 +691,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         if(Get.find<SplashController>().getModuleConfig(cartModel.item!.moduleType).newVariation!) {
           double d = ((cartModel.item!.price! - PriceConverter.convertWithDiscount(cartModel.item!.price!, dis, disType)!) * cartModel.quantity!);
           discount = discount + d;
-          if(disType == 'percent') {
+          if(disType == 'percent' && discount != 0) {
             discount = discount + _calculateVariationPrice(store: store, cartList: cartList, calculateDiscount: true);
           }
         } else {
