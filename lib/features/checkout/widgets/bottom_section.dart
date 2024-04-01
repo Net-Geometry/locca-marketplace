@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/checkout/widgets/prescription_image_picker_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -79,6 +80,22 @@ class BottomSection extends StatelessWidget {
 
             !isDesktop ? pricingView(context: context, takeAway: takeAway) : const SizedBox(),
             const SizedBox(height: Dimensions.paddingSizeLarge),
+
+            ///ToDo : Prescription Image Picker
+            PrescriptionImagePickerWidget(checkoutController: checkoutController, storeId: storeId),
+
+            Container(
+              padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+              margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtremeLarge),
+              decoration: BoxDecoration(
+                color: Theme.of(context).primaryColor.withOpacity(0.05),
+                borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+              ),
+              child: Text(
+                'prescription_required_for_this_order_because_you_have_a_item_that_need_prescription'.tr,
+                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+              ),
+            ),
 
             const CheckoutCondition(),
 
