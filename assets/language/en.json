@@ -1146,5 +1146,9 @@
   "maximum_delivery_time_can_not_be_empty" : "Maximum delivery time can not be empty",
   "time_unit_can_not_be_empty" : "Time unit can not be empty",
   "please_upload_identity_image" : "Please upload identity image",
-  "please_select_deliveryman_type" : "Please select deliveryman type"
+  "please_select_deliveryman_type" : "Please select deliveryman type",
+  "welcome_to" : "Welcome to",
+  "get_ready_for_a_special_welcome_gift_enjoy_a_special_discount_on_your_first_order_within" : "Get ready for a special welcome gift, enjoy a special discount on your first order within",
+  "months" : "months.",
+  "start_exploring_the_best_services_around_you" : "Start exploring the best services around you."
 }

@@ -271,4 +271,8 @@ class Images {
   static const String shoppingCart = 'assets/image/shopping_cart.png';
   static const String addressUnselect = 'assets/image/address_unselect.png';
   static const String addressSelect = 'assets/image/address_select.png';
+
+
+  static const String referBg = 'assets/image/refer_bg.svg';
+
 }

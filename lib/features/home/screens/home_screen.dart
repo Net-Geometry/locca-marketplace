@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
+import 'package:sixam_mart/features/home/widgets/refer_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
@@ -109,12 +110,32 @@ class _HomeScreenState extends State<HomeScreen> {
           AddressHelper.getUserAddressFromSharedPref()!.longitude, false, updateInAddress: true
       );
     }
+
+    Future.delayed(const Duration(microseconds: 500), () {
+      _showReferBottomSheet();
+    });
   }
 
   @override
   void dispose() {
     super.dispose();
     _scrollController.dispose();
+  }
+
+  void _showReferBottomSheet() {
+    showModalBottomSheet(
+      isScrollControlled: true, useRootNavigator: true, context: Get.context!,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.only(topLeft: Radius.circular(Dimensions.radiusExtraLarge), topRight: Radius.circular(Dimensions.radiusExtraLarge)),
+      ),
+      builder: (context) {
+        return ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.of(context).size.height * 0.8),
+          child: const ReferBottomSheetWidget(),
+        );
+      },
+    );
   }
 
   @override
