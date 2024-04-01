@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -8,6 +9,7 @@ import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/add_favourite_view.dart';
 import 'package:sixam_mart/common/widgets/cart_count_view.dart';
@@ -57,6 +59,14 @@ class ItemThatYouLoveCard extends StatelessWidget {
                   discount: discount,
                   discountType: discountType,
                   freeDelivery: false,
+                ),
+
+                const Positioned(
+                  top: 40, right: 15,
+                  child: CustomAssetImageWidget(
+                    Images.halalTag,
+                    height: 20, width: 20,
+                  ),
                 ),
 
                 AddFavouriteView(

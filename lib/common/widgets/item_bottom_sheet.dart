@@ -1,3 +1,5 @@
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -256,26 +258,16 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                                 ),
                               );
                             }),
-                            SizedBox(height: Get.find<SplashController>().configModel!.toggleVegNonVeg! ? 50 : 0),
+                            const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
-                            || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
-                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
-                              decoration: BoxDecoration(
-                                borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
-                                color: Theme.of(context).cardColor,
-                                boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 5)]
+                            Padding(
+                              padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeExtraSmall),
+                              child: CustomToolTip(
+                                message: 'this_is_a_halal_food'.tr,
+                                preferredDirection: AxisDirection.up,
+                                child: const CustomAssetImageWidget(Images.halalTag, height: 35, width: 35),
                               ),
-                              child: Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? Text(
-                                 widget.item!.unitType ?? '',
-                                style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
-                              ) : Row(children: [
-                                Image.asset(widget.item!.veg == 1 ? Images.vegLogo : Images.nonVegLogo, height: 20, width: 20),
-                                const SizedBox(width: Dimensions.paddingSizeSmall),
-
-                                Text(widget.item!.veg == 1 ? 'veg'.tr : 'non_veg'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
-                              ]),
-                            ) : const SizedBox(),
+                            ),
 
                           ]),
 
@@ -286,9 +278,33 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                         (widget.item!.description != null && widget.item!.description!.isNotEmpty) ? Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text('description'.tr, style: robotoMedium),
+                            Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+
+                              Text('description'.tr, style: robotoBold.copyWith(fontSize: Dimensions.fontSizeLarge)),
+
+                              ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && widget.item!.unitType != null)
+                            || (Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)) ? Container(
+                                padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtraSmall, horizontal: Dimensions.paddingSizeSmall),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge),
+                                    color: Theme.of(context).cardColor,
+                                    boxShadow: [BoxShadow(color: Theme.of(context).primaryColor.withOpacity(0.2), blurRadius: 5)]
+                                ),
+                                child: Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! ? Text(
+                                  widget.item!.unitType ?? '',
+                                  style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraSmall, color: Theme.of(context).primaryColor),
+                                ) : Row(children: [
+                                  Image.asset(widget.item!.veg == 1 ? Images.vegLogo : Images.nonVegLogo, height: 20, width: 20),
+                                  const SizedBox(width: Dimensions.paddingSizeSmall),
+
+                                  Text(widget.item!.veg == 1 ? 'veg'.tr : 'non_veg'.tr, style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeDefault)),
+                                ]),
+                              ) : const SizedBox(),
+
+                            ]),
                             const SizedBox(height: Dimensions.paddingSizeExtraSmall),
-                            Text(widget.item!.description!, style: robotoRegular),
+
+                            Text(widget.item!.description!, style: robotoRegular.copyWith(color: Theme.of(context).textTheme.bodyLarge!.color?.withOpacity(0.5))),
                             const SizedBox(height: Dimensions.paddingSizeLarge),
                           ],
                         ) : const SizedBox(),

@@ -274,5 +274,6 @@ class Images {
 
 
   static const String referBg = 'assets/image/refer_bg.svg';
+  static const String halalTag = 'assets/image/halal_tag.svg';
 
 }

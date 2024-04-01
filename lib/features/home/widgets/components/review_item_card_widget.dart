@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -141,6 +142,14 @@ class ReviewItemCard extends StatelessWidget {
               AddFavouriteView(
                 top: 10, right: 10,
                 item: item!,
+              ),
+
+              const Positioned(
+                top: 35, right: 10,
+                child: CustomAssetImageWidget(
+                  Images.halalTag,
+                  height: 20, width: 20,
+                ),
               ),
 
               DiscountTag(
