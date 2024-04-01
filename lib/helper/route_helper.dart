@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
+import 'package:sixam_mart/features/brands/screens/brands_screen.dart';
 import 'package:sixam_mart/features/loyalty/screens/loyalty_screen.dart';
 import 'package:sixam_mart/features/refer_and_earn/screens/refer_and_earn_screen.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -157,6 +158,7 @@ class RouteHelper {
   static const String flashSaleDetailsScreen = '/flash-sale-details-screen';
   static const String guestTrackOrderScreen = '/guest-track-order-screen';
   static const String favourite = '/favourite';
+  static const String brands = '/brands';
 
 
   static String getInitialRoute({bool fromSplash = false}) => '$initial?from-splash=$fromSplash';
@@ -325,6 +327,7 @@ class RouteHelper {
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
   static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
   static String getFavouriteScreen() => favourite;
+  static String getBrandsScreen() => brands;
 
 
   static List<GetPage> routes = [
@@ -570,6 +573,7 @@ class RouteHelper {
       orderId: Get.parameters['order_id']!, number: Get.parameters['number']!,
     )),
     GetPage(name: favourite, page: () => const FavouriteScreen()),
+    GetPage(name: brands, page: () => const BrandsScreen()),
   ];
 
   static Widget getRoute(Widget navigateTo, {AccessLocationScreen? locationScreen, bool byPuss = false}) {

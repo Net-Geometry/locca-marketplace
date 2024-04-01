@@ -366,6 +366,17 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ),
+
+        /*floatingActionButton: Padding(
+          padding: const EdgeInsets.only(bottom: 70.0),
+          child: FloatingActionButton(
+            onPressed: () {
+              Get.dialog(const ReferBottomSheetWidget());
+            },
+            child: Icon(CupertinoIcons.arrow_up, color: Theme.of(context).colorScheme.onPrimary),
+          ),
+        ),*/
+
       );
     });
   }
