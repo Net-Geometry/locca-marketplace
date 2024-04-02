@@ -1,6 +1,8 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
@@ -10,6 +12,7 @@ import 'package:sixam_mart/helper/price_converter.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
+import 'package:sixam_mart/util/images.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/common/widgets/organic_tag.dart';
@@ -62,6 +65,14 @@ class ItemTitleViewWidget extends StatelessWidget {
                       maxLines: 2, overflow: TextOverflow.ellipsis,
                     ),
                   ),
+                  SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeSmall : 0),
+
+                  item!.isStoreHalalActive! && item!.isHalalItem! ? CustomToolTip(
+                    message: 'this_is_a_halal_food'.tr,
+                    preferredDirection: AxisDirection.up,
+                    child: const CustomAssetImageWidget(Images.halalTag, height: 35, width: 35),
+                  ) : const SizedBox(),
+
                   const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
                   ((Get.find<SplashController>().configModel!.moduleConfig!.module!.unit! && item!.unitType != null)
@@ -174,11 +185,18 @@ class ItemTitleViewWidget extends StatelessWidget {
           return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
 
             Row(children: [
-              Expanded(child: Text(
-                item!.name ?? '',
+              Flexible(child: Text(
+                item?.name ?? '',
                 style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeExtraLarge),
                 maxLines: 2, overflow: TextOverflow.ellipsis,
               )),
+              SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeExtraSmall : 0),
+
+              item!.isStoreHalalActive! && item!.isHalalItem! ? CustomToolTip(
+                message: 'this_is_a_halal_food'.tr,
+                preferredDirection: AxisDirection.up,
+                child: const CustomAssetImageWidget(Images.halalTag, height: 30, width: 30),
+              ) : const SizedBox(),
 
               item!.availableTimeStarts != null ? const SizedBox() : GetBuilder<FavouriteController>(
                   builder: (favouriteController) {

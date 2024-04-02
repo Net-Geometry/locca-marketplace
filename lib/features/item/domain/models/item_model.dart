@@ -96,6 +96,9 @@ class Item {
   int? organic;
   int? quantityLimit;
   int? flashSale;
+  bool? isStoreHalalActive;
+  bool? isHalalItem;
+  bool? isPrescriptionRequired;
 
   Item({
     this.id,
@@ -130,6 +133,9 @@ class Item {
     this.organic,
     this.quantityLimit,
     this.flashSale,
+    this.isStoreHalalActive,
+    this.isHalalItem,
+    this.isPrescriptionRequired,
   });
 
   Item.fromJson(Map<String, dynamic> json) {
@@ -197,6 +203,9 @@ class Item {
     organic = json['organic'];
     quantityLimit = json['maximum_cart_quantity'];
     flashSale = json['flash_sale'];
+    isStoreHalalActive = json['halal_tag_status'] == 1;
+    isHalalItem = json['is_halal'] == 1;
+    isPrescriptionRequired = json['is_prescription_required'] == 1;
   }
 
   Map<String, dynamic> toJson() {
@@ -244,6 +253,9 @@ class Item {
     data['organic'] = organic;
     data['maximum_cart_quantity'] = quantityLimit;
     data['flash_sale'] = flashSale;
+    data['halal_tag_status'] = isStoreHalalActive;
+    data['is_halal'] = isHalalItem;
+    data['is_prescription_required'] = isPrescriptionRequired;
     return data;
   }
 }

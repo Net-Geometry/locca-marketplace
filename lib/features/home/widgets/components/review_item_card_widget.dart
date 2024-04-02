@@ -144,13 +144,13 @@ class ReviewItemCard extends StatelessWidget {
                 item: item!,
               ),
 
-              const Positioned(
+              item!.isStoreHalalActive! && item!.isHalalItem! ? const Positioned(
                 top: 35, right: 10,
                 child: CustomAssetImageWidget(
                   Images.halalTag,
                   height: 20, width: 20,
                 ),
-              ),
+              ) : const SizedBox(),
 
               DiscountTag(
                 isFloating: true,
