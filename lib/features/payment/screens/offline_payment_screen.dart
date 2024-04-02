@@ -1,7 +1,7 @@
 import 'dart:convert';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:sixam_mart/features/checkout/controllers/checkout_controller.dart';
 import 'package:sixam_mart/features/checkout/domain/models/place_order_body_model.dart';
 import 'package:sixam_mart/features/parcel/controllers/parcel_controller.dart';
@@ -27,9 +27,10 @@ class OfflinePaymentScreen extends StatefulWidget {
   final bool fromCart;
   final bool isCashOnDeliveryActive;
   final bool forParcel;
+  final List<XFile>? prescriptionImages;
 
   const OfflinePaymentScreen({super.key, required this.placeOrderBody, required this.zoneId,
-    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive, required this.forParcel});
+    required this.total, required this.maxCodOrderAmount, required this.fromCart, required this.isCashOnDeliveryActive, required this.forParcel,  required this.prescriptionImages});
 
   @override
   State<OfflinePaymentScreen> createState() => _OfflinePaymentScreenState();
@@ -69,6 +70,10 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
 
   @override
   Widget build(BuildContext context) {
+
+
+    print('OfflinePaymentScreen ${widget.prescriptionImages}');
+
     return Scaffold(
       appBar: CustomAppBar(title: 'offline_payment'.tr),
       body: SafeArea(
@@ -208,7 +213,7 @@ class _OfflinePaymentScreenState extends State<OfflinePaymentScreen> {
             } else {
               orderId = await Get.find<CheckoutController>().placeOrder(
                   widget.placeOrderBody, widget.zoneId, widget.total, widget.maxCodOrderAmount, widget.fromCart,
-                  widget.isCashOnDeliveryActive, isOfflinePay: true);
+                  widget.isCashOnDeliveryActive, widget.prescriptionImages, isOfflinePay: true);
             }
 
             if(orderId.isNotEmpty) {

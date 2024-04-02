@@ -380,11 +380,15 @@ class CheckoutController extends GetxController implements GetxService {
     }
   }
 
-  Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, {bool isOfflinePay = false}) async {
+  Future<String> placeOrder(PlaceOrderBodyModel placeOrderBody, int? zoneID, double amount, double? maximumCodOrderAmount, bool fromCart, bool isCashOnDeliveryActive, List<XFile>? orderAttachment, {bool isOfflinePay = false}) async {
+    List<MultipartBody>? multiParts = [];
+    for(XFile file in orderAttachment!) {
+      multiParts.add(MultipartBody('order_attachment[]', file));
+    }
     _isLoading = true;
     update();
     String orderID = '';
-    Response response = await checkoutServiceInterface.placeOrder(placeOrderBody, _orderAttachment);
+    Response response = await checkoutServiceInterface.placeOrder(placeOrderBody, multiParts);
     _isLoading = false;
     if (response.statusCode == 200) {
       String? message = response.body['message'];

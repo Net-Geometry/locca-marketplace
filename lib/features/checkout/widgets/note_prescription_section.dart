@@ -28,7 +28,7 @@ class NoteAndPrescriptionSection extends StatelessWidget {
       ),
       const SizedBox(height: Dimensions.paddingSizeLarge),
 
-      storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
+      /*storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment! ? Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(children: [
@@ -50,7 +50,7 @@ class NoteAndPrescriptionSection extends StatelessWidget {
             onTap: () => checkoutController.pickImage(),
           ),
         ],
-      ) : const SizedBox(),
+      ) : const SizedBox(),*/
     ]);
   }
 }

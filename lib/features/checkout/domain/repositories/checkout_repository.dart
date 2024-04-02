@@ -54,12 +54,8 @@ class CheckoutRepository implements CheckoutRepositoryInterface {
   }
 
   @override
-  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, XFile? orderAttachment) async {
-    return await apiClient.postMultipartData(
-      AppConstants.placeOrderUri, orderBody.toJson(),
-      [MultipartBody('order_attachment', orderAttachment)],
-      handleError: false,
-    );
+  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, List<MultipartBody>? orderAttachment) async {
+    return await apiClient.postMultipartData(AppConstants.placeOrderUri, orderBody.toJson(), orderAttachment!, handleError: false);
   }
 
   @override
