@@ -1157,5 +1157,6 @@
   "brands" : "Brands",
   "all_brands" : "All Brands",
   "prescription_required_for_this_order_because_you_have_a_item_that_need_prescription" : "Prescription required for this order because you have a item that need prescription.",
-  "need_extra_packaging" : "Need Extra Packaging"
+  "need_extra_packaging" : "Need Extra Packaging",
+  "prescription_required" : "Prescription Required"
 }

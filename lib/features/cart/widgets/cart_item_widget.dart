@@ -84,7 +84,7 @@ class CartItemWidget extends StatelessWidget {
                         borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
                         child: CustomImage(
                           image: '${Get.find<SplashController>().configModel!.baseUrls!.itemImageUrl}/${cart.item!.image}',
-                          height: ResponsiveHelper.isDesktop(context) ? 90 : 65, width: ResponsiveHelper.isDesktop(context) ? 90 : 70, fit: BoxFit.cover,
+                          height: ResponsiveHelper.isDesktop(context) ? 90 : 70, width: ResponsiveHelper.isDesktop(context) ? 90 : 70, fit: BoxFit.cover,
                         ),
                       ),
                       isAvailable ? const SizedBox() : Positioned(
@@ -150,6 +150,14 @@ class CartItemWidget extends StatelessWidget {
                           ),
                         ) : const SizedBox(),
                       ]),
+
+                      cart.item!.isPrescriptionRequired! ? Padding(
+                        padding: EdgeInsets.symmetric(vertical: ResponsiveHelper.isDesktop(context) ? Dimensions.paddingSizeExtraSmall : 2),
+                        child: Text(
+                          '* ${'prescription_required'.tr}',
+                          style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).colorScheme.error),
+                        ),
+                      ) : const SizedBox(),
 
                       ResponsiveHelper.isDesktop(context) ? (Get.find<SplashController>().configModel!.moduleConfig!.module!.addOn! && addOnText.isNotEmpty) ? Padding(
                         padding: const EdgeInsets.only(top: Dimensions.paddingSizeExtraSmall),
