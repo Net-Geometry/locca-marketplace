@@ -69,13 +69,13 @@ class ItemCard extends StatelessWidget {
                     item: item,
                   ),
 
-                  const Positioned(
+                  item.isStoreHalalActive! && item.isHalalItem! ? const Positioned(
                     top: 40, right: 15,
                     child: CustomAssetImageWidget(
                       Images.halalTag,
                       height: 20, width: 20,
                     ),
-                  ),
+                  ) : const SizedBox(),
 
                   DiscountTag(
                     discount: discount,

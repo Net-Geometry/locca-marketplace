@@ -118,6 +118,19 @@ class DetailsWebViewWidget extends StatelessWidget {
                             const SizedBox(height: Dimensions.paddingSizeLarge),
                           ],
                         ) : const SizedBox(),
+
+                        itemController.item!.isPrescriptionRequired! ? Container(
+                          padding: const EdgeInsets.symmetric(horizontal: Dimensions.paddingSizeSmall, vertical: Dimensions.paddingSizeExtraSmall),
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.error.withOpacity(0.1),
+                            borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                          ),
+                          child: Text(
+                            '* ${'prescription_required'.tr}',
+                            style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall, color: Theme.of(context).colorScheme.error),
+                          ),
+                        ) : const SizedBox(),
+
                         const SizedBox(height: 35),
 
                         ListView.builder(

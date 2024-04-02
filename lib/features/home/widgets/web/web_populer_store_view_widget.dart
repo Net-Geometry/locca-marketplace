@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:shimmer_animation/shimmer_animation.dart';
+import 'package:sixam_mart/features/language/controllers/language_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/store/domain/models/store_model.dart';
 import 'package:sixam_mart/features/home/widgets/components/popular_store_card_widget.dart';
@@ -66,7 +67,7 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
 
           return Column(children: [
             Padding(
-              padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, right: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeDefault),
+              padding: const EdgeInsets.only(bottom: Dimensions.paddingSizeDefault),
               child: TitleWidget(
                 title: 'popular_stores'.tr,
                 onTap: () => Get.toNamed(RouteHelper.getAllStoreRoute('popular')),
@@ -84,7 +85,11 @@ class _WebPopularStoresViewState extends State<WebPopularStoresView> {
                   itemCount: storeList.length,
                   itemBuilder: (context, index) {
                     return Padding(
-                      padding: const EdgeInsets.only(left: Dimensions.paddingSizeDefault, bottom: Dimensions.paddingSizeExtraSmall),
+                      padding: EdgeInsets.only(
+                        left: Get.find<LocalizationController>().isLtr ? 0 : Dimensions.paddingSizeDefault,
+                        right: Get.find<LocalizationController>().isLtr ? Dimensions.paddingSizeDefault : 0,
+                        bottom: Dimensions.paddingSizeExtraSmall,
+                      ),
                       child: PopularStoreCard(
                         store: storeList[index],
                       ),

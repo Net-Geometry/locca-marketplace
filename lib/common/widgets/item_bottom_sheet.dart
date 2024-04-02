@@ -260,14 +260,14 @@ class _ItemBottomSheetState extends State<ItemBottomSheet> {
                             }),
                             const SizedBox(height: Dimensions.paddingSizeDefault),
 
-                            Padding(
+                            widget.item!.isStoreHalalActive! && widget.item!.isHalalItem! ? Padding(
                               padding: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeSmall, horizontal: Dimensions.paddingSizeExtraSmall),
                               child: CustomToolTip(
                                 message: 'this_is_a_halal_food'.tr,
                                 preferredDirection: AxisDirection.up,
                                 child: const CustomAssetImageWidget(Images.halalTag, height: 35, width: 35),
                               ),
-                            ),
+                            ) : const SizedBox(),
 
                           ]),
 

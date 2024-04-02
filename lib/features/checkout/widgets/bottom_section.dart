@@ -88,7 +88,7 @@ class BottomSection extends StatelessWidget {
               padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
               margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtremeLarge),
               decoration: BoxDecoration(
-                color: Theme.of(context).primaryColor.withOpacity(0.05),
+                color: isDesktop ? Theme.of(context).colorScheme.error.withOpacity(0.05) : Theme.of(context).primaryColor.withOpacity(0.05),
                 borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
               ),
               child: Text(

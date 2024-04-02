@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'package:sixam_mart/common/widgets/custom_tool_tip_widget.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/cart/widgets/not_available_bottom_sheet_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
@@ -125,6 +126,39 @@ class _CartScreenState extends State<CartScreen> {
                                       label: Text('add_more_items'.tr, style: robotoMedium.copyWith(color: Theme.of(context).primaryColor, fontSize: Dimensions.fontSizeDefault)),
                                     ),
                                   ),
+
+                                  ///Todo: Need Extra Packaging
+                                  Container(
+                                    padding: const EdgeInsets.all(Dimensions.paddingSizeSmall),
+                                    margin: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+                                    decoration: BoxDecoration(
+                                      color: Theme.of(context).disabledColor.withOpacity(0.1),
+                                      borderRadius: BorderRadius.circular(Dimensions.radiusSmall),
+                                    ),
+                                    child: Row(children: [
+
+                                      Checkbox(
+                                        activeColor: Theme.of(context).primaryColor,
+                                        visualDensity: const VisualDensity(horizontal: -4, vertical: -4),
+                                        value: cartController.addCutlery,
+                                        onChanged: (bool? isChecked) {
+                                          cartController.toggleExtraPackage();
+                                        },
+                                      ),
+                                      const SizedBox(width: Dimensions.paddingSizeExtraSmall),
+
+                                      Text('need_extra_packaging'.tr, style: robotoMedium),
+                                      const Spacer(),
+
+                                      CustomToolTip(
+                                        message: 'need_extra_packaging'.tr,
+                                        iconColor: Colors.black,
+                                        preferredDirection: AxisDirection.up,
+                                      ),
+
+                                    ]),
+                                  ),
+
                                   !ResponsiveHelper.isDesktop(context) ? suggestedItemView(cartController.cartList) : const SizedBox(),
 
                                 ]),
