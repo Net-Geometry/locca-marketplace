@@ -14,6 +14,9 @@ class HomeController extends GetxController implements GetxService {
   List<CashBackModel>? _cashBackOfferList;
   List<CashBackModel>? get cashBackOfferList => _cashBackOfferList;
 
+  double _cashBackAmount = 0;
+  double get cashBackAmount => _cashBackAmount;
+
 
   Future<void> getCashBackOfferList() async {
     _cashBackOfferList = null;
@@ -27,7 +30,8 @@ class HomeController extends GetxController implements GetxService {
   }
 
   Future<double> getCashBackAmount(double amount) async {
-     return await homeServiceInterface.getCashBackAmount(amount);
+    _cashBackAmount = await homeServiceInterface.getCashBackAmount(amount);
+    return _cashBackAmount;
   }
 
 }

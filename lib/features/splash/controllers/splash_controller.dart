@@ -144,6 +144,7 @@ class SplashController extends GetxController implements GetxService {
     }
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
+        Get.find<HomeController>().getCashBackOfferList();
         Get.find<FavouriteController>().getFavouriteList();
       }
     }

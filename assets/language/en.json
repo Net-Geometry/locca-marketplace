@@ -1161,5 +1161,7 @@
   "no_offer_available" : "No offer available",
   "min_spent" : "Min spent",
   "need_extra_packaging" : "Need Extra Packaging",
-  "prescription_required" : "Prescription Required"
+  "prescription_required" : "Prescription Required",
+  "you_will_get" : "You'll get",
+  "cash_back_after_completing_order" : "cash back after completing order"
 }
