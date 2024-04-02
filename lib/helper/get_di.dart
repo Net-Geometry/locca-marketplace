@@ -1,6 +1,11 @@
 import 'dart:convert';
 import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository.dart';
 import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository_interface.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
+import 'package:sixam_mart/features/home/domain/repositories/home_repository.dart';
+import 'package:sixam_mart/features/home/domain/repositories/home_repository_interface.dart';
+import 'package:sixam_mart/features/home/domain/services/home_service.dart';
+import 'package:sixam_mart/features/home/domain/services/home_service_interface.dart';
 import 'package:sixam_mart/features/taxi_booking/controllers/booking_checkout_controller.dart';
 import 'package:sixam_mart/features/taxi_booking/controllers/car_selection_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
@@ -217,6 +222,9 @@ Future<Map<String, Map<String, String>>> init() async {
   FlashSaleRepositoryInterface flashSaleRepositoryInterface = FlashSaleRepository(apiClient: Get.find());
   Get.lazyPut(() => flashSaleRepositoryInterface);
 
+  HomeRepositoryInterface homeRepositoryInterface = HomeRepository(apiClient: Get.find());
+  Get.lazyPut(() => homeRepositoryInterface);
+
   BannerRepositoryInterface bannerRepositoryInterface = BannerRepository(apiClient: Get.find());
   Get.lazyPut(() => bannerRepositoryInterface);
 
@@ -304,6 +312,9 @@ Future<Map<String, Map<String, String>>> init() async {
   FavouriteServiceInterface favouriteServiceInterface = FavouriteService(favouriteRepositoryInterface: Get.find());
   Get.lazyPut(() => favouriteServiceInterface);
 
+  HomeServiceInterface homeServiceInterface = HomeService(homeRepositoryInterface: Get.find());
+  Get.lazyPut(() => homeServiceInterface);
+
   FlashSaleServiceInterface flashSaleServiceInterface = FlashSaleService(flashSaleRepositoryInterface: Get.find());
   Get.lazyPut(() => flashSaleServiceInterface);
 
@@ -372,6 +383,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CartController(cartServiceInterface: Get.find()));
   Get.lazyPut(() => StoreController(storeServiceInterface: Get.find()));
   Get.lazyPut(() => FavouriteController(favouriteServiceInterface: Get.find()));
+  Get.lazyPut(() => HomeController(homeServiceInterface: Get.find()));
   Get.lazyPut(() => SearchController(searchServiceInterface: Get.find()));
   Get.lazyPut(() => CouponController(couponServiceInterface: Get.find()));
   Get.lazyPut(() => OrderController(orderServiceInterface: Get.find()));

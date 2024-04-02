@@ -12,7 +12,7 @@ class AppConstants {
   static const int balanceInputLen = 10;
   static const String webHostedUrl = 'https://6ammart-web.6amtech.com';
 
-  static const String baseUrl = 'https://6ammart.ragnar66.com/dev';
+  static const String baseUrl = 'https://6ammart.ragnar66.com/dev2';
   static const String categoryUri = '/api/v1/categories';
   static const String bannerUri = '/api/v1/banners';
   static const String storeItemUri = '/api/v1/items/latest';
@@ -133,6 +133,7 @@ class AppConstants {
   static const String featuredCategoriesItemsUri = '/api/v1/categories/featured/items';
   static const String recommendedStoreUri = '/api/v1/stores/recommended';
   static const String parcelInstructionUri = '/api/v1/customer/order/parcel-instructions';
+  static const String cashBackOfferListUri = '/api/v1/cashback/list';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';
