@@ -45,4 +45,13 @@ class HomeRepository implements HomeRepositoryInterface {
     throw UnimplementedError();
   }
 
+  @override
+  Future<double> getCashBackAmount(double amount) async {
+    Response response = await apiClient.getData('${AppConstants.getCashBackAmountUri}?amount=$amount');
+    if(response.statusCode == 200) {
+      return response.body['calculated_amount']?.toDouble() ?? 0;
+    }
+    return 0;
+  }
+
 }

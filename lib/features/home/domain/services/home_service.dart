@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:sixam_mart/features/home/domain/models/cashback_model.dart';
 import 'package:sixam_mart/features/home/domain/repositories/home_repository_interface.dart';
 import 'package:sixam_mart/features/home/domain/services/home_service_interface.dart';
@@ -9,6 +10,11 @@ class HomeService implements HomeServiceInterface{
   @override
   Future<List<CashBackModel>> getCashBackOfferList() async {
     return await homeRepositoryInterface.getList();
+  }
+
+  @override
+  Future<double> getCashBackAmount(double amount) async {
+    return await homeRepositoryInterface.getCashBackAmount(amount);
   }
 
 }

@@ -18,13 +18,16 @@ class HomeController extends GetxController implements GetxService {
   Future<void> getCashBackOfferList() async {
     _cashBackOfferList = null;
     _cashBackOfferList = await homeServiceInterface.getCashBackOfferList();
-    print('=====ss======sss======> $_cashBackOfferList');
     update();
   }
 
   void forcefullyNullCashBackOffers() {
     _cashBackOfferList = null;
     update();
+  }
+
+  Future<double> getCashBackAmount(double amount) async {
+     return await homeServiceInterface.getCashBackAmount(amount);
   }
 
 }
