@@ -123,7 +123,15 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _showReferBottomSheet() {
-    showModalBottomSheet(
+    ResponsiveHelper.isDesktop(context) ? Get.dialog(
+      Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(Dimensions.radiusExtraLarge)),
+        insetPadding: const EdgeInsets.all(22),
+        clipBehavior: Clip.antiAliasWithSaveLayer,
+        child: const ReferBottomSheetWidget(),
+      ),
+      useSafeArea: false,
+    ) : showModalBottomSheet(
       isScrollControlled: true, useRootNavigator: true, context: Get.context!,
       backgroundColor: Colors.white,
       shape: const RoundedRectangleBorder(

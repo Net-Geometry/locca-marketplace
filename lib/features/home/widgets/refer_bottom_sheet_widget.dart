@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/app_constants.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/images.dart';
@@ -11,24 +12,36 @@ class ReferBottomSheetWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return Container(
-      width: MediaQuery.of(context).size.width,
-      padding: const EdgeInsets.only(top: Dimensions.paddingSizeDefault),
+      width: isDesktop ? 450 : MediaQuery.of(context).size.width,
+      padding: EdgeInsets.only(top: isDesktop ? 0 : Dimensions.paddingSizeDefault),
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
-        borderRadius: const BorderRadius.only(
-          topLeft: Radius.circular(20), topRight: Radius.circular(20),
+        borderRadius: BorderRadius.only(
+          topLeft: Radius.circular(isDesktop ? Dimensions.radiusDefault : Dimensions.radiusExtraLarge), topRight: Radius.circular(isDesktop ? Dimensions.radiusDefault :Dimensions.radiusExtraLarge),
+          bottomLeft: Radius.circular(isDesktop ? Dimensions.radiusDefault : 0), bottomRight: Radius.circular(isDesktop ? Dimensions.radiusDefault : 0),
         ),
       ),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
 
-        Container(
+        isDesktop ? const SizedBox() : Container(
           height: 5, width: 40,
           decoration: BoxDecoration(
             color: Theme.of(context).disabledColor.withOpacity(0.3),
             borderRadius: BorderRadius.circular(5),
           ),
         ),
+
+        isDesktop ? Align(
+          alignment: Alignment.topRight,
+          child: IconButton(
+            onPressed: () => Get.back(),
+            icon: Icon(Icons.close, color: Theme.of(context).disabledColor.withOpacity(0.4), size: 25),
+          ),
+        ) : const SizedBox(),
 
         Flexible(
           child: SingleChildScrollView(
