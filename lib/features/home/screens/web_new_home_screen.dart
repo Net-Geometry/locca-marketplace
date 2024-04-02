@@ -1,4 +1,5 @@
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
+import 'package:sixam_mart/features/home/widgets/web/web_brands_view_widget.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/flash_sale/controllers/flash_sale_controller.dart';
@@ -140,6 +141,8 @@ class _WebNewHomeScreenState extends State<WebNewHomeScreen> {
                 : isFood ? const WebNewOnViewWidget(isFood: true)
                 : isShop ? const WebPopularStoresView()
                 : const WebMostPopularItemViewWidget(isFood: false, isShop: false),
+
+            isShop ? const WebBrandsViewWidget() : (isPharmacy || isFood) ? const SizedBox() : const SizedBox(),
 
             isPharmacy ? const WebJustForYouViewWidget()
                 : isFood ? const WebItemThatYouLoveViewWidget()
