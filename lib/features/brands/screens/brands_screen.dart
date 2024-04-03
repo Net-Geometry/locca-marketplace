@@ -36,7 +36,7 @@ class _BrandsScreenState extends State<BrandsScreen> {
       appBar: CustomAppBar(title: 'all_brands'.tr),
       endDrawer: const MenuDrawer(),endDrawerEnableOpenDragGesture: false,
       body: GetBuilder<BrandsController>(builder: (brandsController) {
-        return brandsController.brandList != null ? brandsController.brandList!.isNotEmpty ? SingleChildScrollView(
+        return SingleChildScrollView(
           child: FooterView(
             child: Column(children: [
 
@@ -44,7 +44,7 @@ class _BrandsScreenState extends State<BrandsScreen> {
 
               SizedBox(
                 width: Dimensions.webMaxWidth,
-                child: GridView.builder(
+                child: brandsController.brandList != null ? brandsController.brandList!.isNotEmpty ? GridView.builder(
                   shrinkWrap: true,
                   physics: isDesktop ? const NeverScrollableScrollPhysics() : const AlwaysScrollableScrollPhysics(),
                   padding: EdgeInsets.symmetric(
@@ -86,12 +86,13 @@ class _BrandsScreenState extends State<BrandsScreen> {
                       ]),
                     );
                   },
-                ),
+                ) : Center(child: Padding(padding: EdgeInsets.only(top: isDesktop ? context.height * 0.3 : context.height * 0.4), child: Text('no_brands_found'.tr)))
+                    : Center(child: Padding(padding: EdgeInsets.only(top: isDesktop ? context.height * 0.3 : context.height * 0.4), child: const CircularProgressIndicator())),
               ),
 
             ]),
           ),
-        ) : Center(child: Text('no_brands_found'.tr)) : const Center(child: CircularProgressIndicator());
+        );
       }),
     );
   }
