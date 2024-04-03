@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
+import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_logo_widget.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_dialog_widget.dart';
@@ -55,6 +56,7 @@ class HomeScreen extends StatefulWidget {
       if(Get.find<SplashController>().module!.moduleType.toString() == AppConstants.ecommerce) {
         Get.find<ItemController>().getFeaturedCategoriesItemList(false, false);
         Get.find<FlashSaleController>().getFlashSale(reload, false);
+        Get.find<BrandsController>().getBrandList();
       }
       Get.find<BannerController>().getPromotionalBannerList(reload);
       Get.find<ItemController>().getDiscountedItemList(reload, false, 'all');
@@ -197,6 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   if (isShop) {
                     await Get.find<FlashSaleController>().getFlashSale(true, true);
                     Get.find<ItemController>().getFeaturedCategoriesItemList(true, true);
+                    Get.find<BrandsController>().getBrandList();
                   }
                 } else {
                   await Get.find<BannerController>().getFeaturedBanner();

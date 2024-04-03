@@ -1165,5 +1165,7 @@
   "you_will_get" : "You'll get",
   "cash_back_after_completing_order" : "cash back after completing order",
   "you_must_upload_prescription_for_this_order" : "You must upload prescription for this order.",
-  "extra_packaging" : "Extra Packaging"
+  "extra_packaging" : "Extra Packaging",
+  "no_brands_found" : "No Brands Found",
+  "no_brand_item_found" : "No Brand Item Found"
 }
