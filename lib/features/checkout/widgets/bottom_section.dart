@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/checkout/widgets/prescription_image_picker_widget.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
@@ -185,6 +186,15 @@ class BottomSection extends StatelessWidget {
               ],
             ) : const SizedBox.shrink(),
             SizedBox(height: !takeAway && Get.find<SplashController>().configModel!.dmTipsStatus == 1 ? Dimensions.paddingSizeSmall : 0.0),
+
+            (checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage) ? Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                Text('extra_packaging'.tr, style: robotoRegular),
+                Text('(+) ${PriceConverter.convertPrice(checkoutController.store!.extraPackagingAmount!)}', style: robotoRegular, textDirection: TextDirection.ltr),
+              ],
+            ) : const SizedBox.shrink(),
+            SizedBox(height: checkoutController.store!.extraPackagingStatus! && Get.find<CartController>().needExtraPackage ? Dimensions.paddingSizeSmall : 0.0),
 
             (AuthHelper.isGuestLoggedIn() && checkoutController.guestAddress == null)
             ? const SizedBox() : Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [

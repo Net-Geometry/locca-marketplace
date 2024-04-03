@@ -201,10 +201,12 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             extraCharge: checkoutController.extraCharge, orderType: checkoutController.orderType!, orderAmount: orderAmount,
           );
 
+          double extraPackagingCharge = _calculateExtraPackagingCharge(checkoutController);
+
           double total = _calculateTotal(
             subTotal: subTotal, deliveryCharge: deliveryCharge, discount: discount,
             couponDiscount: couponDiscount, taxIncluded: taxIncluded, tax: tax, orderType: checkoutController.orderType!,
-            tips: checkoutController.tips, additionalCharge: additionalCharge,
+            tips: checkoutController.tips, additionalCharge: additionalCharge, extraPackagingCharge: extraPackagingCharge,
           );
 
           bool isPrescriptionRequired = _checkPrescriptionRequired();
@@ -499,6 +501,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                 deliveryInstruction: checkoutController.selectedInstruction != -1 ? AppConstants.deliveryInstructionList[checkoutController.selectedInstruction] : '',
                 partialPayment: checkoutController.isPartialPay ? 1 : 0, guestId: isGuestLogIn ? int.parse(AuthHelper.getGuestId()) : 0,
                 isBuyNow: widget.fromCart ? 0 : 1, guestEmail: isGuestLogIn ? finalAddress.email : null,
+                extraPackagingAmount: Get.find<CartController>().needExtraPackage ? checkoutController.store!.extraPackagingAmount : 0,
               );
 
               if(checkoutController.paymentMethodIndex == 3){
@@ -850,13 +853,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   double _calculateTotal({
     required double subTotal, required double deliveryCharge, required double discount,
     required double couponDiscount, required bool taxIncluded, required double tax,
-    required String orderType, required double tips, required double additionalCharge,
+    required String orderType, required double tips, required double additionalCharge, required double extraPackagingCharge,
   }) {
 
     return PriceConverter.toFixed(
         subTotal + deliveryCharge - discount- couponDiscount + (taxIncluded ? 0 : tax)
             + ((orderType != 'take_away' && Get.find<SplashController>().configModel!.dmTipsStatus == 1) ? tips : 0)
-            + additionalCharge
+            + additionalCharge + extraPackagingCharge
     );
   }
 
@@ -882,6 +885,13 @@ class CheckoutScreenState extends State<CheckoutScreen> {
       }
     }
     return false;
+  }
+
+  double _calculateExtraPackagingCharge(CheckoutController checkoutController) {
+    if(checkoutController.store?.extraPackagingStatus ?? true && Get.find<CartController>().needExtraPackage) {
+      return checkoutController.store?.extraPackagingAmount ?? 0;
+    }
+    return 0;
   }
 
   Future<void> showCashBackSnackBar() async {

@@ -28,7 +28,14 @@ class OrderCalculationWidget extends StatelessWidget {
   final double subTotal;
   final double total;
   final Widget bottomView;
-  const OrderCalculationWidget({super.key, required this.orderController, required this.order, required this.ongoing, required this.parcel, required this.prescriptionOrder, required this.deliveryCharge, required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax, required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal, required this.total, required this.bottomView});
+  final double extraPackagingAmount;
+  const OrderCalculationWidget({
+    super.key, required this.orderController, required this.order, required this.ongoing,
+    required this.parcel, required this.prescriptionOrder, required this.deliveryCharge,
+    required this.itemsPrice, required this.discount, required this.couponDiscount, required this.tax,
+    required this.addOns, required this.dmTips, required this.taxIncluded, required this.subTotal,
+    required this.total, required this.bottomView, required this.extraPackagingAmount,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -166,6 +173,15 @@ class OrderCalculationWidget extends StatelessWidget {
                       ],
                     ) : const SizedBox(),
                     SizedBox(height: dmTips > 0 ? 10 : 0),
+
+                    (extraPackagingAmount > 0) ? Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Text('extra_packaging'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),
+                        Text('(+) ${PriceConverter.convertPrice(extraPackagingAmount)}', style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall), textDirection: TextDirection.ltr),
+                      ],
+                    ) : const SizedBox(),
+                    SizedBox(height: extraPackagingAmount > 0 ? 10 : 0),
 
                     Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
                       Text('delivery_fee'.tr, style: robotoRegular.copyWith(fontSize: Dimensions.fontSizeSmall)),

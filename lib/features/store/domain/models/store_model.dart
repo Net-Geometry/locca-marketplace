@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'package:get/get.dart';
+
 class StoreModel {
   int? totalSize;
   String? limit;
@@ -76,6 +78,8 @@ class Store {
   String? announcementMessage;
   int? itemCount;
   List<Items>? items;
+  bool? extraPackagingStatus;
+  double? extraPackagingAmount;
 
   Store(
       {this.id,
@@ -121,6 +125,8 @@ class Store {
         this.announcementMessage,
         this.itemCount,
         this.items,
+        this.extraPackagingStatus,
+        this.extraPackagingAmount,
       });
 
   Store.fromJson(Map<String, dynamic> json) {
@@ -177,6 +183,8 @@ class Store {
         items!.add(Items.fromJson(v));
       });
     }
+    extraPackagingStatus = json['extra_packaging_status'];
+    extraPackagingAmount = json['extra_packaging_amount']?.toDouble() ?? 0;
   }
 
   Map<String, dynamic> toJson() {
@@ -230,6 +238,8 @@ class Store {
     if (items != null) {
       data['items'] = items!.map((v) => v.toJson()).toList();
     }
+    data['extra_packaging_status'] = extraPackagingStatus;
+    data['extra_packaging_amount'] = extraPackagingAmount;
     return data;
   }
 }

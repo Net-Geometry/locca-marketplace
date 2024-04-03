@@ -58,21 +58,23 @@ class CartController extends GetxController implements GetxService {
   bool _needExtraPackage = true;
   bool get needExtraPackage => _needExtraPackage;
 
-  void toggleExtraPackage() {
+  void toggleExtraPackage({bool willUpdate = true}) {
     _needExtraPackage = !_needExtraPackage;
-    update();
-  }
-
-  void setAvailableIndex(int index, {bool isUpdate = true}) {
-    _notAvailableIndex = cartServiceInterface.availableSelectedIndex(_notAvailableIndex, index);
-    if(isUpdate) {
+    if(willUpdate) {
       update();
     }
   }
 
-  void updateCutlery({bool isUpdate = true}){
+  void setAvailableIndex(int index, {bool willUpdate = true}) {
+    _notAvailableIndex = cartServiceInterface.availableSelectedIndex(_notAvailableIndex, index);
+    if(willUpdate) {
+      update();
+    }
+  }
+
+  void updateCutlery({bool willUpdate = true}){
     _addCutlery = !_addCutlery;
-    if(isUpdate) {
+    if(willUpdate) {
       update();
     }
   }

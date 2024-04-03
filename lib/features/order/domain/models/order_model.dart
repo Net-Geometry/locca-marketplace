@@ -96,6 +96,7 @@ class OrderModel {
   OfflinePayment? offlinePayment;
   double? flashAdminDiscountAmount;
   double? flashStoreDiscountAmount;
+  double? extraPackagingAmount;
 
   OrderModel(
       {this.id,
@@ -156,6 +157,7 @@ class OrderModel {
         this.offlinePayment,
         this.flashAdminDiscountAmount,
         this.flashStoreDiscountAmount,
+        this.extraPackagingAmount,
       });
 
   OrderModel.fromJson(Map<String, dynamic> json) {
@@ -258,6 +260,7 @@ class OrderModel {
     offlinePayment = json['offline_payment'] != null ? OfflinePayment.fromJson(json['offline_payment']) : null;
     flashAdminDiscountAmount = json['flash_admin_discount_amount']?.toDouble();
     flashStoreDiscountAmount = json['flash_store_discount_amount']?.toDouble();
+    extraPackagingAmount = json['extra_packaging_amount']?.toDouble();
   }
 
   Map<String, dynamic> toJson() {

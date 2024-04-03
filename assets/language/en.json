@@ -1164,5 +1164,6 @@
   "prescription_required" : "Prescription Required",
   "you_will_get" : "You'll get",
   "cash_back_after_completing_order" : "cash back after completing order",
-  "you_must_upload_prescription_for_this_order" : "You must upload prescription for this order."
+  "you_must_upload_prescription_for_this_order" : "You must upload prescription for this order.",
+  "extra_packaging" : "Extra Packaging"
 }

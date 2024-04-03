@@ -36,6 +36,7 @@ class PlaceOrderBodyModel {
   int? _guestId;
   int? _isBuyNow;
   String? _guestEmail;
+  double? _extraPackagingAmount;
 
   PlaceOrderBodyModel({
     required List<OnlineCart> cart,
@@ -71,6 +72,7 @@ class PlaceOrderBodyModel {
     required int guestId,
     required int isBuyNow,
     required String? guestEmail,
+    required double? extraPackagingAmount,
   }) {
     _cart = cart;
     _couponDiscountAmount = couponDiscountAmount;
@@ -105,6 +107,7 @@ class PlaceOrderBodyModel {
     _guestId = guestId;
     _isBuyNow = isBuyNow;
     _guestEmail = guestEmail;
+    _extraPackagingAmount = extraPackagingAmount;
   }
 
   List<OnlineCart>? get cart => _cart;
@@ -139,6 +142,7 @@ class PlaceOrderBodyModel {
   int? get guestId => _guestId;
   int? get isBuyNow => _isBuyNow;
   String? get guestEmail => _guestEmail;
+  double? get extraPackagingAmount => _extraPackagingAmount;
 
   PlaceOrderBodyModel.fromJson(Map<String, dynamic> json) {
     if (json['cart'] != null) {
@@ -180,6 +184,7 @@ class PlaceOrderBodyModel {
     _guestId = json['guest_id'] != null ? int.parse(json['guest_id'].toString()) : null;
     _isBuyNow = int.parse(json['is_buy_now'].toString());
     _guestEmail = json['contact_person_email'];
+    _extraPackagingAmount = json['extra_packaging_amount'];
   }
 
   Map<String, String> toJson() {
@@ -243,6 +248,7 @@ class PlaceOrderBodyModel {
     if (_guestEmail != null) {
       data['contact_person_email'] = _guestEmail!;
     }
+    data['extra_packaging_amount'] = _extraPackagingAmount.toString();
     return data;
   }
 }
