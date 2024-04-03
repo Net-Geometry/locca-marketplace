@@ -112,7 +112,7 @@ class CheckoutService implements CheckoutServiceInterface {
   }
 
   @override
-  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, List<MultipartBody>? orderAttachment) async {
+  Future<Response> placeOrder(PlaceOrderBodyModel orderBody, List<MultipartBody> orderAttachment) async {
     return await checkoutRepositoryInterface.placeOrder(orderBody, orderAttachment);
   }
 

@@ -45,7 +45,7 @@ class PrescriptionViewDialogWidget extends StatelessWidget {
         ) : ClipRRect(
           borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
           child: Image.file(
-            File(filePath), fit: BoxFit.cover, width: context.width, height: context.height * 0.8,
+            File(filePath), fit: BoxFit.cover, /*width: context.width, height: context.height * 0.8,*/
           ),
         ),
       ),

@@ -15,7 +15,8 @@ import 'package:sixam_mart/util/styles.dart';
 class PrescriptionImagePickerWidget extends StatelessWidget {
   final CheckoutController checkoutController;
   final int? storeId;
-  const PrescriptionImagePickerWidget({super.key, required this.checkoutController, this.storeId});
+  final bool isPrescriptionRequired;
+  const PrescriptionImagePickerWidget({super.key, required this.checkoutController, this.storeId, required this.isPrescriptionRequired});
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +122,7 @@ class PrescriptionImagePickerWidget extends StatelessWidget {
                             color: Colors.blue, shape: BoxShape.circle,
                           ),
                           padding: const EdgeInsets.all(Dimensions.paddingSizeExtraSmall),
-                          child: const Icon(Icons.edit, color: Colors.white, size: 16),
+                          child: const Icon(Icons.delete_outline, color: Colors.white, size: 16),
                         ),
                       ),
                     ),
@@ -132,6 +133,20 @@ class PrescriptionImagePickerWidget extends StatelessWidget {
           },
         ),
       ),
+
+      isPrescriptionRequired ? Container(
+        padding: const EdgeInsets.all(Dimensions.paddingSizeDefault),
+        margin: const EdgeInsets.symmetric(vertical: Dimensions.paddingSizeExtremeLarge),
+        decoration: BoxDecoration(
+          color: ResponsiveHelper.isDesktop(context) ? Theme.of(context).colorScheme.error.withOpacity(0.05) : Theme.of(context).primaryColor.withOpacity(0.05),
+          borderRadius: BorderRadius.circular(Dimensions.radiusDefault),
+        ),
+        child: Text(
+          'prescription_required_for_this_order_because_you_have_a_item_that_need_prescription'.tr,
+          style: robotoMedium.copyWith(fontSize: Dimensions.fontSizeSmall),
+        ),
+      ) : const SizedBox(height: Dimensions.paddingSizeLarge),
+
     ]) : const SizedBox();
   }
 }

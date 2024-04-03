@@ -64,7 +64,6 @@ class CheckoutScreenState extends State<CheckoutScreen> {
   List<AddressModel> address = [];
   bool canCheckSmall = false;
   double? _payableAmount = 0;
-  bool _showCashBackMessage = false;
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
@@ -132,7 +131,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         notify: false,
       );
       Get.find<CheckoutController>().tipController.text = Get.find<CheckoutController>().selectedTips != -1 ? AppConstants.tips[Get.find<CheckoutController>().selectedTips] : '';
-      _showCashBackMessage = true;
+
   }
 
   @override
@@ -208,12 +207,14 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             tips: checkoutController.tips, additionalCharge: additionalCharge,
           );
 
+          bool isPrescriptionRequired = _checkPrescriptionRequired();
+
           if(widget.storeId != null){
             checkoutController.setPaymentMethod(0, isUpdate: false);
           }
           checkoutController.setTotalAmount(total - (checkoutController.isPartialPay ? Get.find<ProfileController>().userInfoModel!.walletBalance! : 0));
 
-          if(_payableAmount != checkoutController.viewTotalPrice && _showCashBackMessage) {
+          if(_payableAmount != checkoutController.viewTotalPrice && checkoutController.distance != null) {
             _payableAmount = checkoutController.viewTotalPrice;
             showCashBackSnackBar();
           }
@@ -254,9 +255,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                         deliveryCharge: deliveryCharge,
                         todayClosed: todayClosed, tomorrowClosed: tomorrowClosed, orderAmount: orderAmount,
                         maxCodOrderAmount: maxCodOrderAmount, storeId: widget.storeId, taxPercent: _taxPercent, price: price, addOns : addOns,
-                        checkoutButton: _orderPlaceButton(
-                          checkoutController, todayClosed, tomorrowClosed,
-                          orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
+                        isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
+                          checkoutController, todayClosed, tomorrowClosed, orderAmount,
+                          deliveryCharge, tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
                         ),
                       )),
                     ]),
@@ -280,9 +281,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                       deliveryCharge: deliveryCharge,
                       todayClosed: todayClosed,tomorrowClosed: tomorrowClosed, orderAmount: orderAmount,
                       maxCodOrderAmount: maxCodOrderAmount, storeId: widget.storeId, taxPercent: _taxPercent, price: price, addOns : addOns,
-                      checkoutButton: _orderPlaceButton(
-                        checkoutController, todayClosed, tomorrowClosed,
-                        orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount,
+                      isPrescriptionRequired: isPrescriptionRequired, checkoutButton: _orderPlaceButton(
+                        checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge,
+                        tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
                       ),
                     )
                   ]),
@@ -311,7 +312,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
                     ),
 
                     _orderPlaceButton(
-                        checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount
+                        checkoutController, todayClosed, tomorrowClosed, orderAmount, deliveryCharge, tax, discount, total, maxCodOrderAmount, isPrescriptionRequired,
                     ),
                   ],
                 ),
@@ -329,7 +330,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
 
   Widget _orderPlaceButton(CheckoutController checkoutController, bool todayClosed, bool tomorrowClosed,
-      double orderAmount, double? deliveryCharge, double tax, double? discount, double total, double? maxCodOrderAmount) {
+      double orderAmount, double? deliveryCharge, double tax, double? discount, double total, double? maxCodOrderAmount, bool isPrescriptionRequired) {
     return Container(
       width: Dimensions.webMaxWidth,
       alignment: Alignment.center,
@@ -375,6 +376,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             showCustomSnackBar('please_enter_contact_person_number'.tr);
           }else if(isGuestLogIn && checkoutController.orderType == 'take_away' && guestEmailController.text.isEmpty) {
             showCustomSnackBar('please_enter_contact_person_email'.tr);
+          }else if(isPrescriptionRequired && checkoutController.pickedPrescriptions.isEmpty) {
+            showCustomSnackBar('you_must_upload_prescription_for_this_order'.tr);
           } else if(!_isCashOnDeliveryActive! && !_isDigitalPaymentActive! && !_isWalletActive) {
             showCustomSnackBar('no_payment_method_is_enabled'.tr);
           }else if(checkoutController.paymentMethodIndex == -1) {
@@ -870,12 +873,21 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     return status;
   }
 
+  bool _checkPrescriptionRequired() {
+    if(widget.storeId == null && Get.find<SplashController>().configModel!.moduleConfig!.module!.orderAttachment!) {
+      for (var cart in _cartList!) {
+        if(cart!.item!.isPrescriptionRequired!) {
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
   Future<void> showCashBackSnackBar() async {
     double? cashbackAmount = await Get.find<HomeController>().getCashBackAmount(_payableAmount!);
-    print('===========sssssss==========> $cashbackAmount');
     String text = '${'you_will_get'.tr} ${PriceConverter.convertPrice(cashbackAmount)} ${'cash_back_after_completing_order'.tr}';
     if(cashbackAmount > 0) {
-      print('=====show=====');
       showCustomSnackBar(text, isError: false);
     }
   }
