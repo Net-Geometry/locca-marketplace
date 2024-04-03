@@ -135,6 +135,8 @@ class AppConstants {
   static const String parcelInstructionUri = '/api/v1/customer/order/parcel-instructions';
   static const String cashBackOfferListUri = '/api/v1/cashback/list';
   static const String getCashBackAmountUri = '/api/v1/cashback/getCashback';
+  static const String brandListUri = '/api/v1/brand';
+  static const String brandItemUri = '/api/v1/brand/items';
 
   /// MESSAGING
   static const String conversationListUri = '/api/v1/customer/message/list';

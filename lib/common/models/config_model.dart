@@ -365,6 +365,7 @@ class BaseUrls {
   String? vehicleImageUrl;
   String? vehicleBrandImageUrl;
   String? gatewayImageUrl;
+  String? brandImageUrl;
 
   BaseUrls({
     this.itemImageUrl,
@@ -388,6 +389,7 @@ class BaseUrls {
     this.vehicleImageUrl,
     this.vehicleBrandImageUrl,
     this.gatewayImageUrl,
+    this.brandImageUrl,
   });
 
   BaseUrls.fromJson(Map<String, dynamic> json) {
@@ -412,6 +414,7 @@ class BaseUrls {
     vehicleImageUrl = json['vehicle_image_url'];
     vehicleBrandImageUrl = json['vehicle_brand_image_url'];
     gatewayImageUrl = json['gateway_image_url'];
+    brandImageUrl = json['brand_image_url'];
   }
 
   Map<String, dynamic> toJson() {
@@ -437,6 +440,7 @@ class BaseUrls {
     data['vehicle_image_url'] = vehicleImageUrl;
     data['vehicle_brand_image_url'] = vehicleBrandImageUrl;
     data['gateway_image_url'] = gatewayImageUrl;
+    data['brand_image_url'] = brandImageUrl;
     return data;
   }
 }

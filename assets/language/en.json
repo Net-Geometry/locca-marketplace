@@ -1163,5 +1163,7 @@
   "need_extra_packaging" : "Need Extra Packaging",
   "prescription_required" : "Prescription Required",
   "you_will_get" : "You'll get",
-  "cash_back_after_completing_order" : "cash back after completing order"
+  "cash_back_after_completing_order" : "cash back after completing order",
+  "no_brands_found" : "No Brands Found",
+  "no_brand_item_found" : "No Brand Item Found"
 }

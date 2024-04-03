@@ -1,4 +1,9 @@
 import 'dart:convert';
+import 'package:sixam_mart/features/brands/controllers/brands_controller.dart';
+import 'package:sixam_mart/features/brands/domain/repositories/brands_repository.dart';
+import 'package:sixam_mart/features/brands/domain/repositories/brands_repository_interface.dart';
+import 'package:sixam_mart/features/brands/domain/services/brands_service.dart';
+import 'package:sixam_mart/features/brands/domain/services/brands_service_interface.dart';
 import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository.dart';
 import 'package:sixam_mart/features/coupon/domain/repositories/coupon_repository_interface.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
@@ -273,6 +278,9 @@ Future<Map<String, Map<String, String>>> init() async {
   VerificationRepositoryInterface verificationRepositoryInterface = VerificationRepository(apiClient: Get.find(), sharedPreferences: Get.find());
   Get.lazyPut(() => verificationRepositoryInterface);
 
+  BrandsRepositoryInterface brandsRepositoryInterface = BrandsRepository(apiClient: Get.find());
+  Get.lazyPut(() => brandsRepositoryInterface);
+
   /// Service Interface
   CheckoutServiceInterface checkoutServiceInterface = CheckoutService(checkoutRepositoryInterface: Get.find());
   Get.lazyPut(() => checkoutServiceInterface);
@@ -366,6 +374,9 @@ Future<Map<String, Map<String, String>>> init() async {
   VerificationServiceInterface verificationServiceInterface = VerificationService(verificationRepoInterface: Get.find(), authRepoInterface: Get.find());
   Get.lazyPut(() => verificationServiceInterface);
 
+  BrandsServiceInterface brandsServiceInterface = BrandsService(brandsRepositoryInterface: Get.find());
+  Get.lazyPut(() => brandsServiceInterface);
+
   /// Controller
   Get.lazyPut(() => ThemeController(sharedPreferences: Get.find()));
   Get.lazyPut(() => SplashController(splashServiceInterface: Get.find()));
@@ -403,6 +414,7 @@ Future<Map<String, Map<String, String>>> init() async {
   Get.lazyPut(() => CategoryController(categoryServiceInterface: Get.find()));
   Get.lazyPut(() => LoyaltyController(loyaltyServiceInterface: Get.find()));
   Get.lazyPut(() => VerificationController(verificationServiceInterface: Get.find()));
+  Get.lazyPut(() => BrandsController(brandsServiceInterface: Get.find()));
 
   /// Retrieving localized data
   Map<String, Map<String, String>> languages = {};
