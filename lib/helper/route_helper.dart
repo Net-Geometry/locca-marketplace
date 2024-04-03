@@ -1,6 +1,5 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:meta_seo/meta_seo.dart';
 import 'package:sixam_mart/features/auth/controllers/auth_controller.dart';
 import 'package:sixam_mart/features/brands/screens/brands_product_screen.dart';
@@ -321,13 +320,11 @@ class RouteHelper {
   static String getOfflinePaymentScreen({
     required PlaceOrderBodyModel placeOrderBody, required int? zoneId, required double total,
     required double? maxCodOrderAmount, required bool fromCart, required bool? isCodActive,
-    required bool forParcel, List<XFile>? prescriptionImages,
+    required bool forParcel,
   }) {
     List<int> encoded = utf8.encode(jsonEncode(placeOrderBody.toJson()));
     String data = base64Encode(encoded);
-    String? prescriptionImages0 = prescriptionImages != null ? base64Encode(utf8.encode(jsonEncode(prescriptionImages))) : '';
-    print('===============================================sss-> $prescriptionImages0');
-    return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive&for_parcel=$forParcel&prescription_images=$prescriptionImages0';
+    return '$offlinePaymentScreen?order_body=$data&zone_id=$zoneId&total=$total&max_cod_amount=$maxCodOrderAmount&from_cart=$fromCart&cod_active=$isCodActive&for_parcel=$forParcel';
   }
   static String getFlashSaleDetailsScreen(int id) => '$flashSaleDetailsScreen?id=$id';
   static String getGuestTrackOrderScreen(String orderId, String number) => '$guestTrackOrderScreen?order_id=$orderId&number=$number';
@@ -571,7 +568,6 @@ class RouteHelper {
         total: double.parse(Get.parameters['total']!),
         maxCodOrderAmount: (Get.parameters['max_cod_amount'] != null && Get.parameters['max_cod_amount'] != 'null') ? double.parse(Get.parameters['max_cod_amount']!) : null,
         fromCart: Get.parameters['from_cart'] == 'true', isCashOnDeliveryActive: Get.parameters['cod_active'] == 'true', forParcel : Get.parameters['for_parcel'] == 'true',
-        prescriptionImages: Get.parameters['prescription_images'] != null ? List<XFile>.from(jsonDecode(utf8.decode(base64Decode(Get.parameters['prescription_images']!.replaceAll(' ', '+'))))): null,
       );
     },
     ),
