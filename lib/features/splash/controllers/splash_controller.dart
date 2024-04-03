@@ -1,5 +1,6 @@
 import 'package:sixam_mart/common/models/response_model.dart';
 import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
@@ -143,6 +144,7 @@ class SplashController extends GetxController implements GetxService {
     }
     if(AuthHelper.isLoggedIn()) {
       if(Get.find<SplashController>().module != null) {
+        Get.find<HomeController>().getCashBackOfferList();
         Get.find<FavouriteController>().getFavouriteList();
       }
     }
@@ -171,6 +173,9 @@ class SplashController extends GetxController implements GetxService {
     if(_module == null || _module!.id != _moduleList![index].id) {
       await Get.find<SplashController>().setModule(_moduleList![index]);
       Get.find<CartController>().getCartDataOnline();
+      if(AuthHelper.isLoggedIn()) {
+        Get.find<HomeController>().getCashBackOfferList();
+      }
       HomeScreen.loadData(true, fromModule: true);
     }
   }
@@ -188,6 +193,7 @@ class SplashController extends GetxController implements GetxService {
     setModule(null);
     Get.find<BannerController>().getFeaturedBanner();
     getModules();
+    Get.find<HomeController>().forcefullyNullCashBackOffers();
     if(AuthHelper.isLoggedIn()) {
       Get.find<AddressController>().getAddressList();
     }

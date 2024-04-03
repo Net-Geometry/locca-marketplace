@@ -3,6 +3,7 @@ import 'package:sixam_mart/common/widgets/address_widget.dart';
 import 'package:sixam_mart/features/address/controllers/address_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
 import 'package:sixam_mart/features/coupon/controllers/coupon_controller.dart';
+import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/domain/models/item_model.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
@@ -62,6 +63,8 @@ class CheckoutScreenState extends State<CheckoutScreen> {
 
   List<AddressModel> address = [];
   bool canCheckSmall = false;
+  double? _payableAmount = 0;
+  bool _showCashBackMessage = false;
 
   final TextEditingController guestContactPersonNameController = TextEditingController();
   final TextEditingController guestContactPersonNumberController = TextEditingController();
@@ -74,6 +77,9 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     super.initState();
 
     initCall();
+    // Future.delayed(const Duration(seconds: 3), () {
+    //   _showCashBackMessage = true;
+    // });
   }
 
   Future<void> initCall() async {
@@ -126,7 +132,7 @@ class CheckoutScreenState extends State<CheckoutScreen> {
         notify: false,
       );
       Get.find<CheckoutController>().tipController.text = Get.find<CheckoutController>().selectedTips != -1 ? AppConstants.tips[Get.find<CheckoutController>().selectedTips] : '';
-
+      _showCashBackMessage = true;
   }
 
   @override
@@ -206,6 +212,11 @@ class CheckoutScreenState extends State<CheckoutScreen> {
             checkoutController.setPaymentMethod(0, isUpdate: false);
           }
           checkoutController.setTotalAmount(total - (checkoutController.isPartialPay ? Get.find<ProfileController>().userInfoModel!.walletBalance! : 0));
+
+          if(_payableAmount != checkoutController.viewTotalPrice && _showCashBackMessage) {
+            _payableAmount = checkoutController.viewTotalPrice;
+            showCashBackSnackBar();
+          }
 
           return (checkoutController.distance != null && checkoutController.store != null) ? Column(
             children: [
@@ -857,6 +868,16 @@ class CheckoutScreenState extends State<CheckoutScreen> {
     }
     status = zoneData?.offlinePayment ?? false;
     return status;
+  }
+
+  Future<void> showCashBackSnackBar() async {
+    double? cashbackAmount = await Get.find<HomeController>().getCashBackAmount(_payableAmount!);
+    print('===========sssssss==========> $cashbackAmount');
+    String text = '${'you_will_get'.tr} ${PriceConverter.convertPrice(cashbackAmount)} ${'cash_back_after_completing_order'.tr}';
+    if(cashbackAmount > 0) {
+      print('=====show=====');
+      showCustomSnackBar(text, isError: false);
+    }
   }
 
 }
