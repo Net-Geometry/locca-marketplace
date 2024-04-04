@@ -1146,5 +1146,25 @@
   "time_unit_can_not_be_empty" : "La unidad de tiempo no puede estar vacía",
   "please_upload_identity_image" : "Por favor, sube la imagen de identidad",
   "please_select_deliveryman_type" : "Por favor seleccione el tipo de repartidor",
-  "cash_back" : "CASH \n BACK"
+
+  "welcome_to" : "Bienvenido a",
+  "get_ready_for_a_special_welcome_gift_enjoy_a_special_discount_on_your_first_order_within" : "Prepárate para un regalo de bienvenida especial. Disfruta de un descuento especial en tu primer pedido dentro de",
+  "months" : "months.",
+  "start_exploring_the_best_services_around_you" : "Empieza a explorar los mejores servicios a tu alrededor",
+  "this_is_a_halal_food" : "Esta es una comida halal",
+  "brands" : "Marcas",
+  "all_brands" : "Todas las marcas",
+  "prescription_required_for_this_order_because_you_have_a_item_that_need_prescription" : "Se requiere receta para este pedido porque tienes un artículo que necesita receta",
+  "cash_back" : "DINERO \n ATRÁS",
+  "no_offer_available" : "No hay oferta disponible",
+  "min_spent" : "Gasto mínimo",
+  "need_extra_packaging" : "Necesita embalaje adicional",
+  "prescription_required" : "Receta requerida",
+  "you_will_get" : "Obtendrás",
+  "cash_back_after_completing_order" : "dinero en efectivo después de completar el pedido",
+  "you_must_upload_prescription_for_this_order" : "Debes subir la receta para este pedido",
+  "extra_packaging" : "Embalaje adicional",
+  "no_brands_found" : "No se encontraron marcas",
+  "no_brand_item_found" : "No se encontró ningún artículo de marca",
+  "upload_jpg_png_jpeg_maximum_2_MB" : "Subir JPG, PNG, JPEG (máximo 2 MB)"
 }

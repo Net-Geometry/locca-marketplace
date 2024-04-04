@@ -1,9 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/home/widgets/cashback_logo_widget.dart';
 import 'package:sixam_mart/helper/date_converter.dart';
 import 'package:sixam_mart/helper/price_converter.dart';
+import 'package:sixam_mart/helper/responsive_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 
@@ -12,6 +14,9 @@ class CashBackDialogWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    bool isDesktop = ResponsiveHelper.isDesktop(context);
+
     return GetBuilder<HomeController>(
       builder: (homeController) {
         return homeController.cashBackOfferList != null ? Container(
@@ -22,9 +27,18 @@ class CashBackDialogWidget extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
 
+              isDesktop ? Padding(
+                padding: const EdgeInsets.only(bottom: 5),
+                child: InkWell(
+                  onTap: () => Get.back(),
+                  child: Icon(CupertinoIcons.clear_circled_solid, color: Theme.of(context).hintColor, size: 30),
+                ),
+              ) : const SizedBox(),
+
               homeController.cashBackOfferList!.isNotEmpty ? Container(
                 constraints: BoxConstraints(maxHeight: context.height*0.5, minHeight: 30),
-                width: context.width * 0.8,
+                width: isDesktop ? 400 : context.width * 0.8,
+                margin: EdgeInsets.only(right: isDesktop ? 20 : 0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [

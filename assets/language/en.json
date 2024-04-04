@@ -1168,5 +1168,6 @@
   "extra_packaging" : "Extra Packaging",
   "no_brands_found" : "No Brands Found",
   "no_brand_item_found" : "No Brand Item Found",
-  "referral_discount" : "Referral Discount"
+  "referral_discount" : "Referral Discount",
+  "upload_jpg_png_jpeg_maximum_2_MB" : "Upload jpg, png, jpeg (Maximum 2 MB)"
 }

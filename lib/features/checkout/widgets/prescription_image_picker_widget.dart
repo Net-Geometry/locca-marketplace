@@ -36,7 +36,7 @@ class PrescriptionImagePickerWidget extends StatelessWidget {
         const SizedBox(width: Dimensions.paddingSizeExtraSmall),
 
         CustomToolTip(
-          message: 'prescription_tooltip'.tr,
+          message: 'upload_jpg_png_jpeg_maximum_2_MB'.tr,
           iconColor: Theme.of(context).textTheme.bodyLarge!.color!,
         ),
 
