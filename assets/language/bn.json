@@ -1147,5 +1147,25 @@
   "time_unit_can_not_be_empty" : "সময় একক খালি রাখা যাবে না",
   "please_upload_identity_image" : "দয়া করে পরিচয় চিত্র আপলোড করুন",
   "please_select_deliveryman_type" : "অনুগ্রহ করে ডেলিভারিম্যান টাইপ নির্বাচন করুন",
-  "cash_back" : "CASH \n BACK"
+
+  "welcome_to" : "স্বাগতম",
+  "get_ready_for_a_special_welcome_gift_enjoy_a_special_discount_on_your_first_order_within" : "একটি বিশেষ স্বাগত উপহার পেতে প্রস্তুত হোন। আপনার প্রথম অর্ডারে একটি বিশেষ ছাড় উপভোগ করুন",
+  "months" : "মাস",
+  "start_exploring_the_best_services_around_you" : "আপনার আশেপাশের সেরা সেবা অন্বেষণ শুরু করুন",
+  "this_is_a_halal_food" : "এটি একটি হালাল খাদ্য",
+  "brands" : "ব্র্যান্ড",
+  "all_brands" : "সব ব্র্যান্ড",
+  "prescription_required_for_this_order_because_you_have_a_item_that_need_prescription" : "এই অর্ডারের জন্য প্রেসক্রিপশন প্রয়োজন কারণ আপনার একটি আইটেম প্রেসক্রিপশন প্রয়োজন করে",
+  "cash_back" : "নগদ \n ফেরত",
+  "no_offer_available" : "কোন অফার উপলব্ধ নেই",
+  "min_spent" : "ন্যূনতম খরচ",
+  "need_extra_packaging" : "অতিরিক্ত প্যাকেজিং প্রয়োজন",
+  "prescription_required" : "প্রেসক্রিপশন প্রয়োজন",
+  "you_will_get" : "আপনি পাবেন",
+  "cash_back_after_completing_order" : "অর্ডার সম্পন্ন হওয়ার পরে নগদ ফেরত",
+  "you_must_upload_prescription_for_this_order" : "আপনাকে এই অর্ডারের জন্য প্রেসক্রিপশন আপলোড করতে হবে",
+  "extra_packaging" : "অতিরিক্ত প্যাকেজিং",
+  "no_brands_found" : "কোন ব্র্যান্ড পাওয়া যায়নি",
+  "no_brand_item_found" : "কোন ব্র্যান্ড আইটেম পাওয়া যায়নি",
+  "upload_jpg_png_jpeg_maximum_2_MB" : "আপলোড করুন (JPG, PNG, JPEG) সর্বোচ্চ 2 এমবি"
 }
