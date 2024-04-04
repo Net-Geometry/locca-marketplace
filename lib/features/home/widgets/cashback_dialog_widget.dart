@@ -38,6 +38,7 @@ class CashBackDialogWidget extends StatelessWidget {
               homeController.cashBackOfferList!.isNotEmpty ? Container(
                 constraints: BoxConstraints(maxHeight: context.height*0.5, minHeight: 30),
                 width: isDesktop ? 400 : context.width * 0.8,
+                margin: EdgeInsets.only(right: isDesktop ? 20 : 0),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
