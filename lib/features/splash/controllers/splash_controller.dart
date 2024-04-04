@@ -3,6 +3,7 @@ import 'package:sixam_mart/features/banner/controllers/banner_controller.dart';
 import 'package:sixam_mart/features/home/controllers/home_controller.dart';
 import 'package:sixam_mart/features/item/controllers/campaign_controller.dart';
 import 'package:sixam_mart/features/cart/controllers/cart_controller.dart';
+import 'package:sixam_mart/features/profile/controllers/profile_controller.dart';
 import 'package:sixam_mart/features/store/controllers/store_controller.dart';
 import 'package:sixam_mart/features/favourite/controllers/favourite_controller.dart';
 import 'package:sixam_mart/api/api_client.dart';
@@ -15,6 +16,7 @@ import 'package:sixam_mart/helper/auth_helper.dart';
 import 'package:sixam_mart/common/widgets/custom_snackbar.dart';
 import 'package:sixam_mart/features/home/screens/home_screen.dart';
 import 'package:sixam_mart/features/splash/domain/services/splash_service_interface.dart';
+import 'package:sixam_mart/helper/route_helper.dart';
 
 class SplashController extends GetxController implements GetxService {
   final SplashServiceInterface splashServiceInterface;
@@ -175,6 +177,11 @@ class SplashController extends GetxController implements GetxService {
       Get.find<CartController>().getCartDataOnline();
       if(AuthHelper.isLoggedIn()) {
         Get.find<HomeController>().getCashBackOfferList();
+        if(!Get.find<ProfileController>().userInfoModel!.selectedModuleForInterest!.contains(_moduleList![index].id)
+            && (_module!.moduleType == 'food' || _module!.moduleType == 'grocery' || _module!.moduleType == 'ecommerce')
+        ) {
+          await Get.toNamed(RouteHelper.getInterestRoute());
+        }
       }
       HomeScreen.loadData(true, fromModule: true);
     }

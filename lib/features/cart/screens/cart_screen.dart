@@ -247,11 +247,11 @@ class _CartScreenState extends State<CartScreen> {
 
   Widget pricingView(CartController cartController, Item item){
     return Container(
-      decoration: BoxDecoration(
+      decoration: ResponsiveHelper.isDesktop(context) ? BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular( ResponsiveHelper.isDesktop(context) ? Dimensions.radiusDefault : Dimensions.radiusSmall),
         boxShadow: const [BoxShadow(color: Colors.black12, blurRadius: 5, spreadRadius: 1)],
-      ),
+      ) : null,
       child: GetBuilder<StoreController>(
         builder: (storeController) {
           return Column(children: [

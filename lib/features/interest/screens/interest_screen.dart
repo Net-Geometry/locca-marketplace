@@ -1,7 +1,6 @@
 import 'package:sixam_mart/features/category/controllers/category_controller.dart';
 import 'package:sixam_mart/features/splash/controllers/splash_controller.dart';
 import 'package:sixam_mart/helper/responsive_helper.dart';
-import 'package:sixam_mart/helper/route_helper.dart';
 import 'package:sixam_mart/util/dimensions.dart';
 import 'package:sixam_mart/util/styles.dart';
 import 'package:sixam_mart/common/widgets/custom_button.dart';
@@ -25,7 +24,7 @@ class _InterestScreenState extends State<InterestScreen> {
   void initState() {
     super.initState();
 
-    Get.find<CategoryController>().getCategoryList(true, allCategory: true);
+    Get.find<CategoryController>().getCategoryList(true, allCategory: false);
   }
 
   @override
@@ -109,7 +108,8 @@ class _InterestScreenState extends State<InterestScreen> {
                     }
                     categoryController.saveInterest(interests).then((isSuccess) {
                       if(isSuccess) {
-                        Get.offAllNamed(RouteHelper.getInitialRoute());
+                        Get.back();
+                        // Get.offAllNamed(RouteHelper.getInitialRoute());
                       }
                     });
                   },

@@ -20,6 +20,7 @@ class UserInfoModel {
   double? discountAmount;
   String? discountAmountType;
   String? validity;
+  List<int>? selectedModuleForInterest;
 
   UserInfoModel({
     this.id,
@@ -41,6 +42,7 @@ class UserInfoModel {
     this.discountAmount,
     this.discountAmountType,
     this.validity,
+    this.selectedModuleForInterest,
   });
 
   UserInfoModel.fromJson(Map<String, dynamic> json) {
@@ -63,6 +65,14 @@ class UserInfoModel {
     discountAmount = json['discount_amount']?.toDouble();
     discountAmountType = json['discount_amount_type'];
     validity = json['validity'];
+    if(json['selected_modules_for_interest'] != null) {
+      selectedModuleForInterest = [];
+      json['selected_modules_for_interest'].forEach((value) {
+        if(value != null && value != 'null') {
+          selectedModuleForInterest!.add(int.parse(value.toString()));
+        }
+      });
+    }
   }
 
   Map<String, dynamic> toJson() {
@@ -87,6 +97,7 @@ class UserInfoModel {
     data['discount_amount'] = discountAmount;
     data['discount_amount_type'] = discountAmountType;
     data['validity'] = validity;
+    data['selected_modules_for_interest'] = selectedModuleForInterest;
     return data;
   }
 }
