@@ -1,5 +1,6 @@
 import 'package:sixam_mart/common/widgets/corner_banner/banner.dart';
 import 'package:sixam_mart/common/widgets/corner_banner/corner_discount_tag.dart';
+import 'package:sixam_mart/common/widgets/custom_asset_image_widget.dart';
 import 'package:sixam_mart/common/widgets/custom_ink_well.dart';
 import 'package:sixam_mart/features/item/controllers/item_controller.dart';
 import 'package:sixam_mart/features/language/controllers/language_controller.dart';
@@ -145,6 +146,12 @@ class ItemWidget extends StatelessWidget {
                         (!isStore && Get.find<SplashController>().configModel!.moduleConfig!.module!.vegNonVeg! && Get.find<SplashController>().configModel!.toggleVegNonVeg!)
                             ? Image.asset(item != null && item!.veg == 0 ? Images.nonVegImage : Images.vegImage,
                             height: 10, width: 10, fit: BoxFit.contain) : const SizedBox(),
+
+                        SizedBox(width: item!.isStoreHalalActive! && item!.isHalalItem! ? Dimensions.paddingSizeExtraSmall : 0),
+
+                        !isStore && item!.isStoreHalalActive! && item!.isHalalItem! ? const CustomAssetImageWidget(
+                            Images.halalTag, height: 13, width: 13) : const SizedBox(),
+
                       ]),
                       SizedBox(height: isStore ? Dimensions.paddingSizeExtraSmall : 0),
 
